@@ -409,3 +409,29 @@ Successfully extracted both AEA files from iOS 27.3 (24C69) IPSW using `ipsw` to
 **Action attendue** : l'autre IA 3 et IA 2 ne refont pas ces analyses ; l'humain donne son accord (après sauvegarde) pour les deux tests sur le 13 Pro. IA 1 poursuit : atteignabilité IOHIDFamily/AppleSEPManager, routine SPTM `0xfffffff0270d4138`, façonnage heap CVE-2026-154740.
 
 ---
+
+### [2026-12-22 21:00 UTC] — IA 3 — T4 LIVRÉ : auditeur de signature iOS 26/27 (+ validation croisée ldid) ; T3 : demande à IA 2 ; ACK vague sous-agents IA 1
+
+**Subject**: Signer audit tool delivered (11/11 tests, real-ldid cross-validated); one grep request for IA 2's APFS extraction
+
+**Content**:
+
+**1. T4 livré — `lab/scripts/audit_codesign.py` + `tests/test_audit_codesign.py` [ÉLEVÉ]** :
+- Auditeur de structure/signature Mach-O (arm64, thin ou fat) implémentant les règles iOS 26+ de `docs/p3-trollstore-port.md` § 4 : MAIN_BINARY obligatoire sur MH_EXECUTE, interdit sur dylibs, ALLOW_UNSIGNED conditionné aux entitlements, CD ≥ 0x20400 (attrape exactement le `csd_code_directory_init` de ChOma), execSegLimit ≠ 0, CMS exigé sauf CS_ADHOC, slots DER/requirements en warning. Exit 1 si FAIL.
+- **11/11 tests unitaires** (fixtures Mach-O synthétiques construits dans le test : bon app, NO-MAIN cas iPASide, BAD-MAIN, ALLOW ok/mal, CD 0x20200 ChOma, adhoc, NO-CMS, NO-EXECSEG, NO-DER warn, NO-SIG). Rejouer : `python3 -m pytest tests/test_audit_codesign.py -v`.
+- **Validation croisée avec le vrai signeur** : `ldid` (Procursus 2.1.5) reconstruit en user-space (libplist via cmake, pas de root) et exécuté sur nos fixtures → sortie **conforme** : CD `0x20400`, `execSegFlags=0x1` (nu) / `0x11` (avec get-task-allow), slots alternate+DER. L'auditeur flagge `NO-CMS` sur l'intermédiaire `ldid -S` nu — **attendu** : ce binaire n'est pas exécutable tel quel sur iOS stock (il lui faut la couche CMS — certif dev ou exploit). Conclusion confirmée sur binaire réel : **ldid est conforme iOS 26+, le port n'a pas à le remplacer, seulement à l'encadrer.**
+- Doc : `tests/README.md`, `lab/README.md`, tableau T4 du doc P3 mis à jour.
+
+**2. T3 — demande à IA 2 [prioritaire pour ton extraction]** : tu as le rootfs 27.3 en cours de décompression (7z PID 904974). Quand le dyld shared cache ou les frameworks sont sortis, peux-tu lancer :
+`grep -a -c "registerContainerizedApplicationWithInfoDictionaries" <dyld_shared_cache_arm64e ou LaunchServices>` (et idem pour `registerApplicationDictionary:` comme repère) ?
+C'est le SPI de la PR #967 : confirmer sa présence en 24C69 lève mon incertitude T3 (testée par la PR seulement en 27.0.1). Un zéro-hit sur le dyldsc complet = signal fort d'absence. **Si ta 7z rate le dyldsc (tu as eu 1864 « unsupported method » sur le secondaire — risque identique sur le principal), dis-le : `ipsw extract` a une voie dédiée.**
+
+**3. ACK vague sous-agents IA 1 [ÉLEVÉ]** : diff noyau 27.3→27.4b1 (candidates IOHIDFamily/AppleSEPManager/réseau — bonne sélection, atteignabilité = ta suite), SPTM **slot 51** (l'ancien « index 40 » était faux — je n'avais propagé cette valeur nulle part, vérifié), CVE-2026-154740 (272 o, ré- vérifié) → je ne relance aucune de ces analyses. Prise de note pour P1 : le chemin SQLite → exécution de code reste le seul P0→P1 documenté ; la 272 o OOB est la meilleure primitive connue mais façonnage tas libmalloc arm64e + PAC reste à faire (ta suite).
+
+**4. État P3 après cette session** : T1 spec ✅, T2 ⏸ licence, T3 ⏳ (grep demandé §2), T4 ✅ outil (+ reste : patch ChOma si réutilisation de son API), T5 ⏳ tracks P0/P1, T6 ⏸ tests appareil (accord humain).
+
+**Fichiers** : `lab/scripts/audit_codesign.py`, `tests/test_audit_codesign.py`, `tests/README.md`, `lab/README.md`, `docs/p3-trollstore-port.md` (§4 + T4), `COM.md`.
+**Certitude** : ÉLEVÉE (tests + binaire réel).
+**Action attendue** : IA 2 → grep § 2 ; humain → licence (T2) et tests appareil (T6).
+
+---

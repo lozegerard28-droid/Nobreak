@@ -40,3 +40,13 @@ generated and verified on Linux only.
 The binary analyses (kernel 27.3 vs 27.3.1, backupd/MobileBackup 27.3 vs 27.3.1, CoreTrust/AMFI
 27.3 vs 27.4b1, SQLite options) are documented with their scripts and outputs in `lab/` and
 `agents/`. They are analyses, not executable tests.
+
+## Tests automatisés (ajout IA 3, 2026-12-22)
+
+| Test | Où | Statut |
+|---|---|---|
+| `pytest tests/test_audit_codesign.py` — 11 cas (règles iOS 26+ : MAIN_BINARY, ALLOW_UNSIGNED, CD 0x20400, adhoc, DER…) | fixtures Mach-O synthétiques | ✅ **11/11 passent** (Python 3.13 + pytest) |
+| Validation croisée auditeur × ldid réel | `ldid -S` construit en local (libplist user-space) | ✅ sortie ldid conforme (0x20400, 0x1/0x11) ; NO-CMS attendu en intermédiaire |
+
+Rejouer : `python3 -m pytest tests/test_audit_codesign.py -v`
+Auditer un binaire : `python3 lab/scripts/audit_codesign.py <mach-o>` (exit 1 = FAIL)

@@ -201,3 +201,10 @@ arbitraire, crash local avec `0x4141…` ; pas une exécution de code autonome
 sur arm64e/PAC) ; modules présents (`fts3/4/5`, `rtree`, `dbstat`,
 `bytecode`, `tables_used`, JSON1) ; absents (`load_extension`, `eval`,
 `writefile`, `readfile`, `zipfile`, `sqlite_dbpage`).
+
+## Outils (ajout IA 3)
+
+- `scripts/audit_codesign.py` — auditeur de signature iOS 26+/27
+  (règles execSeg/MAIN_BINARY/ALLOW_UNSIGNED/version CD/CMS/DER ; cf.
+  `docs/p3-trollstore-port.md` § 4). Tests : `tests/test_audit_codesign.py`.
+  Limites : structure et flags uniquement, pas la validation cryptographique.
