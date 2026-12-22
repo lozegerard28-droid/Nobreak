@@ -1,0 +1,23 @@
+{
+  "header": {
+    "magic": "0xfeedfacf",
+    "cputype": 16777228,
+    "cpusubtype": 3221225474,
+    "filetype": 2,
+    "ncmds": 13,
+    "sizeofcmds": 2128,
+    "flags": "0x200001"
+  },
+  "func_patterns": {
+    "stp_x29_x30_sp": 29,
+    "sub_sp_sp": 0,
+    "pacibsp": 0,
+    "autibsp": 0,
+    "bl_": 0,
+    "adrp_": 2,
+    "ldr_x0_": 0
+  },
+  "sptm_string_count": 847,
+  "remap_found": true,
+  "pac_string_count": 18
+}

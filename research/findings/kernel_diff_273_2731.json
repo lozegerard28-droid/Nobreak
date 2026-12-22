@@ -1,0 +1,12 @@
+{
+  "label1": "27.3 (24C69)",
+  "label2": "27.3.1 (24C101)",
+  "size1": 67633152,
+  "size2": 67633152,
+  "size_diff": 0,
+  "byte_diffs": 934,
+  "diff_regions": 27,
+  "functions1": 18884,
+  "functions2": 18884,
+  "changed_functions": 0
+}

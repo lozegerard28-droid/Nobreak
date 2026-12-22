@@ -1,0 +1,108 @@
+🔍 Analyzing SPTM: /home/martin/Jailbreak_13Pro/data/sptm.bin
+   Size: 1212448 bytes
+
+📋 Mach-O Header:
+   magic: 0xfeedfacf
+   cputype: 16777228
+   cpusubtype: 3221225474
+   filetype: 2
+   ncmds: 13
+   sizeofcmds: 2128
+   flags: 0x200001
+
+🔧 Function Patterns:
+   stp_x29_x30_sp: 29 occurrences
+      0x942c8: fd7bbfa9fd030091a8d59bd25f2003d5
+      0x962f8: fd7bbfa9fd03009120003fd628fb3ed5
+      0x963e0: fd7bbfa9fd03009120003fd628fb3ed5
+      0x96468: fd7bbfa9fd030091eb0300aaec0301aa
+      0x96d20: fd7bbfa9fd030091600080d2e10310aa
+   sub_sp_sp: NOT FOUND
+   pacibsp: NOT FOUND
+   autibsp: NOT FOUND
+   bl_: NOT FOUND
+   adrp_: 2 occurrences
+      0x8ec72: 90000000000000000000000000003000
+      0x8f962: 90000000000000000000000000000000
+   ldr_x0_: NOT FOUND
+
+📝 SPTM-related strings:
+   0x5e8: '__BOOTDATA' (matched: boot)
+   0x638: '__BOOTDATA' (matched: boot)
+   0x918: '[TXM] Unhandled synchronous exception taken from GL0' (matched: txm)
+   0x94d: '[SPTM] Synchronous exception taken while SP0 selected' (matched: SPTM)
+   0x983: '[SPTM Dispatch] Synchronous exception taken while SP1 selected' (matched: SPTM)
+   0x9c2: '[PANIC DURING BOOTSTRAP] ' (matched: boot)
+   0x9dc: '[SK BOOTSTRAP PANIC] ' (matched: boot)
+   0x9f2: '[SK HIB PANIC] SK panic during SPTM hibernation hook' (matched: SPTM)
+   0xa27: '[SPTM] Synchronous exception taken from guest before XNU bootstrap' (matched: SPTM)
+   0xa6a: '[SPTM] Synchronous External Abort' (matched: SPTM)
+   0xd28: 'SPTM_UAT_ENDPOINT_INIT_STATE' (matched: SPTM)
+   0xd45: 'SPTM_UAT_ENDPOINT_DESTROY_STATE' (matched: SPTM)
+   0xd65: 'SPTM_UAT_ENDPOINT_MAP_TABLE' (matched: SPTM)
+   0xd81: 'SPTM_UAT_ENDPOINT_UNMAP_TABLE' (matched: SPTM)
+   0xd9f: 'SPTM_UAT_ENDPOINT_MAP_BEGIN' (matched: SPTM)
+   0xdbb: 'SPTM_UAT_ENDPOINT_MAP_CONTINUE' (matched: SPTM)
+   0xdda: 'SPTM_UAT_ENDPOINT_PREPARE_FW_UNMAP_BEGIN' (matched: SPTM)
+   0xe03: 'SPTM_UAT_ENDPOINT_PREPARE_FW_UNMAP_CONTINUE' (matched: SPTM)
+   0xe2f: 'SPTM_UAT_ENDPOINT_UNMAP_BEGIN' (matched: SPTM)
+   0xe4d: 'SPTM_UAT_ENDPOINT_UNMAP_CONTINUE' (matched: SPTM)
+   0xe6e: 'SPTM_UAT_ENDPOINT_SET_CTX_ID' (matched: SPTM)
+   0xe8b: 'SPTM_UAT_ENDPOINT_REMOVE_CTX_ID' (matched: SPTM)
+   0xeab: 'SPTM_UAT_ENDPOINT_GET_INFO' (matched: SPTM)
+   0xec6: 'SPTM_UAT_ENDPOINT_REVOKE_SAPT_MULTIPAGE' (matched: SPTM)
+   0xf53: 'VIOLATION_UAT_INVALID_ROOT_TABLE' (matched: table)
+   0x1050: 'VIOLATION_UAT_ILLEGAL_FW_TABLE' (matched: table)
+   0x10e1: 'VIOLATION_UAT_ILLEGAL_PAGE_TABLE' (matched: page)
+   0x1351: 'VIOLATION_UAT_SAPT_REVOKE_PAGE_WAS_PERM_NA' (matched: page)
+   0x13ca: '%s: FTE %p should be held exclusive by sptm_retype()' (matched: SPTM)
+   0x141b: '%s: Only CPU pages may need a GMMU TLBI on retype' (matched: page)
+   0x14e3: 'sptm_uat_init_state' (matched: SPTM)
+   0x14fd: 'sanitize_integer(ttbr1_root_table_paddr_U.UNSAFE_VALUE)' (matched: table)
+   0x1535: '%s: Non-zero root table paddr in state object %p %#llx' (matched: table)
+   0x156c: 'sptm_uat_destroy_state' (matched: SPTM)
+   0x1590: 'ttbr0_root_table_paddr' (matched: table)
+   0x15b4: 'ttbr1_root_table_paddr' (matched: table)
+   0x15f1: 'sptm_uat_map_table' (matched: SPTM)
+   0x161b: 'sptm_uat_unmap_table' (matched: SPTM)
+   0x1630: '%s: Parent page table has a zero refcnt' (matched: page)
+   0x16ba: 'sptm_uat_map_continue' (matched: SPTM)
+   0x16f3: 'sptm_uat_prepare_fw_unmap_begin' (matched: SPTM)
+   0x175e: 'sptm_uat_prepare_fw_unmap_continue' (matched: SPTM)
+   0x17f0: 'sptm_uat_unmap_begin' (matched: SPTM)
+   0x1843: 'sptm_uat_unmap_continue' (matched: SPTM)
+   0x1885: 'sptm_uat_set_ctx_id' (matched: SPTM)
+   0x18cd: 'sptm_uat_remove_ctx_id' (matched: SPTM)
+   0x196a: 'sptm_uat_revoke_sapt_multipage' (matched: SPTM)
+   0x1989: 'sptm_uat_get_info' (matched: SPTM)
+   0x1bcd: 'uat_bootstrap_parse_dt' (matched: boot)
+   0x1c08: 'agx-address-space-mgmt-mode' (matched: pac)
+   ... and 797 more
+
+🎯 Searching for REMAP_REGION_RNX:
+   FOUND at 0x11ee0: b'REMAP_REGION_RNX'
+   Context: 4e49445f4f55545055545f41524541005350544d5f46554e4354494f4e49445f52454d41505f524547494f4e5f524e580054584d5f544f5f5350544d5f454e44504f494e5449445f4649585550535f434f4d504c4554450054584d5f544f5f53
+   FOUND at 0x29d5: b'remap_region_rnx'
+   Context: 5f6d617070696e6773282575292c20666c61677328252378290a007370746d5f72656d61705f726567696f6e5f726e78007370746d5f6370755f6964007370746d5f6f75747075745f617265610025733a204c6f676963616c20494420666f72
+
+🔐 PAC-related patterns:
+   0x4f0: '__auth_ptr'
+   0x1c08: 'agx-address-space-mgmt-mode'
+   0x282c: '%s: unsupported auth_rebase key %d'
+   0x4a61: 'VIOLATION_NVME_ILLEGAL_ANS_SHA_PACKED_WRITES_CONFIG'
+   0x53cf: 'validate_nvme_sha_packed_write_config'
+   0x53f5: 'packed_writes_config'
+   0x60ab: 'VIOLATION_SART_NO_SPACE'
+   0x8ad9: '%s: dart %p (%s:%u): Start of the VM reserve space must be less than the end.'
+   0xbb0c: 'TXM_ADDRESS_SPACE_TABLE'
+   0xbb95: 'TXM_SLAB_ADDRESS_SPACE'
+   0xbdfb: '%s: core file regions list full (max capacity %llu)'
+   0xc4b0: 'VIOLATION_AUTH_ILLEGAL_KEY'
+   0xcda6: 'sptm_init_parse_io_space'
+   0xe309: '%s: Two or more PAPT ranges overlap in VA space %s'
+   0xf246: 'cpu_root_table_user_address_space_set_up'
+   0xf2a7: 'cpu_root_table_user_address_space_tear_down'
+   0x11bd0: 'SPTM_FUNCTIONID_AUTH_USER_POINTER'
+   0x15870: 'validate_sptm_ptrauth_user_key'
+
+💾 Findings saved to findings/sptm_analysis.json

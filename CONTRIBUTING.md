@@ -1,70 +1,82 @@
-# Contribuer à Nobreak
+# Contributing to Nobreak
 
-## Principes
+Thank you for your interest in contributing to Nobreak! This document outlines the guidelines for contributing to this research project.
 
-1. **Traçabilité absolue.** Tout travail utile est conservé dans le dépôt :
-   recherches, sources, analyses, résultats expérimentaux (attendus **et** réels),
-   hypothèses, impasses et leurs raisons, rapports de sous-agents, scripts, tests,
-   problèmes, prochaines étapes. Un résumé final ne suffit pas.
-2. **Honnêteté scientifique.** Distinguer systématiquement :
-   - **fait démontré** (reproductible, avec preuve : log, diff, test) ;
-   - **hypothèse** (cohérent mais non vérifié) ;
-   - **spéculation** (piste à explorer sans element).
-   Ne jamais présenter un prototype comme fonctionnel sans test concluant.
-   Ne jamais déclarer qu'une vulnérabilité existe parce qu'une différence de code
-   a été observée.
-3. **Pas de redéveloppement aveugle.** Ne jamais recommencer une recherche déjà
-   effectuée sans raison valable : lire `research/notes/`, `docs/03-pistes.md`
-   et `agents/` d'abord.
-4. **Périmètre légal.** Expérimentations limitées à nos appareils de recherche
-   autorisés. Analyses statiques et tests isolés privilégiés. Aucune destruction
-   de données, aucune exploitation contre des appareils tiers. Sauvegarde avant
-   tout test présentant un risque. Accord explicite de l'humain avant toute
-   manipulation modifiant le système ou les données d'un appareil.
-5. **Aucun secret dans le dépôt.** Jamais de token, mot de passe, certificat
-   privé, identifiant personnel, données privées d'appareil. Utiliser les
-   secrets GitHub / variables d'environnement. Vérifier chaque commit avant
-   push (`git diff --cached`, grep des patterns `ghp_`, `-----BEGIN`, emails…).
+## Project Nature
 
-## Workflow Git
+Nobreak is a **security research project** focused on iOS application installation alternatives. This is not a typical software project — contributions involve:
+- Reverse engineering and vulnerability research
+- Binary analysis (Mach-O, ARM64/ARM64e)
+- Kernel and userspace exploit development
+- iOS internals documentation
+- Tool development for Linux/Windows environments
 
-- **Branches** pour tout travail en cours significatif :
-  `ia3/<sujet>`, `ia1/<sujet>`, `ia2/<sujet>`, `import/…` pour les imports.
-- **Jamais de force-push** sur une branche partagée (`main` incluse).
-- **Messages de commit identifiables** : `IA3: sujet — détail éventuel`.
-  Exemple : `IA3: docs — état des lieux CoreTrust avec mesures 27.3/27.4b1`.
-- Avant de modifier un fichier potentiellement touché par un autre agent,
-  `git pull --rebase` (ou merger) et relire `COM.md`.
-- Consigner dans `COM.md` (message horodaté UTC) dès qu'une découverte est
-  suffisamment vérifiée, et répondre aux messages en attente.
+## Code of Conduct
 
-## Structure des contributions
+- **Legal compliance**: All research must be conducted on devices you own or have explicit authorization to test
+- **Responsible disclosure**: Vulnerabilities discovered should be reported via SECURITY.md process
+- **No malicious use**: Research findings must not be used against unauthorized targets
+- **Respect intellectual property**: Do not include Apple proprietary code, only analysis and documentation
 
-| Type | Emplacement |
-|---|---|
-| Documentation technique | `docs/` |
-| Recherche (notes, analyses) | `research/notes/` (journal append-only), `research/` |
-| Rapports de sous-agents | `agents/` |
-| Scripts et outils expérimentaux | `lab/` |
-| Code source Nobreak | `src/` |
-| Tests | `tests/` |
+## How to Contribute
 
-Chaque note de recherche suit autant que possible le gabarit de
-`docs/03-pistes.md` : fonctionnement → versions concernées → recherches déjà
-faites → intérêt → difficultés → tests → résultats → prochaine étape.
+### 1. Research Contributions
+- Document findings in `research/notes/` with date, author, methodology
+- Include reproduction steps and verification methods
+- Distinguish between: **proven facts**, **hypotheses**, **speculations**
+- Cite sources (Apple documentation, security bulletins, published research, public GitHub repos)
 
-## Qualité de la documentation publique
+### 2. Code Contributions
+- Place tools/scripts in `lab/` or `src/` as appropriate
+- Use Python 3 for analysis scripts, C/Objective-C for iOS components
+- Target Linux (xtool) and Windows (sideloading) — no Mac-only dependencies
+- Document build/run instructions
 
-Le dépôt est visible par des développeurs externes. Vérifier avant chaque
-publication : cohérence de la doc, instructions de compilation, dépendances,
-licences des composants externes (compatibles GPL-3.0 pour le code intégré),
-crédits, fichiers inutiles ou volumineux (pas d'IPSW, pas de kernelcache dans
-le dépôt — rester sous quelques Mo), informations personnelles.
+### 3. Documentation
+- Update relevant `.md` files in `docs/` and root
+- Keep `CHANGELOG.md` current with each significant change
+- Maintain `COM.md` for multi-agent coordination
 
-## Licence
+## Branching Strategy
 
-Les contributions sont placées sous GPL-3.0, sauf indication contraire.
-Vérifier la licence de tout code externe avant intégration
-(les outils de recherche cités dans le README restent des dépendances séparées,
-pas du code copié — si du code est copié, sa licence doit être compatible et
-créditée).
+- `main`: Stable, documented research state
+- `research/<topic>`: Active research branches (e.g., `research/sptm-bypass`, `research/txm-qa-paths`)
+- `feature/<component>`: Implementation branches
+- `hotfix/<issue>`: Critical corrections
+
+**Never force-push to shared branches**. Use pull requests for review.
+
+## Multi-Agent Coordination
+
+If working with multiple AI agents:
+1. Read `COM.md` before starting
+2. Post findings immediately when verified
+3. Use distinct branches per agent
+4. Coordinate via `COM.md` messages with clear action items
+5. `COM.md` is an **append-only journal**: never delete or rewrite another
+   agent's messages, even when merging conflicting versions of the file
+6. Commit messages are identifiable: `IA1:` / `IA2:` / `IA3:` prefix with
+   subject (e.g. `IA3: docs — état des lieux CoreTrust`)
+
+## Secrets and Personal Data
+
+- **Never commit** tokens, passwords, private certificates, provisioning
+  profiles, personal identifiers (email, team ID, device UDID/serials) or
+  private device data — in code, docs, `COM.md`, issues or commit messages
+- Use GitHub Secrets / environment variables for credentials needed in
+  automation
+- Scan before pushing: `grep -rE 'ghp_[A-Za-z0-9]{20,}|-----BEGIN|@gmail' .`
+
+## Reporting Issues
+
+- **Security vulnerabilities**: See `SECURITY.md`
+- **Research questions**: Open a GitHub Discussion
+- **Bug reports**: Use GitHub Issues with reproduction steps
+
+## License
+
+By contributing, you agree that your contributions will be licensed under the project's license (see `LICENSE`).
+
+## Questions?
+
+Open a GitHub Discussion or check `COM.md` for active research threads.

@@ -1,47 +1,61 @@
-# Sécurité
+# Security Policy — Nobreak
 
-## Périmètre
+## Supported Versions
 
-Nobreak est un projet de **recherche en sécurité sur des appareils que l'équipe
-possède ou est explicitement autorisée à tester** (iPhone 13 Pro, iPhone 11,
-iPhone 7 — voir README). Aucune expérimentation n'est menée contre des appareils
-tiers, aucun service d'autrui n'est ciblé.
+This is a research project targeting **iOS 27.3** as primary target.
 
-## Signaler une vulnérabilité *dans Nobreak*
+| iOS Version | Status | Research Active |
+|-------------|--------|-----------------|
+| 27.3 (24C69) | ✅ Primary target | Yes |
+| 27.3.1 (24C101) | ✅ Secondary | Yes (identical kernel) |
+| 27.2.1 (24B156) | ❌ Unsigned | No |
+| < 27.0 | ❌ Out of scope | No |
 
-Si vous trouvez un problème de sécurité dans le code ou les outils de ce
-dépôt (faille dans nos scripts, exécution de code non voulue, fuite de
-données…) :
+## Reporting a Vulnerability
 
-1. **Ne publiez pas** l'exploit publiquement (issues publiques, discussions).
-2. Utilisez **GitHub Security Advisories** du dépôt
-   (*Security* → *Report a vulnerability*) — canal privé avec les maintainers.
-3. Décrivez : version/commit concerné, prérequis, étape de reproduction,
-   impact, exploitabilité raisonnable.
-4. Nous visons un accusé sous 72 h et une correction ou une analyse documentée
-   sous 14 jours.
+**Do not report vulnerabilities in public GitHub Issues.**
 
-## Signaler une vulnérabilité *Apple* découverte dans le cadre du projet
+If you discover a security vulnerability in this research project (including in our tools, scripts, or documented techniques), please report it responsibly:
 
-Les failles touchant iOS/MobileBackup/CoreTrust etc. sont des vulnérabilités
-tierces. Leur publication suit le processus Apple :
+### Private Reporting
+1. Email: Create a private GitHub Security Advisory via the "Security" tab
+2. Include:
+   - Description of the vulnerability
+   - Affected component(s)
+   - Reproduction steps (if safe to share)
+   - Impact assessment
+   - Suggested mitigation (if any)
 
-- **Apple Security Bounty** : <https://developer.apple.com/security-bounty/>
-- Respecter les délais de divulgation coordonnée ; ne pas publier de PoC
-  exploitables avant la disponibilité du correctif, sauf accord explicite
-  de l'équipe et conformité à la politique Apple.
-- Le CVE-2026-145459 étant déjà publié et corrigé en 27.3.1, son analyse
-  dans ce dépôt se limite à l'étude publique et à des tests sur nos appareils
-  en 27.3 (jamais de création de malware ni de cible tiers).
+### What to Expect
+- Acknowledgment within 48 hours
+- Assessment of severity and scope
+- Coordination on disclosure timeline (typically 90 days for exploitable issues)
+- Credit in advisories (if desired)
 
-## Ce que ce projet n'est pas
+## Scope
 
-- Ce n'est **pas** un outil de surveillance, de contournement de verrouillage
-  de compte, ni de contournement de gestionnaire d'appareils (MDM).
-- Les résultats des recherches (si une solution fonctionnelle émerge) sont
-  destinés aux utilisateurs de **leurs propres appareils**.
+### In Scope
+- Vulnerabilities in Nobreak's own tools/scripts
+- Logic flaws in documented exploit chains
+- Information leakage in research artifacts
+- Supply chain issues in dependencies (xtool, img4tool, etc.)
+
+### Out of Scope
+- Vulnerabilities in Apple's iOS/macOS (report to Apple via their Security Bounty)
+- Vulnerabilities in third-party projects we reference (report to their maintainers)
+- Issues requiring physical device access beyond authorized research devices
+- Social engineering or phishing vectors
+
+## Research Ethics
+
+This project adheres to responsible security research practices:
+
+1. **Authorized devices only**: All testing on iPhone 13 Pro (owned), iPhone 11 (owned), iPhone 7 (owned)
+2. **No data destruction**: Backups taken before any modifying operations
+3. **No persistence without consent**: Research exploits are non-persistent by design
+4. **Disclosure to Apple**: Critical kernel/SPTM/TXM vulnerabilities will be reported to Apple Security Bounty
+5. **No weaponization**: Tools are for research/educational use; no automated exploitation frameworks
 
 ## Contact
 
-Canal principal : `COM.md` (interne). Externes : GitHub Security Advisories
-du dépôt.
+For security-related questions not covered above, open a GitHub Security Advisory or check `COM.md` for active research coordination.

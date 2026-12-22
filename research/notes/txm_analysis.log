@@ -1,0 +1,87 @@
+🔍 Analyzing TXM: /home/martin/Jailbreak_13Pro/data/txm.bin
+   Size: 557088 bytes
+
+📋 Mach-O Header:
+   magic: 0xfeedfacf
+   cputype: 16777228
+   cpusubtype: 3221225474
+   filetype: 2
+   ncmds: 11
+   sizeofcmds: 1984
+   flags: 0x200001
+
+🔧 ARM64 Patterns:
+   stp_x29_x30_sp: 137 occurrences
+   blr: 601 occurrences
+   br: 8 occurrences
+   adrp: 3 occurrences
+
+📝 TXM-related strings (303 total):
+   0x290: '__auth_ptr' (matched: auth)
+   0x3d0: '__TEXT_BOOT_EXEC' (matched: boot)
+   0x420: '__TEXT_BOOT_EXEC' (matched: boot)
+   0x460: '__bootcode' (matched: boot)
+   0x470: '__TEXT_BOOT_EXEC`@' (matched: boot)
+   0xc4e: 'attempted to initialize boot-args again' (matched: boot)
+   0xcdc: 'disallowed executable debug mapping' (matched: debug)
+   0xd00: 'disallowed writable debug mapping due to developer mode' (matched: debug)
+   0xd38: 'com.apple.private.cs.debugger' (matched: debug)
+   0xd56: 'disallowed writable debug mapping due to address space' (matched: pac)
+   0xd8d: 'attempted to initialize ASID table again' (matched: init)
+   0xe85: 'dynamic-codesigning' (matched: sign)
+   0xeba: 'disallowed non-debugger initiated debug mapping' (matched: init)
+   0xf1f: 'attempted to initialize secure channel again' (matched: init)
+   0xf4c: 'secure channel not supported on this platform' (matched: platform)
+   0x1005: 'developer mode enabled due to system policy configuration' (matched: config)
+   0x103f: 'developer mode enabled due to QA automation' (matched: qa)
+   0x106b: 'developer mode enabled due to PCC research build' (matched: enable)
+   0x109c: 'developer mode disabled due to PCC release build' (matched: disable)
+   0x10cd: 'developer mode disabled due to platform code strict policy' (matched: platform)
+   0x1108: 'developer mode enabled due to non-availability of xART' (matched: enable)
+   0x113f: 'developer mode enabled based on user configuration' (matched: config)
+   0x1172: 'developer mode disabled based on user configuration' (matched: config)
+   0x11e6: 'SCVerifySignature for developer authorization: %u' (matched: auth)
+   0x1241: 'com.apple.darwin-init' (matched: init)
+   0x1257: 'com.apple.amfid' (matched: amfi)
+   0x1267: 'security boot mode without SEP load: %u' (matched: boot)
+   0x12c0: 'build type: %u' (matched: type)
+   0x12cf: 'device type: %u' (matched: type)
+   0x12df: 'research configuration: %u' (matched: config)
+   0x12fa: 'extended research configuration: %u' (matched: config)
+   0x1354: 'unable to decelerate entitlements: %u' (matched: entitlement)
+   0x13a6: '%s: unable to accelerate entitlements: %d' (matched: entitlement)
+   0x13d0: '%s: entitlements not marked as accelerated' (matched: entitlement)
+   0x13fb: 'com.apple.private.enable-swift-playgrounds-validation' (matched: enable)
+   0x1431: 'com.apple.private.amfi.can-load-cdhash' (matched: amfi)
+   0x1458: 'unassignable system policy: %u' (matched: sign)
+   0x1477: 'platform code only policy: %u' (matched: platform)
+   0x14bb: 'attempted to initialize logging again' (matched: init)
+   0x1503: 'TXM [Log]: ' (matched: TXM)
+   0x150f: 'TXM [Log]: error adding log for this slot: %d' (matched: TXM)
+   0x16d4: 'global.bootability-brain' (matched: boot)
+   0x16ed: 'cryptex1.boot.os' (matched: boot)
+   0x16fe: 'cryptex1.boot.app' (matched: boot)
+   0x1710: 'cryptex1.preboot.app' (matched: boot)
+   0x176a: 'cryptex1.preboot.os' (matched: boot)
+   0x1838: 'cryptex1.boot.rosetta' (matched: boot)
+   0x184e: 'attempted to initialize boot memory again' (matched: memory)
+   0x1894: 'unsupported device type: %u' (matched: type)
+   0x18b0: 'resolved system platform identity: %u' (matched: platform)
+   0x18d6: 'denying security-research-device configuration: %u | %u' (matched: config)
+   0x190e: 'txm.iphoneos.release.TrustedExecutionMonitor_Guarded-217.60.3' (matched: TXM)
+   0x19c0: 'TXM [Panic]: ' (matched: TXM)
+   0x19ce: 'Exception occurred at pc: 0x%016llx, lr: 0x%016llx' (matched: exception)
+   0x1c09: '  pc:  0x%016llx  cpsr:0x%08llx          esr: 0x%016llx  far: 0x%016llx' (matched: esr)
+   0x1c72: 'debug-enabled' (matched: debug)
+   0x1c80: 'unable to find debug-enabled property in /chosen' (matched: debug)
+   0x1cb1: 'invalid length for debug-enabled property: %u' (matched: debug)
+   0x1d6e: 'PlatformCode-Strict' (matched: platform)
+   0x1f42: 'security-mode-change-enable' (matched: enable)
+
+🎯 TXM Function Search:
+   FOUND: txm_ at 0x4d26
+   Context: 2062652063616c6c65643a202573005f74786d5f72756e74696d655f6c6f67005f74786d5f72756e74696d655f6c6f675f68616e646c65005f74786d5f72756e
+
+🔐 PAC Instructions:
+
+💾 Findings saved to findings/txm_analysis.json
