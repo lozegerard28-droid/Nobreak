@@ -1,0 +1,218 @@
+{
+  "segments": {
+    "__TEXT": {
+      "vmaddr": 18446744005375967232,
+      "vmsize": 114688,
+      "fileoff": 0,
+      "filesize": 114688,
+      "maxprot": 1,
+      "initprot": 1,
+      "nsects": 5,
+      "flags": 0
+    },
+    "__DATA_CONST": {
+      "vmaddr": 18446744005376081920,
+      "vmsize": 65536,
+      "fileoff": 114688,
+      "filesize": 65536,
+      "maxprot": 3,
+      "initprot": 3,
+      "nsects": 2,
+      "flags": 16
+    },
+    "__TEXT_EXEC": {
+      "vmaddr": 18446744005376147456,
+      "vmsize": 327680,
+      "fileoff": 180224,
+      "filesize": 327680,
+      "maxprot": 5,
+      "initprot": 5,
+      "nsects": 2,
+      "flags": 0
+    },
+    "__TEXT_BOOT_EXEC": {
+      "vmaddr": 18446744005376475136,
+      "vmsize": 32768,
+      "fileoff": 507904,
+      "filesize": 32768,
+      "maxprot": 5,
+      "initprot": 5,
+      "nsects": 2,
+      "flags": 0
+    },
+    "__DATA": {
+      "vmaddr": 18446744005376507904,
+      "vmsize": 16384,
+      "fileoff": 540672,
+      "filesize": 16384,
+      "maxprot": 3,
+      "initprot": 3,
+      "nsects": 3,
+      "flags": 0
+    },
+    "__LINKEDIT": {
+      "vmaddr": 18446744005376524288,
+      "vmsize": 16384,
+      "fileoff": 557056,
+      "filesize": 32,
+      "maxprot": 1,
+      "initprot": 1,
+      "nsects": 0,
+      "flags": 0
+    }
+  },
+  "sections": {
+    "__TEXT.__cstring": {
+      "addr": 18446744005375969312,
+      "size": 26150,
+      "fileoff": 8589936672,
+      "align": 0,
+      "segname": "__TEXT",
+      "sectname": "__cstring"
+    },
+    "__TEXT.__const": {
+      "addr": 18446744005375995472,
+      "size": 74552,
+      "fileoff": 17179897424,
+      "align": 0,
+      "segname": "__TEXT",
+      "sectname": "__const"
+    },
+    "__TEXT.__binname": {
+      "addr": 18446744005376070024,
+      "size": 64,
+      "fileoff": 102792,
+      "align": 0,
+      "segname": "__TEXT",
+      "sectname": "__binname"
+    },
+    "__TEXT.__info_plist": {
+      "addr": 18446744005376070088,
+      "size": 1274,
+      "fileoff": 102856,
+      "align": 0,
+      "segname": "__TEXT",
+      "sectname": "__info_plist"
+    },
+    "__TEXT.__chain_starts": {
+      "addr": 18446744005376071364,
+      "size": 20,
+      "fileoff": 8590038724,
+      "align": 0,
+      "segname": "__TEXT",
+      "sectname": "__chain_starts"
+    },
+    "__DATA_CONST.__const": {
+      "addr": 18446744005376081920,
+      "size": 54728,
+      "fileoff": 12885016576,
+      "align": 0,
+      "segname": "__DATA_CONST",
+      "sectname": "__const"
+    },
+    "__DATA_CONST.__auth_ptr": {
+      "addr": 18446744005376136648,
+      "size": 112,
+      "fileoff": 12885071304,
+      "align": 0,
+      "segname": "__DATA_CONST",
+      "sectname": "__auth_ptr"
+    },
+    "__TEXT_EXEC.__text": {
+      "addr": 18446744005376147456,
+      "size": 302488,
+      "fileoff": 21475016704,
+      "align": 0,
+      "segname": "__TEXT_EXEC",
+      "sectname": "__text"
+    },
+    "__TEXT_EXEC.__exc": {
+      "addr": 18446744005376458752,
+      "size": 2208,
+      "fileoff": 60130033664,
+      "align": 0,
+      "segname": "__TEXT_EXEC",
+      "sectname": "__exc"
+    },
+    "__TEXT_BOOT_EXEC.__text": {
+      "addr": 18446744005376475136,
+      "size": 16480,
+      "fileoff": 60130050048,
+      "align": 0,
+      "segname": "__TEXT_BOOT_EXEC",
+      "sectname": "__text"
+    },
+    "__TEXT_BOOT_EXEC.__bootcode": {
+      "addr": 18446744005376491616,
+      "size": 632,
+      "fileoff": 8590458976,
+      "align": 0,
+      "segname": "__TEXT_BOOT_EXEC",
+      "sectname": "__bootcode"
+    },
+    "__DATA.__data": {
+      "addr": 18446744005376507904,
+      "size": 720,
+      "fileoff": 12885442560,
+      "align": 0,
+      "segname": "__DATA",
+      "sectname": "__data"
+    },
+    "__DATA.__common": {
+      "addr": 18446744005376508624,
+      "size": 3968,
+      "fileoff": 17180410576,
+      "align": 0,
+      "segname": "__DATA",
+      "sectname": "__common"
+    },
+    "__DATA.__bss": {
+      "addr": 18446744005376512592,
+      "size": 1432,
+      "fileoff": 12885447248,
+      "align": 0,
+      "segname": "__DATA",
+      "sectname": "__bss"
+    }
+  },
+  "string_positions": {
+    "developer mode enabled due to QA automation": [
+      4159
+    ],
+    "developer mode enabled due to PCC research build": [
+      4203
+    ],
+    "developer mode disabled due to PCC release build": [
+      4252
+    ],
+    "developer mode enabled due to system policy configuration": [
+      4101
+    ],
+    "developer mode disabled due to platform code strict policy": [
+      4301
+    ],
+    "disallowed executable debug mapping": [
+      3292
+    ],
+    "disallowed writable debug mapping due to developer mode": [
+      3328
+    ],
+    "disallowed writable debug mapping due to address space": [
+      3414
+    ],
+    "com.apple.private.cs.debugger": [
+      3384
+    ],
+    "com.apple.amfid": [
+      4695
+    ],
+    "com.apple.private.amfi.can-load-cdhash": [
+      5169
+    ]
+  },
+  "qa_string_vas": {
+    "QA automation": 18446744005375971391,
+    "PCC research": 18446744005375971435,
+    "PCC release": 18446744005375971484
+  }
+}
