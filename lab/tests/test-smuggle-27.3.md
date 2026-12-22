@@ -81,8 +81,10 @@ xtool-beta dev run --scheme hotd0g
 
 > Le patch modifie le code de hotd0g (GPL-3.0) ; il ne touche à rien sur
 > l'iPhone en dehors de l'app. Les originaux sont sauvegardés en
-> `*.pre-smuggle-test.bak` par `patch_hotd0g.py`. Non compilé ici (pas de macOS) :
-> si `xtool-beta` signale une erreur Swift/ObjC, me la transmettre.
+> `*.pre-smuggle-test.bak` par `patch_hotd0g.py`. Une IPA non signée précompilée
+> (workflow GitHub Actions `xcode-27`) est disponible : voir `patch-hotd0g.md` ;
+> `xtool-beta install hotd0g-smuggle-unsigned.ipa` la signe avec le compte Apple
+> connecté et l'installe.
 
 ## 5. Étape 2 — écrire la DB sur l'iPhone
 

@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased] — 2026-12-22 (soir — sous-agents IA 1)
 
+### Added — IPAs hotd0g non signées (workflow GitHub Actions)
+- `.github/workflows/build-hotd0g-ipas.yml` : compile sur runner `xcode-27` (Xcode 27, SDK iOS 27) le hotd0g amont (commit `7419636`) et le hotd0g patché (`lab/tests/patch_hotd0g.py`). Artefacts : `hotd0g-original-unsigned.ipa` (75 156 o, sha256 `8edd369a…`) et `hotd0g-smuggle-unsigned.ipa` (79 840 o, sha256 `7c518e2b…`), Mach-O arm64, **non signées**.
+- `lab/tests/patch-hotd0g.md`, `lab/tests/test-smuggle-27.3.md` : mode d'emploi de l'IPA précompilée (`xtool-beta install …`).
+
 ### Added
 - `agents/kernel-274-diff/` — diff noyau 27.3 (24C69) → 27.4 bêta 1 (24D5036h) : rapport, scripts, listes (intermédiaires volumineux ignorés).
 - `agents/sptm-remap/` — SPTM 27.3 : tables de dispatch, `REMAP_REGION_RNX`, handler, validation ; rapport + désassemblages + données.

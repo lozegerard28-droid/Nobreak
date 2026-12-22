@@ -66,11 +66,16 @@ Le chemin peut être la racine du dépôt hotd0g, son dossier `poc/`, ou
 `Hotd0gShim.m`). Sans argument, le script cherche
 `research/upstream/hotd0g/poc/hotd0g` à côté de lui (arborescence du workspace).
 
-Puis compiler/réinstaller :
+Puis, au choix :
 
-```sh
-xtool-beta dev run --scheme hotd0g
-```
+- **IPA précompilée (non signée)** : artefact `hotd0g-ipas-unsigned` du workflow
+  `.github/workflows/build-hotd0g-ipas.yml` (onglet Actions → « Build hotd0g IPAs
+  (unsigned) » → run → Artifacts ; `workflow_dispatch` possible). Contient
+  `hotd0g-smuggle-unsigned.ipa` (patché) et `hotd0g-original-unsigned.ipa`.
+  Installation (xtool signe avec le compte Apple connecté) :
+  `xtool-beta install hotd0g-smuggle-unsigned.ipa`
+- **Recompiler sur le Linux** :
+  `xtool-beta dev run --scheme hotd0g`
 
 ### Méthode manuelle (patch unifié)
 
@@ -97,8 +102,13 @@ patch -p1 < /chemin/vers/lab/tests/hotd0g-write-db.patch
   `benign_smuggle.db`.
 - `hotd0g-write-db.patch` : en-têtes `a/poc/hotd0g/...` `b/poc/hotd0g/...`,
   s'applique proprement sur la copie amont (vérifié avec `patch -p1 --dry-run`).
-- **Non compilé** : pas de macOS/Xcode/xtool dans la VM. Si Swift ou clang
-  signale une erreur lors du build, transmettre le message.
+- **Compilé le 22/12/2026** sur runner GitHub Actions `xcode-27` (Xcode 27, SDK iOS 27)
+  via `.github/workflows/build-hotd0g-ipas.yml` : `hotd0g-smuggle-unsigned.ipa`
+  (sha256 `7c518e2b2cb71c1071c5a55fc4833873c715c818f5faacf17080c82087c5f78f`, 79 840 o) et
+  `hotd0g-original-unsigned.ipa` (sha256 `8edd369a91cace77392280bae1e5d93dc98fed52451d0a46274833a3cb4d052f`,
+  75 156 o). Binaires Mach-O arm64, bundle `com.example.hotd0g`, minimum iOS 17.0 ;
+  le binaire patché contient les libellés des boutons et `benign_smuggle.db`.
+  **Non signées** (aucun certificat ici) et **pas encore installées ni testées sur l'iPhone**.
 
 ## Licence
 
