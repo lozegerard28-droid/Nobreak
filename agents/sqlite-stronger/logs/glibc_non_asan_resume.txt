@@ -1,0 +1,8 @@
+Resultats non-ASan (glibc 2.39, binaire sim 3.54.0, VACUUM INTO) :
+issue1: rc=134 abort — malloc(): invalid size (unsorted)
+issue2: rc=134 abort — free(): invalid pointer
+issue3: rc=134 abort — corrupted double-linked list
+issue4: rc=0 — VACUUM reussi (3 ecritures hors bornes ASan, silencieux sous glibc)
+issue5: rc=134 abort — munmap_chunk(): invalid pointer
+issue6: rc=134 abort — double free or corruption (!prev)
+cve-2026-154740: rc=134 abort — free(): invalid next size (normal)

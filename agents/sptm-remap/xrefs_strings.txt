@@ -1,0 +1,14 @@
+== lab/13pro/27.2.1-24B156/sptm.macho
+  no xref found
+== lab/13pro/27.3-24C69/sptm.macho
+  string sptm_remap_region_rnx 0xfffffff0270069d0 file 0x29d0
+  string sptm_prepare_region_for_remapping 0xfffffff027006d63 file 0x2d63
+  string SPTM_FUNCTIONID_REMAP_REGION_RNX 0xfffffff027015ed0 file 0x11ed0
+  XREF pc=0xfffffff0270b29b0 text_off=0x1a9b0 ADRP+ADD insn#27244->#27245 target=sptm_prepare_region_for_remapping reg=x9
+  XREF pc=0xfffffff0270b2aa0 text_off=0x1aaa0 ADRP+ADD insn#27304->#27305 target=sptm_remap_region_rnx reg=x9
+== lab/13pro/27.4b1-24D5036h/sptm.macho
+  string sptm_remap_region_rnx 0xfffffff0270069d0 file 0x29d0
+  string sptm_prepare_region_for_remapping 0xfffffff027006d63 file 0x2d63
+  string SPTM_FUNCTIONID_REMAP_REGION_RNX 0xfffffff027015ed0 file 0x11ed0
+  XREF pc=0xfffffff0270b29b0 text_off=0x1a9b0 ADRP+ADD insn#27244->#27245 target=sptm_prepare_region_for_remapping reg=x9
+  XREF pc=0xfffffff0270b2aa0 text_off=0x1aaa0 ADRP+ADD insn#27304->#27305 target=sptm_remap_region_rnx reg=x9

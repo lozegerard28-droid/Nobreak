@@ -1,0 +1,968 @@
+{
+ "27.2.1-24B156": [
+  {
+   "idx": 0,
+   "name": "SPTM_FUNCTIONID_LOCKDOWN",
+   "handler_off": 711944
+  },
+  {
+   "idx": 1,
+   "name": "SPTM_FUNCTIONID_RETYPE",
+   "handler_off": 941260
+  },
+  {
+   "idx": 2,
+   "name": "SPTM_FUNCTIONID_MAP_PAGE",
+   "handler_off": 944520
+  },
+  {
+   "idx": 3,
+   "name": "SPTM_FUNCTIONID_MAP_TABLE",
+   "handler_off": 950236
+  },
+  {
+   "idx": 4,
+   "name": "SPTM_FUNCTIONID_UNMAP_TABLE",
+   "handler_off": 953300
+  },
+  {
+   "idx": 5,
+   "name": "SPTM_FUNCTIONID_UPDATE_REGION",
+   "handler_off": 963632
+  },
+  {
+   "idx": 6,
+   "name": "SPTM_FUNCTIONID_UPDATE_DISJOINT",
+   "handler_off": 965680
+  },
+  {
+   "idx": 7,
+   "name": "SPTM_FUNCTIONID_UNMAP_REGION",
+   "handler_off": 962056
+  },
+  {
+   "idx": 8,
+   "name": "SPTM_FUNCTIONID_UNMAP_DISJOINT",
+   "handler_off": 965836
+  },
+  {
+   "idx": 9,
+   "name": "SPTM_FUNCTIONID_CONFIGURE_SHAREDREGION",
+   "handler_off": 967216
+  },
+  {
+   "idx": 10,
+   "name": "SPTM_FUNCTIONID_NEST_REGION",
+   "handler_off": 969012
+  },
+  {
+   "idx": 11,
+   "name": "SPTM_FUNCTIONID_UNNEST_REGION",
+   "handler_off": 971436
+  },
+  {
+   "idx": 12,
+   "name": "SPTM_FUNCTIONID_CONFIGURE_ROOT",
+   "handler_off": 973304
+  },
+  {
+   "idx": 13,
+   "name": "SPTM_FUNCTIONID_SWITCH_ROOT",
+   "handler_off": 973828
+  },
+  {
+   "idx": 14,
+   "name": "SPTM_FUNCTIONID_REGISTER_CPU",
+   "handler_off": 713020
+  },
+  {
+   "idx": 15,
+   "name": "SPTM_FUNCTIONID_FIXUPS_COMPLETE",
+   "handler_off": 726700
+  },
+  {
+   "idx": 16,
+   "name": "SPTM_FUNCTIONID_SIGN_USER_POINTER",
+   "handler_off": 979660
+  },
+  {
+   "idx": 17,
+   "name": "SPTM_FUNCTIONID_AUTH_USER_POINTER",
+   "handler_off": 980568
+  },
+  {
+   "idx": 18,
+   "name": "SPTM_FUNCTIONID_REGISTER_EXC_RETURN",
+   "handler_off": 911708
+  },
+  {
+   "idx": 19,
+   "name": "SPTM_FUNCTIONID_CPU_ID",
+   "handler_off": 715132
+  },
+  {
+   "idx": 20,
+   "name": "SPTM_FUNCTIONID_SLIDE_REGION",
+   "handler_off": 714048
+  },
+  {
+   "idx": 21,
+   "name": "SPTM_FUNCTIONID_UPDATE_DISJOINT_MULTIPAGE",
+   "handler_off": 965888
+  },
+  {
+   "idx": 22,
+   "name": "",
+   "handler_off": 0
+  },
+  {
+   "idx": 23,
+   "name": "",
+   "handler_off": 0
+  },
+  {
+   "idx": 24,
+   "name": "SPTM_FUNCTIONID_GUEST_VA_TO_IPA",
+   "handler_off": 981816
+  },
+  {
+   "idx": 25,
+   "name": "SPTM_FUNCTIONID_GUEST_STAGE1_TLBOP",
+   "handler_off": 975836
+  },
+  {
+   "idx": 26,
+   "name": "SPTM_FUNCTIONID_GUEST_STAGE2_TLBOP",
+   "handler_off": 979044
+  },
+  {
+   "idx": 27,
+   "name": "SPTM_FUNCTIONID_GUEST_DISPATCH",
+   "handler_off": 980888
+  },
+  {
+   "idx": 28,
+   "name": "SPTM_FUNCTIONID_GUEST_EXIT",
+   "handler_off": 977656
+  },
+  {
+   "idx": 29,
+   "name": "",
+   "handler_off": 0
+  },
+  {
+   "idx": 30,
+   "name": "SPTM_FUNCTIONID_HIB_BEGIN",
+   "handler_off": 744552
+  },
+  {
+   "idx": 31,
+   "name": "SPTM_FUNCTIONID_HIB_VERIFY_HASH_NON_WIRED",
+   "handler_off": 752224
+  },
+  {
+   "idx": 32,
+   "name": "SPTM_FUNCTIONID_HIB_FINALIZE_NON_WIRED",
+   "handler_off": 752620
+  },
+  {
+   "idx": 33,
+   "name": "SPTM_FUNCTIONID_IOFILTER_PROTECTED_WRITE",
+   "handler_off": 841568
+  },
+  {
+   "idx": 34,
+   "name": "",
+   "handler_off": 0
+  },
+  {
+   "idx": 35,
+   "name": "",
+   "handler_off": 0
+  },
+  {
+   "idx": 36,
+   "name": "",
+   "handler_off": 0
+  },
+  {
+   "idx": 37,
+   "name": "",
+   "handler_off": 0
+  },
+  {
+   "idx": 38,
+   "name": "",
+   "handler_off": 0
+  },
+  {
+   "idx": 39,
+   "name": "SPTM_FUNCTIONID_SET_SHARED_REGION",
+   "handler_off": 967796
+  },
+  {
+   "idx": 40,
+   "name": "SPTM_FUNCTIONID_BATCH_SIGN_USER_POINTER",
+   "handler_off": 979940
+  },
+  {
+   "idx": 41,
+   "name": "SPTM_FUNCTIONID_SURT_ALLOC",
+   "handler_off": 956500
+  },
+  {
+   "idx": 42,
+   "name": "SPTM_FUNCTIONID_SURT_FREE",
+   "handler_off": 958200
+  },
+  {
+   "idx": 43,
+   "name": "SPTM_FUNCTIONID_CONDEMN_LEAF_TABLE",
+   "handler_off": 955148
+  },
+  {
+   "idx": 44,
+   "name": "SPTM_FUNCTIONID_UNCONDEMN_LEAF_TABLE",
+   "handler_off": 956488
+  },
+  {
+   "idx": 45,
+   "name": "SPTM_FUNCTIONID_SPTM_SERIAL_PUTC",
+   "handler_off": 753220
+  },
+  {
+   "idx": 46,
+   "name": "SPTM_FUNCTIONID_SPTM_SERIAL_DISABLE",
+   "handler_off": 753612
+  },
+  {
+   "idx": 47,
+   "name": "",
+   "handler_off": 0
+  },
+  {
+   "idx": 48,
+   "name": "",
+   "handler_off": 0
+  },
+  {
+   "idx": 49,
+   "name": "",
+   "handler_off": 0
+  },
+  {
+   "idx": 50,
+   "name": "SPTM_FUNCTIONID_OUTPUT_AREA",
+   "handler_off": 715376
+  },
+  {
+   "idx": 51,
+   "name": "",
+   "handler_off": 0
+  },
+  {
+   "idx": 52,
+   "name": "",
+   "handler_off": 0
+  },
+  {
+   "idx": 53,
+   "name": "",
+   "handler_off": 0
+  },
+  {
+   "idx": 54,
+   "name": "",
+   "handler_off": 0
+  },
+  {
+   "idx": 55,
+   "name": "",
+   "handler_off": 0
+  },
+  {
+   "idx": 56,
+   "name": "",
+   "handler_off": 0
+  },
+  {
+   "idx": 57,
+   "name": "",
+   "handler_off": 0
+  },
+  {
+   "idx": 58,
+   "name": "",
+   "handler_off": 0
+  },
+  {
+   "idx": 59,
+   "name": "",
+   "handler_off": 0
+  },
+  {
+   "idx": 60,
+   "name": "",
+   "handler_off": 0
+  },
+  {
+   "idx": 61,
+   "name": "",
+   "handler_off": 0
+  },
+  {
+   "idx": 62,
+   "name": "",
+   "handler_off": 0
+  },
+  {
+   "idx": 63,
+   "name": "",
+   "handler_off": 0
+  }
+ ],
+ "27.3-24C69": [
+  {
+   "idx": 0,
+   "name": "SPTM_FUNCTIONID_LOCKDOWN",
+   "handler_off": 711944
+  },
+  {
+   "idx": 1,
+   "name": "SPTM_FUNCTIONID_RETYPE",
+   "handler_off": 942332
+  },
+  {
+   "idx": 2,
+   "name": "SPTM_FUNCTIONID_MAP_PAGE",
+   "handler_off": 945592
+  },
+  {
+   "idx": 3,
+   "name": "SPTM_FUNCTIONID_MAP_TABLE",
+   "handler_off": 951308
+  },
+  {
+   "idx": 4,
+   "name": "SPTM_FUNCTIONID_UNMAP_TABLE",
+   "handler_off": 954372
+  },
+  {
+   "idx": 5,
+   "name": "SPTM_FUNCTIONID_UPDATE_REGION",
+   "handler_off": 964724
+  },
+  {
+   "idx": 6,
+   "name": "SPTM_FUNCTIONID_UPDATE_DISJOINT",
+   "handler_off": 966772
+  },
+  {
+   "idx": 7,
+   "name": "SPTM_FUNCTIONID_UNMAP_REGION",
+   "handler_off": 963148
+  },
+  {
+   "idx": 8,
+   "name": "SPTM_FUNCTIONID_UNMAP_DISJOINT",
+   "handler_off": 966928
+  },
+  {
+   "idx": 9,
+   "name": "SPTM_FUNCTIONID_CONFIGURE_SHAREDREGION",
+   "handler_off": 968308
+  },
+  {
+   "idx": 10,
+   "name": "SPTM_FUNCTIONID_NEST_REGION",
+   "handler_off": 970104
+  },
+  {
+   "idx": 11,
+   "name": "SPTM_FUNCTIONID_UNNEST_REGION",
+   "handler_off": 972528
+  },
+  {
+   "idx": 12,
+   "name": "SPTM_FUNCTIONID_CONFIGURE_ROOT",
+   "handler_off": 974396
+  },
+  {
+   "idx": 13,
+   "name": "SPTM_FUNCTIONID_SWITCH_ROOT",
+   "handler_off": 974920
+  },
+  {
+   "idx": 14,
+   "name": "SPTM_FUNCTIONID_REGISTER_CPU",
+   "handler_off": 713020
+  },
+  {
+   "idx": 15,
+   "name": "SPTM_FUNCTIONID_FIXUPS_COMPLETE",
+   "handler_off": 727056
+  },
+  {
+   "idx": 16,
+   "name": "SPTM_FUNCTIONID_SIGN_USER_POINTER",
+   "handler_off": 980752
+  },
+  {
+   "idx": 17,
+   "name": "SPTM_FUNCTIONID_AUTH_USER_POINTER",
+   "handler_off": 981660
+  },
+  {
+   "idx": 18,
+   "name": "SPTM_FUNCTIONID_REGISTER_EXC_RETURN",
+   "handler_off": 912776
+  },
+  {
+   "idx": 19,
+   "name": "SPTM_FUNCTIONID_CPU_ID",
+   "handler_off": 715452
+  },
+  {
+   "idx": 20,
+   "name": "SPTM_FUNCTIONID_SLIDE_REGION",
+   "handler_off": 714048
+  },
+  {
+   "idx": 21,
+   "name": "SPTM_FUNCTIONID_UPDATE_DISJOINT_MULTIPAGE",
+   "handler_off": 966980
+  },
+  {
+   "idx": 22,
+   "name": "",
+   "handler_off": 0
+  },
+  {
+   "idx": 23,
+   "name": "",
+   "handler_off": 0
+  },
+  {
+   "idx": 24,
+   "name": "SPTM_FUNCTIONID_GUEST_VA_TO_IPA",
+   "handler_off": 982908
+  },
+  {
+   "idx": 25,
+   "name": "SPTM_FUNCTIONID_GUEST_STAGE1_TLBOP",
+   "handler_off": 976928
+  },
+  {
+   "idx": 26,
+   "name": "SPTM_FUNCTIONID_GUEST_STAGE2_TLBOP",
+   "handler_off": 980136
+  },
+  {
+   "idx": 27,
+   "name": "SPTM_FUNCTIONID_GUEST_DISPATCH",
+   "handler_off": 981980
+  },
+  {
+   "idx": 28,
+   "name": "SPTM_FUNCTIONID_GUEST_EXIT",
+   "handler_off": 978748
+  },
+  {
+   "idx": 29,
+   "name": "",
+   "handler_off": 0
+  },
+  {
+   "idx": 30,
+   "name": "SPTM_FUNCTIONID_HIB_BEGIN",
+   "handler_off": 744908
+  },
+  {
+   "idx": 31,
+   "name": "SPTM_FUNCTIONID_HIB_VERIFY_HASH_NON_WIRED",
+   "handler_off": 752580
+  },
+  {
+   "idx": 32,
+   "name": "SPTM_FUNCTIONID_HIB_FINALIZE_NON_WIRED",
+   "handler_off": 752976
+  },
+  {
+   "idx": 33,
+   "name": "SPTM_FUNCTIONID_IOFILTER_PROTECTED_WRITE",
+   "handler_off": 841988
+  },
+  {
+   "idx": 34,
+   "name": "",
+   "handler_off": 0
+  },
+  {
+   "idx": 35,
+   "name": "",
+   "handler_off": 0
+  },
+  {
+   "idx": 36,
+   "name": "",
+   "handler_off": 0
+  },
+  {
+   "idx": 37,
+   "name": "",
+   "handler_off": 0
+  },
+  {
+   "idx": 38,
+   "name": "",
+   "handler_off": 0
+  },
+  {
+   "idx": 39,
+   "name": "SPTM_FUNCTIONID_SET_SHARED_REGION",
+   "handler_off": 968888
+  },
+  {
+   "idx": 40,
+   "name": "SPTM_FUNCTIONID_BATCH_SIGN_USER_POINTER",
+   "handler_off": 981032
+  },
+  {
+   "idx": 41,
+   "name": "SPTM_FUNCTIONID_SURT_ALLOC",
+   "handler_off": 957572
+  },
+  {
+   "idx": 42,
+   "name": "SPTM_FUNCTIONID_SURT_FREE",
+   "handler_off": 959292
+  },
+  {
+   "idx": 43,
+   "name": "SPTM_FUNCTIONID_CONDEMN_LEAF_TABLE",
+   "handler_off": 956220
+  },
+  {
+   "idx": 44,
+   "name": "SPTM_FUNCTIONID_UNCONDEMN_LEAF_TABLE",
+   "handler_off": 957560
+  },
+  {
+   "idx": 45,
+   "name": "SPTM_FUNCTIONID_SPTM_SERIAL_PUTC",
+   "handler_off": 753576
+  },
+  {
+   "idx": 46,
+   "name": "SPTM_FUNCTIONID_SPTM_SERIAL_DISABLE",
+   "handler_off": 753968
+  },
+  {
+   "idx": 47,
+   "name": "",
+   "handler_off": 0
+  },
+  {
+   "idx": 48,
+   "name": "",
+   "handler_off": 0
+  },
+  {
+   "idx": 49,
+   "name": "",
+   "handler_off": 0
+  },
+  {
+   "idx": 50,
+   "name": "SPTM_FUNCTIONID_OUTPUT_AREA",
+   "handler_off": 715696
+  },
+  {
+   "idx": 51,
+   "name": "SPTM_FUNCTIONID_REMAP_REGION_RNX",
+   "handler_off": 715244
+  },
+  {
+   "idx": 52,
+   "name": "",
+   "handler_off": 0
+  },
+  {
+   "idx": 53,
+   "name": "",
+   "handler_off": 0
+  },
+  {
+   "idx": 54,
+   "name": "",
+   "handler_off": 0
+  },
+  {
+   "idx": 55,
+   "name": "",
+   "handler_off": 0
+  },
+  {
+   "idx": 56,
+   "name": "",
+   "handler_off": 0
+  },
+  {
+   "idx": 57,
+   "name": "",
+   "handler_off": 0
+  },
+  {
+   "idx": 58,
+   "name": "",
+   "handler_off": 0
+  },
+  {
+   "idx": 59,
+   "name": "",
+   "handler_off": 0
+  },
+  {
+   "idx": 60,
+   "name": "",
+   "handler_off": 0
+  },
+  {
+   "idx": 61,
+   "name": "",
+   "handler_off": 0
+  },
+  {
+   "idx": 62,
+   "name": "",
+   "handler_off": 0
+  },
+  {
+   "idx": 63,
+   "name": "",
+   "handler_off": 0
+  }
+ ],
+ "27.4b1-24D5036h": [
+  {
+   "idx": 0,
+   "name": "SPTM_FUNCTIONID_LOCKDOWN",
+   "handler_off": 711944
+  },
+  {
+   "idx": 1,
+   "name": "SPTM_FUNCTIONID_RETYPE",
+   "handler_off": 942392
+  },
+  {
+   "idx": 2,
+   "name": "SPTM_FUNCTIONID_MAP_PAGE",
+   "handler_off": 945652
+  },
+  {
+   "idx": 3,
+   "name": "SPTM_FUNCTIONID_MAP_TABLE",
+   "handler_off": 951368
+  },
+  {
+   "idx": 4,
+   "name": "SPTM_FUNCTIONID_UNMAP_TABLE",
+   "handler_off": 954420
+  },
+  {
+   "idx": 5,
+   "name": "SPTM_FUNCTIONID_UPDATE_REGION",
+   "handler_off": 964772
+  },
+  {
+   "idx": 6,
+   "name": "SPTM_FUNCTIONID_UPDATE_DISJOINT",
+   "handler_off": 966820
+  },
+  {
+   "idx": 7,
+   "name": "SPTM_FUNCTIONID_UNMAP_REGION",
+   "handler_off": 963196
+  },
+  {
+   "idx": 8,
+   "name": "SPTM_FUNCTIONID_UNMAP_DISJOINT",
+   "handler_off": 966976
+  },
+  {
+   "idx": 9,
+   "name": "SPTM_FUNCTIONID_CONFIGURE_SHAREDREGION",
+   "handler_off": 968356
+  },
+  {
+   "idx": 10,
+   "name": "SPTM_FUNCTIONID_NEST_REGION",
+   "handler_off": 970152
+  },
+  {
+   "idx": 11,
+   "name": "SPTM_FUNCTIONID_UNNEST_REGION",
+   "handler_off": 972576
+  },
+  {
+   "idx": 12,
+   "name": "SPTM_FUNCTIONID_CONFIGURE_ROOT",
+   "handler_off": 974444
+  },
+  {
+   "idx": 13,
+   "name": "SPTM_FUNCTIONID_SWITCH_ROOT",
+   "handler_off": 974968
+  },
+  {
+   "idx": 14,
+   "name": "SPTM_FUNCTIONID_REGISTER_CPU",
+   "handler_off": 713020
+  },
+  {
+   "idx": 15,
+   "name": "SPTM_FUNCTIONID_FIXUPS_COMPLETE",
+   "handler_off": 727056
+  },
+  {
+   "idx": 16,
+   "name": "SPTM_FUNCTIONID_SIGN_USER_POINTER",
+   "handler_off": 980800
+  },
+  {
+   "idx": 17,
+   "name": "SPTM_FUNCTIONID_AUTH_USER_POINTER",
+   "handler_off": 981708
+  },
+  {
+   "idx": 18,
+   "name": "SPTM_FUNCTIONID_REGISTER_EXC_RETURN",
+   "handler_off": 912836
+  },
+  {
+   "idx": 19,
+   "name": "SPTM_FUNCTIONID_CPU_ID",
+   "handler_off": 715452
+  },
+  {
+   "idx": 20,
+   "name": "SPTM_FUNCTIONID_SLIDE_REGION",
+   "handler_off": 714048
+  },
+  {
+   "idx": 21,
+   "name": "SPTM_FUNCTIONID_UPDATE_DISJOINT_MULTIPAGE",
+   "handler_off": 967028
+  },
+  {
+   "idx": 22,
+   "name": "",
+   "handler_off": 0
+  },
+  {
+   "idx": 23,
+   "name": "",
+   "handler_off": 0
+  },
+  {
+   "idx": 24,
+   "name": "SPTM_FUNCTIONID_GUEST_VA_TO_IPA",
+   "handler_off": 982956
+  },
+  {
+   "idx": 25,
+   "name": "SPTM_FUNCTIONID_GUEST_STAGE1_TLBOP",
+   "handler_off": 976976
+  },
+  {
+   "idx": 26,
+   "name": "SPTM_FUNCTIONID_GUEST_STAGE2_TLBOP",
+   "handler_off": 980184
+  },
+  {
+   "idx": 27,
+   "name": "SPTM_FUNCTIONID_GUEST_DISPATCH",
+   "handler_off": 982028
+  },
+  {
+   "idx": 28,
+   "name": "SPTM_FUNCTIONID_GUEST_EXIT",
+   "handler_off": 978796
+  },
+  {
+   "idx": 29,
+   "name": "",
+   "handler_off": 0
+  },
+  {
+   "idx": 30,
+   "name": "SPTM_FUNCTIONID_HIB_BEGIN",
+   "handler_off": 744908
+  },
+  {
+   "idx": 31,
+   "name": "SPTM_FUNCTIONID_HIB_VERIFY_HASH_NON_WIRED",
+   "handler_off": 752580
+  },
+  {
+   "idx": 32,
+   "name": "SPTM_FUNCTIONID_HIB_FINALIZE_NON_WIRED",
+   "handler_off": 752976
+  },
+  {
+   "idx": 33,
+   "name": "SPTM_FUNCTIONID_IOFILTER_PROTECTED_WRITE",
+   "handler_off": 841988
+  },
+  {
+   "idx": 34,
+   "name": "",
+   "handler_off": 0
+  },
+  {
+   "idx": 35,
+   "name": "",
+   "handler_off": 0
+  },
+  {
+   "idx": 36,
+   "name": "",
+   "handler_off": 0
+  },
+  {
+   "idx": 37,
+   "name": "",
+   "handler_off": 0
+  },
+  {
+   "idx": 38,
+   "name": "",
+   "handler_off": 0
+  },
+  {
+   "idx": 39,
+   "name": "SPTM_FUNCTIONID_SET_SHARED_REGION",
+   "handler_off": 968936
+  },
+  {
+   "idx": 40,
+   "name": "SPTM_FUNCTIONID_BATCH_SIGN_USER_POINTER",
+   "handler_off": 981080
+  },
+  {
+   "idx": 41,
+   "name": "SPTM_FUNCTIONID_SURT_ALLOC",
+   "handler_off": 957620
+  },
+  {
+   "idx": 42,
+   "name": "SPTM_FUNCTIONID_SURT_FREE",
+   "handler_off": 959340
+  },
+  {
+   "idx": 43,
+   "name": "SPTM_FUNCTIONID_CONDEMN_LEAF_TABLE",
+   "handler_off": 956268
+  },
+  {
+   "idx": 44,
+   "name": "SPTM_FUNCTIONID_UNCONDEMN_LEAF_TABLE",
+   "handler_off": 957608
+  },
+  {
+   "idx": 45,
+   "name": "SPTM_FUNCTIONID_SPTM_SERIAL_PUTC",
+   "handler_off": 753576
+  },
+  {
+   "idx": 46,
+   "name": "SPTM_FUNCTIONID_SPTM_SERIAL_DISABLE",
+   "handler_off": 753968
+  },
+  {
+   "idx": 47,
+   "name": "",
+   "handler_off": 0
+  },
+  {
+   "idx": 48,
+   "name": "",
+   "handler_off": 0
+  },
+  {
+   "idx": 49,
+   "name": "",
+   "handler_off": 0
+  },
+  {
+   "idx": 50,
+   "name": "SPTM_FUNCTIONID_OUTPUT_AREA",
+   "handler_off": 715696
+  },
+  {
+   "idx": 51,
+   "name": "SPTM_FUNCTIONID_REMAP_REGION_RNX",
+   "handler_off": 715244
+  },
+  {
+   "idx": 52,
+   "name": "",
+   "handler_off": 0
+  },
+  {
+   "idx": 53,
+   "name": "",
+   "handler_off": 0
+  },
+  {
+   "idx": 54,
+   "name": "",
+   "handler_off": 0
+  },
+  {
+   "idx": 55,
+   "name": "",
+   "handler_off": 0
+  },
+  {
+   "idx": 56,
+   "name": "",
+   "handler_off": 0
+  },
+  {
+   "idx": 57,
+   "name": "",
+   "handler_off": 0
+  },
+  {
+   "idx": 58,
+   "name": "",
+   "handler_off": 0
+  },
+  {
+   "idx": 59,
+   "name": "",
+   "handler_off": 0
+  },
+  {
+   "idx": 60,
+   "name": "",
+   "handler_off": 0
+  },
+  {
+   "idx": 61,
+   "name": "",
+   "handler_off": 0
+  },
+  {
+   "idx": 62,
+   "name": "",
+   "handler_off": 0
+  },
+  {
+   "idx": 63,
+   "name": "",
+   "handler_off": 0
+  }
+ ]
+}

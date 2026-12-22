@@ -1,0 +1,14 @@
+entry	funcs_old	funcs_new	unchanged_loose	strict_only_hidden	logic_modified	new	removed
+com.apple.driver.AppleMobileFileIntegrity	921	923	909	527	3	2	0
+com.apple.driver.ApplePearlSEPDriver	755	756	594	394	4	1	0
+com.apple.driver.AppleSEPManager	2550	2551	2485	1843	10	6	5
+com.apple.driver.AppleUSBDeviceNCM	222	224	215	138	2	6	4
+com.apple.driver.RTBuddy	2457	2460	2455	1617	2	3	0
+com.apple.filesystems.apfs	2402	2403	2375	1601	6	1	0
+com.apple.iokit.IOAccessoryManager	5019	4958	4851	3225	45	17	78
+com.apple.iokit.IOHIDFamily	2809	2811	2777	1788	26	8	6
+com.apple.iokit.IONVMeFamily	3556	3560	3539	2096	13	5	1
+com.apple.iokit.IOSCSIBlockCommandsDevice	303	306	298	104	3	5	2
+com.apple.kernel	20965	21174	20215	13045	108	210	1
+com.apple.kext.CoreTrust	139	139	123	83	16	0	0
+com.apple.security.sandbox	661	661	658	465	0	0	0

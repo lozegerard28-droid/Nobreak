@@ -1,0 +1,175 @@
+   • Loaded 1 symbols from cache file: lab/13pro/27.3-24C69/sptm.macho.a2s
+
+sub_fffffff0270b2788:
+0xfffffff0270b2788:  7f 23 03 d5   pacibsp
+0xfffffff0270b278c:  ff 43 01 d1   sub	sp, sp, #0x50
+0xfffffff0270b2790:  fd 7b 04 a9   stp	fp, lr, [sp, #0x40]
+0xfffffff0270b2794:  fd 03 01 91   add	fp, sp, #0x40
+0xfffffff0270b2798:  a8 02 00 90   adrp	x8, 0xfffffff027106000
+0xfffffff0270b279c:  08 01 01 91   add	x8, x8, #0x40 ; data_fffffff027106040 (__DATA.__common)
+0xfffffff0270b27a0:  09 c1 bf f8   ldapr	x9, [x8]
+0xfffffff0270b27a4:  a9 06 88 37   tbnz	w9, #0x11, loc_fffffff0270b2878 ; ⤵ 0xd4
+0xfffffff0270b27a8:  a2 07 00 34   cbz	w2, loc_fffffff0270b289c ; ⤵ 0xf4
+0xfffffff0270b27ac:  e8 fe ff d0   adrp	x8, 0xfffffff027090000
+0xfffffff0270b27b0:  0a fd 47 f9   ldr	x10, [x8, #0xff8]
+0xfffffff0270b27b4:  68 02 00 f0   adrp	x8, 0xfffffff027101000
+0xfffffff0270b27b8:  0b 59 47 f9   ldr	x11, [x8, #0xeb0] ; data_fffffff027101eb0 (__DATA.__bss)
+0xfffffff0270b27bc:  e8 03 02 2a   mov	w8, w2
+0xfffffff0270b27c0:  3f 00 0a eb   cmp	x1, x10
+0xfffffff0270b27c4:  22 20 4b fa   ccmp	x1, x11, #0x2, cs
+0xfffffff0270b27c8:  a2 07 00 54   b.hs	loc_fffffff0270b28bc ; ⤵ 0xf4
+0xfffffff0270b27cc:  29 38 08 ab   adds	x9, x1, x8, lsl #0xe
+0xfffffff0270b27d0:  62 08 00 54   b.hs	loc_fffffff0270b28dc ; ⤵ 0x10c
+0xfffffff0270b27d4:  2c 05 00 d1   sub	x12, x9, #0x1
+0xfffffff0270b27d8:  9f 01 0a eb   cmp	x12, x10
+0xfffffff0270b27dc:  82 21 4b fa   ccmp	x12, x11, #0x2, cs
+0xfffffff0270b27e0:  e2 08 00 54   b.hs	loc_fffffff0270b28fc ; ⤵ 0x11c
+0xfffffff0270b27e4:  4a 00 41 51   sub	w10, w2, #0x40, lsl #0xc
+0xfffffff0270b27e8:  5f 01 41 31   cmn	w10, #0x40, lsl #0xc
+0xfffffff0270b27ec:  a9 0a 00 54   b.ls	loc_fffffff0270b2940 ; ⤵ 0x154
+0xfffffff0270b27f0:  3f 34 40 f2   tst	x1, #0x3fff
+0xfffffff0270b27f4:  a1 0c 00 54   b.ne	loc_fffffff0270b2988 ; ⤵ 0x194
+0xfffffff0270b27f8:  6a 02 00 f0   adrp	x10, 0xfffffff027101000
+0xfffffff0270b27fc:  4a 21 42 b9   ldr	w10, [x10, #0x220] ; data_fffffff027101220 (__DATA.__bss)
+0xfffffff0270b2800:  6a 0e 00 34   cbz	w10, loc_fffffff0270b29cc ; ⤵ 0x1cc
+0xfffffff0270b2804:  0c 00 80 d2   mov	x12, #0
+0xfffffff0270b2808:  0b 00 80 d2   mov	x11, #0
+0xfffffff0270b280c:  6d 02 00 f0   adrp	x13, 0xfffffff027101000
+0xfffffff0270b2810:  ad a1 08 91   add	x13, x13, #0x228 ; data_fffffff027101228 (__DATA.__bss)
+0xfffffff0270b2814:  04 00 00 14   b	loc_fffffff0270b2824 ; ⤵ 0x10
+0xfffffff0270b2818:  ; loc_fffffff0270b2818
+0xfffffff0270b2818:  8c 05 00 91   add	x12, x12, #0x1
+0xfffffff0270b281c:  4a 05 00 f1   subs	x10, x10, #0x1
+0xfffffff0270b2820:  e0 01 00 54   b.eq	loc_fffffff0270b285c ; ⤵ 0x3c
+0xfffffff0270b2824:  ; loc_fffffff0270b2824
+0xfffffff0270b2824:  8f 09 0c 8b   add	x15, x12, x12, lsl #0x2
+0xfffffff0270b2828:  ae 0d 0f 8b   add	x14, x13, x15, lsl #0x3
+0xfffffff0270b282c:  b0 01 0e ca   eor	x16, x13, x14
+0xfffffff0270b2830:  1f 26 4a f2   tst	x16, #0xffc0000000000000
+0xfffffff0270b2834:  40 00 00 54   b.eq	loc_fffffff0270b283c ; ⤵ 0x8
+0xfffffff0270b2838:  4e 14 f9 f2   movk	x14, #0xc8a2, lsl #0x30
+0xfffffff0270b283c:  ; loc_fffffff0270b283c
+0xfffffff0270b283c:  cf 0d 40 f9   ldr	x15, [x14, #0x18]
+0xfffffff0270b2840:  3f 00 0f eb   cmp	x1, x15
+0xfffffff0270b2844:  a3 fe ff 54   b.lo	loc_fffffff0270b2818 ; ⤴ -0x2c
+0xfffffff0270b2848:  d0 21 40 b9   ldr	w16, [x14, #0x20]
+0xfffffff0270b284c:  ef 39 10 8b   add	x15, x15, x16, lsl #0xe
+0xfffffff0270b2850:  3f 01 0f eb   cmp	x9, x15
+0xfffffff0270b2854:  6b 81 8e 9a   csel	x11, x11, x14, hi
+0xfffffff0270b2858:  f0 ff ff 17   b	loc_fffffff0270b2818 ; ⤴ -0x40
+0xfffffff0270b285c:  ; loc_fffffff0270b285c
+0xfffffff0270b285c:  8b 0b 00 b4   cbz	x11, loc_fffffff0270b29cc ; ⤵ 0x170
+0xfffffff0270b2860:  01 24 00 a9   stp	x1, x9, [x0]
+0xfffffff0270b2864:  0b 08 00 f9   str	x11, [x0, #0x10]
+0xfffffff0270b2868:  02 7c 03 29   stp	w2, wzr, [x0, #0x18]
+0xfffffff0270b286c:  fd 7b 44 a9   ldp	fp, lr, [sp, #0x40]
+0xfffffff0270b2870:  ff 43 01 91   add	sp, sp, #0x50
+0xfffffff0270b2874:  ff 0f 5f d6   retab
+0xfffffff0270b2878:  ; loc_fffffff0270b2878
+0xfffffff0270b2878:  0a fd df c8   ldar	x10, [x8]
+0xfffffff0270b287c:  e8 fa ff f0   adrp	x8, 0xfffffff027011000
+0xfffffff0270b2880:  08 f9 27 91   add	x8, x8, #0x9fe ; "bootstrap_stage_enforce_before"
+0xfffffff0270b2884:  49 00 a0 52   mov	w9, #0x20000
+0xfffffff0270b2888:  e9 ab 00 a9   stp	x9, x10, [sp, #0x8]
+0xfffffff0270b288c:  e8 03 00 f9   str	x8, [sp]
+0xfffffff0270b2890:  e0 fa ff f0   adrp	x0, 0xfffffff027011000
+0xfffffff0270b2894:  00 f0 26 91   add	x0, x0, #0x9bc ; "%s: Unexpected bootstrap stages reached. Expected: %p, Actual: %p"
+0xfffffff0270b2898:  98 08 01 94   bl	0xfffffff0270f4af8
+0xfffffff0270b289c:  ; loc_fffffff0270b289c
+0xfffffff0270b289c:  28 fb ff f0   adrp	x8, 0xfffffff027019000
+0xfffffff0270b28a0:  08 49 0d 91   add	x8, x8, #0x352 ; "page_count"
+0xfffffff0270b28a4:  e8 ff 02 a9   stp	x8, xzr, [sp, #0x28]
+0xfffffff0270b28a8:  e1 13 00 f9   str	x1, [sp, #0x20]
+0xfffffff0270b28ac:  a8 fa ff 90   adrp	x8, 0xfffffff027006000
+0xfffffff0270b28b0:  08 cd 36 91   add	x8, x8, #0xdb3 ; "base_addr"
+0xfffffff0270b28b4:  a9 bd 80 52   mov	w9, #0x5ed
+0xfffffff0270b28b8:  18 00 00 14   b	loc_fffffff0270b2918 ; ⤵ 0x60
+0xfffffff0270b28bc:  ; loc_fffffff0270b28bc
+0xfffffff0270b28bc:  29 fb ff f0   adrp	x9, 0xfffffff027019000
+0xfffffff0270b28c0:  29 49 0d 91   add	x9, x9, #0x352 ; "page_count"
+0xfffffff0270b28c4:  e9 a3 02 a9   stp	x9, x8, [sp, #0x28]
+0xfffffff0270b28c8:  e1 13 00 f9   str	x1, [sp, #0x20]
+0xfffffff0270b28cc:  a8 fa ff 90   adrp	x8, 0xfffffff027006000
+0xfffffff0270b28d0:  08 cd 36 91   add	x8, x8, #0xdb3 ; "base_addr"
+0xfffffff0270b28d4:  49 be 80 52   mov	w9, #0x5f2
+0xfffffff0270b28d8:  10 00 00 14   b	loc_fffffff0270b2918 ; ⤵ 0x40
+0xfffffff0270b28dc:  ; loc_fffffff0270b28dc
+0xfffffff0270b28dc:  29 fb ff f0   adrp	x9, 0xfffffff027019000
+0xfffffff0270b28e0:  29 49 0d 91   add	x9, x9, #0x352 ; "page_count"
+0xfffffff0270b28e4:  e9 a3 02 a9   stp	x9, x8, [sp, #0x28]
+0xfffffff0270b28e8:  e1 13 00 f9   str	x1, [sp, #0x20]
+0xfffffff0270b28ec:  a8 fa ff 90   adrp	x8, 0xfffffff027006000
+0xfffffff0270b28f0:  08 cd 36 91   add	x8, x8, #0xdb3 ; "base_addr"
+0xfffffff0270b28f4:  49 bf 80 52   mov	w9, #0x5fa
+0xfffffff0270b28f8:  08 00 00 14   b	loc_fffffff0270b2918 ; ⤵ 0x20
+0xfffffff0270b28fc:  ; loc_fffffff0270b28fc
+0xfffffff0270b28fc:  29 fb ff f0   adrp	x9, 0xfffffff027019000
+0xfffffff0270b2900:  29 49 0d 91   add	x9, x9, #0x352 ; "page_count"
+0xfffffff0270b2904:  e9 a3 02 a9   stp	x9, x8, [sp, #0x28]
+0xfffffff0270b2908:  e1 13 00 f9   str	x1, [sp, #0x20]
+0xfffffff0270b290c:  a8 fa ff 90   adrp	x8, 0xfffffff027006000
+0xfffffff0270b2910:  08 cd 36 91   add	x8, x8, #0xdb3 ; "base_addr"
+0xfffffff0270b2914:  69 c0 80 52   mov	w9, #0x603
+0xfffffff0270b2918:  ; loc_fffffff0270b2918
+0xfffffff0270b2918:  e9 23 01 a9   stp	x9, x8, [sp, #0x10]
+0xfffffff0270b291c:  28 fb ff d0   adrp	x8, 0xfffffff027018000
+0xfffffff0270b2920:  08 05 38 91   add	x8, x8, #0xe01 ; "sptm_validation.h"
+0xfffffff0270b2924:  a9 fa ff 90   adrp	x9, 0xfffffff027006000
+0xfffffff0270b2928:  29 5d 36 91   add	x9, x9, #0xd97 ; "validate_papt_address_range"
+0xfffffff0270b292c:  22 fb ff d0   adrp	x2, 0xfffffff027018000
+0xfffffff0270b2930:  42 7c 0a 91   add	x2, x2, #0x29f ; "%s(%s:%d) - %s(%#llx), %s(%#llx)\n"
+0xfffffff0270b2934:  e9 23 00 a9   stp	x9, x8, [sp]
+0xfffffff0270b2938:  c0 02 80 52   mov	w0, #0x16
+0xfffffff0270b293c:  7f 08 01 94   bl	0xfffffff0270f4b38
+0xfffffff0270b2940:  ; loc_fffffff0270b2940
+0xfffffff0270b2940:  89 ff bf 12   mov	w9, #0x3ffff
+0xfffffff0270b2944:  2a fb ff f0   adrp	x10, 0xfffffff027019000
+0xfffffff0270b2948:  4a 59 10 91   add	x10, x10, #0x416 ; "max_page_count"
+0xfffffff0270b294c:  ea a7 02 a9   stp	x10, x9, [sp, #0x28]
+0xfffffff0270b2950:  e8 13 00 f9   str	x8, [sp, #0x20]
+0xfffffff0270b2954:  28 fb ff f0   adrp	x8, 0xfffffff027019000
+0xfffffff0270b2958:  08 49 0d 91   add	x8, x8, #0x352 ; "page_count"
+0xfffffff0270b295c:  69 75 80 52   mov	w9, #0x3ab
+0xfffffff0270b2960:  e9 23 01 a9   stp	x9, x8, [sp, #0x10]
+0xfffffff0270b2964:  28 fb ff d0   adrp	x8, 0xfffffff027018000
+0xfffffff0270b2968:  08 05 38 91   add	x8, x8, #0xe01 ; "sptm_validation.h"
+0xfffffff0270b296c:  29 fb ff f0   adrp	x9, 0xfffffff027019000
+0xfffffff0270b2970:  29 09 10 91   add	x9, x9, #0x402 ; "validate_page_count"
+0xfffffff0270b2974:  22 fb ff d0   adrp	x2, 0xfffffff027018000
+0xfffffff0270b2978:  42 7c 0a 91   add	x2, x2, #0x29f ; "%s(%s:%d) - %s(%#llx), %s(%#llx)\n"
+0xfffffff0270b297c:  e9 23 00 a9   stp	x9, x8, [sp]
+0xfffffff0270b2980:  40 01 80 52   mov	w0, #0xa
+0xfffffff0270b2984:  6d 08 01 94   bl	0xfffffff0270f4b38
+0xfffffff0270b2988:  ; loc_fffffff0270b2988
+0xfffffff0270b2988:  29 fb ff d0   adrp	x9, 0xfffffff027018000
+0xfffffff0270b298c:  29 61 22 91   add	x9, x9, #0x898 ; "num_mappings"
+0xfffffff0270b2990:  e9 a3 02 a9   stp	x9, x8, [sp, #0x28]
+0xfffffff0270b2994:  e1 13 00 f9   str	x1, [sp, #0x20]
+0xfffffff0270b2998:  a8 fa ff 90   adrp	x8, 0xfffffff027006000
+0xfffffff0270b299c:  08 15 36 91   add	x8, x8, #0xd85 ; "target_papt_start"
+0xfffffff0270b29a0:  89 cb 80 52   mov	w9, #0x65c
+0xfffffff0270b29a4:  ; loc_fffffff0270b29a4
+0xfffffff0270b29a4:  e9 23 01 a9   stp	x9, x8, [sp, #0x10]
+0xfffffff0270b29a8:  a8 fa ff 90   adrp	x8, 0xfffffff027006000
+0xfffffff0270b29ac:  08 bd 22 91   add	x8, x8, #0x8af ; "sptm_init.c"
+0xfffffff0270b29b0:  a9 fa ff 90   adrp	x9, 0xfffffff027006000
+0xfffffff0270b29b4:  29 8d 35 91   add	x9, x9, #0xd63 ; "sptm_prepare_region_for_remapping"
+0xfffffff0270b29b8:  22 fb ff d0   adrp	x2, 0xfffffff027018000
+0xfffffff0270b29bc:  42 7c 0a 91   add	x2, x2, #0x29f ; "%s(%s:%d) - %s(%#llx), %s(%#llx)\n"
+0xfffffff0270b29c0:  e9 23 00 a9   stp	x9, x8, [sp]
+0xfffffff0270b29c4:  e0 03 03 aa   mov	x0, x3
+0xfffffff0270b29c8:  5c 08 01 94   bl	0xfffffff0270f4b38
+0xfffffff0270b29cc:  ; loc_fffffff0270b29cc
+0xfffffff0270b29cc:  29 fb ff d0   adrp	x9, 0xfffffff027018000
+0xfffffff0270b29d0:  29 61 22 91   add	x9, x9, #0x898 ; "num_mappings"
+0xfffffff0270b29d4:  e9 a3 02 a9   stp	x9, x8, [sp, #0x28]
+0xfffffff0270b29d8:  e1 13 00 f9   str	x1, [sp, #0x20]
+0xfffffff0270b29dc:  a8 fa ff 90   adrp	x8, 0xfffffff027006000
+0xfffffff0270b29e0:  08 15 36 91   add	x8, x8, #0xd85 ; "target_papt_start"
+0xfffffff0270b29e4:  09 ce 80 52   mov	w9, #0x670
+0xfffffff0270b29e8:  ef ff ff 17   b	loc_fffffff0270b29a4 ; ⤴ -0x44
+
+sub_fffffff0270b29ec:
+0xfffffff0270b29ec:  7f 23 03 d5   pacibsp
+0xfffffff0270b29f0:  ff 83 01 d1   sub	sp, sp, #0x60
+0xfffffff0270b29f4:  fd 7b 05 a9   stp	fp, lr, [sp, #0x50]

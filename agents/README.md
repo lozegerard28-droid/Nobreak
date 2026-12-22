@@ -28,3 +28,12 @@ working copy.
 Sub-agents launched after 2026-12-22 write their reports in `agents/<name>/RAPPORT.md`. Each
 report must state what is fact (reproduced), what is hypothesis, the files concerned and the next
 step.
+
+## Sous-agents du 2026-12-22 (vague IA 1)
+
+| Dossier / fichier | Sujet |
+| --- | --- |
+| [`kernel-274-diff/RAPPORT.md`](kernel-274-diff/RAPPORT.md) | Diff noyau 27.3 → 27.4 bêta 1 : kexts, fonctions, chaînes, candidats N-day (statique) |
+| [`sptm-remap/RAPPORT.md`](sptm-remap/RAPPORT.md) | SPTM 27.3 : tables de dispatch, slot 51 `REMAP_REGION_RNX`, handler, validation |
+| [`sqlite-stronger/RAPPORT.md`](sqlite-stronger/RAPPORT.md) | 7 écritures hors bornes via `VACUUM` + `SELECT` smuggled ; CVE-2026-154740 (272 o) |
+| [`web-watch-2026-12-22.md`](web-watch-2026-12-22.md) | Veille publique du 22/12/2026 (versions, jailbreaks, TrollStore, CVE, hotd0g) |

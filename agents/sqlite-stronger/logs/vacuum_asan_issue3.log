@@ -1,0 +1,103 @@
+=================================================================
+==29722==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x507000002288 at pc 0x7542e7e0e303 bp 0x7fff120f91c0 sp 0x7fff120f8968
+WRITE of size 6 at 0x507000002288 thread T0
+    #0 0x7542e7e0e302 in memcpy ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors_memintrinsics.inc:115
+    #1 0x6185cd58f954 in memcpy /usr/include/x86_64-linux-gnu/bits/string_fortified.h:29
+    #2 0x6185cd58f954 in fts5PoslistFilterCallback /tmp/nobreak-test/sqlite-amalgamation-3540000/sqlite3.c:255784
+    #3 0x6185cd7c72d4 in fts5ChunkIterate /tmp/nobreak-test/sqlite-amalgamation-3540000/sqlite3.c:255814
+    #4 0x6185cd7c762d in fts5SegiterPoslist /tmp/nobreak-test/sqlite-amalgamation-3540000/sqlite3.c:255864
+    #5 0x6185cd7c8353 in fts5IterSetOutputs_Full /tmp/nobreak-test/sqlite-amalgamation-3540000/sqlite3.c:256074
+    #6 0x6185cd7ce13b in fts5MultiIterFinishSetup /tmp/nobreak-test/sqlite-amalgamation-3540000/sqlite3.c:256135
+    #7 0x6185cd7d07ee in fts5MultiIterNew /tmp/nobreak-test/sqlite-amalgamation-3540000/sqlite3.c:256224
+    #8 0x6185cd7df4e9 in sqlite3Fts5IndexQuery /tmp/nobreak-test/sqlite-amalgamation-3540000/sqlite3.c:259675
+    #9 0x6185cd7e0205 in fts5ExprNearInitAll /tmp/nobreak-test/sqlite-amalgamation-3540000/sqlite3.c:249295
+    #10 0x6185cd7e0205 in fts5ExprNodeFirst /tmp/nobreak-test/sqlite-amalgamation-3540000/sqlite3.c:249812
+    #11 0x6185cd7e0758 in sqlite3Fts5ExprFirst /tmp/nobreak-test/sqlite-amalgamation-3540000/sqlite3.c:249876
+    #12 0x6185cd7e09a7 in fts5CursorFirst /tmp/nobreak-test/sqlite-amalgamation-3540000/sqlite3.c:262920
+    #13 0x6185cd7e46fa in fts5FilterMethod /tmp/nobreak-test/sqlite-amalgamation-3540000/sqlite3.c:263401
+    #14 0x6185cd73cc86 in sqlite3VdbeExec /tmp/nobreak-test/sqlite-amalgamation-3540000/sqlite3.c:104936
+    #15 0x6185cd740b1c in sqlite3Step /tmp/nobreak-test/sqlite-amalgamation-3540000/sqlite3.c:94146
+    #16 0x6185cd740b1c in sqlite3_step /tmp/nobreak-test/sqlite-amalgamation-3540000/sqlite3.c:94207
+    #17 0x6185cd7972a6 in execSql /tmp/nobreak-test/sqlite-amalgamation-3540000/sqlite3.c:162146
+    #18 0x6185cd79731a in execSql /tmp/nobreak-test/sqlite-amalgamation-3540000/sqlite3.c:162157
+    #19 0x6185cd797539 in execSqlF /tmp/nobreak-test/sqlite-amalgamation-3540000/sqlite3.c:162177
+    #20 0x6185cd7220c7 in sqlite3RunVacuum /tmp/nobreak-test/sqlite-amalgamation-3540000/sqlite3.c:162405
+    #21 0x6185cd73b626 in sqlite3VdbeExec /tmp/nobreak-test/sqlite-amalgamation-3540000/sqlite3.c:104568
+    #22 0x6185cd740b1c in sqlite3Step /tmp/nobreak-test/sqlite-amalgamation-3540000/sqlite3.c:94146
+    #23 0x6185cd740b1c in sqlite3_step /tmp/nobreak-test/sqlite-amalgamation-3540000/sqlite3.c:94207
+    #24 0x6185cd7415ad in sqlite3_exec /tmp/nobreak-test/sqlite-amalgamation-3540000/sqlite3.c:142812
+    #25 0x6185cd554ee9 in run_vacuum /workspace/chats/1649b7e087be247c5252312a/Nobreak/lab/sqlite/../../src/probe/vacuum_probe.c:136
+    #26 0x6185cd5554c8 in main /workspace/chats/1649b7e087be247c5252312a/Nobreak/lab/sqlite/../../src/probe/vacuum_probe.c:198
+    #27 0x7542e7a411c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #28 0x7542e7a4128a in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #29 0x6185cd554aa4 in _start (/tmp/nobreak-test/out/sim_asan+0x37aa4) (BuildId: 1092c871cdf6e0df9b1d6bd41427d0a290c9b282)
+
+0x507000002288 is located 0 bytes after 72-byte region [0x507000002240,0x507000002288)
+allocated by thread T0 here:
+    #0 0x7542e7e109c7 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0x6185cd619442 in sqlite3MemMalloc /tmp/nobreak-test/sqlite-amalgamation-3540000/sqlite3.c:28393
+    #2 0x6185cd5b2b01 in mallocWithAlarm /tmp/nobreak-test/sqlite-amalgamation-3540000/sqlite3.c:32087
+    #3 0x6185cd5b2b01 in sqlite3Malloc /tmp/nobreak-test/sqlite-amalgamation-3540000/sqlite3.c:32112
+    #4 0x6185cd5bad0f in sqlite3Realloc /tmp/nobreak-test/sqlite-amalgamation-3540000/sqlite3.c:32319
+    #5 0x6185cd65da33 in sqlite3_realloc64 /tmp/nobreak-test/sqlite-amalgamation-3540000/sqlite3.c:32383
+    #6 0x6185cd668164 in sqlite3Fts5BufferSize /tmp/nobreak-test/sqlite-amalgamation-3540000/sqlite3.c:246799
+    #7 0x6185cd7c74f6 in fts5SegiterPoslist /tmp/nobreak-test/sqlite-amalgamation-3540000/sqlite3.c:255851
+    #8 0x6185cd7c8353 in fts5IterSetOutputs_Full /tmp/nobreak-test/sqlite-amalgamation-3540000/sqlite3.c:256074
+    #9 0x6185cd7ce13b in fts5MultiIterFinishSetup /tmp/nobreak-test/sqlite-amalgamation-3540000/sqlite3.c:256135
+    #10 0x6185cd7d07ee in fts5MultiIterNew /tmp/nobreak-test/sqlite-amalgamation-3540000/sqlite3.c:256224
+    #11 0x6185cd7df4e9 in sqlite3Fts5IndexQuery /tmp/nobreak-test/sqlite-amalgamation-3540000/sqlite3.c:259675
+    #12 0x6185cd7e0205 in fts5ExprNearInitAll /tmp/nobreak-test/sqlite-amalgamation-3540000/sqlite3.c:249295
+    #13 0x6185cd7e0205 in fts5ExprNodeFirst /tmp/nobreak-test/sqlite-amalgamation-3540000/sqlite3.c:249812
+    #14 0x6185cd7e0758 in sqlite3Fts5ExprFirst /tmp/nobreak-test/sqlite-amalgamation-3540000/sqlite3.c:249876
+    #15 0x6185cd7e09a7 in fts5CursorFirst /tmp/nobreak-test/sqlite-amalgamation-3540000/sqlite3.c:262920
+    #16 0x6185cd7e46fa in fts5FilterMethod /tmp/nobreak-test/sqlite-amalgamation-3540000/sqlite3.c:263401
+    #17 0x6185cd73cc86 in sqlite3VdbeExec /tmp/nobreak-test/sqlite-amalgamation-3540000/sqlite3.c:104936
+    #18 0x6185cd740b1c in sqlite3Step /tmp/nobreak-test/sqlite-amalgamation-3540000/sqlite3.c:94146
+    #19 0x6185cd740b1c in sqlite3_step /tmp/nobreak-test/sqlite-amalgamation-3540000/sqlite3.c:94207
+    #20 0x6185cd7972a6 in execSql /tmp/nobreak-test/sqlite-amalgamation-3540000/sqlite3.c:162146
+    #21 0x6185cd79731a in execSql /tmp/nobreak-test/sqlite-amalgamation-3540000/sqlite3.c:162157
+    #22 0x6185cd797539 in execSqlF /tmp/nobreak-test/sqlite-amalgamation-3540000/sqlite3.c:162177
+    #23 0x6185cd7220c7 in sqlite3RunVacuum /tmp/nobreak-test/sqlite-amalgamation-3540000/sqlite3.c:162405
+    #24 0x6185cd73b626 in sqlite3VdbeExec /tmp/nobreak-test/sqlite-amalgamation-3540000/sqlite3.c:104568
+    #25 0x6185cd740b1c in sqlite3Step /tmp/nobreak-test/sqlite-amalgamation-3540000/sqlite3.c:94146
+    #26 0x6185cd740b1c in sqlite3_step /tmp/nobreak-test/sqlite-amalgamation-3540000/sqlite3.c:94207
+    #27 0x6185cd7415ad in sqlite3_exec /tmp/nobreak-test/sqlite-amalgamation-3540000/sqlite3.c:142812
+    #28 0x6185cd554ee9 in run_vacuum /workspace/chats/1649b7e087be247c5252312a/Nobreak/lab/sqlite/../../src/probe/vacuum_probe.c:136
+    #29 0x6185cd5554c8 in main /workspace/chats/1649b7e087be247c5252312a/Nobreak/lab/sqlite/../../src/probe/vacuum_probe.c:198
+    #30 0x7542e7a411c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #31 0x7542e7a4128a in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #32 0x6185cd554aa4 in _start (/tmp/nobreak-test/out/sim_asan+0x37aa4) (BuildId: 1092c871cdf6e0df9b1d6bd41427d0a290c9b282)
+
+SUMMARY: AddressSanitizer: heap-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors_memintrinsics.inc:115 in memcpy
+Shadow bytes around the buggy address:
+  0x507000002000: fa fa fd fd fd fd fd fd fd fd fd fa fa fa fa fa
+  0x507000002080: 00 00 00 00 00 00 00 00 00 fa fa fa fa fa 00 00
+  0x507000002100: 00 00 00 00 00 00 00 fa fa fa fa fa 00 00 00 00
+  0x507000002180: 00 00 00 00 00 fa fa fa fa fa 00 00 00 00 00 00
+  0x507000002200: 00 00 00 fa fa fa fa fa 00 00 00 00 00 00 00 00
+=>0x507000002280: 00[fa]fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x507000002300: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x507000002380: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x507000002400: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x507000002480: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x507000002500: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==29722==ABORTING

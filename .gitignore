@@ -42,3 +42,11 @@ lab/findings/
 lab/data/
 src/probe/vacuum_probe
 tests/out/
+
+# Sub-agent kernel diff: reproducible intermediates (RAPPORT.md, scripts and small lists are kept)
+agents/kernel-274-diff/core/
+agents/kernel-274-diff/disdiff/
+agents/kernel-274-diff/funcdiff/
+agents/kernel-274-diff/triage/
+agents/kernel-274-diff/*.json
+agents/kernel-274-diff/*.log

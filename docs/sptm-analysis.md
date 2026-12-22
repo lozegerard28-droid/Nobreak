@@ -5,6 +5,12 @@
 > The function-ID dispatch table has not been located. Read "target" / "bypass" wording as a
 > research lead only; see `docs/state-of-play.md`.
 
+> **Mise à jour (2026-12-22, sous-agent `sptm-remap`).** La table de dispatch a été localisée :
+> trois tables de 64 entrées à 0x1e260 / 0x1e860 / 0x1ee60 ; `REMAP_REGION_RNX` = slot **51** de
+> la table A, handler `0xfffffff0270b29ec`. Les mentions « index 40 », « table non trouvée » et
+> « dispatch à 0x152cc » ci-dessous sont remplacées par `agents/sptm-remap/RAPPORT.md`. Aucune
+> vulnérabilité n'est démontrée.
+
 ## Overview
 
 **SPTM** (Secure Page Table Monitor) is the Apple Silicon memory protection component that manages page table mappings and enforces memory isolation. On A15 (iPhone 13 Pro), SPTM runs at EL2 and controls stage-2 translation for the kernel.

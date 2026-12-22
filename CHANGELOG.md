@@ -5,6 +5,25 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased] — 2026-12-22 (soir — sous-agents IA 1)
+
+### Added
+- `agents/kernel-274-diff/` — diff noyau 27.3 (24C69) → 27.4 bêta 1 (24D5036h) : rapport, scripts, listes (intermédiaires volumineux ignorés).
+- `agents/sptm-remap/` — SPTM 27.3 : tables de dispatch, `REMAP_REGION_RNX`, handler, validation ; rapport + désassemblages + données.
+- `agents/sqlite-stronger/` — 7 écritures hors bornes via `VACUUM` + `SELECT` smuggled ; rapport, PoC SQL, bases piégées, logs ASan.
+- `agents/web-watch-2026-12-22.md` — veille publique du 22/12/2026.
+
+### Research findings (sous-agents IA 1, vérifiés localement)
+- **Noyau 27.3 → 27.4b1 (statique)** : 251 → 252 entrées (nouveau kext `com.apple.kec.AppleEncryptedArchive`), 20 965 → 21 174 fonctions, 108 modifiées logiquement, 210 nouvelles. Candidats N-day : contrôles de bornes IOHIDFamily, taille des données OOL dans AppleSEPManager, contrôles de longueur réseau (ND6/ICMPv6, if_bridge, DHCP `truncated DHCP packet`) ; nouvelles restrictions PF_KEY / VFS / AMFI « not signed as a main binary ». Aucun PoC, atteignabilité inconnue.
+- **SPTM 27.3** : tables de dispatch localisées (3 × 64 entrées × 24 o à 0x1e260 / 0x1e860 / 0x1ee60 ; descripteurs à 0x8de68). `REMAP_REGION_RNX` = **slot 51** de la table A (pas 40), handler `0xfffffff0270b29ec`, nouveau en 27.3, absent de 27.2.1, logique identique en 27.4b1. Aucune vulnérabilité démontrée ; l'ancien « index 40 / dispatch 0x152cc » était faux.
+- **SQLite 3.54.0** : 7 écritures hors bornes atteignables par `VACUUM main INTO` READONLY + `SELECT` smuggled. La plus forte, **CVE-2026-154740** (`fts5MergePrefixLists`), est un `memcpy` de 272 octets hors d'un tampon de 16 Kio (`SELECT count(*) FROM ft('a*')`), toujours présent en 3.55.0 ; 6 autres bugs (fil SQLite du 01/12, corrigés en 3.55.0) donnent 2–6 octets. Re-vérifié par IA 1 : `q7_vac.db` → ASan `WRITE of size 272`. Toujours pas d'exploit arm64e.
+- **Veille** : aucun jailbreak public pour iOS 27.x sur A15 ; TrollStore plafonné 17.0 (PR #967 non fusionnée) ; aucun PoC public de CVE-2026-145459 ; pas de 27.4 bêta 2 au 22/12.
+
+### Changed
+- `README.md`, `docs/state-of-play.md`, `docs/sptm-analysis.md` mis à jour avec ces résultats ; `.gitignore` exclut les intermédiaires du diff noyau.
+
+---
+
 ## [Unreleased] — 2026-12-22 (session IA 1)
 
 ### Changed

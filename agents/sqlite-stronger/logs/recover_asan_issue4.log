@@ -1,0 +1,303 @@
+=================================================================
+==30492==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x507000001b1d at pc 0x608bce042e1e bp 0x7ffc15538c00 sp 0x7ffc15538bf0
+WRITE of size 1 at 0x507000001b1d thread T0
+    #0 0x608bce042e1d in fts5PutVarint64 /tmp/sqlite/amal354/sqlite-amalgamation-3540000/sqlite3.c:269814
+    #1 0x608bce043032 in sqlite3Fts5PutVarint /tmp/sqlite/amal354/sqlite-amalgamation-3540000/sqlite3.c:269845
+    #2 0x608bce0435c9 in fts5PoslistOffsetsCallback /tmp/sqlite/amal354/sqlite-amalgamation-3540000/sqlite3.c:255735
+    #3 0x608bce2b96e2 in fts5ChunkIterate /tmp/sqlite/amal354/sqlite-amalgamation-3540000/sqlite3.c:255814
+    #4 0x608bce2b9bcd in fts5SegiterPoslist /tmp/sqlite/amal354/sqlite-amalgamation-3540000/sqlite3.c:255870
+    #5 0x608bce2b9ca3 in fts5IterSetOutputs_Col /tmp/sqlite/amal354/sqlite-amalgamation-3540000/sqlite3.c:255996
+    #6 0x608bce2b9eb8 in fts5IterSetOutputs_Col100 /tmp/sqlite/amal354/sqlite-amalgamation-3540000/sqlite3.c:256021
+    #7 0x608bce2c1196 in fts5MultiIterFinishSetup /tmp/sqlite/amal354/sqlite-amalgamation-3540000/sqlite3.c:256135
+    #8 0x608bce2c3bfa in fts5MultiIterNew /tmp/sqlite/amal354/sqlite-amalgamation-3540000/sqlite3.c:256224
+    #9 0x608bce2d3d8d in sqlite3Fts5IndexQuery /tmp/sqlite/amal354/sqlite-amalgamation-3540000/sqlite3.c:259675
+    #10 0x608bce2d4c1e in fts5ExprNearInitAll /tmp/sqlite/amal354/sqlite-amalgamation-3540000/sqlite3.c:249295
+    #11 0x608bce2d4c1e in fts5ExprNodeFirst /tmp/sqlite/amal354/sqlite-amalgamation-3540000/sqlite3.c:249812
+    #12 0x608bce2d5231 in sqlite3Fts5ExprFirst /tmp/sqlite/amal354/sqlite-amalgamation-3540000/sqlite3.c:249876
+    #13 0x608bce2d54c9 in fts5CursorFirst /tmp/sqlite/amal354/sqlite-amalgamation-3540000/sqlite3.c:262920
+    #14 0x608bce2d9734 in fts5FilterMethod /tmp/sqlite/amal354/sqlite-amalgamation-3540000/sqlite3.c:263401
+    #15 0x608bce2225e7 in sqlite3VdbeExec /tmp/sqlite/amal354/sqlite-amalgamation-3540000/sqlite3.c:104936
+    #16 0x608bce226d9d in sqlite3Step /tmp/sqlite/amal354/sqlite-amalgamation-3540000/sqlite3.c:94146
+    #17 0x608bce226d9d in sqlite3_step /tmp/sqlite/amal354/sqlite-amalgamation-3540000/sqlite3.c:94207
+    #18 0x608bce28450b in execSql /tmp/sqlite/amal354/sqlite-amalgamation-3540000/sqlite3.c:162146
+    #19 0x608bce28457f in execSql /tmp/sqlite/amal354/sqlite-amalgamation-3540000/sqlite3.c:162157
+    #20 0x608bce2847aa in execSqlF /tmp/sqlite/amal354/sqlite-amalgamation-3540000/sqlite3.c:162177
+    #21 0x608bce205149 in sqlite3RunVacuum /tmp/sqlite/amal354/sqlite-amalgamation-3540000/sqlite3.c:162405
+    #22 0x608bce220d08 in sqlite3VdbeExec /tmp/sqlite/amal354/sqlite-amalgamation-3540000/sqlite3.c:104568
+    #23 0x608bce226d9d in sqlite3Step /tmp/sqlite/amal354/sqlite-amalgamation-3540000/sqlite3.c:94146
+    #24 0x608bce226d9d in sqlite3_step /tmp/sqlite/amal354/sqlite-amalgamation-3540000/sqlite3.c:94207
+    #25 0x608bce22794b in sqlite3_exec /tmp/sqlite/amal354/sqlite-amalgamation-3540000/sqlite3.c:142812
+    #26 0x608bce009f0e in run_vacuum /workspace/chats/1649b7e087be247c5252312a/Nobreak/src/probe/vacuum_probe.c:136
+    #27 0x608bce00a538 in main /workspace/chats/1649b7e087be247c5252312a/Nobreak/src/probe/vacuum_probe.c:198
+    #28 0x71f9357721c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #29 0x71f93577228a in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #30 0x608bce009aa4 in _start (/tmp/sqlite-stronger/sim_rec+0x37aa4) (BuildId: 5c2e5e74a4262d462b348575a67ff8616e6f1128)
+
+0x507000001b1d is located 5 bytes after 72-byte region [0x507000001ad0,0x507000001b18)
+allocated by thread T0 here:
+    #0 0x71f935b419c7 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0x608bce0e2b66 in sqlite3MemMalloc /tmp/sqlite/amal354/sqlite-amalgamation-3540000/sqlite3.c:28393
+    #2 0x608bce071ce2 in mallocWithAlarm /tmp/sqlite/amal354/sqlite-amalgamation-3540000/sqlite3.c:32087
+    #3 0x608bce071ce2 in sqlite3Malloc /tmp/sqlite/amal354/sqlite-amalgamation-3540000/sqlite3.c:32112
+    #4 0x608bce07ab38 in sqlite3Realloc /tmp/sqlite/amal354/sqlite-amalgamation-3540000/sqlite3.c:32319
+    #5 0x608bce12deae in sqlite3_realloc64 /tmp/sqlite/amal354/sqlite-amalgamation-3540000/sqlite3.c:32383
+    #6 0x608bce1394e3 in sqlite3Fts5BufferSize /tmp/sqlite/amal354/sqlite-amalgamation-3540000/sqlite3.c:246799
+    #7 0x608bce13a887 in fts5IterSetOutputCb /tmp/sqlite/amal354/sqlite-amalgamation-3540000/sqlite3.c:256104
+    #8 0x608bce2c3d2c in fts5MultiIterNew /tmp/sqlite/amal354/sqlite-amalgamation-3540000/sqlite3.c:256187
+    #9 0x608bce2d3d8d in sqlite3Fts5IndexQuery /tmp/sqlite/amal354/sqlite-amalgamation-3540000/sqlite3.c:259675
+    #10 0x608bce2d4c1e in fts5ExprNearInitAll /tmp/sqlite/amal354/sqlite-amalgamation-3540000/sqlite3.c:249295
+    #11 0x608bce2d4c1e in fts5ExprNodeFirst /tmp/sqlite/amal354/sqlite-amalgamation-3540000/sqlite3.c:249812
+    #12 0x608bce2d5231 in sqlite3Fts5ExprFirst /tmp/sqlite/amal354/sqlite-amalgamation-3540000/sqlite3.c:249876
+    #13 0x608bce2d54c9 in fts5CursorFirst /tmp/sqlite/amal354/sqlite-amalgamation-3540000/sqlite3.c:262920
+    #14 0x608bce2d9734 in fts5FilterMethod /tmp/sqlite/amal354/sqlite-amalgamation-3540000/sqlite3.c:263401
+    #15 0x608bce2225e7 in sqlite3VdbeExec /tmp/sqlite/amal354/sqlite-amalgamation-3540000/sqlite3.c:104936
+    #16 0x608bce226d9d in sqlite3Step /tmp/sqlite/amal354/sqlite-amalgamation-3540000/sqlite3.c:94146
+    #17 0x608bce226d9d in sqlite3_step /tmp/sqlite/amal354/sqlite-amalgamation-3540000/sqlite3.c:94207
+    #18 0x608bce28450b in execSql /tmp/sqlite/amal354/sqlite-amalgamation-3540000/sqlite3.c:162146
+    #19 0x608bce28457f in execSql /tmp/sqlite/amal354/sqlite-amalgamation-3540000/sqlite3.c:162157
+    #20 0x608bce2847aa in execSqlF /tmp/sqlite/amal354/sqlite-amalgamation-3540000/sqlite3.c:162177
+    #21 0x608bce205149 in sqlite3RunVacuum /tmp/sqlite/amal354/sqlite-amalgamation-3540000/sqlite3.c:162405
+    #22 0x608bce220d08 in sqlite3VdbeExec /tmp/sqlite/amal354/sqlite-amalgamation-3540000/sqlite3.c:104568
+    #23 0x608bce226d9d in sqlite3Step /tmp/sqlite/amal354/sqlite-amalgamation-3540000/sqlite3.c:94146
+    #24 0x608bce226d9d in sqlite3_step /tmp/sqlite/amal354/sqlite-amalgamation-3540000/sqlite3.c:94207
+    #25 0x608bce22794b in sqlite3_exec /tmp/sqlite/amal354/sqlite-amalgamation-3540000/sqlite3.c:142812
+    #26 0x608bce009f0e in run_vacuum /workspace/chats/1649b7e087be247c5252312a/Nobreak/src/probe/vacuum_probe.c:136
+    #27 0x608bce00a538 in main /workspace/chats/1649b7e087be247c5252312a/Nobreak/src/probe/vacuum_probe.c:198
+    #28 0x71f9357721c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #29 0x71f93577228a in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #30 0x608bce009aa4 in _start (/tmp/sqlite-stronger/sim_rec+0x37aa4) (BuildId: 5c2e5e74a4262d462b348575a67ff8616e6f1128)
+
+SUMMARY: AddressSanitizer: heap-buffer-overflow /tmp/sqlite/amal354/sqlite-amalgamation-3540000/sqlite3.c:269814 in fts5PutVarint64
+Shadow bytes around the buggy address:
+  0x507000001880: fa fa fa fa fd fd fd fd fd fd fd fd fd fd fa fa
+  0x507000001900: fa fa fd fd fd fd fd fd fd fd fd fd fa fa fa fa
+  0x507000001980: 00 00 00 00 00 00 00 00 00 fa fa fa fa fa 00 00
+  0x507000001a00: 00 00 00 00 00 00 00 fa fa fa fa fa 00 00 00 00
+  0x507000001a80: 00 00 00 00 00 fa fa fa fa fa 00 00 00 00 00 00
+=>0x507000001b00: 00 00 00[fa]fa fa fa fa fd fd fd fd fd fd fd fd
+  0x507000001b80: fd fd fa fa fa fa fd fd fd fd fd fd fd fd fd fd
+  0x507000001c00: fa fa fa fa fd fd fd fd fd fd fd fd fd fd fa fa
+  0x507000001c80: fa fa fd fd fd fd fd fd fd fd fd fd fa fa fa fa
+  0x507000001d00: fd fd fd fd fd fd fd fd fd fd fa fa fa fa fd fd
+  0x507000001d80: fd fd fd fd fd fd fd fa fa fa fa fa fd fd fd fd
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+=================================================================
+==30492==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x507000001b1c at pc 0x608bce042e68 bp 0x7ffc15538c00 sp 0x7ffc15538bf0
+WRITE of size 1 at 0x507000001b1c thread T0
+    #0 0x608bce042e67 in fts5PutVarint64 /tmp/sqlite/amal354/sqlite-amalgamation-3540000/sqlite3.c:269817
+    #1 0x608bce043032 in sqlite3Fts5PutVarint /tmp/sqlite/amal354/sqlite-amalgamation-3540000/sqlite3.c:269845
+    #2 0x608bce0435c9 in fts5PoslistOffsetsCallback /tmp/sqlite/amal354/sqlite-amalgamation-3540000/sqlite3.c:255735
+    #3 0x608bce2b96e2 in fts5ChunkIterate /tmp/sqlite/amal354/sqlite-amalgamation-3540000/sqlite3.c:255814
+    #4 0x608bce2b9bcd in fts5SegiterPoslist /tmp/sqlite/amal354/sqlite-amalgamation-3540000/sqlite3.c:255870
+    #5 0x608bce2b9ca3 in fts5IterSetOutputs_Col /tmp/sqlite/amal354/sqlite-amalgamation-3540000/sqlite3.c:255996
+    #6 0x608bce2b9eb8 in fts5IterSetOutputs_Col100 /tmp/sqlite/amal354/sqlite-amalgamation-3540000/sqlite3.c:256021
+    #7 0x608bce2c1196 in fts5MultiIterFinishSetup /tmp/sqlite/amal354/sqlite-amalgamation-3540000/sqlite3.c:256135
+    #8 0x608bce2c3bfa in fts5MultiIterNew /tmp/sqlite/amal354/sqlite-amalgamation-3540000/sqlite3.c:256224
+    #9 0x608bce2d3d8d in sqlite3Fts5IndexQuery /tmp/sqlite/amal354/sqlite-amalgamation-3540000/sqlite3.c:259675
+    #10 0x608bce2d4c1e in fts5ExprNearInitAll /tmp/sqlite/amal354/sqlite-amalgamation-3540000/sqlite3.c:249295
+    #11 0x608bce2d4c1e in fts5ExprNodeFirst /tmp/sqlite/amal354/sqlite-amalgamation-3540000/sqlite3.c:249812
+    #12 0x608bce2d5231 in sqlite3Fts5ExprFirst /tmp/sqlite/amal354/sqlite-amalgamation-3540000/sqlite3.c:249876
+    #13 0x608bce2d54c9 in fts5CursorFirst /tmp/sqlite/amal354/sqlite-amalgamation-3540000/sqlite3.c:262920
+    #14 0x608bce2d9734 in fts5FilterMethod /tmp/sqlite/amal354/sqlite-amalgamation-3540000/sqlite3.c:263401
+    #15 0x608bce2225e7 in sqlite3VdbeExec /tmp/sqlite/amal354/sqlite-amalgamation-3540000/sqlite3.c:104936
+    #16 0x608bce226d9d in sqlite3Step /tmp/sqlite/amal354/sqlite-amalgamation-3540000/sqlite3.c:94146
+    #17 0x608bce226d9d in sqlite3_step /tmp/sqlite/amal354/sqlite-amalgamation-3540000/sqlite3.c:94207
+    #18 0x608bce28450b in execSql /tmp/sqlite/amal354/sqlite-amalgamation-3540000/sqlite3.c:162146
+    #19 0x608bce28457f in execSql /tmp/sqlite/amal354/sqlite-amalgamation-3540000/sqlite3.c:162157
+    #20 0x608bce2847aa in execSqlF /tmp/sqlite/amal354/sqlite-amalgamation-3540000/sqlite3.c:162177
+    #21 0x608bce205149 in sqlite3RunVacuum /tmp/sqlite/amal354/sqlite-amalgamation-3540000/sqlite3.c:162405
+    #22 0x608bce220d08 in sqlite3VdbeExec /tmp/sqlite/amal354/sqlite-amalgamation-3540000/sqlite3.c:104568
+    #23 0x608bce226d9d in sqlite3Step /tmp/sqlite/amal354/sqlite-amalgamation-3540000/sqlite3.c:94146
+    #24 0x608bce226d9d in sqlite3_step /tmp/sqlite/amal354/sqlite-amalgamation-3540000/sqlite3.c:94207
+    #25 0x608bce22794b in sqlite3_exec /tmp/sqlite/amal354/sqlite-amalgamation-3540000/sqlite3.c:142812
+    #26 0x608bce009f0e in run_vacuum /workspace/chats/1649b7e087be247c5252312a/Nobreak/src/probe/vacuum_probe.c:136
+    #27 0x608bce00a538 in main /workspace/chats/1649b7e087be247c5252312a/Nobreak/src/probe/vacuum_probe.c:198
+    #28 0x71f9357721c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #29 0x71f93577228a in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #30 0x608bce009aa4 in _start (/tmp/sqlite-stronger/sim_rec+0x37aa4) (BuildId: 5c2e5e74a4262d462b348575a67ff8616e6f1128)
+
+0x507000001b1c is located 4 bytes after 72-byte region [0x507000001ad0,0x507000001b18)
+allocated by thread T0 here:
+    #0 0x71f935b419c7 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0x608bce0e2b66 in sqlite3MemMalloc /tmp/sqlite/amal354/sqlite-amalgamation-3540000/sqlite3.c:28393
+    #2 0x608bce071ce2 in mallocWithAlarm /tmp/sqlite/amal354/sqlite-amalgamation-3540000/sqlite3.c:32087
+    #3 0x608bce071ce2 in sqlite3Malloc /tmp/sqlite/amal354/sqlite-amalgamation-3540000/sqlite3.c:32112
+    #4 0x608bce07ab38 in sqlite3Realloc /tmp/sqlite/amal354/sqlite-amalgamation-3540000/sqlite3.c:32319
+    #5 0x608bce12deae in sqlite3_realloc64 /tmp/sqlite/amal354/sqlite-amalgamation-3540000/sqlite3.c:32383
+    #6 0x608bce1394e3 in sqlite3Fts5BufferSize /tmp/sqlite/amal354/sqlite-amalgamation-3540000/sqlite3.c:246799
+    #7 0x608bce13a887 in fts5IterSetOutputCb /tmp/sqlite/amal354/sqlite-amalgamation-3540000/sqlite3.c:256104
+    #8 0x608bce2c3d2c in fts5MultiIterNew /tmp/sqlite/amal354/sqlite-amalgamation-3540000/sqlite3.c:256187
+    #9 0x608bce2d3d8d in sqlite3Fts5IndexQuery /tmp/sqlite/amal354/sqlite-amalgamation-3540000/sqlite3.c:259675
+    #10 0x608bce2d4c1e in fts5ExprNearInitAll /tmp/sqlite/amal354/sqlite-amalgamation-3540000/sqlite3.c:249295
+    #11 0x608bce2d4c1e in fts5ExprNodeFirst /tmp/sqlite/amal354/sqlite-amalgamation-3540000/sqlite3.c:249812
+    #12 0x608bce2d5231 in sqlite3Fts5ExprFirst /tmp/sqlite/amal354/sqlite-amalgamation-3540000/sqlite3.c:249876
+    #13 0x608bce2d54c9 in fts5CursorFirst /tmp/sqlite/amal354/sqlite-amalgamation-3540000/sqlite3.c:262920
+    #14 0x608bce2d9734 in fts5FilterMethod /tmp/sqlite/amal354/sqlite-amalgamation-3540000/sqlite3.c:263401
+    #15 0x608bce2225e7 in sqlite3VdbeExec /tmp/sqlite/amal354/sqlite-amalgamation-3540000/sqlite3.c:104936
+    #16 0x608bce226d9d in sqlite3Step /tmp/sqlite/amal354/sqlite-amalgamation-3540000/sqlite3.c:94146
+    #17 0x608bce226d9d in sqlite3_step /tmp/sqlite/amal354/sqlite-amalgamation-3540000/sqlite3.c:94207
+    #18 0x608bce28450b in execSql /tmp/sqlite/amal354/sqlite-amalgamation-3540000/sqlite3.c:162146
+    #19 0x608bce28457f in execSql /tmp/sqlite/amal354/sqlite-amalgamation-3540000/sqlite3.c:162157
+    #20 0x608bce2847aa in execSqlF /tmp/sqlite/amal354/sqlite-amalgamation-3540000/sqlite3.c:162177
+    #21 0x608bce205149 in sqlite3RunVacuum /tmp/sqlite/amal354/sqlite-amalgamation-3540000/sqlite3.c:162405
+    #22 0x608bce220d08 in sqlite3VdbeExec /tmp/sqlite/amal354/sqlite-amalgamation-3540000/sqlite3.c:104568
+    #23 0x608bce226d9d in sqlite3Step /tmp/sqlite/amal354/sqlite-amalgamation-3540000/sqlite3.c:94146
+    #24 0x608bce226d9d in sqlite3_step /tmp/sqlite/amal354/sqlite-amalgamation-3540000/sqlite3.c:94207
+    #25 0x608bce22794b in sqlite3_exec /tmp/sqlite/amal354/sqlite-amalgamation-3540000/sqlite3.c:142812
+    #26 0x608bce009f0e in run_vacuum /workspace/chats/1649b7e087be247c5252312a/Nobreak/src/probe/vacuum_probe.c:136
+    #27 0x608bce00a538 in main /workspace/chats/1649b7e087be247c5252312a/Nobreak/src/probe/vacuum_probe.c:198
+    #28 0x71f9357721c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #29 0x71f93577228a in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #30 0x608bce009aa4 in _start (/tmp/sqlite-stronger/sim_rec+0x37aa4) (BuildId: 5c2e5e74a4262d462b348575a67ff8616e6f1128)
+
+SUMMARY: AddressSanitizer: heap-buffer-overflow /tmp/sqlite/amal354/sqlite-amalgamation-3540000/sqlite3.c:269817 in fts5PutVarint64
+Shadow bytes around the buggy address:
+  0x507000001880: fa fa fa fa fd fd fd fd fd fd fd fd fd fd fa fa
+  0x507000001900: fa fa fd fd fd fd fd fd fd fd fd fd fa fa fa fa
+  0x507000001980: 00 00 00 00 00 00 00 00 00 fa fa fa fa fa 00 00
+  0x507000001a00: 00 00 00 00 00 00 00 fa fa fa fa fa 00 00 00 00
+  0x507000001a80: 00 00 00 00 00 fa fa fa fa fa 00 00 00 00 00 00
+=>0x507000001b00: 00 00 00[fa]fa fa fa fa fd fd fd fd fd fd fd fd
+  0x507000001b80: fd fd fa fa fa fa fd fd fd fd fd fd fd fd fd fd
+  0x507000001c00: fa fa fa fa fd fd fd fd fd fd fd fd fd fd fa fa
+  0x507000001c80: fa fa fd fd fd fd fd fd fd fd fd fd fa fa fa fa
+  0x507000001d00: fd fd fd fd fd fd fd fd fd fd fa fa fa fa fd fd
+  0x507000001d80: fd fd fd fd fd fd fd fa fa fa fa fa fd fd fd fd
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+=================================================================
+==30492==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x507000001b1e at pc 0x608bce04306a bp 0x7ffc15538cd0 sp 0x7ffc15538cc0
+WRITE of size 1 at 0x507000001b1e thread T0
+    #0 0x608bce043069 in sqlite3Fts5PutVarint /tmp/sqlite/amal354/sqlite-amalgamation-3540000/sqlite3.c:269837
+    #1 0x608bce0435c9 in fts5PoslistOffsetsCallback /tmp/sqlite/amal354/sqlite-amalgamation-3540000/sqlite3.c:255735
+    #2 0x608bce2b96e2 in fts5ChunkIterate /tmp/sqlite/amal354/sqlite-amalgamation-3540000/sqlite3.c:255814
+    #3 0x608bce2b9bcd in fts5SegiterPoslist /tmp/sqlite/amal354/sqlite-amalgamation-3540000/sqlite3.c:255870
+    #4 0x608bce2b9ca3 in fts5IterSetOutputs_Col /tmp/sqlite/amal354/sqlite-amalgamation-3540000/sqlite3.c:255996
+    #5 0x608bce2b9eb8 in fts5IterSetOutputs_Col100 /tmp/sqlite/amal354/sqlite-amalgamation-3540000/sqlite3.c:256021
+    #6 0x608bce2c1196 in fts5MultiIterFinishSetup /tmp/sqlite/amal354/sqlite-amalgamation-3540000/sqlite3.c:256135
+    #7 0x608bce2c3bfa in fts5MultiIterNew /tmp/sqlite/amal354/sqlite-amalgamation-3540000/sqlite3.c:256224
+    #8 0x608bce2d3d8d in sqlite3Fts5IndexQuery /tmp/sqlite/amal354/sqlite-amalgamation-3540000/sqlite3.c:259675
+    #9 0x608bce2d4c1e in fts5ExprNearInitAll /tmp/sqlite/amal354/sqlite-amalgamation-3540000/sqlite3.c:249295
+    #10 0x608bce2d4c1e in fts5ExprNodeFirst /tmp/sqlite/amal354/sqlite-amalgamation-3540000/sqlite3.c:249812
+    #11 0x608bce2d5231 in sqlite3Fts5ExprFirst /tmp/sqlite/amal354/sqlite-amalgamation-3540000/sqlite3.c:249876
+    #12 0x608bce2d54c9 in fts5CursorFirst /tmp/sqlite/amal354/sqlite-amalgamation-3540000/sqlite3.c:262920
+    #13 0x608bce2d9734 in fts5FilterMethod /tmp/sqlite/amal354/sqlite-amalgamation-3540000/sqlite3.c:263401
+    #14 0x608bce2225e7 in sqlite3VdbeExec /tmp/sqlite/amal354/sqlite-amalgamation-3540000/sqlite3.c:104936
+    #15 0x608bce226d9d in sqlite3Step /tmp/sqlite/amal354/sqlite-amalgamation-3540000/sqlite3.c:94146
+    #16 0x608bce226d9d in sqlite3_step /tmp/sqlite/amal354/sqlite-amalgamation-3540000/sqlite3.c:94207
+    #17 0x608bce28450b in execSql /tmp/sqlite/amal354/sqlite-amalgamation-3540000/sqlite3.c:162146
+    #18 0x608bce28457f in execSql /tmp/sqlite/amal354/sqlite-amalgamation-3540000/sqlite3.c:162157
+    #19 0x608bce2847aa in execSqlF /tmp/sqlite/amal354/sqlite-amalgamation-3540000/sqlite3.c:162177
+    #20 0x608bce205149 in sqlite3RunVacuum /tmp/sqlite/amal354/sqlite-amalgamation-3540000/sqlite3.c:162405
+    #21 0x608bce220d08 in sqlite3VdbeExec /tmp/sqlite/amal354/sqlite-amalgamation-3540000/sqlite3.c:104568
+    #22 0x608bce226d9d in sqlite3Step /tmp/sqlite/amal354/sqlite-amalgamation-3540000/sqlite3.c:94146
+    #23 0x608bce226d9d in sqlite3_step /tmp/sqlite/amal354/sqlite-amalgamation-3540000/sqlite3.c:94207
+    #24 0x608bce22794b in sqlite3_exec /tmp/sqlite/amal354/sqlite-amalgamation-3540000/sqlite3.c:142812
+    #25 0x608bce009f0e in run_vacuum /workspace/chats/1649b7e087be247c5252312a/Nobreak/src/probe/vacuum_probe.c:136
+    #26 0x608bce00a538 in main /workspace/chats/1649b7e087be247c5252312a/Nobreak/src/probe/vacuum_probe.c:198
+    #27 0x71f9357721c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #28 0x71f93577228a in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #29 0x608bce009aa4 in _start (/tmp/sqlite-stronger/sim_rec+0x37aa4) (BuildId: 5c2e5e74a4262d462b348575a67ff8616e6f1128)
+
+0x507000001b1e is located 6 bytes after 72-byte region [0x507000001ad0,0x507000001b18)
+allocated by thread T0 here:
+    #0 0x71f935b419c7 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0x608bce0e2b66 in sqlite3MemMalloc /tmp/sqlite/amal354/sqlite-amalgamation-3540000/sqlite3.c:28393
+    #2 0x608bce071ce2 in mallocWithAlarm /tmp/sqlite/amal354/sqlite-amalgamation-3540000/sqlite3.c:32087
+    #3 0x608bce071ce2 in sqlite3Malloc /tmp/sqlite/amal354/sqlite-amalgamation-3540000/sqlite3.c:32112
+    #4 0x608bce07ab38 in sqlite3Realloc /tmp/sqlite/amal354/sqlite-amalgamation-3540000/sqlite3.c:32319
+    #5 0x608bce12deae in sqlite3_realloc64 /tmp/sqlite/amal354/sqlite-amalgamation-3540000/sqlite3.c:32383
+    #6 0x608bce1394e3 in sqlite3Fts5BufferSize /tmp/sqlite/amal354/sqlite-amalgamation-3540000/sqlite3.c:246799
+    #7 0x608bce13a887 in fts5IterSetOutputCb /tmp/sqlite/amal354/sqlite-amalgamation-3540000/sqlite3.c:256104
+    #8 0x608bce2c3d2c in fts5MultiIterNew /tmp/sqlite/amal354/sqlite-amalgamation-3540000/sqlite3.c:256187
+    #9 0x608bce2d3d8d in sqlite3Fts5IndexQuery /tmp/sqlite/amal354/sqlite-amalgamation-3540000/sqlite3.c:259675
+    #10 0x608bce2d4c1e in fts5ExprNearInitAll /tmp/sqlite/amal354/sqlite-amalgamation-3540000/sqlite3.c:249295
+    #11 0x608bce2d4c1e in fts5ExprNodeFirst /tmp/sqlite/amal354/sqlite-amalgamation-3540000/sqlite3.c:249812
+    #12 0x608bce2d5231 in sqlite3Fts5ExprFirst /tmp/sqlite/amal354/sqlite-amalgamation-3540000/sqlite3.c:249876
+    #13 0x608bce2d54c9 in fts5CursorFirst /tmp/sqlite/amal354/sqlite-amalgamation-3540000/sqlite3.c:262920
+    #14 0x608bce2d9734 in fts5FilterMethod /tmp/sqlite/amal354/sqlite-amalgamation-3540000/sqlite3.c:263401
+    #15 0x608bce2225e7 in sqlite3VdbeExec /tmp/sqlite/amal354/sqlite-amalgamation-3540000/sqlite3.c:104936
+    #16 0x608bce226d9d in sqlite3Step /tmp/sqlite/amal354/sqlite-amalgamation-3540000/sqlite3.c:94146
+    #17 0x608bce226d9d in sqlite3_step /tmp/sqlite/amal354/sqlite-amalgamation-3540000/sqlite3.c:94207
+    #18 0x608bce28450b in execSql /tmp/sqlite/amal354/sqlite-amalgamation-3540000/sqlite3.c:162146
+    #19 0x608bce28457f in execSql /tmp/sqlite/amal354/sqlite-amalgamation-3540000/sqlite3.c:162157
+    #20 0x608bce2847aa in execSqlF /tmp/sqlite/amal354/sqlite-amalgamation-3540000/sqlite3.c:162177
+    #21 0x608bce205149 in sqlite3RunVacuum /tmp/sqlite/amal354/sqlite-amalgamation-3540000/sqlite3.c:162405
+    #22 0x608bce220d08 in sqlite3VdbeExec /tmp/sqlite/amal354/sqlite-amalgamation-3540000/sqlite3.c:104568
+    #23 0x608bce226d9d in sqlite3Step /tmp/sqlite/amal354/sqlite-amalgamation-3540000/sqlite3.c:94146
+    #24 0x608bce226d9d in sqlite3_step /tmp/sqlite/amal354/sqlite-amalgamation-3540000/sqlite3.c:94207
+    #25 0x608bce22794b in sqlite3_exec /tmp/sqlite/amal354/sqlite-amalgamation-3540000/sqlite3.c:142812
+    #26 0x608bce009f0e in run_vacuum /workspace/chats/1649b7e087be247c5252312a/Nobreak/src/probe/vacuum_probe.c:136
+    #27 0x608bce00a538 in main /workspace/chats/1649b7e087be247c5252312a/Nobreak/src/probe/vacuum_probe.c:198
+    #28 0x71f9357721c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #29 0x71f93577228a in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #30 0x608bce009aa4 in _start (/tmp/sqlite-stronger/sim_rec+0x37aa4) (BuildId: 5c2e5e74a4262d462b348575a67ff8616e6f1128)
+
+SUMMARY: AddressSanitizer: heap-buffer-overflow /tmp/sqlite/amal354/sqlite-amalgamation-3540000/sqlite3.c:269837 in sqlite3Fts5PutVarint
+Shadow bytes around the buggy address:
+  0x507000001880: fa fa fa fa fd fd fd fd fd fd fd fd fd fd fa fa
+  0x507000001900: fa fa fd fd fd fd fd fd fd fd fd fd fa fa fa fa
+  0x507000001980: 00 00 00 00 00 00 00 00 00 fa fa fa fa fa 00 00
+  0x507000001a00: 00 00 00 00 00 00 00 fa fa fa fa fa 00 00 00 00
+  0x507000001a80: 00 00 00 00 00 fa fa fa fa fa 00 00 00 00 00 00
+=>0x507000001b00: 00 00 00[fa]fa fa fa fa fd fd fd fd fd fd fd fd
+  0x507000001b80: fd fd fa fa fa fa fd fd fd fd fd fd fd fd fd fd
+  0x507000001c00: fa fa fa fa fd fd fd fd fd fd fd fd fd fd fa fa
+  0x507000001c80: fa fa fd fd fd fd fd fd fd fd fd fd fa fa fa fa
+  0x507000001d00: fd fd fd fd fd fd fd fd fd fd fa fa fa fa fd fd
+  0x507000001d80: fd fd fd fd fd fd fd fa fa fa fa fa fd fd fd fd
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+VACUUM main INTO 'vro4.db': rc=0 extended=0 err=(none)

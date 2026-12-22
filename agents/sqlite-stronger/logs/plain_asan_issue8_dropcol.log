@@ -1,0 +1,70 @@
+          defensive on
+     trusted_schema off
+=================================================================
+==31443==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x5180000017c0 at pc 0x618d54714693 bp 0x7ffc3d884600 sp 0x7ffc3d8845f0
+READ of size 8 at 0x5180000017c0 thread T0
+    #0 0x618d54714692 in dropColumnFunc /tmp/sqlite/amal354/sqlite-amalgamation-3540000/sqlite3.c:122868
+    #1 0x618d546c2ddd in sqlite3VdbeExec /tmp/sqlite/amal354/sqlite-amalgamation-3540000/sqlite3.c:105287
+    #2 0x618d546c572e in sqlite3Step /tmp/sqlite/amal354/sqlite-amalgamation-3540000/sqlite3.c:94146
+    #3 0x618d546c572e in sqlite3_step /tmp/sqlite/amal354/sqlite-amalgamation-3540000/sqlite3.c:94207
+    #4 0x618d544ab8d6 in sqlite3_format_query_result /tmp/sqlite/amal354/sqlite-amalgamation-3540000/shell.c:4083
+    #5 0x618d544bc65b in shell_exec /tmp/sqlite/amal354/sqlite-amalgamation-3540000/shell.c:28648
+    #6 0x618d544c2f5b in runOneSqlLine /tmp/sqlite/amal354/sqlite-amalgamation-3540000/shell.c:38335
+    #7 0x618d544d699d in process_input /tmp/sqlite/amal354/sqlite-amalgamation-3540000/shell.c:38531
+    #8 0x618d544da0c4 in main /tmp/sqlite/amal354/sqlite-amalgamation-3540000/shell.c:39683
+    #9 0x75283d5d81c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #10 0x75283d5d828a in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #11 0x618d54462144 in _start (/tmp/sqlite-stronger/sqlite3_asan+0x64144) (BuildId: 44fb153eaec823d3f8af86f5864aa156d9855fa5)
+
+0x5180000017c0 is located 2008 bytes after 872-byte region [0x518000000c80,0x518000000fe8)
+allocated by thread T0 here:
+    #0 0x75283d9a79c7 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0x618d5459e054 in sqlite3MemMalloc /tmp/sqlite/amal354/sqlite-amalgamation-3540000/sqlite3.c:28393
+    #2 0x618d54537713 in mallocWithAlarm /tmp/sqlite/amal354/sqlite-amalgamation-3540000/sqlite3.c:32087
+    #3 0x618d54537713 in sqlite3Malloc /tmp/sqlite/amal354/sqlite-amalgamation-3540000/sqlite3.c:32112
+    #4 0x618d5453dd8b in sqlite3MallocZero /tmp/sqlite/amal354/sqlite-amalgamation-3540000/sqlite3.c:32391
+    #5 0x618d5464813c in sqlite3PagerOpen /tmp/sqlite/amal354/sqlite-amalgamation-3540000/sqlite3.c:63860
+    #6 0x618d5464813c in sqlite3BtreeOpen /tmp/sqlite/amal354/sqlite-amalgamation-3540000/sqlite3.c:75416
+    #7 0x618d547932cd in openDatabase /tmp/sqlite/amal354/sqlite-amalgamation-3540000/sqlite3.c:191929
+    #8 0x618d547939ac in sqlite3_open_v2 /tmp/sqlite/amal354/sqlite-amalgamation-3540000/sqlite3.c:192052
+    #9 0x618d544bfb58 in open_db /tmp/sqlite/amal354/sqlite-amalgamation-3540000/shell.c:30068
+    #10 0x618d544cc741 in do_meta_command /tmp/sqlite/amal354/sqlite-amalgamation-3540000/shell.c:36256
+    #11 0x618d544d6531 in process_input /tmp/sqlite/amal354/sqlite-amalgamation-3540000/shell.c:38486
+    #12 0x618d544da0c4 in main /tmp/sqlite/amal354/sqlite-amalgamation-3540000/shell.c:39683
+    #13 0x75283d5d81c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #14 0x75283d5d828a in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #15 0x618d54462144 in _start (/tmp/sqlite-stronger/sqlite3_asan+0x64144) (BuildId: 44fb153eaec823d3f8af86f5864aa156d9855fa5)
+
+SUMMARY: AddressSanitizer: heap-buffer-overflow /tmp/sqlite/amal354/sqlite-amalgamation-3540000/sqlite3.c:122868 in dropColumnFunc
+Shadow bytes around the buggy address:
+  0x518000001500: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x518000001580: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x518000001600: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x518000001680: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x518000001700: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+=>0x518000001780: fa fa fa fa fa fa fa fa[fa]fa fa fa fa fa fa fa
+  0x518000001800: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x518000001880: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x518000001900: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x518000001980: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x518000001a00: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==31443==ABORTING

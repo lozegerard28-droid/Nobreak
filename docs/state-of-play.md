@@ -101,6 +101,15 @@ See [`hotd0g-validation.md`](hotd0g-validation.md).
   bytes (PoC: one `0x00` byte; normal path up to 4 bytes, rare case up to 10). On iOS, libmalloc
   rounds a 72-byte allocation to an 80-byte quantum, leaving 8 bytes of slack: the usual overflow
   stays inside the slack and does not touch a neighbouring object. Not a reliable RCE primitive.
+- **Stronger primitives found (sous-agent `sqlite-stronger`, 2026-12-22)**: seven out-of-bounds
+  writes are reachable through the same READONLY `VACUUM INTO` + smuggled `SELECT` path on
+  SQLite 3.54.0. The strongest, **CVE-2026-154740** (`fts5MergePrefixLists`), is a `memcpy` of
+  272 bytes out of a 16 KiB buffer triggered by `SELECT count(*) FROM ft('a*')`; still vulnerable
+  in 3.55.0. Six bugs from the SQLite forum report of 1 Dec 2026 (4 FTS5, 2 FTS3/4; fixed in
+  3.55.0) give first out-of-bounds writes of 2–6 bytes. The R-Tree UAF and `dropColumnFunc` bugs
+  need `UPDATE`/`DROP` and are not reachable by a `SELECT` alone. Reproduced on Linux (including
+  a re-run of `q7_vac.db`: ASan `WRITE of size 272` in `fts5MergePrefixLists`, 2026-12-22); no
+  arm64e exploit. Details: `agents/sqlite-stronger/RAPPORT.md`.
 - **Apple `libsqlite3` 3.54.0**: 69 compile options (FTS3/4/5, `ENABLE_FTS3_TOKENIZER`, RTREE,
   DBSTAT, BYTECODE, SESSION, SNAPSHOT, PREUPDATE_HOOK, CARRAY, PERCENTILE, MATH_FUNCTIONS,
   NORMALIZE, STMT_SCANSTATUS, UPDATE_DELETE_LIMIT, UNKNOWN_SQL_FUNCTION, COLUMN_METADATA,
@@ -122,14 +131,26 @@ See [`hotd0g-validation.md`](hotd0g-validation.md).
   (no exploit, re-signing erases the forged signature, AMFI main-binary requirement, error 181 not
   handled). CoreTrust changes between 27.2.1 → 27.3 and 27.3 → 27.4b1 (`__text` 44,756 → 44,912
   bytes); AMFI gains 128 bytes in 27.4b1. Meaning not established; no bypass demonstrated.
-- **SPTM 27.3** (`SPTM-820.60.12`): new strings `sptm_remap_region_rnx`,
-  `sptm_prepare_region_for_remapping`, `SPTM_FUNCTIONID_REMAP_REGION_RNX` (absent in 27.2.1). The
-  function-ID dispatch table has **not** been located; no handler analysis, no flaw shown.
-  `REMAP_REGION_RNX` is a lead, not a bypass.
+- **SPTM 27.3** (`SPTM-820.60.12`): three dispatch tables of 64 entries x 24 bytes (`{handler, 0,
+  name}`) sit at file offsets 0x1e260 (A, SPTM core, 41 names), 0x1e860 (B, TXM→SPTM, 4
+  endpoints) and 0x1ee60 (C, SK→SPTM); descriptors at 0x8de68. `SPTM_FUNCTIONID_REMAP_REGION_RNX`
+  is **slot 51** of table A (not 40), handler `0xfffffff0270b29ec` (offset 0xae9ec), new in 27.3
+  and absent from 27.2.1; logic identical in 27.4b1 (6 bytes of BL immediates). The handler
+  requires bootstrap bit 0x10, validates base/pages (16 KiB alignment, bounds, registered
+  region), requires descriptor bit 0x800 and tail-calls the shared routine `0xfffffff0270d4138`
+  (not analysed). The new strings only appear in error/panic messages. No vulnerability shown.
+  Details: `agents/sptm-remap/RAPPORT.md`. The earlier "dispatch at 0x152cc / index 40" was wrong.
 - **TXM 27.3**: strings `developer mode enabled due to QA automation` and `developer mode enabled
   due to PCC research build`, plus `/chosen/manifest-properties` and "QA automation property"
   are present (checked with `strings` on 27.3; the QA/PCC strings are absent from 27.2.1). No
   control-flow analysis, no trigger found, production reachability unknown.
+- **Kernel 27.3 → 27.4b1 diff (preliminary, static)**: 251 → 252 fileset entries, new kext
+  `com.apple.kec.AppleEncryptedArchive`; about 20,965 → 21,174 functions, 108 changed logically
+  and 210 new. Top candidates: two bounds checks in IOHIDFamily HID report parsing; OOL data
+  length check in AppleSEPManager; IP total-length checks in ND6/ICMPv6, if_bridge MAC-NAT and
+  DHCP (`truncated DHCP packet`); new restrictions (PF_KEY entitlement, VFS file-unencrypt
+  entitlement, AMFI kills binaries "not signed as a main binary"). No symbol names, no PoC,
+  reachability unknown. Details: `agents/kernel-274-diff/RAPPORT.md`.
 - **TrollStore official** covers iOS 14.0–17.0; nothing public for 27.x. `TrollStore27` fork
   examined and ruled out. Without jailbreak or signature bypass, the only working fallback at
   this date is LiveContainer + SideStore (unlimited apps, 7-day refresh) or a paid developer
@@ -142,8 +163,8 @@ See [`hotd0g-validation.md`](hotd0g-validation.md).
 | Lead | Why it is plausible | What is missing |
 | --- | --- | --- |
 | CVE-2026-145459 is a backupd SQLite smuggling/RCE chain | Apple's wording (malicious SQLite DB, folder restriction) matches the backupd compaction path; the lab proves SQL execution from a crafted DB on READONLY compaction | An arm64e exploitation primitive (heap grooming, ASLR/PAC), confirmation on iOS, a way to trigger a backup |
-| The FTS5 bug can be turned into a stronger primitive | It is reachable through the smuggled `SELECT`; the overflow is real | 1–10 bytes in malloc slack; need a stronger SQLite bug reachable from smuggled SQL, or a way to exploit the slack |
-| 27.4 beta 1 contains security fixes applicable to 27.3 | Every later release is a source of N-days | Function-level kernel diff 27.3 ↔ 27.4b1 not done |
+| CVE-2026-154740 and the six other SQLite bugs can be exploited in backupd | Seven out-of-bounds writes reproduced through the exact READONLY VACUUM + smuggled SELECT path; 272-byte `memcpy` overflow | Apple libsqlite3 is 3.54.0 (same bug); needs arm64e heap grooming, address leak / PAC work and a backup trigger |
+| Kernel fixes in 27.4b1 apply to 27.3 | Preliminary static diff gives concrete candidates (IOHIDFamily, AppleSEPManager, network stack) | Reachability from an app/sandbox and PoC not shown |
 | CoreTrust/AMFI changes in 27.4b1 are security fixes | CoreTrust grew in previous security releases | Identify the changed logic; check whether 27.3 is affected |
 | TXM QA-automation/PCC strings are reachable from userland | The strings exist and look like developer-mode gates | No code path analysed; probably boot/device-tree gated |
 | hotd0g can be extended to `Library` | The sandbox extensions come from VoiceShortcuts; `Library` paths appear in the inode map | On-device `fid=` test; XPC service audit |
@@ -171,8 +192,8 @@ See [`hotd0g-validation.md`](hotd0g-validation.md).
 
 | # | Track | Next concrete step | Status |
 | --- | --- | --- | --- |
-| 1 | **Kernel / SPTM / PAC / userland (main goal)** | Kernel 27.3 ↔ 27.4b1 function-level diff; continue SPTM 27.3 handler search; CoreTrust/AMFI 27.4b1 diff | Lab data ready; analysis pending |
-| 2 | **CVE-2026-145459 chain** | Search for a stronger SQLite primitive reachable from smuggled SQL; run the benign on-device test; then arm64e exploit and post-root analysis | Lab proof done; exploit not written |
+| 1 | **Kernel / SPTM / PAC / userland (main goal)** | Check reachability of the IOHIDFamily / AppleSEPManager / network candidates and build PoCs; analyse the shared SPTM routine `0xfffffff0270d4138` and its callers; CoreTrust/AMFI 27.3 ↔ 27.4b1 diff | Kernel diff and SPTM tables located (static); no PoC, no exploit |
+| 2 | **CVE-2026-145459 chain** | Turn CVE-2026-154740 (272-byte overflow) into an arm64e heap primitive (libmalloc layout, neighbouring object, address leak); run the benign on-device test; then backup trigger and post-root | 7 out-of-bounds writes reproduced in the Linux lab; no arm64e exploit |
 | 3 | **hotd0g follow-up** | On-device `Library` `fid=` test; audit VoiceShortcuts for more tokens; read the four test files | Protocol ready |
 | 4 | **Signature bypass (bonus)** | CoreTrust/AMFI 27.3 analysis; watch 27.4 beta 2 / final | No lead yet |
 | 5 | **Monitoring** | Watch 27.4 beta 2 and public research (TrollStore, hotd0g, SQLite) | Pending |

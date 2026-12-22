@@ -1,0 +1,33 @@
+com.apple.driver.AppleBasebandPCI                          funcs  2233-> 2408  text   286884->  561420  dtext +274536  cstr +959 -5
+com.apple.driver.AppleBasebandPCIMAVControl                funcs  1077-> 1098  text   163744->  340400  dtext +176656  cstr +560 -1
+com.apple.driver.AppleBasebandPCIMAVPDP                    funcs   391->  399  text    50592->  156928  dtext +106336  cstr +321 -5
+com.apple.kernel                                           funcs 20965->21174  text  9053068-> 9133532  dtext  +80464  cstr +516 -209
+com.apple.iokit.IOAccessoryManager                         funcs  5019-> 4958  text   951428->  945364  dtext   -6064  cstr +21 -28
+com.apple.driver.AppleAVE2                                 funcs  2998-> 3008  text  1918712-> 1924360  dtext   +5648  cstr +26 -3
+com.apple.driver.AppleMobileDispH14P-DCP                   funcs  1882-> 1895  text   330884->  332948  dtext   +2064  cstr +0 -0
+com.apple.iokit.IOMobileGraphicsFamily-DCP                 funcs   804->  813  text   181876->  183336  dtext   +1460  cstr +8 -0
+com.apple.driver.AppleM2ScalerCSCDriver                    funcs 10311->10338  text  1321072-> 1322184  dtext   +1112  cstr +122 -120
+com.apple.driver.RTBuddy                                   funcs  2457-> 2460  text   293580->  294376  dtext    +796  cstr +5 -2
+com.apple.iokit.IOHIDFamily                                funcs  2809-> 2811  text   509872->  510548  dtext    +676  cstr +0 -0
+com.apple.driver.AppleT8110CLPC                            funcs  1342-> 1342  text   384492->  385152  dtext    +660  cstr +23 -23
+com.apple.iokit.IONVMeFamily                               funcs  3556-> 3560  text   379792->  380224  dtext    +432  cstr +37 -34
+com.apple.driver.AppleUSBDeviceNCM                         funcs   222->  224  text    36984->   37292  dtext    +308  cstr +2 -0
+com.apple.kext.CoreTrust                                   funcs   139->  139  text    44756->   44912  dtext    +156  cstr +0 -0
+com.apple.driver.AppleMobileFileIntegrity                  funcs   921->  923  text   174136->  174264  dtext    +128  cstr +6 -5
+com.apple.iokit.IOPCIFamily                                funcs   723->  723  text   270844->  270968  dtext    +124  cstr +2 -2
+com.apple.driver.ApplePPMCPMS                              funcs  2185-> 2185  text   347384->  347504  dtext    +120  cstr +2 -1
+com.apple.driver.ApplePearlSEPDriver                       funcs   755->  756  text   266092->  266208  dtext    +116  cstr +4 -4
+com.apple.iokit.IOSCSIBlockCommandsDevice                  funcs   303->  306  text    54604->   54492  dtext    -112  cstr +0 -0
+com.apple.filesystems.apfs                                 funcs  2402-> 2403  text  1393068-> 1393168  dtext    +100  cstr +8 -7
+com.apple.AGXG14P                                          funcs  2816-> 2819  text   722612->  722708  dtext     +96  cstr +1 -1
+com.apple.driver.AppleSEPManager                           funcs  2550-> 2551  text   282512->  282608  dtext     +96  cstr +32 -30
+com.apple.iokit.IOGPUFamily                                funcs  2016-> 2016  text   281060->  281132  dtext     +72  cstr +0 -0
+com.apple.driver.ASIOKit                                   funcs    97->   97  text   330568->  330628  dtext     +60  cstr +0 -0
+com.apple.driver.corecapture                               funcs   880->  880  text   166092->  166144  dtext     +52  cstr +0 -0
+com.apple.iokit.AppleARMIISAudio                           funcs   323->  323  text    90048->   90008  dtext     -40  cstr +1 -1
+com.apple.iokit.IOSCSIArchitectureModelFamily              funcs   734->  732  text   100060->  100084  dtext     +24  cstr +0 -0
+com.apple.driver.AppleAOPAudio                             funcs  1225-> 1225  text   195028->  195008  dtext     -20  cstr +3 -3
+com.apple.iokit.IOMobileGraphicsFamily                     funcs  1156-> 1156  text   141064->  141080  dtext     +16  cstr +2 -0
+com.apple.AUC                                              funcs   240->  240  text    32072->   32060  dtext     -12  cstr +1 -1
+com.apple.driver.AppleOLYHAL                               funcs   585->  585  text   123252->  123240  dtext     -12  cstr +0 -0
+com.apple.driver.AppleGameControllerPersonality            funcs    77->   77  text    10036->   10032  dtext      -4  cstr +0 -0

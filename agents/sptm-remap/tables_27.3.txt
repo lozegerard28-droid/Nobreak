@@ -1,0 +1,53 @@
+== Table A_SPTM_CORE file 0x1e260 VA 0xfffffff027022260 (64 slots, stride 0x18: [handler u64][0 u64][name_ptr u64])
+[ 0] SPTM_FUNCTIONID_LOCKDOWN                         handler=0xfffffff0270b1d08 off=0x0add08 pacibsp pad=0x0
+[ 1] SPTM_FUNCTIONID_RETYPE                           handler=0xfffffff0270ea0fc off=0x0e60fc pacibsp pad=0x0
+[ 2] SPTM_FUNCTIONID_MAP_PAGE                         handler=0xfffffff0270eadb8 off=0x0e6db8 pacibsp pad=0x0
+[ 3] SPTM_FUNCTIONID_MAP_TABLE                        handler=0xfffffff0270ec40c off=0x0e840c pacibsp pad=0x0
+[ 4] SPTM_FUNCTIONID_UNMAP_TABLE                      handler=0xfffffff0270ed004 off=0x0e9004 pacibsp pad=0x0
+[ 5] SPTM_FUNCTIONID_UPDATE_REGION                    handler=0xfffffff0270ef874 off=0x0eb874 pacibsp pad=0x0
+[ 6] SPTM_FUNCTIONID_UPDATE_DISJOINT                  handler=0xfffffff0270f0074 off=0x0ec074 bti c pad=0x0
+[ 7] SPTM_FUNCTIONID_UNMAP_REGION                     handler=0xfffffff0270ef24c off=0x0eb24c bti c pad=0x0
+[ 8] SPTM_FUNCTIONID_UNMAP_DISJOINT                   handler=0xfffffff0270f0110 off=0x0ec110 bti c pad=0x0
+[ 9] SPTM_FUNCTIONID_CONFIGURE_SHAREDREGION           handler=0xfffffff0270f0674 off=0x0ec674 pacibsp pad=0x0
+[10] SPTM_FUNCTIONID_NEST_REGION                      handler=0xfffffff0270f0d78 off=0x0ecd78 pacibsp pad=0x0
+[11] SPTM_FUNCTIONID_UNNEST_REGION                    handler=0xfffffff0270f16f0 off=0x0ed6f0 pacibsp pad=0x0
+[12] SPTM_FUNCTIONID_CONFIGURE_ROOT                   handler=0xfffffff0270f1e3c off=0x0ede3c pacibsp pad=0x0
+[13] SPTM_FUNCTIONID_SWITCH_ROOT                      handler=0xfffffff0270f2048 off=0x0ee048 pacibsp pad=0x0
+[14] SPTM_FUNCTIONID_REGISTER_CPU                     handler=0xfffffff0270b213c off=0x0ae13c pacibsp pad=0x0
+[15] SPTM_FUNCTIONID_FIXUPS_COMPLETE                  handler=0xfffffff0270b5810 off=0x0b1810 pacibsp pad=0x0
+[16] SPTM_FUNCTIONID_SIGN_USER_POINTER                handler=0xfffffff0270f3710 off=0x0ef710 pacibsp pad=0x0
+[17] SPTM_FUNCTIONID_AUTH_USER_POINTER                handler=0xfffffff0270f3a9c off=0x0efa9c pacibsp pad=0x0
+[18] SPTM_FUNCTIONID_REGISTER_EXC_RETURN              handler=0xfffffff0270e2d88 off=0x0ded88 pacibsp pad=0x0
+[19] SPTM_FUNCTIONID_CPU_ID                           handler=0xfffffff0270b2abc off=0x0aeabc bti c pad=0x0
+[20] SPTM_FUNCTIONID_SLIDE_REGION                     handler=0xfffffff0270b2540 off=0x0ae540 pacibsp pad=0x0
+[21] SPTM_FUNCTIONID_UPDATE_DISJOINT_MULTIPAGE        handler=0xfffffff0270f0144 off=0x0ec144 pacibsp pad=0x0
+[24] SPTM_FUNCTIONID_GUEST_VA_TO_IPA                  handler=0xfffffff0270f3f7c off=0x0eff7c pacibsp pad=0x0
+[25] SPTM_FUNCTIONID_GUEST_STAGE1_TLBOP               handler=0xfffffff0270f2820 off=0x0ee820 pacibsp pad=0x0
+[26] SPTM_FUNCTIONID_GUEST_STAGE2_TLBOP               handler=0xfffffff0270f34a8 off=0x0ef4a8 pacibsp pad=0x0
+[27] SPTM_FUNCTIONID_GUEST_DISPATCH                   handler=0xfffffff0270f3bdc off=0x0efbdc pacibsp pad=0x0
+[28] SPTM_FUNCTIONID_GUEST_EXIT                       handler=0xfffffff0270f2f3c off=0x0eef3c pacibsp pad=0x0
+[30] SPTM_FUNCTIONID_HIB_BEGIN                        handler=0xfffffff0270b9dcc off=0x0b5dcc pacibsp pad=0x0
+[31] SPTM_FUNCTIONID_HIB_VERIFY_HASH_NON_WIRED        handler=0xfffffff0270bbbc4 off=0x0b7bc4 pacibsp pad=0x0
+[32] SPTM_FUNCTIONID_HIB_FINALIZE_NON_WIRED           handler=0xfffffff0270bbd50 off=0x0b7d50 pacibsp pad=0x0
+[33] SPTM_FUNCTIONID_IOFILTER_PROTECTED_WRITE         handler=0xfffffff0270d1904 off=0x0cd904 pacibsp pad=0x3
+[39] SPTM_FUNCTIONID_SET_SHARED_REGION                handler=0xfffffff0270f08b8 off=0x0ec8b8 pacibsp pad=0x0
+[40] SPTM_FUNCTIONID_BATCH_SIGN_USER_POINTER          handler=0xfffffff0270f3828 off=0x0ef828 pacibsp pad=0x0
+[41] SPTM_FUNCTIONID_SURT_ALLOC                       handler=0xfffffff0270edc84 off=0x0e9c84 pacibsp pad=0x0
+[42] SPTM_FUNCTIONID_SURT_FREE                        handler=0xfffffff0270ee33c off=0x0ea33c pacibsp pad=0x0
+[43] SPTM_FUNCTIONID_CONDEMN_LEAF_TABLE               handler=0xfffffff0270ed73c off=0x0e973c bti c pad=0x0
+[44] SPTM_FUNCTIONID_UNCONDEMN_LEAF_TABLE             handler=0xfffffff0270edc78 off=0x0e9c78 bti c pad=0x0
+[45] SPTM_FUNCTIONID_SPTM_SERIAL_PUTC                 handler=0xfffffff0270bbfa8 off=0x0b7fa8 bti c pad=0x0
+[46] SPTM_FUNCTIONID_SPTM_SERIAL_DISABLE              handler=0xfffffff0270bc130 off=0x0b8130 pacibsp pad=0x0
+[50] SPTM_FUNCTIONID_OUTPUT_AREA                      handler=0xfffffff0270b2bb0 off=0x0aebb0 pacibsp pad=0x0
+[51] SPTM_FUNCTIONID_REMAP_REGION_RNX                 handler=0xfffffff0270b29ec off=0x0ae9ec pacibsp pad=0x0
+
+== Table B_TXM_TO_SPTM file 0x1e860 VA 0xfffffff027022860 (64 slots, stride 0x18: [handler u64][0 u64][name_ptr u64])
+[ 1] TXM_TO_SPTM_ENDPOINTID_FIXUPS_COMPLETE           handler=0xfffffff0270b5b5c off=0x0b1b5c pacibsp pad=0x0
+[ 2] TXM_TO_SPTM_ENDPOINTID_REGISTER_DISPATCH_TABLE   handler=0xfffffff0270e2a44 off=0x0dea44 pacibsp pad=0x0
+[ 3] TXM_TO_SPTM_ENDPOINTID_RETYPE                    handler=0xfffffff0270ea0fc off=0x0e60fc pacibsp pad=0x0
+[ 4] TXM_TO_SPTM_ENDPOINTID_USER_ASID                 handler=0xfffffff0270f3bb8 off=0x0efbb8 bti c pad=0x0
+
+== Table C_SK_TO_SPTM file 0x1ee60 VA 0xfffffff027022e60 (64 slots, stride 0x18: [handler u64][0 u64][name_ptr u64])
+[ 0] SK_TO_SPTM_ENDPOINTID_REGISTER_DISPATCH_TABLE    handler=0xfffffff0270e2a44 off=0x0dea44 pacibsp pad=0x0
+[ 1] SK_TO_SPTM_ENDPOINTID_RETYPE                     handler=0xfffffff0270ead20 off=0x0e6d20 pacibsp pad=0x0
+[ 2] SK_TO_SPTM_ENDPOINTID_PHYS_TO_TYPE               handler=0xfffffff0270de908 off=0x0da908 pacibsp pad=0x0
