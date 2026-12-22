@@ -9,6 +9,10 @@ import mmap
 import sys
 from pathlib import Path
 
+# Add lab directory to path for config import
+sys.path.insert(0, str(Path(__file__).parent.parent))
+from config import SPTM_BIN, FINDINGS_DIR
+
 def find_patterns(data: bytes, patterns: dict) -> dict:
     """Find byte patterns in binary."""
     results = {}
@@ -97,7 +101,7 @@ def search_sptm_strings(data: bytes) -> list:
     return matches
 
 def main():
-    sptm_path = Path('/home/martin/Jailbreak_13Pro/data/sptm.bin')
+    sptm_path = SPTM_BIN
     
     print(f"🔍 Analyzing SPTM: {sptm_path}")
     print(f"   Size: {sptm_path.stat().st_size} bytes")

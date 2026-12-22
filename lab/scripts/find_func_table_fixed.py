@@ -4,7 +4,12 @@ Find the SPTM function pointer table - FIXED VERSION with valid increment.
 """
 
 import struct
+import sys
 from pathlib import Path
+
+# Add lab directory to path for config import
+sys.path.insert(0, str(Path(__file__).parent.parent))
+from config import SPTM_BIN
 
 def decode_instruction(word, addr):
     if (word & 0x1f000000) == 0x1f000000:
@@ -118,7 +123,7 @@ def print_table(data, table_off, count, text_base):
             pc += 4
 
 def main():
-    sptm_path = Path('/home/martin/Jailbreak_13Pro/data/sptm.bin')
+    sptm_path = SPTM_BIN
     
     with open(sptm_path, 'rb') as f:
         data = f.read()

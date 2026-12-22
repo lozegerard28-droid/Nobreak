@@ -7,7 +7,12 @@ Identifies code changes (not just metadata) for N-day hunting
 import struct
 import json
 import subprocess
+import sys
 from pathlib import Path
+
+# Add lab directory to path for config import
+sys.path.insert(0, str(Path(__file__).parent.parent))
+from config import KERNELCACHE_273, KERNELCACHE_2731, KERNELCACHE_274B1, FINDINGS_DIR
 
 def run_cmd(cmd):
     return subprocess.run(cmd, capture_output=True, text=True)
@@ -176,22 +181,22 @@ def diff_kernels(kernel1_path: Path, kernel2_path: Path, label1: str, label2: st
     return findings
 
 def main():
-    kernel_273 = Path('/home/martin/Jailbreak_13Pro/data/kernelcache.macho')
-    kernel_2731 = Path('/home/martin/Jailbreak_13Pro/data/kernelcache_27.3.1.macho')
+    kernel_273 = KERNELCACHE_273
+    kernel_2731 = KERNELCACHE_2731
     
     findings_273_2731 = diff_kernels(kernel_273, kernel_2731, '27.3 (24C69)', '27.3.1 (24C101)')
     
     # Save
-    with open('/home/martin/Jailbreak_13Pro/findings/kernel_diff_273_2731.json', 'w') as f:
+    output_path = FINDINGS_DIR / 'kernel_diff_273_2731.json'
+    with open(output_path, 'w') as f:
         json.dump(findings_273_2731, f, indent=2)
     
-    print(f"\n💾 Diff saved to findings/kernel_diff_273_2731.json")
+    print(f"\n💾 Diff saved to {output_path}")
     
     # Also check for 27.4 beta if available
-    kernel_274b1 = Path('/home/martin/Jailbreak_13Pro/data/kernelcache_27.4b1.macho')
-    if kernel_274b1.exists():
+    if KERNELCACHE_274B1.exists():
         print(f"\n{'='*60}")
-        diff_kernels(kernel_273, kernel_274b1, '27.3 (24C69)', '27.4b1')
+        diff_kernels(kernel_273, KERNELCACHE_274B1, '27.3 (24C69)', '27.4b1')
 
 if __name__ == '__main__':
     main()

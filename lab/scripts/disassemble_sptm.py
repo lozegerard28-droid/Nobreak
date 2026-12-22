@@ -4,7 +4,12 @@ Disassemble SPTM __TEXT_EXEC.__text section focusing on REMAP_REGION_RNX and rel
 """
 
 import struct
+import sys
 from pathlib import Path
+
+# Add lab directory to path for config import
+sys.path.insert(0, str(Path(__file__).parent.parent))
+from config import SPTM_BIN
 
 # ARM64 instruction patterns (little-endian)
 # stp x29, x30, [sp, #-0x10]! = 0xa9bf7bfd
@@ -133,7 +138,7 @@ def find_function_start(code_data, target_offset, base_addr):
     return None
 
 def main():
-    sptm_path = Path('/home/martin/Jailbreak_13Pro/data/sptm.bin')
+    sptm_path = SPTM_BIN
     print(f"🔍 Disassembling SPTM __TEXT_EXEC.__text")
     
     with open(sptm_path, 'rb') as f:

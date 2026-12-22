@@ -4,7 +4,12 @@ Focused analysis of REMAP_REGION_RNX function in SPTM.
 """
 
 import struct
+import sys
 from pathlib import Path
+
+# Add lab directory to path for config import
+sys.path.insert(0, str(Path(__file__).parent.parent))
+from config import SPTM_BIN
 
 def decode_instruction(word, addr):
     """Decode ARM64 instruction."""
@@ -94,7 +99,7 @@ def disassemble_region(code_data, start_offset, length=200, base_va=0xfffffff027
             print(f"    0x{addr:x}: 0x{word:08x}  .word 0x{word:08x}")
 
 def main():
-    sptm_path = Path('/home/martin/Jailbreak_13Pro/data/sptm.bin')
+    sptm_path = SPTM_BIN
     
     with open(sptm_path, 'rb') as f:
         data = f.read()

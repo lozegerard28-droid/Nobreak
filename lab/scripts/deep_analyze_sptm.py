@@ -4,10 +4,15 @@ Deep analysis of SPTM binary - find REMAP_REGION_RNX function and analyze for vu
 """
 
 import struct
+import sys
 from pathlib import Path
 
+# Add lab directory to path for config import
+sys.path.insert(0, str(Path(__file__).parent.parent))
+from config import SPTM_BIN
+
 def main():
-    sptm_path = Path('/home/martin/Jailbreak_13Pro/data/sptm.bin')
+    sptm_path = SPTM_BIN
     
     with open(sptm_path, 'rb') as f:
         data = f.read()

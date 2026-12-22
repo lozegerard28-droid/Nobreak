@@ -8,6 +8,10 @@ import struct
 import sys
 from pathlib import Path
 
+# Add lab directory to path for config import
+sys.path.insert(0, str(Path(__file__).parent.parent))
+from config import SPTM_BIN, TXM_BIN
+
 # Mach-O constants
 MH_MAGIC_64 = 0xfeedfacf
 MH_CIGAM_64 = 0xcffaedfe
@@ -187,7 +191,7 @@ def disassemble_region(code_data, start_offset, length=200):
                 print(f"      -> BLR/BR/RET at +{i+j}: 0x{word:08x}")
 
 def main():
-    sptm_path = Path('/home/martin/Jailbreak_13Pro/data/sptm.bin')
+    sptm_path = SPTM_BIN
     print(f"🔍 Parsing SPTM Mach-O: {sptm_path}")
     
     with open(sptm_path, 'rb') as f:

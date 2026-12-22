@@ -6,7 +6,12 @@ Searches for TXM entry points, type validation, PAC integration, etc.
 
 import struct
 import json
+import sys
 from pathlib import Path
+
+# Add lab directory to path for config import
+sys.path.insert(0, str(Path(__file__).parent.parent))
+from config import TXM_BIN, FINDINGS_DIR
 
 def find_strings(data: bytes, min_len: int = 4) -> list:
     strings = []
@@ -45,7 +50,7 @@ def analyze_macho_header(data: bytes) -> dict:
     }
 
 def main():
-    txm_path = Path('/home/martin/Jailbreak_13Pro/data/txm.bin')
+    txm_path = TXM_BIN
     print(f"🔍 Analyzing TXM: {txm_path}")
     print(f"   Size: {txm_path.stat().st_size} bytes")
     
