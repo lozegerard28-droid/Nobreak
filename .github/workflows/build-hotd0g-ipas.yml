@@ -1,0 +1,95 @@
+name: Build hotd0g IPAs (unsigned)
+
+# Builds two unsigned IPAs for the iPhone tests on iOS 27.3:
+#   1. hotd0g-original-unsigned.ipa  — upstream hotd0g, no change
+#   2. hotd0g-smuggle-unsigned.ipa   — hotd0g + "Write benign_smuggle.db" button (lab/tests/patch_hotd0g.py)
+# Unsigned: sign + install with your own Apple ID (xtool install / Sideloadly / Impactor ...).
+# hotd0g is GPL-3.0 (Simon Münch / lostfnm); the patched build is a GPL-3.0 derivative.
+
+on:
+  push:
+    branches:
+      - ia1/build-hotd0g-ipas
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: xcode-27
+    timeout-minutes: 20
+    steps:
+      - name: Checkout Nobreak (patch tools)
+        uses: actions/checkout@v4
+
+      - name: Clone hotd0g upstream (pinned)
+        run: |
+          git clone --quiet https://github.com/lostfnm/hotd0g.git "$RUNNER_TEMP/hotd0g-upstream"
+          git -C "$RUNNER_TEMP/hotd0g-upstream" checkout --quiet 74196365492f8c1132587869b60984aa7f8ab978
+          git -C "$RUNNER_TEMP/hotd0g-upstream" log -1 --oneline
+
+      - name: Show toolchain versions
+        run: |
+          xcodebuild -version
+          xcrun --sdk iphoneos --show-sdk-version
+
+      - name: Build original hotd0g (unsigned)
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/hotd0g-upstream/poc"
+          if ! xcodebuild -project hotd0g.xcodeproj -scheme hotd0g -configuration Release \
+            -sdk iphoneos -destination 'generic/platform=iOS' \
+            -derivedDataPath "$RUNNER_TEMP/dd-orig" \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" DEVELOPMENT_TEAM="" \
+            build > "$RUNNER_TEMP/build-orig.log" 2>&1; then
+            tail -80 "$RUNNER_TEMP/build-orig.log"
+            exit 1
+          fi
+          tail -5 "$RUNNER_TEMP/build-orig.log"
+          APP="$RUNNER_TEMP/dd-orig/Build/Products/Release-iphoneos/hotd0g.app"
+          test -x "$APP/hotd0g"
+          mkdir -p "$RUNNER_TEMP/pkg-orig/Payload"
+          cp -R "$APP" "$RUNNER_TEMP/pkg-orig/Payload/"
+          (cd "$RUNNER_TEMP/pkg-orig" && zip -qry "$RUNNER_TEMP/hotd0g-original-unsigned.ipa" Payload)
+
+      - name: Patch and build hotd0g with Write button (unsigned)
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -rf "$RUNNER_TEMP/hotd0g-patched"
+          cp -R "$RUNNER_TEMP/hotd0g-upstream" "$RUNNER_TEMP/hotd0g-patched"
+          python3 lab/tests/patch_hotd0g.py "$RUNNER_TEMP/hotd0g-patched/poc/hotd0g"
+          grep -q "Write benign_smuggle.db to Documents" "$RUNNER_TEMP/hotd0g-patched/poc/hotd0g/ContentView.swift"
+          cd "$RUNNER_TEMP/hotd0g-patched/poc"
+          if ! xcodebuild -project hotd0g.xcodeproj -scheme hotd0g -configuration Release \
+            -sdk iphoneos -destination 'generic/platform=iOS' \
+            -derivedDataPath "$RUNNER_TEMP/dd-patched" \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" DEVELOPMENT_TEAM="" \
+            build > "$RUNNER_TEMP/build-patched.log" 2>&1; then
+            tail -80 "$RUNNER_TEMP/build-patched.log"
+            exit 1
+          fi
+          tail -5 "$RUNNER_TEMP/build-patched.log"
+          APP="$RUNNER_TEMP/dd-patched/Build/Products/Release-iphoneos/hotd0g.app"
+          test -x "$APP/hotd0g"
+          mkdir -p "$RUNNER_TEMP/pkg-patched/Payload"
+          cp -R "$APP" "$RUNNER_TEMP/pkg-patched/Payload/"
+          (cd "$RUNNER_TEMP/pkg-patched" && zip -qry "$RUNNER_TEMP/hotd0g-smuggle-unsigned.ipa" Payload)
+
+      - name: Checksums and IPA listing
+        run: |
+          cd "$RUNNER_TEMP"
+          ls -la ./*.ipa
+          shasum -a 256 ./*.ipa | tee ipa-sha256.txt
+          for f in ./*.ipa; do echo "== $f"; unzip -l "$f"; done
+
+      - name: Upload unsigned IPAs
+        uses: actions/upload-artifact@v4
+        with:
+          name: hotd0g-ipas-unsigned
+          path: |
+            ${{ runner.temp }}/*.ipa
+            ${{ runner.temp }}/ipa-sha256.txt
+          if-no-files-found: error
