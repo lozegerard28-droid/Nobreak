@@ -94,6 +94,16 @@ nécessaire**.
   (24C69)**. Vérifier que le SPI existe toujours dans le LS de 27.3
   (dyld shared cache ou test live) avant de compter dessus.
 
+**Élément corroborant (2026-12-22)** : l'issue
+[OneiOS #288](https://github.com/akshaynexus/OneiOS/issues/288) (13/12/2026)
+documente un installateur utilisant **`registerContainerizedApplicationWithInfoDictionaries:`**
+sur iOS 27 et décrit les clés du dictionnaire d'inscription observées — les mêmes
+que celles de `uicache` (TrollStore / uikittools-ng) : `SignerOrganization`,
+`SignatureVersion` (132352), `SignerIdentity`, `HasMIDBasedSINF`, `MissingSINF`,
+`FamilyID`, `IsOnDemandInstallCapable`, `BundleNameIsLocalized`. **Utile pour T2** :
+ces clés doivent figurer dans notre dictionnaire d'inscription. Le SPI est donc bien
+la voie 27 ; reste à confirmer sa présence exacte en 24C69 (T3).
+
 ## 3. Blocage n°2 : la signature (le vrai cœur) — toujours ouvert ❌
 
 *(fait — cf. `docs/03-pistes.md` § 1, état des lieux CoreTrust)*
