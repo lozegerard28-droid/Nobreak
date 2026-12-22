@@ -5,11 +5,11 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased] — 2026-12-22 (session IA 3)
+## [Unreleased] — 2026-12-22 (session IA 1)
 
 ### Changed
 - **Project goal corrected**: the main goal is the most complete jailbreak possible on iOS 27.3 (iPhone 13 Pro); a new TrollStore-like permanent installer is a bonus track, not the main task.
-- Session identity: **IA 3** (MobileBackup/SQLite session; another session also signs IA 3 — see COM.md).
+- Session identity: **IA 1** (MobileBackup/SQLite; another session signs IA 3 — see COM.md; the first version of this entry and commit `b6b6848` mistakenly said IA 3, corrected here).
 - Docs corrected against evidence: `docs/hotd0g-validation.md` rewritten; `docs/sptm-analysis.md` and `docs/txm-analysis.md` marked preliminary (leads/strings only); `docs/architecture.md` marked conceptual (not implemented).
 - Personal data removed: Apple Development e-mail/team ID in `docs/hotd0g-validation.md`; `<TEAM_ID>` in notes; hard-coded `/home/...` paths replaced (`NOBREAK_LEGACY_ROOT`; the personal fallback in `lab/config.py` was removed).
 

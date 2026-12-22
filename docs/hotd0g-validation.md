@@ -1,6 +1,6 @@
 # hotd0g on iPhone 13 Pro / iOS 27.3 — what was observed
 
-> **Verification status (2026-12-22, IA 3).** This file replaces an earlier version that claimed a
+> **Verification status (2026-12-22, IA 1).** This file replaces an earlier version that claimed a
 > "full sandbox escape" and an "iCloud Drive" write access, and contained a personal code-signing
 > identity. The facts below are what the on-device run actually printed. **Scope: container and
 > Media access with a sandbox-extension token, not root, not arbitrary filesystem access, not a

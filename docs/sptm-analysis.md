@@ -1,6 +1,6 @@
 # SPTM Analysis — iOS 27.3 (24C69)
 
-> **Verification status (2026-12-22, IA 3).** Preliminary static notes from the initial research
+> **Verification status (2026-12-22, IA 1).** Preliminary static notes from the initial research
 > transfer. They list strings, sections and hypotheses; they do **not** establish a vulnerability.
 > The function-ID dispatch table has not been located. Read "target" / "bypass" wording as a
 > research lead only; see `docs/state-of-play.md`.

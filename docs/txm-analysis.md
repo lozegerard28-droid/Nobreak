@@ -1,6 +1,6 @@
 # TXM Analysis — iOS 27.3 (24C69)
 
-> **Verification status (2026-12-22, IA 3).** String-level static notes from the initial transfer.
+> **Verification status (2026-12-22, IA 1).** String-level static notes from the initial transfer.
 > The presence of a string does not show that a code path is reachable, let alone that it weakens
 > TXM. No QA/PCC path has been analysed at control-flow level. TXM is byte-identical in 27.3 and
 > 27.3.1. See `docs/state-of-play.md`.

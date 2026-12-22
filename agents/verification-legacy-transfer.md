@@ -1,4 +1,4 @@
-# Verification of the initial research transfer — 2026-12-22 (IA 3)
+# Verification of the initial research transfer — 2026-12-22 (IA 1)
 
 Review of the claims found in the initial transfer (`README.md`, `CHANGELOG.md`, `docs/`,
 `research/notes/session_summary.json`, first `COM.md` messages) against the device log and the

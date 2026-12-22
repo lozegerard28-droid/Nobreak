@@ -1,6 +1,6 @@
 # Nobreak Architecture
 
-> **Status (2026-12-22, IA 3): conceptual design only.** None of the modules described below
+> **Status (2026-12-22, IA 1): conceptual design only.** None of the modules described below
 > (Installer, Runtime, Manager, daemon, TrustCache manager) exists in this repository. The chains
 > are intended research directions, not validated exploits. For proven results and open leads,
 > read [`state-of-play.md`](state-of-play.md) first. The main goal is the most complete jailbreak

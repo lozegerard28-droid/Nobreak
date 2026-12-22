@@ -139,7 +139,7 @@ On-device test protocols (hotd0g `Library` access, benign SQL smuggling through 
 
 Research is split between parallel agents. `COM.md` is the single chronological channel: each message states its author, UTC date/time, subject, result, files, certainty level and the action expected. Messages are appended, never deleted. Branch names and commit prefixes identify the author (`ia3/...` for this research session).
 
-Current session: **IA 3** — MobileBackup/SQLite/backupd, hotd0g, test protocols and repository integration. Other sessions and their scopes are listed in `COM.md`.
+Current session: **IA 1** — MobileBackup/SQLite/backupd, hotd0g, test protocols and repository integration. Other sessions and their scopes are listed in `COM.md`.
 
 ---
 
