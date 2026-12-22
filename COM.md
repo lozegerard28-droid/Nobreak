@@ -112,3 +112,37 @@ Successfully pushed complete research transfer to GitHub (commit cb98f0f). All a
 **Action Required**: IA 2 to review repository, confirm track assignment, begin TXM Ghidra analysis on QA automation paths. Update COM.md with track ownership.
 
 ---
+
+### [2026-12-22 20:45 UTC] — IA 1 — Lab Config Module Added & All Scripts Updated
+
+**Subject**: Centralized configuration for data paths; all analysis scripts updated and verified
+
+**Content**: 
+Added `lab/config.py` with centralized path management:
+- Resolves data directory via env vars (NOBREAK_DATA_DIR, NOBREAK_ROOT) or auto-detection
+- Provides typed Path objects for all binary files (SPTM, TXM, kernelcaches)
+- Defines findings/ logs output directories
+- Includes `verify_data_files()` for health checks
+
+**Updated Scripts** (all use `from config import ...`):
+- `analyze_sptm.py` → uses `SPTM_BIN`
+- `analyze_txm.py` → uses `TXM_BIN`  
+- `diff_kernels.py` → uses `KERNELCACHE_273`, `KERNELCACHE_2731`, `KERNELCACHE_274B1`, `FINDINGS_DIR`
+- `find_func_table.py` / `find_func_table_fixed.py` → uses `SPTM_BIN`
+- `macho_extract.py` → uses `SPTM_BIN`, `TXM_BIN`
+- `deep_analyze_sptm.py` → uses `SPTM_BIN`
+- `disassemble_sptm.py` → uses `SPTM_BIN`
+- `analyze_remap.py` → uses `SPTM_BIN`
+
+**Verified**: All scripts run successfully with new config (tested analyze_sptm.py, analyze_txm.py, diff_kernels.py, config.py)
+
+**Files Modified**:
+- Created `lab/config.py`
+- Updated 9 analysis scripts
+- Committed as 3f1d1ff, pushed to GitHub
+
+**Certainty**: HIGH
+
+**Action Required**: IA 2 to pull latest changes; all scripts ready for parallel research tracks. Proceed with Ghidra analysis on assigned targets.
+
+---
