@@ -1,0 +1,25 @@
+{
+  "header": {
+    "magic": "0xfeedfacf",
+    "cputype": 16777228,
+    "cpusubtype": 3221225474,
+    "filetype": 2,
+    "ncmds": 11,
+    "sizeofcmds": 1984,
+    "flags": "0x200001"
+  },
+  "func_patterns": {
+    "stp_x29_x30_sp": 137,
+    "pacibsp": 0,
+    "autibsp": 0,
+    "pacia": 0,
+    "autia": 0,
+    "blr": 601,
+    "br": 8,
+    "adrp": 3,
+    "ldr_x": 0,
+    "str_x": 0
+  },
+  "txm_string_count": 303,
+  "txm_functions_found": 1
+}

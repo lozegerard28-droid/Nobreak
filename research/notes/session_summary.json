@@ -1,0 +1,201 @@
+{
+  "session_date": "2026-12-22",
+  "session_id": "initial_setup_and_analysis",
+  "device": "iPhone 13 Pro (iPhone14,2)",
+  "ios_version": "27.3 (24C69)",
+  "hardware": "A15 Bionic (T8110)",
+  "status": "COMPLETE - Initial analysis done, ready for deep research",
+  
+  "key_findings": {
+    "hotd0g": {
+      "status": "VALIDATED",
+      "tested_on": "iPhone 13 Pro / 27.3 (24C69)",
+      "result": "FULL SANDBOX ESCAPE",
+      "capabilities": [
+        "Read/write /private/var/mobile/Containers/Data/Application/* (447 containers)",
+        "Read/write /private/var/mobile/Media/* (DCIM, Downloads, etc.)",
+        "Read /private/var/mobile/Library/Mobile Documents/* (iCloud Drive)",
+        "inode sweep: 1.2M tried, 36k resolved, 3.2k hidden"
+      ],
+      "limitation": "fid= inode-based access blocked (Operation not permitted)"
+    },
+    
+    "sptm": {
+      "status": "ANALYZED",
+      "binary": "sptm.bin (1.2 MB, Mach-O arm64e)",
+      "critical_findings": {
+        "REMAP_REGION_RNX": {
+          "found": true,
+          "locations": [
+            "0x11ee0 - in function ID table (SPTM_FUNCTIONID_REMAP_REGION_RNX)",
+            "0x29d5 - debug string 'remap_region_rnx'"
+          ],
+          "significance": "KEY TARGET for SPTM bypass on A15 - allows remapping page tables"
+        },
+        "pac_integration": {
+          "auth_ptr": "__auth_ptr at 0x4f0",
+          "auth_rebase_key": "unsupported auth_rebase key error at 0x282c",
+          "ptrauth_user_key": "validate_sptm_ptrauth_user_key at 0x15870",
+          "function": "SPTM_FUNCTIONID_AUTH_USER_POINTER at 0x11bd0"
+        },
+        "uat_endpoints": [
+          "SPTM_UAT_ENDPOINT_MAP_TABLE",
+          "SPTM_UAT_ENDPOINT_UNMAP_TABLE", 
+          "SPTM_UAT_ENDPOINT_MAP_BEGIN/CONTINUE",
+          "SPTM_UAT_ENDPOINT_REVOKE_SAPT_MULTIPAGE",
+          "SPTM_UAT_ENDPOINT_SET_CTX_ID",
+          "SPTM_UAT_ENDPOINT_GET_INFO"
+        ],
+        "violation_strings": [
+          "VIOLATION_UAT_INVALID_ROOT_TABLE",
+          "VIOLATION_UAT_ILLEGAL_FW_TABLE",
+          "VIOLATION_UAT_ILLEGAL_PAGE_TABLE",
+          "VIOLATION_UAT_SAPT_REVOKE_PAGE_WAS_PERM_NA"
+        ],
+        "boot_strings": [
+          "SPTM synchronous exception taken from guest before XNU bootstrap",
+          "SPTM hibernation hook",
+          "uat_bootstrap_parse_dt"
+        ],
+        "cpu_address_space": [
+          "cpu_root_table_user_address_space_set_up/tear_down",
+          "txm_address_space_table"
+        ]
+      }
+    },
+    
+    "txm": {
+      "status": "ANALYZED",
+      "binary": "txm.bin (557 KB, Mach-O arm64e)",
+      "critical_findings": {
+        "qa_automation": {
+          "strings": [
+            "developer mode enabled due to QA automation",
+            "developer mode enabled due to PCC research build",
+            "developer mode disabled due to PCC release build"
+          ],
+          "significance": "TXM 27.3 has special QA/PCC code paths - potential attack surface"
+        },
+        "amfi_integration": [
+          "com.apple.amfid at 0x1257",
+          "com.apple.private.amfi.can-load-cdhash at 0x1431",
+          "unable to accelerate/decelerate entitlements"
+        ],
+        "platform_policies": [
+          "PlatformCode-Strict",
+          "security-mode-change-enable",
+          "platform code only policy",
+          "research configuration / extended research configuration"
+        ],
+        "debug_strings": [
+          "disallowed executable debug mapping",
+          "disallowed writable debug mapping due to developer mode",
+          "disallowed writable debug mapping due to address space",
+          "com.apple.private.cs.debugger"
+        ],
+        "txm_functions": [
+          "_txm_runtime_log at 0x4d26",
+          "TXM [Log]: prefix",
+          "TXM [Panic]: prefix"
+        ],
+        "secure_channel": [
+          "secure channel not supported on this platform",
+          "attempted to initialize secure channel again"
+        ]
+      }
+    },
+    
+    "kernel_diff_273_2731": {
+      "status": "COMPLETE",
+      "result": "NO CODE CHANGES",
+      "details": {
+        "size": "67,633,152 bytes (identical)",
+        "byte_differences": 934,
+        "diff_regions": 27,
+        "functions_total": 18884,
+        "functions_changed": 0,
+        "changes": "Only metadata: build numbers (24C63->24C70), Xcode paths, digests, UUIDs"
+      },
+      "conclusion": "27.3.1 fixes NO kernel vulnerabilities. CVE-2026-132409, 145402, 145396 still OPEN on 27.3"
+    },
+    
+    "signed_versions": {
+      "27.3": "24C69 - SIGNED",
+      "27.3.1": "24C101 - SIGNED (released 21 Dec 2026)",
+      "27.2.1": "24B156 - UNSIGNED",
+      "27.4_beta1": "24D5036h - NOT YET IN API",
+      "27.4_beta2": "NOT RELEASED"
+    },
+    
+    "cve_2731": {
+      "released": "21 Dec 2026",
+      "components": ["boringssl", "MobileBackup", "WebKit"],
+      "kernel_sptm_txm": "UNCHANGED",
+      "relevant_cve": "CVE-2026-145459 (MobileBackup SQLite) - may have been exploited per Citizen Lab/OpenAI"
+    }
+  },
+  
+  "next_research_priorities": [
+    {
+      "priority": 1,
+      "target": "SPTM REMAP_REGION_RNX deep analysis",
+      "action": "Ghidra headless analysis of sptm.bin focusing on REMAP_REGION_RNX function, UAT endpoints, and PAC integration",
+      "goal": "Find logic flaw or missing check in remap_region_rnx for A15 SPTM bypass"
+    },
+    {
+      "priority": 2,
+      "target": "TXM QA automation code paths",
+      "action": "Analyze TXM 'QA automation' and 'PCC research build' branches for debug/privilege escalation paths",
+      "goal": "Find if QA paths disable TXM checks or allow type confusion"
+    },
+    {
+      "priority": 3,
+      "target": "Kernel N-day hunt",
+      "action": "Monitor for 27.4 beta 1/2 release, diff kernelcache against 27.3 for CVE-2026-132409 fix",
+      "goal": "Identify kernel RCE N-day still open on 27.3"
+    },
+    {
+      "priority": 4,
+      "target": "PAC bypass for A15",
+      "action": "Analyze SPTM ptrauth_user_key validation and SPTP_FUNCTIONID_AUTH_USER_POINTER",
+      "goal": "Adapt existing PAC bypass (sign_flip/pacbypass) to A15 keys"
+    },
+    {
+      "priority": 5,
+      "target": "MobileBackup CVE-2026-145459",
+      "action": "Extract backupd/MobileBackup from 27.3 and 27.3.1 IPSW .aea images, diff for SQLite handling changes",
+      "goal": "PoC for backup-based RCE (Citizen Lab reported exploited)"
+    }
+  ],
+  
+  "automation_status": {
+    "monitor_ios": "ACTIVE - checks ipsw.me, GitHub, Apple CVEs",
+    "continuous_runner": "READY - run_continuous.sh (30min cycles, sleeps 2-7am)",
+    "scripts_ready": [
+      "analyze_sptm.py",
+      "analyze_txm.py", 
+      "diff_kernels.py",
+      "monitor_ios.py"
+    ],
+    "data_ready": [
+      "kernelcache.macho (27.3)",
+      "kernelcache_27.3.1.macho",
+      "sptm.bin / sptm_27.3.1.bin",
+      "txm.bin / txm_27.3.1.bin"
+    ]
+  },
+  
+  "session_end_state": {
+    "ready_for_next_session": true,
+    "resume_command": "cd ~/Jailbreak_13Pro && ./automation/run_continuous.sh",
+    "key_files_to_review": [
+      "findings/sptm_analysis.json",
+      "findings/txm_analysis.json",
+      "findings/kernel_diff_273_2731.json",
+      "logs/sptm_analysis.log",
+      "logs/txm_analysis.log",
+      "logs/kernel_diff.log",
+      "logs/monitor.log"
+    ]
+  }
+}
