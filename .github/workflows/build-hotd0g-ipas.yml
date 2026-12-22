@@ -61,6 +61,7 @@ jobs:
           rm -rf "$RUNNER_TEMP/hotd0g-patched"
           cp -R "$RUNNER_TEMP/hotd0g-upstream" "$RUNNER_TEMP/hotd0g-patched"
           python3 lab/tests/patch_hotd0g.py "$RUNNER_TEMP/hotd0g-patched/poc/hotd0g"
+          rm -f "$RUNNER_TEMP/hotd0g-patched/poc/hotd0g/"*.pre-smuggle-test.bak
           grep -q "Write benign_smuggle.db to Documents" "$RUNNER_TEMP/hotd0g-patched/poc/hotd0g/ContentView.swift"
           cd "$RUNNER_TEMP/hotd0g-patched/poc"
           if ! xcodebuild -project hotd0g.xcodeproj -scheme hotd0g -configuration Release \
