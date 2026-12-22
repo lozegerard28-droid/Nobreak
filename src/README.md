@@ -1,25 +1,38 @@
-# src/ — Code source de Nobreak
+# src — Nobreak source code
 
-**Aucun code fonctionnel à ce jour.** Nobreak n'existe pas encore comme
-logiciel : la condition préalable (faille de signature ou chaîne d'accès
-équivalente sur iOS 27.3) n'est pas résolue (cf. `docs/03-pistes.md`).
+Nobreak is in the research phase. **No installer, daemon, signer, jailbreak payload or user
+interface is implemented yet.** The architecture in [`docs/architecture.md`](../docs/architecture.md)
+is a design target, not code.
 
-## Ce qui y sera construit (phases P3+ de `docs/00-matrice.md`)
+The only program in `src/` is the lab instrument used to reproduce the SQLite behaviour that
+`backupd` triggers when it compacts a database (see [`docs/mobilebackup.md`](../docs/mobilebackup.md)):
 
+| Path | Description |
+| --- | --- |
+| `probe/vacuum_probe.c` | C harness for SQLite 3.54.0 (moved from `lab/sqlite/sim.c`). It crafts databases and runs `VACUUM main INTO` on a fresh `SQLITE_OPEN_READONLY` connection, as `+[MBSQLiteFileHandle compactSQLiteDatabaseAtPath:toPath:error:]` does. |
+| `probe/Makefile` | Builds `vacuum_probe` against an SQLite 3.54.0 amalgamation. |
+| `probe/README.md` | Build and usage notes. |
+
+Build and test from the repository root:
+
+```sh
+make -C src/probe AMAL=/tmp/nobreak/sqlite-amalgamation-3540000
+sh tests/run_local_smuggling.sh
 ```
-src/
-  installer/     — l'installateur d'apps IPA permanent (cœur « TrollStore-like »)
-  helper/        — composant privilégié installé une fois (mécanisme selon la faille)
-  coretrust/     — couche de signature (ChOma ou équivalent, port iOS 26+ :
-                   CS_EXECSEG_MAIN_BINARY, erreur 181 / PR #967 à résoudre)
-  ui/            — interface simple (objectif 9) : liste d'apps, installation
-                   d'IPA depuis Files/Safari, gestion
-  cli/           — outil de ligne de commande pour tests (xtool-compatible)
-```
 
-## Règles
+`tests/run_local_smuggling.sh` downloads the SQLite 3.54.0 amalgamation if needed and replays the
+whole lab test (SQL smuggling proof + FTS5 CVE-2026-154739 chain under AddressSanitizer).
 
-- Ne jamais commiter de binaire signé, de provisionning profile, de certificat.
-- Chaque composant documenté dans `docs/` (prérequis, build, limites).
-- Un prototype n'est « fonctionnel » qu'après test concluant sur appareil
-  (règle projet : jamais de revendication sans preuve).
+Field-test helpers that are not part of Nobreak itself live in `lab/tests/` (for example
+`inspect_backup.py`, which looks for a smuggled table in a backup copy).
+
+## Planned components (not implemented)
+
+- `installer` — permanent install of IPAs (needs a signature bypass or equivalent first).
+- `runtime` — launch of installed apps after reboot.
+- `manager` — on-device UI/CLI.
+- `post-exploit` — helper executed with the privileges of the entry point (today `backupd` is a
+  research target, not a working privilege-escalation chain).
+
+Nothing in this folder should be presented as a working Nobreak until it has been tested on a
+device and the protocol in [`lab/tests/`](../lab/tests/README.md) has been followed.

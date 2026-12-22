@@ -1,0 +1,108 @@
+
++[MBSQLiteFileHandle isSQLiteFileAtPath:result:error:]:
+0x100167068:  7f 23 03 d5   pacibsp
+0x10016706c:  ff 83 01 d1   sub	sp, sp, #0x60
+0x100167070:  f8 5f 02 a9   stp	x24, x23, [sp, #0x20]
+0x100167074:  f6 57 03 a9   stp	x22, x21, [sp, #0x30]
+0x100167078:  f4 4f 04 a9   stp	x20, x19, [sp, #0x40]
+0x10016707c:  fd 7b 05 a9   stp	fp, lr, [sp, #0x50]
+0x100167080:  fd 43 01 91   add	fp, sp, #0x50
+0x100167084:  f5 03 04 aa   mov	x21, x4
+0x100167088:  f4 03 03 aa   mov	x20, x3
+0x10016708c:  34 9b 03 94   bl	j__objc_retain_x2
+0x100167090:  f3 03 00 aa   mov	x19, x0
+0x100167094:  e3 f4 03 94   bl	j__objc_msgSend(x0, "length")
+0x100167098:  f6 03 00 aa   mov	x22, x0
+0x10016709c:  60 11 00 90   adrp	x0, 0x100393000
+0x1001670a0:  00 20 3a 91   add	x0, x0, #0xe88 ; "/private"
+0x1001670a4:  df f4 03 94   bl	j__objc_msgSend(x0, "length")
+0x1001670a8:  f7 03 00 aa   mov	x23, x0
+0x1001670ac:  80 11 00 d0   adrp	x0, 0x100399000
+0x1001670b0:  00 20 2a 91   add	x0, x0, #0xa88 ; "-journal"
+0x1001670b4:  db f4 03 94   bl	j__objc_msgSend(x0, "length")
+0x1001670b8:  e8 02 00 8b   add	x8, x23, x0
+0x1001670bc:  09 80 80 52   mov	w9, #0x400
+0x1001670c0:  28 01 08 cb   sub	x8, x9, x8
+0x1001670c4:  df 02 08 eb   cmp	x22, x8
+0x1001670c8:  e9 03 00 54   b.ls	loc_100167144 ; ⤵ 0x7c
+0x1001670cc:  64 95 03 94   bl	j__MBGetDefaultLog
+0x1001670d0:  7f 9a 03 94   bl	j__objc_claimAutoreleasedReturnValue
+0x1001670d4:  f5 03 00 aa   mov	x21, x0
+0x1001670d8:  21 00 80 52   mov	w1, #0x1
+0x1001670dc:  98 9b 03 94   bl	j__os_log_type_enabled
+0x1001670e0:  80 02 00 34   cbz	w0, loc_100167130 ; ⤵ 0x50
+0x1001670e4:  28 09 00 d0   adrp	x8, 0x10028d000
+0x1001670e8:  00 c1 46 fd   ldr	d0, [x8, #0xd80]
+0x1001670ec:  e0 13 00 bd   str	s0, [sp, #0x10]
+0x1001670f0:  f3 43 01 f8   stur	x19, [sp, #0x14]
+0x1001670f4:  c0 f4 ff b0   adrp	x0, 0x100000000
+0x1001670f8:  00 00 00 91   add	x0, x0, #0 ; __mh_execute_header
+0x1001670fc:  a3 0f 00 b0   adrp	x3, 0x10035c000
+0x100167100:  63 84 2b 91   add	x3, x3, #0xae1 ; "File path too long to handle as a SQLite file: %@"
+0x100167104:  e4 43 00 91   add	x4, sp, #0x10
+0x100167108:  e1 03 15 aa   mov	x1, x21
+0x10016710c:  22 00 80 52   mov	w2, #0x1
+0x100167110:  85 01 80 52   mov	w5, #0xc
+0x100167114:  ca 97 03 94   bl	j___os_log_impl
+0x100167118:  f3 03 00 f9   str	x19, [sp]
+0x10016711c:  00 11 00 90   adrp	x0, 0x100387000
+0x100167120:  00 a0 38 91   add	x0, x0, #0xe28 ; "I "
+0x100167124:  61 0d 00 f0   adrp	x1, 0x100316000
+0x100167128:  21 f0 0d 91   add	x1, x1, #0x37c ; "File path too long to handle as a SQLite file: %@"
+0x10016712c:  88 97 03 94   bl	j___MBLog
+0x100167130:  ; loc_100167130
+0x100167130:  c3 9a 03 94   bl	j__objc_release_x21
+0x100167134:  54 00 00 b4   cbz	x20, loc_10016713c ; ⤵ 0x8
+0x100167138:  ; loc_100167138
+0x100167138:  9f 02 00 39   strb	wzr, [x20]
+0x10016713c:  ; loc_10016713c
+0x10016713c:  34 00 80 52   mov	w20, #0x1
+0x100167140:  1d 00 00 14   b	loc_1001671b4 ; ⤵ 0x74
+0x100167144:  ; loc_100167144
+0x100167144:  e0 03 13 aa   mov	x0, x19
+0x100167148:  a8 25 00 94   bl	0x1001707e8
+0x10016714c:  60 00 00 34   cbz	w0, loc_100167158 ; ⤵ 0xc
+0x100167150:  54 ff ff b5   cbnz	x20, loc_100167138 ; ⤴ -0x18
+0x100167154:  fa ff ff 17   b	loc_10016713c ; ⤴ -0x18
+0x100167158:  ; loc_100167158
+0x100167158:  c8 13 00 b0   adrp	x8, 0x1003e0000
+0x10016715c:  00 61 2b 91   add	x0, x8, #0xad8 ; MBBasicFileHandle
+0x100167160:  e2 03 13 aa   mov	x2, x19
+0x100167164:  03 20 80 52   mov	w3, #0x100
+0x100167168:  04 00 80 52   mov	w4, #0
+0x10016716c:  e5 03 15 aa   mov	x5, x21
+0x100167170:  dc c2 03 94   bl	j__objc_msgSend(x0, "basicFileHandleWithPath:flags:mode:error:")
+0x100167174:  56 9a 03 94   bl	j__objc_claimAutoreleasedReturnValue
+0x100167178:  f6 03 00 aa   mov	x22, x0
+0x10016717c:  80 01 00 b4   cbz	x0, loc_1001671ac ; ⤵ 0x30
+0x100167180:  08 12 00 90   adrp	x8, 0x1003a7000
+0x100167184:  00 3d 42 f9   ldr	x0, [x8, #0x478] ; __got.MBSQLiteFileHandle
+0x100167188:  e2 03 16 aa   mov	x2, x22
+0x10016718c:  e3 03 14 aa   mov	x3, x20
+0x100167190:  e4 03 15 aa   mov	x4, x21
+0x100167194:  7b f1 03 94   bl	j__objc_msgSend(x0, "isSQLiteFileHandle:result:error:")
+0x100167198:  f4 03 00 aa   mov	x20, x0
+0x10016719c:  e0 03 16 aa   mov	x0, x22
+0x1001671a0:  02 00 80 d2   mov	x2, #0
+0x1001671a4:  77 c7 03 94   bl	j__objc_msgSend(x0, "closeWithError:")
+0x1001671a8:  02 00 00 14   b	loc_1001671b0 ; ⤵ 0x8
+0x1001671ac:  ; loc_1001671ac
+0x1001671ac:  14 00 80 52   mov	w20, #0
+0x1001671b0:  ; loc_1001671b0
+0x1001671b0:  a7 9a 03 94   bl	j__objc_release_x22
+0x1001671b4:  ; loc_1001671b4
+0x1001671b4:  96 9a 03 94   bl	j__objc_release_x19
+0x1001671b8:  e0 03 14 aa   mov	x0, x20
+0x1001671bc:  fd 7b 45 a9   ldp	fp, lr, [sp, #0x50]
+0x1001671c0:  f4 4f 44 a9   ldp	x20, x19, [sp, #0x40]
+0x1001671c4:  f6 57 43 a9   ldp	x22, x21, [sp, #0x30]
+0x1001671c8:  f8 5f 42 a9   ldp	x24, x23, [sp, #0x20]
+0x1001671cc:  ff 83 01 91   add	sp, sp, #0x60
+0x1001671d0:  ff 0f 5f d6   retab
+
++[MBSQLiteFileHandle isSQLiteFileHandle:result:error:]:
+0x1001671d4:  7f 23 03 d5   pacibsp
+0x1001671d8:  ff 83 02 d1   sub	sp, sp, #0xa0
+0x1001671dc:  f8 5f 06 a9   stp	x24, x23, [sp, #0x60]
+0x1001671e0:  f6 57 07 a9   stp	x22, x21, [sp, #0x70]
+

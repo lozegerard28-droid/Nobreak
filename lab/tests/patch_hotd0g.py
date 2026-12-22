@@ -1,0 +1,197 @@
+#!/usr/bin/env python3
+"""
+patch_hotd0g.py - add a test-only "Write benign_smuggle.db" button to hotd0g.
+
+Usage:
+    python3 patch_hotd0g.py [path-to-hotd0g-source]
+
+[path-to-hotd0g-source] can be:
+  * the folder that contains ContentView.swift / Hotd0gShim.m / Hotd0gShim.h
+    (normally <hotd0g>/poc/hotd0g),
+  * <hotd0g>/poc,
+  * or the hotd0g repo root.
+If omitted, the script tries research/upstream/hotd0g/poc/hotd0g next to this
+file (workspace layout).
+
+What it changes (3 files, originals saved as *.pre-smuggle-test.bak):
+  * Hotd0gShim.h : declares hd_write(NSString *path, NSData *data)
+  * Hotd0gShim.m : implements hd_write() with open(O_WRONLY|O_CREAT|O_TRUNC)+write
+  * ContentView.swift : adds a "Test SQLite (VACUUM smuggling)" section with
+      - "Write benign_smuggle.db to Documents"  (writes the embedded base64 DB
+        into the app's own Documents folder: .../Containers/Data/Application/
+        <UUID>/Documents/benign_smuggle.db, always writable by the app itself)
+      - "Delete benign_smuggle.db"
+    and embeds lab/tests/benign_smuggle.db as base64 (BENIGN_SMUGGLE_B64).
+The DB is benign: during a backup, VACUUM only executes SELECT 42 to create a
+table pwn(v) in the compacted copy.  No memory-corruption content (no FTS5).
+The source tree is NOT modified in place unless you pass its path; a copy of
+the upstream repo can be patched freely.  hotd0g is GPL-3.0: this patch is
+offered under the same license.
+"""
+import os
+import shutil
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+B64_PATH = os.path.join(HERE, "benign_smuggle.b64")
+ORIG_SHA256 = "d6b00a42790af5ebd65910669d36f43e343b44e22793db575043a99a3f7e16ce"
+MARKER = "benign-smuggle test"
+
+SECTION = '''
+                // BEGIN benign-smuggle test
+                Section("Test SQLite (VACUUM smuggling)") {
+                    Button("Write benign_smuggle.db to Documents") { writeBenignSmuggleDB() }
+                    Button("Delete benign_smuggle.db") { deleteBenignSmuggleDB() }
+                }
+                // END benign-smuggle test
+'''
+
+FUNCS = '''    // BEGIN benign-smuggle test
+    // Test-only: write a crafted SQLite DB into THIS app's own Documents folder.
+    // The DB is benign: during backup VACUUM it only runs SELECT 42.
+    func writeBenignSmuggleDB() {
+        let docs = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
+        let p = docs.appendingPathComponent("benign_smuggle.db").path
+        guard let data = Data(base64Encoded: BENIGN_SMUGGLE_B64, options: .ignoreUnknownCharacters) else {
+            console.append("test db: bad embedded base64")
+            return
+        }
+        let r = asDict(hd_write(p, data))
+        console.append("test db: write ok=\\(r.bool("ok")) errno=\\(r["errnoValue"] ?? "?") bytes=\\(r["size"] ?? "?")")
+        console.append("test db: path=\\(p)")
+        let st = asDict(hd_status(p))
+        console.append("test db: exists=\\(st.bool("exists")) size=\\(st["size"] ?? "?") writable=\\(st.bool("writable"))")
+    }
+
+    func deleteBenignSmuggleDB() {
+        let docs = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
+        let p = docs.appendingPathComponent("benign_smuggle.db").path
+        do {
+            try FileManager.default.removeItem(atPath: p)
+            console.append("test db: removed \\(p)")
+        } catch {
+            console.append("test db: remove failed: \\(error.localizedDescription)")
+        }
+    }
+    // END benign-smuggle test
+
+'''
+
+SECTION_ANCHOR = '                Section("Log") {'
+FUNC_ANCHOR = '    /// Prove the reach: resolve the path, then list it, read one file, and show the'
+H_ANCHOR = 'NSDictionary *hd_read(NSString *path, unsigned long long offset, unsigned long long maxBytes);'
+
+WRITE_M = '''
+#pragma mark - benign-smuggle test helper (writes a file)
+
+NSDictionary *hd_write(NSString *path, NSData *data) {
+    const char *p = path ? path.fileSystemRepresentation : NULL;
+    if (!p || !data) return @{ @"ok": @NO, @"errnoValue": @(EINVAL) };
+    int fd = open(p, O_WRONLY | O_CREAT | O_TRUNC, 0644);
+    if (fd < 0) return @{ @"ok": @NO, @"errnoValue": @(errno) };
+    const uint8_t *bytes = (const uint8_t *)data.bytes;
+    size_t left = (size_t)data.length, done = 0;
+    while (left > 0) {
+        ssize_t n = write(fd, bytes + done, left);
+        if (n <= 0) {
+            int e = errno;
+            close(fd);
+            unlink(p);
+            return @{ @"ok": @NO, @"errnoValue": @(e) };
+        }
+        done += (size_t)n;
+        left -= (size_t)n;
+    }
+    fsync(fd);
+    close(fd);
+    return @{ @"ok": @YES, @"errnoValue": @0, @"size": @(data.length) };
+}
+'''
+
+
+def find_src(arg):
+    candidates = []
+    if arg:
+        a = os.path.abspath(arg)
+        candidates = [a, os.path.join(a, "poc", "hotd0g"), os.path.join(a, "hotd0g")]
+    else:
+        here = HERE
+        candidates = [
+            os.path.normpath(os.path.join(here, "..", "..", "research", "upstream", "hotd0g", "poc", "hotd0g")),
+        ]
+    for c in candidates:
+        if os.path.isfile(os.path.join(c, "ContentView.swift")) and os.path.isfile(os.path.join(c, "Hotd0gShim.m")):
+            return c
+    sys.exit("ERROR: hotd0g source folder not found. Pass the folder containing ContentView.swift and Hotd0gShim.m")
+
+
+def backup_once(path):
+    bak = path + ".pre-smuggle-test.bak"
+    if not os.path.exists(bak):
+        shutil.copy2(path, bak)
+
+
+def wrap96(s, width=96):
+    return "\n".join(s[i:i + width] for i in range(0, len(s), width))
+
+
+def main():
+    src = find_src(sys.argv[1] if len(sys.argv) > 1 else None)
+    with open(B64_PATH, "r", encoding="ascii") as f:
+        b64 = "".join(f.read().split())
+    print("hotd0g source:", src)
+    print("embedded DB   : %d base64 chars (benign_smuggle.db sha256 %s)" % (len(b64), ORIG_SHA256))
+
+    # --- Hotd0gShim.h
+    p = os.path.join(src, "Hotd0gShim.h")
+    s = open(p, "r", encoding="utf-8").read()
+    if MARKER in s:
+        print("Hotd0gShim.h already patched")
+    else:
+        if H_ANCHOR not in s:
+            sys.exit("ERROR: anchor not found in Hotd0gShim.h")
+        backup_once(p)
+        s = s.replace(H_ANCHOR, H_ANCHOR + "\nNSDictionary *hd_write(NSString *path, NSData *data);  // benign-smuggle test helper", 1)
+        open(p, "w", encoding="utf-8").write(s)
+        print("patched", p)
+
+    # --- Hotd0gShim.m
+    p = os.path.join(src, "Hotd0gShim.m")
+    s = open(p, "r", encoding="utf-8").read()
+    if MARKER in s:
+        print("Hotd0gShim.m already patched")
+    else:
+        backup_once(p)
+        if not s.endswith("\n"):
+            s += "\n"
+        s += WRITE_M
+        open(p, "w", encoding="utf-8").write(s)
+        print("patched", p)
+
+    # --- ContentView.swift
+    p = os.path.join(src, "ContentView.swift")
+    s = open(p, "r", encoding="utf-8").read()
+    if MARKER in s:
+        print("ContentView.swift already patched")
+    else:
+        if SECTION_ANCHOR not in s or FUNC_ANCHOR not in s:
+            sys.exit("ERROR: anchors not found in ContentView.swift")
+        backup_once(p)
+        s = s.replace(SECTION_ANCHOR, SECTION.lstrip("\n") + "\n" + SECTION_ANCHOR, 1)
+        s = s.replace(FUNC_ANCHOR, FUNCS + FUNC_ANCHOR, 1)
+        if not s.endswith("\n"):
+            s += "\n"
+        s += ('\n// BEGIN benign-smuggle test\n'
+              '// Base64 of lab/tests/benign_smuggle.db (sha256 %s).\n'
+              '// Test-only, benign: VACUUM of this DB only executes SELECT 42.\n'
+              'private let BENIGN_SMUGGLE_B64 = """\n%s\n"""\n'
+              '// END benign-smuggle test\n') % (ORIG_SHA256, wrap96(b64))
+        open(p, "w", encoding="utf-8").write(s)
+        print("patched", p)
+
+    print("done. Rebuild/reinstall hotd0g (e.g. `xtool-beta dev run --scheme hotd0g`),")
+    print("open the app, press 'Write benign_smuggle.db to Documents', check the log.")
+
+
+if __name__ == "__main__":
+    main()

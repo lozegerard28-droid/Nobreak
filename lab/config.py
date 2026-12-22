@@ -27,11 +27,6 @@ def _resolve_base_dir() -> Path:
     if local_data.exists():
         return local_data
     
-    # Check for original Jailbreak_13Pro location
-    original = Path('/home/martin/Jailbreak_13Pro/data')
-    if original.exists():
-        return original
-    
     # Fallback to current directory
     return Path.cwd() / 'data'
 

@@ -1,0 +1,68 @@
+
+-[MBCKFile isSQLiteFile]:
+0x1000910c0:  7f 23 03 d5   pacibsp
+0x1000910c4:  ff 03 01 d1   sub	sp, sp, #0x40
+0x1000910c8:  f6 57 01 a9   stp	x22, x21, [sp, #0x10]
+0x1000910cc:  f4 4f 02 a9   stp	x20, x19, [sp, #0x20]
+0x1000910d0:  fd 7b 03 a9   stp	fp, lr, [sp, #0x30]
+0x1000910d4:  fd c3 00 91   add	fp, sp, #0x30
+0x1000910d8:  01 f3 06 94   bl	j__objc_retain
+0x1000910dc:  f3 03 00 aa   mov	x19, x0
+0x1000910e0:  73 f3 06 94   bl	j__objc_sync_enter
+0x1000910e4:  48 1a 00 f0   adrp	x8, 0x1003dc000
+0x1000910e8:  16 09 83 b9   ldrsw	x22, [x8, #0x308]
+0x1000910ec:  68 02 16 8b   add	x8, x19, x22
+0x1000910f0:  14 01 40 39   ldrb	w20, [x8]
+0x1000910f4:  f4 02 08 37   tbnz	w20, #0x1, loc_100091150 ; ⤵ 0x5c
+0x1000910f8:  ff 3f 00 39   strb	wzr, [sp, #0xf]
+0x1000910fc:  a8 18 00 d0   adrp	x8, 0x1003a7000
+0x100091100:  15 3d 42 f9   ldr	x21, [x8, #0x478] ; __got.MBSQLiteFileHandle
+0x100091104:  e0 03 13 aa   mov	x0, x19
+0x100091108:  6e 12 07 94   bl	j__objc_msgSend(x0, "absolutePath")
+0x10009110c:  70 f2 06 94   bl	j__objc_claimAutoreleasedReturnValue
+0x100091110:  f4 03 00 aa   mov	x20, x0
+0x100091114:  e3 3f 00 91   add	x3, sp, #0xf
+0x100091118:  e0 03 15 aa   mov	x0, x21
+0x10009111c:  e2 03 14 aa   mov	x2, x20
+0x100091120:  04 00 80 d2   mov	x4, #0
+0x100091124:  8f 49 07 94   bl	j__objc_msgSend(x0, "isSQLiteFileAtPath:result:error:")
+0x100091128:  f5 03 00 aa   mov	x21, x0
+0x10009112c:  c0 f2 06 94   bl	j__objc_release_x20
+0x100091130:  e8 3f 40 39   ldrb	w8, [sp, #0xf]
+0x100091134:  bf 02 00 71   cmp	w21, #0
+0x100091138:  69 6a 76 38   ldrb	w9, [x19, x22]
+0x10009113c:  14 11 9f 1a   csel	w20, w8, wzr, ne
+0x100091140:  28 15 1e 12   and	w8, w9, #0xfc
+0x100091144:  88 02 08 2a   orr	w8, w20, w8
+0x100091148:  08 01 1f 32   orr	w8, w8, #0x2
+0x10009114c:  68 6a 36 38   strb	w8, [x19, x22]
+0x100091150:  ; loc_100091150
+0x100091150:  e0 03 13 aa   mov	x0, x19
+0x100091154:  5a f3 06 94   bl	j__objc_sync_exit
+0x100091158:  ad f2 06 94   bl	j__objc_release_x19
+0x10009115c:  80 02 00 12   and	w0, w20, #0x1
+0x100091160:  fd 7b 43 a9   ldp	fp, lr, [sp, #0x30]
+0x100091164:  f4 4f 42 a9   ldp	x20, x19, [sp, #0x20]
+0x100091168:  f6 57 41 a9   ldp	x22, x21, [sp, #0x10]
+0x10009116c:  ff 03 01 91   add	sp, sp, #0x40
+0x100091170:  ff 0f 5f d6   retab
+0x100091174:  f4 03 00 aa   mov	x20, x0
+0x100091178:  e0 03 13 aa   mov	x0, x19
+0x10009117c:  50 f3 06 94   bl	j__objc_sync_exit
+0x100091180:  e0 03 14 aa   mov	x0, x20
+0x100091184:  86 ef 06 94   bl	j___Unwind_Resume
+
+-[MBCKFile hadTemporarySQLiteArchive]:
+0x100091188:  48 1a 00 f0   adrp	x8, 0x1003dc000
+0x10009118c:  08 09 83 b9   ldrsw	x8, [x8, #0x308]
+0x100091190:  08 00 08 8b   add	x8, x0, x8
+0x100091194:  08 01 40 39   ldrb	w8, [x8]
+0x100091198:  00 09 02 53   ubfx	w0, w8, #0x2, #0x1
+0x10009119c:  c0 03 5f d6   ret
+
+-[MBCKFile _compactSQLiteDatabaseAtPath:temporaryDirectory:account:error:]:
+0x1000911a0:  7f 23 03 d5   pacibsp
+0x1000911a4:  ff 83 02 d1   sub	sp, sp, #0xa0
+0x1000911a8:  e9 23 03 6d   stp	d9, d8, [sp, #0x30]
+0x1000911ac:  fc 6f 04 a9   stp	x28, x27, [sp, #0x40]
+

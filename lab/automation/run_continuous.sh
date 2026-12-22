@@ -4,7 +4,7 @@
 
 set -euo pipefail
 
-BASE_DIR="/home/martin/Jailbreak_13Pro"
+BASE_DIR="${NOBREAK_LEGACY_ROOT:-$(cd "$(dirname "$0")/.." && pwd)}"
 LOG_DIR="$BASE_DIR/logs"
 SCRIPTS_DIR="$BASE_DIR/scripts"
 PYTHON="/usr/bin/python3"

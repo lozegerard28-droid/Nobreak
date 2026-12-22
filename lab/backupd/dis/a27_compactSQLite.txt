@@ -1,0 +1,745 @@
+
++[MBSQLiteFileHandle compactSQLiteDatabaseAtPath:toPath:error:]:
+0x1001679d0:  7f 23 03 d5   pacibsp
+0x1001679d4:  eb 2b b8 6d   stp	d11, d10, [sp, #-0x80]!
+0x1001679d8:  e9 23 01 6d   stp	d9, d8, [sp, #0x10]
+0x1001679dc:  fc 6f 02 a9   stp	x28, x27, [sp, #0x20]
+0x1001679e0:  fa 67 03 a9   stp	x26, x25, [sp, #0x30]
+0x1001679e4:  f8 5f 04 a9   stp	x24, x23, [sp, #0x40]
+0x1001679e8:  f6 57 05 a9   stp	x22, x21, [sp, #0x50]
+0x1001679ec:  f4 4f 06 a9   stp	x20, x19, [sp, #0x60]
+0x1001679f0:  fd 7b 07 a9   stp	fp, lr, [sp, #0x70]
+0x1001679f4:  fd c3 01 91   add	fp, sp, #0x70
+0x1001679f8:  ff 43 07 d1   sub	sp, sp, #0x1d0
+0x1001679fc:  f6 03 04 aa   mov	x22, x4
+0x100167a00:  f4 03 03 aa   mov	x20, x3
+0x100167a04:  d6 98 03 94   bl	j__objc_retain_x2
+0x100167a08:  f3 03 00 aa   mov	x19, x0
+0x100167a0c:  d8 98 03 94   bl	j__objc_retain_x20
+0x100167a10:  96 50 00 b4   cbz	x22, loc_100168420 ; ⤵ 0xa10
+0x100167a14:  f4 03 00 aa   mov	x20, x0
+0x100167a18:  fb 03 04 91   add	x27, sp, #0x100
+0x100167a1c:  e0 03 13 aa   mov	x0, x19
+0x100167a20:  b3 98 03 94   bl	j__objc_retainAutorelease
+0x100167a24:  67 dc 03 94   bl	j__objc_msgSend(x0, "fileSystemRepresentation")
+0x100167a28:  f8 03 00 aa   mov	x24, x0
+0x100167a2c:  e0 03 14 aa   mov	x0, x20
+0x100167a30:  af 98 03 94   bl	j__objc_retainAutorelease
+0x100167a34:  63 dc 03 94   bl	j__objc_msgSend(x0, "fileSystemRepresentation")
+0x100167a38:  f7 03 00 aa   mov	x23, x0
+0x100167a3c:  bf 83 17 f8   stur	xzr, [fp, #-0x88]
+0x100167a40:  08 12 00 90   adrp	x8, 0x1003a7000
+0x100167a44:  00 51 42 f9   ldr	x0, [x8, #0x4a0] ; __got.class_MBSuspendingClock
+0x100167a48:  55 98 03 94   bl	j__objc_opt_new
+0x100167a4c:  f5 03 00 aa   mov	x21, x0
+0x100167a50:  00 e4 00 6f   movi	v0.2d, #0
+0x100167a54:  e0 83 0c ad   stp	q0, q0, [sp, #0x190]
+0x100167a58:  e0 83 0b ad   stp	q0, q0, [sp, #0x170]
+0x100167a5c:  e0 83 0a ad   stp	q0, q0, [sp, #0x150]
+0x100167a60:  e0 83 09 ad   stp	q0, q0, [sp, #0x130]
+0x100167a64:  e0 4b 80 3d   str	q0, [sp, #0x120]
+0x100167a68:  e1 83 04 91   add	x1, sp, #0x120
+0x100167a6c:  e0 03 18 aa   mov	x0, x24
+0x100167a70:  17 9a 03 94   bl	j__stat
+0x100167a74:  1c 12 00 90   adrp	x28, 0x1003a7000
+0x100167a78:  a0 14 00 34   cbz	w0, loc_100167d0c ; ⤵ 0x294
+0x100167a7c:  50 95 03 94   bl	j____error
+0x100167a80:  19 00 40 b9   ldr	w25, [x0]
+0x100167a84:  08 12 00 90   adrp	x8, 0x1003a7000
+0x100167a88:  00 55 45 f9   ldr	x0, [x8, #0xaa8] ; __got._OBJC_CLASS_$_MBError
+0x100167a8c:  83 11 00 90   adrp	x3, 0x100397000
+0x100167a90:  63 20 16 91   add	x3, x3, #0x588 ; "stat error"
+0x100167a94:  e2 03 13 aa   mov	x2, x19
+0x100167a98:  fa ff 03 94   bl	j__objc_msgSend(x0, "posixErrorWithPath:format:")
+0x100167a9c:  0c 98 03 94   bl	j__objc_claimAutoreleasedReturnValue
+0x100167aa0:  f8 03 00 aa   mov	x24, x0
+0x100167aa4:  ee 92 03 94   bl	j__MBGetDefaultLog
+0x100167aa8:  09 98 03 94   bl	j__objc_claimAutoreleasedReturnValue
+0x100167aac:  f7 03 00 aa   mov	x23, x0
+0x100167ab0:  01 02 80 52   mov	w1, #0x10
+0x100167ab4:  22 99 03 94   bl	j__os_log_type_enabled
+0x100167ab8:  e0 02 00 34   cbz	w0, loc_100167b14 ; ⤵ 0x5c
+0x100167abc:  28 09 00 d0   adrp	x8, 0x10028d000
+0x100167ac0:  00 cd 46 fd   ldr	d0, [x8, #0xd98]
+0x100167ac4:  e0 03 01 bd   str	s0, [sp, #0x100]
+0x100167ac8:  73 43 00 f8   stur	x19, [x27, #0x4]
+0x100167acc:  08 80 80 52   mov	w8, #0x400
+0x100167ad0:  e8 1b 02 79   strh	w8, [sp, #0x10c]
+0x100167ad4:  79 e3 00 b8   stur	w25, [x27, #0xe]
+0x100167ad8:  c0 f4 ff b0   adrp	x0, 0x100000000
+0x100167adc:  00 00 00 91   add	x0, x0, #0 ; __mh_execute_header
+0x100167ae0:  a3 0f 00 b0   adrp	x3, 0x10035c000
+0x100167ae4:  63 98 2e 91   add	x3, x3, #0xba6 ; "stat failed at %@: %{errno}d"
+0x100167ae8:  e4 03 04 91   add	x4, sp, #0x100
+0x100167aec:  e1 03 17 aa   mov	x1, x23
+0x100167af0:  02 02 80 52   mov	w2, #0x10
+0x100167af4:  45 02 80 52   mov	w5, #0x12
+0x100167af8:  51 95 03 94   bl	j___os_log_impl
+0x100167afc:  f3 67 00 a9   stp	x19, x25, [sp]
+0x100167b00:  00 11 00 90   adrp	x0, 0x100387000
+0x100167b04:  00 20 39 91   add	x0, x0, #0xe48 ; "E "
+0x100167b08:  61 0d 00 f0   adrp	x1, 0x100316000
+0x100167b0c:  21 a0 14 91   add	x1, x1, #0x528 ; "stat failed at %@: %{errno}d"
+0x100167b10:  ; loc_100167b10
+0x100167b10:  0f 95 03 94   bl	j___MBLog
+0x100167b14:  ; loc_100167b14
+0x100167b14:  52 98 03 94   bl	j__objc_release_x23
+0x100167b18:  b8 16 00 b4   cbz	x24, loc_100167dec ; ⤵ 0x2d4
+0x100167b1c:  ; loc_100167b1c
+0x100167b1c:  d0 92 03 94   bl	j__MBGetDefaultLog
+0x100167b20:  eb 97 03 94   bl	j__objc_claimAutoreleasedReturnValue
+0x100167b24:  f7 03 00 aa   mov	x23, x0
+0x100167b28:  01 02 80 52   mov	w1, #0x10
+0x100167b2c:  04 99 03 94   bl	j__os_log_type_enabled
+0x100167b30:  e0 02 00 34   cbz	w0, loc_100167b8c ; ⤵ 0x5c
+0x100167b34:  28 09 00 d0   adrp	x8, 0x10028d000
+0x100167b38:  00 cd 46 fd   ldr	d0, [x8, #0xd98]
+0x100167b3c:  e0 03 01 bd   str	s0, [sp, #0x100]
+0x100167b40:  73 43 00 f8   stur	x19, [x27, #0x4]
+0x100167b44:  08 08 81 52   mov	w8, #0x840
+0x100167b48:  e8 1b 02 79   strh	w8, [sp, #0x10c]
+0x100167b4c:  78 e3 00 f8   stur	x24, [x27, #0xe]
+0x100167b50:  c0 f4 ff b0   adrp	x0, 0x100000000
+0x100167b54:  00 00 00 91   add	x0, x0, #0 ; __mh_execute_header
+0x100167b58:  03 0f 00 d0   adrp	x3, 0x100349000
+0x100167b5c:  63 b8 08 91   add	x3, x3, #0x22e ; "Failed to compact SQLite database at %@: %@"
+0x100167b60:  e4 03 04 91   add	x4, sp, #0x100
+0x100167b64:  e1 03 17 aa   mov	x1, x23
+0x100167b68:  02 02 80 52   mov	w2, #0x10
+0x100167b6c:  c5 02 80 52   mov	w5, #0x16
+0x100167b70:  33 95 03 94   bl	j___os_log_impl
+0x100167b74:  f3 63 00 a9   stp	x19, x24, [sp]
+0x100167b78:  00 11 00 90   adrp	x0, 0x100387000
+0x100167b7c:  00 20 39 91   add	x0, x0, #0xe48 ; "E "
+0x100167b80:  41 0c 00 b0   adrp	x1, 0x1002f0000
+0x100167b84:  21 64 1e 91   add	x1, x1, #0x799 ; "Failed to compact SQLite database at %@: %@"
+0x100167b88:  f1 94 03 94   bl	j___MBLog
+0x100167b8c:  ; loc_100167b8c
+0x100167b8c:  34 98 03 94   bl	j__objc_release_x23
+0x100167b90:  e0 03 18 aa   mov	x0, x24
+0x100167b94:  56 98 03 94   bl	j__objc_retainAutorelease
+0x100167b98:  17 00 80 52   mov	w23, #0
+0x100167b9c:  d8 02 00 f9   str	x24, [x22]
+0x100167ba0:  f6 03 18 aa   mov	x22, x24
+0x100167ba4:  ; loc_100167ba4
+0x100167ba4:  a0 83 57 f8   ldur	x0, [fp, #-0x88]
+0x100167ba8:  20 04 00 b4   cbz	x0, loc_100167c2c ; ⤵ 0x84
+0x100167bac:  7c 99 03 94   bl	j__sqlite3_close
+0x100167bb0:  e0 03 00 34   cbz	w0, loc_100167c2c ; ⤵ 0x7c
+0x100167bb4:  f9 03 00 aa   mov	x25, x0
+0x100167bb8:  a9 92 03 94   bl	j__MBGetDefaultLog
+0x100167bbc:  c4 97 03 94   bl	j__objc_claimAutoreleasedReturnValue
+0x100167bc0:  f8 03 00 aa   mov	x24, x0
+0x100167bc4:  01 02 80 52   mov	w1, #0x10
+0x100167bc8:  dd 98 03 94   bl	j__os_log_type_enabled
+0x100167bcc:  e0 02 00 34   cbz	w0, loc_100167c28 ; ⤵ 0x5c
+0x100167bd0:  28 09 00 d0   adrp	x8, 0x10028d000
+0x100167bd4:  00 cd 46 fd   ldr	d0, [x8, #0xd98]
+0x100167bd8:  e0 03 01 bd   str	s0, [sp, #0x100]
+0x100167bdc:  73 43 00 f8   stur	x19, [x27, #0x4]
+0x100167be0:  08 80 80 52   mov	w8, #0x400
+0x100167be4:  e8 1b 02 79   strh	w8, [sp, #0x10c]
+0x100167be8:  79 e3 00 b8   stur	w25, [x27, #0xe]
+0x100167bec:  c0 f4 ff b0   adrp	x0, 0x100000000
+0x100167bf0:  00 00 00 91   add	x0, x0, #0 ; __mh_execute_header
+0x100167bf4:  a3 0f 00 b0   adrp	x3, 0x10035c000
+0x100167bf8:  63 74 34 91   add	x3, x3, #0xd1d ; "Failed to close SQLite database at %@: %d"
+0x100167bfc:  e4 03 04 91   add	x4, sp, #0x100
+0x100167c00:  e1 03 18 aa   mov	x1, x24
+0x100167c04:  02 02 80 52   mov	w2, #0x10
+0x100167c08:  45 02 80 52   mov	w5, #0x12
+0x100167c0c:  0c 95 03 94   bl	j___os_log_impl
+0x100167c10:  f3 67 00 a9   stp	x19, x25, [sp]
+0x100167c14:  00 11 00 90   adrp	x0, 0x100387000
+0x100167c18:  00 20 39 91   add	x0, x0, #0xe48 ; "E "
+0x100167c1c:  61 0d 00 f0   adrp	x1, 0x100316000
+0x100167c20:  21 e4 1c 91   add	x1, x1, #0x739 ; "Failed to close SQLite database at %@: %d"
+0x100167c24:  ca 94 03 94   bl	j___MBLog
+0x100167c28:  ; loc_100167c28
+0x100167c28:  11 98 03 94   bl	j__objc_release_x24
+0x100167c2c:  ; loc_100167c2c
+0x100167c2c:  80 3f 42 f9   ldr	x0, [x28, #0x478]
+0x100167c30:  f6 2f 00 f9   str	x22, [sp, #0x58]
+0x100167c34:  e3 63 01 91   add	x3, sp, #0x58
+0x100167c38:  e2 03 14 aa   mov	x2, x20
+0x100167c3c:  e9 06 04 94   bl	j__objc_msgSend(x0, "removeJournalsForSQLiteFileAtPath:error:")
+0x100167c40:  f9 03 00 aa   mov	x25, x0
+0x100167c44:  e8 2f 40 f9   ldr	x8, [sp, #0x58]
+0x100167c48:  7d 98 03 94   bl	j__objc_retain_x8
+0x100167c4c:  f8 03 00 aa   mov	x24, x0
+0x100167c50:  ff 97 03 94   bl	j__objc_release_x22
+0x100167c54:  19 04 00 37   tbnz	w25, #0, loc_100167cd4 ; ⤵ 0x80
+0x100167c58:  81 92 03 94   bl	j__MBGetDefaultLog
+0x100167c5c:  9c 97 03 94   bl	j__objc_claimAutoreleasedReturnValue
+0x100167c60:  f6 03 00 aa   mov	x22, x0
+0x100167c64:  01 02 80 52   mov	w1, #0x10
+0x100167c68:  b5 98 03 94   bl	j__os_log_type_enabled
+0x100167c6c:  e0 02 00 34   cbz	w0, loc_100167cc8 ; ⤵ 0x5c
+0x100167c70:  28 09 00 d0   adrp	x8, 0x10028d000
+0x100167c74:  00 cd 46 fd   ldr	d0, [x8, #0xd98]
+0x100167c78:  e0 03 01 bd   str	s0, [sp, #0x100]
+0x100167c7c:  74 43 00 f8   stur	x20, [x27, #0x4]
+0x100167c80:  08 08 81 52   mov	w8, #0x840
+0x100167c84:  e8 1b 02 79   strh	w8, [sp, #0x10c]
+0x100167c88:  78 e3 00 f8   stur	x24, [x27, #0xe]
+0x100167c8c:  c0 f4 ff b0   adrp	x0, 0x100000000
+0x100167c90:  00 00 00 91   add	x0, x0, #0 ; __mh_execute_header
+0x100167c94:  a3 0f 00 b0   adrp	x3, 0x10035c000
+0x100167c98:  63 1c 35 91   add	x3, x3, #0xd47 ; "Failed to remove SQLite files for %@: %@"
+0x100167c9c:  e4 03 04 91   add	x4, sp, #0x100
+0x100167ca0:  e1 03 16 aa   mov	x1, x22
+0x100167ca4:  02 02 80 52   mov	w2, #0x10
+0x100167ca8:  c5 02 80 52   mov	w5, #0x16
+0x100167cac:  e4 94 03 94   bl	j___os_log_impl
+0x100167cb0:  f4 63 00 a9   stp	x20, x24, [sp]
+0x100167cb4:  00 11 00 90   adrp	x0, 0x100387000
+0x100167cb8:  00 20 39 91   add	x0, x0, #0xe48 ; "E "
+0x100167cbc:  61 0d 00 f0   adrp	x1, 0x100316000
+0x100167cc0:  21 8c 1d 91   add	x1, x1, #0x763 ; "Failed to remove SQLite files for %@: %@"
+0x100167cc4:  a2 94 03 94   bl	j___MBLog
+0x100167cc8:  ; loc_100167cc8
+0x100167cc8:  e1 97 03 94   bl	j__objc_release_x22
+0x100167ccc:  e8 97 03 94   bl	j__objc_release_x24
+0x100167cd0:  18 00 80 d2   mov	x24, #0
+0x100167cd4:  ; loc_100167cd4
+0x100167cd4:  77 0e 00 37   tbnz	w23, #0, loc_100167ea0 ; ⤵ 0x1cc
+0x100167cd8:  80 3f 42 f9   ldr	x0, [x28, #0x478]
+0x100167cdc:  f8 2b 00 f9   str	x24, [sp, #0x50]
+0x100167ce0:  e3 43 01 91   add	x3, sp, #0x50
+0x100167ce4:  e2 03 14 aa   mov	x2, x20
+0x100167ce8:  66 07 04 94   bl	j__objc_msgSend(x0, "removeSQLiteFileAtPath:error:")
+0x100167cec:  f9 03 00 aa   mov	x25, x0
+0x100167cf0:  e8 2b 40 f9   ldr	x8, [sp, #0x50]
+0x100167cf4:  52 98 03 94   bl	j__objc_retain_x8
+0x100167cf8:  f6 03 00 aa   mov	x22, x0
+0x100167cfc:  dc 97 03 94   bl	j__objc_release_x24
+0x100167d00:  79 08 00 36   tbz	w25, #0, loc_100167e0c ; ⤵ 0x10c
+0x100167d04:  f8 03 16 aa   mov	x24, x22
+0x100167d08:  66 00 00 14   b	loc_100167ea0 ; ⤵ 0x198
+0x100167d0c:  ; loc_100167d0c
+0x100167d0c:  fa c3 40 f9   ldr	x26, [sp, #0x180]
+0x100167d10:  53 92 03 94   bl	j__MBGetDefaultLog
+0x100167d14:  6e 97 03 94   bl	j__objc_claimAutoreleasedReturnValue
+0x100167d18:  f9 03 00 aa   mov	x25, x0
+0x100167d1c:  21 00 80 52   mov	w1, #0x1
+0x100167d20:  87 98 03 94   bl	j__os_log_type_enabled
+0x100167d24:  60 03 00 34   cbz	w0, loc_100167d90 ; ⤵ 0x6c
+0x100167d28:  28 09 00 d0   adrp	x8, 0x10028d000
+0x100167d2c:  00 c9 46 fd   ldr	d0, [x8, #0xd90]
+0x100167d30:  e0 03 01 bd   str	s0, [sp, #0x100]
+0x100167d34:  73 43 00 f8   stur	x19, [x27, #0x4]
+0x100167d38:  08 08 81 52   mov	w8, #0x840
+0x100167d3c:  e8 1b 02 79   strh	w8, [sp, #0x10c]
+0x100167d40:  74 e3 00 f8   stur	x20, [x27, #0xe]
+0x100167d44:  08 00 81 52   mov	w8, #0x800
+0x100167d48:  e8 2f 02 79   strh	w8, [sp, #0x116]
+0x100167d4c:  fa 8f 00 f9   str	x26, [sp, #0x118]
+0x100167d50:  c0 f4 ff b0   adrp	x0, 0x100000000
+0x100167d54:  00 00 00 91   add	x0, x0, #0 ; __mh_execute_header
+0x100167d58:  a3 0f 00 b0   adrp	x3, 0x10035c000
+0x100167d5c:  63 0c 2f 91   add	x3, x3, #0xbc3 ; "Compacting SQLite database at %@ to %@ (%lld bytes)"
+0x100167d60:  e4 03 04 91   add	x4, sp, #0x100
+0x100167d64:  e1 03 19 aa   mov	x1, x25
+0x100167d68:  22 00 80 52   mov	w2, #0x1
+0x100167d6c:  05 04 80 52   mov	w5, #0x20
+0x100167d70:  b3 94 03 94   bl	j___os_log_impl
+0x100167d74:  f4 eb 00 a9   stp	x20, x26, [sp, #0x8]
+0x100167d78:  f3 03 00 f9   str	x19, [sp]
+0x100167d7c:  00 11 00 90   adrp	x0, 0x100387000
+0x100167d80:  00 a0 38 91   add	x0, x0, #0xe28 ; "I "
+0x100167d84:  61 0d 00 f0   adrp	x1, 0x100316000
+0x100167d88:  21 14 15 91   add	x1, x1, #0x545 ; "Compacting SQLite database at %@ to %@ (%lld bytes)"
+0x100167d8c:  70 94 03 94   bl	j___MBLog
+0x100167d90:  ; loc_100167d90
+0x100167d90:  bb 97 03 94   bl	j__objc_release_x25
+0x100167d94:  a1 23 02 d1   sub	x1, fp, #0x88
+0x100167d98:  e0 03 18 aa   mov	x0, x24
+0x100167d9c:  22 00 80 52   mov	w2, #0x1
+0x100167da0:  03 00 80 d2   mov	x3, #0
+0x100167da4:  32 99 03 94   bl	j__sqlite3_open_v2
+0x100167da8:  a0 09 00 34   cbz	w0, loc_100167edc ; ⤵ 0x134
+0x100167dac:  f9 03 00 aa   mov	x25, x0
+0x100167db0:  08 12 00 90   adrp	x8, 0x1003a7000
+0x100167db4:  17 55 45 f9   ldr	x23, [x8, #0xaa8] ; __got._OBJC_CLASS_$_MBError
+0x100167db8:  a0 83 57 f8   ldur	x0, [fp, #-0x88]
+0x100167dbc:  40 00 00 b4   cbz	x0, loc_100167dc4 ; ⤵ 0x8
+0x100167dc0:  0f 99 03 94   bl	j__sqlite3_errmsg
+0x100167dc4:  ; loc_100167dc4
+0x100167dc4:  e0 67 00 a9   stp	x0, x25, [sp]
+0x100167dc8:  84 11 00 d0   adrp	x4, 0x100399000
+0x100167dcc:  84 20 2c 91   add	x4, x4, #0xb08 ; "Error opening SQLite file: %s (%d)"
+0x100167dd0:  e0 03 17 aa   mov	x0, x23
+0x100167dd4:  02 02 80 52   mov	w2, #0x10
+0x100167dd8:  e3 03 13 aa   mov	x3, x19
+0x100167ddc:  29 d6 03 94   bl	j__objc_msgSend(x0, "errorWithCode:path:format:")
+0x100167de0:  3b 97 03 94   bl	j__objc_claimAutoreleasedReturnValue
+0x100167de4:  ; loc_100167de4
+0x100167de4:  f8 03 00 aa   mov	x24, x0
+0x100167de8:  a0 e9 ff b5   cbnz	x0, loc_100167b1c ; ⤴ -0x2cc
+0x100167dec:  ; loc_100167dec
+0x100167dec:  60 0d 00 f0   adrp	x0, 0x100316000
+0x100167df0:  00 4c 13 91   add	x0, x0, #0x4d3 ; "+[MBSQLiteFileHandle compactSQLiteDatabaseAtPath:toPath:error:]"
+0x100167df4:  61 0d 00 f0   adrp	x1, 0x100316000
+0x100167df8:  21 4c 14 91   add	x1, x1, #0x513 ; "MBSQLiteFileHandle.m"
+0x100167dfc:  63 0b 00 d0   adrp	x3, 0x1002d5000
+0x100167e00:  63 a4 15 91   add	x3, x3, #0x569 ; "error"
+0x100167e04:  02 21 80 52   mov	w2, #0x108
+0x100167e08:  69 94 03 94   bl	j____assert_rtn
+0x100167e0c:  ; loc_100167e0c
+0x100167e0c:  08 12 00 90   adrp	x8, 0x1003a7000
+0x100167e10:  00 55 45 f9   ldr	x0, [x8, #0xaa8] ; __got._OBJC_CLASS_$_MBError
+0x100167e14:  e2 03 16 aa   mov	x2, x22
+0x100167e18:  83 00 80 52   mov	w3, #0x4
+0x100167e1c:  31 ec 03 94   bl	j__objc_msgSend(x0, "isError:withCode:")
+0x100167e20:  c0 03 00 37   tbnz	w0, #0, loc_100167e98 ; ⤵ 0x78
+0x100167e24:  0e 92 03 94   bl	j__MBGetDefaultLog
+0x100167e28:  29 97 03 94   bl	j__objc_claimAutoreleasedReturnValue
+0x100167e2c:  f8 03 00 aa   mov	x24, x0
+0x100167e30:  01 02 80 52   mov	w1, #0x10
+0x100167e34:  42 98 03 94   bl	j__os_log_type_enabled
+0x100167e38:  e0 02 00 34   cbz	w0, loc_100167e94 ; ⤵ 0x5c
+0x100167e3c:  28 09 00 d0   adrp	x8, 0x10028d000
+0x100167e40:  00 cd 46 fd   ldr	d0, [x8, #0xd98]
+0x100167e44:  e0 03 01 bd   str	s0, [sp, #0x100]
+0x100167e48:  74 43 00 f8   stur	x20, [x27, #0x4]
+0x100167e4c:  08 08 81 52   mov	w8, #0x840
+0x100167e50:  e8 1b 02 79   strh	w8, [sp, #0x10c]
+0x100167e54:  76 e3 00 f8   stur	x22, [x27, #0xe]
+0x100167e58:  c0 f4 ff b0   adrp	x0, 0x100000000
+0x100167e5c:  00 00 00 91   add	x0, x0, #0 ; __mh_execute_header
+0x100167e60:  a3 0f 00 b0   adrp	x3, 0x10035c000
+0x100167e64:  63 c0 35 91   add	x3, x3, #0xd70 ; "Failed to remove SQLite database at %@: %@"
+0x100167e68:  e4 03 04 91   add	x4, sp, #0x100
+0x100167e6c:  e1 03 18 aa   mov	x1, x24
+0x100167e70:  02 02 80 52   mov	w2, #0x10
+0x100167e74:  c5 02 80 52   mov	w5, #0x16
+0x100167e78:  71 94 03 94   bl	j___os_log_impl
+0x100167e7c:  f4 5b 00 a9   stp	x20, x22, [sp]
+0x100167e80:  00 11 00 90   adrp	x0, 0x100387000
+0x100167e84:  00 20 39 91   add	x0, x0, #0xe48 ; "E "
+0x100167e88:  61 0d 00 f0   adrp	x1, 0x100316000
+0x100167e8c:  21 30 1e 91   add	x1, x1, #0x78c ; "Failed to remove SQLite database at %@: %@"
+0x100167e90:  2f 94 03 94   bl	j___MBLog
+0x100167e94:  ; loc_100167e94
+0x100167e94:  76 97 03 94   bl	j__objc_release_x24
+0x100167e98:  ; loc_100167e98
+0x100167e98:  6d 97 03 94   bl	j__objc_release_x22
+0x100167e9c:  18 00 80 d2   mov	x24, #0
+0x100167ea0:  ; loc_100167ea0
+0x100167ea0:  67 97 03 94   bl	j__objc_release_x21
+0x100167ea4:  72 97 03 94   bl	j__objc_release_x24
+0x100167ea8:  61 97 03 94   bl	j__objc_release_x20
+0x100167eac:  58 97 03 94   bl	j__objc_release_x19
+0x100167eb0:  e0 03 17 aa   mov	x0, x23
+0x100167eb4:  ff 43 07 91   add	sp, sp, #0x1d0
+0x100167eb8:  fd 7b 47 a9   ldp	fp, lr, [sp, #0x70]
+0x100167ebc:  f4 4f 46 a9   ldp	x20, x19, [sp, #0x60]
+0x100167ec0:  f6 57 45 a9   ldp	x22, x21, [sp, #0x50]
+0x100167ec4:  f8 5f 44 a9   ldp	x24, x23, [sp, #0x40]
+0x100167ec8:  fa 67 43 a9   ldp	x26, x25, [sp, #0x30]
+0x100167ecc:  fc 6f 42 a9   ldp	x28, x27, [sp, #0x20]
+0x100167ed0:  e9 23 41 6d   ldp	d9, d8, [sp, #0x10]
+0x100167ed4:  eb 2b c8 6c   ldp	d11, d10, [sp], #0x80
+0x100167ed8:  ff 0f 5f d6   retab
+0x100167edc:  ; loc_100167edc
+0x100167edc:  f9 03 04 91   add	x25, sp, #0x100
+0x100167ee0:  f5 27 00 f9   str	x21, [sp, #0x48]
+0x100167ee4:  e0 03 15 aa   mov	x0, x21
+0x100167ee8:  a6 d1 03 94   bl	j__objc_msgSend(x0, "elapsedDuration")
+0x100167eec:  08 1c a0 4e   mov	v8.16b, v0.16b
+0x100167ef0:  80 3f 42 f9   ldr	x0, [x28, #0x478]
+0x100167ef4:  e2 03 14 aa   mov	x2, x20
+0x100167ef8:  82 05 04 94   bl	j__objc_msgSend(x0, "removeAllSQLiteFilesAtPath:")
+0x100167efc:  a1 83 57 f8   ldur	x1, [fp, #-0x88]
+0x100167f00:  e0 03 17 aa   mov	x0, x23
+0x100167f04:  02 00 80 d2   mov	x2, #0
+0x100167f08:  5d 94 03 94   bl	j___sqlite3_db_copy_compact
+0x100167f0c:  c0 0b 00 34   cbz	w0, loc_100168084 ; ⤵ 0x178
+0x100167f10:  fb 03 00 aa   mov	x27, x0
+0x100167f14:  28 09 00 d0   adrp	x8, 0x10028d000
+0x100167f18:  00 c9 46 fd   ldr	d0, [x8, #0xd90]
+0x100167f1c:  e0 0f 80 3d   str	q0, [sp, #0x30]
+0x100167f20:  0a 10 6e 1e   fmov	d10, #1.00000000
+0x100167f24:  28 09 00 d0   adrp	x8, 0x10028d000
+0x100167f28:  00 c1 46 fd   ldr	d0, [x8, #0xd80]
+0x100167f2c:  e0 0b 80 3d   str	q0, [sp, #0x20]
+0x100167f30:  28 09 00 d0   adrp	x8, 0x10028d000
+0x100167f34:  09 09 47 fd   ldr	d9, [x8, #0xe10]
+0x100167f38:  ; loc_100167f38
+0x100167f38:  f5 03 1c aa   mov	x21, x28
+0x100167f3c:  a0 83 57 f8   ldur	x0, [fp, #-0x88]
+0x100167f40:  bb 98 03 94   bl	j__sqlite3_extended_errcode
+0x100167f44:  fc 03 00 aa   mov	x28, x0
+0x100167f48:  c5 91 03 94   bl	j__MBGetDefaultLog
+0x100167f4c:  e0 96 03 94   bl	j__objc_claimAutoreleasedReturnValue
+0x100167f50:  fa 03 00 aa   mov	x26, x0
+0x100167f54:  01 02 80 52   mov	w1, #0x10
+0x100167f58:  f9 97 03 94   bl	j__os_log_type_enabled
+0x100167f5c:  60 03 00 34   cbz	w0, loc_100167fc8 ; ⤵ 0x6c
+0x100167f60:  e0 0f c0 3d   ldr	q0, [sp, #0x30]
+0x100167f64:  e0 03 01 bd   str	s0, [sp, #0x100]
+0x100167f68:  e8 03 04 91   add	x8, sp, #0x100
+0x100167f6c:  13 41 00 f8   stur	x19, [x8, #0x4]
+0x100167f70:  09 80 80 52   mov	w9, #0x400
+0x100167f74:  e9 1b 02 79   strh	w9, [sp, #0x10c]
+0x100167f78:  f9 03 04 91   add	x25, sp, #0x100
+0x100167f7c:  1b e1 00 b8   stur	w27, [x8, #0xe]
+0x100167f80:  e9 27 02 79   strh	w9, [sp, #0x112]
+0x100167f84:  fc 17 01 b9   str	w28, [sp, #0x114]
+0x100167f88:  e4 03 04 91   add	x4, sp, #0x100
+0x100167f8c:  c0 f4 ff b0   adrp	x0, 0x100000000
+0x100167f90:  00 00 00 91   add	x0, x0, #0 ; __mh_execute_header
+0x100167f94:  e1 03 1a aa   mov	x1, x26
+0x100167f98:  02 02 80 52   mov	w2, #0x10
+0x100167f9c:  a3 0f 00 b0   adrp	x3, 0x10035c000
+0x100167fa0:  63 8c 30 91   add	x3, x3, #0xc23 ; "_sqlite3_db_copy_compact failed at %@: %d/0x%x"
+0x100167fa4:  05 03 80 52   mov	w5, #0x18
+0x100167fa8:  25 94 03 94   bl	j___os_log_impl
+0x100167fac:  fb f3 00 a9   stp	x27, x28, [sp, #0x8]
+0x100167fb0:  f3 03 00 f9   str	x19, [sp]
+0x100167fb4:  00 11 00 90   adrp	x0, 0x100387000
+0x100167fb8:  00 20 39 91   add	x0, x0, #0xe48 ; "E "
+0x100167fbc:  61 0d 00 f0   adrp	x1, 0x100316000
+0x100167fc0:  21 20 17 91   add	x1, x1, #0x5c8 ; "_sqlite3_db_copy_compact failed at %@: %d/0x%x"
+0x100167fc4:  e2 93 03 94   bl	j___MBLog
+0x100167fc8:  ; loc_100167fc8
+0x100167fc8:  31 97 03 94   bl	j__objc_release_x26
+0x100167fcc:  7f 17 00 71   cmp	w27, #0x5
+0x100167fd0:  c1 0c 00 54   b.ne	loc_100168168 ; ⤵ 0x198
+0x100167fd4:  e0 27 40 f9   ldr	x0, [sp, #0x48]
+0x100167fd8:  6a d1 03 94   bl	j__objc_msgSend(x0, "elapsedDuration")
+0x100167fdc:  00 38 68 1e   fsub	d0, d0, d8
+0x100167fe0:  00 20 6a 1e   fcmp	d0, d10
+0x100167fe4:  65 0f 00 54   b.pl	loc_1001681d0 ; ⤵ 0x1ec
+0x100167fe8:  9d 91 03 94   bl	j__MBGetDefaultLog
+0x100167fec:  b8 96 03 94   bl	j__objc_claimAutoreleasedReturnValue
+0x100167ff0:  fa 03 00 aa   mov	x26, x0
+0x100167ff4:  21 00 80 52   mov	w1, #0x1
+0x100167ff8:  d1 97 03 94   bl	j__os_log_type_enabled
+0x100167ffc:  fc 03 15 aa   mov	x28, x21
+0x100168000:  60 02 00 34   cbz	w0, loc_10016804c ; ⤵ 0x4c
+0x100168004:  e0 0b c0 3d   ldr	q0, [sp, #0x20]
+0x100168008:  e0 03 01 bd   str	s0, [sp, #0x100]
+0x10016800c:  33 43 00 f8   stur	x19, [x25, #0x4]
+0x100168010:  e4 03 04 91   add	x4, sp, #0x100
+0x100168014:  c0 f4 ff 90   adrp	x0, 0x100000000
+0x100168018:  00 00 00 91   add	x0, x0, #0 ; __mh_execute_header
+0x10016801c:  e1 03 1a aa   mov	x1, x26
+0x100168020:  22 00 80 52   mov	w2, #0x1
+0x100168024:  a3 0f 00 90   adrp	x3, 0x10035c000
+0x100168028:  63 48 31 91   add	x3, x3, #0xc52 ; "Waiting for busy SQLite database at %@"
+0x10016802c:  85 01 80 52   mov	w5, #0xc
+0x100168030:  03 94 03 94   bl	j___os_log_impl
+0x100168034:  f3 03 00 f9   str	x19, [sp]
+0x100168038:  e0 10 00 f0   adrp	x0, 0x100387000
+0x10016803c:  00 a0 38 91   add	x0, x0, #0xe28 ; "I "
+0x100168040:  61 0d 00 d0   adrp	x1, 0x100316000
+0x100168044:  21 dc 17 91   add	x1, x1, #0x5f7 ; "Waiting for busy SQLite database at %@"
+0x100168048:  c1 93 03 94   bl	j___MBLog
+0x10016804c:  ; loc_10016804c
+0x10016804c:  10 97 03 94   bl	j__objc_release_x26
+0x100168050:  e8 11 00 f0   adrp	x8, 0x1003a7000
+0x100168054:  00 d1 46 f9   ldr	x0, [x8, #0xda0] ; __got._OBJC_CLASS_$_NSThread
+0x100168058:  20 1d a9 4e   mov	v0.16b, v9.16b
+0x10016805c:  b1 2a 04 94   bl	j__objc_msgSend(x0, "sleepForTimeInterval:")
+0x100168060:  80 3f 42 f9   ldr	x0, [x28, #0x478]
+0x100168064:  e2 03 14 aa   mov	x2, x20
+0x100168068:  26 05 04 94   bl	j__objc_msgSend(x0, "removeAllSQLiteFilesAtPath:")
+0x10016806c:  a1 83 57 f8   ldur	x1, [fp, #-0x88]
+0x100168070:  e0 03 17 aa   mov	x0, x23
+0x100168074:  02 00 80 d2   mov	x2, #0
+0x100168078:  01 94 03 94   bl	j___sqlite3_db_copy_compact
+0x10016807c:  fb 03 00 aa   mov	x27, x0
+0x100168080:  c0 f5 ff 35   cbnz	w0, loc_100167f38 ; ⤴ -0x148
+0x100168084:  ; loc_100168084
+0x100168084:  76 91 03 94   bl	j__MBGetDefaultLog
+0x100168088:  91 96 03 94   bl	j__objc_claimAutoreleasedReturnValue
+0x10016808c:  f9 03 00 aa   mov	x25, x0
+0x100168090:  41 00 80 52   mov	w1, #0x2
+0x100168094:  aa 97 03 94   bl	j__os_log_type_enabled
+0x100168098:  fb 03 04 91   add	x27, sp, #0x100
+0x10016809c:  e0 02 00 34   cbz	w0, loc_1001680f8 ; ⤵ 0x5c
+0x1001680a0:  28 09 00 b0   adrp	x8, 0x10028d000
+0x1001680a4:  00 cd 46 fd   ldr	d0, [x8, #0xd98]
+0x1001680a8:  e0 03 01 bd   str	s0, [sp, #0x100]
+0x1001680ac:  73 43 00 f8   stur	x19, [x27, #0x4]
+0x1001680b0:  08 08 81 52   mov	w8, #0x840
+0x1001680b4:  e8 1b 02 79   strh	w8, [sp, #0x10c]
+0x1001680b8:  74 e3 00 f8   stur	x20, [x27, #0xe]
+0x1001680bc:  c0 f4 ff 90   adrp	x0, 0x100000000
+0x1001680c0:  00 00 00 91   add	x0, x0, #0 ; __mh_execute_header
+0x1001680c4:  a3 0f 00 90   adrp	x3, 0x10035c000
+0x1001680c8:  63 dc 2f 91   add	x3, x3, #0xbf7 ; "Created compacted SQLite file from %@ to %@"
+0x1001680cc:  e4 03 04 91   add	x4, sp, #0x100
+0x1001680d0:  e1 03 19 aa   mov	x1, x25
+0x1001680d4:  42 00 80 52   mov	w2, #0x2
+0x1001680d8:  c5 02 80 52   mov	w5, #0x16
+0x1001680dc:  d8 93 03 94   bl	j___os_log_impl
+0x1001680e0:  f3 53 00 a9   stp	x19, x20, [sp]
+0x1001680e4:  00 11 00 90   adrp	x0, 0x100388000
+0x1001680e8:  00 a0 1a 91   add	x0, x0, #0x6a8 ; "Db"
+0x1001680ec:  61 0d 00 d0   adrp	x1, 0x100316000
+0x1001680f0:  21 70 16 91   add	x1, x1, #0x59c ; "Created compacted SQLite file from %@ to %@"
+0x1001680f4:  96 93 03 94   bl	j___MBLog
+0x1001680f8:  ; loc_1001680f8
+0x1001680f8:  e1 96 03 94   bl	j__objc_release_x25
+0x1001680fc:  00 e4 00 6f   movi	v0.2d, #0
+0x100168100:  e0 03 07 ad   stp	q0, q0, [sp, #0xe0]
+0x100168104:  e0 03 06 ad   stp	q0, q0, [sp, #0xc0]
+0x100168108:  e0 03 05 ad   stp	q0, q0, [sp, #0xa0]
+0x10016810c:  e0 03 04 ad   stp	q0, q0, [sp, #0x80]
+0x100168110:  e0 1f 80 3d   str	q0, [sp, #0x70]
+0x100168114:  e1 c3 01 91   add	x1, sp, #0x70
+0x100168118:  e0 03 17 aa   mov	x0, x23
+0x10016811c:  f4 95 03 94   bl	j__lstat
+0x100168120:  f5 27 40 f9   ldr	x21, [sp, #0x48]
+0x100168124:  e0 00 00 35   cbnz	w0, loc_100168140 ; ⤵ 0x1c
+0x100168128:  e8 eb c0 79   ldrsh	w8, [sp, #0x74]
+0x10016812c:  1f 1d 40 31   cmn	w8, #0x7, lsl #0xc
+0x100168130:  ca 06 00 54   b.ge	loc_100168208 ; ⤵ 0xd8
+0x100168134:  e8 ef 40 79   ldrh	w8, [sp, #0x76]
+0x100168138:  1f 09 00 71   cmp	w8, #0x2
+0x10016813c:  62 06 00 54   b.hs	loc_100168208 ; ⤵ 0xcc
+0x100168140:  ; loc_100168140
+0x100168140:  e1 33 41 b9   ldr	w1, [sp, #0x130]
+0x100168144:  e2 37 41 b9   ldr	w2, [sp, #0x134]
+0x100168148:  e0 03 17 aa   mov	x0, x23
+0x10016814c:  b8 95 03 94   bl	j__lchown
+0x100168150:  c0 01 00 34   cbz	w0, loc_100168188 ; ⤵ 0x38
+0x100168154:  e8 11 00 f0   adrp	x8, 0x1003a7000
+0x100168158:  00 55 45 f9   ldr	x0, [x8, #0xaa8] ; __got._OBJC_CLASS_$_MBError
+0x10016815c:  83 11 00 b0   adrp	x3, 0x100399000
+0x100168160:  63 a0 2e 91   add	x3, x3, #0xba8 ; "chown error"
+0x100168164:  11 00 00 14   b	loc_1001681a8 ; ⤵ 0x44
+0x100168168:  ; loc_100168168
+0x100168168:  e8 11 00 f0   adrp	x8, 0x1003a7000
+0x10016816c:  7f 3b 00 71   cmp	w27, #0xe
+0x100168170:  41 02 00 54   b.ne	loc_1001681b8 ; ⤵ 0x48
+0x100168174:  00 55 45 f9   ldr	x0, [x8, #0xaa8]
+0x100168178:  84 11 00 b0   adrp	x4, 0x100399000
+0x10016817c:  84 20 2d 91   add	x4, x4, #0xb48 ; "Can't open SQLite file"
+0x100168180:  82 0c 80 52   mov	w2, #0x64
+0x100168184:  18 00 00 14   b	loc_1001681e4 ; ⤵ 0x60
+0x100168188:  ; loc_100168188
+0x100168188:  e1 4b 42 79   ldrh	w1, [sp, #0x124]
+0x10016818c:  e0 03 17 aa   mov	x0, x23
+0x100168190:  a3 95 03 94   bl	j__lchmod
+0x100168194:  a0 04 00 34   cbz	w0, loc_100168228 ; ⤵ 0x94
+0x100168198:  e8 11 00 f0   adrp	x8, 0x1003a7000
+0x10016819c:  00 55 45 f9   ldr	x0, [x8, #0xaa8] ; __got._OBJC_CLASS_$_MBError
+0x1001681a0:  83 11 00 b0   adrp	x3, 0x100399000
+0x1001681a4:  63 20 2f 91   add	x3, x3, #0xbc8 ; "chmod error"
+0x1001681a8:  ; loc_1001681a8
+0x1001681a8:  e2 03 14 aa   mov	x2, x20
+0x1001681ac:  35 fe 03 94   bl	j__objc_msgSend(x0, "posixErrorWithPath:format:")
+0x1001681b0:  47 96 03 94   bl	j__objc_claimAutoreleasedReturnValue
+0x1001681b4:  0c ff ff 17   b	loc_100167de4 ; ⤴ -0x3d0
+0x1001681b8:  ; loc_1001681b8
+0x1001681b8:  00 55 45 f9   ldr	x0, [x8, #0xaa8]
+0x1001681bc:  fb 03 00 f9   str	x27, [sp]
+0x1001681c0:  84 11 00 b0   adrp	x4, 0x100399000
+0x1001681c4:  84 a0 2d 91   add	x4, x4, #0xb68 ; "Can't compact SQLite file (%d)"
+0x1001681c8:  02 02 80 52   mov	w2, #0x10
+0x1001681cc:  06 00 00 14   b	loc_1001681e4 ; ⤵ 0x18
+0x1001681d0:  ; loc_1001681d0
+0x1001681d0:  e8 11 00 f0   adrp	x8, 0x1003a7000
+0x1001681d4:  00 55 45 f9   ldr	x0, [x8, #0xaa8] ; __got._OBJC_CLASS_$_MBError
+0x1001681d8:  84 11 00 b0   adrp	x4, 0x100399000
+0x1001681dc:  84 a0 2c 91   add	x4, x4, #0xb28 ; "SQLite file is locked"
+0x1001681e0:  a2 01 80 52   mov	w2, #0xd
+0x1001681e4:  ; loc_1001681e4
+0x1001681e4:  e3 03 13 aa   mov	x3, x19
+0x1001681e8:  26 d5 03 94   bl	j__objc_msgSend(x0, "errorWithCode:path:format:")
+0x1001681ec:  38 96 03 94   bl	j__objc_claimAutoreleasedReturnValue
+0x1001681f0:  f8 03 00 aa   mov	x24, x0
+0x1001681f4:  fb 03 04 91   add	x27, sp, #0x100
+0x1001681f8:  fc 03 15 aa   mov	x28, x21
+0x1001681fc:  f5 27 40 f9   ldr	x21, [sp, #0x48]
+0x100168200:  60 df ff b4   cbz	x0, loc_100167dec ; ⤴ -0x414
+0x100168204:  46 fe ff 17   b	loc_100167b1c ; ⤴ -0x6e8
+0x100168208:  ; loc_100168208
+0x100168208:  e8 11 00 f0   adrp	x8, 0x1003a7000
+0x10016820c:  00 55 45 f9   ldr	x0, [x8, #0xaa8] ; __got._OBJC_CLASS_$_MBError
+0x100168210:  83 11 00 b0   adrp	x3, 0x100399000
+0x100168214:  63 20 2e 91   add	x3, x3, #0xb88 ; "not a regular file"
+0x100168218:  22 00 80 52   mov	w2, #0x1
+0x10016821c:  09 d5 03 94   bl	j__objc_msgSend(x0, "errorWithCode:format:")
+0x100168220:  2b 96 03 94   bl	j__objc_claimAutoreleasedReturnValue
+0x100168224:  f0 fe ff 17   b	loc_100167de4 ; ⤴ -0x440
+0x100168228:  ; loc_100168228
+0x100168228:  fa 11 00 f0   adrp	x26, 0x1003a7000
+0x10016822c:  40 2b 42 f9   ldr	x0, [x26, #0x450] ; __got.class_MBProtectionClassUtils
+0x100168230:  ff 37 00 f9   str	xzr, [sp, #0x68]
+0x100168234:  e3 a3 01 91   add	x3, sp, #0x68
+0x100168238:  e2 03 18 aa   mov	x2, x24
+0x10016823c:  b1 dd 03 94   bl	j__objc_msgSend(x0, "getWithPathFSR:error:")
+0x100168240:  f9 03 00 aa   mov	x25, x0
+0x100168244:  e8 37 40 f9   ldr	x8, [sp, #0x68]
+0x100168248:  fd 96 03 94   bl	j__objc_retain_x8
+0x10016824c:  f8 03 00 aa   mov	x24, x0
+0x100168250:  28 07 00 11   add	w8, w25, #0x1
+0x100168254:  08 1d 00 12   and	w8, w8, #0xff
+0x100168258:  1f 05 00 71   cmp	w8, #0x1
+0x10016825c:  a8 03 00 54   b.hi	loc_1001682d0 ; ⤵ 0x74
+0x100168260:  ff 90 03 94   bl	j__MBGetDefaultLog
+0x100168264:  1a 96 03 94   bl	j__objc_claimAutoreleasedReturnValue
+0x100168268:  f7 03 00 aa   mov	x23, x0
+0x10016826c:  01 02 80 52   mov	w1, #0x10
+0x100168270:  33 97 03 94   bl	j__os_log_type_enabled
+0x100168274:  00 c5 ff 34   cbz	w0, loc_100167b14 ; ⤴ -0x760
+0x100168278:  28 09 00 b0   adrp	x8, 0x10028d000
+0x10016827c:  00 cd 46 fd   ldr	d0, [x8, #0xd98]
+0x100168280:  e0 03 01 bd   str	s0, [sp, #0x100]
+0x100168284:  73 43 00 f8   stur	x19, [x27, #0x4]
+0x100168288:  08 08 81 52   mov	w8, #0x840
+0x10016828c:  e8 1b 02 79   strh	w8, [sp, #0x10c]
+0x100168290:  78 e3 00 f8   stur	x24, [x27, #0xe]
+0x100168294:  c0 f4 ff 90   adrp	x0, 0x100000000
+0x100168298:  00 00 00 91   add	x0, x0, #0 ; __mh_execute_header
+0x10016829c:  a3 0f 00 90   adrp	x3, 0x10035c000
+0x1001682a0:  63 e4 31 91   add	x3, x3, #0xc79 ; "Failed to fetch the protection class for %@: %@"
+0x1001682a4:  e4 03 04 91   add	x4, sp, #0x100
+0x1001682a8:  e1 03 17 aa   mov	x1, x23
+0x1001682ac:  02 02 80 52   mov	w2, #0x10
+0x1001682b0:  c5 02 80 52   mov	w5, #0x16
+0x1001682b4:  62 93 03 94   bl	j___os_log_impl
+0x1001682b8:  f3 63 00 a9   stp	x19, x24, [sp]
+0x1001682bc:  e0 10 00 f0   adrp	x0, 0x100387000
+0x1001682c0:  00 20 39 91   add	x0, x0, #0xe48 ; "E "
+0x1001682c4:  61 0d 00 d0   adrp	x1, 0x100316000
+0x1001682c8:  21 54 1a 91   add	x1, x1, #0x695 ; "Failed to fetch the protection class for %@: %@"
+0x1001682cc:  11 fe ff 17   b	loc_100167b10 ; ⤴ -0x7bc
+0x1001682d0:  ; loc_1001682d0
+0x1001682d0:  40 2b 42 f9   ldr	x0, [x26, #0x450]
+0x1001682d4:  f8 33 00 f9   str	x24, [sp, #0x60]
+0x1001682d8:  e4 83 01 91   add	x4, sp, #0x60
+0x1001682dc:  e2 03 17 aa   mov	x2, x23
+0x1001682e0:  e3 03 19 aa   mov	x3, x25
+0x1001682e4:  d7 25 04 94   bl	j__objc_msgSend(x0, "setWithPathFSR:value:error:")
+0x1001682e8:  f7 03 00 aa   mov	x23, x0
+0x1001682ec:  e8 33 40 f9   ldr	x8, [sp, #0x60]
+0x1001682f0:  d3 96 03 94   bl	j__objc_retain_x8
+0x1001682f4:  f6 03 00 aa   mov	x22, x0
+0x1001682f8:  5d 96 03 94   bl	j__objc_release_x24
+0x1001682fc:  37 04 00 37   tbnz	w23, #0, loc_100168380 ; ⤵ 0x84
+0x100168300:  d7 90 03 94   bl	j__MBGetDefaultLog
+0x100168304:  f2 95 03 94   bl	j__objc_claimAutoreleasedReturnValue
+0x100168308:  f7 03 00 aa   mov	x23, x0
+0x10016830c:  01 02 80 52   mov	w1, #0x10
+0x100168310:  0b 97 03 94   bl	j__os_log_type_enabled
+0x100168314:  40 03 00 34   cbz	w0, loc_10016837c ; ⤵ 0x68
+0x100168318:  28 09 00 b0   adrp	x8, 0x10028d000
+0x10016831c:  00 fd 46 fd   ldr	d0, [x8, #0xdf8]
+0x100168320:  e0 03 01 bd   str	s0, [sp, #0x100]
+0x100168324:  f9 07 01 b9   str	w25, [sp, #0x104]
+0x100168328:  08 08 81 52   mov	w8, #0x840
+0x10016832c:  e8 13 02 79   strh	w8, [sp, #0x108]
+0x100168330:  74 a3 00 f8   stur	x20, [x27, #0xa]
+0x100168334:  e8 27 02 79   strh	w8, [sp, #0x112]
+0x100168338:  76 43 01 f8   stur	x22, [x27, #0x14]
+0x10016833c:  c0 f4 ff 90   adrp	x0, 0x100000000
+0x100168340:  00 00 00 91   add	x0, x0, #0 ; __mh_execute_header
+0x100168344:  a3 0f 00 90   adrp	x3, 0x10035c000
+0x100168348:  63 a4 32 91   add	x3, x3, #0xca9 ; "Failed to set the protection class (%d) for %@: %@"
+0x10016834c:  e4 03 04 91   add	x4, sp, #0x100
+0x100168350:  e1 03 17 aa   mov	x1, x23
+0x100168354:  02 02 80 52   mov	w2, #0x10
+0x100168358:  85 03 80 52   mov	w5, #0x1c
+0x10016835c:  38 93 03 94   bl	j___os_log_impl
+0x100168360:  f4 db 00 a9   stp	x20, x22, [sp, #0x8]
+0x100168364:  f9 03 00 f9   str	x25, [sp]
+0x100168368:  e0 10 00 f0   adrp	x0, 0x100387000
+0x10016836c:  00 20 39 91   add	x0, x0, #0xe48 ; "E "
+0x100168370:  61 0d 00 d0   adrp	x1, 0x100316000
+0x100168374:  21 14 1b 91   add	x1, x1, #0x6c5 ; "Failed to set the protection class (%d) for %@: %@"
+0x100168378:  f5 92 03 94   bl	j___MBLog
+0x10016837c:  ; loc_10016837c
+0x10016837c:  38 96 03 94   bl	j__objc_release_x23
+0x100168380:  ; loc_100168380
+0x100168380:  f8 6b 40 f9   ldr	x24, [sp, #0xd0]
+0x100168384:  b6 90 03 94   bl	j__MBGetDefaultLog
+0x100168388:  d1 95 03 94   bl	j__objc_claimAutoreleasedReturnValue
+0x10016838c:  f7 03 00 aa   mov	x23, x0
+0x100168390:  21 00 80 52   mov	w1, #0x1
+0x100168394:  ea 96 03 94   bl	j__os_log_type_enabled
+0x100168398:  e0 03 00 34   cbz	w0, loc_100168414 ; ⤵ 0x7c
+0x10016839c:  e0 03 15 aa   mov	x0, x21
+0x1001683a0:  78 d0 03 94   bl	j__objc_msgSend(x0, "elapsedDuration")
+0x1001683a4:  28 09 00 b0   adrp	x8, 0x10028d000
+0x1001683a8:  01 c9 46 fd   ldr	d1, [x8, #0xd90]
+0x1001683ac:  e1 03 01 bd   str	s1, [sp, #0x100]
+0x1001683b0:  73 43 00 f8   stur	x19, [x27, #0x4]
+0x1001683b4:  08 00 81 52   mov	w8, #0x800
+0x1001683b8:  e8 1b 02 79   strh	w8, [sp, #0x10c]
+0x1001683bc:  60 e3 00 fc   stur	d0, [x27, #0xe]
+0x1001683c0:  e8 2f 02 79   strh	w8, [sp, #0x116]
+0x1001683c4:  f8 8f 00 f9   str	x24, [sp, #0x118]
+0x1001683c8:  c0 f4 ff 90   adrp	x0, 0x100000000
+0x1001683cc:  00 00 00 91   add	x0, x0, #0 ; __mh_execute_header
+0x1001683d0:  a3 0f 00 90   adrp	x3, 0x10035c000
+0x1001683d4:  63 70 33 91   add	x3, x3, #0xcdc ; "Finished compacting SQLite database at %@ in %0.3fs (%lld bytes)"
+0x1001683d8:  e4 03 04 91   add	x4, sp, #0x100
+0x1001683dc:  e1 03 17 aa   mov	x1, x23
+0x1001683e0:  22 00 80 52   mov	w2, #0x1
+0x1001683e4:  05 04 80 52   mov	w5, #0x20
+0x1001683e8:  15 93 03 94   bl	j___os_log_impl
+0x1001683ec:  e0 03 15 aa   mov	x0, x21
+0x1001683f0:  64 d0 03 94   bl	j__objc_msgSend(x0, "elapsedDuration")
+0x1001683f4:  f8 0b 00 f9   str	x24, [sp, #0x10]
+0x1001683f8:  e0 07 00 fd   str	d0, [sp, #0x8]
+0x1001683fc:  f3 03 00 f9   str	x19, [sp]
+0x100168400:  e0 10 00 f0   adrp	x0, 0x100387000
+0x100168404:  00 a0 38 91   add	x0, x0, #0xe28 ; "I "
+0x100168408:  61 0d 00 d0   adrp	x1, 0x100316000
+0x10016840c:  21 e0 1b 91   add	x1, x1, #0x6f8 ; "Finished compacting SQLite database at %@ in %0.3fs (%lld bytes)"
+0x100168410:  cf 92 03 94   bl	j___MBLog
+0x100168414:  ; loc_100168414
+0x100168414:  12 96 03 94   bl	j__objc_release_x23
+0x100168418:  37 00 80 52   mov	w23, #0x1
+0x10016841c:  e2 fd ff 17   b	loc_100167ba4 ; ⤴ -0x878
+0x100168420:  ; loc_100168420
+0x100168420:  60 0d 00 d0   adrp	x0, 0x100316000
+0x100168424:  00 4c 13 91   add	x0, x0, #0x4d3 ; "+[MBSQLiteFileHandle compactSQLiteDatabaseAtPath:toPath:error:]"
+0x100168428:  61 0d 00 d0   adrp	x1, 0x100316000
+0x10016842c:  21 4c 14 91   add	x1, x1, #0x513 ; "MBSQLiteFileHandle.m"
+0x100168430:  c3 0c 00 f0   adrp	x3, 0x100303000
+0x100168434:  63 18 11 91   add	x3, x3, #0x446 ; "errorPtr"
+0x100168438:  62 15 80 52   mov	w2, #0xab
+0x10016843c:  dc 92 03 94   bl	j____assert_rtn
+
++[MBSQLiteFileHandle copySQLiteFileAtPath:toPath:error:]:
+0x100168440:  00 10 6e 1e   fmov	d0, #1.00000000
+0x100168444:  df c5 03 14   b	j__objc_msgSend(x0, "copySQLiteFileAtPath:toPath:timeout:error:")
+
++[MBSQLiteFileHandle copySQLiteFileAtPath:toPath:timeout:error:]:
+0x100168448:  7f 23 03 d5   pacibsp
+0x10016844c:  eb 2b b8 6d   stp	d11, d10, [sp, #-0x80]!
+0x100168450:  e9 23 01 6d   stp	d9, d8, [sp, #0x10]
+0x100168454:  fc 6f 02 a9   stp	x28, x27, [sp, #0x20]
+0x100168458:  fa 67 03 a9   stp	x26, x25, [sp, #0x30]
+0x10016845c:  f8 5f 04 a9   stp	x24, x23, [sp, #0x40]
+0x100168460:  f6 57 05 a9   stp	x22, x21, [sp, #0x50]
+0x100168464:  f4 4f 06 a9   stp	x20, x19, [sp, #0x60]
+0x100168468:  fd 7b 07 a9   stp	fp, lr, [sp, #0x70]
+0x10016846c:  fd c3 01 91   add	fp, sp, #0x70
+0x100168470:  ff c3 06 d1   sub	sp, sp, #0x1b0
+0x100168474:  f6 03 04 aa   mov	x22, x4
+0x100168478:  08 1c a0 4e   mov	v8.16b, v0.16b
+0x10016847c:  f4 03 03 aa   mov	x20, x3
+0x100168480:  fc 83 03 91   add	x28, sp, #0xe0
+0x100168484:  36 96 03 94   bl	j__objc_retain_x2
+0x100168488:  f3 03 00 aa   mov	x19, x0
+0x10016848c:  38 96 03 94   bl	j__objc_retain_x20
+0x100168490:  f4 03 00 aa   mov	x20, x0
+0x100168494:  e0 03 13 aa   mov	x0, x19
+0x100168498:  15 96 03 94   bl	j__objc_retainAutorelease
+0x10016849c:  c9 d9 03 94   bl	j__objc_msgSend(x0, "fileSystemRepresentation")
+0x1001684a0:  f8 03 00 aa   mov	x24, x0
+0x1001684a4:  e0 03 14 aa   mov	x0, x20
+0x1001684a8:  11 96 03 94   bl	j__objc_retainAutorelease
+0x1001684ac:  c5 d9 03 94   bl	j__objc_msgSend(x0, "fileSystemRepresentation")
+0x1001684b0:  f7 03 00 aa   mov	x23, x0
+0x1001684b4:  bf 7f 37 a9   stp	xzr, xzr, [fp, #-0x90]
+0x1001684b8:  e8 11 00 f0   adrp	x8, 0x1003a7000
+0x1001684bc:  00 51 42 f9   ldr	x0, [x8, #0x4a0] ; __got.class_MBSuspendingClock
+

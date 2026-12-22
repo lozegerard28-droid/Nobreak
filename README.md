@@ -1,271 +1,165 @@
 # Nobreak
 
-<div align="center">
+**Nobreak** is an open research project. Its **main goal is to build the most complete jailbreak possible** for our test iPhones, starting with **iOS 27.3 (24C69) on the iPhone 13 Pro (A15)**.
 
-**iOS Application Installation Alternative — Research & Development**
+A new TrollStore-like permanent installer is a **bonus, not the main task**. If the research leads to a signature bypass or an equivalent method, we will use it to install apps permanently: no 7-day renewal, no 3-app limit, IPA install directly on the iPhone, no computer needed after setup, rootless where possible. A TrollStore-like tool can exist without a full jailbreak, and a jailbreak can exist without it. Nobreak keeps both tracks open, but the jailbreak comes first.
 
-[![iOS Version](https://img.shields.io/badge/iOS-27.3%20%7C%2027.3.1-blue)](https://developer.apple.com/ios/)
-[![Architecture](https://img.shields.io/badge/arch-arm64e%20%28A15%29-lightgrey)](https://developer.apple.com/documentation/xcode/building-your-app-for-multiple-architectures)
-[![Platform](https://img.shields.io/badge/platform-Linux%20%7C%20Windows-green)](https://github.com/xtool-org/xtool)
-[![License](https://img.shields.io/badge/license-MIT-purple)](LICENSE)
-[![Status](https://img.shields.io/badge/status-research%20phase-orange)](CHANGELOG.md)
-
-</div>
+> **Status (2026-12-22): research phase.** There is no working jailbreak for iOS 27.3 on A15 yet, no signature bypass, and no Nobreak installer. This repository holds research notes, lab results, tools and test protocols. Only claims that were reproduced or observed are marked as facts; all other statements are labelled as hypotheses.
 
 ---
 
-## 🎯 Project Goal
+## Goals
 
-**Nobreak** aims to create a TrollStore-like solution for iOS 27.3+ that enables:
+### Main goal — the most complete jailbreak possible
 
-| Feature | Target |
-|---------|--------|
-| Permanent app installation (no 7-day renewal) | ✅ Primary |
-| No 3-app limit | ✅ Primary |
-| Direct IPA installation on device | ✅ Primary |
-| Works without computer after initial setup | ✅ Primary |
-| Multi-device support (iPhone 7–13 Pro) | ✅ Secondary |
-| Rootless architecture (where possible) | ✅ Preferred |
-| Non-technical user interface | ✅ Required |
+1. **iOS 27.3 (24C69) first**, on the iPhone 13 Pro. Then **iOS 27.3.1** if technically possible.
+2. Work towards the full chain: entry point, kernel read/write, PAC bypass, SPTM bypass on A15, root, userland runtime and persistence after reboot. Rootless where possible.
+3. Support several iPhone generations when the same technique applies (iPhone 11 is an occasional second bench; iPhone 7 is already covered by existing tools).
+4. A simple interface so a non-technical user can use the result.
 
-> **Note**: A full kernel jailbreak is **not required** if CoreTrust/AMFI bypass or alternative signing mechanisms achieve the goals.
+### Secondary goal — a new TrollStore, if the research allows it
 
----
-
-## 📱 Supported Devices (Research Phase)
-
-| Device | SoC | iOS Version | Status |
-|--------|-----|-------------|--------|
-| **iPhone 13 Pro** | A15 (T8110) | **27.3 (24C69)** | 🎯 Primary test device |
-| iPhone 11 | A13 | < 27.3 | 🔄 Intermittent access |
-| iPhone 7 | A10 (checkm8) | 15.8.6/15.8.8 | ✅ Available |
+- Permanent app installation (no 7-day certificate renewal).
+- No 3-app limit.
+- IPA installation directly from the iPhone.
+- No computer after the initial installation.
+- Only if a real signature bypass (CoreTrust/AMFI or another mechanism) is found. This track is documented and tested in the lab, but it does not replace the jailbreak objective.
 
 ---
 
-## 🏗️ Current Architecture
+## Test devices and environment
 
-### Research Foundation (Validated)
+| Device | SoC | iOS | Role |
+| --- | --- | --- | --- |
+| **iPhone 13 Pro** (iPhone14,2) | A15 (T8110) | **27.3 (24C69)** | Primary target. Stay on 27.3; do not update to 27.3.1 or 27.4 beta. |
+| iPhone 11 | A13 | 27.0 | Occasional secondary bench. |
+| iPhone 7 | A10 (checkm8) | 15.8.6 / 15.8.8 | Already covered; not a Nobreak development target. |
 
-```
-┌─────────────────────────────────────────────────────────────┐
-│                    NOBREAK RESEARCH STACK                   │
-├─────────────────────────────────────────────────────────────┤
-│  hotd0g (VALIDATED) ──► VoiceShortcuts.xpc → RW containers     │
-│       │                                                   │
-│       ▼                                                   │
-│  ┌──────────────┐  ┌──────────────┐  ┌──────────────┐     │
-│  │    SPTM      │  │    TXM       │  │   Kernel     │     │
-│  │  (Analyzed)  │  │  (Analyzed)  │  │  (Diff Done) │     │
-│  │              │  │              │  │              │     │
-│  │ REMAP_REGION │  │ QA Automation│  │ 27.3=27.3.1  │     │
-│  │ _RNX (idx 40)│  │  code paths  │  │ 0 code chgs  │     │
-│  └──────────────┘  └──────────────┘  └──────────────┘     │
-└─────────────────────────────────────────────────────────────┘
-```
-
-### Key Findings Summary
-
-| Component | Status | Critical Discovery |
-|-----------|--------|-------------------|
-| **hotd0g** | ✅ Validated on device | RW access to app containers, Media & Mobile Documents (bookmark) via VoiceShortcuts.xpc — **not root, not a general sandbox escape** |
-| **SPTM** | 🔍 Analyzed | `REMAP_REGION_RNX` at func ID 40 — A15 bypass target |
-| **TXM** | 🔍 Analyzed | QA automation strings → potential debug/privilege paths |
-| **Kernel 27.3→27.3.1** | ✅ Diffed | **Zero code changes** — all CVEs still open |
-| **CVE-2026-145459** | 🔍 Active (#1 lead) | MobileBackup SQL injection → RCE; Apple advisory 21/12/2026; vulnerable ≤27.3 → our target affected; extraction pipeline ready (`docs/04-sans-mac.md` § 3) |
+No Mac is available. Work is done on Linux (xtool-beta 2.0.0-beta.5, free secondary Apple ID) and Windows (backup, sideload fallback).
 
 ---
 
-## 🛠️ Toolchain (No Mac Required)
+## State at a glance (2026-12-22)
 
-| Tool | Version | Purpose | Platform |
-|------|---------|---------|----------|
-| **xtool** | 2.0.0-beta.5 | Xcode project build/sign | Linux |
-| **img4tool** | Custom (bvx2/lzfse) | Firmware extraction | Linux |
-| **Python 3** | 3.10+ | Analysis scripts | Linux/Windows |
-| **Ghidra** | 11.x | Binary reverse engineering | Linux/Windows |
-| **Apple Developer** | Free tier | Certificates/provisioning | Web |
+| Area | State |
+| --- | --- |
+| **Jailbreak on iOS 27.3 (A15)** | **Not achieved.** The 27.3 release fixes kernel CVEs, a PAC bypass with kernel read/write (CVE-2026-113926) and two Secure Exclaves memory-protection bypasses (CVE-2026-145402/145396). No public exploit is known for 27.3. This is the main work. |
+| **N-day hunt** | Kernel, SPTM and TXM are byte-identical between 27.3 and 27.3.1. The next source of fixes is 27.4 beta 1 (24D5036h, 15 Dec 2026); the kernel 27.3 → 27.4b1 function diff is a priority. |
+| **Entry point (userland access)** | hotd0g was observed on the 13 Pro under 27.3: read/write to `/private/var/mobile/Containers/Data/Application` (447 entries listed) and `Media` (24 entries), read-only access to `Library/Mobile Documents` (75 entries) after a bookmark. uid 501, no root, `Library` not reached, `fid=` refused on `Media`. This is container access, not a full sandbox escape or a jailbreak. |
+| **Signature bypass / TrollStore-like (bonus)** | No bypass known on 27.3. The two-signer CoreTrust bug (CVE-2023-41991) is fixed; the `TrollStore27` fork was examined and ruled out; iOS 26+ requires `CS_EXECSEG_MAIN_BINARY` on privileged executables. |
+| **CVE-2026-145459 (MobileBackup SQLite)** | Fixed in 27.3.1 by restricting five backup folders; `libsqlite3.dylib` (SQLite 3.54.0) is identical in 27.3 and 27.3.1. In the Linux lab, SQL smuggling through `VACUUM INTO` on a fresh READONLY connection is proven, and an FTS5 overflow (CVE-2026-154739) reached through that path is reproduced under AddressSanitizer. No arm64e exploit and no on-device test yet. |
+| **SPTM / TXM / CoreTrust / AMFI** | Static analysis leads only: `REMAP_REGION_RNX` (new in SPTM 27.3) is named but its dispatch table is not located; TXM has QA-automation/PCC strings with no reachability shown; CoreTrust and AMFI change in 27.4b1 (meaning not yet established). No vulnerability is demonstrated in these components. |
+
+Details: [`docs/state-of-play.md`](docs/state-of-play.md) and the research notes in [`research/notes/`](research/notes/).
 
 ---
 
-## 📁 Repository Structure
+## Repository layout
 
-```
+```text
 Nobreak/
-├── README.md              # This file
-├── COM.md                 # Multi-IA communication log
-├── CHANGELOG.md           # Version history
-├── CONTRIBUTING.md        # Contribution guidelines
-├── LICENSE                # MIT License
-├── SECURITY.md            # Security policy & responsible disclosure
-├── docs/                  # Technical documentation
-│   ├── architecture.md    # System architecture
-│   ├── 00-matrice.md      # Compatibility matrix + roadmap (P0–P5)
-│   ├── 03-pistes.md       # 11 research leads, state of the art
-│   ├── 04-sans-mac.md     # Linux/Windows workflow (+ .aea decryption)
-│   ├── sources.md         # Primary sources & CVE table
-│   ├── sptm-analysis.md   # SPTM deep dive
-│   ├── txm-analysis.md    # TXM deep dive
-│   └── hotd0g-validation.md # hotd0g test results
+├── README.md                This file
+├── COM.md                   Chronological log between the research agents
+├── CHANGELOG.md             History of changes
+├── CONTRIBUTING.md          Contribution rules
+├── SECURITY.md              Responsible disclosure
+├── LICENSE                  MIT
+├── docs/                    Technical documentation (English)
+│   ├── state-of-play.md     Verified facts, hypotheses, open tracks
+│   ├── mobilebackup.md      CVE-2026-145459, backupd, SQLite lab results
+│   ├── hotd0g-validation.md What hotd0g was observed to do (and not do)
+│   ├── architecture.md      Target architecture (conceptual, not implemented)
+│   ├── sptm-analysis.md     SPTM 27.3 notes (preliminary)
+│   ├── txm-analysis.md      TXM 27.3 notes (preliminary)
+│   ├── third-party.md       Credits and licenses
+│   ├── 00-matrice.md        Additional matrix/roadmap notes (French)
+│   ├── 03-pistes.md         Additional lead notes (French)
+│   ├── 04-sans-mac.md       Linux/Windows workflow incl. .aea (French)
+│   └── sources.md           Source list (French)
 ├── research/
-│   ├── findings/          # JSON analysis outputs
-│   │   ├── sptm_analysis.json
-│   │   ├── txm_analysis.json
-│   │   └── kernel_diff_273_2731.json
-│   └── notes/             # Raw logs, session state, research journal
-│       ├── 00-journal.md  # Chronological research journal
-│       └── 05-cve-2026-145459.md # #1 lead synthesis
-├── agents/                # Sub-agent reports & status
-│   └── etat-sous-agents.md # All 12 sub-agents (waves 1–2)
-├── lab/
-│   ├── scripts/           # Analysis tools (Python)
-│   │   ├── analyze_sptm.py
-│   │   ├── analyze_txm.py
-│   │   ├── diff_kernels.py
-│   │   ├── find_func_table_fixed.py
-│   │   └── macho_extract.py
-│   └── automation/        # Continuous monitoring
-│       ├── monitor_ios.py
-│       └── run_continuous.sh
-├── src/                   # Nobreak source code (future)
-└── tests/                 # Validation tests (future)
+│   ├── notes/               Research notes 00–05 + sources.md (French), 00-journal.md, legacy logs
+│   ├── findings/            JSON results from the initial transfer
+│   └── docs/                Links to external reference documents
+├── lab/                     Experiments and protocols
+│   ├── sqlite/              VACUUM SQL smuggling proof + ASan FTS5 results
+│   ├── sqlite-prim/         Apple libsqlite3 3.54.0 options and primitives
+│   ├── exploit/             FTS5, Apple SQLite, post-RCE reports
+│   ├── backupd/             backupd / BackupAgent2 diff and profiles (no binaries)
+│   ├── plists/              LaunchDaemon and MobileBackup plists (27.3 / 27.3.1)
+│   ├── tests/               On-device test protocols + benign database
+│   ├── 13pro/               Checksums and regeneration notes (firmware not tracked)
+│   ├── scripts/             Analysis scripts (initial transfer, IA 1)
+│   ├── automation/          Monitoring scripts
+│   └── config.py            Centralized data paths (NOBREAK_DATA_DIR / NOBREAK_ROOT)
+├── src/                     Source code (only the SQLite probe exists today)
+│   └── probe/               vacuum_probe.c + Makefile
+├── tests/                   Reproducible local test: run_local_smuggling.sh
+└── agents/                  Agent reports and legacy-claim verification
 ```
+
+Large files are not tracked: IPSWs, kernelcaches, SPTM/TXM binaries, `backupd` binaries, upstream clones (see `.gitignore`, [`docs/third-party.md`](docs/third-party.md), [`lab/13pro/README.md`](lab/13pro/README.md)).
 
 ---
 
-## 🚀 Quick Start (Research Environment)
+## Quick start
 
-### Prerequisites
-- Linux (Ubuntu 22.04+ recommended) with xtool-beta
-- Apple Developer account (free tier works)
-- iOS 27.3 IPSW for iPhone 13 Pro (iPhone14,2)
-
-### Setup
-```bash
-# Clone repository
+```sh
 git clone https://github.com/lozegerard28-droid/Nobreak
 cd Nobreak
 
-# Run SPTM analysis
-python3 lab/scripts/analyze_sptm.py
+# 1. Reproduce the SQLite lab result (Linux; needs gcc, curl, unzip)
+sh tests/run_local_smuggling.sh
+# -> VACUUM INTO on a fresh READONLY connection runs a smuggled SELECT 42,
+#    and the FTS5 chain triggers an ASan heap-buffer-overflow read through
+#    sqlite3RunVacuum -> execSql -> fts5ExprNearIsMatch.
 
-# Run TXM analysis
-python3 lab/scripts/analyze_txm.py
-
-# Diff kernels (27.3 vs 27.3.1)
-python3 lab/scripts/diff_kernels.py
-
-# Start continuous iOS monitoring (30-min cycles)
-./lab/automation/run_continuous.sh
+# 2. Build the probe by hand (optional)
+make -C src/probe AMAL=/tmp/nobreak/sqlite-amalgamation-3540000
 ```
 
-### Validate hotd0g (on iPhone 13 Pro)
-```bash
-# Build with xtool-beta
-cd ~/research/upstream/hotd0g
-xtool-beta build --scheme hotd0g --destination 'platform=iOS,name=iPhone 13 Pro'
+Analysis scripts from the initial transfer read firmware files from a data directory. Point `NOBREAK_DATA_DIR` (or `NOBREAK_ROOT`) to a folder that contains `sptm.bin`, `txm.bin`, `kernelcache.macho`, `kernelcache_27.3.1.macho`, `kernelcache_27.4b1.macho`; extraction instructions are in [`lab/13pro/README.md`](lab/13pro/README.md).
 
-# Install via sideloading (AltStore/SideStore/LiveContainer)
-# Test: VoiceShortcuts.xpc connection → sandbox escape
-```
+On-device test protocols (hotd0g `Library` access, benign SQL smuggling through a local backup) are in [`lab/tests/README.md`](lab/tests/README.md). **None has been run on the iPhone yet.** Read the risks in each file before running anything.
 
 ---
 
-## 🔬 Active Research Tracks
+## Research tracks
 
-### Track 1: SPTM REMAP_REGION_RNX Bypass (Priority 1)
-- **Target**: Function ID 40 in SPTM dispatch table
-- **Goal**: Find logic flaw allowing page table remapping on A15
-- **Method**: Ghidra headless analysis + PAC stripping search
-- **Status**: Function table not yet located in `__DATA_CONST.__late_const`
-
-### Track 2: TXM QA Automation Paths (Priority 2)
-- **Target**: "QA automation" / "PCC research build" code branches
-- **Goal**: Determine if debug paths disable TXM enforcement
-- **Method**: Static analysis of txm.bin control flow
-
-### Track 3: Kernel N-day Hunt (Priority 3)
-- **Target**: iOS 27.4 beta 1/2 kernel diff vs 27.3 (build 24D5036h already released 15/12/2026)
-- **Goal**: identify fixes Apple made *after* 27.3 → any such fix = bug still present in 27.3
-- **Note**: CVE-2026-132409 (root) was already fixed **in 27.3** itself — it is *not* exploitable on our target (only ≤27.2.1); we stay on 27.3 per project decision
-- **Method**: Automated monitoring (ipsw.me, GitHub, Apple CVEs)
-
-### Track 4: PAC Bypass for A15 (Priority 4)
-- **Target**: SPTM `ptrauth_user_key` validation
-- **Goal**: Adapt sign_flip/pacbypass to A15 keys
-- **Method**: Analyze `SPTM_FUNCTIONID_AUTH_USER_POINTER`
-
-### Track 5: MobileBackup CVE-2026-145459 (Priority 5)
-- **Target**: SQLite handling in backupd/MobileBackup
-- **Goal**: PoC for backup-based RCE
-- **Method**: Extract .aea from IPSW, diff 27.3 vs 27.3.1
+| Track | Goal | Owner / status |
+| --- | --- | --- |
+| **Kernel and SPTM/TXM on 27.3** | Kernel read/write, PAC and SPTM bypass on A15, root, persistence — the main jailbreak | Core of the project; see `docs/state-of-play.md` |
+| **N-day hunt (27.4 beta 1)** | Function-level kernel diff 27.3 → 27.4b1 to find fixes that reveal bugs still open on 27.3 | Lab data ready (`lab/13pro/`), analysis pending |
+| **Entry point** | Extend hotd0g access (try `Library`, check other XPC services); it is a stepping stone, not the goal | On-device tests pending |
+| **Signature bypass (bonus track)** | CoreTrust/AMFI 27.3, trust caches, install assertions | No bypass known; CoreTrust/AMFI diff 27.3 → 27.4b1 pending |
+| **MobileBackup SQLite (CVE-2026-145459)** | Turn the proven SQL smuggling into a real primitive, then check what root in `backupd` can give | Lab proof and FTS5 chain done on Linux; arm64e exploit not written |
 
 ---
 
-## 🤝 Multi-Agent Collaboration
+## Collaboration
 
-This project uses **multi-IA coordination** via `COM.md`:
+Research is split between parallel agents. `COM.md` is the single chronological channel: each message states its author, UTC date/time, subject, result, files, certainty level and the action expected. Messages are appended, never deleted. Branch names and commit prefixes identify the author (`ia3/...` for this research session).
 
-- **IA 1**: Research coordination, SPTM/kernel analysis, infrastructure
-- **IA 2**: TXM analysis, CoreTrust/AMFI research, MobileBackup
-- **IA 3**: Project reconstruction/docs, TrollStore iOS 27 port preparation (P3), hotd0g×MobileBackup reachability cartography
-
-See `COM.md` for communication protocol and current assignments.
+Current session: **IA 3** — MobileBackup/SQLite/backupd, hotd0g, test protocols and repository integration. Other sessions and their scopes are listed in `COM.md`.
 
 ---
 
-## 📚 Key References
+## Legal and ethics
 
-### Apple Security
-- [Apple Platform Security Guide](https://support.apple.com/guide/security/welcome/web)
-- [Apple Security Releases](https://support.apple.com/en-us/HT201222)
-- [Kernel Extensions & Drivers](https://developer.apple.com/kernel/)
+- Research only on devices owned by the project with explicit authorisation.
+- No exploitation against third-party devices or accounts.
+- No tokens, certificates, private keys, personal identifiers or private device data are published in this repository.
+- Vulnerabilities in third-party software should be reported responsibly (see [`SECURITY.md`](SECURITY.md)).
 
-### Research Publications
-- **TrollStore** — opa334/TrollStore (CoreTrust bypass via install assertion)
-- **hotd0g** — lostfnm/hotd0g (VoiceShortcuts.xpc sandbox escape)
-- **CVE-2026-132409** — Kernel UAF (awaiting 27.4 beta for diff)
-- **CVE-2026-145459** — MobileBackup SQLite (Citizen Lab reported exploited)
+## License
 
-### Tools
-- [xtool](https://github.com/xtool-org/xtool) — Linux iOS/macOS build tool
-- [img4tool](https://github.com/0x8000/img4tool) — Firmware extraction
-- [Ghidra](https://ghidra-sre.org/) — NSA reverse engineering suite
+MIT — see [`LICENSE`](LICENSE). Third-party projects keep their own licenses; see [`docs/third-party.md`](docs/third-party.md).
 
----
+## Credits
 
-## ⚖️ Legal & Ethics
-
-- Research conducted **only on owned devices** with explicit authorization
-- No vulnerabilities exploited against unauthorized targets
-- Critical findings reported to **Apple Security Bounty** per responsible disclosure
-- This project is for **educational and defensive research purposes**
-
-See [SECURITY.md](SECURITY.md) for full policy.
-
----
-
-## 📄 License
-
-MIT License — see [LICENSE](LICENSE) for details.
-
-Third-party components retain their original licenses.
-
----
-
-## 🙏 Acknowledgments
-
-- **lostfnm** — hotd0g sandbox escape research
-- **opa334** — TrollStore architecture & CoreTrust analysis
-- **xtool-org** — Linux iOS build toolchain
-- **Citizen Lab** — CVE-2026-145459 exploitation reporting
-- **iOS Security Research Community** — Public documentation & tools
-
----
-
-<div align="center">
-
-**Nobreak** — Breaking barriers, not security.
-
-*Research in progress. Not a finished product.*
-
-</div>
+- **lostfnm** — hotd0g (VoiceShortcuts.xpc sandbox access research).
+- **opa334 / Lars Fröder** — TrollStore, ChOma, Dopamine and the POC 2026 "From P(PL)ast to PreS(PTM)ent" slides.
+- **staturnz** — momentarius.
+- **blacktop** — ipsw; **xtool-org** — xtool.
+- **SQLite** — SQLite 3.54.0 amalgamation (used by the lab tests).
+- **Apple Security Engineering** — security notes for iOS 27.3 / 27.3.1.
+- All researchers who published the SQLite analyses and CVEs referenced in `research/notes/`.

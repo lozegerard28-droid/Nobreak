@@ -1,5 +1,11 @@
 # Nobreak Architecture
 
+> **Status (2026-12-22, IA 3): conceptual design only.** None of the modules described below
+> (Installer, Runtime, Manager, daemon, TrustCache manager) exists in this repository. The chains
+> are intended research directions, not validated exploits. For proven results and open leads,
+> read [`state-of-play.md`](state-of-play.md) first. The main goal is the most complete jailbreak
+> possible on iOS 27.3; the permanent installer is a bonus track.
+
 ## High-Level Design
 
 ```
@@ -180,13 +186,13 @@ Device Test (iPhone 13 Pro)
 ## Development Roadmap
 
 ### Phase 1: Research Completion (Current)
-- [x] hotd0g validation
+- [x] hotd0g on-device observation (container/Media access; not a full sandbox escape)
 - [x] SPTM analysis
 - [x] TXM analysis
 - [x] Kernel 27.3/27.3.1 diff
 - [ ] SPTM REMAP_REGION_RNX function disassembly
 - [ ] TXM QA automation path analysis
-- [ ] MobileBackup CVE-2026-145459 analysis
+- [x] MobileBackup CVE-2026-145459 binary diff + SQLite lab proof (no exploit yet)
 
 ### Phase 2: Exploit Development
 - [ ] SPTM bypass PoC (if logic flaw found)

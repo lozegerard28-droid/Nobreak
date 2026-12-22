@@ -1,0 +1,13 @@
+
+sub_1001679b4:
+0x1001679b4:  e8 13 00 f0   adrp	x8, 0x1003e6000
+0x1001679b8:  00 75 47 f9   ldr	x0, [x8, #0xee8] ; data_1003e6ee8 (__DATA.__bss)
+0x1001679bc:  e9 11 00 d0   adrp	x9, 0x1003a5000
+0x1001679c0:  29 41 12 91   add	x9, x9, #0x490 ; _OBJC_CLASS_$_NSConstantDictionary
+0x1001679c4:  09 75 07 f9   str	x9, [x8, #0xee8]
+0x1001679c8:  9b 99 03 14   b	j__objc_release
+
++[MBSQLiteFileHandle calculateFreeListRatioForDatabase:outRatio:error:]:
+0x1001679cc:  7f 23 03 d5   pacibsp
+0x1001679d0:  ff 03 02 d1   sub	sp, sp, #0x80
+

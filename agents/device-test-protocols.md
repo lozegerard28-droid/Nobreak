@@ -1,0 +1,77 @@
+> **Rapport d'agent archivé le 2026-12-22.** Version de travail : `lab/tests/README.md`.
+
+# lab/tests — protocoles de validation sur appareil (sans corruption mémoire)
+
+Date : 22/12/2026. Périmètre : `lab/tests/` uniquement.
+
+Ces fichiers préparent deux essais **sûrs** à faire par l'utilisateur sur son
+iPhone 13 Pro (iOS 27.3, 24C69). Aucun n'est encore exécuté sur l'iPhone.
+
+## 1. Test principal — backupd exécute-t-il le SQL caché dans une DB SQLite ?
+
+→ **`test-smuggle-27.3.md`**
+
+- DB de test : `benign_smuggle.db` (28 672 o, sha256
+  `d6b00a42790af5ebd65910669d36f43e343b44e22793db575043a99a3f7e16ce`),
+  reconstruisible avec `make_benign_db.sh`.
+  Contenu : vue `pwn`, vue + ligne falsifiée `sqlite_schema`
+  (`CREATE TABLE IF NOT EXISTS pwn AS SELECT 42 AS v`), table `junk` vidée
+  (4 pages libres / 7, ratio 0,571 > seuil iCloud 0,30). **Aucune FTS5, aucun
+  contenu mémoire-corruptif.**
+- Outil : `patch_hotd0g.py` (+ `hotd0g-write-db.patch`, `benign_smuggle.b64`,
+  `patch-hotd0g.md`) ajoute à hotd0g un bouton qui écrit la DB dans le
+  `Documents` de l'app ; puis sauvegarde locale (Apple Devices/iTunes sur
+  Windows, ou `idevicebackup2` sur Linux) ; puis
+  `inspect_backup.py <dossier_backup>`.
+- Succès attendu : la copie du fichier dans la sauvegarde contient la table
+  `pwn` avec la valeur `42` → backupd/BackupAgent2 a lancé `VACUUM` et exécuté
+  le SQL caché. Sortie du script : `VERDICT: EXECUTED` / `OVERALL: SUCCESS`,
+  code 0.
+- Ce que ça ne prouve pas : l'exécution de code (pas de bug mémoire ici), le
+  lien avec CVE-2026-145459, ni TrollStore.
+
+## 2. Mini-test hotd0g — `Library` via `fid=`
+
+→ **`test-hotdog-library.md`**
+
+Champ **Target Path** = `/private/var/mobile/Library`, bouton
+**Reach via fid= (Library inode)**, puis `SMS` et `SMS/Attachments` si ça passe.
+À tester avec l'app hotd0g déjà installée (pas besoin du patch).
+
+## Fichiers
+
+| Fichier | Rôle |
+|---|---|
+| `benign_smuggle.db` | DB SQLite de test (bénigne), sha256 `d6b00a42…` |
+| `benign_smuggle.b64` | même DB en base64 (largeur 96), embarquée par le patch |
+| `make_benign_db.sh` | reconstruit `benign_smuggle.db` à l'identique (SQLite 3.54.0) |
+| `patch_hotd0g.py` | applique le patch hotd0g (3 fichiers, idempotent) à un checkout |
+| `hotd0g-write-db.patch` | diff unifié `a/poc/hotd0g/...` → `b/poc/hotd0g/...` |
+| `patch-hotd0g.md` | détail du patch, application, retour arrière |
+| `inspect_backup.py` | inspecte une sauvegarde locale non chiffrée et rend le verdict |
+| `test-smuggle-27.3.md` | protocole complet du test principal |
+| `test-hotdog-library.md` | protocole du mini-test Library |
+
+## Vérifications faites sur Linux (résumé)
+
+- `make_benign_db.sh` → sha256 identique à `benign_smuggle.db` ; `page_count=7`,
+  `freelist_count=4`.
+- `/tmp/sqlite/sim run benign_smuggle.db out.db` (SQLite 3.54.0, connexion
+  READONLY fraîche, sans `writable_schema`) : `rc=0` ; la sortie contient
+  `table pwn(v)` avec les lignes `42` et `1`, et la vue `pwn` (lecture avec
+  `PRAGMA writable_schema=ON` ; une ouverture normale échoue sur
+  « malformed database schema (pwn) - table pwn already exists »).
+- `patch_hotd0g.py` sur une copie de `research/upstream/hotd0g` : 3 fichiers
+  patchés, 2e passage sans effet ; `hotd0g-write-db.patch` régénéré avec
+  en-têtes `a/`/`b/`.
+- `inspect_backup.py` sur 4 fausses sauvegardes : sortie compactée → `EXECUTED`
+  (code 0) ; fichier original → `ORIGINAL` (code 1) ; fichier absent →
+  `NO ROW FOUND` (code 1) ; `Manifest.db` non SQLite → message sauvegarde
+  chiffrée (code 2).
+- **Non fait ici** : compilation du hotd0g patché (pas de macOS/xtool dans la
+  VM) et exécution sur l'iPhone (nécessite l'appareil et le PC de l'utilisateur).
+
+## Contraintes
+
+- Rester en iOS 27.3 (24C69) ; ne pas installer 27.3.1 ni 27.4 bêta.
+- Ne pas restaurer la sauvegarde de test sur l'iPhone.

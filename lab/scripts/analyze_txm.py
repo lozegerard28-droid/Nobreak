@@ -153,7 +153,7 @@ def main():
         'txm_functions_found': len([f for f in txm_functions if data.find(f) != -1])
     }
     
-    with open('/home/martin/Jailbreak_13Pro/findings/txm_analysis.json', 'w') as f:
+    with open(FINDINGS_DIR / 'txm_analysis.json', 'w') as f:
         json.dump(findings, f, indent=2)
     
     print(f"\n💾 Findings saved to findings/txm_analysis.json")

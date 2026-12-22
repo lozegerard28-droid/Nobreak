@@ -1,0 +1,40 @@
+
+sub_1000f1444:
+0x1000f1444:  7f 23 03 d5   pacibsp
+0x1000f1448:  ff 43 01 d1   sub	sp, sp, #0x50
+0x1000f144c:  fd 7b 04 a9   stp	fp, lr, [sp, #0x40]
+0x1000f1450:  fd 03 01 91   add	fp, sp, #0x40
+0x1000f1454:  e8 23 00 91   add	x8, sp, #0x8
+0x1000f1458:  b0 15 00 d0   adrp	x16, 0x1003a7000
+0x1000f145c:  10 be 44 f9   ldr	x16, [x16, #0x978] ; __got.__NSConcreteStackBlock
+0x1000f1460:  f1 03 08 aa   mov	x17, x8
+0x1000f1464:  31 5c ed f2   movk	x17, #0x6ae1, lsl #0x30
+0x1000f1468:  30 0a c1 da   pacda	x16, x17
+0x1000f146c:  f0 07 00 f9   str	x16, [sp, #0x8]
+0x1000f1470:  e9 0c 00 b0   adrp	x9, 0x10028e000
+0x1000f1474:  20 05 41 fd   ldr	d0, [x9, #0x208]
+0x1000f1478:  e0 0b 00 fd   str	d0, [sp, #0x10]
+0x1000f147c:  08 41 00 91   add	x8, x8, #0x10
+0x1000f1480:  d0 0a 00 d0   adrp	x16, 0x10024b000
+0x1000f1484:  10 92 03 91   add	x16, x16, #0xe4
+0x1000f1488:  10 01 c1 da   pacia	x16, x8
+0x1000f148c:  88 14 00 d0   adrp	x8, 0x100383000
+0x1000f1490:  08 c1 15 91   add	x8, x8, #0x570 ; data_100383570 (__DATA_CONST.__const)
+0x1000f1494:  f0 a3 01 a9   stp	x16, x8, [sp, #0x18]
+0x1000f1498:  e4 0b 03 a9   stp	x4, x2, [sp, #0x30]
+0x1000f149c:  e3 17 00 f9   str	x3, [sp, #0x28]
+0x1000f14a0:  e3 23 00 91   add	x3, sp, #0x8
+0x1000f14a4:  a3 fe ff 97   bl	0x1000f0f30
+0x1000f14a8:  fd 7b 44 a9   ldp	fp, lr, [sp, #0x40]
+0x1000f14ac:  ff 43 01 91   add	sp, sp, #0x50
+0x1000f14b0:  ff 0f 5f d6   retab
+
+-[MBXPCActivityTimer initWithName:timeInterval:priority:options:block:]:
+0x1000f14b4:  7f 23 03 d5   pacibsp
+0x1000f14b8:  ff 83 01 d1   sub	sp, sp, #0x60
+0x1000f14bc:  e9 23 01 6d   stp	d9, d8, [sp, #0x10]
+0x1000f14c0:  f8 5f 02 a9   stp	x24, x23, [sp, #0x20]
+0x1000f14c4:  f6 57 03 a9   stp	x22, x21, [sp, #0x30]
+0x1000f14c8:  f4 4f 04 a9   stp	x20, x19, [sp, #0x40]
+0x1000f14cc:  fd 7b 05 a9   stp	fp, lr, [sp, #0x50]
+

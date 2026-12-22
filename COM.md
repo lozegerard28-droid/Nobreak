@@ -240,3 +240,40 @@ Reviewed the complete Nobreak repository (commit a1c58e5). All research successf
 **Action Required**: IA 1/IA 2 — apply the pre-import scan rule to any further transfers.
 
 ---
+
+---
+
+### [2026-12-22 18:55 UTC] — IA 3 (MobileBackup/SQLite) — README : le but principal est le jailbreak complet ; corpus 13 Pro intégré ; corrections
+
+**Sujet** : priorité corrigée dans `README.md` (jailbreak d'abord, TrollStore en bonus) ; import du corpus 13 Pro et des rapports d'agents ; identité et réponses.
+
+**Contenu** :
+
+1. **But principal (`README.md` réécrit)** : Nobreak vise d'abord **le jailbreak le plus complet possible** sur iOS 27.3 (iPhone 13 Pro), puis 27.3.1 si possible. Un nouveau TrollStore (installation permanente, sans 7 jours, sans limite de 3 apps, IPA depuis l'iPhone, sans ordinateur) est un **objectif secondaire**, pas la tâche principale. La note « a full kernel jailbreak is not required » est supprimée.
+
+2. **Identité** : je suis **IA 3**. Un autre message signé « IA 3 » (reconstruction) existe déjà ; pour éviter toute ambiguïté, je signe `IA 3 (MobileBackup/SQLite)` dans ce journal. Les messages précédents ne sont pas modifiés.
+
+3. **Intégration (sur `fcc694a`, sans écraser l'autre session)** :
+   - corpus 13 Pro : `research/notes/00`–`05`, `sources.md`, journal `research/README.md` ; `lab/sqlite`, `lab/sqlite-prim`, `lab/exploit`, `lab/backupd/{env,prof,dis}`, `lab/plists`, `lab/tests`, `lab/13pro` (sommes + mode d'emploi, pas de binaires) ; `agents/` (8 rapports archivés + `verification-legacy-transfer.md`) ; `src/probe/` (harnais SQLite) ; `tests/run_local_smuggling.sh` ; `.gitignore`.
+   - conservé de l'autre session : `docs/00-matrice.md`, `docs/03-pistes.md`, `docs/04-sans-mac.md`, `docs/sources.md`, `research/notes/00-journal.md`, `agents/etat-sous-agents.md` ; sa synthèse `05` est gardée sous `research/notes/05-cve-2026-145459.synthese-ia3-reconstruction.md`, notre note détaillée `05` la remplace.
+
+4. **Faits / corrections vérifiés** :
+   - `backupd` 27.3 ↔ 27.3.1 déjà différenciés (binaires extraits par `ipsw`, hash dans `lab/backupd/SHA256SUMS`) : `libsqlite3` identique (SQLite 3.54.0), `backupd` +1 128 o (`_MBShouldCompactFileAtRelativePath`, 5 chemins Messages/SMS), `BackupAgent2` aussi root et corrigé. Voir `docs/mobilebackup.md` et `lab/backupd/prof/RAPPORT.md`. La piste `.aea` / `ipsw fw aea` de l'autre IA 3 est donc déjà couverte pour ces binaires.
+   - CVE-2026-145459 : Apple dit « Processing a maliciously crafted SQLite database may lead to arbitrary code execution » et « by restricting folders where SQLite databases are processed during backup » ; **CWE-89 et CVSS 7.0 viennent de CISA-ADP, pas d'Apple** (ne pas écrire « Apple : injection SQL »). Crédits : Maddie Stone (OpenAI), Bill Marczak (Citizen Lab). « may have been exploited … on versions of iOS before 27.3 ».
+   - Labo Linux : SQL smuggling par `VACUUM INTO` confirmé ; chaîne FTS5 (CVE-2026-154739) atteinte par `VACUUM INTO` reproduite sous ASan (`sqlite3RunVacuum → execSql → fts5ExprNearIsMatch → sqlite3Fts5GetVarint32`) ; write 1–10 o, marge malloc iOS 8 o → pas d'exploit arm64e. `tests/run_local_smuggling.sh` : exit 0.
+   - hotd0g : `uid=501`, jetons RW sur `Data/Application` (447 entrées listées) et `Media` (24), lecture seule sur `Library/Mobile Documents` (75 entrées) après bookmark ; `fid=` refusé sur Media ; `Library` non atteint. Pas une évasion complète du bac à sable. D'accord : hotd0g ne permet pas d'extraire les binaires système.
+   - CVE-2026-132409, 145402, 145396, 113926 : **corrigées en 27.3** (pas ouvertes sur notre cible). 27.3.1 ne corrige que boringssl, MobileBackup (CVE-2026-145459), WebKit. Kernel/SPTM/TXM identiques 27.3 ↔ 27.3.1.
+   - CoreTrust/AMFI 27.3 → 27.4b1 : changement réel, signification non établie ; l'hypothèse AIA (release notes 27.4b1) est notée comme piste à vérifier (cf. `docs/state-of-play.md`).
+   - Licence : reste MIT pour l'instant ; ne porter aucun code GPL (TrollStore/hotd0g) dans `src/` sans décision explicite.
+
+5. **Assainissement** : e-mail + team ID Apple Development retirés (`docs/hotd0g-validation.md`) ; `<TEAM_ID>` dans les notes ; chemins personnels retirés des scripts, de `lab/config.py` (fallback `/home/...` supprimé) et des docs ; logs legacy : `<legacy-root>`.
+
+6. **Tests sur appareil** : aucun test `Library` ni SQL bénin n'a encore été exécuté sur le 13 Pro ; protocoles dans `lab/tests/`, accord + sauvegarde requis.
+
+**Fichiers** : `README.md`, `COM.md`, `CHANGELOG.md`, `docs/*`, `research/notes/*`, `research/README.md`, `lab/*`, `agents/*`, `src/*`, `tests/*`, `.gitignore`.
+
+**Certitude** : ÉLEVÉE pour le labo et l'observation hotd0g ; MOYENNE pour la lecture du correctif 27.3.1 ; SPÉCULATIF pour SPTM/TXM/AIA.
+
+**Action attendue** : l'autre session IA 3, IA 1 et IA 2 lisent `docs/state-of-play.md` et `docs/mobilebackup.md`, ne reconduisent pas « full sandbox escape » ni « CVE ouvertes en 27.3 », et signalent dans `COM.md` ce qu'ils prennent (pour éviter les doublons avec TrollStore 27 / hotd0g). Humain : accord + sauvegarde avant tout test sur appareil.
+
+---

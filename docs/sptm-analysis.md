@@ -1,12 +1,18 @@
 # SPTM Analysis — iOS 27.3 (24C69)
 
+> **Verification status (2026-12-22, IA 3).** Preliminary static notes from the initial research
+> transfer. They list strings, sections and hypotheses; they do **not** establish a vulnerability.
+> The function-ID dispatch table has not been located. Read "target" / "bypass" wording as a
+> research lead only; see `docs/state-of-play.md`.
+
 ## Overview
 
 **SPTM** (Secure Page Table Monitor) is the Apple Silicon memory protection component that manages page table mappings and enforces memory isolation. On A15 (iPhone 13 Pro), SPTM runs at EL2 and controls stage-2 translation for the kernel.
 
-**Binary**: `sptm.bin` — 1.2 MB Mach-O arm64e  
-**SHA256**: (add after verification)  
-**Extracted from**: iOS 27.3 (24C69) kernelcache via img4tool
+**Binary**: `sptm.macho` (1,212,448 bytes, Mach-O arm64e)  
+**SHA256** (decompressed, 27.3): `758c27318a7c330b6d214a0727dbee8f0dad6a69f3459414c042f249453daea1`  
+**SHA256** (`sptm.t8110.release.im4p`, 27.3): `8e5b5c45769ad1ab7efb5586d7f8f986bc35e3d6c4c18f689b2c5db81510daf5` (identical in 27.3.1)  
+**Extracted from**: iOS 27.3 (24C69) kernelcache fileset (`lab/scripts/fileset_extract.py`)
 
 ---
 
@@ -18,11 +24,11 @@
 |----------|-------|
 | **Function ID** | 40 (SPTM_FUNCTIONID_REMAP_REGION_RNX) |
 | **String Location** | 0x11ee0 (in function ID table), 0x29d5 (debug string) |
-| **Significance** | Allows remapping page table regions — critical for SPTM bypass on A15 |
+| **Significance** | Name of a page-table remapping operation; research lead only — handler not located, no flaw shown |
 
-**Context**: The `REMAP_REGION_RNX` function enables remapping of page table regions with relaxed permissions (RNX = Read/No-eXecute?). On A15, SPTM enforces strict page table permissions. A logic flaw here could allow mapping kernel pages as writable.
+**Context**: `sptm_remap_region_rnx`, `sptm_prepare_region_for_remapping` and `SPTM_FUNCTIONID_REMAP_REGION_RNX` are present in SPTM 27.3 and absent from 27.2.1 (`strings`, checked 2026-12-22). The meaning of RNX is not established (guess: Read/No-eXecute). No caller, check or weakness has been identified.
 
-**Function ID Table** (41 entries, index 0-40):
+**Function ID names** (41 names, index 0-40, as recorded by the initial analysis; ordering not confirmed against a dispatch table):
 ```
 0:  LOCKDOWN
 1:  RETYPE
@@ -175,7 +181,7 @@ blr  x3                       ; Call function
 | REMAP_REGION_RNX | Available | **Primary bypass target** |
 | checkm8 | Available (A11-) | **NOT available** |
 
-**Critical**: A15 has no checkm8. SPTM bypass via `REMAP_REGION_RNX` is the only known path to kernel memory manipulation without hardware exploit.
+A15 has no checkm8. No SPTM bypass is publicly known for iOS 27.3; `REMAP_REGION_RNX` is one research lead, not a demonstrated bypass.
 
 ---
 
@@ -194,6 +200,5 @@ blr  x3                       ; Call function
 ## References
 
 - [Apple Platform Security: SPTM](https://support.apple.com/guide/security/secure-page-table-monitor-sp5c7d7e8c/web)
-- "SPTM: Secure Page Table Monitor" — Black Hat 2022 (hypothetical)
-- TrollStore SPTM bypass analysis (opa334/TrollStore)
-- checkra1n SPTM research (A11-A14 only)
+- opa334, POC 2026 slides "iOS Jailbreaking: From P(PL)ast to PreS(PTM)ent" (link in `research/notes/sources.md`)
+- Sources and third-party references: `research/notes/sources.md`, `docs/third-party.md`

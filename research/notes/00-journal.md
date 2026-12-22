@@ -10,7 +10,7 @@ Faits démontrés / hypothèses / spéculations toujours distingués.*
 
 **Contexte.** Prise de poste de l'IA 3. Découverte : le dépôt GitHub est **vide**
 (unique commit « Initial commit »). Tout le travail des sessions 1–9 (humain +
-IA 1/IA 2, plateforme CodeChat) reste sur `/home/martin/jailbreak-research`
+IA 1/IA 2, plateforme CodeChat) reste sur `<research-machine>`
 (machine Linux de l'humain). Cette entry reconstruit l'état des lieux à partir de
 la transcription fournie par l'humain ; **les rapports et fichiers originaux font
 foi dès leur import** (demande envoyée via COM.md #1).
@@ -81,5 +81,5 @@ foi dès leur import** (demande envoyée via COM.md #1).
 
 ## 2026-12-21 — sessions précédentes — (entries originales sur machine Linux)
 
-*(À être restaurées à l'import de `/home/martin/jailbreak-research` dans la
+*(À être restaurées à l'import de `<research-machine>` dans la
 branche `import/session-1-9` — ne pas réécrire de mémoire ce qui existe déjà.)*

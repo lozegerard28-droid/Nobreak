@@ -1,0 +1,1346 @@
+
+sub_1000fe90c:
+0x1000fe90c:  7f 23 03 d5   pacibsp
+0x1000fe910:  e9 23 b9 6d   stp	d9, d8, [sp, #-0x70]!
+0x1000fe914:  fc 6f 01 a9   stp	x28, x27, [sp, #0x10]
+0x1000fe918:  fa 67 02 a9   stp	x26, x25, [sp, #0x20]
+0x1000fe91c:  f8 5f 03 a9   stp	x24, x23, [sp, #0x30]
+0x1000fe920:  f6 57 04 a9   stp	x22, x21, [sp, #0x40]
+0x1000fe924:  f4 4f 05 a9   stp	x20, x19, [sp, #0x50]
+0x1000fe928:  fd 7b 06 a9   stp	fp, lr, [sp, #0x60]
+0x1000fe92c:  fd 83 01 91   add	fp, sp, #0x60
+0x1000fe930:  ff 43 0a d1   sub	sp, sp, #0x290
+0x1000fe934:  f5 03 06 aa   mov	x21, x6
+0x1000fe938:  f8 03 04 aa   mov	x24, x4
+0x1000fe93c:  f4 03 02 aa   mov	x20, x2
+0x1000fe940:  f7 03 01 aa   mov	x23, x1
+0x1000fe944:  f6 03 00 aa   mov	x22, x0
+0x1000fe948:  48 15 00 b0   adrp	x8, 0x1003a7000
+0x1000fe94c:  08 c1 44 f9   ldr	x8, [x8, #0x980] ; __got.___stack_chk_guard
+0x1000fe950:  08 01 40 f9   ldr	x8, [x8]
+0x1000fe954:  a8 83 18 f8   stur	x8, [fp, #-0x78]
+0x1000fe958:  43 3e 05 94   bl	j__objc_retain_x3
+0x1000fe95c:  f3 03 00 aa   mov	x19, x0
+0x1000fe960:  c0 12 40 f9   ldr	x0, [x22, #0x20]
+0x1000fe964:  f7 df 05 94   bl	j__objc_msgSend(x0, "value")
+0x1000fe968:  f3 8b 00 f9   str	x19, [sp, #0x110]
+0x1000fe96c:  40 03 00 b4   cbz	x0, loc_1000fe9d4 ; ⤵ 0x68
+0x1000fe970:  55 38 05 94   bl	j__MBGetDefaultLog
+0x1000fe974:  70 3d 05 94   bl	j__objc_claimAutoreleasedReturnValue
+0x1000fe978:  f3 03 00 aa   mov	x19, x0
+0x1000fe97c:  f4 03 00 aa   mov	x20, x0
+0x1000fe980:  01 02 80 52   mov	w1, #0x10
+0x1000fe984:  88 3e 05 94   bl	j__os_log_type_enabled
+0x1000fe988:  00 0f 00 34   cbz	w0, loc_1000feb68 ; ⤵ 0x1e0
+0x1000fe98c:  bf 03 10 78   sturh	wzr, [fp, #-0x100]
+0x1000fe990:  00 f8 ff d0   adrp	x0, 0x100000000
+0x1000fe994:  00 00 00 91   add	x0, x0, #0 ; __mh_execute_header
+0x1000fe998:  a3 12 00 d0   adrp	x3, 0x100354000
+0x1000fe99c:  63 d0 30 91   add	x3, x3, #0xc34 ; "=upload assets= Aborting upload of modified assets because of prior upload failures"
+0x1000fe9a0:  a4 03 04 d1   sub	x4, fp, #0x100
+0x1000fe9a4:  e1 03 14 aa   mov	x1, x20
+0x1000fe9a8:  02 02 80 52   mov	w2, #0x10
+0x1000fe9ac:  45 00 80 52   mov	w5, #0x2
+0x1000fe9b0:  bd 3a 05 94   bl	j___os_log_impl
+0x1000fe9b4:  40 14 00 b0   adrp	x0, 0x100387000
+0x1000fe9b8:  00 a0 39 91   add	x0, x0, #0xe68 ; "E "
+0x1000fe9bc:  21 10 00 d0   adrp	x1, 0x100304000
+0x1000fe9c0:  21 90 36 91   add	x1, x1, #0xda4 ; "=upload assets= Aborting upload of modified assets because of prior upload failures"
+0x1000fe9c4:  7c 3a 05 94   bl	j___MBLog
+0x1000fe9c8:  1a 00 80 52   mov	w26, #0
+0x1000fe9cc:  f4 03 13 aa   mov	x20, x19
+0x1000fe9d0:  92 04 00 14   b	loc_1000ffc18 ; ⤵ 0x1248
+0x1000fe9d4:  ; loc_1000fe9d4
+0x1000fe9d4:  e0 03 13 aa   mov	x0, x19
+0x1000fe9d8:  ba 6d 05 94   bl	j__objc_msgSend(x0, "count")
+0x1000fe9dc:  40 94 00 b4   cbz	x0, loc_1000ffc64 ; ⤵ 0x1288
+0x1000fe9e0:  f6 87 00 f9   str	x22, [sp, #0x108]
+0x1000fe9e4:  f5 47 00 f9   str	x21, [sp, #0x88]
+0x1000fe9e8:  f4 7f 00 f9   str	x20, [sp, #0xf8]
+0x1000fe9ec:  e0 03 13 aa   mov	x0, x19
+0x1000fe9f0:  6c 83 05 94   bl	j__objc_msgSend(x0, "firstObject")
+0x1000fe9f4:  50 3d 05 94   bl	j__objc_claimAutoreleasedReturnValue
+0x1000fe9f8:  fc 03 00 aa   mov	x28, x0
+0x1000fe9fc:  e8 87 40 f9   ldr	x8, [sp, #0x108]
+0x1000fea00:  13 a1 42 a9   ldp	x19, x8, [x8, #0x28]
+0x1000fea04:  28 3e 05 94   bl	j__objc_retain_x8
+0x1000fea08:  f9 03 00 aa   mov	x25, x0
+0x1000fea0c:  ea 3d 05 94   bl	j__objc_retain_x19
+0x1000fea10:  fa 03 00 aa   mov	x26, x0
+0x1000fea14:  e0 03 19 aa   mov	x0, x25
+0x1000fea18:  f2 b1 05 94   bl	j__objc_msgSend(x0, "rootPath")
+0x1000fea1c:  46 3d 05 94   bl	j__objc_claimAutoreleasedReturnValue
+0x1000fea20:  f3 03 00 aa   mov	x19, x0
+0x1000fea24:  e0 03 19 aa   mov	x0, x25
+0x1000fea28:  6e e0 05 94   bl	j__objc_msgSend(x0, "volumeMountPoint")
+0x1000fea2c:  42 3d 05 94   bl	j__objc_claimAutoreleasedReturnValue
+0x1000fea30:  f5 03 00 aa   mov	x21, x0
+0x1000fea34:  e0 03 1a aa   mov	x0, x26
+0x1000fea38:  e2 03 15 aa   mov	x2, x21
+0x1000fea3c:  29 d2 05 94   bl	j__objc_msgSend(x0, "snapshotMountPointForVolumeMountPoint:")
+0x1000fea40:  3d 3d 05 94   bl	j__objc_claimAutoreleasedReturnValue
+0x1000fea44:  f6 03 00 aa   mov	x22, x0
+0x1000fea48:  ab 3d 05 94   bl	j__objc_release_x26
+0x1000fea4c:  e0 03 19 aa   mov	x0, x25
+0x1000fea50:  e2 03 1c aa   mov	x2, x28
+0x1000fea54:  93 ce 05 94   bl	j__objc_msgSend(x0, "shouldBackupRelativePathFromLiveFileSystem:")
+0x1000fea58:  fa 03 00 aa   mov	x26, x0
+0x1000fea5c:  a2 3d 05 94   bl	j__objc_release_x25
+0x1000fea60:  7a 00 00 34   cbz	w26, loc_1000fea6c ; ⤵ 0xc
+0x1000fea64:  94 3d 05 94   bl	j__objc_release_x22
+0x1000fea68:  16 00 80 d2   mov	x22, #0
+0x1000fea6c:  ; loc_1000fea6c
+0x1000fea6c:  e0 03 13 aa   mov	x0, x19
+0x1000fea70:  e1 03 16 aa   mov	x1, x22
+0x1000fea74:  e2 03 15 aa   mov	x2, x21
+0x1000fea78:  5c 6a 02 94   bl	0x1001993e8
+0x1000fea7c:  2e 3d 05 94   bl	j__objc_claimAutoreleasedReturnValue
+0x1000fea80:  fa 03 00 aa   mov	x26, x0
+0x1000fea84:  e2 03 1c aa   mov	x2, x28
+0x1000fea88:  7e d5 05 94   bl	j__objc_msgSend(x0, "stringByAppendingPathComponent:")
+0x1000fea8c:  2a 3d 05 94   bl	j__objc_claimAutoreleasedReturnValue
+0x1000fea90:  f9 03 00 aa   mov	x25, x0
+0x1000fea94:  98 3d 05 94   bl	j__objc_release_x26
+0x1000fea98:  87 3d 05 94   bl	j__objc_release_x22
+0x1000fea9c:  82 3d 05 94   bl	j__objc_release_x21
+0x1000feaa0:  75 3d 05 94   bl	j__objc_release_x19
+0x1000feaa4:  e8 87 40 f9   ldr	x8, [sp, #0x108]
+0x1000feaa8:  13 1d 40 f9   ldr	x19, [x8, #0x38]
+0x1000feaac:  de 3d 05 94   bl	j__objc_retain_x25
+0x1000feab0:  f4 03 00 aa   mov	x20, x0
+0x1000feab4:  c0 3d 05 94   bl	j__objc_retain_x19
+0x1000feab8:  f9 03 00 aa   mov	x25, x0
+0x1000feabc:  e8 8b 40 f9   ldr	x8, [sp, #0x110]
+0x1000feac0:  f9 3d 05 94   bl	j__objc_retain_x8
+0x1000feac4:  fa 03 00 aa   mov	x26, x0
+0x1000feac8:  1f 07 00 f1   cmp	x24, #0x1
+0x1000feacc:  21 05 00 54   b.ne	loc_1000feb70 ; ⤵ 0xa4
+0x1000fead0:  fd 37 05 94   bl	j__MBGetDefaultLog
+0x1000fead4:  18 3d 05 94   bl	j__objc_claimAutoreleasedReturnValue
+0x1000fead8:  fb 03 00 aa   mov	x27, x0
+0x1000feadc:  01 00 80 52   mov	w1, #0
+0x1000feae0:  31 3e 05 94   bl	j__os_log_type_enabled
+0x1000feae4:  00 0c 00 34   cbz	w0, loc_1000fec64 ; ⤵ 0x180
+0x1000feae8:  88 0c 00 90   adrp	x8, 0x10028e000
+0x1000feaec:  00 69 41 fd   ldr	d0, [x8, #0x2d0]
+0x1000feaf0:  a0 03 10 bc   stur	s0, [fp, #-0x100]
+0x1000feaf4:  e9 c3 06 91   add	x9, sp, #0x1b0
+0x1000feaf8:  39 41 04 f8   stur	x25, [x9, #0x44]
+0x1000feafc:  08 08 81 52   mov	w8, #0x840
+0x1000feb00:  a8 c3 10 78   sturh	w8, [fp, #-0xf4]
+0x1000feb04:  34 e1 04 f8   stur	x20, [x9, #0x4e]
+0x1000feb08:  08 00 81 52   mov	w8, #0x800
+0x1000feb0c:  a8 63 11 78   sturh	w8, [fp, #-0xea]
+0x1000feb10:  b7 83 11 f8   stur	x23, [fp, #-0xe8]
+0x1000feb14:  08 80 80 52   mov	w8, #0x400
+0x1000feb18:  a8 03 12 78   sturh	w8, [fp, #-0xe0]
+0x1000feb1c:  f3 7f 40 f9   ldr	x19, [sp, #0xf8]
+0x1000feb20:  33 21 06 b8   stur	w19, [x9, #0x62]
+0x1000feb24:  00 f8 ff d0   adrp	x0, 0x100000000
+0x1000feb28:  00 00 00 91   add	x0, x0, #0 ; __mh_execute_header
+0x1000feb2c:  a3 12 00 d0   adrp	x3, 0x100354000
+0x1000feb30:  63 e8 32 91   add	x3, x3, #0xcba ; "=upload assets= Starting upload for %@:%@ (inode %llu, pc %d)"
+0x1000feb34:  a4 03 04 d1   sub	x4, fp, #0x100
+0x1000feb38:  e1 03 1b aa   mov	x1, x27
+0x1000feb3c:  02 00 80 52   mov	w2, #0
+0x1000feb40:  c5 04 80 52   mov	w5, #0x26
+0x1000feb44:  58 3a 05 94   bl	j___os_log_impl
+0x1000feb48:  f7 4f 01 a9   stp	x23, x19, [sp, #0x10]
+0x1000feb4c:  f9 53 00 a9   stp	x25, x20, [sp]
+0x1000feb50:  40 14 00 b0   adrp	x0, 0x100387000
+0x1000feb54:  00 a0 38 91   add	x0, x0, #0xe28 ; "Df"
+0x1000feb58:  21 10 00 d0   adrp	x1, 0x100304000
+0x1000feb5c:  21 6c 3a 91   add	x1, x1, #0xe9b ; "=upload assets= Starting upload for %@:%@ (inode %llu, pc %d)"
+0x1000feb60:  15 3a 05 94   bl	j___MBLog
+0x1000feb64:  40 00 00 14   b	loc_1000fec64 ; ⤵ 0x100
+0x1000feb68:  ; loc_1000feb68
+0x1000feb68:  1a 00 80 52   mov	w26, #0
+0x1000feb6c:  2b 04 00 14   b	loc_1000ffc18 ; ⤵ 0x10ac
+0x1000feb70:  ; loc_1000feb70
+0x1000feb70:  62 14 00 90   adrp	x2, 0x10038a000
+0x1000feb74:  42 20 1f 91   add	x2, x2, #0x7c8 ; "|"
+0x1000feb78:  e0 03 1a aa   mov	x0, x26
+0x1000feb7c:  31 6b 05 94   bl	j__objc_msgSend(x0, "componentsJoinedByString:")
+0x1000feb80:  ed 3c 05 94   bl	j__objc_claimAutoreleasedReturnValue
+0x1000feb84:  fb 03 00 aa   mov	x27, x0
+0x1000feb88:  e0 03 1a aa   mov	x0, x26
+0x1000feb8c:  4d 6d 05 94   bl	j__objc_msgSend(x0, "count")
+0x1000feb90:  1f 03 00 eb   cmp	x24, x0
+0x1000feb94:  29 01 00 54   b.ls	loc_1000febb8 ; ⤵ 0x24
+0x1000feb98:  a2 14 00 b0   adrp	x2, 0x100393000
+0x1000feb9c:  42 a0 22 91   add	x2, x2, #0x8a8 ; "..."
+0x1000feba0:  e0 03 1b aa   mov	x0, x27
+0x1000feba4:  47 d5 05 94   bl	j__objc_msgSend(x0, "stringByAppendingString:")
+0x1000feba8:  e3 3c 05 94   bl	j__objc_claimAutoreleasedReturnValue
+0x1000febac:  f3 03 00 aa   mov	x19, x0
+0x1000febb0:  55 3d 05 94   bl	j__objc_release_x27
+0x1000febb4:  fb 03 13 aa   mov	x27, x19
+0x1000febb8:  ; loc_1000febb8
+0x1000febb8:  c3 37 05 94   bl	j__MBGetDefaultLog
+0x1000febbc:  de 3c 05 94   bl	j__objc_claimAutoreleasedReturnValue
+0x1000febc0:  f3 03 00 aa   mov	x19, x0
+0x1000febc4:  01 00 80 52   mov	w1, #0
+0x1000febc8:  f7 3d 05 94   bl	j__os_log_type_enabled
+0x1000febcc:  a0 04 00 34   cbz	w0, loc_1000fec60 ; ⤵ 0x94
+0x1000febd0:  88 0c 00 90   adrp	x8, 0x10028e000
+0x1000febd4:  00 95 41 fd   ldr	d0, [x8, #0x328]
+0x1000febd8:  a0 03 10 bc   stur	s0, [fp, #-0x100]
+0x1000febdc:  eb c3 06 91   add	x11, sp, #0x1b0
+0x1000febe0:  79 41 04 f8   stur	x25, [x11, #0x44]
+0x1000febe4:  08 08 81 52   mov	w8, #0x840
+0x1000febe8:  a8 c3 10 78   sturh	w8, [fp, #-0xf4]
+0x1000febec:  74 e1 04 f8   stur	x20, [x11, #0x4e]
+0x1000febf0:  09 00 81 52   mov	w9, #0x800
+0x1000febf4:  a9 63 11 78   sturh	w9, [fp, #-0xea]
+0x1000febf8:  b7 83 11 f8   stur	x23, [fp, #-0xe8]
+0x1000febfc:  0a 80 80 52   mov	w10, #0x400
+0x1000fec00:  aa 03 12 78   sturh	w10, [fp, #-0xe0]
+0x1000fec04:  f5 7f 40 f9   ldr	x21, [sp, #0xf8]
+0x1000fec08:  75 21 06 b8   stur	w21, [x11, #0x62]
+0x1000fec0c:  a9 63 12 78   sturh	w9, [fp, #-0xda]
+0x1000fec10:  b8 83 12 f8   stur	x24, [fp, #-0xd8]
+0x1000fec14:  a8 03 13 78   sturh	w8, [fp, #-0xd0]
+0x1000fec18:  7b 21 07 f8   stur	x27, [x11, #0x72]
+0x1000fec1c:  00 f8 ff d0   adrp	x0, 0x100000000
+0x1000fec20:  00 00 00 91   add	x0, x0, #0 ; __mh_execute_header
+0x1000fec24:  a3 12 00 d0   adrp	x3, 0x100354000
+0x1000fec28:  63 e0 33 91   add	x3, x3, #0xcf8 ; "=upload assets= Starting upload for %@:%@ (inode %llu, pc %d, linked by %llu [%@])"
+0x1000fec2c:  a4 03 04 d1   sub	x4, fp, #0x100
+0x1000fec30:  e1 03 13 aa   mov	x1, x19
+0x1000fec34:  02 00 80 52   mov	w2, #0
+0x1000fec38:  45 07 80 52   mov	w5, #0x3a
+0x1000fec3c:  1a 3a 05 94   bl	j___os_log_impl
+0x1000fec40:  f8 6f 02 a9   stp	x24, x27, [sp, #0x20]
+0x1000fec44:  f7 57 01 a9   stp	x23, x21, [sp, #0x10]
+0x1000fec48:  f9 53 00 a9   stp	x25, x20, [sp]
+0x1000fec4c:  40 14 00 b0   adrp	x0, 0x100387000
+0x1000fec50:  00 a0 38 91   add	x0, x0, #0xe28 ; "Df"
+0x1000fec54:  21 10 00 d0   adrp	x1, 0x100304000
+0x1000fec58:  21 74 3b 91   add	x1, x1, #0xedd ; "=upload assets= Starting upload for %@:%@ (inode %llu, pc %d, linked by %llu [%@])"
+0x1000fec5c:  d6 39 05 94   bl	j___MBLog
+0x1000fec60:  ; loc_1000fec60
+0x1000fec60:  05 3d 05 94   bl	j__objc_release_x19
+0x1000fec64:  ; loc_1000fec64
+0x1000fec64:  28 3d 05 94   bl	j__objc_release_x27
+0x1000fec68:  23 3d 05 94   bl	j__objc_release_x26
+0x1000fec6c:  1e 3d 05 94   bl	j__objc_release_x25
+0x1000fec70:  09 3d 05 94   bl	j__objc_release_x20
+0x1000fec74:  ff ff 12 a9   stp	xzr, xzr, [sp, #0x128]
+0x1000fec78:  ff 9f 00 f9   str	xzr, [sp, #0x138]
+0x1000fec7c:  e8 87 40 f9   ldr	x8, [sp, #0x108]
+0x1000fec80:  1a 19 40 f9   ldr	x26, [x8, #0x30]
+0x1000fec84:  19 61 44 a9   ldp	x25, x24, [x8, #0x40]
+0x1000fec88:  00 29 40 f9   ldr	x0, [x8, #0x50]
+0x1000fec8c:  ad 68 05 94   bl	j__objc_msgSend(x0, "ckOperationTracker")
+0x1000fec90:  a9 3c 05 94   bl	j__objc_claimAutoreleasedReturnValue
+0x1000fec94:  e0 67 00 f9   str	x0, [sp, #0xc8]
+0x1000fec98:  e0 67 40 f9   ldr	x0, [sp, #0xc8]
+0x1000fec9c:  d1 5c 05 94   bl	j__objc_msgSend(x0, "account")
+0x1000feca0:  a5 3c 05 94   bl	j__objc_claimAutoreleasedReturnValue
+0x1000feca4:  f5 03 00 aa   mov	x21, x0
+0x1000feca8:  e8 87 40 f9   ldr	x8, [sp, #0x108]
+0x1000fecac:  e9 03 1c aa   mov	x9, x28
+0x1000fecb0:  1b f1 45 a9   ldp	x27, x28, [x8, #0x58]
+0x1000fecb4:  f7 63 00 f9   str	x23, [sp, #0xc0]
+0x1000fecb8:  17 35 40 f9   ldr	x23, [x8, #0x68]
+0x1000fecbc:  ff 93 00 f9   str	xzr, [sp, #0x120]
+0x1000fecc0:  7d 3d 05 94   bl	j__objc_retain_x9
+0x1000fecc4:  f3 03 00 aa   mov	x19, x0
+0x1000fecc8:  5b 3d 05 94   bl	j__objc_retain_x26
+0x1000feccc:  fa 03 00 aa   mov	x26, x0
+0x1000fecd0:  41 3d 05 94   bl	j__objc_retain_x20
+0x1000fecd4:  f4 03 00 aa   mov	x20, x0
+0x1000fecd8:  53 3d 05 94   bl	j__objc_retain_x25
+0x1000fecdc:  e0 57 00 f9   str	x0, [sp, #0xa8]
+0x1000fece0:  4d 3d 05 94   bl	j__objc_retain_x24
+0x1000fece4:  e0 5b 00 f9   str	x0, [sp, #0xb0]
+0x1000fece8:  3f 3d 05 94   bl	j__objc_retain_x21
+0x1000fecec:  e0 6f 00 f9   str	x0, [sp, #0xd8]
+0x1000fecf0:  55 3d 05 94   bl	j__objc_retain_x27
+0x1000fecf4:  e0 4b 00 f9   str	x0, [sp, #0x90]
+0x1000fecf8:  57 3d 05 94   bl	j__objc_retain_x28
+0x1000fecfc:  e0 4f 00 f9   str	x0, [sp, #0x98]
+0x1000fed00:  41 3d 05 94   bl	j__objc_retain_x23
+0x1000fed04:  e0 53 00 f9   str	x0, [sp, #0xa0]
+0x1000fed08:  fa 73 00 f9   str	x26, [sp, #0xe0]
+0x1000fed0c:  e0 03 1a aa   mov	x0, x26
+0x1000fed10:  44 9d 05 94   bl	j__objc_msgSend(x0, "name")
+0x1000fed14:  88 3c 05 94   bl	j__objc_claimAutoreleasedReturnValue
+0x1000fed18:  0b 3d 05 94   bl	j__objc_retain
+0x1000fed1c:  e0 7b 00 f9   str	x0, [sp, #0xf0]
+0x1000fed20:  25 3d 05 94   bl	j__objc_retain_x19
+0x1000fed24:  e0 83 00 f9   str	x0, [sp, #0x100]
+0x1000fed28:  2b 3d 05 94   bl	j__objc_retain_x20
+0x1000fed2c:  e0 8f 00 f9   str	x0, [sp, #0x118]
+0x1000fed30:  48 15 00 b0   adrp	x8, 0x1003a7000
+0x1000fed34:  00 d9 42 f9   ldr	x0, [x8, #0x5b0] ; __got.class_MBProtectionClassUtils
+0x1000fed38:  e2 7f 40 f9   ldr	x2, [sp, #0xf8]
+0x1000fed3c:  a1 66 05 94   bl	j__objc_msgSend(x0, "canOpenWhenLocked:")
+0x1000fed40:  e0 02 00 34   cbz	w0, loc_1000fed9c ; ⤵ 0x5c
+0x1000fed44:  e0 7b 40 f9   ldr	x0, [sp, #0xf0]
+0x1000fed48:  e1 83 40 f9   ldr	x1, [sp, #0x100]
+0x1000fed4c:  aa a2 01 94   bl	0x1001677f4
+0x1000fed50:  a0 02 00 34   cbz	w0, loc_1000feda4 ; ⤵ 0x54
+0x1000fed54:  ff 83 05 39   strb	wzr, [sp, #0x160]
+0x1000fed58:  48 15 00 b0   adrp	x8, 0x1003a7000
+0x1000fed5c:  00 ed 42 f9   ldr	x0, [x8, #0x5d8] ; __got.MBSQLiteFileHandle
+0x1000fed60:  ff db 00 f9   str	xzr, [sp, #0x1b0]
+0x1000fed64:  e3 83 05 91   add	x3, sp, #0x160
+0x1000fed68:  e4 c3 06 91   add	x4, sp, #0x1b0
+0x1000fed6c:  e2 8f 40 f9   ldr	x2, [sp, #0x118]
+0x1000fed70:  9c 93 05 94   bl	j__objc_msgSend(x0, "isSQLiteFileAtPath:result:error:")
+0x1000fed74:  f3 03 00 aa   mov	x19, x0
+0x1000fed78:  e8 db 40 f9   ldr	x8, [sp, #0x1b0]
+0x1000fed7c:  4a 3d 05 94   bl	j__objc_retain_x8
+0x1000fed80:  f4 03 00 aa   mov	x20, x0
+0x1000fed84:  53 01 00 34   cbz	w19, loc_1000fedac ; ⤵ 0x28
+0x1000fed88:  e8 83 45 39   ldrb	w8, [sp, #0x160]
+0x1000fed8c:  1f 01 00 71   cmp	w8, #0
+0x1000fed90:  68 00 80 52   mov	w8, #0x3
+0x1000fed94:  13 15 9f 9a   csinc	x19, x8, xzr, ne
+0x1000fed98:  23 00 00 14   b	loc_1000fee24 ; ⤵ 0x8c
+0x1000fed9c:  ; loc_1000fed9c
+0x1000fed9c:  53 00 80 52   mov	w19, #0x2
+0x1000feda0:  22 00 00 14   b	loc_1000fee28 ; ⤵ 0x88
+0x1000feda4:  ; loc_1000feda4
+0x1000feda4:  33 00 80 52   mov	w19, #0x1
+0x1000feda8:  20 00 00 14   b	loc_1000fee28 ; ⤵ 0x80
+0x1000fedac:  ; loc_1000fedac
+0x1000fedac:  46 37 05 94   bl	j__MBGetDefaultLog
+0x1000fedb0:  61 3c 05 94   bl	j__objc_claimAutoreleasedReturnValue
+0x1000fedb4:  f3 03 00 aa   mov	x19, x0
+0x1000fedb8:  01 02 80 52   mov	w1, #0x10
+0x1000fedbc:  7a 3d 05 94   bl	j__os_log_type_enabled
+0x1000fedc0:  c0 02 00 34   cbz	w0, loc_1000fee18 ; ⤵ 0x58
+0x1000fedc4:  88 0c 00 90   adrp	x8, 0x10028e000
+0x1000fedc8:  00 11 41 fd   ldr	d0, [x8, #0x220]
+0x1000fedcc:  a0 03 10 bc   stur	s0, [fp, #-0x100]
+0x1000fedd0:  e8 c3 06 91   add	x8, sp, #0x1b0
+0x1000fedd4:  f5 8f 40 f9   ldr	x21, [sp, #0x118]
+0x1000fedd8:  15 41 04 f8   stur	x21, [x8, #0x44]
+0x1000feddc:  00 f8 ff d0   adrp	x0, 0x100000000
+0x1000fede0:  00 00 00 91   add	x0, x0, #0 ; __mh_execute_header
+0x1000fede4:  a3 12 00 d0   adrp	x3, 0x100354000
+0x1000fede8:  63 f4 37 91   add	x3, x3, #0xdfd ; "=upload assets= Failed to determine whether %@ is a SQLite file"
+0x1000fedec:  a4 03 04 d1   sub	x4, fp, #0x100
+0x1000fedf0:  e1 03 13 aa   mov	x1, x19
+0x1000fedf4:  02 02 80 52   mov	w2, #0x10
+0x1000fedf8:  85 01 80 52   mov	w5, #0xc
+0x1000fedfc:  aa 39 05 94   bl	j___os_log_impl
+0x1000fee00:  f5 03 00 f9   str	x21, [sp]
+0x1000fee04:  40 14 00 b0   adrp	x0, 0x100387000
+0x1000fee08:  00 a0 39 91   add	x0, x0, #0xe68 ; "E "
+0x1000fee0c:  21 10 00 d0   adrp	x1, 0x100304000
+0x1000fee10:  21 b8 3f 91   add	x1, x1, #0xfee ; "=upload assets= Failed to determine whether %@ is a SQLite file"
+0x1000fee14:  68 39 05 94   bl	j___MBLog
+0x1000fee18:  ; loc_1000fee18
+0x1000fee18:  97 3c 05 94   bl	j__objc_release_x19
+0x1000fee1c:  ff 83 05 39   strb	wzr, [sp, #0x160]
+0x1000fee20:  33 00 80 52   mov	w19, #0x1
+0x1000fee24:  ; loc_1000fee24
+0x1000fee24:  9c 3c 05 94   bl	j__objc_release_x20
+0x1000fee28:  ; loc_1000fee28
+0x1000fee28:  e8 8f 40 f9   ldr	x8, [sp, #0x118]
+0x1000fee2c:  be 3c 05 94   bl	j__objc_release_x8
+0x1000fee30:  e8 83 40 f9   ldr	x8, [sp, #0x100]
+0x1000fee34:  bc 3c 05 94   bl	j__objc_release_x8
+0x1000fee38:  e8 7b 40 f9   ldr	x8, [sp, #0xf0]
+0x1000fee3c:  ba 3c 05 94   bl	j__objc_release_x8
+0x1000fee40:  f3 9b 00 f9   str	x19, [sp, #0x130]
+0x1000fee44:  e0 8f 40 f9   ldr	x0, [sp, #0x118]
+0x1000fee48:  3e a1 05 94   bl	j__objc_msgSend(x0, "pathExtension")
+0x1000fee4c:  3a 3c 05 94   bl	j__objc_claimAutoreleasedReturnValue
+0x1000fee50:  e0 5f 00 f9   str	x0, [sp, #0xb8]
+0x1000fee54:  68 06 00 d1   sub	x8, x19, #0x1
+0x1000fee58:  1f 05 00 f1   cmp	x8, #0x1
+0x1000fee5c:  88 02 00 54   b.hi	loc_1000feeac ; ⤵ 0x50
+0x1000fee60:  ff e3 04 39   strb	wzr, [sp, #0x138]
+0x1000fee64:  48 15 00 b0   adrp	x8, 0x1003a7000
+0x1000fee68:  00 05 42 f9   ldr	x0, [x8, #0x408] ; __got.MBAssetRecord
+0x1000fee6c:  e8 83 04 91   add	x8, sp, #0x120
+0x1000fee70:  e9 a3 04 91   add	x9, sp, #0x128
+0x1000fee74:  e9 a3 01 a9   stp	x9, x8, [sp, #0x18]
+0x1000fee78:  e9 a3 4a a9   ldp	x9, x8, [sp, #0xa8]
+0x1000fee7c:  e8 a7 00 a9   stp	x8, x9, [sp, #0x8]
+0x1000fee80:  ff 03 00 39   strb	wzr, [sp]
+0x1000fee84:  e2 73 40 f9   ldr	x2, [sp, #0xe0]
+0x1000fee88:  e3 8f 40 f9   ldr	x3, [sp, #0x118]
+0x1000fee8c:  e4 97 4b a9   ldp	x4, x5, [sp, #0xb8]
+0x1000fee90:  e6 7f 40 f9   ldr	x6, [sp, #0xf8]
+0x1000fee94:  e7 03 13 aa   mov	x7, x19
+0x1000fee98:  ea 61 05 94   bl	j__objc_msgSend(x0, "assetRecordForDomain:absolutePath:extension:inode:protectionClass:assetType:compressionMethod:device:commitID:outAssetSize:error:")
+0x1000fee9c:  26 3c 05 94   bl	j__objc_claimAutoreleasedReturnValue
+0x1000feea0:  e0 77 00 f9   str	x0, [sp, #0xe8]
+0x1000feea4:  ff 6b 00 f9   str	xzr, [sp, #0xd0]
+0x1000feea8:  a2 02 00 14   b	loc_1000ff930 ; ⤵ 0xa88
+0x1000feeac:  ; loc_1000feeac
+0x1000feeac:  48 15 00 b0   adrp	x8, 0x1003a7000
+0x1000feeb0:  14 11 43 f9   ldr	x20, [x8, #0x620] ; __got.MBTemporaryDirectory
+0x1000feeb4:  e0 73 40 f9   ldr	x0, [sp, #0xe0]
+0x1000feeb8:  4a df 05 94   bl	j__objc_msgSend(x0, "volumeMountPoint")
+0x1000feebc:  1e 3c 05 94   bl	j__objc_claimAutoreleasedReturnValue
+0x1000feec0:  f3 03 00 aa   mov	x19, x0
+0x1000feec4:  48 15 00 b0   adrp	x8, 0x1003a7000
+0x1000feec8:  00 7d 47 f9   ldr	x0, [x8, #0xef8] ; __got._OBJC_CLASS_$_NSString
+0x1000feecc:  e8 63 40 f9   ldr	x8, [sp, #0xc0]
+0x1000feed0:  e8 03 00 f9   str	x8, [sp]
+0x1000feed4:  a2 14 00 b0   adrp	x2, 0x100393000
+0x1000feed8:  42 20 23 91   add	x2, x2, #0x8c8 ; "sqlite-%llu"
+0x1000feedc:  39 d5 05 94   bl	j__objc_msgSend(x0, "stringWithFormat:")
+0x1000feee0:  15 3c 05 94   bl	j__objc_claimAutoreleasedReturnValue
+0x1000feee4:  f5 03 00 aa   mov	x21, x0
+0x1000feee8:  e4 83 04 91   add	x4, sp, #0x120
+0x1000feeec:  e0 03 14 aa   mov	x0, x20
+0x1000feef0:  e2 03 13 aa   mov	x2, x19
+0x1000feef4:  e3 03 15 aa   mov	x3, x21
+0x1000feef8:  82 d7 05 94   bl	j__objc_msgSend(x0, "temporaryDirectoryOnSameVolumeAsPath:identifiedBy:error:")
+0x1000feefc:  0e 3c 05 94   bl	j__objc_claimAutoreleasedReturnValue
+0x1000fef00:  e0 43 00 f9   str	x0, [sp, #0x80]
+0x1000fef04:  68 3c 05 94   bl	j__objc_release_x21
+0x1000fef08:  5b 3c 05 94   bl	j__objc_release_x19
+0x1000fef0c:  f6 43 40 f9   ldr	x22, [sp, #0x80]
+0x1000fef10:  76 1a 00 b4   cbz	x22, loc_1000ff25c ; ⤵ 0x34c
+0x1000fef14:  e8 8f 40 f9   ldr	x8, [sp, #0x118]
+0x1000fef18:  e3 3c 05 94   bl	j__objc_retain_x8
+0x1000fef1c:  f3 03 00 aa   mov	x19, x0
+0x1000fef20:  e8 73 40 f9   ldr	x8, [sp, #0xe0]
+0x1000fef24:  e0 3c 05 94   bl	j__objc_retain_x8
+0x1000fef28:  f4 03 00 aa   mov	x20, x0
+0x1000fef2c:  e8 83 40 f9   ldr	x8, [sp, #0x100]
+0x1000fef30:  dd 3c 05 94   bl	j__objc_retain_x8
+0x1000fef34:  f5 03 00 aa   mov	x21, x0
+0x1000fef38:  e8 6f 40 f9   ldr	x8, [sp, #0xd8]
+0x1000fef3c:  da 3c 05 94   bl	j__objc_retain_x8
+0x1000fef40:  f8 03 00 aa   mov	x24, x0
+0x1000fef44:  e8 4b 40 f9   ldr	x8, [sp, #0x90]
+0x1000fef48:  d7 3c 05 94   bl	j__objc_retain_x8
+0x1000fef4c:  f9 03 00 aa   mov	x25, x0
+0x1000fef50:  a9 3c 05 94   bl	j__objc_retain_x22
+0x1000fef54:  fa 03 00 aa   mov	x26, x0
+0x1000fef58:  e8 4f 40 f9   ldr	x8, [sp, #0x98]
+0x1000fef5c:  d2 3c 05 94   bl	j__objc_retain_x8
+0x1000fef60:  e0 3f 00 f9   str	x0, [sp, #0x78]
+0x1000fef64:  e8 53 40 f9   ldr	x8, [sp, #0xa0]
+0x1000fef68:  cf 3c 05 94   bl	j__objc_retain_x8
+0x1000fef6c:  f6 03 00 aa   mov	x22, x0
+0x1000fef70:  91 3c 05 94   bl	j__objc_retain_x19
+0x1000fef74:  fb 03 00 aa   mov	x27, x0
+0x1000fef78:  97 3c 05 94   bl	j__objc_retain_x20
+0x1000fef7c:  e0 6b 00 f9   str	x0, [sp, #0xd0]
+0x1000fef80:  99 3c 05 94   bl	j__objc_retain_x21
+0x1000fef84:  f7 03 00 aa   mov	x23, x0
+0x1000fef88:  a3 3c 05 94   bl	j__objc_retain_x24
+0x1000fef8c:  e0 3b 00 f9   str	x0, [sp, #0x70]
+0x1000fef90:  a5 3c 05 94   bl	j__objc_retain_x25
+0x1000fef94:  f5 03 00 aa   mov	x21, x0
+0x1000fef98:  a7 3c 05 94   bl	j__objc_retain_x26
+0x1000fef9c:  fc 03 00 aa   mov	x28, x0
+0x1000fefa0:  95 3c 05 94   bl	j__objc_retain_x22
+0x1000fefa4:  fa 03 00 aa   mov	x26, x0
+0x1000fefa8:  48 15 00 b0   adrp	x8, 0x1003a7000
+0x1000fefac:  00 dd 42 f9   ldr	x0, [x8, #0x5b8] ; __got.MBRemoteConfiguration
+0x1000fefb0:  ac cc 05 94   bl	j__objc_msgSend(x0, "sharedInstance")
+0x1000fefb4:  e0 3b 05 94   bl	j__objc_claimAutoreleasedReturnValue
+0x1000fefb8:  f3 03 00 aa   mov	x19, x0
+0x1000fefbc:  e2 3b 40 f9   ldr	x2, [sp, #0x70]
+0x1000fefc0:  88 cd 05 94   bl	j__objc_msgSend(x0, "shouldForceVacuumForSQLiteBackup:")
+0x1000fefc4:  f8 03 00 aa   mov	x24, x0
+0x1000fefc8:  2b 3c 05 94   bl	j__objc_release_x19
+0x1000fefcc:  1f 03 00 71   cmp	w24, #0
+0x1000fefd0:  88 0c 00 90   adrp	x8, 0x10028e000
+0x1000fefd4:  00 0d 42 fd   ldr	d0, [x8, #0x418] ; "333333\xd3?"
+0x1000fefd8:  01 e4 00 6f   movi	v1.2d, #0
+0x1000fefdc:  29 1c 60 1e   fcsel	d9, d1, d0, ne
+0x1000fefe0:  00 00 80 d2   mov	x0, #0
+0x1000fefe4:  24 3a 05 94   bl	j__dispatch_semaphore_create
+0x1000fefe8:  f3 03 00 aa   mov	x19, x0
+0x1000fefec:  f4 c3 06 91   add	x20, sp, #0x1b0
+0x1000feff0:  ff 53 1b a9   stp	xzr, x20, [sp, #0x1b0]
+0x1000feff4:  88 0c 00 90   adrp	x8, 0x10028e000
+0x1000feff8:  00 0d 41 fd   ldr	d0, [x8, #0x218]
+0x1000feffc:  e0 e3 00 fd   str	d0, [sp, #0x1c0]
+0x1000ff000:  88 62 00 91   add	x8, x20, #0x18
+0x1000ff004:  70 0a 00 90   adrp	x16, 0x10024b000
+0x1000ff008:  10 92 04 91   add	x16, x16, #0x124
+0x1000ff00c:  10 01 c1 da   pacia	x16, x8
+0x1000ff010:  f0 e7 00 f9   str	x16, [sp, #0x1c8]
+0x1000ff014:  88 82 00 91   add	x8, x20, #0x20
+0x1000ff018:  70 0a 00 90   adrp	x16, 0x10024b000
+0x1000ff01c:  10 d2 04 91   add	x16, x16, #0x134
+0x1000ff020:  10 01 c1 da   pacia	x16, x8
+0x1000ff024:  f0 7f 1d a9   stp	x16, xzr, [sp, #0x1d0]
+0x1000ff028:  f6 43 06 91   add	x22, sp, #0x190
+0x1000ff02c:  ff 5b 19 a9   stp	xzr, x22, [sp, #0x190]
+0x1000ff030:  68 0c 00 f0   adrp	x8, 0x10028e000
+0x1000ff034:  01 09 41 fd   ldr	d1, [x8, #0x210]
+0x1000ff038:  e1 d3 00 fd   str	d1, [sp, #0x1a0]
+0x1000ff03c:  ff a3 06 39   strb	wzr, [sp, #0x1a8]
+0x1000ff040:  f9 83 05 91   add	x25, sp, #0x160
+0x1000ff044:  ff 67 16 a9   stp	xzr, x25, [sp, #0x160]
+0x1000ff048:  e0 bb 00 fd   str	d0, [sp, #0x170]
+0x1000ff04c:  28 63 00 91   add	x8, x25, #0x18
+0x1000ff050:  70 0a 00 90   adrp	x16, 0x10024b000
+0x1000ff054:  10 92 04 91   add	x16, x16, #0x124
+0x1000ff058:  10 01 c1 da   pacia	x16, x8
+0x1000ff05c:  f0 bf 00 f9   str	x16, [sp, #0x178]
+0x1000ff060:  28 83 00 91   add	x8, x25, #0x20
+0x1000ff064:  70 0a 00 90   adrp	x16, 0x10024b000
+0x1000ff068:  10 d2 04 91   add	x16, x16, #0x134
+0x1000ff06c:  10 01 c1 da   pacia	x16, x8
+0x1000ff070:  f0 7f 18 a9   stp	x16, xzr, [sp, #0x180]
+0x1000ff074:  20 03 00 94   bl	0x1000ffcf4
+0x1000ff078:  af 3b 05 94   bl	j__objc_claimAutoreleasedReturnValue
+0x1000ff07c:  f8 03 00 aa   mov	x24, x0
+0x1000ff080:  a8 03 04 d1   sub	x8, fp, #0x100
+0x1000ff084:  50 15 00 90   adrp	x16, 0x1003a7000
+0x1000ff088:  10 be 44 f9   ldr	x16, [x16, #0x978] ; __got.__NSConcreteStackBlock
+0x1000ff08c:  f1 03 08 aa   mov	x17, x8
+0x1000ff090:  31 5c ed f2   movk	x17, #0x6ae1, lsl #0x30
+0x1000ff094:  30 0a c1 da   pacda	x16, x17
+0x1000ff098:  b0 03 10 f8   stur	x16, [fp, #-0x100]
+0x1000ff09c:  69 0c 00 f0   adrp	x9, 0x10028e000
+0x1000ff0a0:  28 05 41 fd   ldr	d8, [x9, #0x208]
+0x1000ff0a4:  a8 83 10 fc   stur	d8, [fp, #-0xf8]
+0x1000ff0a8:  08 41 00 91   add	x8, x8, #0x10
+0x1000ff0ac:  10 00 00 90   adrp	x16, 0x1000ff000
+0x1000ff0b0:  10 42 35 91   add	x16, x16, #0xd50
+0x1000ff0b4:  10 01 c1 da   pacia	x16, x8
+0x1000ff0b8:  28 14 00 90   adrp	x8, 0x100383000
+0x1000ff0bc:  08 e1 1a 91   add	x8, x8, #0x6b8 ; data_1003836b8 (__DATA_CONST.__const)
+0x1000ff0c0:  b0 23 31 a9   stp	x16, x8, [fp, #-0xf0]
+0x1000ff0c4:  b4 03 15 f8   stur	x20, [fp, #-0xb0]
+0x1000ff0c8:  5f 3c 05 94   bl	j__objc_retain_x27
+0x1000ff0cc:  e0 77 00 f9   str	x0, [sp, #0xe8]
+0x1000ff0d0:  a0 03 12 f8   stur	x0, [fp, #-0xe0]
+0x1000ff0d4:  e8 6b 40 f9   ldr	x8, [sp, #0xd0]
+0x1000ff0d8:  73 3c 05 94   bl	j__objc_retain_x8
+0x1000ff0dc:  e0 37 00 f9   str	x0, [sp, #0x68]
+0x1000ff0e0:  a0 83 12 f8   stur	x0, [fp, #-0xd8]
+0x1000ff0e4:  48 3c 05 94   bl	j__objc_retain_x23
+0x1000ff0e8:  e0 2b 00 f9   str	x0, [sp, #0x50]
+0x1000ff0ec:  a0 03 13 f8   stur	x0, [fp, #-0xd0]
+0x1000ff0f0:  a9 83 16 fc   stur	d9, [fp, #-0x98]
+0x1000ff0f4:  3c 3c 05 94   bl	j__objc_retain_x21
+0x1000ff0f8:  e0 33 00 f9   str	x0, [sp, #0x60]
+0x1000ff0fc:  a0 83 13 f8   stur	x0, [fp, #-0xc8]
+0x1000ff100:  55 3c 05 94   bl	j__objc_retain_x28
+0x1000ff104:  e0 6b 00 f9   str	x0, [sp, #0xd0]
+0x1000ff108:  a0 03 14 f8   stur	x0, [fp, #-0xc0]
+0x1000ff10c:  b6 e7 35 a9   stp	x22, x25, [fp, #-0xa8]
+0x1000ff110:  29 3c 05 94   bl	j__objc_retain_x19
+0x1000ff114:  f4 03 00 aa   mov	x20, x0
+0x1000ff118:  a0 83 14 f8   stur	x0, [fp, #-0xb8]
+0x1000ff11c:  a1 03 04 d1   sub	x1, fp, #0x100
+0x1000ff120:  e0 03 18 aa   mov	x0, x24
+0x1000ff124:  84 39 05 94   bl	j__dispatch_async
+0x1000ff128:  eb 3b 05 94   bl	j__objc_release_x24
+0x1000ff12c:  55 43 00 91   add	x21, x26, #0x10
+0x1000ff130:  13 40 9e d2   mov	x19, #0xf200
+0x1000ff134:  b3 40 a5 f2   movk	x19, #0x2a05, lsl #0x10
+0x1000ff138:  33 00 c0 f2   movk	x19, #0x1, lsl #0x20
+0x1000ff13c:  ; loc_1000ff13c
+0x1000ff13c:  00 00 80 d2   mov	x0, #0
+0x1000ff140:  e1 03 13 aa   mov	x1, x19
+0x1000ff144:  f4 39 05 94   bl	j__dispatch_time
+0x1000ff148:  e1 03 00 aa   mov	x1, x0
+0x1000ff14c:  e0 03 14 aa   mov	x0, x20
+0x1000ff150:  d1 39 05 94   bl	j__dispatch_semaphore_wait
+0x1000ff154:  a0 08 00 b4   cbz	x0, loc_1000ff268 ; ⤵ 0x114
+0x1000ff158:  48 0b 40 f9   ldr	x8, [x26, #0x10]
+0x1000ff15c:  e0 03 1a aa   mov	x0, x26
+0x1000ff160:  15 09 3f d7   blraa	x8, x21
+0x1000ff164:  c0 fe ff 34   cbz	w0, loc_1000ff13c ; ⤴ -0x28
+0x1000ff168:  57 36 05 94   bl	j__MBGetDefaultLog
+0x1000ff16c:  72 3b 05 94   bl	j__objc_claimAutoreleasedReturnValue
+0x1000ff170:  f5 03 00 aa   mov	x21, x0
+0x1000ff174:  01 00 80 52   mov	w1, #0
+0x1000ff178:  8b 3c 05 94   bl	j__os_log_type_enabled
+0x1000ff17c:  60 05 00 34   cbz	w0, loc_1000ff228 ; ⤵ 0xac
+0x1000ff180:  19 3c 05 94   bl	j__objc_retain_x21
+0x1000ff184:  f3 03 00 aa   mov	x19, x0
+0x1000ff188:  01 00 80 52   mov	w1, #0
+0x1000ff18c:  86 3c 05 94   bl	j__os_log_type_enabled
+0x1000ff190:  20 03 00 34   cbz	w0, loc_1000ff1f4 ; ⤵ 0x64
+0x1000ff194:  e0 37 40 f9   ldr	x0, [sp, #0x68]
+0x1000ff198:  22 9c 05 94   bl	j__objc_msgSend(x0, "name")
+0x1000ff19c:  66 3b 05 94   bl	j__objc_claimAutoreleasedReturnValue
+0x1000ff1a0:  f6 03 00 aa   mov	x22, x0
+0x1000ff1a4:  68 0c 00 f0   adrp	x8, 0x10028e000
+0x1000ff1a8:  00 1d 41 fd   ldr	d0, [x8, #0x238]
+0x1000ff1ac:  e0 43 01 bd   str	s0, [sp, #0x140]
+0x1000ff1b0:  e8 17 01 91   add	x8, sp, #0x45
+0x1000ff1b4:  00 f1 0f f8   stur	x0, [x8, #0xff]
+0x1000ff1b8:  08 08 81 52   mov	w8, #0x840
+0x1000ff1bc:  e8 9b 02 79   strh	w8, [sp, #0x14c]
+0x1000ff1c0:  e8 77 40 f9   ldr	x8, [sp, #0xe8]
+0x1000ff1c4:  e9 3f 01 91   add	x9, sp, #0x4f
+0x1000ff1c8:  28 f1 0f f8   stur	x8, [x9, #0xff]
+0x1000ff1cc:  00 f8 ff b0   adrp	x0, 0x100000000
+0x1000ff1d0:  00 00 00 91   add	x0, x0, #0 ; __mh_execute_header
+0x1000ff1d4:  a3 12 00 b0   adrp	x3, 0x100354000
+0x1000ff1d8:  63 6c 3a 91   add	x3, x3, #0xe9b ; "=upload assets= Cancelling sqlite compaction for %@:%@"
+0x1000ff1dc:  e4 03 05 91   add	x4, sp, #0x140
+0x1000ff1e0:  e1 03 13 aa   mov	x1, x19
+0x1000ff1e4:  02 00 80 52   mov	w2, #0
+0x1000ff1e8:  c5 02 80 52   mov	w5, #0x16
+0x1000ff1ec:  ae 38 05 94   bl	j___os_log_impl
+0x1000ff1f0:  b1 3b 05 94   bl	j__objc_release_x22
+0x1000ff1f4:  ; loc_1000ff1f4
+0x1000ff1f4:  a0 3b 05 94   bl	j__objc_release_x19
+0x1000ff1f8:  e0 37 40 f9   ldr	x0, [sp, #0x68]
+0x1000ff1fc:  09 9c 05 94   bl	j__objc_msgSend(x0, "name")
+0x1000ff200:  4d 3b 05 94   bl	j__objc_claimAutoreleasedReturnValue
+0x1000ff204:  f3 03 00 aa   mov	x19, x0
+0x1000ff208:  e8 77 40 f9   ldr	x8, [sp, #0xe8]
+0x1000ff20c:  e0 23 00 a9   stp	x0, x8, [sp]
+0x1000ff210:  40 14 00 90   adrp	x0, 0x100387000
+0x1000ff214:  00 a0 38 91   add	x0, x0, #0xe28 ; "Df"
+0x1000ff218:  21 10 00 d0   adrp	x1, 0x100305000
+0x1000ff21c:  21 30 02 91   add	x1, x1, #0x8c ; "=upload assets= Cancelling sqlite compaction for %@:%@"
+0x1000ff220:  65 38 05 94   bl	j___MBLog
+0x1000ff224:  94 3b 05 94   bl	j__objc_release_x19
+0x1000ff228:  ; loc_1000ff228
+0x1000ff228:  9f 3b 05 94   bl	j__objc_release_x21
+0x1000ff22c:  48 15 00 90   adrp	x8, 0x1003a7000
+0x1000ff230:  00 05 46 f9   ldr	x0, [x8, #0xc08] ; __got._OBJC_CLASS_$_MBError
+0x1000ff234:  a3 14 00 90   adrp	x3, 0x100393000
+0x1000ff238:  63 a0 23 91   add	x3, x3, #0x8e8 ; "SQLite compaction was cancelled"
+0x1000ff23c:  42 19 80 52   mov	w2, #0xca
+0x1000ff240:  20 7a 05 94   bl	j__objc_msgSend(x0, "errorWithCode:format:")
+0x1000ff244:  3c 3b 05 94   bl	j__objc_claimAutoreleasedReturnValue
+0x1000ff248:  e0 27 00 f9   str	x0, [sp, #0x48]
+0x1000ff24c:  26 3b 05 94   bl	j__objc_autorelease
+0x1000ff250:  13 00 80 52   mov	w19, #0
+0x1000ff254:  ff 2f 00 f9   str	xzr, [sp, #0x58]
+0x1000ff258:  0e 00 00 14   b	loc_1000ff290 ; ⤵ 0x38
+0x1000ff25c:  ; loc_1000ff25c
+0x1000ff25c:  ff 6b 00 f9   str	xzr, [sp, #0xd0]
+0x1000ff260:  ff 77 00 f9   str	xzr, [sp, #0xe8]
+0x1000ff264:  b2 01 00 14   b	loc_1000ff92c ; ⤵ 0x6c8
+0x1000ff268:  ; loc_1000ff268
+0x1000ff268:  e8 cf 40 f9   ldr	x8, [sp, #0x198]
+0x1000ff26c:  13 61 40 39   ldrb	w19, [x8, #0x18]
+0x1000ff270:  e8 b7 40 f9   ldr	x8, [sp, #0x168]
+0x1000ff274:  00 15 40 f9   ldr	x0, [x8, #0x28]
+0x1000ff278:  e0 27 00 f9   str	x0, [sp, #0x48]
+0x1000ff27c:  b6 3b 05 94   bl	j__objc_retainAutorelease
+0x1000ff280:  e8 df 40 f9   ldr	x8, [sp, #0x1b8]
+0x1000ff284:  08 15 40 f9   ldr	x8, [x8, #0x28]
+0x1000ff288:  07 3c 05 94   bl	j__objc_retain_x8
+0x1000ff28c:  e0 2f 00 f9   str	x0, [sp, #0x58]
+0x1000ff290:  ; loc_1000ff290
+0x1000ff290:  a8 83 54 f8   ldur	x8, [fp, #-0xb8]
+0x1000ff294:  a4 3b 05 94   bl	j__objc_release_x8
+0x1000ff298:  a8 03 54 f8   ldur	x8, [fp, #-0xc0]
+0x1000ff29c:  a2 3b 05 94   bl	j__objc_release_x8
+0x1000ff2a0:  a8 83 53 f8   ldur	x8, [fp, #-0xc8]
+0x1000ff2a4:  a0 3b 05 94   bl	j__objc_release_x8
+0x1000ff2a8:  a8 03 53 f8   ldur	x8, [fp, #-0xd0]
+0x1000ff2ac:  9e 3b 05 94   bl	j__objc_release_x8
+0x1000ff2b0:  a8 83 52 f8   ldur	x8, [fp, #-0xd8]
+0x1000ff2b4:  9c 3b 05 94   bl	j__objc_release_x8
+0x1000ff2b8:  a8 03 52 f8   ldur	x8, [fp, #-0xe0]
+0x1000ff2bc:  9a 3b 05 94   bl	j__objc_release_x8
+0x1000ff2c0:  e0 83 05 91   add	x0, sp, #0x160
+0x1000ff2c4:  01 01 80 52   mov	w1, #0x8
+0x1000ff2c8:  2f 38 05 94   bl	j___Block_object_dispose
+0x1000ff2cc:  e8 c7 40 f9   ldr	x8, [sp, #0x188]
+0x1000ff2d0:  95 3b 05 94   bl	j__objc_release_x8
+0x1000ff2d4:  e0 43 06 91   add	x0, sp, #0x190
+0x1000ff2d8:  01 01 80 52   mov	w1, #0x8
+0x1000ff2dc:  2a 38 05 94   bl	j___Block_object_dispose
+0x1000ff2e0:  e0 c3 06 91   add	x0, sp, #0x1b0
+0x1000ff2e4:  01 01 80 52   mov	w1, #0x8
+0x1000ff2e8:  27 38 05 94   bl	j___Block_object_dispose
+0x1000ff2ec:  e8 ef 40 f9   ldr	x8, [sp, #0x1d8]
+0x1000ff2f0:  8d 3b 05 94   bl	j__objc_release_x8
+0x1000ff2f4:  68 3b 05 94   bl	j__objc_release_x20
+0x1000ff2f8:  7f 3b 05 94   bl	j__objc_release_x26
+0x1000ff2fc:  e8 6b 40 f9   ldr	x8, [sp, #0xd0]
+0x1000ff300:  89 3b 05 94   bl	j__objc_release_x8
+0x1000ff304:  e8 33 40 f9   ldr	x8, [sp, #0x60]
+0x1000ff308:  87 3b 05 94   bl	j__objc_release_x8
+0x1000ff30c:  e8 3b 40 f9   ldr	x8, [sp, #0x70]
+0x1000ff310:  85 3b 05 94   bl	j__objc_release_x8
+0x1000ff314:  e8 2b 40 f9   ldr	x8, [sp, #0x50]
+0x1000ff318:  83 3b 05 94   bl	j__objc_release_x8
+0x1000ff31c:  e8 37 40 f9   ldr	x8, [sp, #0x68]
+0x1000ff320:  81 3b 05 94   bl	j__objc_release_x8
+0x1000ff324:  e8 77 40 f9   ldr	x8, [sp, #0xe8]
+0x1000ff328:  7f 3b 05 94   bl	j__objc_release_x8
+0x1000ff32c:  e8 2f 40 f9   ldr	x8, [sp, #0x58]
+0x1000ff330:  48 12 00 b4   cbz	x8, loc_1000ff578 ; ⤵ 0x248
+0x1000ff334:  d3 00 00 34   cbz	w19, loc_1000ff34c ; ⤵ 0x18
+0x1000ff338:  e0 3f 40 f9   ldr	x0, [sp, #0x78]
+0x1000ff33c:  81 b1 05 94   bl	j__objc_msgSend(x0, "scrubbedSQLiteFileCount")
+0x1000ff340:  02 04 00 91   add	x2, x0, #0x1
+0x1000ff344:  e0 3f 40 f9   ldr	x0, [sp, #0x78]
+0x1000ff348:  b6 c4 05 94   bl	j__objc_msgSend(x0, "setScrubbedSQLiteFileCount:")
+0x1000ff34c:  ; loc_1000ff34c
+0x1000ff34c:  e0 3f 40 f9   ldr	x0, [sp, #0x78]
+0x1000ff350:  cc 68 05 94   bl	j__objc_msgSend(x0, "compactedSQLiteFileCount")
+0x1000ff354:  02 04 00 91   add	x2, x0, #0x1
+0x1000ff358:  e0 3f 40 f9   ldr	x0, [sp, #0x78]
+0x1000ff35c:  31 b6 05 94   bl	j__objc_msgSend(x0, "setCompactedSQLiteFileCount:")
+0x1000ff360:  e8 77 40 f9   ldr	x8, [sp, #0xe8]
+0x1000ff364:  d0 3b 05 94   bl	j__objc_retain_x8
+0x1000ff368:  f7 03 00 aa   mov	x23, x0
+0x1000ff36c:  e8 2f 40 f9   ldr	x8, [sp, #0x58]
+0x1000ff370:  cd 3b 05 94   bl	j__objc_retain_x8
+0x1000ff374:  f4 03 00 aa   mov	x20, x0
+0x1000ff378:  e8 33 40 f9   ldr	x8, [sp, #0x60]
+0x1000ff37c:  ca 3b 05 94   bl	j__objc_retain_x8
+0x1000ff380:  00 e4 00 6f   movi	v0.2d, #0
+0x1000ff384:  e0 83 0d ad   stp	q0, q0, [sp, #0x1b0]
+0x1000ff388:  e0 83 0e ad   stp	q0, q0, [sp, #0x1d0]
+0x1000ff38c:  6e 3b 05 94   bl	j__objc_retain
+0x1000ff390:  fc 03 00 aa   mov	x28, x0
+0x1000ff394:  e2 c3 06 91   add	x2, sp, #0x1b0
+0x1000ff398:  a3 03 04 d1   sub	x3, fp, #0x100
+0x1000ff39c:  04 02 80 52   mov	w4, #0x10
+0x1000ff3a0:  68 6b 05 94   bl	j__objc_msgSend(x0, "countByEnumeratingWithState:objects:count:")
+0x1000ff3a4:  f3 03 00 aa   mov	x19, x0
+0x1000ff3a8:  00 05 00 b4   cbz	x0, loc_1000ff448 ; ⤵ 0xa0
+0x1000ff3ac:  e8 e3 40 f9   ldr	x8, [sp, #0x1c0]
+0x1000ff3b0:  1b 01 40 f9   ldr	x27, [x8]
+0x1000ff3b4:  88 16 00 d0   adrp	x8, 0x1003d1000
+0x1000ff3b8:  ; loc_1000ff3b8
+0x1000ff3b8:  16 00 80 d2   mov	x22, #0
+0x1000ff3bc:  15 a9 45 f9   ldr	x21, [x8, #0xb50]
+0x1000ff3c0:  ; loc_1000ff3c0
+0x1000ff3c0:  e8 e3 40 f9   ldr	x8, [sp, #0x1c0]
+0x1000ff3c4:  08 01 40 f9   ldr	x8, [x8]
+0x1000ff3c8:  1f 01 1b eb   cmp	x8, x27
+0x1000ff3cc:  60 00 00 54   b.eq	loc_1000ff3d8 ; ⤵ 0xc
+0x1000ff3d0:  e0 03 1c aa   mov	x0, x28
+0x1000ff3d4:  e8 3a 05 94   bl	j__objc_enumerationMutation
+0x1000ff3d8:  ; loc_1000ff3d8
+0x1000ff3d8:  e8 df 40 f9   ldr	x8, [sp, #0x1b8]
+0x1000ff3dc:  18 79 76 f8   ldr	x24, [x8, x22, lsl #0x3]
+0x1000ff3e0:  c9 3a 05 94   bl	j__objc_autoreleasePoolPush
+0x1000ff3e4:  f9 03 00 aa   mov	x25, x0
+0x1000ff3e8:  e0 03 18 aa   mov	x0, x24
+0x1000ff3ec:  e1 03 15 aa   mov	x1, x21
+0x1000ff3f0:  09 3b 05 94   bl	j__objc_opt_respondsToSelector
+0x1000ff3f4:  00 01 00 36   tbz	w0, #0, loc_1000ff414 ; ⤵ 0x20
+0x1000ff3f8:  e0 03 18 aa   mov	x0, x24
+0x1000ff3fc:  e2 03 17 aa   mov	x2, x23
+0x1000ff400:  e3 03 14 aa   mov	x3, x20
+0x1000ff404:  ef 61 05 94   bl	j__objc_msgSend(x0, "backingUpSQLiteFileCopyAtPath:temporaryPath:")
+0x1000ff408:  cb 3a 05 94   bl	j__objc_claimAutoreleasedReturnValue
+0x1000ff40c:  f8 03 00 aa   mov	x24, x0
+0x1000ff410:  a0 0b 00 b5   cbnz	x0, loc_1000ff584 ; ⤵ 0x174
+0x1000ff414:  ; loc_1000ff414
+0x1000ff414:  e0 03 19 aa   mov	x0, x25
+0x1000ff418:  b7 3a 05 94   bl	j__objc_autoreleasePoolPop
+0x1000ff41c:  d6 06 00 91   add	x22, x22, #0x1
+0x1000ff420:  73 06 00 f1   subs	x19, x19, #0x1
+0x1000ff424:  e1 fc ff 54   b.ne	loc_1000ff3c0 ; ⤴ -0x64
+0x1000ff428:  e2 c3 06 91   add	x2, sp, #0x1b0
+0x1000ff42c:  a3 03 04 d1   sub	x3, fp, #0x100
+0x1000ff430:  e0 03 1c aa   mov	x0, x28
+0x1000ff434:  04 02 80 52   mov	w4, #0x10
+0x1000ff438:  42 6b 05 94   bl	j__objc_msgSend(x0, "countByEnumeratingWithState:objects:count:")
+0x1000ff43c:  f3 03 00 aa   mov	x19, x0
+0x1000ff440:  88 16 00 d0   adrp	x8, 0x1003d1000
+0x1000ff444:  a0 fb ff b5   cbnz	x0, loc_1000ff3b8 ; ⤴ -0x8c
+0x1000ff448:  ; loc_1000ff448
+0x1000ff448:  33 3b 05 94   bl	j__objc_release_x28
+0x1000ff44c:  32 3b 05 94   bl	j__objc_release_x28
+0x1000ff450:  11 3b 05 94   bl	j__objc_release_x20
+0x1000ff454:  1c 3b 05 94   bl	j__objc_release_x23
+0x1000ff458:  5f 3b 05 94   bl	j__objc_retain_x20
+0x1000ff45c:  f6 03 00 aa   mov	x22, x0
+0x1000ff460:  e8 6b 40 f9   ldr	x8, [sp, #0xd0]
+0x1000ff464:  90 3b 05 94   bl	j__objc_retain_x8
+0x1000ff468:  f3 03 00 aa   mov	x19, x0
+0x1000ff46c:  72 3b 05 94   bl	j__objc_retain_x26
+0x1000ff470:  f9 03 00 aa   mov	x25, x0
+0x1000ff474:  f3 1f 00 f9   str	x19, [sp, #0x38]
+0x1000ff478:  e0 03 13 aa   mov	x0, x19
+0x1000ff47c:  d1 96 05 94   bl	j__objc_msgSend(x0, "makeTemporaryFilePath")
+0x1000ff480:  ad 3a 05 94   bl	j__objc_claimAutoreleasedReturnValue
+0x1000ff484:  fb 03 00 aa   mov	x27, x0
+0x1000ff488:  cb 38 05 94   bl	j__dispatch_group_create
+0x1000ff48c:  e0 23 00 f9   str	x0, [sp, #0x40]
+0x1000ff490:  08 17 00 d0   adrp	x8, 0x1003e1000
+0x1000ff494:  00 c1 2d 91   add	x0, x8, #0xb70 ; MBFileEncodingTask
+0x1000ff498:  22 00 80 52   mov	w2, #0x1
+0x1000ff49c:  21 76 05 94   bl	j__objc_msgSend(x0, "encodingTaskWithEncodingMethod:")
+0x1000ff4a0:  a5 3a 05 94   bl	j__objc_claimAutoreleasedReturnValue
+0x1000ff4a4:  fc 03 00 aa   mov	x28, x0
+0x1000ff4a8:  e2 03 16 aa   mov	x2, x22
+0x1000ff4ac:  2d c6 05 94   bl	j__objc_msgSend(x0, "setSourcePath:")
+0x1000ff4b0:  e0 03 1c aa   mov	x0, x28
+0x1000ff4b4:  e2 03 1b aa   mov	x2, x27
+0x1000ff4b8:  aa b7 05 94   bl	j__objc_msgSend(x0, "setDestinationPath:")
+0x1000ff4bc:  e0 03 1c aa   mov	x0, x28
+0x1000ff4c0:  e2 7f 40 f9   ldr	x2, [sp, #0xf8]
+0x1000ff4c4:  c7 c1 05 94   bl	j__objc_msgSend(x0, "setProtectionClass:")
+0x1000ff4c8:  48 15 00 90   adrp	x8, 0x1003a7000
+0x1000ff4cc:  14 55 47 f9   ldr	x20, [x8, #0xea8] ; __got._OBJC_CLASS_$_NSNumber
+0x1000ff4d0:  48 15 00 90   adrp	x8, 0x1003a7000
+0x1000ff4d4:  00 d5 45 f9   ldr	x0, [x8, #0xba8] ; __got._OBJC_CLASS_$_MBBehaviorOptions
+0x1000ff4d8:  7a cb 05 94   bl	j__objc_msgSend(x0, "sharedOptions")
+0x1000ff4dc:  96 3a 05 94   bl	j__objc_claimAutoreleasedReturnValue
+0x1000ff4e0:  f3 03 00 aa   mov	x19, x0
+0x1000ff4e4:  00 10 6c 1e   fmov	d0, #0.50000000
+0x1000ff4e8:  c6 3e 05 94   bl	j__objc_msgSend(x0, "SQLiteSpaceSavingsThresholdWithDefaultValue:")
+0x1000ff4ec:  e0 03 14 aa   mov	x0, x20
+0x1000ff4f0:  84 9c 05 94   bl	j__objc_msgSend(x0, "numberWithDouble:")
+0x1000ff4f4:  90 3a 05 94   bl	j__objc_claimAutoreleasedReturnValue
+0x1000ff4f8:  f4 03 00 aa   mov	x20, x0
+0x1000ff4fc:  e0 03 1c aa   mov	x0, x28
+0x1000ff500:  e2 03 14 aa   mov	x2, x20
+0x1000ff504:  2f c6 05 94   bl	j__objc_msgSend(x0, "setSpaceSavingsThreshold:")
+0x1000ff508:  e3 3a 05 94   bl	j__objc_release_x20
+0x1000ff50c:  da 3a 05 94   bl	j__objc_release_x19
+0x1000ff510:  e0 03 1c aa   mov	x0, x28
+0x1000ff514:  e2 03 19 aa   mov	x2, x25
+0x1000ff518:  2a b5 05 94   bl	j__objc_msgSend(x0, "setCancellationHandler:")
+0x1000ff51c:  e0 03 1c aa   mov	x0, x28
+0x1000ff520:  e2 23 40 f9   ldr	x2, [sp, #0x40]
+0x1000ff524:  1f bb 05 94   bl	j__objc_msgSend(x0, "setGroup:")
+0x1000ff528:  e0 03 1c aa   mov	x0, x28
+0x1000ff52c:  ed d0 05 94   bl	j__objc_msgSend(x0, "start")
+0x1000ff530:  e0 23 40 f9   ldr	x0, [sp, #0x40]
+0x1000ff534:  01 00 80 92   mov	x1, #0xffffffffffffffff
+0x1000ff538:  af 38 05 94   bl	j__dispatch_group_wait
+0x1000ff53c:  e0 03 1c aa   mov	x0, x28
+0x1000ff540:  f8 78 05 94   bl	j__objc_msgSend(x0, "error")
+0x1000ff544:  7c 3a 05 94   bl	j__objc_claimAutoreleasedReturnValue
+0x1000ff548:  f5 03 00 aa   mov	x21, x0
+0x1000ff54c:  60 03 00 b4   cbz	x0, loc_1000ff5b8 ; ⤵ 0x6c
+0x1000ff550:  e0 03 15 aa   mov	x0, x21
+0x1000ff554:  00 3b 05 94   bl	j__objc_retainAutorelease
+0x1000ff558:  e0 03 1b aa   mov	x0, x27
+0x1000ff55c:  fe 3a 05 94   bl	j__objc_retainAutorelease
+0x1000ff560:  e0 03 1b aa   mov	x0, x27
+0x1000ff564:  b7 7e 05 94   bl	j__objc_msgSend(x0, "fileSystemRepresentation")
+0x1000ff568:  db 3d 05 94   bl	j__unlink
+0x1000ff56c:  14 00 80 52   mov	w20, #0
+0x1000ff570:  18 00 80 d2   mov	x24, #0
+0x1000ff574:  19 00 00 14   b	loc_1000ff5d8 ; ⤵ 0x64
+0x1000ff578:  ; loc_1000ff578
+0x1000ff578:  14 00 80 52   mov	w20, #0
+0x1000ff57c:  1c 00 80 d2   mov	x28, #0
+0x1000ff580:  53 00 00 14   b	loc_1000ff6cc ; ⤵ 0x14c
+0x1000ff584:  ; loc_1000ff584
+0x1000ff584:  e0 03 19 aa   mov	x0, x25
+0x1000ff588:  5b 3a 05 94   bl	j__objc_autoreleasePoolPop
+0x1000ff58c:  e2 3a 05 94   bl	j__objc_release_x28
+0x1000ff590:  e0 03 18 aa   mov	x0, x24
+0x1000ff594:  f0 3a 05 94   bl	j__objc_retainAutorelease
+0x1000ff598:  cf 3a 05 94   bl	j__objc_release_x24
+0x1000ff59c:  de 3a 05 94   bl	j__objc_release_x28
+0x1000ff5a0:  bd 3a 05 94   bl	j__objc_release_x20
+0x1000ff5a4:  c8 3a 05 94   bl	j__objc_release_x23
+0x1000ff5a8:  14 00 80 52   mov	w20, #0
+0x1000ff5ac:  1c 00 80 d2   mov	x28, #0
+0x1000ff5b0:  f8 27 00 f9   str	x24, [sp, #0x48]
+0x1000ff5b4:  46 00 00 14   b	loc_1000ff6cc ; ⤵ 0x118
+0x1000ff5b8:  ; loc_1000ff5b8
+0x1000ff5b8:  e0 03 1c aa   mov	x0, x28
+0x1000ff5bc:  b9 68 05 94   bl	j__objc_msgSend(x0, "compressionMethod")
+0x1000ff5c0:  20 36 00 34   cbz	w0, loc_1000ffc84 ; ⤵ 0x6c4
+0x1000ff5c4:  e0 03 1c aa   mov	x0, x28
+0x1000ff5c8:  b6 68 05 94   bl	j__objc_msgSend(x0, "compressionMethod")
+0x1000ff5cc:  f4 03 00 aa   mov	x20, x0
+0x1000ff5d0:  1d 3b 05 94   bl	j__objc_retain_x27
+0x1000ff5d4:  f8 03 00 aa   mov	x24, x0
+0x1000ff5d8:  ; loc_1000ff5d8
+0x1000ff5d8:  b3 3a 05 94   bl	j__objc_release_x21
+0x1000ff5dc:  ce 3a 05 94   bl	j__objc_release_x28
+0x1000ff5e0:  e8 23 40 f9   ldr	x8, [sp, #0x40]
+0x1000ff5e4:  d0 3a 05 94   bl	j__objc_release_x8
+0x1000ff5e8:  c7 3a 05 94   bl	j__objc_release_x27
+0x1000ff5ec:  be 3a 05 94   bl	j__objc_release_x25
+0x1000ff5f0:  e8 1f 40 f9   ldr	x8, [sp, #0x38]
+0x1000ff5f4:  cc 3a 05 94   bl	j__objc_release_x8
+0x1000ff5f8:  af 3a 05 94   bl	j__objc_release_x22
+0x1000ff5fc:  fa 3a 05 94   bl	j__objc_retain_x21
+0x1000ff600:  f5 03 00 aa   mov	x21, x0
+0x1000ff604:  b8 01 00 b4   cbz	x24, loc_1000ff638 ; ⤵ 0x34
+0x1000ff608:  e0 03 16 aa   mov	x0, x22
+0x1000ff60c:  d2 3a 05 94   bl	j__objc_retainAutorelease
+0x1000ff610:  e0 03 16 aa   mov	x0, x22
+0x1000ff614:  8b 7e 05 94   bl	j__objc_msgSend(x0, "fileSystemRepresentation")
+0x1000ff618:  af 3d 05 94   bl	j__unlink
+0x1000ff61c:  e0 3f 40 f9   ldr	x0, [sp, #0x78]
+0x1000ff620:  98 68 05 94   bl	j__objc_msgSend(x0, "compressedSQLiteFileCount")
+0x1000ff624:  02 04 00 91   add	x2, x0, #0x1
+0x1000ff628:  e0 3f 40 f9   ldr	x0, [sp, #0x78]
+0x1000ff62c:  b5 b5 05 94   bl	j__objc_msgSend(x0, "setCompressedSQLiteFileCount:")
+0x1000ff630:  f6 03 18 aa   mov	x22, x24
+0x1000ff634:  22 00 00 14   b	loc_1000ff6bc ; ⤵ 0x88
+0x1000ff638:  ; loc_1000ff638
+0x1000ff638:  23 35 05 94   bl	j__MBGetDefaultLog
+0x1000ff63c:  3e 3a 05 94   bl	j__objc_claimAutoreleasedReturnValue
+0x1000ff640:  f3 03 00 aa   mov	x19, x0
+0x1000ff644:  01 02 80 52   mov	w1, #0x10
+0x1000ff648:  57 3b 05 94   bl	j__os_log_type_enabled
+0x1000ff64c:  60 03 00 34   cbz	w0, loc_1000ff6b8 ; ⤵ 0x6c
+0x1000ff650:  68 0c 00 f0   adrp	x8, 0x10028e000
+0x1000ff654:  00 19 41 fd   ldr	d0, [x8, #0x230]
+0x1000ff658:  a0 03 10 bc   stur	s0, [fp, #-0x100]
+0x1000ff65c:  e9 c3 06 91   add	x9, sp, #0x1b0
+0x1000ff660:  37 41 04 f8   stur	x23, [x9, #0x44]
+0x1000ff664:  08 08 81 52   mov	w8, #0x840
+0x1000ff668:  a8 c3 10 78   sturh	w8, [fp, #-0xf4]
+0x1000ff66c:  36 e1 04 f8   stur	x22, [x9, #0x4e]
+0x1000ff670:  a8 63 11 78   sturh	w8, [fp, #-0xea]
+0x1000ff674:  b5 83 11 f8   stur	x21, [fp, #-0xe8]
+0x1000ff678:  00 f8 ff b0   adrp	x0, 0x100000000
+0x1000ff67c:  00 00 00 91   add	x0, x0, #0 ; __mh_execute_header
+0x1000ff680:  a3 12 00 b0   adrp	x3, 0x100354000
+0x1000ff684:  63 f4 38 91   add	x3, x3, #0xe3d ; "=upload assets= Could not compress SQLite database at %@, using compacted path instead %@: %@"
+0x1000ff688:  a4 03 04 d1   sub	x4, fp, #0x100
+0x1000ff68c:  e1 03 13 aa   mov	x1, x19
+0x1000ff690:  02 02 80 52   mov	w2, #0x10
+0x1000ff694:  05 04 80 52   mov	w5, #0x20
+0x1000ff698:  83 37 05 94   bl	j___os_log_impl
+0x1000ff69c:  f6 d7 00 a9   stp	x22, x21, [sp, #0x8]
+0x1000ff6a0:  f7 03 00 f9   str	x23, [sp]
+0x1000ff6a4:  40 14 00 90   adrp	x0, 0x100387000
+0x1000ff6a8:  00 a0 39 91   add	x0, x0, #0xe68 ; "E "
+0x1000ff6ac:  21 10 00 d0   adrp	x1, 0x100305000
+0x1000ff6b0:  21 b8 00 91   add	x1, x1, #0x2e ; "=upload assets= Could not compress SQLite database at %@, using compacted path instead %@: %@"
+0x1000ff6b4:  40 37 05 94   bl	j___MBLog
+0x1000ff6b8:  ; loc_1000ff6b8
+0x1000ff6b8:  6f 3a 05 94   bl	j__objc_release_x19
+0x1000ff6bc:  ; loc_1000ff6bc
+0x1000ff6bc:  ce 3a 05 94   bl	j__objc_retain_x22
+0x1000ff6c0:  fc 03 00 aa   mov	x28, x0
+0x1000ff6c4:  84 3a 05 94   bl	j__objc_release_x24
+0x1000ff6c8:  77 3a 05 94   bl	j__objc_release_x21
+0x1000ff6cc:  ; loc_1000ff6cc
+0x1000ff6cc:  e8 2f 40 f9   ldr	x8, [sp, #0x58]
+0x1000ff6d0:  95 3a 05 94   bl	j__objc_release_x8
+0x1000ff6d4:  88 3a 05 94   bl	j__objc_release_x26
+0x1000ff6d8:  e8 3f 40 f9   ldr	x8, [sp, #0x78]
+0x1000ff6dc:  92 3a 05 94   bl	j__objc_release_x8
+0x1000ff6e0:  e8 6b 40 f9   ldr	x8, [sp, #0xd0]
+0x1000ff6e4:  90 3a 05 94   bl	j__objc_release_x8
+0x1000ff6e8:  e8 33 40 f9   ldr	x8, [sp, #0x60]
+0x1000ff6ec:  8e 3a 05 94   bl	j__objc_release_x8
+0x1000ff6f0:  e8 3b 40 f9   ldr	x8, [sp, #0x70]
+0x1000ff6f4:  8c 3a 05 94   bl	j__objc_release_x8
+0x1000ff6f8:  e8 2b 40 f9   ldr	x8, [sp, #0x50]
+0x1000ff6fc:  8a 3a 05 94   bl	j__objc_release_x8
+0x1000ff700:  e8 37 40 f9   ldr	x8, [sp, #0x68]
+0x1000ff704:  88 3a 05 94   bl	j__objc_release_x8
+0x1000ff708:  e8 77 40 f9   ldr	x8, [sp, #0xe8]
+0x1000ff70c:  86 3a 05 94   bl	j__objc_release_x8
+0x1000ff710:  e8 27 40 f9   ldr	x8, [sp, #0x48]
+0x1000ff714:  e4 3a 05 94   bl	j__objc_retain_x8
+0x1000ff718:  fa 03 00 aa   mov	x26, x0
+0x1000ff71c:  fc 07 00 b4   cbz	x28, loc_1000ff818 ; ⤵ 0xfc
+0x1000ff720:  f4 e3 04 39   strb	w20, [sp, #0x138]
+0x1000ff724:  e0 6b 40 f9   ldr	x0, [sp, #0xd0]
+0x1000ff728:  8b 3a 05 94   bl	j__objc_retainAutorelease
+0x1000ff72c:  e6 34 05 94   bl	j__MBGetDefaultLog
+0x1000ff730:  01 3a 05 94   bl	j__objc_claimAutoreleasedReturnValue
+0x1000ff734:  f3 03 00 aa   mov	x19, x0
+0x1000ff738:  21 00 80 52   mov	w1, #0x1
+0x1000ff73c:  1a 3b 05 94   bl	j__os_log_type_enabled
+0x1000ff740:  80 04 00 34   cbz	w0, loc_1000ff7d0 ; ⤵ 0x90
+0x1000ff744:  68 0c 00 f0   adrp	x8, 0x10028e000
+0x1000ff748:  00 ed 41 fd   ldr	d0, [x8, #0x3d8]
+0x1000ff74c:  a0 03 10 bc   stur	s0, [fp, #-0x100]
+0x1000ff750:  ea c3 06 91   add	x10, sp, #0x1b0
+0x1000ff754:  5c 41 04 f8   stur	x28, [x10, #0x44]
+0x1000ff758:  08 08 81 52   mov	w8, #0x840
+0x1000ff75c:  a8 c3 10 78   sturh	w8, [fp, #-0xf4]
+0x1000ff760:  f8 d7 4e a9   ldp	x24, x21, [sp, #0xe8]
+0x1000ff764:  55 e1 04 f8   stur	x21, [x10, #0x4e]
+0x1000ff768:  a8 63 11 78   sturh	w8, [fp, #-0xea]
+0x1000ff76c:  b8 83 11 f8   stur	x24, [fp, #-0xe8]
+0x1000ff770:  09 80 80 52   mov	w9, #0x400
+0x1000ff774:  a9 03 12 78   sturh	w9, [fp, #-0xe0]
+0x1000ff778:  54 21 06 b8   stur	w20, [x10, #0x62]
+0x1000ff77c:  a8 63 12 78   sturh	w8, [fp, #-0xda]
+0x1000ff780:  f6 5f 40 f9   ldr	x22, [sp, #0xb8]
+0x1000ff784:  b6 83 12 f8   stur	x22, [fp, #-0xd8]
+0x1000ff788:  00 f8 ff b0   adrp	x0, 0x100000000
+0x1000ff78c:  00 00 00 91   add	x0, x0, #0 ; __mh_execute_header
+0x1000ff790:  a3 12 00 b0   adrp	x3, 0x100354000
+0x1000ff794:  63 0c 36 91   add	x3, x3, #0xd83 ; "=upload assets= Uploading processed SQLite database at %@ instead of the original database at %@:%@ compression:%d ext:%@"
+0x1000ff798:  a4 03 04 d1   sub	x4, fp, #0x100
+0x1000ff79c:  e1 03 13 aa   mov	x1, x19
+0x1000ff7a0:  22 00 80 52   mov	w2, #0x1
+0x1000ff7a4:  05 06 80 52   mov	w5, #0x30
+0x1000ff7a8:  3f 37 05 94   bl	j___os_log_impl
+0x1000ff7ac:  88 7e 40 93   sxtw	x8, w20
+0x1000ff7b0:  e8 db 01 a9   stp	x8, x22, [sp, #0x18]
+0x1000ff7b4:  f5 e3 00 a9   stp	x21, x24, [sp, #0x8]
+0x1000ff7b8:  fc 03 00 f9   str	x28, [sp]
+0x1000ff7bc:  40 14 00 90   adrp	x0, 0x100387000
+0x1000ff7c0:  00 20 39 91   add	x0, x0, #0xe48 ; "I "
+0x1000ff7c4:  21 10 00 b0   adrp	x1, 0x100304000
+0x1000ff7c8:  21 d0 3d 91   add	x1, x1, #0xf74 ; "=upload assets= Uploading processed SQLite database at %@ instead of the original database at %@:%@ compression:%d ext:%@"
+0x1000ff7cc:  fa 36 05 94   bl	j___MBLog
+0x1000ff7d0:  ; loc_1000ff7d0
+0x1000ff7d0:  29 3a 05 94   bl	j__objc_release_x19
+0x1000ff7d4:  48 15 00 90   adrp	x8, 0x1003a7000
+0x1000ff7d8:  00 05 42 f9   ldr	x0, [x8, #0x408] ; __got.MBAssetRecord
+0x1000ff7dc:  e8 83 04 91   add	x8, sp, #0x120
+0x1000ff7e0:  e9 a3 04 91   add	x9, sp, #0x128
+0x1000ff7e4:  e9 a3 01 a9   stp	x9, x8, [sp, #0x18]
+0x1000ff7e8:  e9 a3 4a a9   ldp	x9, x8, [sp, #0xa8]
+0x1000ff7ec:  e8 a7 00 a9   stp	x8, x9, [sp, #0x8]
+0x1000ff7f0:  f4 03 00 39   strb	w20, [sp]
+0x1000ff7f4:  e2 37 40 f9   ldr	x2, [sp, #0x68]
+0x1000ff7f8:  e3 03 1c aa   mov	x3, x28
+0x1000ff7fc:  e4 97 4b a9   ldp	x4, x5, [sp, #0xb8]
+0x1000ff800:  e6 7f 40 f9   ldr	x6, [sp, #0xf8]
+0x1000ff804:  67 00 80 52   mov	w7, #0x3
+0x1000ff808:  8e 5f 05 94   bl	j__objc_msgSend(x0, "assetRecordForDomain:absolutePath:extension:inode:protectionClass:assetType:compressionMethod:device:commitID:outAssetSize:error:")
+0x1000ff80c:  ca 39 05 94   bl	j__objc_claimAutoreleasedReturnValue
+0x1000ff810:  e0 77 00 f9   str	x0, [sp, #0xe8]
+0x1000ff814:  43 00 00 14   b	loc_1000ff920 ; ⤵ 0x10c
+0x1000ff818:  ; loc_1000ff818
+0x1000ff818:  37 01 00 94   bl	0x1000ffcf4
+0x1000ff81c:  c6 39 05 94   bl	j__objc_claimAutoreleasedReturnValue
+0x1000ff820:  f3 03 00 aa   mov	x19, x0
+0x1000ff824:  a8 03 04 d1   sub	x8, fp, #0x100
+0x1000ff828:  50 15 00 90   adrp	x16, 0x1003a7000
+0x1000ff82c:  10 be 44 f9   ldr	x16, [x16, #0x978] ; __got.__NSConcreteStackBlock
+0x1000ff830:  f1 03 08 aa   mov	x17, x8
+0x1000ff834:  31 5c ed f2   movk	x17, #0x6ae1, lsl #0x30
+0x1000ff838:  30 0a c1 da   pacda	x16, x17
+0x1000ff83c:  b0 03 10 f8   stur	x16, [fp, #-0x100]
+0x1000ff840:  a8 83 10 fc   stur	d8, [fp, #-0xf8]
+0x1000ff844:  08 41 00 91   add	x8, x8, #0x10
+0x1000ff848:  10 00 00 90   adrp	x16, 0x1000ff000
+0x1000ff84c:  10 22 35 91   add	x16, x16, #0xd48
+0x1000ff850:  10 01 c1 da   pacia	x16, x8
+0x1000ff854:  08 14 00 b0   adrp	x8, 0x100380000
+0x1000ff858:  08 81 07 91   add	x8, x8, #0x1e0 ; data_1003801e0 (__DATA_CONST.__const)
+0x1000ff85c:  b0 23 31 a9   stp	x16, x8, [fp, #-0xf0]
+0x1000ff860:  e8 6b 40 f9   ldr	x8, [sp, #0xd0]
+0x1000ff864:  90 3a 05 94   bl	j__objc_retain_x8
+0x1000ff868:  a0 03 12 f8   stur	x0, [fp, #-0xe0]
+0x1000ff86c:  a1 03 04 d1   sub	x1, fp, #0x100
+0x1000ff870:  e0 03 13 aa   mov	x0, x19
+0x1000ff874:  b0 37 05 94   bl	j__dispatch_async
+0x1000ff878:  ff 39 05 94   bl	j__objc_release_x19
+0x1000ff87c:  92 34 05 94   bl	j__MBGetDefaultLog
+0x1000ff880:  ad 39 05 94   bl	j__objc_claimAutoreleasedReturnValue
+0x1000ff884:  f3 03 00 aa   mov	x19, x0
+0x1000ff888:  01 02 80 52   mov	w1, #0x10
+0x1000ff88c:  c6 3a 05 94   bl	j__os_log_type_enabled
+0x1000ff890:  80 03 00 34   cbz	w0, loc_1000ff900 ; ⤵ 0x70
+0x1000ff894:  68 0c 00 f0   adrp	x8, 0x10028e000
+0x1000ff898:  00 19 41 fd   ldr	d0, [x8, #0x230]
+0x1000ff89c:  e0 b3 01 bd   str	s0, [sp, #0x1b0]
+0x1000ff8a0:  e9 c3 06 91   add	x9, sp, #0x1b0
+0x1000ff8a4:  f5 d3 4e a9   ldp	x21, x20, [sp, #0xe8]
+0x1000ff8a8:  34 41 00 f8   stur	x20, [x9, #0x4]
+0x1000ff8ac:  08 08 81 52   mov	w8, #0x840
+0x1000ff8b0:  e8 7b 03 79   strh	w8, [sp, #0x1bc]
+0x1000ff8b4:  35 e1 00 f8   stur	x21, [x9, #0xe]
+0x1000ff8b8:  e8 8f 03 79   strh	w8, [sp, #0x1c6]
+0x1000ff8bc:  fa e7 00 f9   str	x26, [sp, #0x1c8]
+0x1000ff8c0:  00 f8 ff b0   adrp	x0, 0x100000000
+0x1000ff8c4:  00 00 00 91   add	x0, x0, #0 ; __mh_execute_header
+0x1000ff8c8:  a3 12 00 b0   adrp	x3, 0x100354000
+0x1000ff8cc:  63 2c 35 91   add	x3, x3, #0xd4b ; "=upload assets= Failed to process sqlite file %@:%@: %@"
+0x1000ff8d0:  e4 c3 06 91   add	x4, sp, #0x1b0
+0x1000ff8d4:  e1 03 13 aa   mov	x1, x19
+0x1000ff8d8:  02 02 80 52   mov	w2, #0x10
+0x1000ff8dc:  05 04 80 52   mov	w5, #0x20
+0x1000ff8e0:  f1 36 05 94   bl	j___os_log_impl
+0x1000ff8e4:  f5 eb 00 a9   stp	x21, x26, [sp, #0x8]
+0x1000ff8e8:  f4 03 00 f9   str	x20, [sp]
+0x1000ff8ec:  40 14 00 90   adrp	x0, 0x100387000
+0x1000ff8f0:  00 a0 39 91   add	x0, x0, #0xe68 ; "E "
+0x1000ff8f4:  21 10 00 b0   adrp	x1, 0x100304000
+0x1000ff8f8:  21 f0 3c 91   add	x1, x1, #0xf3c ; "=upload assets= Failed to process sqlite file %@:%@: %@"
+0x1000ff8fc:  ae 36 05 94   bl	j___MBLog
+0x1000ff900:  ; loc_1000ff900
+0x1000ff900:  dd 39 05 94   bl	j__objc_release_x19
+0x1000ff904:  e0 03 1a aa   mov	x0, x26
+0x1000ff908:  13 3a 05 94   bl	j__objc_retainAutorelease
+0x1000ff90c:  fa 93 00 f9   str	x26, [sp, #0x120]
+0x1000ff910:  a8 03 52 f8   ldur	x8, [fp, #-0xe0]
+0x1000ff914:  04 3a 05 94   bl	j__objc_release_x8
+0x1000ff918:  ff 6b 00 f9   str	xzr, [sp, #0xd0]
+0x1000ff91c:  ff 77 00 f9   str	xzr, [sp, #0xe8]
+0x1000ff920:  ; loc_1000ff920
+0x1000ff920:  fd 39 05 94   bl	j__objc_release_x28
+0x1000ff924:  f4 39 05 94   bl	j__objc_release_x26
+0x1000ff928:  f6 43 40 f9   ldr	x22, [sp, #0x80]
+0x1000ff92c:  ; loc_1000ff92c
+0x1000ff92c:  e2 39 05 94   bl	j__objc_release_x22
+0x1000ff930:  ; loc_1000ff930
+0x1000ff930:  e8 5f 40 f9   ldr	x8, [sp, #0xb8]
+0x1000ff934:  fc 39 05 94   bl	j__objc_release_x8
+0x1000ff938:  e8 7b 40 f9   ldr	x8, [sp, #0xf0]
+0x1000ff93c:  fa 39 05 94   bl	j__objc_release_x8
+0x1000ff940:  e8 53 40 f9   ldr	x8, [sp, #0xa0]
+0x1000ff944:  f8 39 05 94   bl	j__objc_release_x8
+0x1000ff948:  e8 4f 40 f9   ldr	x8, [sp, #0x98]
+0x1000ff94c:  f6 39 05 94   bl	j__objc_release_x8
+0x1000ff950:  e8 4b 40 f9   ldr	x8, [sp, #0x90]
+0x1000ff954:  f4 39 05 94   bl	j__objc_release_x8
+0x1000ff958:  e8 6f 40 f9   ldr	x8, [sp, #0xd8]
+0x1000ff95c:  f2 39 05 94   bl	j__objc_release_x8
+0x1000ff960:  e8 5b 40 f9   ldr	x8, [sp, #0xb0]
+0x1000ff964:  f0 39 05 94   bl	j__objc_release_x8
+0x1000ff968:  e8 57 40 f9   ldr	x8, [sp, #0xa8]
+0x1000ff96c:  ee 39 05 94   bl	j__objc_release_x8
+0x1000ff970:  e8 8f 40 f9   ldr	x8, [sp, #0x118]
+0x1000ff974:  ec 39 05 94   bl	j__objc_release_x8
+0x1000ff978:  e8 73 40 f9   ldr	x8, [sp, #0xe0]
+0x1000ff97c:  ea 39 05 94   bl	j__objc_release_x8
+0x1000ff980:  e8 83 40 f9   ldr	x8, [sp, #0x100]
+0x1000ff984:  e8 39 05 94   bl	j__objc_release_x8
+0x1000ff988:  e8 6b 40 f9   ldr	x8, [sp, #0xd0]
+0x1000ff98c:  46 3a 05 94   bl	j__objc_retain_x8
+0x1000ff990:  e0 73 00 f9   str	x0, [sp, #0xe0]
+0x1000ff994:  e8 93 40 f9   ldr	x8, [sp, #0x120]
+0x1000ff998:  43 3a 05 94   bl	j__objc_retain_x8
+0x1000ff99c:  e0 7b 00 f9   str	x0, [sp, #0xf0]
+0x1000ff9a0:  e8 6f 40 f9   ldr	x8, [sp, #0xd8]
+0x1000ff9a4:  e0 39 05 94   bl	j__objc_release_x8
+0x1000ff9a8:  e8 67 40 f9   ldr	x8, [sp, #0xc8]
+0x1000ff9ac:  de 39 05 94   bl	j__objc_release_x8
+0x1000ff9b0:  e8 77 40 f9   ldr	x8, [sp, #0xe8]
+0x1000ff9b4:  1f 01 00 f1   cmp	x8, #0
+0x1000ff9b8:  fa 07 9f 1a   cset	w26, ne
+0x1000ff9bc:  68 0d 00 b4   cbz	x8, loc_1000ffb68 ; ⤵ 0x1ac
+0x1000ff9c0:  f4 87 40 f9   ldr	x20, [sp, #0x108]
+0x1000ff9c4:  93 0e 46 f8   ldr	x19, [x20, #0x60]!
+0x1000ff9c8:  e0 03 13 aa   mov	x0, x19
+0x1000ff9cc:  3d a4 05 94   bl	j__objc_msgSend(x0, "queuedAssetCount")
+0x1000ff9d0:  02 04 00 91   add	x2, x0, #0x1
+0x1000ff9d4:  e0 03 13 aa   mov	x0, x19
+0x1000ff9d8:  c2 c0 05 94   bl	j__objc_msgSend(x0, "setQueuedAssetCount:")
+0x1000ff9dc:  93 02 40 f9   ldr	x19, [x20]
+0x1000ff9e0:  e0 03 13 aa   mov	x0, x19
+0x1000ff9e4:  3f a4 05 94   bl	j__objc_msgSend(x0, "queuedAssetSize")
+0x1000ff9e8:  e8 97 40 f9   ldr	x8, [sp, #0x128]
+0x1000ff9ec:  02 01 00 8b   add	x2, x8, x0
+0x1000ff9f0:  e0 03 13 aa   mov	x0, x19
+0x1000ff9f4:  c3 c0 05 94   bl	j__objc_msgSend(x0, "setQueuedAssetSize:")
+0x1000ff9f8:  e8 a3 04 91   add	x8, sp, #0x128
+0x1000ff9fc:  ea 87 40 f9   ldr	x10, [sp, #0x108]
+0x1000ffa00:  49 1d 40 f9   ldr	x9, [x10, #0x38]
+0x1000ffa04:  5b d5 44 a9   ldp	x27, x21, [x10, #0x48]
+0x1000ffa08:  54 39 40 f9   ldr	x20, [x10, #0x70]
+0x1000ffa0c:  fc 97 40 f9   ldr	x28, [sp, #0x128]
+0x1000ffa10:  00 81 c0 3c   ldur	q0, [x8, #0x8]
+0x1000ffa14:  e0 6f 80 3d   str	q0, [sp, #0x1b0]
+0x1000ffa18:  27 3a 05 94   bl	j__objc_retain_x9
+0x1000ffa1c:  f9 03 00 aa   mov	x25, x0
+0x1000ffa20:  e8 8f 40 f9   ldr	x8, [sp, #0x118]
+0x1000ffa24:  20 3a 05 94   bl	j__objc_retain_x8
+0x1000ffa28:  f8 03 00 aa   mov	x24, x0
+0x1000ffa2c:  e8 73 40 f9   ldr	x8, [sp, #0xe0]
+0x1000ffa30:  1d 3a 05 94   bl	j__objc_retain_x8
+0x1000ffa34:  f3 03 00 aa   mov	x19, x0
+0x1000ffa38:  e7 39 05 94   bl	j__objc_retain_x20
+0x1000ffa3c:  f4 03 00 aa   mov	x20, x0
+0x1000ffa40:  e8 77 40 f9   ldr	x8, [sp, #0xe8]
+0x1000ffa44:  18 3a 05 94   bl	j__objc_retain_x8
+0x1000ffa48:  f6 03 00 aa   mov	x22, x0
+0x1000ffa4c:  e6 39 05 94   bl	j__objc_retain_x21
+0x1000ffa50:  f5 03 00 aa   mov	x21, x0
+0x1000ffa54:  e0 03 1b aa   mov	x0, x27
+0x1000ffa58:  ca 9e 05 94   bl	j__objc_msgSend(x0, "pendingSnapshot")
+0x1000ffa5c:  36 39 05 94   bl	j__objc_claimAutoreleasedReturnValue
+0x1000ffa60:  fb 03 00 aa   mov	x27, x0
+0x1000ffa64:  ff a2 05 94   bl	j__objc_msgSend(x0, "progressModel")
+0x1000ffa68:  33 39 05 94   bl	j__objc_claimAutoreleasedReturnValue
+0x1000ffa6c:  e0 87 00 f9   str	x0, [sp, #0x108]
+0x1000ffa70:  a5 39 05 94   bl	j__objc_release_x27
+0x1000ffa74:  e0 03 16 aa   mov	x0, x22
+0x1000ffa78:  8a 5e 05 94   bl	j__objc_msgSend(x0, "asCKRecord")
+0x1000ffa7c:  2e 39 05 94   bl	j__objc_claimAutoreleasedReturnValue
+0x1000ffa80:  fb 03 00 aa   mov	x27, x0
+0x1000ffa84:  8c 39 05 94   bl	j__objc_release_x22
+0x1000ffa88:  b7 03 04 d1   sub	x23, fp, #0x100
+0x1000ffa8c:  50 15 00 90   adrp	x16, 0x1003a7000
+0x1000ffa90:  10 be 44 f9   ldr	x16, [x16, #0x978] ; __got.__NSConcreteStackBlock
+0x1000ffa94:  f1 03 17 aa   mov	x17, x23
+0x1000ffa98:  31 5c ed f2   movk	x17, #0x6ae1, lsl #0x30
+0x1000ffa9c:  30 0a c1 da   pacda	x16, x17
+0x1000ffaa0:  b0 03 10 f8   stur	x16, [fp, #-0x100]
+0x1000ffaa4:  68 0c 00 f0   adrp	x8, 0x10028e000
+0x1000ffaa8:  00 05 41 fd   ldr	d0, [x8, #0x208]
+0x1000ffaac:  a0 83 10 fc   stur	d0, [fp, #-0xf8]
+0x1000ffab0:  e8 42 00 91   add	x8, x23, #0x10
+0x1000ffab4:  10 00 00 90   adrp	x16, 0x1000ff000
+0x1000ffab8:  10 c2 39 91   add	x16, x16, #0xe70
+0x1000ffabc:  10 01 c1 da   pacia	x16, x8
+0x1000ffac0:  28 14 00 90   adrp	x8, 0x100383000
+0x1000ffac4:  08 81 1b 91   add	x8, x8, #0x6e0 ; data_1003836e0 (__DATA_CONST.__const)
+0x1000ffac8:  b0 23 31 a9   stp	x16, x8, [fp, #-0xf0]
+0x1000ffacc:  b3 67 32 a9   stp	x19, x25, [fp, #-0xe0]
+0x1000ffad0:  e8 7f 40 f9   ldr	x8, [sp, #0xf8]
+0x1000ffad4:  a8 03 16 38   sturb	w8, [fp, #-0xa0]
+0x1000ffad8:  e8 63 40 f9   ldr	x8, [sp, #0xc0]
+0x1000ffadc:  a8 73 34 a9   stp	x8, x28, [fp, #-0xc0]
+0x1000ffae0:  e0 6f c0 3d   ldr	q0, [sp, #0x1b0]
+0x1000ffae4:  a0 03 95 3c   stur	q0, [fp, #-0xb0]
+0x1000ffae8:  b8 53 33 a9   stp	x24, x20, [fp, #-0xd0]
+0x1000ffaec:  ba 39 05 94   bl	j__objc_retain_x20
+0x1000ffaf0:  f6 03 00 aa   mov	x22, x0
+0x1000ffaf4:  c8 39 05 94   bl	j__objc_retain_x24
+0x1000ffaf8:  f8 03 00 aa   mov	x24, x0
+0x1000ffafc:  ca 39 05 94   bl	j__objc_retain_x25
+0x1000ffb00:  f4 03 00 aa   mov	x20, x0
+0x1000ffb04:  ac 39 05 94   bl	j__objc_retain_x19
+0x1000ffb08:  f3 03 00 aa   mov	x19, x0
+0x1000ffb0c:  a5 03 04 d1   sub	x5, fp, #0x100
+0x1000ffb10:  e0 03 15 aa   mov	x0, x21
+0x1000ffb14:  e2 03 1b aa   mov	x2, x27
+0x1000ffb18:  e3 03 1c aa   mov	x3, x28
+0x1000ffb1c:  e4 87 40 f9   ldr	x4, [sp, #0x108]
+0x1000ffb20:  b8 ae 05 94   bl	j__objc_msgSend(x0, "saveRecord:assetSize:delegate:completion:")
+0x1000ffb24:  60 39 05 94   bl	j__objc_release_x21
+0x1000ffb28:  77 39 05 94   bl	j__objc_release_x27
+0x1000ffb2c:  e8 82 43 f8   ldur	x8, [x23, #0x38]
+0x1000ffb30:  7d 39 05 94   bl	j__objc_release_x8
+0x1000ffb34:  e8 02 43 f8   ldur	x8, [x23, #0x30]
+0x1000ffb38:  7b 39 05 94   bl	j__objc_release_x8
+0x1000ffb3c:  e8 82 42 f8   ldur	x8, [x23, #0x28]
+0x1000ffb40:  79 39 05 94   bl	j__objc_release_x8
+0x1000ffb44:  e8 02 42 f8   ldur	x8, [x23, #0x20]
+0x1000ffb48:  77 39 05 94   bl	j__objc_release_x8
+0x1000ffb4c:  5a 39 05 94   bl	j__objc_release_x22
+0x1000ffb50:  61 39 05 94   bl	j__objc_release_x24
+0x1000ffb54:  50 39 05 94   bl	j__objc_release_x20
+0x1000ffb58:  47 39 05 94   bl	j__objc_release_x19
+0x1000ffb5c:  e8 87 40 f9   ldr	x8, [sp, #0x108]
+0x1000ffb60:  71 39 05 94   bl	j__objc_release_x8
+0x1000ffb64:  24 00 00 14   b	loc_1000ffbf4 ; ⤵ 0x90
+0x1000ffb68:  ; loc_1000ffb68
+0x1000ffb68:  d7 33 05 94   bl	j__MBGetDefaultLog
+0x1000ffb6c:  f2 38 05 94   bl	j__objc_claimAutoreleasedReturnValue
+0x1000ffb70:  f3 03 00 aa   mov	x19, x0
+0x1000ffb74:  01 02 80 52   mov	w1, #0x10
+0x1000ffb78:  0b 3a 05 94   bl	j__os_log_type_enabled
+0x1000ffb7c:  c0 02 00 34   cbz	w0, loc_1000ffbd4 ; ⤵ 0x58
+0x1000ffb80:  68 0c 00 f0   adrp	x8, 0x10028e000
+0x1000ffb84:  00 11 41 fd   ldr	d0, [x8, #0x220]
+0x1000ffb88:  a0 03 10 bc   stur	s0, [fp, #-0x100]
+0x1000ffb8c:  e8 c3 06 91   add	x8, sp, #0x1b0
+0x1000ffb90:  f4 7b 40 f9   ldr	x20, [sp, #0xf0]
+0x1000ffb94:  14 41 04 f8   stur	x20, [x8, #0x44]
+0x1000ffb98:  00 f8 ff b0   adrp	x0, 0x100000000
+0x1000ffb9c:  00 00 00 91   add	x0, x0, #0 ; __mh_execute_header
+0x1000ffba0:  a3 12 00 b0   adrp	x3, 0x100354000
+0x1000ffba4:  63 20 32 91   add	x3, x3, #0xc88 ; "=upload assets= Failed to create asset record: %@"
+0x1000ffba8:  a4 03 04 d1   sub	x4, fp, #0x100
+0x1000ffbac:  e1 03 13 aa   mov	x1, x19
+0x1000ffbb0:  02 02 80 52   mov	w2, #0x10
+0x1000ffbb4:  85 01 80 52   mov	w5, #0xc
+0x1000ffbb8:  3b 36 05 94   bl	j___os_log_impl
+0x1000ffbbc:  f4 03 00 f9   str	x20, [sp]
+0x1000ffbc0:  40 14 00 90   adrp	x0, 0x100387000
+0x1000ffbc4:  00 a0 39 91   add	x0, x0, #0xe68 ; "E "
+0x1000ffbc8:  21 10 00 b0   adrp	x1, 0x100304000
+0x1000ffbcc:  21 1c 39 91   add	x1, x1, #0xe47 ; "=upload assets= Failed to create asset record: %@"
+0x1000ffbd0:  f9 35 05 94   bl	j___MBLog
+0x1000ffbd4:  ; loc_1000ffbd4
+0x1000ffbd4:  28 39 05 94   bl	j__objc_release_x19
+0x1000ffbd8:  e8 47 40 f9   ldr	x8, [sp, #0x88]
+0x1000ffbdc:  c8 00 00 b4   cbz	x8, loc_1000ffbf4 ; ⤵ 0x18
+0x1000ffbe0:  e0 7b 40 f9   ldr	x0, [sp, #0xf0]
+0x1000ffbe4:  5c 39 05 94   bl	j__objc_retainAutorelease
+0x1000ffbe8:  e8 47 40 f9   ldr	x8, [sp, #0x88]
+0x1000ffbec:  e9 7b 40 f9   ldr	x9, [sp, #0xf0]
+0x1000ffbf0:  09 01 00 f9   str	x9, [x8]
+0x1000ffbf4:  ; loc_1000ffbf4
+0x1000ffbf4:  e8 77 40 f9   ldr	x8, [sp, #0xe8]
+0x1000ffbf8:  4b 39 05 94   bl	j__objc_release_x8
+0x1000ffbfc:  e8 73 40 f9   ldr	x8, [sp, #0xe0]
+0x1000ffc00:  49 39 05 94   bl	j__objc_release_x8
+0x1000ffc04:  e8 7b 40 f9   ldr	x8, [sp, #0xf0]
+0x1000ffc08:  47 39 05 94   bl	j__objc_release_x8
+0x1000ffc0c:  e8 8f 40 f9   ldr	x8, [sp, #0x118]
+0x1000ffc10:  45 39 05 94   bl	j__objc_release_x8
+0x1000ffc14:  f4 83 40 f9   ldr	x20, [sp, #0x100]
+0x1000ffc18:  ; loc_1000ffc18
+0x1000ffc18:  1f 39 05 94   bl	j__objc_release_x20
+0x1000ffc1c:  e8 8b 40 f9   ldr	x8, [sp, #0x110]
+0x1000ffc20:  41 39 05 94   bl	j__objc_release_x8
+0x1000ffc24:  a8 83 58 f8   ldur	x8, [fp, #-0x78]
+0x1000ffc28:  49 15 00 90   adrp	x9, 0x1003a7000
+0x1000ffc2c:  29 c1 44 f9   ldr	x9, [x9, #0x980] ; __got.___stack_chk_guard
+0x1000ffc30:  29 01 40 f9   ldr	x9, [x9]
+0x1000ffc34:  3f 01 08 eb   cmp	x9, x8
+0x1000ffc38:  81 03 00 54   b.ne	loc_1000ffca8 ; ⤵ 0x70
+0x1000ffc3c:  e0 03 1a aa   mov	x0, x26
+0x1000ffc40:  ff 43 0a 91   add	sp, sp, #0x290
+0x1000ffc44:  fd 7b 46 a9   ldp	fp, lr, [sp, #0x60]
+0x1000ffc48:  f4 4f 45 a9   ldp	x20, x19, [sp, #0x50]
+0x1000ffc4c:  f6 57 44 a9   ldp	x22, x21, [sp, #0x40]
+0x1000ffc50:  f8 5f 43 a9   ldp	x24, x23, [sp, #0x30]
+0x1000ffc54:  fa 67 42 a9   ldp	x26, x25, [sp, #0x20]
+0x1000ffc58:  fc 6f 41 a9   ldp	x28, x27, [sp, #0x10]
+0x1000ffc5c:  e9 23 c7 6c   ldp	d9, d8, [sp], #0x70
+0x1000ffc60:  ff 0f 5f d6   retab
+0x1000ffc64:  ; loc_1000ffc64
+0x1000ffc64:  20 10 00 b0   adrp	x0, 0x100304000
+0x1000ffc68:  00 e0 37 91   add	x0, x0, #0xdf8 ; "_uploadModifiedAssetsForDomain_block_invoke"
+0x1000ffc6c:  21 10 00 b0   adrp	x1, 0x100304000
+0x1000ffc70:  21 c8 29 91   add	x1, x1, #0xa72 ; "MBUploadAssets.m"
+0x1000ffc74:  23 10 00 b0   adrp	x3, 0x100304000
+0x1000ffc78:  63 90 38 91   add	x3, x3, #0xe24 ; "relativePathsThatLinkToInode.count"
+0x1000ffc7c:  e2 34 80 52   mov	w2, #0x1a7
+0x1000ffc80:  e5 35 05 94   bl	j____assert_rtn
+0x1000ffc84:  ; loc_1000ffc84
+0x1000ffc84:  20 10 00 d0   adrp	x0, 0x100305000
+0x1000ffc88:  00 8c 03 91   add	x0, x0, #0xe3 ; "_compressFileAtPath"
+0x1000ffc8c:  21 10 00 b0   adrp	x1, 0x100304000
+0x1000ffc90:  21 c8 29 91   add	x1, x1, #0xa72 ; "MBUploadAssets.m"
+0x1000ffc94:  83 0f 00 f0   adrp	x3, 0x1002f2000
+0x1000ffc98:  63 4c 15 91   add	x3, x3, #0x553 ; "task.compressionMethod != MBFileCompressionMethodUnspecified"
+0x1000ffc9c:  62 10 80 52   mov	w2, #0x83
+0x1000ffca0:  dd 35 05 94   bl	j____assert_rtn
+0x1000ffca4:  20 00 20 d4   brk	#0x1
+0x1000ffca8:  ; loc_1000ffca8
+0x1000ffca8:  e7 35 05 94   bl	j____stack_chk_fail
+0x1000ffcac:  04 00 00 14   b	loc_1000ffcbc ; ⤵ 0x10
+0x1000ffcb0:  03 00 00 14   b	loc_1000ffcbc ; ⤵ 0xc
+0x1000ffcb4:  02 00 00 14   b	loc_1000ffcbc ; ⤵ 0x8
+0x1000ffcb8:  01 00 00 14   b	loc_1000ffcbc ; ⤵ 0x4
+0x1000ffcbc:  ; loc_1000ffcbc
+0x1000ffcbc:  f3 03 00 aa   mov	x19, x0
+0x1000ffcc0:  e0 83 05 91   add	x0, sp, #0x160
+0x1000ffcc4:  01 01 80 52   mov	w1, #0x8
+0x1000ffcc8:  af 35 05 94   bl	j___Block_object_dispose
+0x1000ffccc:  e0 43 06 91   add	x0, sp, #0x190
+0x1000ffcd0:  01 01 80 52   mov	w1, #0x8
+0x1000ffcd4:  ac 35 05 94   bl	j___Block_object_dispose
+0x1000ffcd8:  e0 c3 06 91   add	x0, sp, #0x1b0
+0x1000ffcdc:  01 01 80 52   mov	w1, #0x8
+0x1000ffce0:  a9 35 05 94   bl	j___Block_object_dispose
+0x1000ffce4:  02 00 00 14   b	loc_1000ffcec ; ⤵ 0x8
+0x1000ffce8:  f3 03 00 aa   mov	x19, x0
+0x1000ffcec:  ; loc_1000ffcec
+0x1000ffcec:  e0 03 13 aa   mov	x0, x19
+0x1000ffcf0:  c5 35 05 94   bl	j___Unwind_Resume
+
+sub_1000ffcf4:
+0x1000ffcf4:  28 17 00 f0   adrp	x8, 0x1003e6000
+0x1000ffcf8:  08 ad 46 f9   ldr	x8, [x8, #0xd58] ; data_1003e6d58 (__DATA.__bss)
+0x1000ffcfc:  1f 05 00 b1   cmn	x8, #0x1
+0x1000ffd00:  e1 00 00 54   b.ne	loc_1000ffd1c ; ⤵ 0x1c
+0x1000ffd04:  28 17 00 f0   adrp	x8, 0x1003e6000
+0x1000ffd08:  00 a9 46 f9   ldr	x0, [x8, #0xd50] ; data_1003e6d50 (__DATA.__bss)
+0x1000ffd0c:  d0 07 1e ca   eor	x16, lr, lr, lsl #0x1
+0x1000ffd10:  50 00 f0 b6   tbz	x16, #0x3e, loc_1000ffd18 ; ⤵ 0x8
+0x1000ffd14:  20 8e 38 d4   brk	#0xc471
+0x1000ffd18:  ; loc_1000ffd18
+0x1000ffd18:  13 39 05 14   b	j__objc_retainAutoreleaseReturnValue
+0x1000ffd1c:  ; loc_1000ffd1c
+0x1000ffd1c:  7f 23 03 d5   pacibsp
+0x1000ffd20:  fd 7b bf a9   stp	fp, lr, [sp, #-0x10]!
+0x1000ffd24:  fd 03 00 91   mov	fp, sp
+0x1000ffd28:  20 17 00 f0   adrp	x0, 0x1003e6000
+0x1000ffd2c:  00 60 35 91   add	x0, x0, #0xd58 ; data_1003e6d58 (__DATA.__bss)
+0x1000ffd30:  41 14 00 90   adrp	x1, 0x100387000
+

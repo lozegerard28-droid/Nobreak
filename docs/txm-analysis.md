@@ -1,18 +1,24 @@
 # TXM Analysis — iOS 27.3 (24C69)
 
+> **Verification status (2026-12-22, IA 3).** String-level static notes from the initial transfer.
+> The presence of a string does not show that a code path is reachable, let alone that it weakens
+> TXM. No QA/PCC path has been analysed at control-flow level. TXM is byte-identical in 27.3 and
+> 27.3.1. See `docs/state-of-play.md`.
+
 ## Overview
 
-**TXM** (Type Enforcement / Trusted Execution Monitor) is Apple's kernel-level policy enforcement component that works with AMFI (Apple Mobile File Integrity) to enforce code signing, entitlements, and platform policies.
+**TXM** (Trusted Execution Monitor) is Apple's kernel-level policy enforcement component that works with AMFI (Apple Mobile File Integrity) to enforce code signing, entitlements, and platform policies.
 
-**Binary**: `txm.bin` — 557 KB Mach-O arm64e  
-**SHA256**: (add after verification)  
-**Extracted from**: iOS 27.3 (24C69) kernelcache via img4tool
+**Binary**: `txm.macho` (557,088 bytes, Mach-O arm64e)  
+**SHA256** (decompressed, 27.3): `73b6f9667d87b9519964144fa2e05bae633af6923b49160762e5c9a78ce5e7d6`  
+**SHA256** (`txm.iphoneos.release.im4p`, 27.3): `aca5398131ac5da05170450c62a83511b26cfcb98ba29a6236162e9ad03b01f5` (identical in 27.3.1)  
+**Extracted from**: iOS 27.3 (24C69) kernelcache fileset (`lab/scripts/fileset_extract.py`)
 
 ---
 
 ## Key Findings
 
-### 1. QA Automation & PCC Research Build Strings — Critical Discovery
+### 1. QA Automation & PCC research-build strings — observation (not a demonstrated path)
 
 | String | Offset | Significance |
 |--------|--------|--------------|
@@ -20,15 +26,9 @@
 | `developer mode enabled due to PCC research build` | Found | **Private Cloud Compute** research configuration |
 | `developer mode disabled due to PCC release build` | Found | Production PCC build disables debug mode |
 
-**Implication**: TXM 27.3 contains **conditional code paths** activated by:
-1. **QA automation** — Internal Apple testing infrastructure
-2. **PCC (Private Cloud Compute) research builds** — Special research configurations
+**Checked with `strings` (2026-12-22)**: `developer mode enabled due to QA automation`, `developer mode enabled due to PCC research build`, `/chosen/manifest-properties`, `unable to find QA automation property in /chosen/manifest-properties` and `system manifest is configured with QA automation` are present in TXM 27.3; the QA/PCC strings are absent from 27.2.1.
 
-These paths may:
-- Disable or weaken TXM enforcement
-- Enable debug mappings normally prohibited
-- Allow entitlement acceleration/deceleration
-- Provide attack surface for privilege escalation
+**Hypothesis (unverified)**: these strings suggest a developer-mode decision driven by a device-tree property. Whether such a path can be activated on a production device, and what it changes, is unknown. No control-flow analysis has been done. Do not treat this as a finding.
 
 ### 2. AMFI Integration
 
@@ -102,7 +102,7 @@ These paths may:
 │  ├── SPTM (Secure Page Table Monitor)                        │  │  │
 │  │   └── Page table protection (EL2)                        │  │  │
 │  │                                                            │  │  │
-│  └── CoreTrust (Userspace policy daemon)                     │  │  │
+│  └── CoreTrust kext / trustd, amfid                       │  │  │
 │                                                                 │  │
 └─────────────────────────────────────────────────────────────────┘
 ```

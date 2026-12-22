@@ -1,184 +1,88 @@
-# hotd0g Validation Results — iPhone 13 Pro / iOS 27.3
+# hotd0g on iPhone 13 Pro / iOS 27.3 — what was observed
 
-## Test Overview
+> **Verification status (2026-12-22, IA 3).** This file replaces an earlier version that claimed a
+> "full sandbox escape" and an "iCloud Drive" write access, and contained a personal code-signing
+> identity. The facts below are what the on-device run actually printed. **Scope: container and
+> Media access with a sandbox-extension token, not root, not arbitrary filesystem access, not a
+> jailbreak.**
+
+## Test setup
 
 | Parameter | Value |
-|-----------|-------|
-| **Tool** | hotd0g (lostfnm/hotd0g) |
-| **Device** | iPhone 13 Pro (iPhone14,2) |
-| **SoC** | A15 Bionic (T8110) |
-| **iOS Version** | 27.3 (24C69) |
-| **Build Method** | xtool 2.0.0-beta.5 on Linux |
-| **Installation** | Sideloaded via LiveContainer/SideStore |
-| **Test Date** | 2026-12-22 |
-| **Status** | ✅ **VALIDATED — FULL SANDBOX ESCAPE** |
+| --- | --- |
+| Tool | hotd0g (lostfnm/hotd0g, sandbox access research tool) |
+| Device | iPhone 13 Pro (iPhone14,2), A15 |
+| iOS | 27.3 (24C69) |
+| Build | xtool-beta 2.0.0-beta.5 on Linux, free secondary Apple ID |
+| Installation | Sideloaded (SideStore / LiveContainer category of tools); 7-day certificate |
+| Test date | 2026-12-22 |
+| Process identity | `uid=501` (mobile), bundle `XTL-<TEAM_ID>.com.example.hotd0g` |
 
----
+## Reported mechanism
 
-## Exploit Mechanism
+hotd0g opens an XPC connection to `VoiceShortcuts.xpc` (control `shortcuts`) and gets sandbox
+extension tokens for locations that the service can reach. A bookmark wrapped in
+`FPSandboxingURLWrapper` gives a read token for `Library/Mobile Documents`. The exact classes
+used (`VCVoiceShortcutManagerXPCInterface`) and the dlopen'd frameworks (VoiceShortcuts,
+LinkServices, LinkMetadata, WorkflowKit, FileProvider) are listed in `research/notes/03-pistes.md`
+§ 6. The audit of any vulnerability inside VoiceShortcuts was **not** done here; only the effect
+observed from the test app is recorded.
 
-**hotd0g** exploits a vulnerability in **VoiceShortcuts.xpc** (XPC service for Siri Shortcuts voice recognition) to achieve sandbox escape.
+## Observed results
 
-### Attack Chain
-1. Connect to `VoiceShortcuts.xpc` via XPC
-2. Trigger vulnerability in phrase/shortcut handling
-3. Gain arbitrary read/write within the service's sandbox
-4. Leverage service entitlements to access broader filesystem
+| Check | Result |
+| --- | --- |
+| XPC connect to `VoiceShortcuts.xpc` | `ok=true control=0 shortcuts` |
+| `Containers/Data/Application` | Path resolved through the app-group path; token `read-write`; `W_OK=true`; **447 directory entries listed** (no write performed during the test) |
+| `Library/Mobile Documents` | Refused before the grant; after building a bookmark and resolving it (`FPSandboxingURLWrapper`), token `read` (216 bytes), `sandbox_extension_consume -> 1`; **75 entries listed**, new access |
+| `Media` (via Photos) | Token `read-write`; `W_OK=true`; **24 entries listed** (`AirFair`, `Books`, `CloudAssets`, `DCIM`, `Deferred`, `Downloads`, …) |
+| `fid=` inode path on `/private/var/mobile/Media` | `ok=false`, `NSPOSIXErrorDomain 1` "Operation not permitted" (5 attempts) |
+| Inode sweep | 1,200,000 inodes attempted, 36,614 paths resolved, 3,261 hidden, 4.61 s, map of 73,200 paths |
 
-### Entitlements Leveraged
-- `com.apple.private.voice-shortcuts` — Voice Shortcuts access
-- Container access via bookmark mechanism
-- Media library access
+Inode sweep breakdown (total / hidden): Media 26,795 / 0; app extensions 3,946 / 677; user
+`Library` 3,851 / 2,518; other apps' data containers 1,635 / 2; app groups 276 / 43; others
+111 / 21.
 
----
+## Not demonstrated
 
-## Validated Capabilities
+| Capability | Status |
+| --- | --- |
+| Root (`uid=0`) | Not obtained; process stays `uid=501` |
+| Arbitrary read/write of the filesystem | Not shown. Access is limited to locations for which VoiceShortcuts.xpc issued a token |
+| `Library/Mobile Documents` write | Not shown; token is `read` only |
+| `/private/var/mobile/Library` access | Not reached; the next test (`fid=` on `Library`) has not been run |
+| `fid=` inode opening | Refused on `/private/var/mobile/Media` |
+| Keychain or key extraction | Not tested, not shown ("Keychain-related paths" in the previous text was not supported by the logged breakdown) |
+| Container contents read/write per app | 447 entries were listed in `Data/Application`; access to individual containers was not individually verified |
+| Kernel read/write, SPTM/AMFI/CoreTrust bypass | None; pure userland access |
+| Persistence | None by itself; the sideloaded app uses a 7-day certificate |
 
-### ✅ Read/Write Access Confirmed
+## Why it still matters
 
-| Path | Access | Count/Details |
-|------|--------|---------------|
-| `/private/var/mobile/Containers/Data/Application/*` | **RW** | 447 containers accessible |
-| `/private/var/mobile/Media/*` | **RW** | DCIM, Downloads, Recordings, etc. |
-| `/private/var/mobile/Library/Mobile Documents/*` | **R** (with bookmark) | iCloud Drive access |
+- It is a working **entry point** for userland access on 27.3 (Apple did not list hotd0g in 27.3
+  or 27.3.1).
+- On 27.3, `backupd` processes SQLite databases found in app containers. A test app that can
+  write into its own container can therefore plant a database for the MobileBackup track
+  (`lab/tests/test-smuggle-27.3.md`).
+- It is **not** a jailbreak and does **not** lead to TrollStore by itself: TrollStore needs a
+  signature bypass (CoreTrust/AMFI), not file access.
 
-### ✅ Inode Sweep Results
+## Next on-device tests (need the owner's agreement)
 
-| Metric | Value |
-|--------|-------|
-| Inodes attempted | 1,200,000+ |
-| Paths resolved | 36,614 |
-| Hidden paths found | 3,200+ |
-| Success rate | ~3% |
+1. [`lab/tests/test-hotdog-library.md`](../lab/tests/test-hotdog-library.md): try `Target Path =
+   /private/var/mobile/Library` with the `fid=` path; if it opens, read a file and do one harmless
+   write test in `Library/SMS/Attachments` (nothing else).
+2. [`lab/tests/test-smuggle-27.3.md`](../lab/tests/test-smuggle-27.3.md): benign SQL smuggling
+   check through a local backup; the database only runs `SELECT 42`, there is no payload.
 
-**Notable finds**: Application containers, system logs, preference files, caches, Keychain-related paths (limited).
+## Build note
 
----
-
-## Limitations Identified
-
-| Limitation | Details | Impact |
-|------------|---------|--------|
-| **fid= inode access blocked** | Direct inode-based file access (`open_by_id_np` with `fid=`) returns `Operation not permitted` | Cannot arbitrarily read any file by inode; must resolve paths |
-| **No root access** | Process remains in mobile user context (UID 501) | Cannot modify system partitions, kernel memory, or root-owned files |
-| **No kernel exploit** | Pure userspace sandbox escape | SPTM/TXM/kernel protections intact |
-| **Container isolation partially bypassed** | Can access other app containers but not system containers | Limited to user-data containers |
-| **7-day certificate** | Sideloaded app expires in 7 days | Requires re-signing or permanent installation solution |
-
----
-
-## What hotd0g Does NOT Provide
-
-| Capability | Status | Notes |
-|------------|--------|-------|
-| Kernel read/write | ❌ | Requires kernel exploit (SPTM bypass, etc.) |
-| Root filesystem remount | ❌ | Requires kernel + PPL bypass |
-| PPL (Protected Process Light) bypass | ❌ | amfid, trustd, etc. still protected |
-| CoreTrust bypass | ❌ | Still enforces signature validation |
-| AMFI disable | ❌ | Still enforces code signing |
-| TrollStore-style persistence | ❌ | No install assertion mechanism |
-| Unsigned IPA execution | ❌ | Still blocked by AMFI/CoreTrust |
-
----
-
-## Relevance to Nobreak
-
-### As Stepping Stone
-
-hotd0g provides **arbitrary userspace read/write** which is essential for:
-
-1. **Dumping system binaries** for analysis (SPTM, TXM, kernelcache already extracted via img4tool)
-2. **Modifying userspace daemons** (e.g., MobileInstallation, amfid) if they run as mobile
-3. **Planting payloads** in accessible containers for later execution
-4. **Extracting keys/secrets** from Keychain (limited by keychaind sandbox)
-5. **Debugging and testing** exploit chains on device
-
-### Combined with Kernel Exploit
-
-If kernel RCE achieved (via SPTM REMAP_REGION_RNX or N-day):
-```
-hotd0g (sandbox escape)
-    │
-    ▼
-Kernel RCE (SPTM bypass / CVE-2026-132409)
-    │
-    ▼
-PAC bypass (A15 keys)
-    │
-    ▼
-PPL bypass (amfid, trustd)
-    │
-    ▼
-CoreTrust bypass / Trust cache injection
-    │
-    ▼
-Nobreak permanent installation
-```
-
-### Without Kernel Exploit
-
-Alternative paths using only hotd0g:
-- **CoreTrust bypass via userspace** — If trustd/amfid have logic flaws accessible from mobile
-- **MobileBackup CVE-2026-145459** — SQLite exploit in backupd (runs as root but accessible via MobileBackup framework)
-- **Trust cache manipulation** — If writable via hotd0g (unlikely, trustcache is on rootfs)
-- **MobileInstallation patching** — If running as mobile and accessible
-
----
-
-## Build & Test Instructions
-
-### Build on Linux (xtool-beta)
-```bash
-cd ~/research/upstream/hotd0g
-xtool-beta build \
-  --scheme hotd0g \
-  --destination 'platform=iOS,name=iPhone 13 Pro' \
-  --configuration Release \
-  --code-sign-identity 'Apple Development: <email-personnel-redige> (TEAM-ID)'
-```
-
-Output: `poc/xtool/hotd0g.app`
-
-### Install on Device
-```bash
-# Using SideStore / LiveContainer / AltStore
-# Or via xtool run command
-xtool-beta run --app poc/xtool/hotd0g.app --device <UDID>
-```
-
-### Test Execution
-1. Launch hotd0g app on iPhone 13 Pro
-2. Tap "Connect to VoiceShortcuts.xpc"
-3. Observe sandbox escape confirmation
-4. Run inode sweep test
-5. Verify container/media/iCloud access
-
----
-
-## Related Files
-
-| File | Description |
-|------|-------------|
-| `research/notes/sptm_analysis.log` | Contains hotd0g test output |
-| `lab/scripts/analyze_sptm.py` | Binary analysis (includes hotd0g context) |
-| `~/research/upstream/hotd0g/` | hotd0g source code (cloned from lostfnm/hotd0g) |
-| `~/research/upstream/hotd0g/poc/xtool/hotd0g.app` | Built IPA |
-
----
+hotd0g is built with the user's own free Apple ID (`xtool-beta`); the signing identity is **not**
+written in this repository. See [`docs/third-party.md`](third-party.md) for the license
+(GPL-3.0) and `lab/tests/patch-hotd0g.md` for the local patch used to write the benign database.
 
 ## References
 
-- **hotd0g repository**: https://github.com/lostfnm/hotd0g
-- **VoiceShortcuts.xpc vulnerability**: CVE-2026-xxxxx (pending)
-- **TrollStore sandbox escape comparison**: opa334/TrollStore uses install assertion, not XPC
-- **XPC security**: Apple Platform Security Guide — XPC Services
-
----
-
-## Next Steps for Nobreak
-
-1. **Use hotd0g for on-device testing** of kernel exploit payloads
-2. **Extract additional binaries** if needed (MobileBackup, backupd, etc.)
-3. **Test MobileBackup CVE-2026-145459** PoC via hotd0g's file access
-4. **Monitor for hotd0g fixes** in iOS 27.3.1/27.4 (not fixed in 27.3.1 per kernel diff)
-5. **Document persistence strategy** — hotd0g alone is non-persistent (7-day cert)
+- hotd0g: <https://github.com/lostfnm/hotd0g>
+- Device log and breakdown: `research/notes/03-pistes.md` § 6, `research/notes/04-sans-mac.md`
+- Test protocols: `lab/tests/README.md`

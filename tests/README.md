@@ -1,23 +1,42 @@
-# tests/ — Tests et validations
+# tests — validation
 
-**Aucun test automatisé de bout en bout à ce jour** (pas encore de code).
+Two kinds of validation live here.
 
-## Ce qui existe sous forme de protocoles / résultats manuels
+## 1. Local tests (run on Linux, reproducible today)
 
-| Test | Où | Statut |
-|---|---|---|
-| Test hotd0g sur 13 Pro (27.3) | logs session précédente (→ `agents/` à l'import) | ✅ exécuté — résultats dans `docs/03-pistes.md` § 3 |
-| Tests SQLite/FTS5 locaux ASAN | `lab/sqlite/results/` (machine Linux) | ✅ exécutés — rapports à importer |
-| Profil d'exécution backupd | `lab/backupd/prof/` (machine Linux) | ✅ exécuté — rapport à importer |
-| Écriture bénin hotd0g (fichier test) | — | ❌ à préparer (protocole `device-test` à importer) |
-| Diff noyau/SPTM/TXM 27.3↔27.3.1 | session précédente | ✅ fait (identiques) |
-| Diff CoreTrust 8 versions | `lab/13pro/kexts/` | ✅ fait (mesures) |
-| Diff CoreTrust 27.3↔27.4b1 (fonctionnel) | — | ❌ à faire (Ghidra) |
-| Extraction backupd 27.3/27.3.1 + diff | — | ❌ à faire (débloqué, cf. `docs/04-sans-mac.md` § 3) |
+| Script | What it checks | Requirements |
+| --- | --- | --- |
+| [`run_local_smuggling.sh`](run_local_smuggling.sh) | Replays the SQLite lab: (1) a `SELECT 42` smuggled through `sqlite_schema` is executed by `VACUUM main INTO` on a fresh `READONLY` connection; (2) the FTS5 chain (CVE-2026-154739) triggers a heap-buffer-overflow read under AddressSanitizer, reached through `VACUUM INTO`; (3) the same run without ASan returns 0 silently. | `gcc`, `curl`, `unzip` (or a pre-downloaded SQLite 3.54.0 amalgamation in `AMAL`). |
 
-## Règles
+```sh
+sh tests/run_local_smuggling.sh
+```
 
-1. Tout test noté ici avec : date, appareil/build, prérequis, étapes, résultat
-   **attendu vs réel**, logs.
-2. Sauvegarde avant tout test à risque ; accord humain ; appareil nôtre only.
-3. Un test non concluant reste écrit (résultat négatif = information).
+The script downloads `sqlite-amalgamation-3540000.zip` from sqlite.org into `/tmp/nobreak` when
+`AMAL` is not set, builds `src/probe/vacuum_probe.c` and calls `lab/sqlite/run_tests.sh`. The
+expected ASan line is `heap-buffer-overflow` / `READ of size 1` in `sqlite3Fts5GetVarint32` via
+`fts5ExprNearIsMatch`, `execSql` and `sqlite3RunVacuum`.
+
+The exit status is that of `lab/sqlite/run_tests.sh` (the ASan run itself is expected to report
+an error; the test harness does not fail on it).
+
+## 2. On-device test protocols (need the iPhone; not run yet)
+
+These are **not** automated tests. They are protocols for the owner of the iPhone 13 Pro; read
+the risks in each file and get agreement before running anything.
+
+| File | Purpose |
+| --- | --- |
+| [`lab/tests/README.md`](../lab/tests/README.md) | Index and safety rules |
+| [`lab/tests/test-hotdog-library.md`](../lab/tests/test-hotdog-library.md) | Try to reach `/private/var/mobile/Library` with hotd0g (`fid=` path) |
+| [`lab/tests/test-smuggle-27.3.md`](../lab/tests/test-smuggle-27.3.md) | Benign SQL smuggling check through a local backup (no payload, no privilege gain) |
+| [`lab/tests/patch-hotd0g.md`](../lab/tests/patch-hotd0g.md) | How `hotd0g-write-db.patch` works (lets hotd0g write the benign DB) |
+
+Status: **no on-device test has been run yet for these two protocols.** `benign_smuggle.db` was
+generated and verified on Linux only.
+
+## 3. Static/binary checks already performed
+
+The binary analyses (kernel 27.3 vs 27.3.1, backupd/MobileBackup 27.3 vs 27.3.1, CoreTrust/AMFI
+27.3 vs 27.4b1, SQLite options) are documented with their scripts and outputs in `lab/` and
+`agents/`. They are analyses, not executable tests.

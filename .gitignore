@@ -1,0 +1,44 @@
+# Editors / OS
+.DS_Store
+*.swp
+*~
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pylib/
+
+# Large firmware / app artifacts (never commit: Apple binaries, IPSW, backups)
+lab/13pro/*
+!lab/13pro/README.md
+!lab/13pro/SHA256SUMS
+!lab/13pro/kexts
+lab/13pro/kexts/*
+!lab/13pro/kexts/SHA256SUMS
+lab/backupd/backupd-*
+lab/backupd/MobileBackup-*
+lab/backupd/*.a2s
+lab/plists/**/BackupAgent2
+*.im4p
+*.aea
+*.ipsw
+*.dmg
+*.ipa
+*.a2s
+kernelcache*
+sptm.macho
+txm.macho
+sptm.bin
+txm.bin
+
+# Upstream clones are not redistributed (see docs/third-party.md)
+research/upstream/
+
+# Local run outputs
+lab/logs/
+lab/findings/
+lab/data/
+src/probe/vacuum_probe
+tests/out/

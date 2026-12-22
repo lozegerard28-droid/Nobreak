@@ -8,6 +8,7 @@ Checks for:
 - ipsw.me signature status
 """
 
+import os
 import json
 import subprocess
 import time
@@ -15,8 +16,8 @@ import urllib.request
 from pathlib import Path
 from datetime import datetime
 
-LOG_FILE = Path('/home/martin/Jailbreak_13Pro/logs/monitor.log')
-STATE_FILE = Path('/home/martin/Jailbreak_13Pro/state/monitor_state.json')
+LOG_FILE = Path(os.environ.get('NOBREAK_LEGACY_ROOT', '.') + '/logs/monitor.log')
+STATE_FILE = Path(os.environ.get('NOBREAK_LEGACY_ROOT', '.') + '/state/monitor_state.json')
 
 def log(msg: str):
     timestamp = datetime.now().isoformat()

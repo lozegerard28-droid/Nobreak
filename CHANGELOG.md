@@ -5,6 +5,29 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased] — 2026-12-22 (session IA 3)
+
+### Changed
+- **Project goal corrected**: the main goal is the most complete jailbreak possible on iOS 27.3 (iPhone 13 Pro); a new TrollStore-like permanent installer is a bonus track, not the main task.
+- Session identity: **IA 3** (MobileBackup/SQLite session; another session also signs IA 3 — see COM.md).
+- Docs corrected against evidence: `docs/hotd0g-validation.md` rewritten; `docs/sptm-analysis.md` and `docs/txm-analysis.md` marked preliminary (leads/strings only); `docs/architecture.md` marked conceptual (not implemented).
+- Personal data removed: Apple Development e-mail/team ID in `docs/hotd0g-validation.md`; `<TEAM_ID>` in notes; hard-coded `/home/...` paths replaced (`NOBREAK_LEGACY_ROOT`; the personal fallback in `lab/config.py` was removed).
+
+### Added
+- Research corpus 13 Pro: `research/notes/00-matrice.md` … `05-cve-2026-145459.md`, `sources.md`, research journal `research/README.md` (the other session's 05 synthesis is kept as `05-cve-2026-145459.synthese-ia3-reconstruction.md`).
+- Lab evidence: `lab/sqlite/` (SQL smuggling via VACUUM + ASan FTS5 chain), `lab/sqlite-prim/`, `lab/exploit/{fts5,apple,post-rce}/`, `lab/backupd/{env,prof,dis,fdiff.py}`, `lab/plists/` (plists only), `lab/tests/` (protocols, benign DB, hotd0g patch), `lab/13pro/` checksums + regeneration guide.
+- `docs/state-of-play.md`, `docs/mobilebackup.md`, `docs/third-party.md`, `docs/README.md`, `research/docs/README.md`.
+- `agents/`: archived agent reports, `agents/verification-legacy-transfer.md`, index.
+- `src/README.md`, `src/probe/` (`vacuum_probe.c`, Makefile, README); `tests/README.md`, `tests/run_local_smuggling.sh`.
+- `.gitignore` (firmware, binaries, upstream clones, caches).
+
+### Fixed (earlier claims)
+- hotd0g: observed = read-write on `Data/Application` and `Media`, read-only on `Library/Mobile Documents` after bookmark; uid 501, no root, `Library` not reached, `fid=` refused; not a full sandbox escape.
+- Kernel 27.3 vs 27.3.1: identical code (934 metadata bytes). CVE-2026-132409, CVE-2026-145402 and CVE-2026-145396 are **fixed in 27.3**, not open on 27.3. 27.3.1 fixes only boringssl, MobileBackup (CVE-2026-145459) and WebKit.
+- iOS 27.4 beta 1 (24D5036h, 15 Dec 2026) is released and present in the lab.
+
+---
+
 ## [Unreleased] — 2026-12-22
 
 ### Added
@@ -19,10 +42,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Communication log (COM.md) for multi-IA coordination
 
 ### Research Findings
-- **hotd0g**: Full sandbox escape validated on iPhone 13 Pro (A15) / iOS 27.3 (24C69)
-  - Read/write access to 447 app containers, Media, iCloud Drive
-  - 36,614 paths resolved via inode sweep
-  - Limitation: fid= inode-based access blocked
+- **hotd0g** (corrected 2026-12-22): userland access observed on iPhone 13 Pro / iOS 27.3 (24C69)
+  - Read-write tokens on `Data/Application` (447 entries listed) and `Media` (24 entries); read-only on `Library/Mobile Documents` (75 entries) after a bookmark
+  - 36,614 paths resolved via inode sweep (1,200,000 attempted, 3,261 hidden)
+  - Limitations: uid 501, no root, `Library` not reached, `fid=` refused on `Media`; not a full sandbox escape
 - **SPTM**: REMAP_REGION_RNX function identified at index 40
   - Critical target for A15 SPTM bypass (page table remapping)
   - PAC integration: auth_ptr, ptrauth_user_key validation, AUTH_USER_POINTER function
@@ -31,11 +54,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - "developer mode enabled due to QA automation"
   - "developer mode enabled due to PCC research build"
   - AMFI integration strings present
-- **Kernel 27.3.1**: NO kernel/SPTM/TXM code changes vs 27.3
-  - All CVE-2026-132409, 145402, 145396 still open on 27.3
-  - Only boringssl, MobileBackup, WebKit fixed
+- **Kernel 27.3.1** (corrected 2026-12-22): NO kernel/SPTM/TXM code changes vs 27.3
+  - CVE-2026-132409, 145402 and 145396 are fixed in 27.3 (not open on 27.3)
+  - 27.3.1 fixes only boringssl, MobileBackup (CVE-2026-145459), WebKit
 - **iOS 27.3.1 (24C101)**: Released 21 Dec 2026, signed
-- **iOS 27.4 beta**: Not yet released (monitoring active)
+- **iOS 27.4 beta 1** (24D5036h, 15 Dec 2026): released; SPTM/TXM/kernel extracted in the lab
 
 ### Infrastructure
 - xtool 2.0.0-beta.5 configured on Linux with Apple Developer account

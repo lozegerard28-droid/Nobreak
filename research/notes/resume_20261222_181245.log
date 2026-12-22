@@ -34,13 +34,13 @@ Session:
      Goal: PoC for backup-based RCE (Citizen Lab reported exploited)
 
 📁 KEY FILES TO REVIEW:
-  /home/martin/Jailbreak_13Pro/findings/sptm_analysis.json
-  /home/martin/Jailbreak_13Pro/findings/txm_analysis.json
-  /home/martin/Jailbreak_13Pro/findings/kernel_diff_273_2731.json
-  /home/martin/Jailbreak_13Pro/logs/sptm_analysis.log
-  /home/martin/Jailbreak_13Pro/logs/txm_analysis.log
-  /home/martin/Jailbreak_13Pro/logs/kernel_diff.log
-  /home/martin/Jailbreak_13Pro/logs/monitor.log
+  <legacy-root>/findings/sptm_analysis.json
+  <legacy-root>/findings/txm_analysis.json
+  <legacy-root>/findings/kernel_diff_273_2731.json
+  <legacy-root>/logs/sptm_analysis.log
+  <legacy-root>/logs/txm_analysis.log
+  <legacy-root>/logs/kernel_diff.log
+  <legacy-root>/logs/monitor.log
 
 🚀 QUICK COMMANDS:
   # Run continuous automation (30min cycles, sleeps 2-7am)
@@ -61,7 +61,7 @@ Session:
 
 ============================================================
 ✅ Ready to continue research!
-Log saved to: /home/martin/Jailbreak_13Pro/logs/resume_20261222_181245.log
+Log saved to: <legacy-root>/logs/resume_20261222_181245.log
 
 📡 CURRENT MONITOR STATE:
 {

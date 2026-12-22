@@ -1,0 +1,16 @@
+$ /tmp/sqlite/sim gen-select final_s.db
+$ /tmp/sqlite/sim dump final_s.db
+1|view|pwn|pwn|0|CREATE VIEW pwn AS SELECT 1 AS z
+2|table|victim|victim|2|CREATE TABLE victim(x)
+3|table|pwn|pwn|2|CREATE TABLE IF NOT EXISTS pwn AS SELECT 42 AS v
+$ /tmp/sqlite/sim run final_s.db final_s_out.db
+VACUUM main INTO 'final_s_out.db': rc=0 extended=0 err=(none)
+exit=0
+$ sqlite3 final_s_out.db (dbconfig writable_schema on)
+          defensive off
+    writable_schema on
+1|table|victim|2|CREATE TABLE victim(x)
+2|table|pwn|3|CREATE TABLE pwn(v)
+3|view|pwn|0|CREATE VIEW pwn AS SELECT 1 AS z
+1|42
+2|1

@@ -1,0 +1,145 @@
+
+sub_1001677f4:
+0x1001677f4:  7f 23 03 d5   pacibsp
+0x1001677f8:  ff c3 04 d1   sub	sp, sp, #0x130
+0x1001677fc:  fc 6f 0d a9   stp	x28, x27, [sp, #0xd0]
+0x100167800:  fa 67 0e a9   stp	x26, x25, [sp, #0xe0]
+0x100167804:  f8 5f 0f a9   stp	x24, x23, [sp, #0xf0]
+0x100167808:  f6 57 10 a9   stp	x22, x21, [sp, #0x100]
+0x10016780c:  f4 4f 11 a9   stp	x20, x19, [sp, #0x110]
+0x100167810:  fd 7b 12 a9   stp	fp, lr, [sp, #0x120]
+0x100167814:  fd 83 04 91   add	fp, sp, #0x120
+0x100167818:  f4 03 01 aa   mov	x20, x1
+0x10016781c:  08 12 00 90   adrp	x8, 0x1003a7000
+0x100167820:  08 c1 44 f9   ldr	x8, [x8, #0x980] ; __got.___stack_chk_guard
+0x100167824:  08 01 40 f9   ldr	x8, [x8]
+0x100167828:  a8 83 1a f8   stur	x8, [fp, #-0x58]
+0x10016782c:  46 9a 03 94   bl	j__objc_retain
+0x100167830:  f3 03 00 aa   mov	x19, x0
+0x100167834:  68 9a 03 94   bl	j__objc_retain_x20
+0x100167838:  f4 03 00 aa   mov	x20, x0
+0x10016783c:  e8 13 00 f0   adrp	x8, 0x1003e6000
+0x100167840:  08 79 47 f9   ldr	x8, [x8, #0xef0] ; data_1003e6ef0 (__DATA.__bss)
+0x100167844:  1f 05 00 b1   cmn	x8, #0x1
+0x100167848:  81 0a 00 54   b.ne	loc_100167998 ; ⤵ 0x150
+0x10016784c:  ; loc_10016784c
+0x10016784c:  e8 13 00 f0   adrp	x8, 0x1003e6000
+0x100167850:  00 75 47 f9   ldr	x0, [x8, #0xee8] ; data_1003e6ee8 (__DATA.__bss)
+0x100167854:  e2 03 13 aa   mov	x2, x19
+0x100167858:  3a fc 03 94   bl	j__objc_msgSend(x0, "objectForKeyedSubscript:")
+0x10016785c:  b6 99 03 94   bl	j__objc_claimAutoreleasedReturnValue
+0x100167860:  f5 03 00 aa   mov	x21, x0
+0x100167864:  e0 00 00 b4   cbz	x0, loc_100167880 ; ⤵ 0x1c
+0x100167868:  60 0b 00 b0   adrp	x0, 0x1002d4000
+0x10016786c:  00 30 29 91   add	x0, x0, #0xa4c ; "MobileBackup"
+0x100167870:  61 0d 00 f0   adrp	x1, 0x100316000
+0x100167874:  21 dc 25 91   add	x1, x1, #0x977 ; "CompactMediaAttachments"
+0x100167878:  03 97 03 94   bl	j___os_feature_enabled_impl
+0x10016787c:  60 00 00 36   tbz	w0, #0, loc_100167888 ; ⤵ 0xc
+0x100167880:  ; loc_100167880
+0x100167880:  37 00 80 52   mov	w23, #0x1
+0x100167884:  33 00 00 14   b	loc_100167950 ; ⤵ 0xcc
+0x100167888:  ; loc_100167888
+0x100167888:  00 e4 00 6f   movi	v0.2d, #0
+0x10016788c:  e0 03 01 ad   stp	q0, q0, [sp, #0x20]
+0x100167890:  e0 03 00 ad   stp	q0, q0, [sp]
+0x100167894:  54 9a 03 94   bl	j__objc_retain_x21
+0x100167898:  f6 03 00 aa   mov	x22, x0
+0x10016789c:  e2 03 00 91   mov	x2, sp
+0x1001678a0:  e3 23 01 91   add	x3, sp, #0x48
+0x1001678a4:  04 02 80 52   mov	w4, #0x10
+0x1001678a8:  26 ca 03 94   bl	j__objc_msgSend(x0, "countByEnumeratingWithState:objects:count:")
+0x1001678ac:  a0 04 00 b4   cbz	x0, loc_100167940 ; ⤵ 0x94
+0x1001678b0:  f7 03 00 aa   mov	x23, x0
+0x1001678b4:  e8 0b 40 f9   ldr	x8, [sp, #0x10]
+0x1001678b8:  19 01 40 f9   ldr	x25, [x8]
+0x1001678bc:  ; loc_1001678bc
+0x1001678bc:  1a 00 80 d2   mov	x26, #0
+0x1001678c0:  ; loc_1001678c0
+0x1001678c0:  e8 0b 40 f9   ldr	x8, [sp, #0x10]
+0x1001678c4:  08 01 40 f9   ldr	x8, [x8]
+0x1001678c8:  1f 01 19 eb   cmp	x8, x25
+0x1001678cc:  60 00 00 54   b.eq	loc_1001678d8 ; ⤵ 0xc
+0x1001678d0:  e0 03 16 aa   mov	x0, x22
+0x1001678d4:  a8 99 03 94   bl	j__objc_enumerationMutation
+0x1001678d8:  ; loc_1001678d8
+0x1001678d8:  e8 07 40 f9   ldr	x8, [sp, #0x8]
+0x1001678dc:  02 79 7a f8   ldr	x2, [x8, x26, lsl #0x3]
+0x1001678e0:  e0 03 14 aa   mov	x0, x20
+0x1001678e4:  23 01 80 52   mov	w3, #0x9
+0x1001678e8:  be 04 04 94   bl	j__objc_msgSend(x0, "rangeOfString:options:")
+0x1001678ec:  60 01 00 b5   cbnz	x0, loc_100167918 ; ⤵ 0x2c
+0x1001678f0:  f8 03 01 aa   mov	x24, x1
+0x1001678f4:  e0 03 14 aa   mov	x0, x20
+0x1001678f8:  ea f3 03 94   bl	j__objc_msgSend(x0, "length")
+0x1001678fc:  1f 00 18 eb   cmp	x0, x24
+0x100167900:  40 02 00 54   b.eq	loc_100167948 ; ⤵ 0x48
+0x100167904:  e0 03 14 aa   mov	x0, x20
+0x100167908:  e2 03 18 aa   mov	x2, x24
+0x10016790c:  d5 c4 03 94   bl	j__objc_msgSend(x0, "characterAtIndex:")
+0x100167910:  1f bc 00 71   cmp	w0, #0x2f
+0x100167914:  a0 01 00 54   b.eq	loc_100167948 ; ⤵ 0x34
+0x100167918:  ; loc_100167918
+0x100167918:  5a 07 00 91   add	x26, x26, #0x1
+0x10016791c:  f7 06 00 f1   subs	x23, x23, #0x1
+0x100167920:  01 fd ff 54   b.ne	loc_1001678c0 ; ⤴ -0x60
+0x100167924:  e2 03 00 91   mov	x2, sp
+0x100167928:  e3 23 01 91   add	x3, sp, #0x48
+0x10016792c:  e0 03 16 aa   mov	x0, x22
+0x100167930:  04 02 80 52   mov	w4, #0x10
+0x100167934:  03 ca 03 94   bl	j__objc_msgSend(x0, "countByEnumeratingWithState:objects:count:")
+0x100167938:  f7 03 00 aa   mov	x23, x0
+0x10016793c:  00 fc ff b5   cbnz	x0, loc_1001678bc ; ⤴ -0x80
+0x100167940:  ; loc_100167940
+0x100167940:  37 00 80 52   mov	w23, #0x1
+0x100167944:  02 00 00 14   b	loc_10016794c ; ⤵ 0x8
+0x100167948:  ; loc_100167948
+0x100167948:  17 00 80 52   mov	w23, #0
+0x10016794c:  ; loc_10016794c
+0x10016794c:  da 99 03 94   bl	j__objc_release_x22
+0x100167950:  ; loc_100167950
+0x100167950:  d5 99 03 94   bl	j__objc_release_x21
+0x100167954:  d0 99 03 94   bl	j__objc_release_x20
+0x100167958:  c7 99 03 94   bl	j__objc_release_x19
+0x10016795c:  a8 83 5a f8   ldur	x8, [fp, #-0x58]
+0x100167960:  09 12 00 90   adrp	x9, 0x1003a7000
+0x100167964:  29 c1 44 f9   ldr	x9, [x9, #0x980] ; __got.___stack_chk_guard
+0x100167968:  29 01 40 f9   ldr	x9, [x9]
+0x10016796c:  3f 01 08 eb   cmp	x9, x8
+0x100167970:  01 02 00 54   b.ne	loc_1001679b0 ; ⤵ 0x40
+0x100167974:  e0 03 17 aa   mov	x0, x23
+0x100167978:  fd 7b 52 a9   ldp	fp, lr, [sp, #0x120]
+0x10016797c:  f4 4f 51 a9   ldp	x20, x19, [sp, #0x110]
+0x100167980:  f6 57 50 a9   ldp	x22, x21, [sp, #0x100]
+0x100167984:  f8 5f 4f a9   ldp	x24, x23, [sp, #0xf0]
+0x100167988:  fa 67 4e a9   ldp	x26, x25, [sp, #0xe0]
+0x10016798c:  fc 6f 4d a9   ldp	x28, x27, [sp, #0xd0]
+0x100167990:  ff c3 04 91   add	sp, sp, #0x130
+0x100167994:  ff 0f 5f d6   retab
+0x100167998:  ; loc_100167998
+0x100167998:  e0 13 00 f0   adrp	x0, 0x1003e6000
+0x10016799c:  00 c0 3b 91   add	x0, x0, #0xef0 ; data_1003e6ef0 (__DATA.__bss)
+0x1001679a0:  01 11 00 90   adrp	x1, 0x100387000
+0x1001679a4:  21 c0 1e 91   add	x1, x1, #0x7b0 ; __NSConcreteGlobalBlock
+0x1001679a8:  97 97 03 94   bl	j__dispatch_once
+0x1001679ac:  a8 ff ff 17   b	loc_10016784c ; ⤴ -0x160
+0x1001679b0:  ; loc_1001679b0
+0x1001679b0:  a5 96 03 94   bl	j____stack_chk_fail
+
+sub_1001679b4:
+0x1001679b4:  e8 13 00 f0   adrp	x8, 0x1003e6000
+0x1001679b8:  00 75 47 f9   ldr	x0, [x8, #0xee8] ; data_1003e6ee8 (__DATA.__bss)
+0x1001679bc:  e9 11 00 d0   adrp	x9, 0x1003a5000
+0x1001679c0:  29 41 12 91   add	x9, x9, #0x490 ; _OBJC_CLASS_$_NSConstantDictionary
+0x1001679c4:  09 75 07 f9   str	x9, [x8, #0xee8]
+0x1001679c8:  9b 99 03 14   b	j__objc_release
+
++[MBSQLiteFileHandle calculateFreeListRatioForDatabase:outRatio:error:]:
+0x1001679cc:  7f 23 03 d5   pacibsp
+0x1001679d0:  ff 03 02 d1   sub	sp, sp, #0x80
+0x1001679d4:  f8 5f 04 a9   stp	x24, x23, [sp, #0x40]
+0x1001679d8:  f6 57 05 a9   stp	x22, x21, [sp, #0x50]
+0x1001679dc:  f4 4f 06 a9   stp	x20, x19, [sp, #0x60]
+0x1001679e0:  fd 7b 07 a9   stp	fp, lr, [sp, #0x70]
+0x1001679e4:  fd c3 01 91   add	fp, sp, #0x70
+

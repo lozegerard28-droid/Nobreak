@@ -187,7 +187,7 @@ def main():
     
     print("\n🔍 Searching for global function pointer table in DATA sections...")
     
-    sptm_path = Path('/home/martin/Jailbreak_13Pro/data/sptm.bin')
+    sptm_path = SPTM_BIN
     with open(sptm_path, 'rb') as f:
         data = f.read()
     

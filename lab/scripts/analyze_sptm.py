@@ -167,7 +167,7 @@ def main():
     }
     
     import json
-    with open('/home/martin/Jailbreak_13Pro/findings/sptm_analysis.json', 'w') as f:
+    with open(FINDINGS_DIR / 'sptm_analysis.json', 'w') as f:
         json.dump(findings, f, indent=2)
     
     print(f"\n💾 Findings saved to findings/sptm_analysis.json")
