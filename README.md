@@ -122,14 +122,12 @@ Nobreak/
 │   │   ├── analyze_txm.py
 │   │   ├── diff_kernels.py
 │   │   ├── find_func_table_fixed.py
-│   │   ├── macho_extract.py
-│   │   └── monitor_ios.py
+│   │   └── macho_extract.py
 │   └── automation/        # Continuous monitoring
 │       ├── monitor_ios.py
 │       └── run_continuous.sh
 ├── src/                   # Nobreak source code (future)
-├── tests/                 # Validation tests (future)
-└── agents/                # Sub-agent reports (future)
+└── tests/                 # Validation tests (future)
 ```
 
 ---
