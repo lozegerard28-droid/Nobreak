@@ -134,7 +134,7 @@ xtool-beta build \
   --scheme hotd0g \
   --destination 'platform=iOS,name=iPhone 13 Pro' \
   --configuration Release \
-  --code-sign-identity 'Apple Development: loze.gerard28@gmail.com (U3H4L9TSJ4)'
+  --code-sign-identity 'Apple Development: <email-personnel-redige> (TEAM-ID)'
 ```
 
 Output: `poc/xtool/hotd0g.app`

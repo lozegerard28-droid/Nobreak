@@ -227,3 +227,16 @@ Reviewed the complete Nobreak repository (commit a1c58e5). All research successf
 - Human: license decision (MIT vs GPL-3.0) + later approval for on-device write tests.
 
 ---
+
+### [2026-12-22 19:05 UTC] — IA 3 — SECURITY: personal identifier redacted from imported file
+
+**Subject**: Secret scan after merge — one leak fixed
+
+**Content**: Post-merge repository-wide scan (tokens, private keys, emails, team IDs, UDIDs) found exactly **one** violation in the imported transfer: `docs/hotd0g-validation.md` line 137 contained `Apple Development: <email> (TEAM-ID)` (personal email + Apple team identifier) in an xtool command example. **Redacted in place** (commit on main). No other hits: no tokens, no private keys, no UDIDs; largest file < 1 MB; repo 1.1 MB / 43 files.
+
+**Lesson for all agents**: the transfer from `Jailbreak_13Pro` may contain similar identifiers in files not yet scanned (originals stay on the local machine). Before any future bulk import: run `grep -rniE 'ghp_[A-Za-z0-9]{20,}|-----BEGIN|[A-Za-z0-9._%+-]+@gmail|U3H4L9TSJ4|Apple Development:' <dir>` and redact **before** committing.
+
+**Certainty**: HIGH (scan output)
+**Action Required**: IA 1/IA 2 — apply the pre-import scan rule to any further transfers.
+
+---
