@@ -158,6 +158,29 @@ See [`hotd0g-validation.md`](hotd0g-validation.md).
   iPhone test. The R-Tree UAF frees a 72-byte `Btree` with no allocation before the stale read
   (`DoS` only in that state). Details: `agents/allocator-273/`, `agents/xzone-exploit/`,
   `agents/overflow-max/`, `agents/neighbor-target/`, `agents/sqlite-leak/`, `agents/ios-sqlite/`.
+- **VDBE opcode injection (new, 23 Dec 2026, simulé XZone, SQLite 3.54.0)**: with a smuggled
+  `SELECT count(*) FROM n CROSS JOIN ft('a*')`, the 1,024-byte `out` buffer sits directly before
+  the live 1,000-byte VDBE `aOp` array of the internal FTS5 statement `SELECT pgno FROM
+  'main'.'ft_idx' …`. The real `fts5MergePrefixLists` overflow (102 bytes, R=44/K=106) rewrites
+  `aOp[0]`, `aOp[1]` and 22 bytes of `aOp[2]`; the statement is reset and re-run per outer row,
+  so the injected opcode executes. Measured: `OP_Halt` → `VACUUM rc=0`; raw bytes → SIGSEGV
+  (139); **`OP_SqlExec` with P4 = pointer to a SQL string at a known address** calls
+  `sqlite3_exec` on it (`SELECT 1` rc=0, `ATTACH …` rc=14, `PRAGMA writable_schema=ON; CREATE
+  TEMP TABLE …` rc=0). Limits: on iOS only fixed dyld-shared-cache strings have a known address
+  (e.g. `PRAGMA writable_schema=ON;` at file offset `0x1a9b93` of `libsqlite3.dylib` 27.3, VA to
+  derive from the `fts3_tokenizer` leak); no attacker-controlled string at a known address, no
+  arbitrary write or native call yet. Corrupted `Fts5Data` is read-only (no arbitrary free).
+  Details: `agents/vdbe-target/RAPPORT.md`.
+- **`fce5d43893` amplified (new, 23 Dec 2026)**: the ASan `WRITE of size 2056` is the `memcpy`
+  length; the actual overflow in the PoC is 7 bytes (`pIter->poslist`, 4,096-byte buffer). Each
+  leaf whose final varint passes `nChunk` adds up to 8 bytes; in the simulator 20,090 bytes were
+  added → **15,994-byte overflow with `VACUUM rc=0`** (theoretical max 32,696). Overflow bytes are
+  controllable (16-byte chosen `Fts5Data` header in `agents/fts5-filter`), but the effect remains
+  the same varint-read primitive, not a write. SQLite 3.55.0 rejects the DB (`rc=1`).
+- **Device test C ready (not run)**: `agents/test-c/protocole.md` — C1 benign leak DB
+  (`testc_leak.db`, sha256 `37e45fb9…`, writes `hex(fts3_tokenizer('simple'))` into `pwn` in the
+  backup; validated on 3.53.0/3.54.0), C2 R-Tree crash oracle (`testc_crash_rtree.db`, sha256
+  `76b72496…`), inspection script `inspect_testc_backup.py`, hotd0g patch helper.
 
 ### 2.5 Signature and kernel components (static only)
 
@@ -228,7 +251,7 @@ See [`hotd0g-validation.md`](hotd0g-validation.md).
 | # | Track | Next concrete step | Status |
 | --- | --- | --- | --- |
 | 1 | **Kernel / SPTM / PAC / userland (main goal)** | Check reachability of the IOHIDFamily / AppleSEPManager / network candidates and build PoCs; analyse the shared SPTM routine `0xfffffff0270d4138` and its callers; CoreTrust/AMFI 27.3 ↔ 27.4b1 diff | Kernel diff and SPTM tables located (static); no PoC, no exploit |
-| 2 | **CVE-2026-145459 chain** | Turn the Apple-fork primitives (`fce5d43893` 2,056-byte write; `Fts5Data` read via CVE-2026-154740; trigger DML; autoindex UAF) into an arm64e write/flow-control primitive; validate the `fts3_tokenizer` leak on device | SQL execution confirmed on device 23 Dec 2026 (`VERDICT: EXECUTED`, `SELECT 42`); Linux lab: XZone-simulated 31–32 o overflow → chosen `Fts5Data` header → varint read at a known address; 2,056-byte FTS5 write on 3.53.0; trigger DML in `vacuum_db`; R-Tree UAF (DoS only as-is); no arm64e exploit |
+| 2 | **CVE-2026-145459 chain** | Run device Test C1 (`testc_leak.db`) to validate the pointer leak, then C2; turn the VDBE opcode injection (`OP_SqlExec`/opcodes with known-address data) and the amplified FTS5 overflow into an arm64e write/flow-control primitive | SQL execution confirmed on device 23 Dec 2026 (`VERDICT: EXECUTED`, `SELECT 42`); Linux lab: XZone-simulated 31–32 o overflow → chosen `Fts5Data` header → varint read; 15,994 o amplified FTS5 overflow (`rc=0`); **VDBE opcode injection** (102 o into `aOp`, `OP_SqlExec` executes known-address SQL); trigger DML in `vacuum_db`; R-Tree UAF (DoS only as-is); Test C protocol ready (not run); no arm64e exploit |
 | 3 | **hotd0g follow-up** | On-device `Library` `fid=` test (read-only); audit VoiceShortcuts for more tokens | Patched hotd0g runs on device; benign DB written to `Documents` (28 672 o) and Test B succeeded (23 Dec 2026, see track 2); `fid=` on Library refused (`NSPOSIXErrorDomain 1`, Target Path value to confirm); cleanup pending |
 | 4 | **Signature bypass (bonus)** | CoreTrust/AMFI 27.3 analysis; watch 27.4 beta 2 / final | No lead yet |
 | 5 | **Monitoring** | Watch 27.4 beta 2 and public research (TrollStore, hotd0g, SQLite) | Pending |

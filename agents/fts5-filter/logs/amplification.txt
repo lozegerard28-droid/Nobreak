@@ -1,0 +1,5 @@
+== amplification run (gen_amp.py --tiny 2000; XZone sim)
+built /tmp/fts5-filter-final/amp.db pages=2002 appended=20090 overflow=15994
+VACUUM main INTO '/tmp/fts5-filter-final/out_amp.db': rc=0 extended=0 err=(none)
+NBFILT exit pBuf=0x7f4ab3e09328 p=0x7f4ab35e2000 n=20090 nSpace=4096 eState=1\nNBSEGNEXT pSeg=0x7f4ab3e31540 pLeaf=0x7f4ab3e65000 a=0x7f4ab3
+NBFILT1 over appends: 2002

@@ -5,6 +5,16 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased] — 2026-12-23 (nuit+ — injection d'opcodes VDBE, Test C prêt)
+
+### Lab results — 3 sous-agents (`fts5-filter`, `vdbe-target`, `test-c`)
+- **Injection d'opcodes VDBE démontrée au labo (`agents/vdbe-target`)** : avec `SELECT count(*) FROM n CROSS JOIN ft('a*')` (SQL smuggled dans VACUUM), le tampon `out` (nSpace 1024, chunk XZone tiny 17) est suivi du **tableau `aOp` vivant** (req 1000, 18 opcodes) de la requête interne FTS5 `SELECT pgno FROM 'main'.'ft_idx' …` ; le débordement réel de `fts5MergePrefixLists` (102 o) réécrit op0, op1 et 22 o de op2 ; comme le statement est rejoué, l'opcode injecté s'exécute. Résultats mesurés : `OP_Halt` → `VACUUM rc=0` ; octets bruts → SIGSEGV (139) ; **`OP_SqlExec` (P4 = chaîne SQL à adresse connue)** → `sqlite3_exec` exécute bien le SQL (`SELECT 1` rc=0, `ATTACH '…' AS zz` rc=14, `PRAGMA writable_schema=ON; CREATE TEMP TABLE …` rc=0). Limite : sur iOS, seules les chaînes fixes du dyld shared cache sont à adresse connue (ex. `PRAGMA writable_schema=ON;` à l'offset fichier `0x1a9b93` de `libsqlite3.dylib` 27.3, VA à calculer depuis la fuite `fts3_tokenizer`). `Fts5Data` corrompu = lecture seule (pas de free arbitraire) ; pas d'écriture mémoire arbitraire ni d'appel natif générique.
+- **`fce5d43893` (`agents/fts5-filter`)** : le `WRITE of size 2056` ASan est la taille du `memcpy` ; le débordement réel du PoC est de 7 o (`pBuf->n` 2051→4103 pour nSpace 4096, `pIter->poslist`). Amplification : chaque feuille dont le varint dépasse `nChunk` ajoute jusqu'à 8 o ; testé **20 090 o ajoutés → 15 994 o de débordement, `VACUUM rc=0`** dans le simulateur (max théorique 32 696 o). Contenu contrôlé (16 premiers octets = en-tête `Fts5Data` choisi) ; cible `pData` via `CROSS JOIN` (`ty` externe, `pBuf` de `tx` réutilise le bloc libéré avant `pData`) → même lecture de varint via `y.rowid` dans `pwn`. SQLite 3.55.0 rejette (rc=1). Reste une primitive de lecture, pas d'écriture arbitraire.
+- **Test C prêt (`agents/test-c`)** : `testc_leak.db` (28 672 o, sha256 `37e45fb9…`) — VACUUM crée `pwn` avec `hex(fts3_tokenizer('simple'))`, validé 3.53.0/3.54.0 (`VACUUM rc=0`, pas d'ASan) ; `testc_crash_rtree.db` (sha256 `76b72496…`) — oracle de crash R-Tree ; `inspect_testc_backup.py` (sauvegarde claire/chiffrée ou `--db`), `patch_hotd0g_testc.py`, `protocole.md`. Aucun test iPhone effectué.
+- Dossiers : `agents/fts5-filter/`, `agents/vdbe-target/`, `agents/test-c/`. Docs : `CHANGELOG.md`, `COM.md`, `docs/state-of-play.md`, `README.md`, `agents/README.md`, `agents/etat-sous-agents.md`.
+
+---
+
 ## [Unreleased] — 2026-12-23 (nuit — fork Apple 3.53.0, primitives mémoire au labo)
 
 ### Lab results — 13 sous-agents (vagues 1–3, Linux, aucun test iPhone)

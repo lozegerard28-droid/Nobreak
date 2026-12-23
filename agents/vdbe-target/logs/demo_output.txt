@@ -1,0 +1,11 @@
+xz_fake_leaf @ 0x00000000005353a0
+== 1) ctrl: op0=Init(op0 original), op1=Noop, op2=Integer -> baseline rc=0
+VACUUM main INTO '/tmp/vdbe-target/demo/run/out_ctrl.db': rc=0 extended=0 err=(none)
+== 2) halt: op0=OP_Halt -> controlled, rc=0 (no crash)
+VACUUM main INTO '/tmp/vdbe-target/demo/run/out_halt.db': rc=0 extended=0 err=(none)
+== 3) sqlexec: op0=OP_SqlExec(p4=known address 0x00000000005353a0), p4type=P4_STATIC
+   SQL='SELECT 1' -> VACUUM main INTO '/tmp/vdbe-target/demo/run/out_sql1.db': rc=0 extended=0 err=(none)
+   SQL=ATTACH(...) -> VACUUM main INTO '/tmp/vdbe-target/demo/run/out_sql2.db': rc=14 extended=14 err=unable to open database file
+== 4) raw op0 bytes 03 41 41 ... -> SIGSEGV (rc=139 expected): op0 executed
+   raw op0 exit status: 139 (139 expected)
+demo OK

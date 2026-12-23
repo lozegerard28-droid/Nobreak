@@ -1,0 +1,9 @@
+SQLite build : /tmp/apple-353/sqlite3_353
+3.53.0 2026-04-09 11:41:38 4525003a53a7fc63ca75c59b22c79608659ca12f0131f52c18637f829977f20b (64-bit)
+== testc_leak.db
+-rw-r--r-- 1 fb1649b7e087be247c5252312a freebuff 28672 Dec 23 18:12 /workspace/chats/1649b7e087be247c5252312a/Nobreak/agents/test-c/testc_leak.db
+37e45fb98d3677b689d4dc6cc4c332013cf293a6eff99a6218961c057209800d  /workspace/chats/1649b7e087be247c5252312a/Nobreak/agents/test-c/testc_leak.db
+== testc_crash_rtree.db
+-rw-r--r-- 1 fb1649b7e087be247c5252312a freebuff 20480 Dec 23 18:12 /workspace/chats/1649b7e087be247c5252312a/Nobreak/agents/test-c/testc_crash_rtree.db
+76b724966d6e93e7a35df3707cc72a0828657898ffc8d2fb7f0869c77e6b7735  /workspace/chats/1649b7e087be247c5252312a/Nobreak/agents/test-c/testc_crash_rtree.db
+OK

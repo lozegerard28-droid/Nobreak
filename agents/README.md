@@ -57,3 +57,11 @@ Tous les rapports sont dans `agents/<nom>/RAPPORT.md` (labo Linux x86_64 ; aucun
 | [`apple-353/RAPPORT.md`](apple-353/RAPPORT.md) | Fork Apple = SQLite 3.53.0 : bugs de mai–déc. 2026 | `fce5d43893` FTS5 **WRITE 2056 o** après buffer 4096 (ASan, 3.53.0) ; UAF `Index` 184 o ; R-Tree UAF ; autres ; binaire 27.3 : `execSql` 3 octets, pas de `sqlite3VtabRollback` |
 | [`rtree-trigger/RAPPORT.md`](rtree-trigger/RAPPORT.md) | VACUUM + trigger → UAF R-Tree (bug 28) et levier trigger | crash ASan 3.53.0 (`Btree` 72 o libéré, zéro allocation avant l'UAF → DoS) ; trigger = DML arbitraire dans `vacuum_db`, écriture de `vacuum_db.sqlite_schema` |
 | [`xzone-exploit/RAPPORT.md`](xzone-exploit/RAPPORT.md) | CVE-2026-154740 sous XZone simulé | 32 o (bac 2048) / 31 o (bac 4096) contrôlés dans `Fts5Data` du curseur x → **lecture d'un varint à adresse connue** recopié dans `pwn` ; pas d'écriture |
+
+## Sous-agents du 2026-12-23 (vague 2 IA 1, 3 dossiers)
+
+| Dossier | Sujet | Résultat clé |
+| --- | --- | --- |
+| [`fts5-filter/RAPPORT.md`](fts5-filter/RAPPORT.md) | Exploitation de `fce5d43893` (`fts5PoslistFilterCallback`) | débordement réel 7 o dans le PoC ; amplification jusqu'à 15 994 o (`VACUUM rc=0`, simulé) ; en-tête `Fts5Data` contrôlé → lecture varint ; pas d'écriture arbitraire |
+| [`vdbe-target/RAPPORT.md`](vdbe-target/RAPPORT.md) | Lecture FTS5 → contrôle VDBE | **injection d'opcodes VDBE** (102 o dans `aOp` voisin, bac 1024) ; `OP_SqlExec` exécute un SQL à adresse connue ; `Fts5Data` = lecture seule (pas de free arbitraire) |
+| [`test-c/RAPPORT.md`](test-c/RAPPORT.md) | Préparation Test C appareil | `testc_leak.db` (fuite `fts3_tokenizer`), `testc_crash_rtree.db` (oracle crash), inspecteur, protocole ; validé labo 3.53/3.54 seulement |

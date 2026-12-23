@@ -63,3 +63,14 @@ tant que la vague 1 n'est pas importée (ne pas recommencer sans raison).*
 
 **Échecs / limites** : XZone simulé mono-thread ; aucun test iPhone ; aucun exploit arm64e.
 **Suite proposée** : `fts5-filter` (exploiter `fce5d43893`), `vdbe-target` (lecture → écriture / free arbitraire), `dml-triggers`, `sidecars`, `test-c` (protocole appareil : fuite `fts3_tokenizer` bénigne + oracle de crash).
+
+## Vague 5 (2026-12-23, IA 1 — 3 agents, terminés ; dossiers dans `agents/`)
+
+| Agent | Mission | Résultat clé | Rapport |
+| --- | --- | --- | --- |
+| fts5-filter | Exploiter `fce5d43893` | débordement amplifié 15 994 o (simulé) ; en-tête `Fts5Data` contrôlé ; lecture varint seulement | `agents/fts5-filter/RAPPORT.md` ✅ |
+| vdbe-target | Lecture → écriture/VDBE | injection d'opcodes VDBE (102 o dans `aOp`), `OP_SqlExec` exécute un SQL à adresse connue ; pas d'écriture arbitraire | `agents/vdbe-target/RAPPORT.md` ✅ |
+| test-c | Préparer Test C appareil | `testc_leak.db`, `testc_crash_rtree.db`, inspecteur, protocole ; validé labo | `agents/test-c/RAPPORT.md` ✅ |
+
+**Limites** : XZone simulé mono-thread ; aucun test iPhone ; aucun exploit arm64e.
+**Suite proposée** : `vdbe-rop` (chaîner les opcodes vers écriture/appel ou fuite de pointeur tas), puis Test C1/C2 sur appareil avec accord humain.

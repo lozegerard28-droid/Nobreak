@@ -1,0 +1,233 @@
+# Test C — fuite `fts3_tokenizer` (C1) et oracle de crash R-Tree (C2) sur iPhone 13 Pro, iOS 27.3 (24C69)
+
+Date : 2026-12-23. Statut : **protocole prêt, NON exécuté sur l'appareil** (validé au labo Linux
+seulement). Périmètre : `agents/test-c/`. Les docs `lab/tests/…` ne sont pas modifiées.
+
+## 0. Ce que le test prouve — et ce qu'il ne prouve pas
+
+**C1 — fuite bénigne (priorité 1, aucun crash attendu)**
+Pendant la sauvegarde locale, BackupAgent2 (root) compacte `Documents/testc_leak.db` avec
+`VACUUM main INTO`. La ligne falsifiée de `sqlite_schema` exécute
+`CREATE TABLE IF NOT EXISTS pwn AS SELECT hex(fts3_tokenizer('simple')) AS v`.
+La copie compactée rangée dans la sauvegarde contient donc l'adresse de `&simpleTokenizerModule`.
+
+- **Prouve** : `fts3_tokenizer` (1 argument) est actif dans BackupAgent2 sur 27.3 ; le SQL caché
+  peut appeler une fonction SQLite et écrire son résultat dans la base de sortie ; le pointeur
+  fuité donne le slide du `dyld_shared_cache` (constant par boot) :
+  `base libsqlite3 = pointeur − 0x459c46b8` (offset mesuré dans le `libsqlite3.dylib` 27.3).
+- **Ne prouve pas** : exécution de code, écriture arbitraire, ni un lien avec CVE-2026-145459.
+  Le fichier ne contient aucune corruption mémoire.
+
+**C2 — oracle de crash (priorité 2, optionnel, accord explicite du propriétaire)**
+`testc_crash_rtree.db` est le PoC « bug 28 » : un trigger injecté dans `sqlite_schema` exécute un
+`INSERT` dans une table virtuelle R-Tree dont les tables d'ombre manquent ; pendant le `VACUUM`,
+l'erreur déclenche le rollback R-Tree après la fermeture du `Btree` de `vacuum_db` (UAF).
+
+- **Prouve** : le chemin fautif (fork SQLite 3.53.0 d'avril 2026, sans le correctif du 19 déc.
+  2026) est présent et atteignable dans BackupAgent2 sur 27.3, si la sauvegarde échoue ou si
+  BackupAgent2 crashe.
+- **Effet attendu** : la sauvegarde locale en cours échoue ; BackupAgent2 (démon de sauvegarde)
+  peut recevoir un SIGSEGV (duper-cves a observé `EXC_BAD_ACCESS` à `0x28` dans `rtreeRollback`
+  sur iOS 27.0 RC). **Pas de panique noyau, pas de perte de données** : l'iPhone relance le
+  service, la sauvegarde est simplement à refaire.
+- **Ne prouve pas** : l'exploitabilité. L'UAF libère un `Btree` de 72 o et aucune allocation
+  n'a lieu avant la relecture → DoS seulement en l'état (voir `agents/rtree-trigger/RAPPORT.md`).
+
+Rappels : le fork Apple 27.3 garde l'ancien contrôle `execSql` à 3 octets (`CRE`/`INS`) et
+n'appelle pas `sqlite3VtabRollback` dans `sqlite3RunVacuum` (désassemblage, `agents/apple-353/`).
+**Ne pas installer 27.3.1 ni 27.4 bêta** (27.3.1 restreint la compaction à 5 dossiers SMS et
+corrige SQLite).
+
+## 1. Fichiers fournis (`agents/test-c/`)
+
+| Fichier | Taille | sha256 | Rôle |
+| --- | --- | --- | --- |
+| `testc_leak.db` | 28 672 o | `37e45fb98d3677b689d4dc6cc4c332013cf293a6eff99a6218961c057209800d` | Base C1 (bénigne, 7 pages dont 4 libres : ratio 0,571 > 0,30, comme `benign_smuggle.db`) |
+| `testc_crash_rtree.db` | 20 480 o | `76b724966d6e93e7a35df3707cc72a0828657898ffc8d2fb7f0869c77e6b7735` | Base C2 (PoC bug 28, identique à `agents/rtree-trigger/poc/o1.db`) |
+| `inspect_testc_backup.py` | — | — | Lit une sauvegarde locale (claire ou chiffrée) ou un fichier `.db` et décode le pointeur |
+| `patch_hotd0g_testc.py` | — | — | Ré-embarque une base Test C dans une source hotd0g déjà patchée (Test B) |
+| `build_testc_dbs.sh` | — | — | Reconstruit les deux bases (SQLite 3.53.0) |
+| `testc_leak_output_lab_x86_64.db` | 16 384 o | — | Exemple de sortie après VACUUM local (x86_64 ; pointeur non valable sur iOS) |
+| `logs/` | — | — | Traces de validation labo |
+| `RAPPORT.md` | — | — | Rapport du sous-agent |
+
+**Ne jamais lancer `VACUUM` en local sur `testc_leak.db` ni sur `testc_crash_rtree.db`** :
+cela les modifierait ou détruirait le piège. (Le test labo passe par une connexion READONLY et
+écrit la sortie dans un autre fichier.)
+
+## 2. Prérequis
+
+- iPhone 13 Pro sur **iOS 27.3 (24C69)** ; câble USB ; PC Windows avec Apple Devices/iTunes (ou
+  Linux avec `idevicebackup2`), comme pour le Test B.
+- La source hotd0g **déjà patchée Test B** (marqueur `// BEGIN benign-smuggle test` dans
+  `ContentView.swift`), et `xtool-beta` pour reconstruire/réinstaller.
+- Python 3 sur le PC. Pour une sauvegarde **chiffrée**, le venv `iphone-backup-decrypt` du
+  Test B (`pip install iphone-backup-decrypt`).
+- Copier le dossier `agents/test-c/` sur la machine qui fait l'inspection.
+
+## 3. Étape 1 (C1) — construire une variante de hotd0g qui écrit `testc_leak.db`
+
+La méthode du Test B (source hotd0g patchée + bouton Write) embarque `benign_smuggle.db` en
+base64. Pour le Test C, on remplace cette base64 par celle de `testc_leak.db` :
+
+```sh
+python3 agents/test-c/patch_hotd0g_testc.py /chemin/vers/hotd0g --db agents/test-c/testc_leak.db
+```
+
+Le script (stdlib seulement) :
+- exige que `ContentView.swift` soit déjà patché Test B ;
+- sauvegarde `ContentView.swift.pre-testc.bak` (une seule fois) ;
+- remplace le littéral `BENIGN_SMUGGLE_B64` par le base64 de `testc_leak.db` ;
+- remplace `benign_smuggle.db` par `testc_leak.db` dans le code de test (boutons et chemins).
+
+Reconstruire/réinstaller hotd0g avec le même compte gratuit (bundle
+`com.example.hotd0g.<TeamID>`, comme au Test B) :
+
+```sh
+xtool-beta dev run --scheme hotd0g        # ou produire l'IPA puis xtool-beta install …
+```
+
+> Variante manuelle si besoin : dans `ContentView.swift`, remplacer le contenu de
+> `BENIGN_SMUGGLE_B64` par `base64 testc_leak.db` et les occurrences de `benign_smuggle.db`
+> par `testc_leak.db` dans la section/fonctions de test.
+
+Avant de continuer : si l'ancien `benign_smuggle.db` du Test B est encore dans `Documents`, le
+supprimer (bouton Delete de l'ancien build) ou l'ignorer : le script d'inspection filtre sur
+`testc_leak.db`.
+
+## 4. Étape 2 — écrire la base sur l'iPhone
+
+1. Ouvrir hotd0g ; section **Test SQLite (VACUUM smuggling)** ; appuyer
+   **Write testc_leak.db to Documents**.
+2. Vérifier le journal (**Log**) :
+
+```text
+test db: write ok=true errno=0 bytes=28672
+test db: path=/private/var/mobile/Containers/Data/Application/<UUID>/Documents/testc_leak.db
+test db: exists=true size=28672 writable=true
+```
+
+3. **Ne pas appuyer sur Delete** avant la sauvegarde.
+
+## 5. Étape 3 (C1) — sauvegarde locale chiffrée et inspection
+
+1. Faire une **sauvegarde locale chiffrée** (Apple Devices/iTunes ou `idevicebackup2`), comme au
+   Test B. La durée peut être longue (la première sauvegarde copie tout l'iPhone).
+   Le chiffrement ne gêne pas la compaction : BackupAgent2 ouvre et compacte le fichier avant
+   le chiffrement de la sauvegarde.
+2. Inspecter la sauvegarde avec le script dédié (même principe que `inspect_backup.py`) :
+
+```sh
+# Windows (venv du Test B) :
+%USERPROFILE%\.venv-backup\Scripts\python.exe agents\test-c\inspect_testc_backup.py "<dossier-backup>"
+# Linux :
+~/.venv-backup/bin/python agents/test-c/inspect_testc_backup.py "<dossier-backup>"
+```
+
+Le mot de passe de sauvegarde est demandé masqué (ou via la variable `NB_BACKUP_PASSWORD`,
+comme pour `inspect_backup.py`). Le dossier est celui qui contient `Manifest.db`.
+
+**Sortie attendue (exemple ; les adresses varient) :**
+
+```text
+Manifest rows matching 'testc_leak.db': 1
+========================================================================
+domain       : AppDomain-com.example.hotd0g.<TeamID>
+relativePath : Documents/testc_leak.db
+flags        : 1   fileID: …   metadata_blob=… B
+sha256       : …
+size         : 16384 bytes
+schema       :
+    table victim   rootpage=2    CREATE TABLE victim(x)
+    table junk     rootpage=3    CREATE TABLE junk(x)
+    table pwn      rootpage=4    CREATE TABLE pwn(v)
+    view  pwn      rootpage=0    CREATE VIEW pwn AS SELECT 1 AS z
+SELECT v FROM pwn -> ['<16 hex>', 1]
+leak hex     : <16 hex>  (little-endian 8 bytes)
+address      : 0x<adresse>
+libsqlite3   : base = 0x… (addr - 0x459c46b8), slide = 0x…
+shared cache : dsc base = 0x… (addr - 0x641546b8)
+VERDICT: LEAK OK - VACUUM ran; fts3_tokenizer('simple') leaked an arm64e pointer; …
+========================================================================
+OVERALL: TEST C1 LEAK CONFIRMED - the compacted copy contains the fts3_tokenizer('simple') pointer.
+```
+
+- **Critère de succès C1** : la table `pwn` existe dans la copie compactée (rootpage 4) et
+  `SELECT v FROM pwn` contient une valeur hexadécimale de 16 caractères non nulle ; le script
+  rend `VERDICT: LEAK OK` et `OVERALL: TEST C1 LEAK CONFIRMED` (code de sortie 0).
+- Sur iPhone, `base libsqlite3` doit être alignée sur 16 Kio (`slide` multiple de `0x4000`).
+  Si le script dit `LEAK SEEN but NOT arm64e-like`, noter la valeur hex brute et ne pas
+  conclure : cela peut venir d'un offset différent dans le binaire ou d'un cache privé.
+- Le second élément de `SELECT v FROM pwn` (valeur `1`) vient de la vue `pwn` d'origine,
+  copiée par VACUUM ; c'est normal (comme `[42, 1]` au Test B).
+- **Autre option d'inspection** (sans le script dédié) :
+  `lab/tests/inspect_backup.py "<dossier-backup>" --name testc_leak.db` affiche le schéma et
+  `SELECT v FROM pwn -> [...]` ; son verdict est `OTHER` car il cherche `42`.
+- **À noter et renvoyer** : la ligne `SELECT v FROM pwn`, `leak hex`, `base` et `slide`.
+  Les adresses ne sont pas des secrets (mais inutile de les diffuser publiquement avec l'UDID).
+- **Nettoyage C1** : appuyer **Delete testc_leak.db** dans hotd0g ; supprimer la sauvegarde du
+  PC (elle contient des données personnelles). Pour la preuve, conserver seulement les lignes
+  ci-dessus.
+
+## 6. Étape 4 (C2, optionnel) — oracle de crash R-Tree
+
+**À ne faire qu'après C1, avec l'accord explicite du propriétaire.** C2 fait échouer la
+sauvegarde en cours et peut crasher BackupAgent2 (démon root de sauvegarde). Aucun risque noyau
+connu, aucune écriture hors de la sauvegarde temporaire ; mais la sauvegarde en cours est à
+refaire. Ne pas lancer pendant une sauvegarde importante.
+
+1. Reconstruire hotd0g avec la base de crash :
+
+```sh
+python3 agents/test-c/patch_hotd0g_testc.py /chemin/vers/hotd0g --db agents/test-c/testc_crash_rtree.db
+# (réinstaller avec xtool-beta comme à l'étape 1)
+```
+
+2. Ouvrir hotd0g, appuyer **Write testc_crash_rtree.db to Documents** ; log attendu :
+   `test db: write ok=true errno=0 bytes=20480`, `…/Documents/testc_crash_rtree.db`.
+3. Lancer une sauvegarde locale (claire ou chiffrée).
+4. **Observations** :
+   - **Oracle positif** : la sauvegarde **échoue** (Apple Devices/iTunes affiche une erreur de
+     sauvegarde ; `idevicebackup2` s'arrête en erreur) ou BackupAgent2 est relancé
+     automatiquement. Sur l'appareil, l'attendu (d'après duper-cves, iOS 27.0 RC) est un
+     `SIGSEGV` de BackupAgent2 à `0x28` dans
+     `rtreeRollback → sqlite3_finalize → sqlite3VdbeFreeCursorNN`, cohérent avec l'UAF
+     `sqlite3BtreeEnter` observé sous ASan avec SQLite 3.53.0 (notre build Linux non-ASan rend
+     seulement `rc=1` et un fichier de sortie vide).
+   - **Oracle négatif** : la sauvegarde aboutit normalement et la base compactée est présente
+     (chemin non atteint → vérifier la version/le build).
+   - **Ambigu** : la sauvegarde échoue sans crash visible, ou la base est absente de la
+     sauvegarde sans autre indice. Regarder les rapports de diagnostic Apple
+     (`Réglages > Confidentialité et sécurité > Analyse et améliorations > Données d'analyse`,
+     chercher `BackupAgent2`/`backupd`) ou `idevicecrashreport` si disponible. Noter ce qui est
+     observé sans conclure.
+5. **Nettoyage C2** : supprimer `testc_crash_rtree.db` (bouton Delete si l'app répond, sinon
+   réinstaller hotd0g avec la base C1 ou l'app d'origine) ; supprimer la sauvegarde échouée.
+
+## 7. Précautions
+
+- **Ne pas installer iOS 27.3.1 ni 27.4 bêta** : la 27.3.1 restreint la compaction (5 dossiers
+  SMS) et corrige SQLite ; on perdrait la cible.
+- **Ne pas publier** l'UDID, le nom d'utilisateur Windows, le chemin de sauvegarde personnel,
+  ni le mot de passe de sauvegarde. Les adresses/slide ne sont pas des secrets.
+- Ne pas restaurer la sauvegarde de test sur l'iPhone.
+- C1 est bénin (même niveau que le Test B). C2 est un déni de service de la sauvegarde, pas un
+  exploit ni une élévation de privilèges.
+- Ne pas lancer `VACUUM` localement sur les deux bases fournies.
+
+## 8. Validation labo déjà faite (Linux x86_64, SQLite 3.53.0 / 3.54.0)
+
+| Test | SQLite 3.53.0 (fork Apple) | SQLite 3.54.0 | ASan 3.53.0 |
+| --- | --- | --- | --- |
+| `testc_leak.db` : `-readonly` + `VACUUM main INTO` | rc=0, sortie 16 384 o, table `pwn` avec hex 16 car. (ex. `60EC63F2C1610000`) | rc=0, même structure | rc=0, aucune erreur mémoire |
+| `testc_crash_rtree.db` : `-readonly` + `VACUUM main INTO` | rc=1, `no such table: main.r_rowid`, sortie 0 o (pas de crash glibc) | rc=1, même erreur ; `SELECT` du schéma → `malformed database schema (tr)` | `heap-use-after-free` dans `sqlite3BtreeEnter` (rc=1) |
+
+Logs : `agents/test-c/logs/`. Détail : `agents/test-c/RAPPORT.md`.
+
+## 9. Résultats à renvoyer (remplir après le test)
+
+- Date/heure, version iOS (doit être 27.3 / 24C69), build hotd0g.
+- C1 : log Write (`bytes=28672`), sortie d'`inspect_testc_backup.py` (ou `SELECT v FROM pwn`),
+  `leak hex`, `base libsqlite3`, `slide`, code de sortie. Nettoyage fait ?
+- C2 (si fait) : erreur de sauvegarde observée / redémarrage BackupAgent2 / entrée de crash
+  éventuelle ; nettoyage fait ?
