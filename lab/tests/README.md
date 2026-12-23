@@ -5,9 +5,11 @@ Date : 22/12/2026. Périmètre : `lab/tests/` uniquement.
 Ces fichiers préparent deux essais **sûrs** à faire par l'utilisateur sur son
 iPhone 13 Pro (iOS 27.3, 24C69). État au 23/12/2026 : **Test B réussi** — IPA patchée
 sur l'iPhone, DB écrite dans `Documents`, sauvegarde locale chiffrée faite sur
-Windows, inspection : `VERDICT: EXECUTED`, `OVERALL: SUCCESS`. Reste le
-nettoyage (bouton Delete, sauvegarde du PC). `fid=` est refusé
-(`NSPOSIXErrorDomain 1`) ; la valeur du champ Target Path est à confirmer.
+Windows, inspection : `VERDICT: EXECUTED`, `OVERALL: SUCCESS`. Nettoyage fait
+(bouton Delete pressé) ; la sauvegarde du PC peut être supprimée quand on veut
+(preuve archivée : hachages + schéma dans le dépôt). `fid=` est refusé
+(`NSPOSIXErrorDomain 1`) ; champ Target Path confirmé = `/private/var/mobile/media`
+(défaut) — la voie `fid=` vers Library reste à relancer explicitement.
 
 ## 1. Test principal — backupd exécute-t-il le SQL caché dans une DB SQLite ?
 
@@ -47,9 +49,10 @@ nettoyage (bouton Delete, sauvegarde du PC). `fid=` est refusé
 Champ **Target Path** = `/private/var/mobile/Library`, bouton
 **Reach via fid= (Library inode)**, puis `SMS` et `SMS/Attachments` si ça passe.
 À tester avec l'app hotd0g déjà installée (pas besoin du patch).
-**État au 23/12/2026** : `[fid=] ok=false`, `NSPOSIXErrorDomain 1` — le journal
-n'affiche pas le champ Target Path ; confirmer sa valeur (Library ou Media par
-défaut) avant de conclure.
+**État au 23/12/2026** : `[fid=] ok=false`, `NSPOSIXErrorDomain 1` — champ
+Target Path confirmé par l'humain = `/private/var/mobile/media` (défaut) :
+ce run porte sur **Media**. **Relancer avec `/private/var/mobile/Library`
+saisi** (étapes 3–4 de `test-hotdog-library.md`) pour conclure sur Library.
 
 ## Fichiers
 

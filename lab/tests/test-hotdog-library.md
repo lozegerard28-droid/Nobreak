@@ -28,13 +28,12 @@ fichier n'est nécessaire ; on utilise l'app hotd0g déjà installée.
   `fid=<inode>` du fournisseur LocalStorage ne renvoie aucun jeton
   (`NSPOSIXErrorDomain 1`, EPERM). L'inode a bien été trouvé (sinon le journal
   afficherait `the sweep never named this path…`).
-- **Le journal n'affiche pas le champ Target Path** : ces deux lignes ne disent pas
-  si le champ contenait `/private/var/mobile/Library` ou la valeur par défaut
-  `/private/var/mobile/Media`. À confirmer :
-  - champ = `/private/var/mobile/Library` → Library est refusé par cette voie,
-    comme Media ;
-  - champ = `/private/var/mobile/Media` → refaire l'essai avec
-    `/private/var/mobile/Library` (étapes 3–4 ci-dessous).
+- **Champ Target Path confirmé par l'humain (23/12/2026)** :
+  `/private/var/mobile/media` (valeur par défaut, Media). Le refus EPERM de ce
+  run porte donc sur **Media**, pas sur Library — cohérent avec les refus
+  `fid=` précédents sur Media. **Conséquence : la voie `fid=` vers Library
+  reste NON TESTÉE** — relancer avec `/private/var/mobile/Library` saisi
+  explicitement (étapes 3–4 du mode opératoire ci-dessous) pour trancher.
 
 ## Ce que fait le bouton `fid=`
 
