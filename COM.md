@@ -1144,3 +1144,16 @@ Le champ affiché lors du run `fid=` du 23/12 était **`/private/var/mobile/medi
 **Certitude** : ÉLEVÉE pour le désassemblage 27.3 et le pivot labo (logs et sortie recopiés) ; MOYENNE pour la transposition iOS (high32 du tas non mesuré, cible dsc non trouvée) ; NULLE pour un exploit arm64e.
 
 ---
+
+
+- **23/12/2026 ~21h4x — IA 3 : PREUVE `test db@target:` (1ʳᵉ écriture hors conteneur)** —
+  sur le PC de l'humain (xtool-beta, `~/hotd0g` : séquence v1→v2 = `git checkout --` des
+  3 fichiers + `hotd0g-write-db.patch` -p1 → grep `db@target` OK) → rebuild + install
+  (2ᵉ tentative après erreur 3-app free, slot libéré) → run sur 13 Pro 27.3 :
+  `test db@target: write ok=true errno=0 bytes=28672` /
+  `path=/private/var/mobile/Media/benign_smuggle.db` / `exists=true size=28672 writable=true`
+  puis `removed` (bouton Delete pressé). **Le bouton cible écrit VRAIMENT dans Media
+  système.** Journal aussi : `[photos]` RW 24 entrées, sweep Media 26 763 inodes
+  (73 136 carte), `fid=` refusé (Target Path=Media, contrôle négatif cohérent).
+  **Suite Test M** : ré-écrire (Write seul, PAS Delete) → sauvegarde chiffrée Windows →
+  `inspect_backup.py` attend une rangée **MediaDomain** (au lieu d'AppDomain) → puis Delete.
