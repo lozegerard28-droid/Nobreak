@@ -37,11 +37,20 @@ sandbox ; il n'utilise donc pas la faille hotd0g).
 
 3. **`poc/hotd0g/ContentView.swift`** — ajoute :
    - une section `Section("Test SQLite (VACUUM smuggling)")` avant `Section("Log")`
-     avec deux boutons : `Write benign_smuggle.db to Documents` et
-     `Delete benign_smuggle.db` ;
+     avec **quatre** boutons : `Write benign_smuggle.db to Documents` et
+     `Delete benign_smuggle.db` (conteneur propre de l'app), plus
+     `Write test DB to Target Path` et `Delete test DB at Target Path`
+     (chemin pris dans le champ **Target Path** — ex.
+     `/private/var/mobile/Media/Downloads` après Reach `photos`, ou
+     `/private/var/mobile/Library` après Reach `fid=`) ;
    - `writeBenignSmuggleDB()` / `deleteBenignSmuggleDB()` (même style que
      `reachPhotos()`/`showIdentity()` : `asDict(hd_write(...))`, journal dans
      `console.append(...)`) ;
+   - `targetSmugglePath()` / `writeSmuggleDBToTargetPath()` /
+     `deleteSmuggleDBAtTargetPath()` — même DB, chemin = champ Target Path +
+     `/benign_smuggle.db` (préfixe journal `test db@target:`) ; exécute le
+     Reach correspondant AVANT (jeton consommé) ; écriture réelle hors
+     conteneur = test avec accord humain (accord global donné le 23/12) ;
    - en fin de fichier la constante `private let BENIGN_SMUGGLE_B64 = """..."""`.
 
    Le journal affiché après écriture :

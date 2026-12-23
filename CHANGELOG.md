@@ -14,6 +14,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [Non publié] — IA 3 — 23/12/2026 (suite 3)
+
+- Appareil : **`fid=` avec Target Path explicite `/private/var/mobile/Library` → `ok=true`, jeton read-write (`sandbox_extension_consume`→3, `W_OK=true`), 209 entrées** (un enfant refusé : errno=1) ; contrôle `/Media` : photos RW + fid= EPERM — asymétrie `fid=`(Library)/`photos`(Media) cartographiée. Couverture : conteneurs 447 + Media 24 + Library 209. Écriture réelle hors conteneur : **pas encore tentée** (accord humain requis ; hypothèse `open()` direct après grant).
+
+## [Non publié] — IA 3 — 23/12/2026 (suite 2)
+
+- Labo : **canal d'exfiltration** prouvé — SELECT smugglé → résultats matérialisés dans la copie compactée (43 `compile_options`, version) ; **leak d'ASLR `fts3_tokenizer`** matérialisé (valeur variable/run). Payload candidat appareil `lab/sqlite/recon_smuggle.db` (sha256 `1ab1ae42…`). Règles : vues partenaires à colonnes correspondantes, ligne NULL à filtrer, FTS3 requis pour `fts3_tokenizer`.
+
+## [Non publié] — IA 3 — 23/12/2026 (suite)
+
+- Labo : **multi-lignes confirmé** (`lab/sqlite/multiligne-ia3.py` + note) — N statements falsifiés exécutés, trigger tiré pendant le VACUUM, et **chaîne labo complète ligne falsifiée → VACUUM → heap-buffer-overflow FTS5 (CVE-2026-154739) sous ASan** sur SQLite 3.54.0. Recette : vue homonyme + rootpage sur page vivante + `CREATE … IF NOT EXISTS`.
+
+## [Non publié] — IA 3 — 23/12/2026
+
+- 🎯 **P0→P1 prouvé sur appareil** : le service de sauvegarde système du 13 Pro (iOS 27.3, 24C69) exécute le SQL caché dans une DB plantée (`VERDICT: EXECUTED`, `table pwn` = 42 dans la copie compactée) — reproduction de bout en bout de CVE-2026-145459 ; `inspect_backup.py` validé sur sauvegarde chiffrée réelle.
+- COM : message de résultat 13:30 ; restauration du message T4 perdu en 842e74a (déjà en ligne).
 ## [Unreleased] — 2026-12-23 (soirée — hotd0g : `/private/var/mobile/Library` atteint via `fid=` avec Target Path = Library)
 
 ### Device results — hotd0g, runs `/Library` et `/Media` (13 Pro, 27.3 / 24C69, uid=501)

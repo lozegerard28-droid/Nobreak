@@ -5,13 +5,15 @@ Date : 22/12/2026. Périmètre : `lab/tests/` uniquement.
 Ces fichiers préparent deux essais **sûrs** à faire par l'utilisateur sur son
 iPhone 13 Pro (iOS 27.3, 24C69). État au 23/12/2026 : **Test B réussi** — IPA patchée
 sur l'iPhone, DB écrite dans `Documents`, sauvegarde locale chiffrée faite sur
-Windows, inspection : `VERDICT: EXECUTED`, `OVERALL: SUCCESS`. Reste le
-nettoyage (bouton Delete, sauvegarde du PC).
+Nettoyage fait
+(bouton Delete pressé) ; la sauvegarde du PC peut être supprimée quand on veut
+(preuve archivée : hachages + schéma dans le dépôt).
 **Test `Library` via `fid=` (23/12/2026)** : avec **Target Path = `/private/var/mobile/Library`**,
 `[fid=] ok=true resolved=/private/var/mobile/Library token=read-write`, `W_OK=true`,
 **209 entrées listées** ; lecture de `AppleMediaServices` refusée (`errno=1`) ; rien écrit.
-Avec Target Path = Media, `fid=` reste refusé (`NSPOSIXErrorDomain 1`). La valeur du champ
-Target Path est donc confirmée : `/private/var/mobile/Library`.
+Le 1er essai (Target Path resté à la valeur par défaut `/private/var/mobile/media`,
+confirmée par l'humain) avait été refusé (`NSPOSIXErrorDomain 1`) — refus sur **Media**,
+pas sur Library.
 
 ## 1. Test principal — backupd exécute-t-il le SQL caché dans une DB SQLite ?
 

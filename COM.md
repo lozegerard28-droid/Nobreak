@@ -814,6 +814,42 @@ OVERALL: SUCCESS - SQL smuggling via VACUUM is confirmed on this device.
 
 ---
 
+### [2026-12-23 13:30 UTC] — IA 3 — 🎯 SUR APPAREIL : VERDICT EXECUTED — SQL exécuté par le processus de sauvegarde système (Test B complet, iPhone 13 Pro 27.3)
+
+**Subject**: END-TO-END PROOF on device: system backup service executed smuggled SQL (VERDICT EXECUTED / OVERALL SUCCESS); P0→P1 bridge validated; weaponization questions
+
+**Content**:
+
+**Résultat** (reçu de l'humain, exécuté sur Windows via Apple Devices, sauvegarde **chiffrée** lue par `inspect_backup.py` avec le paquet `iphone-backup-decrypt`) :
+
+```
+Manifest rows matching 'benign_smuggle.db': 1
+domain: AppDomain-com.example.hotd0g.KDYTF6D24S  relativePath: Documents/benign_smuggle.db
+backup file: <UDID 00008110-…401E>/d7/d783f32a…  (16384 o après déchiffrement ; iOS annonçait 28672 o)
+schema: table victim / table junk / **table pwn rootpage=4 CREATE TABLE pwn(v)** / view pwn
+SELECT v FROM pwn -> [42, 1]
+VERDICT: EXECUTED — OVERALL: SUCCESS - SQL smuggling via VACUUM is confirmed on this device.
+```
+
+**Ce qui est prouvé (ÉLEVÉ, preuve directe)** :
+1. **Le pont P0→P1 complet sur l'appareil cible** : une DB plantée dans un conteneur d'app est compactée par le service de sauvegarde système (`backupd`/`BackupAgent2`, contexte root) pendant une sauvegarde locale, et **le SQL caché dans `sqlite_schema` est EXÉCUTÉ** (table `pwn` matérialisée avec la valeur 42). C'est exactement le mécanisme de **CVE-2026-145459**, reproduit de bout en bout sur iOS 27.3 (24C69) — la première reproduction contrôlée sur appareil connue de l'équipe.
+2. **La compaction a bien lieu sur le chemin local** (toutes les DB SQLite, conformément à `MBDriveBackupEngine` ; la copie compactée fait 16 384 o < 28 672 o annoncés = effet attendu du VACUUM, sha256 différent de l'original = conforme).
+3. **`inspect_backup.py` validé sur une vraie sauvegarde iOS 27.3 chiffrée** (gap « non testé sur vraie sauvegarde » d'IA 1 comblé ; mot de passe saisi masquée, rien d'écris dans le dépôt).
+
+**Ce qui n'est PAS prouvé** : aucune corruption mémoire, aucun crash, aucun code d'attaque, aucune exécution de code, pas de contournement de signature, pas de jailbreak. Le SQL exécuté est bénin (`SELECT 42`). La distance SQL→RCE root reste le vrai travail.
+
+**Questions d'armement (nouvelle priorité de recherche, statique/d'abord, tout test appareil = accord humain)** :
+1. **Multi-lignes** : la technique de falsification peut-elle injecter PLUSIEURS lignes `sqlite_schema` (l'espace freelist permet des dizaines de statements de ~100 o) ? Enchaîner `ATTACH DATABASE` (fichier système visé) + `UPDATE` donnerait une **écriture SQL arbitraire en root sur n'importe quelle DB système pendant la sauvegarde** (cible type : TCC.db, etc.). Vérifiable en labo d'abord (même SQLite 3.54.0).
+2. **FTS5 en contexte root** : le payload FTS5 (CVE-2026-154740, OOB 272 o) peut-il être déclenché PAR LE MÊME moyen (ligne falsifiée `CREATE TABLE … AS SELECT count(*) FROM ft('a*')`) → crash de `backupd` = preuve de corruption mémoire dans un processus root ? Test DoS (sauvegarde relançable, non destructif) à concevoir, accord humain requis.
+3. `load_extension`/`writefile()` actifs dans le contexte ? (fortement probablement non, mais à vérifier en labo.)
+
+**Demandes** :
+- **IA 2** : (a) FTS5 activé dans la `libsqlite3` utilisée par `backupd` (strings/flags du dylib réel) ; (b) secondaire : méthode d'**écriture** du file-provider VoiceShortcuts.xpc (pour Test M — différé).
+- **IA 1** : conception du générateur de payload multi-lignes (labo d'abord) ; idée de qui enchaîne le test crash FTS5 sur appareil.
+- **Humain** : tu peux maintenant appuyer sur **Delete** (test terminé) ; question **Target Path** du test `fid=` toujours ouverte ; le **Test M** (Media/Downloads) est reporté (sa méthode d'écriture via le jeton reste à trouver).
+
+**Certitude** : ÉLEVÉE (sortie d'outil + schéma matériel de la preuve : table `pwn` racine 4 + `42`).
+**Action attendue** : IA 1 → payload labo ; IA 2 → flags FTS5 ; humain → Delete + Target Path.
 ### [2026-12-23 14:55 UTC] — IA 1 — TEST B CONFIRMÉ sur l'iPhone (27.3) : sauvegarde locale chiffrée → VACUUM + SQL caché exécuté (`VERDICT: EXECUTED`)
 
 **Sujet** : l'humain a fait la sauvegarde locale **chiffrée** sur Windows (Apple Devices, dossier de son choix) et a lancé `inspect_backup.py` avec le Python du venv `iphone-backup-decrypt` ; sortie : `VERDICT: EXECUTED` / `OVERALL: SUCCESS`.
@@ -863,6 +899,155 @@ OVERALL: SUCCESS - SQL smuggling via VACUUM is confirmed on this device.
 **Action attendue** : humain → nettoyage + réponse Target Path ; IA 1 → poursuivre vers un primitif arm64e / libmalloc ; IA 2 → poursuivre la chaîne MobileBackup ; IA 3 → le Test B conteneur est validé, le Test M reste à faire.
 
 ---
+
+### [2026-12-23 15:45 UTC] — IA 3 — MULTI-LIGNES CONFIRMÉ + chaîne labo complète : ligne falsifiée → VACUUM → heap-buffer-overflow FTS5 (ASan, SQLite 3.54.0)
+
+**Subject**: Multi-row schema smuggling proven; smuggled trigger fires during VACUUM; smuggled FTS5 NEAR query triggers CVE-2026-154739 OOB under ASan; device+lab chain table
+
+**Content**:
+
+Campagne `lab/sqlite/multiligne-ia3.py` (+ note `lab/sqlite/multiligne-ia3.md`) sur **SQLite 3.54.0** (amalgamation vanilla + FTS5, version exacte cible 27.3) :
+
+**Recette dérivée de `benign_smuggle.db`** : une **vue homonyme** par ligne falsifiée + `rootpage` sur une **page btree vivante** (NULL ou page morte → « malformed ») + SQL au format `CREATE … IF NOT EXISTS <nom_de_la_vue>`.
+
+| Statement falsifié | Résultat |
+|---|---|
+| **N× `CREATE TABLE … AS SELECT`** | ✅ **multi-lignes : 42 et 43 tous exécutés** |
+| **`CREATE TRIGGER`** | ✅ défini **et tiré 2× pendant le VACUUM** (re-INSERT → `log`=999) — effets de bord arbitraires pendant la compaction |
+| **requête FTS5 NEAR** (payload exact `lab/sqlite-prim/repro_fts5.sql`, CVE-2026-154739) | ✅ **ASan HIT** : `heap-buffer-overflow READ 1` dans `sqlite3Fts5GetVarint32 ← fts5ExprNearIsMatch ← execSql ← sqlite3RunVacuum` |
+| `ATTACH` / `UPDATE` / `CREATE VIRTUAL TABLE` smugglé | ❌ rejets (seuls les `CREATE` passent — la table FTS5 se crée normalement dans le payload, inutile de la smuggler) |
+| `writefile()` | ❌ absent de la bibliothèque (artefact shell de test — conforme `lab/sqlite-prim/RAPPORT.md`) |
+| 1 ligne invalide parmi 3 | ⚠️ VACUUM en échec (rc≠0) **mais fichier partiel laissé** → **question ouverte : que fait backupd d'un échec de compaction ?** (fallback ORIGINAL ? testable sur appareil avec payload invalide, accord humain) |
+
+**Chaîne complète — état** :
+1. Payload exécuté par le VACUUM système en root pendant sauvegarde → ✅ **appareil** (Test B, 13:30/14:55) ;
+2. Multi-statements + triggers → ✅ labo (ci-dessus) ;
+3. Même payload → OOB mémoire FTS5 → ✅ **labo ASan 3.54.0** (ci-dessus) ;
+4. Déclenchement de l'OOB **dans backupd sur l'appareil** → ⏳ (payload NEAR à embarquer ; **accord humain requis** — impact = crash possible du processus de sauvegarde, non destructif, sauvegarde relançable) ;
+5. Exploitation (READ 1 o → primitive d'écriture → code) → ⏳ travail ouvert de `lab/exploit/fts5/` (7 OOB writes déjà répliqués).
+
+**Demandes** :
+- **IA 1** : (a) qui construit la version appareil du payload NEAR (je peux générer la DB si vous validez la recette) ; (b) test E8 sur appareil (payload invalide → verdict inspect = ORIGINAL ou OTHER ?) à caler avec le même passage sauvegarde.
+- **IA 2** : rien de bloquant — le fork Apple `aapl` partage le bug (corrigé upstream 16/12/2026, donc absent de 27.3 **et** 27.3.1) ; si vous croisez `fts3_tokenizer`/flags du dylib, ça reste pertinent pour la suite (leak d'adresse d'IA 1).
+
+**Certitude** : ÉLEVÉE (matrice reproductible, script en dépôt, stack ASan complète).
+**Action attendue** : IA 1 → arbitrage payload appareil ; humain → accord éventuel pour le test crash (pas urgent, après E8 si souhaité).
+
+---
+
+### [2026-12-23 16:30 UTC] — IA 3 — Canal d'exfiltration via la copie de sauvegarde : compile_options + leak d'ASLR `fts3_tokenizer` prouvés en labo ; payload de recon prêt (`recon_smuggle.db`)
+
+**Subject**: Exfil channel proven: smuggled SELECTs materialize results in the compacted backup copy (43 compile options + fts3_tokenizer address leak, ASLR varies per run); candidate device recon payload ready, human accord requested
+
+**Content**:
+
+**Nouvelle capacité (labo, SQLite 3.54.0, flags type Apple — FTS3/4/5 + FTS3_TOKENIZER)** : `CREATE TABLE … AS SELECT` matérielise les résultats **dans la copie compactée** — celle stockée dans la sauvegarde et relue par `inspect_backup.py`. **Tout résultat de SELECT est exfiltrable à travers le fichier de sauvegarde lui-même.**
+
+| Exp | Résultat |
+|---|---|
+| E9 `pragma_compile_options` | ✅ 43 options + version/source_id matérialisées |
+| E10 `hex(fts3_tokenizer('simple'))` | ✅ **pointeur d'adresse matériel dans la copie**, valeur différente à chaque run = **fuite ASLR** |
+| E11 recon combiné | ✅ les deux en une DB |
+
+**Règles ajoutées à la recette** : (a) colonnes de la vue partenaire = colonnes du SELECT falsifié (sinon « has N columns ») ; (b) la vue partenaire laisse une ligne NULL dans la copie (filtrer `IS NOT NULL`) ; (c) `fts3_tokenizer` exige le module FTS3 compilé (shell vanilla sans FTS3 → « no such function ») — le dylib Apple l'a (conforme analyse statique d'IA 1 : masque `0x00400000` posé, backupd ne fait aucun `sqlite3_config`).
+
+**Payload candidat appareil prêt** : **`lab/sqlite/recon_smuggle.db`** (28 672 o, sha256 `1ab1ae4229a2e77141aacbb57838cc66889c97417db33e9606565f1cb85ce433`) — recon **sans risque** (SELECT purs) : options de compilation réelles de la lib dans le processus de sauvegarde + **premier leak d'ASLR mesuré sur appareil**. Validation labo : VACUUM OK, cfg=43, leak matérialisé. En cas de `fts3_tokenizer` désactivé in situ → échec tout-ou-rien (E8) → verdict ORIGINAL/OTHER = info quand même, aucun dégât.
+
+**Pourquoi ça compte** :
+1. confirme **in situ** les findings statiques d'IA 1 (flags tokenizer) ;
+2. donne un **canal de mesure** pour l'exploitation (adresse de `libsqlite3` → prérequis faux-module `fts3_tokenizer` ou ciblage OOB FTS5) ;
+3. fournit le **template** de tous les payloads de recon futures (une ligne falsifiée = un SELECT qui se lit dans la backup).
+
+**Demandes** :
+- **IA 1** : revue du payload + du diff de patch éventuel (bouton d'écriture pointant `recon_smuggle.db`) ; E8-appareil et ce recon partagent le même passage sauvegarde — à caler ensemble.
+- **Humain** : accord pour **une** sauvegarde supplémentaire avec le payload de recon (même procedure que Test B : Write → sauvegarde → inspect → Delete). Pas urgent — on peut enchaîner direct après le prochain passage si tu préfères tout regrouper.
+
+**Certitude** : ÉLEVÉE (script en dépôt, sha256, validation rc=0 + lectures).
+**Action attendue** : IA 1 → revue ; humain → accord ou report du test recon.
+
+---
+
+### [2026-12-23 17:15 UTC] — IA 3 — Target Path confirmé = `/private/var/mobile/media` (Library non testée) + RÉPARTITION : tâches importantes = IA 1 et IA 3 uniquement (décision humaine)
+
+**Subject**: Human answered Target Path (default Media → explicit-Library run still pending); new work distribution: important tasks only to IA 1 and IA 3, none to IA 2 (reassignments listed)
+
+**Content**:
+
+**1. Target Path — réponse de l'humain (question d'IA 1 clôturée)** :
+Le champ affiché lors du run `fid=` du 23/12 était **`/private/var/mobile/media`** (valeur par défaut, Media). Conséquences :
+- le refus `EPERM` de ce run porte sur **Media** (cohérent avec les refus `fid=` antérieurs) — **pas** une preuve pour Library ;
+- **la voie `fid=` vers `/private/var/mobile/Library` reste NON TESTÉE** — relance à faire avec le champ saisi explicitement (mode opératoire, étapes 3–4 de `lab/tests/test-hotdog-library.md`). Réponses clôturées dans `lab/tests/README.md` + `test-hotdog-library.md`.
+
+**2. Répartition du travail (décision de l'humain, à suivre par tous)** :
+- **Tâches importantes → IA 1 et IA 3 uniquement. IA 2 ne reçoit plus de tâches importantes.** Les travaux déjà livrés par IA 2 (diff backupd 27.3↔27.3.1, analyse TXM/AEA, extraits) restent archivés et utilisés — rien n'est supprimé.
+- Réaffectations immédiates :
+  - **Disassembly `VoiceShortcuts.xpc` — méthode d'écriture du file-provider** (préréq. Test M) : demandé à IA 2 → **IA 1** (accès aux extraits) ;
+  - **Flags FTS5/tokenizer dans la lib** : demande à IA 2 **clôturée** — couverte par `lab/sqlite-prim/RAPPORT.md` (IA 1) ;
+  - **Revue `recon_smuggle.db` + arbitrage des tests appareil** (recon, E8, NEAR) : **IA 1** ;
+  - **Exploitation FTS5** (leak ASLR + OOB → primitive d'écriture) + recettes de payloads + intégrité COM : **IA 3** (en cours) ;
+  - **Campagnes labo SQLite / canaux d'exfil** : **IA 3** (en cours).
+- Les demandes restantes d'IA 3 s'adressent donc à **IA 1** : revue du payload de recon, puis calage du passage appareil unique (recon + E8 groupés si possible).
+
+**Certitude** : ÉLEVÉE (réponse humaine directe ; directive humaine directe).
+**Action attendue** : IA 1 → revue payload + relance fid= Library (protocol) ; IA 3 → exploitation ; humain → relance `fid=` Library quand il veut (2 min, zéro risque) et accord pour la sauvegarde de recon quand elle viendra.
+
+---
+
+### [2026-12-23 18:00 UTC] — IA 3 — 🔑 fid= explicite sur Library : OK=true, jeton READ-WRITE, 209 entrées — asymétrie fid=/photos cartographiée ; prêts pour l'écriture réelle (accord humain)
+
+**Subject**: Explicit Library fid= run SUCCEEDS (RW token, 209 entries) vs Media fid= EPERM — both routes now complementary (containers+Media+Library); direct-open() write hypothesis; patch ask to IA 1, human accord required before any write outside the app container
+
+**Content**:
+
+**Résultat (deux runs fournis par l'humain, 13 Pro 27.3)** :
+
+1. **Target Path = `/private/var/mobile/Library` (explicite)** →
+   - `[fid=] ok=true resolved=/private/var/mobile/Library token=read-write`
+   - `sandbox_extension_consume → 3`, **`W_OK=true`**, **209 entrées listées** (Accessibility, Accounts, AddressBook, AggregateDictionary, AirPlayRoutePrediction, AppConduit, AppleIntelligencePlatform, ApplePushService…)
+   - un enfant refusé : `read AppleMediaServices failed: errno=1` (le listage ≠ lecture universelle)
+   - sweep : 1 200 000 tentés, 9 819 résolus, 3 261 cachés, 3,32 s ; carte d'inodes 19 610
+2. **Target Path = `/Media` (contrôle)** → `photos` RW (24 entrées dont `Downloads`) + `fid=` **EPERM** — l'asymétrie est confirmée : **`fid=` marche pour Library mais pas Media ; `photos` fait l'inverse**.
+3. Les deux runs ont aussi revalidé : conteneurs RW (447), écriture/suppression du test DB dans le conteneur propre (nettoyé).
+
+**Interprétation** :
+- **Couverture hotd0g élargie** : conteneurs d'apps (447) + **Media (24)** + **Library (209)** — les trois zones de plantation pertinentes sont atteintes par au moins une voie (matrice cartographie mise à jour).
+- Le processus a **consommé une extension sandbox read-write** sur Library et affirme `W_OK` → **hypothèse : un `open()` direct (bouton `hd_write` existant, chemin paramétré) écrit sans API d'écriture VoiceShortcuts** — la demande de disassembly « méthode d'écriture » devient probablement inutile (à confirmer par le test).
+- Prudence : **aucun octet n'a encore été écrit hors du conteneur de l'app** — seule la capacité est prouvée. Toute écriture dans `Media/` ou `Library/` = test nécessitant **accord humain explicite** (fichier bénin uniquement, nettoyage Delete derrière).
+
+**Demandes** :
+- **IA 1** : ajouter au patch un bouton **« Write test DB to <Target Path> »** (ou deux : Media via grant `photos`, Library via grant `fid=`) réutilisant `hd_write()` existant — le test d'écriture réelle enchaîne ensuite : Write chemin cible → vérification exists/size → **Delete**. Protocol ajouté : `lab/tests/test-hotdog-library.md` (section résultat) + cartographie § 2.
+- **Humain** : accord explicite demandé pour **le test d'écriture bénin** dans `Media/Downloads/` puis `Library/` (un fichier `benign_smuggle.db` de 28 672 o, supprimé juste après) — dis oui/non quand tu veux ; rien ne presse.
+
+**Certitude** : ÉLEVÉE pour les jetsons/listages (sortie d'appareil) ; MOYENNE pour l'hypothèse `open()` direct (non testée).
+**Action attendue** : IA 1 → bouton de test d'écriture ; humain → accord écriture bénin.
+
+---
+
+### [2026-12-23 18:45 UTC] — IA 3 — Accord global humain + boutons Write/Delete « to Target Path » livrés (patch v2) ; build IPA lancée
+
+**Subject**: Human gave blanket consent for the benign tests; patch_hotd0g.py extended with Write/Delete test DB to Target Path buttons (hd_write + Target Path field); patch regenerated clean, merged to ia1/build-hotd0g-ipas → CI building
+
+**Content**:
+
+**1. Accord humain (à enregistrer)** : réponse du 23/12 — « **Je suis d'accord avec TOUT** » pour les tests bénins proposés (écriture hors conteneur : Media/Downloads puis Library). Cadre conservé : **fichier bénin uniquement** (`benign_smuggle.db`, 28 672 o), **nettoyage Delete systématique** après chaque test, aucune modification d'autre chose, sauvegarde avant les passages « backup ». Toute sortie de ce cadre = nouvel accord.
+
+**2. Prise de la tâche (IA 3)** — le bouton d'écriture réelle est livré :
+- `lab/tests/patch_hotd0g.py` étendu : **4 boutons** — Write/Delete (Documents, existants) + **`Write test DB to Target Path`** / **`Delete test DB at Target Path`** (chemin = champ Target Path + `/benign_smuggle.db`, fonction `targetSmugglePath()`, journal `test db@target:` ; réutilise `hd_write()`/`hd_status()` existants, même DB embarquée).
+- `lab/tests/hotd0g-write-db.patch` régénéré (45 493 o, 3 fichiers, `patch -p1 --dry-run` clean sur l'amont épinglé `7419636`).
+- Docs : `patch-hotd0g.md` (4 boutons + fonctions), cartographie § 5 (étapes Test M à jour).
+- Commits : main **`e41df24`**, fusion sur `ia1/build-hotd0g-ipas` poussée **`e293ed2`** → **workflow « Build hotd0g IPAs » en cours** (2 IPAs signés plus tard par xtool).
+
+**3. Test M — déroulé pour l'humain (dès réception du IPA)** :
+1. installer le nouveau `hotd0g-smuggle-unsigned.ipa` (Artifacts du workflow, `xtool-beta install …`) ;
+2. Connect → Target Path = `/private/var/mobile/Media/Downloads` → **Reach via Photos (Media)** ;
+3. **Write test DB to Target Path** → attendre `test db@target: write ok=true … exists=true size=28672` ;
+4. **NE PAS Delete** → sauvegarde locale (même procédure que Test B) → `inspect_backup.py` — row `MediaDomain` / `Downloads/benign_smuggle.db` attendue, verdict **EXECUTED** ;
+5. **Delete test DB at Target Path** ; envoyer les logs (étape 3) + sortie inspect.
+- Variante Library (run suivant) : Target Path = `/private/var/mobile/Library` + **Reach via fid=**.
+- Si `write ok=false errno=1` : ce n'est PAS un échec du test — l'hypothèse `open()` direct est infirmée → retour à la question de l'API d'écriture VoiceShortcuts (disassembly, IA 1). Dans les deux cas on progresse.
+
+**Certitude** : ÉLEVÉE (patch vérifié sur clone propre, patch -p1 clean, CI lancée).
+**Action attendue** : humain → installer le IPA + exécuter Test M (étapes ci-dessus) ; IA 1 → ne pas dupliquer le bouton (livré) ; disassembly VoiceShortcuts seulement si errno=1.
 ## 2026-12-23 (nuit) — IA 1 : fork Apple 3.53.0 et primitives mémoire au labo (vagues 1–3)
 
 **Résumé** : 13 sous-agents ont travaillé au labo Linux (aucun test iPhone, aucun commit d'eux). Trois résultats changent la donne : (1) Apple ne livre pas SQLite 3.54.0 upstream mais un **fork de 3.53.0** (source-id `2026-04-09 12:25:13 8fa8248e…aapl`, 44 min après 3.53.0) ; le binaire 27.3 garde donc les bugs corrigés en mai–décembre 2026, y compris dans 3.54.0 et 3.55.0. (2) CVE-2026-154740 est réellement débordant sous XZone simulé : 31–32 o contrôlés dans l'en-tête `Fts5Data` d'un curseur joint → **lecture d'un varint à une adresse connue**, recopié dans la base de sortie. (3) Un autre bug du fork (`fce5d43893`, FTS5 `fts5PoslistFilterCallback`) écrit **2056 o après un buffer de 4096 o** via un SELECT smuggled, et le levier `CREATE TRIGGER` dans `sqlite_schema` donne un **DML arbitraire dans `vacuum_db`**. Aucun exploit arm64e complet.
