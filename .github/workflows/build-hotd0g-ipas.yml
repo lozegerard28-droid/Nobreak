@@ -134,16 +134,18 @@ jobs:
           swift --version
 
       - name: Install xtool + Darwin SDK
+        # get.xtool.dev est injoignable (TLS) → AppImage officiel via GitHub releases.
+        # `xtool setup` interactif contourné (`|| true`) — si le build exige une
+        # session, l'étape suivante le dira explicitement.
         run: |
-          curl -L https://get.xtool.dev | sh
-          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
-          echo "/usr/local/bin" >> "$GITHUB_PATH"
+          curl -fL "https://github.com/xtool-org/xtool/releases/latest/download/xtool-$(uname -m).AppImage" -o /tmp/xtool
+          chmod +x /tmp/xtool
+          sudo mv /tmp/xtool /usr/local/bin/xtool
           hash -r
-          XT=$(command -v xtool || command -v xtool-beta || true)
-          echo "xtool binary: $XT"
-          test -n "$XT"
-          yes | "$XT" setup || true
-          yes | "$XT" sdk
+          xtool --version || xtool --help | head -3
+          yes | xtool setup || true
+          yes | xtool sdk || true
+          swift sdk list || true
 
       - name: Build unsigned IPA (xtool xcodebuild)
         working-directory: ${{ runner.temp }}/hotd0g-upstream/poc
