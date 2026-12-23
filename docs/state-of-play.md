@@ -181,6 +181,34 @@ See [`hotd0g-validation.md`](hotd0g-validation.md).
   (`testc_leak.db`, sha256 `37e45fb9…`, writes `hex(fts3_tokenizer('simple'))` into `pwn` in the
   backup; validated on 3.53.0/3.54.0), C2 R-Tree crash oracle (`testc_crash_rtree.db`, sha256
   `76b72496…`), inspection script `inspect_testc_backup.py`, hotd0g patch helper.
+- **VDBE opcodes → 4-byte relative write and lab flow control (new, 23 Dec 2026)**: from the
+  opcode injection, `OP_SetCookie` (`P1=2`) writes an arbitrary 32-bit value (big-endian)
+  at `aData_page1 + 36 + 4*P2` with no bounds check, and the write persists in the compacted
+  output DB. Page 1 is a slot of an 87,360-byte pcache1 buffer (20 × 4,368 bytes: 4,096 data +
+  56 `PgHdr1` + 80 `PgHdr` + 136 `MemPage`, large XZone slab). `P2` reaches other pages in the
+  buffer and every `MemPage` field (`aData`, `aCellIdx`, `aDataOfst`, `pDbPage`, `xCellSize`,
+  `xParseCell`). Two `OP_SetCookie` operations (`P2=1081`, `1082`) rewrite the 8-byte
+  `MemPage.xParseCell`: on the x86_64 lab build (no PAC) the first call jumps to the chosen
+  address `0x123456789abc`. **On arm64e the PAC signature of `xParseCell` is not yet checked**
+  (rejection expected if signed). Partial corruption of the data pointers gives a SIGSEGV at
+  the corrupted address + offset. Related: `OP_OpenRead/OpenWrite` out-of-bounds `P1` writes a
+  `VdbeCursor*` at `aOp+0x360+8*P1` (no heap-pointer leak channel to `pwn` found);
+  `OP_Variable P1=-14` reads a forged `Mem` at `aOp+48` (arbitrary 64-bit integer returned to
+  FTS5); `OP_SqlExec` with the 46 fixed SQL strings of the 27.3 dsc gives no escalation.
+  Limits: 2 full opcodes + 22 bytes, no absolute-address write, no arm64e exploit.
+  Details: `agents/vdbe-rop/RAPPORT.md`.
+- **CVE-2026-119374 via VACUUM + trigger (new, 23 Dec 2026)**: `fts5DoSecureDelete` (fixed
+  11 Aug 2026, in 3.54.0) is reproduced through the READONLY `VACUUM` + injected trigger path on
+  SQLite 3.53.0 (`agents/dml-triggers/poc/trig1.db`, sha256 `eb4935f5…`): a fake `type='index'`
+  row with `sql='CREATE VIRTUAL TABLE v USING fts5(...)'` instantiates the FTS5 vtab in
+  `vacuum_db`; the trigger fills its shadow tables, enables `secure-delete`, deletes rowid 1 and
+  flushes. ASan: `heap-buffer-overflow` (`WRITE of size 1`, `fts5PutVarint64`); non-ASan glibc:
+  `malloc(): corrupted top size` (rc=134); 3.54.0/3.55.0 reject. Real overwrite: 194 bytes past
+  the 626-byte logical allocation (`nPg` 590 → 804, last write at base+819) — on iOS request
+  626 → XZone bin 640 (tiny 16 KiB, 25 blocks); content is the forged footer's varints (partly
+  controlled). Other DML-only bugs (R-Tree Issue 7, B-tree DML) are not reachable: R-Tree shadow
+  tables resolve in `main`; `vacuum_db` is rebuilt clean and `main` is READONLY.
+  Details: `agents/dml-triggers/RAPPORT.md`.
 
 ### 2.5 Signature and kernel components (static only)
 
@@ -251,7 +279,7 @@ See [`hotd0g-validation.md`](hotd0g-validation.md).
 | # | Track | Next concrete step | Status |
 | --- | --- | --- | --- |
 | 1 | **Kernel / SPTM / PAC / userland (main goal)** | Check reachability of the IOHIDFamily / AppleSEPManager / network candidates and build PoCs; analyse the shared SPTM routine `0xfffffff0270d4138` and its callers; CoreTrust/AMFI 27.3 ↔ 27.4b1 diff | Kernel diff and SPTM tables located (static); no PoC, no exploit |
-| 2 | **CVE-2026-145459 chain** | Run device Test C1 (`testc_leak.db`) to validate the pointer leak, then C2; turn the VDBE opcode injection (`OP_SqlExec`/opcodes with known-address data) and the amplified FTS5 overflow into an arm64e write/flow-control primitive | SQL execution confirmed on device 23 Dec 2026 (`VERDICT: EXECUTED`, `SELECT 42`); Linux lab: XZone-simulated 31–32 o overflow → chosen `Fts5Data` header → varint read; 15,994 o amplified FTS5 overflow (`rc=0`); **VDBE opcode injection** (102 o into `aOp`, `OP_SqlExec` executes known-address SQL); trigger DML in `vacuum_db`; R-Tree UAF (DoS only as-is); Test C protocol ready (not run); no arm64e exploit |
+| 2 | **CVE-2026-145459 chain** | Run device Test C1 (`testc_leak.db`) to validate the pointer leak, then C2; check the arm64e build of `xParseCell` for PAC auth; turn the 4-byte relative write (`OP_SetCookie`, pcache1/MemPage) and the CVE-2026-119374 overflow (194 o, bin 640) into an arm64e write/flow-control primitive | SQL execution confirmed on device 23 Dec 2026 (`VERDICT: EXECUTED`, `SELECT 42`); Linux lab: 31–32 o overflow → chosen `Fts5Data` header → varint read; 15,994 o amplified FTS5 overflow; **VDBE opcode injection** + **`OP_SetCookie` 4-byte relative write** + lab RIP control via `MemPage.xParseCell` (x86_64, no PAC); CVE-2026-119374 194-byte overflow via trigger; R-Tree UAF (DoS only); Test C protocol ready (not run); no arm64e exploit |
 | 3 | **hotd0g follow-up** | On-device `Library` `fid=` test (read-only); audit VoiceShortcuts for more tokens | Patched hotd0g runs on device; benign DB written to `Documents` (28 672 o) and Test B succeeded (23 Dec 2026, see track 2); `fid=` on Library refused (`NSPOSIXErrorDomain 1`, Target Path value to confirm); cleanup pending |
 | 4 | **Signature bypass (bonus)** | CoreTrust/AMFI 27.3 analysis; watch 27.4 beta 2 / final | No lead yet |
 | 5 | **Monitoring** | Watch 27.4 beta 2 and public research (TrollStore, hotd0g, SQLite) | Pending |

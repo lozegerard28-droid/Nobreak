@@ -65,3 +65,10 @@ Tous les rapports sont dans `agents/<nom>/RAPPORT.md` (labo Linux x86_64 ; aucun
 | [`fts5-filter/RAPPORT.md`](fts5-filter/RAPPORT.md) | Exploitation de `fce5d43893` (`fts5PoslistFilterCallback`) | débordement réel 7 o dans le PoC ; amplification jusqu'à 15 994 o (`VACUUM rc=0`, simulé) ; en-tête `Fts5Data` contrôlé → lecture varint ; pas d'écriture arbitraire |
 | [`vdbe-target/RAPPORT.md`](vdbe-target/RAPPORT.md) | Lecture FTS5 → contrôle VDBE | **injection d'opcodes VDBE** (102 o dans `aOp` voisin, bac 1024) ; `OP_SqlExec` exécute un SQL à adresse connue ; `Fts5Data` = lecture seule (pas de free arbitraire) |
 | [`test-c/RAPPORT.md`](test-c/RAPPORT.md) | Préparation Test C appareil | `testc_leak.db` (fuite `fts3_tokenizer`), `testc_crash_rtree.db` (oracle crash), inspecteur, protocole ; validé labo 3.53/3.54 seulement |
+
+## Sous-agents du 2026-12-23 (vague 3 IA 1, 2 dossiers)
+
+| Dossier | Sujet | Résultat clé |
+| --- | --- | --- |
+| [`vdbe-rop/RAPPORT.md`](vdbe-rop/RAPPORT.md) | Portée de l'injection d'opcodes VDBE | `OP_SetCookie` = écriture 4 o à offset relatif dans le tampon pcache1/page 1 (persiste) ; `MemPage.xParseCell` écrasé → RIP contrôlé au labo x86_64 sans PAC ; `OP_OpenRead` OOB, `OP_Variable` forgé, chaînes dsc sans escalade |
+| [`dml-triggers/RAPPORT.md`](dml-triggers/RAPPORT.md) | Bugs 3.53.0 exigeant du DML via trigger | CVE-2026-119374 (`fts5DoSecureDelete`) reproduit par VACUUM + trigger (194 o réels, bac 640) ; R-Tree/B-tree DML non atteignables |

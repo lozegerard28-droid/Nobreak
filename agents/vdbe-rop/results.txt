@@ -1,0 +1,12 @@
+PASS ctrl: VACUUM rc=0 (injected op0/op1/op2 execute, fall back to original op3)
+PASS SetCookie P1=2: writes 0x11223344 at page1+36 and 0x55667788 at page1+52, VACUUM rc=0
+PASS SetCookie P1=2 P2=16 (page1+100): VACUUM aborts (malformed)
+PASS SetCookie into MemPage pPage1->nCell/maskPage -> SIGSEGV (rc=139)
+PASS OP_Variable P1=-14: forged Mem (flags=0x2044) loaded in r4, ResultRow returns it, rc=0
+PASS OP_SqlExec('SELECT 1'): VACUUM rc=0
+PASS OP_SqlExec('PRAGMA writable_schema=ON;'): VACUUM aborts (ROLLBACK)
+PASS OP_SqlExec('ROLLBACK'): VACUUM aborts (ROLLBACK)
+PASS OP_SqlExec('PRAGMA integrity_check'): VACUUM rc=0
+PASS OP_SqlExec('ATTACH x AS %Q'): SQL error as expected (format string not substituted)
+PASS OP_OpenRead P1=4 (OOB apCsr[4] = aVar[0].z): aVar[0].z becomes a VdbeCursor*
+DEMO OK

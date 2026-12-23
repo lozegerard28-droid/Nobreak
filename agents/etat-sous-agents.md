@@ -74,3 +74,13 @@ tant que la vague 1 n'est pas importée (ne pas recommencer sans raison).*
 
 **Limites** : XZone simulé mono-thread ; aucun test iPhone ; aucun exploit arm64e.
 **Suite proposée** : `vdbe-rop` (chaîner les opcodes vers écriture/appel ou fuite de pointeur tas), puis Test C1/C2 sur appareil avec accord humain.
+
+## Vague 6 (2026-12-23, IA 1 — 2 agents, terminés ; dossiers dans `agents/`)
+
+| Agent | Mission | Résultat clé | Rapport |
+| --- | --- | --- | --- |
+| vdbe-rop | Exploiter l'injection d'opcodes VDBE | `OP_SetCookie` = écriture 4 o relative (pcache1/page 1) ; RIP contrôlé via `MemPage.xParseCell` au labo x86_64 ; pas de PAC vérifié | `agents/vdbe-rop/RAPPORT.md` ✅ |
+| dml-triggers | Bugs DML via trigger | CVE-2026-119374 reproduit (194 o hors alloc, bac 640) ; autres non atteignables | `agents/dml-triggers/RAPPORT.md` ✅ |
+
+**Échecs / limites** : x86_64 sans PAC pour le RIP ; XZone simulé ; aucun test iPhone ; aucun exploit arm64e.
+**Suite proposée** : vérifier l'auth PAC de `xParseCell` dans le binaire 27.3 ; cibler les pointeurs de données du tampon pcache1 ; exploiter CVE-2026-119374 ; Test C1/C2 sur appareil.
