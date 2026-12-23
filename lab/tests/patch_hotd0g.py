@@ -42,6 +42,8 @@ SECTION = '''
                 Section("Test SQLite (VACUUM smuggling)") {
                     Button("Write benign_smuggle.db to Documents") { writeBenignSmuggleDB() }
                     Button("Delete benign_smuggle.db") { deleteBenignSmuggleDB() }
+                    Button("Write test DB to Target Path") { writeSmuggleDBToTargetPath() }
+                    Button("Delete test DB at Target Path") { deleteSmuggleDBAtTargetPath() }
                 }
                 // END benign-smuggle test
 '''
@@ -71,6 +73,42 @@ FUNCS = '''    // BEGIN benign-smuggle test
             console.append("test db: removed \\(p)")
         } catch {
             console.append("test db: remove failed: \\(error.localizedDescription)")
+        }
+    }
+
+    // Write/delete the same benign DB at the Target Path field (Media, Library, ...).
+    // Run the matching Reach first (photos for Media, fid= for Library) so the
+    // consumed sandbox extension covers the path. Benign DB only, nothing else.
+    func targetSmugglePath() -> String? {
+        var base = path.trimmingCharacters(in: .whitespacesAndNewlines)
+        while base.hasSuffix("/") { base.removeLast() }
+        guard !base.isEmpty else {
+            console.append("test db@target: Target Path is empty")
+            return nil
+        }
+        return base + "/benign_smuggle.db"
+    }
+
+    func writeSmuggleDBToTargetPath() {
+        guard let p = targetSmugglePath() else { return }
+        guard let data = Data(base64Encoded: BENIGN_SMUGGLE_B64, options: .ignoreUnknownCharacters) else {
+            console.append("test db@target: bad embedded base64")
+            return
+        }
+        let r = asDict(hd_write(p, data))
+        console.append("test db@target: write ok=\\(r.bool(\"ok\")) errno=\\(r[\"errnoValue\"] ?? \"?\") bytes=\\(r[\"size\"] ?? \"?\")")
+        console.append("test db@target: path=\\(p)")
+        let st = asDict(hd_status(p))
+        console.append("test db@target: exists=\\(st.bool(\"exists\")) size=\\(st[\"size\"] ?? \"?\") writable=\\(st.bool(\"writable\"))")
+    }
+
+    func deleteSmuggleDBAtTargetPath() {
+        guard let p = targetSmugglePath() else { return }
+        do {
+            try FileManager.default.removeItem(atPath: p)
+            console.append("test db@target: removed \\(p)")
+        } catch {
+            console.append("test db@target: remove failed: \\(error.localizedDescription)")
         }
     }
     // END benign-smuggle test

@@ -39,7 +39,7 @@ No Mac is available. Work is done on Linux (xtool-beta 2.0.0-beta.5, free second
 
 ---
 
-## State at a glance (2026-12-22)
+## State at a glance (2026-12-23)
 
 | Area | State |
 | --- | --- |
@@ -47,7 +47,7 @@ No Mac is available. Work is done on Linux (xtool-beta 2.0.0-beta.5, free second
 | **N-day hunt** | Kernel, SPTM and TXM are byte-identical between 27.3 and 27.3.1. The first kernel diff against 27.4 beta 1 (24D5036h, 15 Dec 2026) is done: 108 functions changed logically and 210 added. Top candidates: bounds checks in IOHIDFamily, an OOL size check in AppleSEPManager, length checks in network code. Static only: no PoC, reachability unknown (`agents/kernel-274-diff/RAPPORT.md`). |
 | **Entry point (userland access)** | hotd0g was observed on the 13 Pro under 27.3: read/write to `/private/var/mobile/Containers/Data/Application` (447 entries listed) and `Media` (24 entries), read-only access to `Library/Mobile Documents` (75 entries) after a bookmark. uid 501, no root, `Library` not reached, `fid=` refused on `Media`. This is container access, not a full sandbox escape or a jailbreak. |
 | **Signature bypass / TrollStore-like (bonus)** | No bypass known on 27.3. The two-signer CoreTrust bug (CVE-2023-41991) is fixed; the `TrollStore27` fork was examined and ruled out; iOS 26+ requires `CS_EXECSEG_MAIN_BINARY` on privileged executables. |
-| **CVE-2026-145459 (MobileBackup SQLite)** | Fixed in 27.3.1 by restricting five backup folders; `libsqlite3.dylib` (SQLite 3.54.0) is identical in 27.3 and 27.3.1. SQL smuggling through `VACUUM INTO` on a fresh READONLY connection is proven. Stronger primitives were found and reproduced under AddressSanitizer: CVE-2026-154740 (FTS5, `memcpy` of 272 bytes out of a 16 KiB buffer via a smuggled `SELECT`, still present in SQLite 3.55.0) and six other bugs fixed in 3.55.0. No arm64e exploit and no on-device test yet. |
+| **CVE-2026-145459 (MobileBackup SQLite)** | Fixed in 27.3.1 by restricting five backup folders; `libsqlite3.dylib` (SQLite 3.54.0) is identical in 27.3 and 27.3.1. SQL smuggling through `VACUUM INTO` on a fresh READONLY connection is proven. **On-device confirmation (23 Dec 2026):** during an encrypted local backup on the 13 Pro (27.3), the backup agent compacted the benign test DB planted by hotd0g and ran the hidden SQL (`VERDICT: EXECUTED`, only `SELECT 42`). Stronger primitives were found and reproduced under AddressSanitizer: CVE-2026-154740 (FTS5, `memcpy` of 272 bytes out of a 16 KiB buffer via a smuggled `SELECT`, still present in SQLite 3.55.0) and six other bugs fixed in 3.55.0. No arm64e exploit yet; code execution is not shown. |
 | **SPTM / TXM / CoreTrust / AMFI** | SPTM dispatch tables located: `REMAP_REGION_RNX` is slot 51 (not 40), handler `0xfffffff0270b29ec`, new in 27.3, same logic in 27.4b1; it requires a bootstrap bit and validated regions, no flaw shown. TXM has QA-automation/PCC strings with no reachability shown; CoreTrust and AMFI change in 27.4b1 (meaning not yet established). No vulnerability is demonstrated. |
 
 Details: [`docs/state-of-play.md`](docs/state-of-play.md) and the research notes in [`research/notes/`](research/notes/).
@@ -119,7 +119,7 @@ make -C src/probe AMAL=/tmp/nobreak/sqlite-amalgamation-3540000
 
 Analysis scripts from the initial transfer read firmware files from a data directory. Point `NOBREAK_DATA_DIR` (or `NOBREAK_ROOT`) to a folder that contains `sptm.bin`, `txm.bin`, `kernelcache.macho`, `kernelcache_27.3.1.macho`, `kernelcache_27.4b1.macho`; extraction instructions are in [`lab/13pro/README.md`](lab/13pro/README.md).
 
-On-device test protocols (hotd0g `Library` access, benign SQL smuggling through a local backup) are in [`lab/tests/README.md`](lab/tests/README.md). **None has been run on the iPhone yet.** Read the risks in each file before running anything.
+On-device test protocols (hotd0g `Library` access, benign SQL smuggling through a local backup) are in [`lab/tests/README.md`](lab/tests/README.md). **The benign SQL-smuggling test (Test B) ran on the iPhone on 23 Dec 2026 and succeeded** (`VERDICT: EXECUTED`, encrypted local backup; see `lab/tests/test-smuggle-27.3.md` § 7.1). The `Library` `fid=` test returned `Operation not permitted` (Target Path value to confirm). Read the risks in each file before running anything.
 
 ---
 
@@ -129,9 +129,9 @@ On-device test protocols (hotd0g `Library` access, benign SQL smuggling through 
 | --- | --- | --- |
 | **Kernel and SPTM/TXM on 27.3** | Kernel read/write, PAC and SPTM bypass on A15, root, persistence — the main jailbreak | Core of the project; see `docs/state-of-play.md` |
 | **N-day hunt (27.4 beta 1)** | Kernel diff 27.3 → 27.4b1 done (108 functions changed, 210 new). Next: check reachability of the IOHIDFamily / AppleSEPManager / network candidates and build PoCs | Static candidates only (`agents/kernel-274-diff/RAPPORT.md`) |
-| **Entry point** | Extend hotd0g access (try `Library`, check other XPC services); it is a stepping stone, not the goal | On-device tests pending |
+| **Entry point** | Extend hotd0g access (try `Library`, check other XPC services); it is a stepping stone, not the goal | hotd0g runs on device; benign DB written and Test B succeeded (23 Dec 2026); `Library` `fid=` refused |
 | **Signature bypass (bonus track)** | CoreTrust/AMFI 27.3, trust caches, install assertions | No bypass known; CoreTrust/AMFI diff 27.3 → 27.4b1 pending |
-| **MobileBackup SQLite (CVE-2026-145459)** | Turn the proven SQL smuggling + CVE-2026-154740 (272-byte overflow) into an arm64e heap primitive, then check what root in `backupd` can give | 7 out-of-bounds writes reproduced on Linux; no arm64e exploit |
+| **MobileBackup SQLite (CVE-2026-145459)** | Turn the proven SQL smuggling + CVE-2026-154740 (272-byte overflow) into an arm64e heap primitive, then check what root in `backupd` can give | On-device benign VACUUM SQL execution confirmed 23 Dec 2026 (encrypted local backup, iOS 27.3); 7 out-of-bounds writes reproduced on Linux; no arm64e exploit |
 
 ---
 

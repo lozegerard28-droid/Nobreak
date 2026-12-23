@@ -35,7 +35,27 @@ déclencheur ?**
 | `/private/var/mobile/Containers/Data/Application/<UUID>` | read-write (`W_OK=true`) | **oui (capacité prouvée, rien écrit pendant le test)** | 447 conteneurs |
 | `/private/var/mobile/Media` | read-write | **oui** | 24 (dont `DCIM`, `Downloads`, `Books`, `CloudAssets`, `Deferred`, `AirFair`…) |
 | `/private/var/mobile/Library/Mobile Documents` | read (bookmark) | **non** (writable=0) | 75 |
-| `Library/SMS/…`, `fid=`, chemins système | — | **non** (EPERM / hidden) | — |
+| `/private/var/mobile/Library` **via `fid=` (Target Path explicite, 23/12)** | read-write (consume → 3) | **capacité prouvée (`W_OK=true`), rien écrit** | 209 (dont Accessibility, Accounts, AddressBook, ApplePushService…) |
+| `fid=` sur Media (Target Path défaut) | — | **non** (EPERM) | — |
+| `Library/SMS/…` (reste) | — | **non prouvé** (hidden ; un enfant `AppleMediaServices` : errno=1) | — |
+
+**Test B exécuté le 23/12 (✅ EXECUTED)** : la ligne « conteneur d'app » du tableau est
+désormais **prouvée sur appareil** — pendant la sauvegarde locale chiffrée, le service de
+sauvegarde système a compacté `Documents/benign_smuggle.db` et **exécuté le SQL caché**
+(`table pwn` = 42 dans la copie compactée). Voir `lab/tests/test-smuggle-27.3.md` § 7.1 et
+`COM.md` (13:30 / 14:55). Le **Test M** (écriture vers `Media/Downloads` via le jeton
+sandbox) reste à faire : sa méthode d'écriture (l'API write du file-provider
+VoiceShortcuts) est en cours d'identification (demande IA 2).
+
+**Asymétrie `fid=` / `photos` (constat 23/12)** : la voie `fid=` (Target Path explicite)
+atteint **Library en lecture-écriture** mais échoue sur Media (EPERM) ; la voie `photos`
+fait l'inverse (Media RW, refuse tout chemin hors Media/Containers). Conséquence : les
+deux voies **complètent** la couverture — conteneurs (447) + Media (24) + Library (209).
+L'écriture réelle hors conteneur n'a pas encore été tentée (capacité seule) ; comme le
+processus a consommé l'extension sandbox (`sandbox_extension_consume → 3`) et affirme
+`W_OK`, l'hypothèse est qu'un `open()` direct fonctionne — **test à faire par IA 1
+(bouton existant `hd_write` + chemin paramétré), accord humain requis avant tout octet
+écrit hors du conteneur de l'app**.
 
 ## 3. Matrice d'intersection (analyse)
 
@@ -74,6 +94,16 @@ exclut déjà `SF_DATALESS`).
 | Sauvegarde via profil/MDM ou XPC direct | — | ❌ hors portée (pas de root) |
 
 ## 5. Protocole proposé (état : PRÉPARATOIRE — accord humain requis)
+**Mise à jour 23/12 (bouton disponible)** : le patch `lab/tests/patch_hotd0g.py`
+expose `Write test DB to Target Path` / `Delete test DB at Target Path`
+(champ Target Path). Étapes Test M : Target Path = `/private/var/mobile/Media/Downloads`
+→ **Reach via Photos (Media)** → **Write test DB to Target Path** (log
+`test db@target: write ok=true … exists=true size=28672`) → **ne pas Delete** →
+sauvegarde locale → `inspect_backup.py` (row `MediaDomain` / `Downloads/benign_smuggle.db`
+attendue, verdict EXECUTED) → **Delete test DB at Target Path**. Variante Library :
+Target Path = `/private/var/mobile/Library` + Reach `fid=`. Accord humain global
+reçu le 23/12 (fichier bénin seul, nettoyage systématique).
+
 
 Le protocole d'IA 1 (`lab/tests/`) couvre la voie **conteneur d'app**
 (bénin, verdict `EXECUTED`). Je propose en complément, **après** son test :

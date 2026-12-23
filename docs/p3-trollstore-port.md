@@ -146,7 +146,7 @@ réel de re-signature), doc xcross.
 
 | Composant | Comportement | Verdict |
 |---|---|---|
-| `ldid` (Procursus) — chemin adhoc de TrollStore | CD **version 0x20400** ; `if (filetype == MH_EXECUTE) execs \|= kSecCodeExecSegMainBinary` ; `ALLOW_UNSIGNED` seulement si entitlements le demandent ; `execSegBase/Limit` renseignés (`ldid.cpp:2595-2633, 2680-2681`) | ✅ conforme |
+| `ldid` (Procursus) — chemin adhoc de TrollStore | CD **version 0x20400** ; `if (filetype == MH_EXECUTE) execs \|= kSecCodeExecSegMainBinary` ; `ALLOW_UNSIGNED` seulement si entitlements le demandent ; `execSegBase/Limit` renseignés (`ldid.cpp:2595-2633, 2680-2681`). **Validation croisée 2026-12-22 sur sortie réelle** : `ldid -S` reconstruit localement → CD 0x20400, `execSegFlags=0x1` (nu) / `0x11` (avec get-task-allow), slots DER (0x7) + alternate (0x1000) présents — audité par `lab/scripts/audit_codesign.py` | ✅ conforme (confirmé sur binaire réel) |
 | Template `AppStoreCodeDirectory.h` (SHA1 injecté par l'exploit) | Parsé : 32 469 o, version **0x20500**, `execSegFlags = 0x1` (MAIN_BINARY), ALLOW_UNSIGNED absent | ✅ conforme |
 | CD SHA256 d'origine (fast path fake-root) | Préservé tel quel (signature du développeur d'origine, normalement avec le flag) | ✅ conforme en pratique |
 | **ChOma `csd_code_directory_init()`** (création de CD from scratch) | `memset(0)`, version **0x20200** (antérieure aux champs execSeg), `execSegFlags/Limit` **jamais écrits** (grep 0 hit dans `src/` + `tests/`) | ❌ non conforme si utilisée |
@@ -177,7 +177,7 @@ install 26+), CodeResources des sous-bundles signés avant leur Mach-O,
 | T1 | Spéc `registerInstallResult` (§ 2) rédigée | — | ✅ fait (ce doc) |
 | T2 | Implémenter le port dans `src/helper/` (réécriture propre, ~40 lignes + déclaration SPI) | décision **licence** (GPL vs MIT) | ⏸ bloqué licence |
 | T3 | Vérifier la présence du SPI dans LS **27.3 (24C69)** : symbole dans le dyld shared cache, ou appel test | accès IPSW/dyldsc (lab) ou test device | ⏳ à faire — réalisable statiquement |
-| T4 | Audit/fix du signer (règles § 4) : wrapper ldid ou patch ChOma | — | ⏳ à faire (code) |
+| T4 | Audit/fix du signer (règles § 4) : wrapper ldid ou patch ChOma | — | ✅ **outil livré** : `lab/scripts/audit_codesign.py` + 11 tests (`tests/test_audit_codesign.py`) + validation croisée ldid réel ; reste : wrapper/patch ChOma si on réutilise son API |
 | T5 | Définir le chemin d'entrée du helper (P0→P1→P2) : sans root, tout ceci dort | pistes des autres agents | ⏳ dépend des tracks MobileBackup/SPTM/TXM |
 | T6 | Test device 27.3 : installation d'une IPA **normalement signée** pour valider la chaîne d'inscription de bout en bout, puis IPA ré-signée le jour où P2 existe | accord humain + sauvegarde | ⏸ à planifier |
 

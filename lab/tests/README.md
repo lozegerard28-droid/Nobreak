@@ -3,7 +3,13 @@
 Date : 22/12/2026. Périmètre : `lab/tests/` uniquement.
 
 Ces fichiers préparent deux essais **sûrs** à faire par l'utilisateur sur son
-iPhone 13 Pro (iOS 27.3, 24C69). Aucun n'est encore exécuté sur l'iPhone.
+iPhone 13 Pro (iOS 27.3, 24C69). État au 23/12/2026 : **Test B réussi** — IPA patchée
+sur l'iPhone, DB écrite dans `Documents`, sauvegarde locale chiffrée faite sur
+Windows, inspection : `VERDICT: EXECUTED`, `OVERALL: SUCCESS`. Nettoyage fait
+(bouton Delete pressé) ; la sauvegarde du PC peut être supprimée quand on veut
+(preuve archivée : hachages + schéma dans le dépôt). `fid=` est refusé
+(`NSPOSIXErrorDomain 1`) ; champ Target Path confirmé = `/private/var/mobile/media`
+(défaut) — la voie `fid=` vers Library reste à relancer explicitement.
 
 ## 1. Test principal — backupd exécute-t-il le SQL caché dans une DB SQLite ?
 
@@ -27,6 +33,14 @@ iPhone 13 Pro (iOS 27.3, 24C69). Aucun n'est encore exécuté sur l'iPhone.
   code 0.
 - Ce que ça ne prouve pas : l'exécution de code (pas de bug mémoire ici), le
   lien avec CVE-2026-145459, ni TrollStore.
+- **Résultat du 23/12/2026 : TEST B RÉUSSI.** IPA patchée signée et installée
+  avec `xtool-beta` (bundle `com.example.hotd0g.KDYTF6D24S`) ; DB réécrite dans
+  `Documents` (`write ok=true errno=0 bytes=28672`) ; sauvegarde locale
+  **chiffrée** faite sur Windows (Apple Devices) ; `inspect_backup.py` lancé avec
+  le mot de passe : `Manifest rows matching 'benign_smuggle.db': 1`,
+  `SELECT v FROM pwn -> [42, 1]`, `VERDICT: EXECUTED`,
+  `OVERALL: SUCCESS - SQL smuggling via VACUUM is confirmed on this device.`
+  Détails et sortie : `test-smuggle-27.3.md` § 7.1. Reste le nettoyage (§ 8).
 
 ## 2. Mini-test hotd0g — `Library` via `fid=`
 
@@ -35,6 +49,10 @@ iPhone 13 Pro (iOS 27.3, 24C69). Aucun n'est encore exécuté sur l'iPhone.
 Champ **Target Path** = `/private/var/mobile/Library`, bouton
 **Reach via fid= (Library inode)**, puis `SMS` et `SMS/Attachments` si ça passe.
 À tester avec l'app hotd0g déjà installée (pas besoin du patch).
+**État au 23/12/2026** : `[fid=] ok=false`, `NSPOSIXErrorDomain 1` — champ
+Target Path confirmé par l'humain = `/private/var/mobile/media` (défaut) :
+ce run porte sur **Media**. **Relancer avec `/private/var/mobile/Library`
+saisi** (étapes 3–4 de `test-hotdog-library.md`) pour conclure sur Library.
 
 ## Fichiers
 
@@ -46,7 +64,7 @@ Champ **Target Path** = `/private/var/mobile/Library`, bouton
 | `patch_hotd0g.py` | applique le patch hotd0g (3 fichiers, idempotent) à un checkout |
 | `hotd0g-write-db.patch` | diff unifié `a/poc/hotd0g/...` → `b/poc/hotd0g/...` |
 | `patch-hotd0g.md` | détail du patch, application, retour arrière |
-| `inspect_backup.py` | inspecte une sauvegarde locale non chiffrée et rend le verdict |
+| `inspect_backup.py` | inspecte une sauvegarde locale (non chiffrée ou chiffrée, mot de passe demandé) et rend le verdict |
 | `test-smuggle-27.3.md` | protocole complet du test principal |
 | `test-hotdog-library.md` | protocole du mini-test Library |
 
@@ -62,10 +80,17 @@ Champ **Target Path** = `/private/var/mobile/Library`, bouton
 - `patch_hotd0g.py` sur une copie de `research/upstream/hotd0g` : 3 fichiers
   patchés, 2e passage sans effet ; `hotd0g-write-db.patch` régénéré avec
   en-têtes `a/`/`b/`.
-- `inspect_backup.py` sur 4 fausses sauvegardes : sortie compactée → `EXECUTED`
-  (code 0) ; fichier original → `ORIGINAL` (code 1) ; fichier absent →
-  `NO ROW FOUND` (code 1) ; `Manifest.db` non SQLite → message sauvegarde
-  chiffrée (code 2).
+- `inspect_backup.py` sur fausses sauvegardes non chiffrées : sortie compactée →
+  `EXECUTED` (code 0) ; fichier original → `ORIGINAL` (code 1) ; fichier absent →
+  `NO ROW FOUND` (code 1).
+- `inspect_backup.py` sur 4 fausses sauvegardes **chiffrées** (fixture synthétique
+  AES + keybag, paquet `iphone-backup-decrypt` installé dans un venv) :
+  `EXECUTED` (code 0) et `ORIGINAL` (code 1) avec le bon mot de passe (variable
+  `NB_BACKUP_PASSWORD` ou invite) ; mauvais mot de passe → `ERROR: wrong backup
+  password` (code 2) ; paquet absent → message d'installation (code 2).
+- **Validé sur une vraie sauvegarde iOS 27.3 chiffrée le 23/12/2026** (Windows,
+  Apple Devices, venv `iphone-backup-decrypt`) : `EXECUTED`, code 0
+  (`test-smuggle-27.3.md` § 7.1).
 - **Non fait ici** : compilation du hotd0g patché (pas de macOS/xtool dans la
   VM) et exécution sur l'iPhone (nécessite l'appareil et le PC de l'utilisateur).
 
