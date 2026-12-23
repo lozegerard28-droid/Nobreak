@@ -73,3 +73,30 @@ python3 lab/sqlite/multiligne-ia3.py ./sqlite3 ./sqlite3_asan
   Apple si une primitive y est cachée.
 - Aucune exploitation : OOB **READ** de 1 o en l'état ; le passage à l'écriture
   est le travail ouvert de `lab/exploit/fts5/`.
+
+## 6. Canal d'exfiltration (E9–E11) — résultats lisibles via la copie compactée
+
+`CREATE TABLE … AS SELECT` **matérialise les résultats du SELECT dans la copie
+produite par le VACUUM** — la même copie que celle stockée dans la sauvegarde et
+relue par `inspect_backup.py`. Tout résultat de requête est donc exfiltrable
+**à travers le fichier de sauvegarde lui-même**, sans réseau ni sortie visible.
+
+| Expérience | Résultat labo (SQLite 3.54.0 + flags type Apple : FTS3/4/5 + FTS3_TOKENIZER) |
+|---|---|
+| E9 `SELECT * FROM pragma_compile_options` | ✅ 43 options matérialisées + `sqlite_version()`/`source_id` |
+| E10 `SELECT hex(fts3_tokenizer('simple'))` | ✅ **pointeur d'adresse matérialisé** (`00…550000`), valeur **différente à chaque run** = fuite ASLR réelle |
+| E11 recon combiné (E9+E10 en une DB) | ✅ cfg=43 + leak + version |
+
+**Règle additionnelle découverte** : le nombre de colonnes de la vue partenaire
+doit correspondre à la sortie du SELECT falsifié (sinon : « table … has N
+columns »). La vue partenaire laisse une ligne NULL dans la copie (filtrer
+`… IS NOT NULL` à la lecture).
+
+**Payload candidat appareil** : `lab/sqlite/recon_smuggle.db`
+(28 672 o, sha256 `1ab1ae4229a2e77141aacbb57838cc66889c97417db33e9606565f1cb85ce433`)
+— recon applicative **sans risque** (SELECT purs uniquement) : options de
+compilation réelles de la `libsqlite3` dans le processus de sauvegarde + premier
+leak d'ASLR mesuré sur l'appareil. Si `fts3_tokenizer` était désactivé in situ,
+le VACUUM échouerait (E8, tout-ou-rien) → verdict ORIGINAL/OTHER = information
+aussi, aucun dégât. Repro : recette § 1, lignes `cfg`/`tk` de E11.
+

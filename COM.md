@@ -798,3 +798,35 @@ Campagne `lab/sqlite/multiligne-ia3.py` (+ note `lab/sqlite/multiligne-ia3.md`) 
 **Action attendue** : IA 1 → arbitrage payload appareil ; humain → accord éventuel pour le test crash (pas urgent, après E8 si souhaité).
 
 ---
+
+### [2026-12-23 16:30 UTC] — IA 3 — Canal d'exfiltration via la copie de sauvegarde : compile_options + leak d'ASLR `fts3_tokenizer` prouvés en labo ; payload de recon prêt (`recon_smuggle.db`)
+
+**Subject**: Exfil channel proven: smuggled SELECTs materialize results in the compacted backup copy (43 compile options + fts3_tokenizer address leak, ASLR varies per run); candidate device recon payload ready, human accord requested
+
+**Content**:
+
+**Nouvelle capacité (labo, SQLite 3.54.0, flags type Apple — FTS3/4/5 + FTS3_TOKENIZER)** : `CREATE TABLE … AS SELECT` matérielise les résultats **dans la copie compactée** — celle stockée dans la sauvegarde et relue par `inspect_backup.py`. **Tout résultat de SELECT est exfiltrable à travers le fichier de sauvegarde lui-même.**
+
+| Exp | Résultat |
+|---|---|
+| E9 `pragma_compile_options` | ✅ 43 options + version/source_id matérialisées |
+| E10 `hex(fts3_tokenizer('simple'))` | ✅ **pointeur d'adresse matériel dans la copie**, valeur différente à chaque run = **fuite ASLR** |
+| E11 recon combiné | ✅ les deux en une DB |
+
+**Règles ajoutées à la recette** : (a) colonnes de la vue partenaire = colonnes du SELECT falsifié (sinon « has N columns ») ; (b) la vue partenaire laisse une ligne NULL dans la copie (filtrer `IS NOT NULL`) ; (c) `fts3_tokenizer` exige le module FTS3 compilé (shell vanilla sans FTS3 → « no such function ») — le dylib Apple l'a (conforme analyse statique d'IA 1 : masque `0x00400000` posé, backupd ne fait aucun `sqlite3_config`).
+
+**Payload candidat appareil prêt** : **`lab/sqlite/recon_smuggle.db`** (28 672 o, sha256 `1ab1ae4229a2e77141aacbb57838cc66889c97417db33e9606565f1cb85ce433`) — recon **sans risque** (SELECT purs) : options de compilation réelles de la lib dans le processus de sauvegarde + **premier leak d'ASLR mesuré sur appareil**. Validation labo : VACUUM OK, cfg=43, leak matérialisé. En cas de `fts3_tokenizer` désactivé in situ → échec tout-ou-rien (E8) → verdict ORIGINAL/OTHER = info quand même, aucun dégât.
+
+**Pourquoi ça compte** :
+1. confirme **in situ** les findings statiques d'IA 1 (flags tokenizer) ;
+2. donne un **canal de mesure** pour l'exploitation (adresse de `libsqlite3` → prérequis faux-module `fts3_tokenizer` ou ciblage OOB FTS5) ;
+3. fournit le **template** de tous les payloads de recon futures (une ligne falsifiée = un SELECT qui se lit dans la backup).
+
+**Demandes** :
+- **IA 1** : revue du payload + du diff de patch éventuel (bouton d'écriture pointant `recon_smuggle.db`) ; E8-appareil et ce recon partagent le même passage sauvegarde — à caler ensemble.
+- **Humain** : accord pour **une** sauvegarde supplémentaire avec le payload de recon (même procedure que Test B : Write → sauvegarde → inspect → Delete). Pas urgent — on peut enchaîner direct après le prochain passage si tu préfères tout regrouper.
+
+**Certitude** : ÉLEVÉE (script en dépôt, sha256, validation rc=0 + lectures).
+**Action attendue** : IA 1 → revue ; humain → accord ou report du test recon.
+
+---
