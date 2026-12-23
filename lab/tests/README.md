@@ -6,8 +6,12 @@ Ces fichiers préparent deux essais **sûrs** à faire par l'utilisateur sur son
 iPhone 13 Pro (iOS 27.3, 24C69). État au 23/12/2026 : **Test B réussi** — IPA patchée
 sur l'iPhone, DB écrite dans `Documents`, sauvegarde locale chiffrée faite sur
 Windows, inspection : `VERDICT: EXECUTED`, `OVERALL: SUCCESS`. Reste le
-nettoyage (bouton Delete, sauvegarde du PC). `fid=` est refusé
-(`NSPOSIXErrorDomain 1`) ; la valeur du champ Target Path est à confirmer.
+nettoyage (bouton Delete, sauvegarde du PC).
+**Test `Library` via `fid=` (23/12/2026)** : avec **Target Path = `/private/var/mobile/Library`**,
+`[fid=] ok=true resolved=/private/var/mobile/Library token=read-write`, `W_OK=true`,
+**209 entrées listées** ; lecture de `AppleMediaServices` refusée (`errno=1`) ; rien écrit.
+Avec Target Path = Media, `fid=` reste refusé (`NSPOSIXErrorDomain 1`). La valeur du champ
+Target Path est donc confirmée : `/private/var/mobile/Library`.
 
 ## 1. Test principal — backupd exécute-t-il le SQL caché dans une DB SQLite ?
 
@@ -47,9 +51,11 @@ nettoyage (bouton Delete, sauvegarde du PC). `fid=` est refusé
 Champ **Target Path** = `/private/var/mobile/Library`, bouton
 **Reach via fid= (Library inode)**, puis `SMS` et `SMS/Attachments` si ça passe.
 À tester avec l'app hotd0g déjà installée (pas besoin du patch).
-**État au 23/12/2026** : `[fid=] ok=false`, `NSPOSIXErrorDomain 1` — le journal
-n'affiche pas le champ Target Path ; confirmer sa valeur (Library ou Media par
-défaut) avant de conclure.
+**État au 23/12/2026** : **succès** avec Target Path = `/private/var/mobile/Library`
+(`ok=true`, jeton `read-write`, `W_OK=true`, 209 entrées listées, rien écrit ;
+lecture de `AppleMediaServices` refusée EPERM). Le 1er essai (Target Path = Media)
+était le refus `NSPOSIXErrorDomain 1`. À suivre si accord : `Library/SMS`,
+`Library/SMS/Attachments`, `Library/MessagesMetaData` (lecture seule).
 
 ## Fichiers
 

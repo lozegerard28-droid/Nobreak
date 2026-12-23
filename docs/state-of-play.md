@@ -24,21 +24,32 @@ were ruled out. Details and commands are in the linked files.
 
 ## 2. Established facts
 
-### 2.1 On-device observation (2026-12-22, 13 Pro, 27.3 24C69)
+### 2.1 On-device observation (13 Pro, 27.3 24C69; 22 and 23 Dec 2026)
 
 hotd0g (lostfnm) obtains userland access through `VoiceShortcuts.xpc`:
 
 - `uid=501` (mobile), no root.
 - `/private/var/mobile/Containers/Data/Application`: `read-write` token, `W_OK=true`, **447 entries
-  listed** (nothing written during the test).
-- `/private/var/mobile/Media`: `read-write` token, **24 entries listed**.
+  listed** (nothing written during the tests).
+- `/private/var/mobile/Media`: `read-write` token, `W_OK=true`, **24 entries listed**; a read of
+  `com.apple.itunes.lock_sync` returned 0 bytes (23 Dec run).
 - `/private/var/mobile/Library/Mobile Documents`: **read** token after a bookmark
   (`FPSandboxingURLWrapper`), **75 entries listed**.
-- `fid=` inode access on `/private/var/mobile/Media`: refused (`NSPOSIXErrorDomain 1`).
-- Inode sweep: 1,200,000 attempted, 36,614 resolved, 3,261 hidden, 4.61 s; user `Library` was
-  reached in the path list (3,851 paths, 2,518 hidden) but not opened for read/write.
-- Not shown: root, arbitrary filesystem read/write, `Library` write, Keychain access, kernel or
-  signature bypass, persistence. Apple did not list hotd0g in 27.3 or 27.3.1.
+- `fid=` inode access depends on the **Target Path** field:
+  - target `/private/var/mobile/Media` (default): refused (`NSPOSIXErrorDomain 1`, EPERM), both on
+    22 Dec and in the 23 Dec "/Media" run;
+  - target `/private/var/mobile/Library`: on 23 Dec 2026, `[fid=] ok=true
+    resolved=/private/var/mobile/Library token=read-write`, `W_OK=true`, **209 entries listed**
+    (nothing written). A direct read of `Library/AppleMediaServices` failed with `errno=1` (EPERM),
+    so the token does not mean every child is readable/writable. The earlier 23 Dec refusal was
+    the default Media target; the Target Path question is answered: `/private/var/mobile/Library`.
+- Inode sweep: 22 Dec run 1,200,000 attempted, 36,614 resolved, 3,261 hidden, 4.61 s, map of
+  73,200 paths; 23 Dec `/Library` run 1,200,000 attempted, 9,819 resolved, 3,261 hidden, 3.32 s,
+  map of 19,610 paths (Media category absent because Target Path was Library). User `Library`
+  paths: 3,851 total, 2,518 hidden.
+- Not shown: root, arbitrary filesystem read/write, write into `Library` (only `W_OK=true` on the
+  token; nothing written), Keychain access, kernel or signature bypass, persistence. Apple did
+  not list hotd0g in 27.3 or 27.3.1.
 
 See [`hotd0g-validation.md`](hotd0g-validation.md).
 
@@ -252,7 +263,7 @@ See [`hotd0g-validation.md`](hotd0g-validation.md).
 | Kernel fixes in 27.4b1 apply to 27.3 | Preliminary static diff gives concrete candidates (IOHIDFamily, AppleSEPManager, network stack) | Reachability from an app/sandbox and PoC not shown |
 | CoreTrust/AMFI changes in 27.4b1 are security fixes | CoreTrust grew in previous security releases | Identify the changed logic; check whether 27.3 is affected |
 | TXM QA-automation/PCC strings are reachable from userland | The strings exist and look like developer-mode gates | No code path analysed; probably boot/device-tree gated |
-| hotd0g can be extended to `Library` | The sandbox extensions come from VoiceShortcuts; `Library` paths appear in the inode map | On-device `fid=` test; XPC service audit |
+| hotd0g can be extended to `Library` | The sandbox extensions come from VoiceShortcuts; `Library` paths appear in the inode map | **Confirmed 23 Dec 2026**: `fid=` with Target Path `/private/var/mobile/Library` gives token `read-write` and lists 209 entries (`AppleMediaServices` read failed EPERM). Missing: SMS sub-paths, a write test, XPC service audit |
 
 ---
 
@@ -280,7 +291,7 @@ See [`hotd0g-validation.md`](hotd0g-validation.md).
 | --- | --- | --- | --- |
 | 1 | **Kernel / SPTM / PAC / userland (main goal)** | Check reachability of the IOHIDFamily / AppleSEPManager / network candidates and build PoCs; analyse the shared SPTM routine `0xfffffff0270d4138` and its callers; CoreTrust/AMFI 27.3 ↔ 27.4b1 diff | Kernel diff and SPTM tables located (static); no PoC, no exploit |
 | 2 | **CVE-2026-145459 chain** | Run device Test C1 (`testc_leak.db`) to validate the pointer leak, then C2; check the arm64e build of `xParseCell` for PAC auth; turn the 4-byte relative write (`OP_SetCookie`, pcache1/MemPage) and the CVE-2026-119374 overflow (194 o, bin 640) into an arm64e write/flow-control primitive | SQL execution confirmed on device 23 Dec 2026 (`VERDICT: EXECUTED`, `SELECT 42`); Linux lab: 31–32 o overflow → chosen `Fts5Data` header → varint read; 15,994 o amplified FTS5 overflow; **VDBE opcode injection** + **`OP_SetCookie` 4-byte relative write** + lab RIP control via `MemPage.xParseCell` (x86_64, no PAC); CVE-2026-119374 194-byte overflow via trigger; R-Tree UAF (DoS only); Test C protocol ready (not run); no arm64e exploit |
-| 3 | **hotd0g follow-up** | On-device `Library` `fid=` test (read-only); audit VoiceShortcuts for more tokens | Patched hotd0g runs on device; benign DB written to `Documents` (28 672 o) and Test B succeeded (23 Dec 2026, see track 2); `fid=` on Library refused (`NSPOSIXErrorDomain 1`, Target Path value to confirm); cleanup pending |
+| 3 | **hotd0g follow-up** | With Target Path `/private/var/mobile/Library`, try the `Library/SMS`, `Library/SMS/Attachments` and `Library/MessagesMetaData` sub-paths (read-only); then Test M (Media write) and Test C (leak); audit VoiceShortcuts for more tokens | Patched hotd0g runs on device; Test B succeeded (23 Dec 2026); **`fid=` reaches `/private/var/mobile/Library`** with token `read-write`, 209 entries listed (23 Dec; read `AppleMediaServices` failed EPERM; nothing written); Media target still refuses `fid=`; cleanup pending |
 | 4 | **Signature bypass (bonus)** | CoreTrust/AMFI 27.3 analysis; watch 27.4 beta 2 / final | No lead yet |
 | 5 | **Monitoring** | Watch 27.4 beta 2 and public research (TrollStore, hotd0g, SQLite) | Pending |
 

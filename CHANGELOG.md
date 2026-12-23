@@ -5,6 +5,17 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased] — 2026-12-23 (soirée — hotd0g : `/private/var/mobile/Library` atteint via `fid=` avec Target Path = Library)
+
+### Device results — hotd0g, runs `/Library` et `/Media` (13 Pro, 27.3 / 24C69, uid=501)
+- **Target Path confirmé : `/private/var/mobile/Library`.** Dans le run `/Library`, `[fid=] ok=true resolved=/private/var/mobile/Library token=read-write`, `W_OK=true`, **209 entrées listées** ; `[fid=] read AppleMediaServices failed: errno=1` (EPERM) ; rien n'a été écrit. La ligne `[photos] not reached: path must be under /private/var/mobile/Media or /private/var/mobile/Containers` confirme que Target Path était Library.
+- Dans le run `/Media`, Target Path = Media (défaut) : `[fid=] ok=false`, `NSPOSIXErrorDomain 1` ; `[photos] ok=true token=read-write W_OK=true`, 24 entrées listées ; lecture de `com.apple.itunes.lock_sync` = 0 B. `[containers]` : 447 entrées, `read-write`, `W_OK=true` ; `Library/Mobile Documents` : 75 entrées, `read`.
+- Sweep du run Library : 1 200 000 essais, 9 819 chemins résolus, 3 261 cachés, 3,32 s, carte de 19 610 chemins (user Library 3 851 / 2 518 cachés). Test db bénin 28 672 o écrit puis supprimé dans `Documents/` de hotd0g dans les deux runs.
+- **Portée** : `/private/var/mobile/Library` est atteint avec un jeton `read-write` et listable (209 entrées), mais tous les enfants ne sont pas lisibles (`AppleMediaServices` → EPERM), aucune écriture n'a été faite, et les sous-chemins `SMS*`/`MessagesMetaData` ne sont pas encore testés. Ce n'est ni root ni une évasion complète du bac à sable.
+- Docs : `lab/tests/test-hotdog-library.md`, `lab/tests/README.md`, `docs/hotd0g-validation.md`, `docs/state-of-play.md`, `docs/hotd0g-mobilebackup-cartography.md`, `README.md`, `COM.md`.
+
+---
+
 ## [Unreleased] — 2026-12-23 (nuit++ — OP_SetCookie : écriture relative 4 o, contrôle de flot au labo ; CVE-2026-119374 via trigger)
 
 ### Lab results — 2 sous-agents (`vdbe-rop`, `dml-triggers`)

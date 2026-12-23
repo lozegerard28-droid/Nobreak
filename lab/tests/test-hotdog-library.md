@@ -17,7 +17,7 @@ fichier n'est nécessaire ; on utilise l'app hotd0g déjà installée.
   (inaccessibles à `lstat`). Le chemin `/private/var/mobile/Library` est donc
   probablement déjà dans la carte d'inodes construite par le sweep.
 
-## Résultat du 23/12/2026 (hotd0g patchée, même bouton `fid=`)
+## Résultat du 23/12/2026 — 1er essai (Target Path = Media, refus)
 
 ```
 [fid=] ok=false resolved=? token=none
@@ -28,13 +28,54 @@ fichier n'est nécessaire ; on utilise l'app hotd0g déjà installée.
   `fid=<inode>` du fournisseur LocalStorage ne renvoie aucun jeton
   (`NSPOSIXErrorDomain 1`, EPERM). L'inode a bien été trouvé (sinon le journal
   afficherait `the sweep never named this path…`).
-- **Le journal n'affiche pas le champ Target Path** : ces deux lignes ne disent pas
-  si le champ contenait `/private/var/mobile/Library` ou la valeur par défaut
-  `/private/var/mobile/Media`. À confirmer :
-  - champ = `/private/var/mobile/Library` → Library est refusé par cette voie,
-    comme Media ;
-  - champ = `/private/var/mobile/Media` → refaire l'essai avec
-    `/private/var/mobile/Library` (étapes 3–4 ci-dessous).
+- Le journal n'affiche pas le champ Target Path. Le 2e essai du 23/12 (ci-dessous)
+  montre que le champ était resté à la valeur par défaut `/private/var/mobile/Media`.
+
+## Résultat du 23/12/2026 — 2e essai (Target Path = /private/var/mobile/Library) : SUCCÈS
+
+Lignes relevées (hotd0g patchée, 13 Pro, 27.3 / 24C69, uid=501) :
+
+```
+connect: ok=true control=0 shortcuts
+[containers] ok=true resolved=…/AppGroup/…/File Provider Storage/../../../../Data/Application token=read-write
+[containers] W_OK=true (token class 'read-write') — write capability proven, nothing written
+[containers] listed 447 entries
+grant /private/var/mobile/Library/Mobile Documents
+  AFTER  readable=1 writable=0 listable=1 entries=75
+[photos] not reached: path must be under /private/var/mobile/Media or /private/var/mobile/Containers
+[fid=] ok=true resolved=/private/var/mobile/Library token=read-write
+[fid=] W_OK=true (token class 'read-write') — write capability proven, nothing written
+[fid=] listed 209 entries
+    d Accessibility
+    d Accounts
+    d AddressBook
+    ...
+inode sweep: 1200000 tried, 9819 resolved, 3261 hidden, 3.32s
+   app extensions                   total 3946  hidden 677
+   user Library                     total 3851  hidden 2518
+   other apps' data containers      total 1635  hidden 2
+   app groups                       total 276  hidden 43
+   other                            total 111  hidden 21
+inode map: 19610 paths
+[fid=] read AppleMediaServices failed: errno=1
+test db: write ok=true errno=0 bytes=28672
+… Documents/benign_smuggle.db … removed
+```
+
+- **`/private/var/mobile/Library` est atteint** : `ok=true`, `resolved=/private/var/mobile/Library`,
+  jeton **`read-write`**, `W_OK=true`, **209 entrées listées**. Rien n'a été écrit.
+- La ligne `[photos] not reached: path must be under /private/var/mobile/Media or
+  /private/var/mobile/Containers` confirme que le champ Target Path contenait bien
+  `/private/var/mobile/Library` dans cet essai (et `Media` dans l'essai précédent).
+- **Limite** : la lecture du premier fichier testé, `Library/AppleMediaServices`, a échoué
+  avec `errno=1` (EPERM). Le jeton ne garantit donc pas la lecture de tous les enfants de
+  `Library` ; seuls la liste (209 entrées) et `W_OK` sont prouvés. Les sous-chemins `SMS`,
+  `SMS/Attachments` et `MessagesMetaData` n'ont pas encore été testés.
+- Le sweep dans cet essai donne 9 819 chemins résolus (dont 3 851 sous user Library, 2 518
+  cachés) et 19 610 chemins dans la carte (la catégorie Media n'apparaît pas, le Target Path
+  étant Library).
+- Le `test db` (28 672 o) a été écrit puis supprimé dans `Documents/` de hotd0g, comme les
+  autres essais.
 
 ## Ce que fait le bouton `fid=`
 

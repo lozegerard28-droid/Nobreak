@@ -921,3 +921,21 @@ OVERALL: SUCCESS - SQL smuggling via VACUUM is confirmed on this device.
 **Certitude** : ÉLEVÉE pour les faits de labo ; MOYENNE pour la portée arm64e (PAC non vérifié) ; NULLE pour un exploit arm64e (non démontré).
 
 ---
+## 2026-12-23 (soirée) — IA 1 : hotd0g, `/private/var/mobile/Library` atteint via `fid=` (Target Path = Library)
+
+**Résumé** : l'humain a envoyé deux journaux hotd0g (13 Pro, 27.3 / 24C69, uid=501), run `/Library` puis run `/Media`. Le run `/Library` **réussit** : `[fid=] ok=true resolved=/private/var/mobile/Library token=read-write`, `W_OK=true`, **209 entrées listées**, rien d'écrit ; la lecture de `Library/AppleMediaServices` échoue `errno=1` (EPERM). Le run `/Media` garde le refus `fid=` (`NSPOSIXErrorDomain 1`) car Target Path = Media, mais `[photos]` donne bien `ok=true`, jeton `read-write`, `W_OK=true`, 24 entrées.
+
+**Faits (journaux appareil)** :
+- **Target Path = `/private/var/mobile/Library` confirmé** : dans le run `/Library`, `[photos] not reached: path must be under /private/var/mobile/Media or /private/var/mobile/Containers` ; `[fid=] ok=true resolved=/private/var/mobile/Library token=read-write` ; `W_OK=true (token class 'read-write') — write capability proven, nothing written` ; `listed 209 entries` (`Accessibility`, `Accounts`, `AddressBook`, `AggregateDictionary`, …) ; `[fid=] read AppleMediaServices failed: errno=1`. Le refus du 1er essai du 23/12 venait donc du Target Path resté sur Media.
+- **Run `/Library`** : `connect: ok=true control=0 shortcuts` ; `[containers]` ok, 447 entrées, `read-write`, `W_OK=true` ; `Mobile Documents` : `AFTER readable=1 writable=0 listable=1 entries=75` (read) ; sweep : 1 200 000 essais, 9 819 résolus, 3 261 cachés, 3,32 s, carte 19 610 chemins (app extensions 3 946/677, user Library 3 851/2 518, autres apps 1 635/2, app groups 276/43, autres 111/21) ; `test db`: 28 672 o dans `Documents/` puis supprimé.
+- **Run `/Media`** : `control=reused` ; `[containers]` 447 entrées `read-write` ; `[photos] ok=true resolved=…/Media token=read-write`, `W_OK=true`, 24 entrées ; `[photos] read 0 B from com.apple.itunes.lock_sync` ; `[fid=] ok=false`, `NSPOSIXErrorDomain 1` ; `test db` 28 672 o écrit puis supprimé.
+
+**Portée / limites** : Library atteint avec un jeton `read-write` et une liste de 209 entrées, mais `AppleMediaServices` n'est pas lisible (EPERM) → le jeton ne couvre pas tous les enfants ; **aucune écriture** n'a été faite dans `Library` ; les sous-chemins `Library/SMS`, `Library/SMS/Attachments`, `Library/MessagesMetaData` ne sont pas encore testés ; pas de root, pas d'évasion complète du bac à sable, pas de lien direct avec le jailbreak. Le Test M (écriture dans `Media/Downloads`) reste à faire (le bouton Write actuel écrit dans `Documents/` de hotd0g).
+
+**Suite** : (a) avec Target Path = `/private/var/mobile/Library`, tester en lecture seule `Library/SMS`, `Library/SMS/Attachments`, `Library/MessagesMetaData` (même méthode `fid=`) ; (b) Test C1 (`agents/test-c/protocole.md`, fuite `fts3_tokenizer` bénigne) puis C2 (oracle de crash, accord requis) ; (c) côté labo, vérifier l'auth PAC de `xParseCell` dans le binaire 27.3 et cibler les pointeurs de données du tampon pcache1.
+
+**Reste à faire (humain)** : (1) bouton **Delete benign_smuggle.db** dans hotd0g s'il est encore présent ; (2) la sauvegarde du PC peut être supprimée ; (3) accorder (ou non) le Test C1, puis C2. Ne pas installer 27.3.1 ni 27.4.
+
+**Certitude** : ÉLEVÉE (journaux appareil, lignes exactes recopiées) ; limites clairement séparées.
+
+---
