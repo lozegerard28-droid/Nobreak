@@ -140,16 +140,22 @@ exploit primitive. Report: `lab/exploit/fts5/RAPPORT.md`.
    FTS5 overflow alone is too small on iOS; a stronger bug reachable from a smuggled `SELECT`
    would help. The historical Check Point 2019 talk ("SELECT code_execution FROM * USING
    SQLite") is an analogy, not proof of how CVE-2026-145459 was exploited.
-2. Confirmation on the iPhone that the compacted copy behaves as in the lab (same `libsqlite3`
-   version and source, not yet tested on device).
-3. A way to trigger the backup (local backup via lockdownd/Finder, or iCloud backup).
+2. ~~Confirmation on the iPhone that the compacted copy behaves as in the lab~~ — **confirmed on
+   device 23 Dec 2026**: during an encrypted local backup on the iPhone 13 Pro (iOS 27.3), the
+   backed-up copy was compacted and contained `pwn(v)` with `42` (`VERDICT: EXECUTED`). Still
+   missing: an arm64e memory primitive and code execution. See `lab/tests/test-smuggle-27.3.md`
+   § 7.1.
+3. A way to trigger the backup: **local backup works** (tested 23 Dec 2026, encrypted, on
+   Windows); the iCloud path and a silent/automatic trigger remain untested.
 4. Turning root in `backupd` into something persistent: the entitlements do not bypass AMFI /
    CoreTrust and do not touch SSV or launchd. This remains an open research question.
 
-## 7. On-device benign test (not run yet)
+## 7. On-device benign test (succeeded 23 Dec 2026)
 
 [`lab/tests/test-smuggle-27.3.md`](../lab/tests/test-smuggle-27.3.md) describes how to place a
 benign database (`lab/tests/benign_smuggle.db`, only `SELECT 42`) in a backed-up folder, run a
-local backup, and inspect the result with `lab/tests/inspect_backup.py`. Requirements: owner's
-agreement, backup first, no payload. Related: `lab/tests/README.md`,
+local backup, and inspect the result with `lab/tests/inspect_backup.py`. The test **ran on the
+iPhone 13 Pro on 23 Dec 2026** (encrypted local backup on Windows + `inspect_backup.py` with
+the backup password): `VERDICT: EXECUTED`, `OVERALL: SUCCESS`. Report and output:
+`lab/tests/test-smuggle-27.3.md` § 7.1. Related: `lab/tests/README.md`,
 `lab/tests/patch-hotd0g.md`.

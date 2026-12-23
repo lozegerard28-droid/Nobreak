@@ -1,4 +1,8 @@
 > **Rapport d'agent archivé le 2026-12-22.** Version de travail : `lab/tests/README.md`.
+>
+> **Mise à jour 23/12/2026 :** Test B réussi sur l'iPhone (sauvegarde locale chiffrée,
+> `VERDICT: EXECUTED`) ; `inspect_backup.py` validé sur une vraie sauvegarde iOS 27.3
+> chiffrée. Voir `lab/tests/test-smuggle-27.3.md` § 7.1 et `lab/tests/README.md`.
 
 # lab/tests — protocoles de validation sur appareil (sans corruption mémoire)
 

@@ -37,6 +37,14 @@ déclencheur ?**
 | `/private/var/mobile/Library/Mobile Documents` | read (bookmark) | **non** (writable=0) | 75 |
 | `Library/SMS/…`, `fid=`, chemins système | — | **non** (EPERM / hidden) | — |
 
+**Test B exécuté le 23/12 (✅ EXECUTED)** : la ligne « conteneur d'app » du tableau est
+désormais **prouvée sur appareil** — pendant la sauvegarde locale chiffrée, le service de
+sauvegarde système a compacté `Documents/benign_smuggle.db` et **exécuté le SQL caché**
+(`table pwn` = 42 dans la copie compactée). Voir `lab/tests/test-smuggle-27.3.md` § 7.1 et
+`COM.md` (13:30 / 14:55). Le **Test M** (écriture vers `Media/Downloads` via le jeton
+sandbox) reste à faire : sa méthode d'écriture (l'API write du file-provider
+VoiceShortcuts) est en cours d'identification (demande IA 2).
+
 ## 3. Matrice d'intersection (analyse)
 
 | Cible plantable par hotd0g | Dans le périmètre backup ? | Filtre 27.3.1 ? | Verdict 27.3 | Verdict 27.3.1 |

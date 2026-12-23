@@ -51,7 +51,8 @@ Inode sweep breakdown (total / hidden): Media 26,795 / 0; app extensions 3,946 /
 | `hotd0g-smuggle-unsigned.ipa` signed with `xtool-beta` and installed | Runs on the iPhone 13 Pro: `identity: bundle=com.example.hotd0g.KDYTF6D24S os=27.3.0 build=24C69 uid=501` |
 | XPC connect | `ok=true control=reused`; `hd_connect: reusing the live connection` |
 | Containers / Media | `ok=true`, token `read-write`, `W_OK=true`; 447 entries / 23 entries |
-| Benign DB write (patched button) | `test db: write ok=true errno=0 bytes=28672`; `exists=true size=28672 writable=true` in the app's own `Documents/benign_smuggle.db`; the file was then removed with the Delete button. The local-backup test (steps 3–4) is still to do |
+| Benign DB write (patched button) | `test db: write ok=true errno=0 bytes=28672`; `exists=true size=28672 writable=true` in the app's own `Documents/benign_smuggle.db`; the first copy was removed with the Delete button, then the DB was written again and kept for the backup |
+| Local backup and inspection (Test B) | Encrypted local backup made on a Windows PC (Apple Devices); `lab/tests/inspect_backup.py` with `iphone-backup-decrypt` and the backup password decrypted `Manifest.db` and the backed-up file: `AppDomain-com.example.hotd0g.KDYTF6D24S`, `Documents/benign_smuggle.db`, 1 row. The backed-up copy (16,384 bytes; iOS metadata said 28,672 bytes; sha256 `66321014…`) contains table `pwn(v)` (rootpage 4) plus the original view `pwn`: `SELECT v FROM pwn -> [42, 1]`. `VERDICT: EXECUTED`, `OVERALL: SUCCESS` — the local backup agent (BackupAgent2, root) ran `VACUUM` and executed the hidden `CREATE TABLE IF NOT EXISTS pwn AS SELECT 42 AS v` |
 
 ## Not demonstrated
 
@@ -64,6 +65,7 @@ Inode sweep breakdown (total / hidden): Media 26,795 / 0; app extensions 3,946 /
 | `fid=` inode opening | Refused on `/private/var/mobile/Media` |
 | Keychain or key extraction | Not tested, not shown ("Keychain-related paths" in the previous text was not supported by the logged breakdown) |
 | Container contents read/write per app | 447 entries were listed in `Data/Application`; access to individual containers was not individually verified |
+| Code execution through the backup SQLite path | Not shown; the benign DB only runs `SELECT 42` (table `pwn`), there is no memory corruption. Root `BackupAgent2` executes the SQL during a local backup, but no privilege gain or persistence is demonstrated |
 | Kernel read/write, SPTM/AMFI/CoreTrust bypass | None; pure userland access |
 | Persistence | None by itself; the sideloaded app uses a 7-day certificate |
 
@@ -71,9 +73,10 @@ Inode sweep breakdown (total / hidden): Media 26,795 / 0; app extensions 3,946 /
 
 - It is a working **entry point** for userland access on 27.3 (Apple did not list hotd0g in 27.3
   or 27.3.1).
-- On 27.3, `backupd` processes SQLite databases found in app containers. A test app that can
-  write into its own container can therefore plant a database for the MobileBackup track
-  (`lab/tests/test-smuggle-27.3.md`).
+- On 27.3, this was confirmed on device on 23 Dec 2026: during an encrypted local backup, the
+  backup agent compacted `Documents/benign_smuggle.db` planted by hotd0g and ran the hidden SQL
+  (`lab/tests/test-smuggle-27.3.md` § 7.1). This shows SQL execution only (`SELECT 42`), not code
+  execution.
 - It is **not** a jailbreak and does **not** lead to TrollStore by itself: TrollStore needs a
   signature bypass (CoreTrust/AMFI), not file access.
 
@@ -82,10 +85,10 @@ Inode sweep breakdown (total / hidden): Media 26,795 / 0; app extensions 3,946 /
 1. [`lab/tests/test-hotdog-library.md`](../lab/tests/test-hotdog-library.md): read-only `fid=`
    check with `Target Path = /private/var/mobile/Library` (confirm the Target Path value; no
    write in `Library`).
-2. [`lab/tests/test-smuggle-27.3.md`](../lab/tests/test-smuggle-27.3.md): benign SQL smuggling
-   check through a local backup; the database only runs `SELECT 42`, there is no payload.
-   Step 2 (DB write) is done; write the DB again (it was deleted), make an unencrypted local
-   backup, then run `inspect_backup.py`.
+2. Cleanup of Test B: press **Delete benign_smuggle.db** in hotd0g; the backup folder on the PC
+   can be removed. Do not restore that backup to the iPhone.
+3. Next technical work: turn the confirmed backup SQL execution into an arm64e memory primitive
+   (SQLite 3.54.0, CVE-2026-154740) — see `docs/state-of-play.md`.
 
 ## Build note
 

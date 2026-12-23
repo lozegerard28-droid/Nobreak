@@ -20,7 +20,7 @@ expected ASan line is `heap-buffer-overflow` / `READ of size 1` in `sqlite3Fts5G
 The exit status is that of `lab/sqlite/run_tests.sh` (the ASan run itself is expected to report
 an error; the test harness does not fail on it).
 
-## 2. On-device test protocols (need the iPhone; not run yet)
+## 2. On-device test protocols
 
 These are **not** automated tests. They are protocols for the owner of the iPhone 13 Pro; read
 the risks in each file and get agreement before running anything.
@@ -32,8 +32,12 @@ the risks in each file and get agreement before running anything.
 | [`lab/tests/test-smuggle-27.3.md`](../lab/tests/test-smuggle-27.3.md) | Benign SQL smuggling check through a local backup (no payload, no privilege gain) |
 | [`lab/tests/patch-hotd0g.md`](../lab/tests/patch-hotd0g.md) | How `hotd0g-write-db.patch` works (lets hotd0g write the benign DB) |
 
-Status: **no on-device test has been run yet for these two protocols.** `benign_smuggle.db` was
-generated and verified on Linux only.
+Status (23 Dec 2026): **Test B ran on the iPhone 13 Pro (iOS 27.3) and succeeded.** During an
+encrypted local backup made on Windows, the backup agent compacted `Documents/benign_smuggle.db`
+and ran the hidden SQL; `inspect_backup.py` (with the backup password) returned
+`VERDICT: EXECUTED` / `OVERALL: SUCCESS`. Test A (`fid=` on `Library`) returned
+`NSPOSIXErrorDomain 1` (Target Path value to confirm). Details: `lab/tests/test-smuggle-27.3.md`
+§ 7.1.
 
 ## 3. Static/binary checks already performed
 

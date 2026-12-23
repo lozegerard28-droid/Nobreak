@@ -1,4 +1,4 @@
-# Nobreak — State of Play (2026-12-22)
+# Nobreak — State of Play (2026-12-23)
 
 **Status: research phase.** Nobreak is a jailbreak-first project. The main goal is the most
 complete jailbreak possible on iOS 27.3 (iPhone 13 Pro, A15). A TrollStore-like permanent
@@ -84,6 +84,16 @@ See [`hotd0g-validation.md`](hotd0g-validation.md).
   the source `SQLITE_OPEN_READONLY` and calls `_sqlite3_db_copy_compact`, which executes
   `VACUUM "main" INTO '<path>'`. Detection: 16-byte magic `SQLite format 3\0` via `pread`,
   regular file, not dataless, path ≤ 1008 bytes; the extension is not tested.
+- **On-device confirmation (23 Dec 2026, 13 Pro, 27.3 24C69)**: the benign test DB
+  (`benign_smuggle.db`, view `pwn` + forged `sqlite_schema` row running only `SELECT 42`) was
+  written into hotd0g's own `Documents`. After an **encrypted local backup** made on Windows,
+  `lab/tests/inspect_backup.py` (with the backup password) found the file in `Manifest.db` and
+  decrypted it: the backed-up copy (16,384 bytes, sha256 `66321014…`, not the original) holds
+  table `pwn(v)` with `42` and the original view (`SELECT v FROM pwn -> [42, 1]`). Verdict
+  `EXECUTED`: the local backup agent (BackupAgent2, root) compacted the DB with `VACUUM` and
+  ran the hidden SQL. This confirms SQL execution by the backup path on 27.3 and validates the
+  encrypted-backup reading mode. It does **not** show code execution, a privilege gain, or
+  that CVE-2026-145459 used this technique. Details: `lab/tests/test-smuggle-27.3.md` § 7.1.
 
 ### 2.4 SQLite 3.54.0 lab results (Linux)
 
@@ -162,7 +172,7 @@ See [`hotd0g-validation.md`](hotd0g-validation.md).
 
 | Lead | Why it is plausible | What is missing |
 | --- | --- | --- |
-| CVE-2026-145459 is a backupd SQLite smuggling/RCE chain | Apple's wording (malicious SQLite DB, folder restriction) matches the backupd compaction path; the lab proves SQL execution from a crafted DB on READONLY compaction | An arm64e exploitation primitive (heap grooming, ASLR/PAC), confirmation on iOS, a way to trigger a backup |
+| CVE-2026-145459 is a backupd SQLite smuggling/RCE chain | Apple's wording (malicious SQLite DB, folder restriction) matches the backupd compaction path; the lab proves SQL execution from a crafted DB on READONLY compaction; on-device SQL execution confirmed 23 Dec 2026 (benign `SELECT 42` through an encrypted local backup) | An arm64e exploitation primitive (heap grooming, ASLR/PAC) and code execution; no proof that CVE-2026-145459 used this technique |
 | CVE-2026-154740 and the six other SQLite bugs can be exploited in backupd | Seven out-of-bounds writes reproduced through the exact READONLY VACUUM + smuggled SELECT path; 272-byte `memcpy` overflow | Apple libsqlite3 is 3.54.0 (same bug); needs arm64e heap grooming, address leak / PAC work and a backup trigger |
 | Kernel fixes in 27.4b1 apply to 27.3 | Preliminary static diff gives concrete candidates (IOHIDFamily, AppleSEPManager, network stack) | Reachability from an app/sandbox and PoC not shown |
 | CoreTrust/AMFI changes in 27.4b1 are security fixes | CoreTrust grew in previous security releases | Identify the changed logic; check whether 27.3 is affected |
@@ -193,8 +203,8 @@ See [`hotd0g-validation.md`](hotd0g-validation.md).
 | # | Track | Next concrete step | Status |
 | --- | --- | --- | --- |
 | 1 | **Kernel / SPTM / PAC / userland (main goal)** | Check reachability of the IOHIDFamily / AppleSEPManager / network candidates and build PoCs; analyse the shared SPTM routine `0xfffffff0270d4138` and its callers; CoreTrust/AMFI 27.3 ↔ 27.4b1 diff | Kernel diff and SPTM tables located (static); no PoC, no exploit |
-| 2 | **CVE-2026-145459 chain** | Turn CVE-2026-154740 (272-byte overflow) into an arm64e heap primitive (libmalloc layout, neighbouring object, address leak); run the benign on-device test; then backup trigger and post-root | 7 out-of-bounds writes reproduced in the Linux lab; no arm64e exploit |
-| 3 | **hotd0g follow-up** | On-device `Library` `fid=` test (read-only); audit VoiceShortcuts for more tokens | Patched hotd0g runs on device; benign DB written to `Documents` (28 672 o); `fid=` on Library refused (`NSPOSIXErrorDomain 1`, Target Path value to confirm); local backup + `inspect_backup.py` pending |
+| 2 | **CVE-2026-145459 chain** | Turn CVE-2026-154740 (272-byte overflow) into an arm64e heap primitive (libmalloc layout, neighbouring object, address leak); then post-root | 7 out-of-bounds writes reproduced in the Linux lab; benign on-device test succeeded 23 Dec 2026 (encrypted local backup: `VERDICT: EXECUTED`); no arm64e exploit |
+| 3 | **hotd0g follow-up** | On-device `Library` `fid=` test (read-only); audit VoiceShortcuts for more tokens | Patched hotd0g runs on device; benign DB written to `Documents` (28 672 o) and Test B succeeded (23 Dec 2026, see track 2); `fid=` on Library refused (`NSPOSIXErrorDomain 1`, Target Path value to confirm); cleanup pending |
 | 4 | **Signature bypass (bonus)** | CoreTrust/AMFI 27.3 analysis; watch 27.4 beta 2 / final | No lead yet |
 | 5 | **Monitoring** | Watch 27.4 beta 2 and public research (TrollStore, hotd0g, SQLite) | Pending |
 

@@ -9,6 +9,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - 🎯 **P0→P1 prouvé sur appareil** : le service de sauvegarde système du 13 Pro (iOS 27.3, 24C69) exécute le SQL caché dans une DB plantée (`VERDICT: EXECUTED`, `table pwn` = 42 dans la copie compactée) — reproduction de bout en bout de CVE-2026-145459 ; `inspect_backup.py` validé sur sauvegarde chiffrée réelle.
 - COM : message de résultat 13:30 ; restauration du message T4 perdu en 842e74a (déjà en ligne).
+## [Unreleased] — 2026-12-23 (soir — Test B confirmé sur appareil)
+
+### Device results — Test B (SQL smuggling via sauvegarde locale) : SUCCÈS
+- iPhone 13 Pro, iOS 27.3 (24C69). Sauvegarde locale **chiffrée** faite sur Windows (Apple Devices) ; `lab/tests/inspect_backup.py` (venv `iphone-backup-decrypt`, mot de passe saisi masqué) : `Manifest.db` déchiffré, 1 ligne `AppDomain-com.example.hotd0g.KDYTF6D24S` / `Documents/benign_smuggle.db` (fileID `d783f32ad356a8e914cb393e5b087653c77e33a4`, metadata_blob 601 B).
+- Copie déchiffrée : 16 384 o (métadonnées iOS : 28 672 o), sha256 `663210142eb04412a0b7cc2add46bd4e5317b8b74131d5065533e56daf99af46` (≠ original `d6b00a42…`). Schéma : tables `victim`, `junk`, `pwn(v)` (rootpage 4) + vue `pwn` ; `SELECT v FROM pwn -> [42, 1]`.
+- **`VERDICT: EXECUTED`, `OVERALL: SUCCESS`** (code 0) : pendant la sauvegarde locale, backupd/BackupAgent2 (root) a compacté la DB avec `VACUUM` et exécuté le SQL caché `CREATE TABLE IF NOT EXISTS pwn AS SELECT 42 AS v`. Preuve d'exécution SQL sur l'appareil ; pas d'exécution de code, pas de lien prouvé avec CVE-2026-145459.
+- Mode chiffré de `inspect_backup.py` validé sur une vraie sauvegarde iOS 27.3 chiffrée.
+- Fait notable : la copie de sauvegarde fait 16 384 o (4 pages, après `VACUUM`) alors que les métadonnées iOS annoncent 28 672 o (7 pages) ; hypothèse : taille relevée avant ou au moment de la compaction.
+- Docs : `lab/tests/test-smuggle-27.3.md` (§ 7.1, statut, nettoyage), `lab/tests/README.md`, `tests/README.md`, `docs/hotd0g-validation.md`, `docs/state-of-play.md`, `docs/mobilebackup.md`, `README.md`, `COM.md`.
+- Reste : nettoyage (bouton Delete dans hotd0g ; sauvegarde du PC à supprimer) ; valeur du champ Target Path du test `fid=` toujours à confirmer.
+
+---
 
 ## [Unreleased] — 2026-12-23 (tests appareil IA 1)
 
