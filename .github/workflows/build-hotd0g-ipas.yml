@@ -16,11 +16,11 @@ permissions:
   contents: read
 
 jobs:
-  build:
-    # 23/12/2026 : l'ancien label self-hosted `xcode-27` n'a plus de runner
-    # (runners=0, jobs cancelées après 15 min d'attente). Dépôt public →
-    # runner macOS GitHub-hosted gratuit, Xcode inclus.
-    runs-on: macos-latest
+  build-macos:
+    # 23/12/2026 : `xcode-27` (self-hosted) a disparu ; `macos-latest` est resté
+    # en file d'attente sans runner (job cancelé). On tente `macos-14` (capacité
+    # plus large) + un job Linux xtool en parallèle (build-linux-xtool).
+    runs-on: macos-14
     timeout-minutes: 30
     steps:
       - name: Checkout Nobreak (patch tools)
@@ -96,4 +96,66 @@ jobs:
           path: |
             ${{ runner.temp }}/*.ipa
             ${{ runner.temp }}/ipa-sha256.txt
+          if-no-files-found: error
+
+  # Voie Linux : xtool (remplaçant Xcode cross-plateforme) build l'IPA sur un
+  # runner ubuntu classique — le plan de repli si aucun runner macOS n'est
+  # assigné au compte. Même source épinglée, même patch.
+  build-linux-xtool:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout Nobreak (patch tools)
+        uses: actions/checkout@v4
+
+      - name: Clone hotd0g upstream (pinned)
+        run: |
+          git clone --quiet https://github.com/lostfnm/hotd0g.git "$RUNNER_TEMP/hotd0g-upstream"
+          git -C "$RUNNER_TEMP/hotd0g-upstream" checkout --quiet 74196365492f8c1132587869b60984aa7f8ab978
+          git -C "$RUNNER_TEMP/hotd0g-upstream" log -1 --oneline
+
+      - name: "Patch hotd0g (v2, 4 boutons)"
+        run: |
+          python3 lab/tests/patch_hotd0g.py "$RUNNER_TEMP/hotd0g-upstream/poc/hotd0g"
+          rm -f "$RUNNER_TEMP/hotd0g-upstream/poc/hotd0g/"*.pre-smuggle-test.bak
+          grep -q "Write test DB to Target Path" "$RUNNER_TEMP/hotd0g-upstream/poc/hotd0g/ContentView.swift"
+          echo "patch v2 OK"
+
+      - name: Install Swift toolchain
+        uses: swift-actions/setup-swift@v2
+        with:
+          swift-version: "6.4"
+
+      - name: Install xtool + Darwin SDK
+        run: |
+          curl -L https://get.xtool.dev | sh
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          echo "/usr/local/bin" >> "$GITHUB_PATH"
+          hash -r
+          XT=$(command -v xtool || command -v xtool-beta || true)
+          echo "xtool binary: $XT"
+          test -n "$XT"
+          yes | "$XT" setup || true
+          yes | "$XT" sdk
+
+      - name: Build unsigned IPA (xtool xcodebuild)
+        working-directory: ${{ runner.temp }}/hotd0g-upstream/poc
+        run: |
+          hash -r
+          XT=$(command -v xtool || command -v xtool-beta)
+          "$XT" xcodebuild --ipa -o "$RUNNER_TEMP/hotd0g-smuggle-unsigned.ipa"
+          ls -la "$RUNNER_TEMP/hotd0g-smuggle-unsigned.ipa"
+
+      - name: Checksums
+        run: |
+          cd "$RUNNER_TEMP"
+          shasum -a 256 ./*.ipa | tee ipa-sha256-linux.txt
+
+      - name: Upload unsigned IPA (linux/xtool)
+        uses: actions/upload-artifact@v4
+        with:
+          name: hotd0g-ipas-unsigned-linux
+          path: |
+            ${{ runner.temp }}/*.ipa
+            ${{ runner.temp }}/ipa-sha256-linux.txt
           if-no-files-found: error
