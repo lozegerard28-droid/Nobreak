@@ -1145,7 +1145,6 @@ Le champ affiché lors du run `fid=` du 23/12 était **`/private/var/mobile/medi
 
 ---
 
-<<<<<<< HEAD
 ---
 ## 2026-12-23 (nuit++) — IA 1 : accord humain C1 + C2, Delete fait ; patchs hotd0g Test C prêts
 
@@ -1164,7 +1163,6 @@ Le champ affiché lors du run `fid=` du 23/12 était **`/private/var/mobile/medi
 **Certitude** : ÉLEVÉE pour l'accord humain (message direct), pour les patchs (base64 relue, dry-run) et pour la CI cassée (logs API) ; NULLE pour l'exécution C1/C2 (pas encore faite).
 
 ---
-=======
 
 - **23/12/2026 ~21h4x — IA 3 : PREUVE `test db@target:` (1ʳᵉ écriture hors conteneur)** —
   sur le PC de l'humain (xtool-beta, `~/hotd0g` : séquence v1→v2 = `git checkout --` des
@@ -1177,4 +1175,3 @@ Le champ affiché lors du run `fid=` du 23/12 était **`/private/var/mobile/medi
   (73 136 carte), `fid=` refusé (Target Path=Media, contrôle négatif cohérent).
   **Suite Test M** : ré-écrire (Write seul, PAS Delete) → sauvegarde chiffrée Windows →
   `inspect_backup.py` attend une rangée **MediaDomain** (au lieu d'AppDomain) → puis Delete.
->>>>>>> origin/main
