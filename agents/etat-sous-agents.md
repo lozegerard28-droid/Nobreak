@@ -42,3 +42,45 @@ Tant qu'un rapport n'est pas dans le dépôt, il est marqué « non importé ».
 
 *Ne pas lancer d'agent sur FTS5 local / profil backupd / primitives SQLite
 tant que la vague 1 n'est pas importée (ne pas recommencer sans raison).*
+
+## Vague 4 (2026-12-23, IA 1 — 13 agents, tous terminés ; dossiers dans `agents/`)
+
+| Agent | Mission | Résultat clé | Rapport |
+| --- | --- | --- | --- |
+| ios-sqlite | Vrai `libsqlite3` 27.3 | `malloc(nSpace)` exact ; adresses ; one-shot | `agents/ios-sqlite/RAPPORT.md` ✅ |
+| allocator-273 | Allocateur 27.3 | XZone par défaut ; bacs exacts ; tiny/small | `agents/allocator-273/RAPPORT.md` ✅ |
+| overflow-max | Débordements maximaux | 133 o (1024) → 5542 o (16384) ; générateur | `agents/overflow-max/RAPPORT.md` ✅ |
+| neighbor-target | Voisin `Fts5Data` par jointure | `out` → `pData` ; champs relus | `agents/neighbor-target/RAPPORT.md` ✅ |
+| sqlite-leak | Fuite d'adresse | `fts3_tokenizer` = base + `0x459c46b8` → `pwn` | `agents/sqlite-leak/RAPPORT.md` ✅ |
+| heap-prim | Débordement FTS5 initial | 52 o réels, octets contrôlés | `agents/heap-prim/RAPPORT.md` ✅ (note : §6 erroné, corrigé par ios-sqlite) |
+| jop-tokenizer | `fts3_tokenizer` appel | `blraaz`, aucune cible utile | `agents/jop-tokenizer/RAPPORT.md` ✅ |
+| kernel-nday | N-day noyau atteignable | aucun candidat | `agents/kernel-nday/RAPPORT.md` ✅ |
+| sptm-deep | SPTM endpoint 51 | `bootstrap_retype_frames`, auto-fencé | `agents/sptm-deep/RAPPORT.md` ✅ |
+| coretrust-274b1 | CoreTrust/AMFI 27.4b1 | pas de N-day | `agents/coretrust-274b1/RAPPORT.md` ✅ |
+| apple-353 | Fork Apple 3.53.0 | `fce5d43893` WRITE 2056 o ; UAF `Index` ; etc. | `agents/apple-353/RAPPORT.md` ✅ |
+| rtree-trigger | UAF R-Tree + trigger | UAF `Btree` (DoS) ; trigger = DML dans `vacuum_db` | `agents/rtree-trigger/RAPPORT.md` ✅ |
+| xzone-exploit | CVE-2026-154740 sous XZone | débordement réel → lecture varint adresse connue | `agents/xzone-exploit/RAPPORT.md` ✅ |
+
+**Échecs / limites** : XZone simulé mono-thread ; aucun test iPhone ; aucun exploit arm64e.
+**Suite proposée** : `fts5-filter` (exploiter `fce5d43893`), `vdbe-target` (lecture → écriture / free arbitraire), `dml-triggers`, `sidecars`, `test-c` (protocole appareil : fuite `fts3_tokenizer` bénigne + oracle de crash).
+
+## Vague 5 (2026-12-23, IA 1 — 3 agents, terminés ; dossiers dans `agents/`)
+
+| Agent | Mission | Résultat clé | Rapport |
+| --- | --- | --- | --- |
+| fts5-filter | Exploiter `fce5d43893` | débordement amplifié 15 994 o (simulé) ; en-tête `Fts5Data` contrôlé ; lecture varint seulement | `agents/fts5-filter/RAPPORT.md` ✅ |
+| vdbe-target | Lecture → écriture/VDBE | injection d'opcodes VDBE (102 o dans `aOp`), `OP_SqlExec` exécute un SQL à adresse connue ; pas d'écriture arbitraire | `agents/vdbe-target/RAPPORT.md` ✅ |
+| test-c | Préparer Test C appareil | `testc_leak.db`, `testc_crash_rtree.db`, inspecteur, protocole ; validé labo | `agents/test-c/RAPPORT.md` ✅ |
+
+**Limites** : XZone simulé mono-thread ; aucun test iPhone ; aucun exploit arm64e.
+**Suite proposée** : `vdbe-rop` (chaîner les opcodes vers écriture/appel ou fuite de pointeur tas), puis Test C1/C2 sur appareil avec accord humain.
+
+## Vague 6 (2026-12-23, IA 1 — 2 agents, terminés ; dossiers dans `agents/`)
+
+| Agent | Mission | Résultat clé | Rapport |
+| --- | --- | --- | --- |
+| vdbe-rop | Exploiter l'injection d'opcodes VDBE | `OP_SetCookie` = écriture 4 o relative (pcache1/page 1) ; RIP contrôlé via `MemPage.xParseCell` au labo x86_64 ; pas de PAC vérifié | `agents/vdbe-rop/RAPPORT.md` ✅ |
+| dml-triggers | Bugs DML via trigger | CVE-2026-119374 reproduit (194 o hors alloc, bac 640) ; autres non atteignables | `agents/dml-triggers/RAPPORT.md` ✅ |
+
+**Échecs / limites** : x86_64 sans PAC pour le RIP ; XZone simulé ; aucun test iPhone ; aucun exploit arm64e.
+**Suite proposée** : vérifier l'auth PAC de `xParseCell` dans le binaire 27.3 ; cibler les pointeurs de données du tampon pcache1 ; exploiter CVE-2026-119374 ; Test C1/C2 sur appareil.

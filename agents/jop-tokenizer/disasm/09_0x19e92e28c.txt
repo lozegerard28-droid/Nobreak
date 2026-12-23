@@ -1,0 +1,8 @@
+# 0x19e92e28c: writes double 1000000.0 at [x1+0x40], returns 0
+
+---- 0x19e92e28c..0x19e92e2a0 ----
+  0x19e92e28c: mov       x8, #0x848000000000
+  0x19e92e290: movk      x8, #0x412e, lsl #48
+  0x19e92e294: str       x8, [x1, #0x40]
+  0x19e92e298: mov       w0, #0
+  0x19e92e29c: ret       

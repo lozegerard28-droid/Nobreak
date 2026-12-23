@@ -1,0 +1,3 @@
+validator+handler (0xfffffff0270b2788..0xfffffff0270b2abc): 6 differing bytes; file offsets: ['0xae898', '0xae93c', '0xae984', '0xae9c8', '0xaea84', '0xaeab8']
+bootstrap_retype_frames (0xfffffff0270d4138..0xfffffff0270d4508): 8 differing bytes; file offsets: ['0xd01f4', '0xd0318', '0xd03cc', '0xd03f4', '0xd0480', '0xd0498', '0xd04d0', '0xd04ec']
+bootstrap_retype_papt_range (0xfffffff0270d538c..0xfffffff0270d5518): 6 differing bytes; file offsets: ['0xd1490', '0xd14b4', '0xd14cc', '0xd14e4', '0xd14fc', '0xd1514']

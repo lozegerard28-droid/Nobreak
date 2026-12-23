@@ -1,0 +1,45 @@
+=================================================================
+==23935==ERROR: AddressSanitizer: heap-use-after-free on address 0x521000006508 at pc 0x71e865ec696f bp 0x7ffe12e03c80 sp 0x7ffe12e03428
+READ of size 4101 at 0x521000006508 thread T0
+    #0 0x71e865ec696e in strlen ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:391
+    #1 0x59b065f14d7f in fts5HighlightAppend /tmp/sqlite-leak/sqlite-amalgamation-3540000/sqlite3.c:246086
+    #2 0x59b065f15b0d in fts5HighlightCb /tmp/sqlite-leak/sqlite-amalgamation-3540000/sqlite3.c:246136
+    #3 0x59b065edfbd7 in fts5UnicodeTokenize /tmp/sqlite-leak/sqlite-amalgamation-3540000/sqlite3.c:267774
+    #4 0x59b065eff018 in sqlite3Fts5Tokenize /tmp/sqlite-leak/sqlite-amalgamation-3540000/sqlite3.c:248001
+    #5 0x59b065eff1aa in fts5ApiTokenize_v2 /tmp/sqlite-leak/sqlite-amalgamation-3540000/sqlite3.c:263986
+    #6 0x59b065f15463 in fts5HighlightFunction /tmp/sqlite-leak/sqlite-amalgamation-3540000/sqlite3.c:246222
+    #7 0x59b065eff7f7 in fts5ApiInvoke /tmp/sqlite-leak/sqlite-amalgamation-3540000/sqlite3.c:264690
+    #8 0x59b065eff7f7 in fts5ApiCallback /tmp/sqlite-leak/sqlite-amalgamation-3540000/sqlite3.c:264736
+    #9 0x59b065fc61cb in sqlite3VdbeExec /tmp/sqlite-leak/sqlite-amalgamation-3540000/sqlite3.c:105287
+    #10 0x59b065fc8b1c in sqlite3Step /tmp/sqlite-leak/sqlite-amalgamation-3540000/sqlite3.c:94146
+    #11 0x59b065fc8b1c in sqlite3_step /tmp/sqlite-leak/sqlite-amalgamation-3540000/sqlite3.c:94207
+    #12 0x59b06602d47e in fts5SeekCursor /tmp/sqlite-leak/sqlite-amalgamation-3540000/sqlite3.c:263509
+    #13 0x59b066031895 in fts5ColumnMethod /tmp/sqlite-leak/sqlite-amalgamation-3540000/sqlite3.c:264871
+    #14 0x59b065fc519e in sqlite3VdbeExec /tmp/sqlite-leak/sqlite-amalgamation-3540000/sqlite3.c:104996
+    #15 0x59b065fc8b1c in sqlite3Step /tmp/sqlite-leak/sqlite-amalgamation-3540000/sqlite3.c:94146
+    #16 0x59b065fc8b1c in sqlite3_step /tmp/sqlite-leak/sqlite-amalgamation-3540000/sqlite3.c:94207
+    #17 0x59b06601f2a6 in execSql /tmp/sqlite-leak/sqlite-amalgamation-3540000/sqlite3.c:162146
+    #18 0x59b06601f31a in execSql /tmp/sqlite-leak/sqlite-amalgamation-3540000/sqlite3.c:162157
+    #19 0x59b06601f539 in execSqlF /tmp/sqlite-leak/sqlite-amalgamation-3540000/sqlite3.c:162177
+    #20 0x59b065faa0c7 in sqlite3RunVacuum /tmp/sqlite-leak/sqlite-amalgamation-3540000/sqlite3.c:162405
+    #21 0x59b065fc3626 in sqlite3VdbeExec /tmp/sqlite-leak/sqlite-amalgamation-3540000/sqlite3.c:104568
+    #22 0x59b065fc8b1c in sqlite3Step /tmp/sqlite-leak/sqlite-amalgamation-3540000/sqlite3.c:94146
+    #23 0x59b065fc8b1c in sqlite3_step /tmp/sqlite-leak/sqlite-amalgamation-3540000/sqlite3.c:94207
+    #24 0x59b065fc95ad in sqlite3_exec /tmp/sqlite-leak/sqlite-amalgamation-3540000/sqlite3.c:142812
+    #25 0x59b065ddcee9 in run_vacuum /workspace/chats/1649b7e087be247c5252312a/Nobreak/src/probe/vacuum_probe.c:136
+    #26 0x59b065ddd4c8 in main /workspace/chats/1649b7e087be247c5252312a/Nobreak/src/probe/vacuum_probe.c:198
+    #27 0x71e865b771c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #28 0x71e865b7728a in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #29 0x59b065ddcaa4 in _start (/tmp/sqlite-leak/sim_asan+0x37aa4) (BuildId: 929729b34ee4ccb5c2831a7b1200b84522ea5c82)
+
+0x521000006508 is located 8 bytes inside of 4112-byte region [0x521000006500,0x521000007510)
+freed by thread T0 here:
+    #0 0x71e865f454d8 in free ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:52
+    #1 0x59b065e24230 in sqlite3MemFree /tmp/sqlite-leak/sqlite-amalgamation-3540000/sqlite3.c:28420
+    #2 0x59b065e2fbd2 in sqlite3_free /tmp/sqlite-leak/sqlite-amalgamation-3540000/sqlite3.c:32209
+    #3 0x59b065e3345e in sqlite3DbNNFreeNN /tmp/sqlite-leak/sqlite-amalgamation-3540000/sqlite3.c:32303
+    #4 0x59b065e33a14 in releaseMemArray /tmp/sqlite-leak/sqlite-amalgamation-3540000/sqlite3.c:89672
+    #5 0x59b065f56686 in closeAllCursors /tmp/sqlite-leak/sqlite-amalgamation-3540000/sqlite3.c:90307
+    #6 0x59b065f56686 in sqlite3VdbeHalt /tmp/sqlite-leak/sqlite-amalgamation-3540000/sqlite3.c:90798
+    #7 0x59b065f587ea in sqlite3VdbeReset /tmp/sqlite-leak/sqlite-amalgamation-3540000/sqlite3.c:91057
+    #8 0x59b065f612c1 in sqlite3_reset /tmp/sqlite-leak/sqlite-amalgamation-3540000/sqlite3.c:93359

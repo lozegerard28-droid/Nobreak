@@ -1,0 +1,19 @@
+== bin 4096 XZALLOC (page_size=1024, CROSS JOIN)
+XZALLOC seq=1992 op=M ptr=0x7f94e9d06000 binblk=4096 zone=tiny chunk=24 bidx=0 req=4000 block=4096 alive=1 bt=0x4f8085,0x449c93,0x4282c5,0x434695,0x4346e1,0x43b561,0x43b5e4,0x43b67e,
+XZALLOC seq=2256 op=M ptr=0x7f94e9d07000 binblk=4096 zone=tiny chunk=24 bidx=1 req=4096 block=4096 alive=1 bt=0x449ce5,0x425836,0x428265,0x461880,0x465390,0x469dc2,0x4e6881,0x4e6fff,
+XZALLOC seq=2261 op=M ptr=0x7f94e9d08000 binblk=4096 zone=tiny chunk=24 bidx=2 req=4056 block=4096 alive=1 bt=0x449ce5,0x425836,0x42cc3d,0x45d60e,0x4e6927,0x4e6fff,0x4e7216,0x4e72d8,
+XZALLOC seq=2263 op=F ptr=0x7f94e9d07000 binblk=4096 zone=tiny chunk=24 bidx=1 req=4096 block=4096 alive=0 bt=0x449ce5,0x425836,0x428265,0x461880,0x465390,0x469dc2,0x4e6881,0x4e6fff,
+XZALLOC seq=2440 op=M ptr=0x7f94e9d07000 binblk=4096 zone=tiny chunk=24 bidx=1 req=4096 block=4096 alive=1 bt=0x449ce5,0x425836,0x428265,0x461880,0x465390,0x4df2de,0x4df622,0x4e1175,
+XZALLOC seq=2483 op=F ptr=0x7f94e9d07000 binblk=4096 zone=tiny chunk=24 bidx=1 req=4096 block=4096 alive=0 bt=0x449ce5,0x425836,0x428265,0x461880,0x465390,0x4df2de,0x4df622,0x4e1175,
+XZALLOC seq=2510 op=M ptr=0x7f94e9d07000 binblk=4096 zone=tiny chunk=24 bidx=1 req=4096 block=4096 alive=1 bt=0x449ce5,0x425836,0x428265,0x461880,0x465390,0x4df2de,0x4df622,0x4e1175,
+XZALLOC seq=2551 op=F ptr=0x7f94e9d08000 binblk=4096 zone=tiny chunk=24 bidx=2 req=4056 block=4096 alive=0 bt=0x449ce5,0x425836,0x42cc3d,0x45d60e,0x4e6927,0x4e6fff,0x4e7216,0x4e72d8,
+== NBFILT payload chunk (n=4096 -> 4166)
+NBFILT exit pBuf=0x7f94e9d3e7a8 p=0x7f94e9d07000 n=4096 nSpace=4096 eState=1\nNBFILT entry pBuf=0x7f94e9d3e7a8 p=0x7f94e9d07000 n=4096 nSpace=4096 pChunk=0x7f94e9d62324 nChunk=64 eState=1\nNBFILT1 over pBuf=0x7f94e9d3e7a8 p=0x7f94e9d07000 n=4096 nSpace=4096 pChunk=0x7f94e9d62324 nChunk=64 i=70 iStart=0 len=70 eState=1 -> write_end=4166 over_nSpace=70 over_block=70\nXZOVERFLOW rowid=0 out.p=0x7f94e9d07000 out.n=4096 nSpace=4096 block=4096 zone=tiny chunk=24 bidx=1 len=70 write_end=4166 beyond_block=70 src_head=a053530000000000160000001600000000000000000000000000000000000000
+NBFILT exit pBuf=0x7f94e9d3e7a8 p=0x7f94e9d07000 n=4096 nSpace=4096 eState=1\nNBFILT entry pBuf=0x7f94e9d3e7a8 p=0x7f94e9d07000 n=4096 nSpace=4096 pChunk=0x7f94e9d62324 nChunk=64 eState=1\nNBFILT1 over pBuf=0x7f94e9d3e7a8 p=0x7f94e9d07000 n=4096 nSpace=4096 pChunk=0x7f94e9d62324 nChunk=64 i=70 iStart=0 len=70 eState=1 -> write_end=4166 over_nSpace=70 over_block=70\nXZOVERFLOW rowid=0 out.p=0x7f94e9d07000 out.n=4096 nSpace=4096 block=4096 zone=tiny chunk=24 bidx=1 len=70 write_end=4166 beyond_block=70 src_head=a053530000000000160000001600000000000000000000000000000000000000
+== XZREPORT overflow neighbor / next live object
+XZREPORT tag=overflow ptr=0x7f94e9d07000 req=4096 block=4096 zone=tiny chunk=24 bidx=1 out_n=0 nSpace=4096 block_end=0x7f94e9d08000
+XZREPORT next seq=2261 alive=1 ptr=0x7f94e9d08000 req=4056 block=4096 zone=tiny chunk=24 bidx=2 delta=4096 head=1080d0e9947f0000c00f0000c00f000087fffffe01100187fffffe00020187ff
+XZREPORT tag=overflow ptr=0x7f94e9d07000 req=4096 block=4096 zone=tiny chunk=24 bidx=1 out_n=1016 nSpace=4096 block_end=0x7f94e9d08000
+== NBSEGNEXT after corruption (fake leaf 0x5353a0)
+NBSEGNEXT pSeg=(nil) pLeaf=0x7f94e9d08000 a=0x5353a0 nn=22 szLeaf=22 iLeafOffset=6 nPos=8 iRowid=2147483393
+NBSEGNEXT pSeg=(nil) pLeaf=0x7f94e9d08000 a=0x5353a0 nn=22 szLeaf=22 iLeafOffset=21 nPos=1 iRowid=75735712598

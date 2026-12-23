@@ -1,0 +1,74 @@
+# fts3InitVtab 0x19e8ca2d8..0x19e8cc7c8: frame 0x140, x29=sp+0x130, pTokenizer at [x29-0x70]=sp+0xc0; saved x28..x30 at sp+0xe0..0x140; tokenize= call 0x19e8ca874, default simple call 0x19e8cb270; error/xDestroy 0x19e8cb0e4..0x19e8cb0fc (blraaz x9)
+
+---- 0x19e8ca2d8..0x19e8ca330 ----
+  0x19e8ca2d8: pacibsp   
+  0x19e8ca2dc: sub       sp, sp, #0x140
+  0x19e8ca2e0: stp       x28, x27, [sp, #0xe0]
+  0x19e8ca2e4: stp       x26, x25, [sp, #0xf0]
+  0x19e8ca2e8: stp       x24, x23, [sp, #0x100]
+  0x19e8ca2ec: stp       x22, x21, [sp, #0x110]
+  0x19e8ca2f0: stp       x20, x19, [sp, #0x120]
+  0x19e8ca2f4: stp       x29, x30, [sp, #0x130]
+  0x19e8ca2f8: add       x29, sp, #0x130
+  0x19e8ca2fc: mov       x24, x6
+  0x19e8ca300: stur      x5, [x29, #-0x80]
+  0x19e8ca304: mov       x21, x4
+  0x19e8ca308: mov       x19, x3
+  0x19e8ca30c: mov       x25, x2
+  0x19e8ca310: mov       x28, x1
+  0x19e8ca314: mov       x22, x0
+  0x19e8ca318: stur      wzr, [x29, #-0x64]
+  0x19e8ca31c: ldp       x8, x0, [x4]
+  0x19e8ca320: ldrb      w20, [x8, #3]
+  0x19e8ca324: stur      xzr, [x29, #-0x70]
+  0x19e8ca328: bl        #0x1a00d09e0
+  0x19e8ca32c: mov       x23, x0
+
+---- 0x19e8ca85c..0x19e8ca880 ----
+  0x19e8ca85c: cbnz      w8, #0x19e8ca7dc
+  0x19e8ca860: b         #0x19e8ca888
+  0x19e8ca864: add       x1, x19, #9
+  0x19e8ca868: sub       x2, x29, #0x70
+  0x19e8ca86c: ldr       x0, [sp, #0x88]
+  0x19e8ca870: ldr       x3, [sp, #0x68]
+  0x19e8ca874: bl        #0x19e8cc7c8
+  0x19e8ca878: stur      w0, [x29, #-0x64]
+  0x19e8ca87c: b         #0x19e8ca4d4
+
+---- 0x19e8cb25c..0x19e8cb27c ----
+  0x19e8cb25c: adrp      x1, #0x19e941000
+  0x19e8cb260: add       x1, x1, #0xd2f
+  0x19e8cb264: sub       x2, x29, #0x70
+  0x19e8cb268: ldr       x0, [sp, #0x88]
+  0x19e8cb26c: ldr       x3, [sp, #0x68]
+  0x19e8cb270: bl        #0x19e8cc7c8
+  0x19e8cb274: stur      w0, [x29, #-0x64]
+  0x19e8cb278: cbz       w0, #0x19e8cb164
+
+---- 0x19e8cb0bc..0x19e8cb124 ----
+  0x19e8cb0bc: ldur      w0, [x29, #-0x64]
+  0x19e8cb0c0: cbz       w0, #0x19e8cb0d8
+  0x19e8cb0c4: cbz       x24, #0x19e8cb0e4
+  0x19e8cb0c8: mov       x0, x24
+  0x19e8cb0cc: bl        #0x19e8c71a4
+  0x19e8cb0d0: ldur      w0, [x29, #-0x64]
+  0x19e8cb0d4: b         #0x19e8cb104
+  0x19e8cb0d8: ldur      x8, [x29, #-0x80]
+  0x19e8cb0dc: str       x24, [x8]
+  0x19e8cb0e0: b         #0x19e8cb104
+  0x19e8cb0e4: ldur      x8, [x29, #-0x70]
+  0x19e8cb0e8: cbz       x8, #0x19e8cb104
+  0x19e8cb0ec: ldr       x9, [x8]
+  0x19e8cb0f0: ldr       x9, [x9, #0x10]
+  0x19e8cb0f4: mov       x19, x0
+  0x19e8cb0f8: mov       x0, x8
+  0x19e8cb0fc: blraaz    x9
+  0x19e8cb100: mov       x0, x19
+  0x19e8cb104: ldp       x29, x30, [sp, #0x130]
+  0x19e8cb108: ldp       x20, x19, [sp, #0x120]
+  0x19e8cb10c: ldp       x22, x21, [sp, #0x110]
+  0x19e8cb110: ldp       x24, x23, [sp, #0x100]
+  0x19e8cb114: ldp       x26, x25, [sp, #0xf0]
+  0x19e8cb118: ldp       x28, x27, [sp, #0xe0]
+  0x19e8cb11c: add       sp, sp, #0x140
+  0x19e8cb120: retab     

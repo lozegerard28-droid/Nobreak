@@ -1,0 +1,74 @@
+== changed: old=0xfffffff009510214 (72 B) new=0xfffffff0095b4ae4 (80 B) insns 18 -> 20
+
+== old annotated ==
+0xfffffff009510214: bti       c
+0xfffffff009510218: pacibsp
+0xfffffff00951021c: sub       sp, sp, #0x30
+0xfffffff009510220: stp       x29, x30, [sp, #0x20]
+0xfffffff009510224: add       x29, sp, #0x20
+0xfffffff009510228: mov       x5, x4
+0xfffffff00951022c: mov       x4, x3
+0xfffffff009510230: stp       xzr, xzr, [sp]
+0xfffffff009510234: adrp      x8, #0xfffffff007f75000
+0xfffffff009510238: add       x8, x8, #0x350                              ; __DATA_CONST.__const+0x35c0; data=03000000000000000000400000000000
+0xfffffff00951023c: str       x8, [sp, #0x10]
+0xfffffff009510240: mov       w3, #1
+0xfffffff009510244: mov       x6, #0
+0xfffffff009510248: mov       x7, #0
+0xfffffff00951024c: bl        #0xfffffff00950fecc                         ; F42
+0xfffffff009510250: ldp       x29, x30, [sp, #0x20]
+0xfffffff009510254: add       sp, sp, #0x30
+0xfffffff009510258: retab
+
+== new annotated ==
+0xfffffff0095b4ae4: bti       c
+0xfffffff0095b4ae8: pacibsp
+0xfffffff0095b4aec: sub       sp, sp, #0x40
+0xfffffff0095b4af0: stp       x29, x30, [sp, #0x30]
+0xfffffff0095b4af4: add       x29, sp, #0x30
+0xfffffff0095b4af8: mov       x5, x4
+0xfffffff0095b4afc: mov       x4, x3
+0xfffffff0095b4b00: stp       xzr, xzr, [sp]
+0xfffffff0095b4b04: str       xzr, [sp, #0x20]
+0xfffffff0095b4b08: str       wzr, [sp, #0x18]
+0xfffffff0095b4b0c: adrp      x8, #0xfffffff007f8e000
+0xfffffff0095b4b10: add       x8, x8, #0xd98                              ; __DATA_CONST.__const+0x35c0; data=03000000000000000000400000000000
+0xfffffff0095b4b14: str       x8, [sp, #0x10]
+0xfffffff0095b4b18: mov       w3, #1
+0xfffffff0095b4b1c: mov       x6, #0
+0xfffffff0095b4b20: mov       x7, #0
+0xfffffff0095b4b24: bl        #0xfffffff0095b4764                         ; F42
+0xfffffff0095b4b28: ldp       x29, x30, [sp, #0x30]
+0xfffffff0095b4b2c: add       sp, sp, #0x40
+0xfffffff0095b4b30: retab
+
+== normalised diff ==
+--- old
++++ new
+@@ -1,18 +1,20 @@
+ bti c
+ pacibsp 
+-sub sp, sp, #0x30
+-stp x29, x30, [sp, #0x20]
+-add x29, sp, #0x20
++sub sp, sp, #0x40
++stp x29, x30, [sp, #0x30]
++add x29, sp, #0x30
+ mov x5, x4
+ mov x4, x3
+ stp xzr, xzr, [sp]
++str xzr, [sp, #0x20]
++str wzr, [sp, #0x18]
+ adrp x8, #TGT
+-add x8, x8, #0x350
++add x8, x8, #0xd98
+ str x8, [sp, #0x10]
+ mov w3, #1
+ mov x6, #0
+ mov x7, #0
+ bl #TGT
+-ldp x29, x30, [sp, #0x20]
+-add sp, sp, #0x30
++ldp x29, x30, [sp, #0x30]
++add sp, sp, #0x40
+ retab 

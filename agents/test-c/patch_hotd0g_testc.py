@@ -1,0 +1,91 @@
+#!/usr/bin/env python3
+"""
+patch_hotd0g_testc.py - re-embed a Test C database in an already patched hotd0g
+source tree (lab/tests/patch_hotd0g.py) so its Write button puts THAT database
+in the app's own Documents folder.
+
+Prerequisite: hotd0g source already patched with lab/tests/patch_hotd0g.py
+(marker "// BEGIN benign-smuggle test" present).
+
+Usage:
+    python3 patch_hotd0g_testc.py <path-to-hotd0g-source> [--db testc_leak.db]
+
+The default --db is agents/test-c/testc_leak.db next to this script. You can
+pass testc_crash_rtree.db for the crash oracle (test C2).
+Originals are saved once as *.pre-testc.bak.
+It only edits ContentView.swift (embedded base64 and file name in the test
+section / functions); it does not touch lab/tests/ or the hotd0g upstream repo
+unless you pass its path.
+"""
+import argparse
+import base64
+import os
+import re
+import shutil
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+MARKER = "// BEGIN benign-smuggle test"
+
+
+def find_src(arg):
+    a = os.path.abspath(arg)
+    for c in (a, os.path.join(a, "poc", "hotd0g"), os.path.join(a, "hotd0g")):
+        if os.path.isfile(os.path.join(c, "ContentView.swift")) and \
+           os.path.isfile(os.path.join(c, "Hotd0gShim.m")):
+            return c
+    sys.exit("ERROR: hotd0g source folder not found (need ContentView.swift and Hotd0gShim.m)")
+
+
+def wrap96(s, width=96):
+    return "\n".join(s[i:i + width] for i in range(0, len(s), width))
+
+
+def main():
+    ap = argparse.ArgumentParser(description="Embed a Test C DB in patched hotd0g.")
+    ap.add_argument("hotd0g_src", help="hotd0g source folder (root, poc/ or poc/hotd0g/)")
+    ap.add_argument("--db", default=os.path.join(HERE, "testc_leak.db"),
+                    help="database to embed (default: agents/test-c/testc_leak.db)")
+    args = ap.parse_args()
+
+    src = find_src(args.hotd0g_src)
+    db = os.path.abspath(args.db)
+    if not os.path.isfile(db):
+        sys.exit("ERROR: database not found: %s" % db)
+    filename = os.path.basename(db)
+    with open(db, "rb") as f:
+        data = f.read()
+    b64 = base64.b64encode(data).decode("ascii")
+
+    p = os.path.join(src, "ContentView.swift")
+    s = open(p, "r", encoding="utf-8").read()
+    if MARKER not in s:
+        sys.exit("ERROR: ContentView.swift is not patched with lab/tests/patch_hotd0g.py first "
+                 "(marker %r absent)." % MARKER)
+    bak = p + ".pre-testc.bak"
+    if not os.path.exists(bak):
+        shutil.copy2(p, bak)
+
+    pat = re.compile(r'(private let BENIGN_SMUGGLE_B64 = """\n)(.*?)(\n""")', re.S)
+    if not pat.search(s):
+        sys.exit("ERROR: BENIGN_SMUGGLE_B64 literal not found in ContentView.swift")
+    s = pat.sub(lambda m: m.group(1) + wrap96(b64) + m.group(3), s, count=1)
+
+    # File name used by the Write/Delete buttons and the two Swift functions.
+    old_name = "benign_smuggle.db"
+    n = s.count(old_name)
+    s = s.replace(old_name, filename)
+
+    open(p, "w", encoding="utf-8").write(s)
+    print("hotd0g source :", src)
+    print("embedded DB   : %s (%d bytes, sha256 %s)" % (filename, len(data),
+          __import__("hashlib").sha256(data).hexdigest()))
+    print("renamed       : %d occurrence(s) of %r -> %r" % (n, old_name, filename))
+    print("patched       :", p)
+    print("backup        :", bak)
+    print("Next: rebuild/reinstall hotd0g (e.g. `xtool-beta dev run --scheme hotd0g`),")
+    print("open the app, press 'Write %s to Documents', check the log." % filename)
+
+
+if __name__ == "__main__":
+    main()

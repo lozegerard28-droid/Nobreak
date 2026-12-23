@@ -1,0 +1,79 @@
+== changed: old=0xfffffff00950c6e4 (76 B) new=0xfffffff0095b0f64 (88 B) insns 19 -> 22
+
+== old annotated ==
+0xfffffff00950c6e4: bti       c
+0xfffffff00950c6e8: pacibsp
+0xfffffff00950c6ec: sub       sp, sp, #0x30
+0xfffffff00950c6f0: stp       x29, x30, [sp, #0x20]
+0xfffffff00950c6f4: add       x29, sp, #0x20
+0xfffffff00950c6f8: mov       x5, x3
+0xfffffff00950c6fc: mov       x4, x2
+0xfffffff00950c700: stp       xzr, xzr, [sp]
+0xfffffff00950c704: adrp      x8, #0xfffffff007f71000
+0xfffffff00950c708: add       x8, x8, #0xd90                              ; __DATA_CONST.__const+0x0; data=03000000000000000000000000000000
+0xfffffff00950c70c: str       x8, [sp, #0x10]
+0xfffffff00950c710: mov       w2, #0
+0xfffffff00950c714: mov       w3, #1
+0xfffffff00950c718: mov       x6, #0
+0xfffffff00950c71c: mov       x7, #0
+0xfffffff00950c720: bl        #0xfffffff00950fecc                         ; F42
+0xfffffff00950c724: ldp       x29, x30, [sp, #0x20]
+0xfffffff00950c728: add       sp, sp, #0x30
+0xfffffff00950c72c: retab
+
+== new annotated ==
+0xfffffff0095b0f64: bti       c
+0xfffffff0095b0f68: pacibsp
+0xfffffff0095b0f6c: sub       sp, sp, #0x40
+0xfffffff0095b0f70: stp       x29, x30, [sp, #0x30]
+0xfffffff0095b0f74: add       x29, sp, #0x30
+0xfffffff0095b0f78: mov       x5, x3
+0xfffffff0095b0f7c: mov       x4, x2
+0xfffffff0095b0f80: stp       xzr, xzr, [sp]
+0xfffffff0095b0f84: str       xzr, [sp, #0x20]
+0xfffffff0095b0f88: mov       w8, #2
+0xfffffff0095b0f8c: str       w8, [sp, #0x18]
+0xfffffff0095b0f90: adrp      x8, #0xfffffff007f8b000
+0xfffffff0095b0f94: add       x8, x8, #0x7d8                              ; __DATA_CONST.__const+0x0; data=03000000000000000000000000000000
+0xfffffff0095b0f98: str       x8, [sp, #0x10]
+0xfffffff0095b0f9c: mov       w2, #0
+0xfffffff0095b0fa0: mov       w3, #1
+0xfffffff0095b0fa4: mov       x6, #0
+0xfffffff0095b0fa8: mov       x7, #0
+0xfffffff0095b0fac: bl        #0xfffffff0095b4764                         ; F42
+0xfffffff0095b0fb0: ldp       x29, x30, [sp, #0x30]
+0xfffffff0095b0fb4: add       sp, sp, #0x40
+0xfffffff0095b0fb8: retab
+
+== normalised diff ==
+--- old
++++ new
+@@ -1,19 +1,22 @@
+ bti c
+ pacibsp 
+-sub sp, sp, #0x30
+-stp x29, x30, [sp, #0x20]
+-add x29, sp, #0x20
++sub sp, sp, #0x40
++stp x29, x30, [sp, #0x30]
++add x29, sp, #0x30
+ mov x5, x3
+ mov x4, x2
+ stp xzr, xzr, [sp]
++str xzr, [sp, #0x20]
++mov w8, #2
++str w8, [sp, #0x18]
+ adrp x8, #TGT
+-add x8, x8, #0xd90
++add x8, x8, #0x7d8
+ str x8, [sp, #0x10]
+ mov w2, #0
+ mov w3, #1
+ mov x6, #0
+ mov x7, #0
+ bl #TGT
+-ldp x29, x30, [sp, #0x20]
+-add sp, sp, #0x30
++ldp x29, x30, [sp, #0x30]
++add sp, sp, #0x40
+ retab 

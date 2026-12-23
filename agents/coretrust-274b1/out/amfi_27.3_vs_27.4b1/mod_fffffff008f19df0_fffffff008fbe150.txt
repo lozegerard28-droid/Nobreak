@@ -1,0 +1,60 @@
+== changed: old=0xfffffff008f19df0 (72 B) new=0xfffffff008fbe150 (72 B) insns 18 -> 18
+
+== old annotated ==
+0xfffffff008f19df0: bti       c
+0xfffffff008f19df4: pacibsp
+0xfffffff008f19df8: sub       sp, sp, #0x30
+0xfffffff008f19dfc: stp       x29, x30, [sp, #0x20]
+0xfffffff008f19e00: add       x29, sp, #0x20
+0xfffffff008f19e04: ldr       x16, [x0]
+0xfffffff008f19e08: autda     x16, x1
+0xfffffff008f19e0c: ldr       x8, [x16, #0xa0]!
+0xfffffff008f19e10: movk      x16, #0xbb9b, lsl #48
+0xfffffff008f19e14: blraa     x8, x16
+0xfffffff008f19e18: mov       w8, #0x1594
+0xfffffff008f19e1c: adrp      x9, #0xfffffff007645000
+0xfffffff008f19e20: add       x9, x9, #0x3ff                              ; __TEXT.__cstring+0x5607; str='AppleMobileFileIntegrity.cpp'
+0xfffffff008f19e24: stp       x9, x8, [sp, #8]
+0xfffffff008f19e28: str       x0, [sp]
+0xfffffff008f19e2c: adrp      x0, #0xfffffff007645000
+0xfffffff008f19e30: add       x0, x0, #0xdf4                              ; __TEXT.__cstring+0x5ffc; str='"AMFI: amfi-only-platform-code has unexpected size (%u)!" @%s:%d'
+0xfffffff008f19e34: bl        #0xfffffff008f1b828                         ; stub#198 got[198] raw=0x8011000003aa3ed0
+
+== new annotated ==
+0xfffffff008fbe150: bti       c
+0xfffffff008fbe154: pacibsp
+0xfffffff008fbe158: sub       sp, sp, #0x30
+0xfffffff008fbe15c: stp       x29, x30, [sp, #0x20]
+0xfffffff008fbe160: add       x29, sp, #0x20
+0xfffffff008fbe164: ldr       x16, [x0]
+0xfffffff008fbe168: autda     x16, x1
+0xfffffff008fbe16c: ldr       x8, [x16, #0xa0]!
+0xfffffff008fbe170: movk      x16, #0xbb9b, lsl #48
+0xfffffff008fbe174: blraa     x8, x16
+0xfffffff008fbe178: mov       w8, #0x159c
+0xfffffff008fbe17c: adrp      x9, #0xfffffff00765c000
+0xfffffff008fbe180: add       x9, x9, #0x7ef                              ; __TEXT.__cstring+0x5607; str='AppleMobileFileIntegrity.cpp'
+0xfffffff008fbe184: stp       x9, x8, [sp, #8]
+0xfffffff008fbe188: str       x0, [sp]
+0xfffffff008fbe18c: adrp      x0, #0xfffffff00765d000
+0xfffffff008fbe190: add       x0, x0, #0x234                              ; __TEXT.__cstring+0x604c; str='"AMFI: amfi-only-platform-code has unexpected size (%u)!" @%s:%d'
+0xfffffff008fbe194: bl        #0xfffffff008fbfb88                         ; stub#198 got[198] raw=0x8011000003b5b8b8
+
+== normalised diff ==
+--- old
++++ new
+@@ -8,11 +8,11 @@
+ ldr x8, [x16, #0xa0]!
+ movk x16, #0xbb9b, lsl #48
+ blraa x8, x16
+-mov w8, #0x1594
++mov w8, #0x159c
+ adrp x9, #TGT
+-add x9, x9, #0x3ff
++add x9, x9, #0x7ef
+ stp x9, x8, [sp, #8]
+ str x0, [sp]
+ adrp x0, #TGT
+-add x0, x0, #0xdf4
++add x0, x0, #0x234
+ bl #TGT

@@ -1,0 +1,99 @@
+[F5READ] rowid=10 nByte=12 nAlloc=48
+[F5READ] rowid=1 nByte=2 nAlloc=38
+[F5READ] rowid=137438953473 nByte=1330 nAlloc=1366
+[SEC] before: nPg=1330 iPgIdx=274 nIdx=1056 iOff=10 iNextOff=20 nShift=10 iDelKeyOff=14 bDel=0
+[SEC] after: nPg=865 iPgIdx=264 nIdx=1056
+[F5READ] rowid=137438953473 nByte=865 nAlloc=901
+[SEC] before: nPg=865 iPgIdx=264 nIdx=601 iOff=11 iNextOff=20 nShift=9 iDelKeyOff=13 bDel=0
+[SEC] after: nPg=855 iPgIdx=255 nIdx=601
+[F5READ] rowid=137438953473 nByte=855 nAlloc=891
+[SEC] before: nPg=855 iPgIdx=255 nIdx=600 iOff=10 iNextOff=20 nShift=10 iDelKeyOff=14 bDel=0
+[SEC] after: nPg=844 iPgIdx=245 nIdx=600
+[F5READ] rowid=137438953473 nByte=844 nAlloc=880
+[SEC] before: nPg=844 iPgIdx=245 nIdx=599 iOff=13 iNextOff=22 nShift=9 iDelKeyOff=13 bDel=0
+[SEC] after: nPg=834 iPgIdx=236 nIdx=599
+[F5READ] rowid=137438953473 nByte=834 nAlloc=870
+[SEC] before: nPg=834 iPgIdx=236 nIdx=598 iOff=11 iNextOff=23 nShift=12 iDelKeyOff=16 bDel=0
+[SEC] after: nPg=821 iPgIdx=224 nIdx=598
+[F5READ] rowid=137438953473 nByte=821 nAlloc=857
+[SEC] before: nPg=821 iPgIdx=224 nIdx=597 iOff=10 iNextOff=19 nShift=9 iDelKeyOff=14 bDel=0
+[SEC] after: nPg=811 iPgIdx=215 nIdx=597
+[F5READ] rowid=137438953473 nByte=811 nAlloc=847
+[SEC] before: nPg=811 iPgIdx=215 nIdx=596 iOff=11 iNextOff=20 nShift=9 iDelKeyOff=13 bDel=0
+[SEC] after: nPg=801 iPgIdx=206 nIdx=596
+[F5READ] rowid=137438953473 nByte=801 nAlloc=837
+[SEC] before: nPg=801 iPgIdx=206 nIdx=595 iOff=8 iNextOff=19 nShift=11 iDelKeyOff=14 bDel=0
+[SEC] after: nPg=789 iPgIdx=195 nIdx=595
+[F5READ] rowid=137438953473 nByte=789 nAlloc=825
+[SEC] before: nPg=789 iPgIdx=195 nIdx=594 iOff=8 iNextOff=15 nShift=7 iDelKeyOff=11 bDel=0
+[SEC] after: nPg=781 iPgIdx=188 nIdx=594
+[F5READ] rowid=137438953473 nByte=781 nAlloc=817
+[SEC] before: nPg=781 iPgIdx=188 nIdx=593 iOff=8 iNextOff=15 nShift=7 iDelKeyOff=11 bDel=0
+[SEC] after: nPg=773 iPgIdx=181 nIdx=593
+[F5READ] rowid=137438953473 nByte=773 nAlloc=809
+[SEC] before: nPg=773 iPgIdx=181 nIdx=592 iOff=8 iNextOff=15 nShift=7 iDelKeyOff=11 bDel=0
+[SEC] after: nPg=765 iPgIdx=174 nIdx=592
+[F5READ] rowid=137438953473 nByte=765 nAlloc=801
+[SEC] before: nPg=765 iPgIdx=174 nIdx=591 iOff=8 iNextOff=15 nShift=7 iDelKeyOff=11 bDel=0
+[SEC] after: nPg=757 iPgIdx=167 nIdx=591
+[F5READ] rowid=137438953473 nByte=757 nAlloc=793
+[SEC] before: nPg=757 iPgIdx=167 nIdx=590 iOff=8 iNextOff=15 nShift=7 iDelKeyOff=11 bDel=0
+[SEC] after: nPg=749 iPgIdx=160 nIdx=590
+[F5READ] rowid=137438953473 nByte=749 nAlloc=785
+[SEC] before: nPg=749 iPgIdx=160 nIdx=589 iOff=8 iNextOff=14 nShift=6 iDelKeyOff=11 bDel=0
+[SEC] after: nPg=742 iPgIdx=154 nIdx=589
+[F5READ] rowid=137438953473 nByte=742 nAlloc=778
+[SEC] before: nPg=742 iPgIdx=154 nIdx=588 iOff=8 iNextOff=15 nShift=7 iDelKeyOff=11 bDel=0
+[SEC] after: nPg=734 iPgIdx=147 nIdx=588
+[F5READ] rowid=137438953473 nByte=734 nAlloc=770
+[SEC] before: nPg=734 iPgIdx=147 nIdx=587 iOff=9 iNextOff=17 nShift=8 iDelKeyOff=11 bDel=0
+[SEC] after: nPg=729 iPgIdx=139 nIdx=587
+[F5READ] rowid=137438953473 nByte=729 nAlloc=765
+[SEC] before: nPg=729 iPgIdx=139 nIdx=590 iOff=9 iNextOff=17 nShift=8 iDelKeyOff=12 bDel=0
+[SEC] after: nPg=712 iPgIdx=131 nIdx=590
+[F5READ] rowid=137438953473 nByte=712 nAlloc=748
+[SEC] before: nPg=712 iPgIdx=131 nIdx=581 iOff=9 iNextOff=17 nShift=8 iDelKeyOff=12 bDel=0
+[SEC] after: nPg=703 iPgIdx=123 nIdx=581
+[F5READ] rowid=137438953473 nByte=703 nAlloc=739
+[SEC] before: nPg=703 iPgIdx=123 nIdx=580 iOff=9 iNextOff=17 nShift=8 iDelKeyOff=12 bDel=0
+[SEC] after: nPg=694 iPgIdx=115 nIdx=580
+[F5READ] rowid=137438953473 nByte=694 nAlloc=730
+[SEC] before: nPg=694 iPgIdx=115 nIdx=579 iOff=9 iNextOff=17 nShift=8 iDelKeyOff=12 bDel=0
+[SEC] after: nPg=685 iPgIdx=107 nIdx=579
+[F5READ] rowid=137438953473 nByte=685 nAlloc=721
+[SEC] before: nPg=685 iPgIdx=107 nIdx=578 iOff=9 iNextOff=17 nShift=8 iDelKeyOff=12 bDel=0
+[SEC] after: nPg=676 iPgIdx=99 nIdx=578
+[F5READ] rowid=137438953473 nByte=676 nAlloc=712
+[SEC] before: nPg=676 iPgIdx=99 nIdx=577 iOff=9 iNextOff=16 nShift=7 iDelKeyOff=12 bDel=0
+[SEC] after: nPg=668 iPgIdx=92 nIdx=577
+[F5READ] rowid=137438953473 nByte=668 nAlloc=704
+[SEC] before: nPg=668 iPgIdx=92 nIdx=576 iOff=9 iNextOff=17 nShift=8 iDelKeyOff=12 bDel=0
+[SEC] after: nPg=659 iPgIdx=84 nIdx=576
+[F5READ] rowid=137438953473 nByte=659 nAlloc=695
+[SEC] before: nPg=659 iPgIdx=84 nIdx=575 iOff=10 iNextOff=19 nShift=9 iDelKeyOff=12 bDel=0
+[SEC] after: nPg=649 iPgIdx=75 nIdx=575
+[F5READ] rowid=137438953473 nByte=649 nAlloc=685
+[SEC] before: nPg=649 iPgIdx=75 nIdx=574 iOff=10 iNextOff=19 nShift=9 iDelKeyOff=13 bDel=0
+[SEC] after: nPg=639 iPgIdx=66 nIdx=574
+[F5READ] rowid=137438953473 nByte=639 nAlloc=675
+[SEC] before: nPg=639 iPgIdx=66 nIdx=573 iOff=10 iNextOff=19 nShift=9 iDelKeyOff=13 bDel=0
+[SEC] after: nPg=629 iPgIdx=57 nIdx=573
+[F5READ] rowid=137438953473 nByte=629 nAlloc=665
+[SEC] before: nPg=629 iPgIdx=57 nIdx=572 iOff=10 iNextOff=19 nShift=9 iDelKeyOff=13 bDel=0
+[SEC] after: nPg=619 iPgIdx=48 nIdx=572
+[F5READ] rowid=137438953473 nByte=619 nAlloc=655
+[SEC] before: nPg=619 iPgIdx=48 nIdx=571 iOff=10 iNextOff=19 nShift=9 iDelKeyOff=13 bDel=0
+[SEC] after: nPg=609 iPgIdx=39 nIdx=571
+[F5READ] rowid=137438953473 nByte=609 nAlloc=645
+[SEC] before: nPg=609 iPgIdx=39 nIdx=570 iOff=10 iNextOff=19 nShift=9 iDelKeyOff=13 bDel=0
+[SEC] after: nPg=599 iPgIdx=30 nIdx=570
+[F5READ] rowid=137438953473 nByte=599 nAlloc=635
+[SEC] before: nPg=599 iPgIdx=30 nIdx=569 iOff=10 iNextOff=18 nShift=8 iDelKeyOff=13 bDel=0
+[SEC] after: nPg=590 iPgIdx=22 nIdx=569
+[F5READ] rowid=137438953473 nByte=590 nAlloc=626
+[SEC] before: nPg=590 iPgIdx=22 nIdx=568 iOff=10 iNextOff=19 nShift=9 iDelKeyOff=13 bDel=0
+[SEC] after: nPg=804 iPgIdx=13 nIdx=568
+[F5READ] rowid=137438953473 nByte=804 nAlloc=840
+[SEC] before: nPg=804 iPgIdx=13 nIdx=791 iOff=9 iNextOff=13 nShift=4 iDelKeyOff=9 bDel=0
+[SEC] after: nPg=351 iPgIdx=9 nIdx=791
+malloc(): corrupted top size

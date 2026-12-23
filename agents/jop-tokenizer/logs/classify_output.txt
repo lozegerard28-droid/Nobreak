@@ -1,0 +1,104 @@
+unique targets in __text: 521, outside: 18
+prefix scan (before first bl): deref x0=289, no x0=232
+linear scan: deref x0=339, never deref x0=182
+targets with store via x1 (direct/derived): 56 ; via x2: 16
+wrote /workspace/chats/1649b7e087be247c5252312a/Nobreak/agents/jop-tokenizer/data/classification.tsv
+
+== functions that never dereference x0 in the linear scan (~no crash on iArg) ==
+count: 182
+-- 0x19e794bdc size=0xd64 slots=0x1edec1be8,0x1edec1c90,0x1edec1d38,0x1edec1de0
+   stp q0, q0, [x19]  base=x19(ARG2) off=0x0 vals=[]
+   stp q0, q0, [x19, #0x20]  base=x19(ARG2) off=0x20 vals=[]
+   stp q0, q0, [x19, #0x40]  base=x19(ARG2) off=0x40 vals=[]
+   stp q0, q0, [x19, #0x60]  base=x19(ARG2) off=0x60 vals=[]
+   stp q0, q0, [x19, #0x80]  base=x19(ARG2) off=0x80 vals=[]
+   stp q0, q0, [x19, #0xa0]  base=x19(ARG2) off=0xa0 vals=[]
+-- 0x19e7a8370 size=0x164 slots=0x1ef3aac40
+   str w8, [x19]  base=x19(ARG1) off=0x0 vals=['RET']
+-- 0x19e7fb10c size=0x78 slots=0x1edec1c48,0x1edec1cf0,0x1edec1d98,0x1edec1e40
+   str x8, [x19]  base=x19(ARG1) off=0x0 vals=['L_SP']
+-- 0x19e803cfc size=0xd0 slots=0x1edec1b28
+   str xzr, [x2, #0x20]  base=x2(ARG2) off=0x20 vals=[]
+   stp q0, q0, [x2]  base=x2(ARG2) off=0x0 vals=[]
+-- 0x19e804018 size=0xc slots=0x1e4153a80
+   str wzr, [x1]  base=x1(ARG1) off=0x0 vals=[]
+-- 0x19e80b620 size=0x8c slots=0x1edec1c38,0x1edec1ce0,0x1edec1d88,0x1edec1e30
+   str d0, [x19]  base=x19(ARG1) off=0x0 vals=[]
+-- 0x19e839e74 size=0xc slots=0x1e4153ef0
+   str wzr, [x1]  base=x1(ARG1) off=0x0 vals=[]
+-- 0x19e83ac68 size=0xc slots=0x1e4154060
+   str wzr, [x1]  base=x1(ARG1) off=0x0 vals=[]
+-- 0x19e83e8bc size=0x34c slots=0x1edec2808
+   stp xzr, xzr, [x2]  base=x2(ARG2) off=0x0 vals=[]
+   str xzr, [x2, #0x10]  base=x2(ARG2) off=0x10 vals=[]
+   str x22, [x19, #8]  base=x19(ARG2) off=0x8 vals=['RET']
+   str x8, [x19]  base=x19(ARG2) off=0x0 vals=['PAGE']
+-- 0x19e857584 size=0x6c slots=0x1e4154290
+   str x8, [x19]  base=x19(ARG1) off=0x0 vals=['RET']
+-- 0x19e857cd8 size=0x15c slots=0x1ef3aad90
+   str w10, [x1, #0x3c]  base=x1(ARG1) off=0x3c vals=['CONST']
+   str x9, [x1, #0x40]  base=x1(ARG1) off=0x40 vals=['CONST']
+   str w8, [x1, #0x28]  base=x1(ARG1) off=0x28 vals=['CONST']
+-- 0x19e85ece8 size=0x130 slots=0x1ef3aae58
+   stp x13, x14, [x1, #0x40]  base=x1(ARG1) off=0x40 vals=['CONST', 'CONST']
+   str w12, [x1, #0x28]  base=x1(ARG1) off=0x28 vals=['CONST']
+   str w13, [x1, #0x28]  base=x1(ARG1) off=0x28 vals=['CONST']
+   str w9, [x1, #0x28]  base=x1(ARG1) off=0x28 vals=['CONST']
+-- 0x19e85eed8 size=0x64 slots=0x1ef3aae70
+   str x8, [x19]  base=x19(ARG1) off=0x0 vals=['RET']
+-- 0x19e8bf818 size=0x198 slots=0x1e4154608
+   str w8, [x1, #0x3c]  base=x1(ARG1) off=0x3c vals=['CONST']
+   str w9, [x1, #0x28]  base=x1(ARG1) off=0x28 vals=['CONST']
+   str x9, [x1, #0x40]  base=x1(ARG1) off=0x40 vals=['CONST']
+   str wzr, [x1, #0x28]  base=x1(ARG1) off=0x28 vals=[]
+   str x8, [x1, #0x40]  base=x1(ARG1) off=0x40 vals=['CONST']
+-- 0x19e8bfb08 size=0x74 slots=0x1e4154620
+   str x8, [x19]  base=x19(ARG1) off=0x0 vals=['RET']
+-- 0x19e8c3f54 size=0x1cc slots=0x1e41546c0
+   str x0, [x19]  base=x19(ARG2) off=0x0 vals=['RET']
+-- 0x19e8c45ac size=0x5c slots=0x1e41546f8
+   str x8, [x19]  base=x19(ARG2) off=0x0 vals=['RET']
+-- 0x19e8c757c size=0x70 slots=0x1e4154758
+   str xzr, [x19]  base=x19(ARG1) off=0x0 vals=[]
+   str x0, [x19]  base=x19(ARG1) off=0x0 vals=['RET']
+-- 0x19e8e236c size=0x88 slots=0x1e4154848
+   str w9, [x1, #0x28]  base=x1(ARG1) off=0x28 vals=['CONST']
+   str x8, [x1, #0x40]  base=x1(ARG1) off=0x40 vals=['CONST']
+-- 0x19e8e24b4 size=0x68 slots=0x1e4154860
+   str x8, [x19]  base=x19(ARG1) off=0x0 vals=['RET']
+-- 0x19e9071f0 size=0x90 slots=0x1e4154a40
+   str x8, [x21, #8]  base=x21(ARG2) off=0x8 vals=['L_ARG2']
+-- 0x19e916450 size=0x140 slots=0x1e4154b18
+   str x9, [x1, #0x40]  base=x1(ARG1) off=0x40 vals=['CONST']
+   str x9, [x1, #0x40]  base=x1(ARG1) off=0x40 vals=['CONST']
+   str x10, [x1, #0x40]  base=x1(ARG1) off=0x40 vals=['CONST']
+   str x12, [x1, #0x40]  base=x1(ARG1) off=0x40 vals=['CONST']
+   str d0, [x1, #0x40]  base=x1(ARG1) off=0x40 vals=[]
+   str w9, [x1, #0x3c]  base=x1(ARG1) off=0x3c vals=['CONST']
+-- 0x19e9193e8 size=0x7d8 slots=0x1ef3aaf28
+   str w8, [x22, #0x28]  base=x22(ARG1) off=0x28 vals=['CONST']
+   str w8, [x22, #0x38]  base=x22(ARG1) off=0x38 vals=['CONST']
+-- 0x19e921208 size=0x170 slots=0x1ef3aaff0
+   str w11, [x1, #0x28]  base=x1(ARG1) off=0x28 vals=['L_ARG1+40']
+   str w9, [x1, #0x28]  base=x1(ARG1) off=0x28 vals=['L_ARG1+40']
+   str w8, [x1, #0x28]  base=x1(ARG1) off=0x28 vals=['L_ARG1+40']
+   str x8, [x1, #0x40]  base=x1(ARG1) off=0x40 vals=['CONST']
+   str w8, [x1, #0x3c]  base=x1(ARG1) off=0x3c vals=['CONST']
+   str w8, [x1, #0x28]  base=x1(ARG1) off=0x28 vals=['L_ARG1+40']
+-- 0x19e924568 size=0x5c slots=0x1ef3ab198
+   str x8, [x19]  base=x19(ARG1) off=0x0 vals=['RET']
+-- 0x19e92e28c size=0x14 slots=0x1ef3ab248
+   str x8, [x1, #0x40]  base=x1(ARG1) off=0x40 vals=['CONST']
+
+== same set, sorted by first memory access base ==
+  0x19e803cfc size=0xd0 first=str xzr, [x2, #0x20] base=x2(ARG2) off=0x20 slots=0x1edec1b28
+  0x19e804018 size=0xc first=str wzr, [x1] base=x1(ARG1) off=0x0 slots=0x1e4153a80
+  0x19e839e74 size=0xc first=str wzr, [x1] base=x1(ARG1) off=0x0 slots=0x1e4153ef0
+  0x19e83ac68 size=0xc first=str wzr, [x1] base=x1(ARG1) off=0x0 slots=0x1e4154060
+  0x19e85ece8 size=0x130 first=ldr w11, [x1] base=x1(ARG1) off=0x0 slots=0x1ef3aae58
+  0x19e8a4b34 size=0x88 first=ldr x8, [x2] base=x2(ARG2) off=0x0 slots=0x1edec2df8
+  0x19e8bf818 size=0x198 first=ldr w8, [x1, #0x10] base=x1(ARG1) off=0x10 slots=0x1e4154608
+  0x19e8e236c size=0x88 first=ldr w11, [x1] base=x1(ARG1) off=0x0 slots=0x1e4154848
+  0x19e916450 size=0x140 first=ldr w8, [x1, #0x58] base=x1(ARG1) off=0x58 slots=0x1e4154b18
+  0x19e921208 size=0x170 first=ldr w10, [x1] base=x1(ARG1) off=0x0 slots=0x1ef3aaff0
+  0x19e92e28c size=0x14 first=str x8, [x1, #0x40] base=x1(ARG1) off=0x40 slots=0x1ef3ab248

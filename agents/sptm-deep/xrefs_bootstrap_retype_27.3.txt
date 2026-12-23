@@ -1,0 +1,7 @@
+direct branches to 0xfffffff0270d4138: 5
+  0xfffffff0270b2a60 b #0xfffffff0270d4138
+  0xfffffff0270b5768 bl #0xfffffff0270d4138
+  0xfffffff0270d47e0 bl #0xfffffff0270d4138
+  0xfffffff0270d546c b #0xfffffff0270d4138
+  0xfffffff0270db054 bl #0xfffffff0270d4138
+raw qword occurrences: []

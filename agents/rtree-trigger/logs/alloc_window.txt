@@ -1,0 +1,37 @@
+# Extrait de alloc_o1.log (harness_dbg, SQLITE_THREADSAFE=1, allocateur SQLite instrumente)
+# Allocations avant : R 269 ... 80 -> ...a2e0 ; A 274 72 0x...cea270 (Btree, 72 o) ; A 275 152 0x...cea360 (BtShared, 152 o)
+# Marqueurs stderr (extrait de run_err.txt) :
+@@ BtreeEnter done
+@@ BtreeCloseCursor pCur=0x5c165dccd8b8 pBtree=0x5c165dcea270 pBt=0x5c165dcea360
+@@ BtreeEnter done
+@@ end_of_vacuum rc=1 pDb=0x5c165dcd1990 pBt=0x5c165dcea270
+@@ closing vacuum btree Btree=0x5c165dcea270
+@@ vacuum btree closed
+@@ before ResetAllSchemas
+@@ after ResetAllSchemas, returning rc=1
+@@ RollbackAll enter tripCode=0 nVTrans=1
+@@ BtreeCloseCursor pCur=0x5c165dcca520 pBtree=0x5c165dcea270 pBt=0x5c165dcea360
+@@ BtreeEnter done
+@@ RollbackAll enter tripCode=0 nVTrans=0
+# --- frees autour de la liberation (F 1439 BtShared, F 1440 Btree) ---
+F 1436 0x5c165dd04560
+F 1437 0x5c165dcec0a0
+F 1438 0x5c165dd134e0
+F 1439 0x5c165dcea360
+F 1440 0x5c165dcea270
+F 1441 0x5c165dcd4230
+F 1442 0x5c165dce9d70
+F 1443 0x5c165dce9d90
+F 1444 0x5c165dce9d00
+# --- apres : aucune allocation A/R jusqu'a AFTER VACUUM (seq 1548) ---
+F 1544 0x5c165dd046e0
+F 1545 0x5c165dd077c0
+F 1546 0x5c165dd07f20
+F 1547 0x5c165dd03cb0
+F 1548 0x5c165dcec200
+F 1549 0x5c165dcc4370
+F 1550 0x5c165dcc4310
+# --- marqueurs dans le journal d'allocation ---
+190:@@ BEFORE VACUUM 189
+1550:@@ AFTER VACUUM 1548
+1666:@@ CLOSED 1663

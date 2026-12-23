@@ -1,0 +1,46 @@
+== changed: old=0xfffffff008f19dc0 (48 B) new=0xfffffff008fbe120 (48 B) insns 12 -> 12
+
+== old annotated ==
+0xfffffff008f19dc0: bti       c
+0xfffffff008f19dc4: pacibsp
+0xfffffff008f19dc8: sub       sp, sp, #0x20
+0xfffffff008f19dcc: stp       x29, x30, [sp, #0x10]
+0xfffffff008f19dd0: add       x29, sp, #0x10
+0xfffffff008f19dd4: adrp      x8, #0xfffffff007645000
+0xfffffff008f19dd8: add       x8, x8, #0x3ff                              ; __TEXT.__cstring+0x5607; str='AppleMobileFileIntegrity.cpp'
+0xfffffff008f19ddc: mov       w9, #0x174d
+0xfffffff008f19de0: stp       x8, x9, [sp]
+0xfffffff008f19de4: adrp      x0, #0xfffffff007645000
+0xfffffff008f19de8: add       x0, x0, #0xac3                              ; __TEXT.__cstring+0x5ccb; str='"AMFI failed to initialize. This would compromise system security." @%s:%d'
+0xfffffff008f19dec: bl        #0xfffffff008f1b828                         ; stub#198 got[198] raw=0x8011000003aa3ed0
+
+== new annotated ==
+0xfffffff008fbe120: bti       c
+0xfffffff008fbe124: pacibsp
+0xfffffff008fbe128: sub       sp, sp, #0x20
+0xfffffff008fbe12c: stp       x29, x30, [sp, #0x10]
+0xfffffff008fbe130: add       x29, sp, #0x10
+0xfffffff008fbe134: adrp      x8, #0xfffffff00765c000
+0xfffffff008fbe138: add       x8, x8, #0x7ef                              ; __TEXT.__cstring+0x5607; str='AppleMobileFileIntegrity.cpp'
+0xfffffff008fbe13c: mov       w9, #0x1755
+0xfffffff008fbe140: stp       x8, x9, [sp]
+0xfffffff008fbe144: adrp      x0, #0xfffffff00765c000
+0xfffffff008fbe148: add       x0, x0, #0xf03                              ; __TEXT.__cstring+0x5d1b; str='"AMFI failed to initialize. This would compromise system security." @%s:%d'
+0xfffffff008fbe14c: bl        #0xfffffff008fbfb88                         ; stub#198 got[198] raw=0x8011000003b5b8b8
+
+== normalised diff ==
+--- old
++++ new
+@@ -4,9 +4,9 @@
+ stp x29, x30, [sp, #0x10]
+ add x29, sp, #0x10
+ adrp x8, #TGT
+-add x8, x8, #0x3ff
+-mov w9, #0x174d
++add x8, x8, #0x7ef
++mov w9, #0x1755
+ stp x8, x9, [sp]
+ adrp x0, #TGT
+-add x0, x0, #0xac3
++add x0, x0, #0xf03
+ bl #TGT

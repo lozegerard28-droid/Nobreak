@@ -1,0 +1,18 @@
+== crash DB schema
+76b724966d6e93e7a35df3707cc72a0828657898ffc8d2fb7f0869c77e6b7735  testc_crash_rtree.db
+Parse error in 3rd command line argument: malformed database schema (tr) (11)
+select353_rc=1
+
+== SQLite 3.53.0 READONLY + VACUUM main INTO (non-ASan)
+Error in 3rd command line argument: no such table: main.r_rowid
+rc353=1
+-rw-r--r-- 1 fb1649b7e087be247c5252312a freebuff 0 Dec 23 18:13 /tmp/test-c/crash353.db
+
+== SQLite 3.54.0 SELECT schema
+Parse error in 3rd command line argument: malformed database schema (tr) (11)
+select354_rc=1
+
+== SQLite 3.54.0 READONLY + VACUUM main INTO
+Error in 3rd command line argument: no such table: main.r_rowid
+rc354=1
+-rw-r--r-- 1 fb1649b7e087be247c5252312a freebuff 0 Dec 23 18:13 /tmp/test-c/crash354.db

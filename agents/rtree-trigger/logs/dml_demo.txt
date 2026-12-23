@@ -1,0 +1,27 @@
+== T1 : INSERT + UPDATE + DELETE dans x
+VACUUM rc=0
+t|1
+x|99
+x|0
+== T2 : UPDATE de la ligne copiee de t
+VACUUM rc=0
+t|99
+== T3 : DELETE de la ligne copiee de t
+VACUUM rc=0
+== T4 : UPDATE sqlite_schema (sql de x) dans vacuum_db
+VACUUM rc=0
+table|t|CREATE TABLE t(a)
+table|x|CREATE TABLE x(b,c)
+trigger|tr|CREATE TRIGGER tr AFTER INSERT ON t BEGIN UPDATE sqlite_schema SET sql='CREATE TABLE x(b,c)' WHERE name='x'; END
+== T5 : INSERT dans sqlite_schema d'une table y (rootpage=0)
+VACUUM rc=0
+table|t|CREATE TABLE t(a)
+table|x|CREATE TABLE x(b)
+trigger|tr|CREATE TRIGGER tr AFTER INSERT ON t BEGIN INSERT INTO sqlite_schema VALUES('table','y','y',0,'CREATE TABLE y(z)'); END
+table|y|CREATE TABLE y(z)
+Error in 2nd command line argument: database disk image is malformed
+== T7 : tentative d'ecriture dans main.sqlite_schema (source READONLY)
+Error in 2nd command line argument: database disk image is malformed
+VACUUM rc=1
+== T8 : le trigger survit dans la base de sortie (T1)
+trigger|tr|t|CREATE TRIGGER tr AFTER INSERT ON t BEGIN INSERT INTO x VALUES(1); UPDATE x SET b=99; DELETE FROM x WHERE b=1; END

@@ -1,0 +1,8 @@
+== controls
+zero header: VACUUM main INTO '/tmp/fts5-filter-final/out_over_zero.db': rc=0 extended=0 err=(none)
+out_over_zero.db [(1, 1), (2147483393, 1)]
+out_over_nocross.db [(1, 1), (2147483393, 1)]
+out_over_fake.db [(1, 1), (2147483393, 1), (75735712598, 1)]
+ptr header: pointer-header control exit status: 139 (expected 139 = SIGSEGV)
+nocross: OK no-CROSS-JOIN control: no fake rowid (overflow not at pData)
+sqlite 3.55.0 fixed build on over_fake.db: Error in 2nd command line argument: fts5: corruption in table "ty"

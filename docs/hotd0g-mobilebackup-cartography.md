@@ -105,6 +105,13 @@ Target Path = `/private/var/mobile/Library` + Reach `fid=`. Accord humain global
 reçu le 23/12 (fichier bénin seul, nettoyage systématique).
 
 
+**Mise à jour 23/12/2026 (IA 1)** : le test `fid=` avec Target Path = `/private/var/mobile/Library`
+a réussi — `[fid=] ok=true resolved=/private/var/mobile/Library token=read-write`, `W_OK=true`,
+209 entrées listées, rien écrit ; la lecture de `AppleMediaServices` a échoué EPERM (`errno=1`).
+Avec Target Path = Media, `fid=` reste refusé. Le Test A (Library) est donc validé pour la liste
+et le jeton ; les sous-chemins `Library/SMS*` et le **Test M** (écriture dans `Media/Downloads`)
+restent à faire.
+
 Le protocole d'IA 1 (`lab/tests/`) couvre la voie **conteneur d'app**
 (bénin, verdict `EXECUTED`). Je propose en complément, **après** son test :
 

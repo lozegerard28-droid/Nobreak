@@ -1,0 +1,61 @@
+# fts3TokenizerFunc (string fts3_tokenizer requires bound parameters @0x19e9427b5)
+
+---- 0x19e8c6978..0x19e8c6a60 ----
+  0x19e8c6978: pacibsp   
+  0x19e8c697c: sub       sp, sp, #0x70
+  0x19e8c6980: stp       x26, x25, [sp, #0x20]
+  0x19e8c6984: stp       x24, x23, [sp, #0x30]
+  0x19e8c6988: stp       x22, x21, [sp, #0x40]
+  0x19e8c698c: stp       x20, x19, [sp, #0x50]
+  0x19e8c6990: stp       x29, x30, [sp, #0x60]
+  0x19e8c6994: add       x29, sp, #0x60
+  0x19e8c6998: mov       x20, x2
+  0x19e8c699c: mov       x24, x1
+  0x19e8c69a0: mov       x19, x0
+  0x19e8c69a4: str       xzr, [sp, #0x10]
+  0x19e8c69a8: cbz       x0, #0x19e8c6a0c
+  0x19e8c69ac: ldr       x8, [x19, #8]
+  0x19e8c69b0: ldr       x22, [x8, #8]
+  0x19e8c69b4: ldr       x0, [x20]
+  0x19e8c69b8: cbz       x0, #0x19e8c6a18
+  0x19e8c69bc: ldrh      w8, [x0, #0x14]
+  0x19e8c69c0: mov       w9, #0x202
+  0x19e8c69c4: bics      wzr, w9, w8
+  0x19e8c69c8: b.ne      #0x19e8c69e8
+  0x19e8c69cc: ldrb      w9, [x0, #0x16]
+  0x19e8c69d0: cmp       w9, #1
+  0x19e8c69d4: b.ne      #0x19e8c69e8
+  0x19e8c69d8: ldr       x21, [x0, #8]
+  0x19e8c69dc: ldrh      w8, [x0, #0x14]
+  0x19e8c69e0: tbz       w8, #1, #0x19e8c6bcc
+  0x19e8c69e4: b         #0x19e8c6bb0
+  0x19e8c69e8: tbnz      w8, #0, #0x19e8c6ba4
+  0x19e8c69ec: mov       w1, #1
+  0x19e8c69f0: bl        #0x19e845a90
+  0x19e8c69f4: mov       x21, x0
+  0x19e8c69f8: ldr       x0, [x20]
+  0x19e8c69fc: cbz       x0, #0x19e8c6a1c
+  0x19e8c6a00: ldrh      w8, [x0, #0x14]
+  0x19e8c6a04: tbnz      w8, #1, #0x19e8c6bb0
+  0x19e8c6a08: b         #0x19e8c6bcc
+  0x19e8c6a0c: mov       x22, #0
+  0x19e8c6a10: ldr       x0, [x20]
+  0x19e8c6a14: cbnz      x0, #0x19e8c69bc
+  0x19e8c6a18: mov       x21, #0
+  0x19e8c6a1c: mov       w0, #0x77b0
+  0x19e8c6a20: movk      w0, #1, lsl #16
+  0x19e8c6a24: bl        #0x19e805e40
+  0x19e8c6a28: mov       w23, #0
+  0x19e8c6a2c: cmp       w24, #2
+  0x19e8c6a30: b.eq      #0x19e8c6c04
+  0x19e8c6a34: cbz       x21, #0x19e8c6af0
+  0x19e8c6a38: cbz       x22, #0x19e8c6af0
+  0x19e8c6a3c: ldr       x8, [x22, #0x18]
+  0x19e8c6a40: cbz       x8, #0x19e8c6af0
+  0x19e8c6a44: ldrb      w8, [x22]
+  0x19e8c6a48: cmp       w8, #1
+  0x19e8c6a4c: adrp      x16, #0x19e8c1000
+  0x19e8c6a50: add       x16, x16, #0xe90
+  0x19e8c6a54: paciza    x16
+  0x19e8c6a58: mov       x8, x16
+  0x19e8c6a5c: adrp      x16, #0x19e797000

@@ -1,0 +1,206 @@
+0xfffffff0270b2788:  pacibsp                                          
+0xfffffff0270b278c:  sub      sp, sp, #0x50                           
+0xfffffff0270b2790:  stp      x29, x30, [sp, #0x40]                   
+0xfffffff0270b2794:  add      x29, sp, #0x40                          
+0xfffffff0270b2798:  adrp     x8, #0xfffffff027106000                 
+0xfffffff0270b279c:  add      x8, x8, #0x40                           ; -> 0xfffffff027106040 data qword=0x0
+0xfffffff0270b27a0:  ldapr    x9, [x8]                                
+0xfffffff0270b27a4:  tbnz     w9, #0x11, #0xfffffff0270b2878          
+0xfffffff0270b27a8:  cbz      w2, #0xfffffff0270b289c                 
+0xfffffff0270b27ac:  adrp     x8, #0xfffffff027090000                 
+0xfffffff0270b27b0:  ldr      x10, [x8, #0xff8]                       
+0xfffffff0270b27b4:  adrp     x8, #0xfffffff027101000                 
+0xfffffff0270b27b8:  ldr      x11, [x8, #0xeb0]                       
+0xfffffff0270b27bc:  mov      w8, w2                                  
+0xfffffff0270b27c0:  cmp      x1, x10                                 
+0xfffffff0270b27c4:  ccmp     x1, x11, #2, hs                         
+0xfffffff0270b27c8:  b.hs     #0xfffffff0270b28bc                     
+0xfffffff0270b27cc:  adds     x9, x1, x8, lsl #14                     
+0xfffffff0270b27d0:  b.hs     #0xfffffff0270b28dc                     
+0xfffffff0270b27d4:  sub      x12, x9, #1                             
+0xfffffff0270b27d8:  cmp      x12, x10                                
+0xfffffff0270b27dc:  ccmp     x12, x11, #2, hs                        
+0xfffffff0270b27e0:  b.hs     #0xfffffff0270b28fc                     
+0xfffffff0270b27e4:  sub      w10, w2, #0x40, lsl #12                 
+0xfffffff0270b27e8:  cmn      w10, #0x40, lsl #12                     
+0xfffffff0270b27ec:  b.ls     #0xfffffff0270b2940                     
+0xfffffff0270b27f0:  tst      x1, #0x3fff                             
+0xfffffff0270b27f4:  b.ne     #0xfffffff0270b2988                     
+0xfffffff0270b27f8:  adrp     x10, #0xfffffff027101000                
+0xfffffff0270b27fc:  ldr      w10, [x10, #0x220]                      
+0xfffffff0270b2800:  cbz      w10, #0xfffffff0270b29cc                
+0xfffffff0270b2804:  mov      x12, #0                                 
+0xfffffff0270b2808:  mov      x11, #0                                 
+0xfffffff0270b280c:  adrp     x13, #0xfffffff027101000                
+0xfffffff0270b2810:  add      x13, x13, #0x228                        ; -> 0xfffffff027101228 data qword=0x0
+0xfffffff0270b2814:  b        #0xfffffff0270b2824                     
+0xfffffff0270b2818:  add      x12, x12, #1                            
+0xfffffff0270b281c:  subs     x10, x10, #1                            
+0xfffffff0270b2820:  b.eq     #0xfffffff0270b285c                     
+0xfffffff0270b2824:  add      x15, x12, x12, lsl #2                   
+0xfffffff0270b2828:  add      x14, x13, x15, lsl #3                   
+0xfffffff0270b282c:  eor      x16, x13, x14                           
+0xfffffff0270b2830:  tst      x16, #-0x40000000000000                 
+0xfffffff0270b2834:  b.eq     #0xfffffff0270b283c                     
+0xfffffff0270b2838:  movk     x14, #0xc8a2, lsl #48                   
+0xfffffff0270b283c:  ldr      x15, [x14, #0x18]                       
+0xfffffff0270b2840:  cmp      x1, x15                                 
+0xfffffff0270b2844:  b.lo     #0xfffffff0270b2818                     
+0xfffffff0270b2848:  ldr      w16, [x14, #0x20]                       
+0xfffffff0270b284c:  add      x15, x15, x16, lsl #14                  
+0xfffffff0270b2850:  cmp      x9, x15                                 
+0xfffffff0270b2854:  csel     x11, x11, x14, hi                       
+0xfffffff0270b2858:  b        #0xfffffff0270b2818                     
+0xfffffff0270b285c:  cbz      x11, #0xfffffff0270b29cc                
+0xfffffff0270b2860:  stp      x1, x9, [x0]                            
+0xfffffff0270b2864:  str      x11, [x0, #0x10]                        
+0xfffffff0270b2868:  stp      w2, wzr, [x0, #0x18]                    
+0xfffffff0270b286c:  ldp      x29, x30, [sp, #0x40]                   
+0xfffffff0270b2870:  add      sp, sp, #0x50                           
+0xfffffff0270b2874:  retab                                            ; END
+0xfffffff0270b2878:  ldar     x10, [x8]                               
+0xfffffff0270b287c:  adrp     x8, #0xfffffff027011000                 
+0xfffffff0270b2880:  add      x8, x8, #0x9fe                          ; -> 0xfffffff0270119fe "bootstrap_stage_enforce_before"
+0xfffffff0270b2884:  mov      w9, #0x20000                            
+0xfffffff0270b2888:  stp      x9, x10, [sp, #8]                       
+0xfffffff0270b288c:  str      x8, [sp]                                
+0xfffffff0270b2890:  adrp     x0, #0xfffffff027011000                 
+0xfffffff0270b2894:  add      x0, x0, #0x9bc                          ; -> 0xfffffff0270119bc "%s: Unexpected bootstrap stages reached. Expected: %p, Actual: %p"
+0xfffffff0270b2898:  bl       #0xfffffff0270f4af8                     ; panic_stage
+0xfffffff0270b289c:  adrp     x8, #0xfffffff027019000                 
+0xfffffff0270b28a0:  add      x8, x8, #0x352                          ; -> 0xfffffff027019352 "page_count"
+0xfffffff0270b28a4:  stp      x8, xzr, [sp, #0x28]                    
+0xfffffff0270b28a8:  str      x1, [sp, #0x20]                         
+0xfffffff0270b28ac:  adrp     x8, #0xfffffff027006000                 
+0xfffffff0270b28b0:  add      x8, x8, #0xdb3                          ; -> 0xfffffff027006db3 "base_addr"
+0xfffffff0270b28b4:  mov      w9, #0x5ed                              
+0xfffffff0270b28b8:  b        #0xfffffff0270b2918                     
+0xfffffff0270b28bc:  adrp     x9, #0xfffffff027019000                 
+0xfffffff0270b28c0:  add      x9, x9, #0x352                          ; -> 0xfffffff027019352 "page_count"
+0xfffffff0270b28c4:  stp      x9, x8, [sp, #0x28]                     
+0xfffffff0270b28c8:  str      x1, [sp, #0x20]                         
+0xfffffff0270b28cc:  adrp     x8, #0xfffffff027006000                 
+0xfffffff0270b28d0:  add      x8, x8, #0xdb3                          ; -> 0xfffffff027006db3 "base_addr"
+0xfffffff0270b28d4:  mov      w9, #0x5f2                              
+0xfffffff0270b28d8:  b        #0xfffffff0270b2918                     
+0xfffffff0270b28dc:  adrp     x9, #0xfffffff027019000                 
+0xfffffff0270b28e0:  add      x9, x9, #0x352                          ; -> 0xfffffff027019352 "page_count"
+0xfffffff0270b28e4:  stp      x9, x8, [sp, #0x28]                     
+0xfffffff0270b28e8:  str      x1, [sp, #0x20]                         
+0xfffffff0270b28ec:  adrp     x8, #0xfffffff027006000                 
+0xfffffff0270b28f0:  add      x8, x8, #0xdb3                          ; -> 0xfffffff027006db3 "base_addr"
+0xfffffff0270b28f4:  mov      w9, #0x5fa                              
+0xfffffff0270b28f8:  b        #0xfffffff0270b2918                     
+0xfffffff0270b28fc:  adrp     x9, #0xfffffff027019000                 
+0xfffffff0270b2900:  add      x9, x9, #0x352                          ; -> 0xfffffff027019352 "page_count"
+0xfffffff0270b2904:  stp      x9, x8, [sp, #0x28]                     
+0xfffffff0270b2908:  str      x1, [sp, #0x20]                         
+0xfffffff0270b290c:  adrp     x8, #0xfffffff027006000                 
+0xfffffff0270b2910:  add      x8, x8, #0xdb3                          ; -> 0xfffffff027006db3 "base_addr"
+0xfffffff0270b2914:  mov      w9, #0x603                              
+0xfffffff0270b2918:  stp      x9, x8, [sp, #0x10]                     
+0xfffffff0270b291c:  adrp     x8, #0xfffffff027018000                 
+0xfffffff0270b2920:  add      x8, x8, #0xe01                          ; -> 0xfffffff027018e01 "sptm_validation.h"
+0xfffffff0270b2924:  adrp     x9, #0xfffffff027006000                 
+0xfffffff0270b2928:  add      x9, x9, #0xd97                          ; -> 0xfffffff027006d97 "validate_papt_address_range"
+0xfffffff0270b292c:  adrp     x2, #0xfffffff027018000                 
+0xfffffff0270b2930:  add      x2, x2, #0x29f                          ; -> 0xfffffff02701829f data qword=0x64253a7325287325
+0xfffffff0270b2934:  stp      x9, x8, [sp]                            
+0xfffffff0270b2938:  mov      w0, #0x16                               
+0xfffffff0270b293c:  bl       #0xfffffff0270f4b38                     ; panic_ctx
+0xfffffff0270b2940:  mov      w9, #0x3ffff                            
+0xfffffff0270b2944:  adrp     x10, #0xfffffff027019000                
+0xfffffff0270b2948:  add      x10, x10, #0x416                        ; -> 0xfffffff027019416 "max_page_count"
+0xfffffff0270b294c:  stp      x10, x9, [sp, #0x28]                    
+0xfffffff0270b2950:  str      x8, [sp, #0x20]                         
+0xfffffff0270b2954:  adrp     x8, #0xfffffff027019000                 
+0xfffffff0270b2958:  add      x8, x8, #0x352                          ; -> 0xfffffff027019352 "page_count"
+0xfffffff0270b295c:  mov      w9, #0x3ab                              
+0xfffffff0270b2960:  stp      x9, x8, [sp, #0x10]                     
+0xfffffff0270b2964:  adrp     x8, #0xfffffff027018000                 
+0xfffffff0270b2968:  add      x8, x8, #0xe01                          ; -> 0xfffffff027018e01 "sptm_validation.h"
+0xfffffff0270b296c:  adrp     x9, #0xfffffff027019000                 
+0xfffffff0270b2970:  add      x9, x9, #0x402                          ; -> 0xfffffff027019402 "validate_page_count"
+0xfffffff0270b2974:  adrp     x2, #0xfffffff027018000                 
+0xfffffff0270b2978:  add      x2, x2, #0x29f                          ; -> 0xfffffff02701829f data qword=0x64253a7325287325
+0xfffffff0270b297c:  stp      x9, x8, [sp]                            
+0xfffffff0270b2980:  mov      w0, #0xa                                
+0xfffffff0270b2984:  bl       #0xfffffff0270f4b38                     ; panic_ctx
+0xfffffff0270b2988:  adrp     x9, #0xfffffff027018000                 
+0xfffffff0270b298c:  add      x9, x9, #0x898                          ; -> 0xfffffff027018898 "num_mappings"
+0xfffffff0270b2990:  stp      x9, x8, [sp, #0x28]                     
+0xfffffff0270b2994:  str      x1, [sp, #0x20]                         
+0xfffffff0270b2998:  adrp     x8, #0xfffffff027006000                 
+0xfffffff0270b299c:  add      x8, x8, #0xd85                          ; -> 0xfffffff027006d85 "target_papt_start"
+0xfffffff0270b29a0:  mov      w9, #0x65c                              
+0xfffffff0270b29a4:  stp      x9, x8, [sp, #0x10]                     
+0xfffffff0270b29a8:  adrp     x8, #0xfffffff027006000                 
+0xfffffff0270b29ac:  add      x8, x8, #0x8af                          ; -> 0xfffffff0270068af "sptm_init.c"
+0xfffffff0270b29b0:  adrp     x9, #0xfffffff027006000                 
+0xfffffff0270b29b4:  add      x9, x9, #0xd63                          ; -> 0xfffffff027006d63 "sptm_prepare_region_for_remapping"
+0xfffffff0270b29b8:  adrp     x2, #0xfffffff027018000                 
+0xfffffff0270b29bc:  add      x2, x2, #0x29f                          ; -> 0xfffffff02701829f data qword=0x64253a7325287325
+0xfffffff0270b29c0:  stp      x9, x8, [sp]                            
+0xfffffff0270b29c4:  mov      x0, x3                                  
+0xfffffff0270b29c8:  bl       #0xfffffff0270f4b38                     ; panic_ctx
+0xfffffff0270b29cc:  adrp     x9, #0xfffffff027018000                 
+0xfffffff0270b29d0:  add      x9, x9, #0x898                          ; -> 0xfffffff027018898 "num_mappings"
+0xfffffff0270b29d4:  stp      x9, x8, [sp, #0x28]                     
+0xfffffff0270b29d8:  str      x1, [sp, #0x20]                         
+0xfffffff0270b29dc:  adrp     x8, #0xfffffff027006000                 
+0xfffffff0270b29e0:  add      x8, x8, #0xd85                          ; -> 0xfffffff027006d85 "target_papt_start"
+0xfffffff0270b29e4:  mov      w9, #0x670                              
+0xfffffff0270b29e8:  b        #0xfffffff0270b29a4                     
+0xfffffff0270b29ec:  pacibsp                                          
+0xfffffff0270b29f0:  sub      sp, sp, #0x60                           
+0xfffffff0270b29f4:  stp      x29, x30, [sp, #0x50]                   
+0xfffffff0270b29f8:  add      x29, sp, #0x50                          
+0xfffffff0270b29fc:  adrp     x8, #0xfffffff027106000                 
+0xfffffff0270b2a00:  add      x8, x8, #0x40                           ; -> 0xfffffff027106040 data qword=0x0
+0xfffffff0270b2a04:  ldapr    x9, [x8]                                
+0xfffffff0270b2a08:  tbz      w9, #0x10, #0xfffffff0270b2a64          
+0xfffffff0270b2a0c:  mov      x2, x1                                  
+0xfffffff0270b2a10:  mov      x1, x0                                  
+0xfffffff0270b2a14:  movi     v0.2d, #0000000000000000                
+0xfffffff0270b2a18:  stp      q0, q0, [x29, #-0x20]                   
+0xfffffff0270b2a1c:  sub      x0, x29, #0x20                          
+0xfffffff0270b2a20:  mov      w3, #0x19                               
+0xfffffff0270b2a24:  bl       #0xfffffff0270b2788                     
+0xfffffff0270b2a28:  ldur     x10, [x29, #-0x10]                      
+0xfffffff0270b2a2c:  ldur     x8, [x29, #-0x20]                       
+0xfffffff0270b2a30:  ldr      w9, [x10, #0x24]                        
+0xfffffff0270b2a34:  tbz      w9, #0xb, #0xfffffff0270b2a88           
+0xfffffff0270b2a38:  ldp      x9, x10, [x10, #0x10]                   
+0xfffffff0270b2a3c:  add      x8, x9, x8                              
+0xfffffff0270b2a40:  sub      x0, x8, x10                             
+0xfffffff0270b2a44:  ldur     w1, [x29, #-8]                          
+0xfffffff0270b2a48:  adrp     x8, #0xfffffff027090000                 
+0xfffffff0270b2a4c:  ldrb     w2, [x8, #0x499]                        
+0xfffffff0270b2a50:  mov      w3, #3                                  
+0xfffffff0270b2a54:  ldp      x29, x30, [sp, #0x50]                   
+0xfffffff0270b2a58:  add      sp, sp, #0x60                           
+0xfffffff0270b2a5c:  autibsp                                          
+0xfffffff0270b2a60:  b        #0xfffffff0270d4138                     ; bootstrap_retype_frames?
+0xfffffff0270b2a64:  ldar     x10, [x8]                               
+0xfffffff0270b2a68:  adrp     x8, #0xfffffff027011000                 
+0xfffffff0270b2a6c:  add      x8, x8, #0x99e                          ; -> 0xfffffff02701199e "bootstrap_stage_enforce_after"
+0xfffffff0270b2a70:  mov      w9, #0x10000                            
+0xfffffff0270b2a74:  stp      x9, x10, [sp, #8]                       
+0xfffffff0270b2a78:  str      x8, [sp]                                
+0xfffffff0270b2a7c:  adrp     x0, #0xfffffff027011000                 
+0xfffffff0270b2a80:  add      x0, x0, #0x95a                          ; -> 0xfffffff02701195a "%s: Expected bootstrap stages not reached. Expected: %p, Actual: %p"
+0xfffffff0270b2a84:  bl       #0xfffffff0270f4af8                     ; panic_stage
+0xfffffff0270b2a88:  ldur     w10, [x29, #-8]                         
+0xfffffff0270b2a8c:  stp      x10, x9, [sp, #0x20]                    
+0xfffffff0270b2a90:  mov      w9, #0x6ef                              
+0xfffffff0270b2a94:  stp      x9, x8, [sp, #0x10]                     
+0xfffffff0270b2a98:  adrp     x8, #0xfffffff027006000                 
+0xfffffff0270b2a9c:  add      x8, x8, #0x8af                          ; -> 0xfffffff0270068af "sptm_init.c"
+0xfffffff0270b2aa0:  adrp     x9, #0xfffffff027006000                 
+0xfffffff0270b2aa4:  add      x9, x9, #0x9d0                          ; -> 0xfffffff0270069d0 "sptm_remap_region_rnx"
+0xfffffff0270b2aa8:  stp      x9, x8, [sp]                            
+0xfffffff0270b2aac:  adrp     x2, #0xfffffff027006000                 
+0xfffffff0270b2ab0:  add      x2, x2, #0x993                          ; -> 0xfffffff027006993 "%s(%s:%d) - papt_start(%#llx), num_mappings(%u), flags(%#x)
+"
+0xfffffff0270b2ab4:  mov      w0, #0x19                               
+0xfffffff0270b2ab8:  bl       #0xfffffff0270f4b38                     ; panic_ctx

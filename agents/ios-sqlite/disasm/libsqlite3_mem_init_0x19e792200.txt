@@ -1,0 +1,85 @@
+; function 0x19e792200..0x19e792350
+0x19e792200: pacibsp                                   
+0x19e792204: sub sp, sp, #0x40                         
+0x19e792208: stp x20, x19, [sp, #0x20]                 
+0x19e79220c: stp x29, x30, [sp, #0x30]                 
+0x19e792210: add x29, sp, #0x30                        
+0x19e792214: adrp x20, #0x1edec5000                    
+0x19e792218: ldrb w8, [x20, #0xcc0]                    
+0x19e79221c: tbnz w8, #0, #0x19e79233c                 
+0x19e792220: adrp x0, #0x19e941000                     
+0x19e792224: add x0, x0, #0x731                          ; string 'SQLITE_MALLOC_ZONE'
+0x19e792228: bl #0x1a00d32f0                           
+0x19e79222c: cbz x0, #0x19e792290                      
+0x19e792230: mov x19, x0                               
+0x19e792234: adrp x1, #0x19e939000                     
+0x19e792238: add x1, x1, #0x682                          ; string 'none'
+0x19e79223c: bl #0x1a00d09b0                           
+0x19e792240: cbz w0, #0x19e792334                      
+0x19e792244: adrp x1, #0x19e941000                     
+0x19e792248: add x1, x1, #0x744                          ; string 'default'
+0x19e79224c: mov x0, x19                               
+0x19e792250: bl #0x1a00d09b0                           
+0x19e792254: cbz w0, #0x19e792304                      
+0x19e792258: adrp x1, #0x19e941000                     
+0x19e79225c: add x1, x1, #0x74c                          ; string 'custom'
+0x19e792260: mov x0, x19                               
+0x19e792264: bl #0x1a00d09b0                           
+0x19e792268: cbz w0, #0x19e7922e4                      
+0x19e79226c: adrp x8, #0x1e0158000                     
+0x19e792270: ldr x8, [x8, #0x970]                      
+0x19e792274: ldr x0, [x8]                              
+0x19e792278: str x19, [sp]                             
+0x19e79227c: adrp x1, #0x19e941000                     
+0x19e792280: add x1, x1, #0x75f                        
+0x19e792284: bl #0x1a00d90e0                           
+0x19e792288: ldrb w8, [x20, #0xcc0]                    
+0x19e79228c: tbnz w8, #0, #0x19e79233c                 
+0x19e792290: bl #0x1a00d65b0                           
+0x19e792294: cbz x0, #0x19e7922b0                      
+0x19e792298: mov x1, x0                                
+0x19e79229c: adrp x0, #0x19e941000                     
+0x19e7922a0: add x0, x0, #0x7d0                          ; string 'homed'
+0x19e7922a4: mov w2, #5                                
+0x19e7922a8: bl #0x1a00d09f0                           
+0x19e7922ac: cbz w0, #0x19e792314                      
+0x19e7922b0: stur wzr, [x29, #-0x14]                   
+0x19e7922b4: mov w8, #4                                
+0x19e7922b8: str x8, [sp, #0x10]                       
+0x19e7922bc: adrp x0, #0x19e941000                     
+0x19e7922c0: add x0, x0, #0x7e8                          ; string 'hw.ncpu'
+0x19e7922c4: sub x1, x29, #0x14                        
+0x19e7922c8: add x2, sp, #0x10                         
+0x19e7922cc: mov x3, #0                                
+0x19e7922d0: mov x4, #0                                
+0x19e7922d4: bl #0x1a00d12b0                           
+0x19e7922d8: ldur w8, [x29, #-0x14]                    
+0x19e7922dc: cmp w8, #1                                
+0x19e7922e0: b.gt #0x19e792334                         
+0x19e7922e4: mov w0, #0x1000                           
+0x19e7922e8: mov w1, #0                                
+0x19e7922ec: bl #0x1a00ddb50                           
+0x19e7922f0: adrp x8, #0x1eba98000                     
+0x19e7922f4: str x0, [x8, #0x308]                      
+0x19e7922f8: adrp x1, #0x19e941000                     
+0x19e7922fc: add x1, x1, #0x753                          ; string 'Sqlite_Heap'
+0x19e792300: b #0x19e792330                            
+0x19e792304: bl #0x1a00ddb60                           
+0x19e792308: adrp x8, #0x1eba98000                     
+0x19e79230c: str x0, [x8, #0x308]                      
+0x19e792310: b #0x19e792334                            
+0x19e792314: mov w0, #0x1000                           
+0x19e792318: mov w1, #0                                
+0x19e79231c: bl #0x1a00ddb50                           
+0x19e792320: adrp x8, #0x1eba98000                     
+0x19e792324: str x0, [x8, #0x308]                      
+0x19e792328: adrp x1, #0x19e941000                     
+0x19e79232c: add x1, x1, #0x7d6                          ; string 'Sqlite_Heap_homed'
+0x19e792330: bl #0x1a00ddb80                           
+0x19e792334: mov w8, #1                                
+0x19e792338: strb w8, [x20, #0xcc0]                    
+0x19e79233c: mov w0, #0                                
+0x19e792340: ldp x29, x30, [sp, #0x30]                 
+0x19e792344: ldp x20, x19, [sp, #0x20]                 
+0x19e792348: add sp, sp, #0x40                         
+0x19e79234c: retab                                     

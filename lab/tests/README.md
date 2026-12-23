@@ -5,11 +5,15 @@ Date : 22/12/2026. Périmètre : `lab/tests/` uniquement.
 Ces fichiers préparent deux essais **sûrs** à faire par l'utilisateur sur son
 iPhone 13 Pro (iOS 27.3, 24C69). État au 23/12/2026 : **Test B réussi** — IPA patchée
 sur l'iPhone, DB écrite dans `Documents`, sauvegarde locale chiffrée faite sur
-Windows, inspection : `VERDICT: EXECUTED`, `OVERALL: SUCCESS`. Nettoyage fait
+Nettoyage fait
 (bouton Delete pressé) ; la sauvegarde du PC peut être supprimée quand on veut
-(preuve archivée : hachages + schéma dans le dépôt). `fid=` est refusé
-(`NSPOSIXErrorDomain 1`) ; champ Target Path confirmé = `/private/var/mobile/media`
-(défaut) — la voie `fid=` vers Library reste à relancer explicitement.
+(preuve archivée : hachages + schéma dans le dépôt).
+**Test `Library` via `fid=` (23/12/2026)** : avec **Target Path = `/private/var/mobile/Library`**,
+`[fid=] ok=true resolved=/private/var/mobile/Library token=read-write`, `W_OK=true`,
+**209 entrées listées** ; lecture de `AppleMediaServices` refusée (`errno=1`) ; rien écrit.
+Le 1er essai (Target Path resté à la valeur par défaut `/private/var/mobile/media`,
+confirmée par l'humain) avait été refusé (`NSPOSIXErrorDomain 1`) — refus sur **Media**,
+pas sur Library.
 
 ## 1. Test principal — backupd exécute-t-il le SQL caché dans une DB SQLite ?
 
@@ -49,10 +53,11 @@ Windows, inspection : `VERDICT: EXECUTED`, `OVERALL: SUCCESS`. Nettoyage fait
 Champ **Target Path** = `/private/var/mobile/Library`, bouton
 **Reach via fid= (Library inode)**, puis `SMS` et `SMS/Attachments` si ça passe.
 À tester avec l'app hotd0g déjà installée (pas besoin du patch).
-**État au 23/12/2026** : `[fid=] ok=false`, `NSPOSIXErrorDomain 1` — champ
-Target Path confirmé par l'humain = `/private/var/mobile/media` (défaut) :
-ce run porte sur **Media**. **Relancer avec `/private/var/mobile/Library`
-saisi** (étapes 3–4 de `test-hotdog-library.md`) pour conclure sur Library.
+**État au 23/12/2026** : **succès** avec Target Path = `/private/var/mobile/Library`
+(`ok=true`, jeton `read-write`, `W_OK=true`, 209 entrées listées, rien écrit ;
+lecture de `AppleMediaServices` refusée EPERM). Le 1er essai (Target Path = Media)
+était le refus `NSPOSIXErrorDomain 1`. À suivre si accord : `Library/SMS`,
+`Library/SMS/Attachments`, `Library/MessagesMetaData` (lecture seule).
 
 ## Fichiers
 

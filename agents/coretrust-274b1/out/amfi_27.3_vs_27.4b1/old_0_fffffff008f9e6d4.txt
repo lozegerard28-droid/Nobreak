@@ -1,0 +1,54 @@
+== added: old=- (0 B) new=0xfffffff008f9e6d4 (88 B) insns 0 -> 22
+
+== old annotated ==
+
+== new annotated ==
+0xfffffff008f9e6d4: bti       c
+0xfffffff008f9e6d8: pacibsp
+0xfffffff008f9e6dc: stp       x20, x19, [sp, #-0x20]!
+0xfffffff008f9e6e0: stp       x29, x30, [sp, #0x10]
+0xfffffff008f9e6e4: add       x29, sp, #0x10
+0xfffffff008f9e6e8: mov       x19, x0
+0xfffffff008f9e6ec: bl        #0xfffffff008fbf5f8                         ; stub#109 got[109] raw=0x80110000037f4258
+0xfffffff008f9e6f0: cbz       x0, #0xfffffff008f9e720
+0xfffffff008f9e6f4: ldr       w8, [x0, #8]
+0xfffffff008f9e6f8: rev       w8, w8
+0xfffffff008f9e6fc: lsr       w8, w8, #0xa
+0xfffffff008f9e700: cmp       w8, #0x81
+0xfffffff008f9e704: b.lo      #0xfffffff008f9e71c                         ; local+0x48
+0xfffffff008f9e708: mov       x0, x19
+0xfffffff008f9e70c: bl        #0xfffffff008fbf5f8                         ; stub#109 got[109] raw=0x80110000037f4258
+0xfffffff008f9e710: ldrb      w8, [x0, #0x57]
+0xfffffff008f9e714: and       w0, w8, #1
+0xfffffff008f9e718: b         #0xfffffff008f9e720                         ; local+0x4c
+0xfffffff008f9e71c: mov       w0, #0
+0xfffffff008f9e720: ldp       x29, x30, [sp, #0x10]
+0xfffffff008f9e724: ldp       x20, x19, [sp], #0x20
+0xfffffff008f9e728: retab
+
+== normalised diff ==
+--- old
++++ new
+@@ -0,0 +1,22 @@
++bti c
++pacibsp 
++stp x20, x19, [sp, #-0x20]!
++stp x29, x30, [sp, #0x10]
++add x29, sp, #0x10
++mov x19, x0
++bl #TGT
++cbz x0, #TGT
++ldr w8, [x0, #8]
++rev w8, w8
++lsr w8, w8, #0xa
++cmp w8, #0x81
++b.lo #TGT
++mov x0, x19
++bl #TGT
++ldrb w8, [x0, #0x57]
++and w0, w8, #1
++b #TGT
++mov w0, #0
++ldp x29, x30, [sp, #0x10]
++ldp x20, x19, [sp], #0x20
++retab 
