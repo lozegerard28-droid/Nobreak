@@ -1,6 +1,6 @@
 # Test sûr sur iPhone 13 Pro (iOS 27.3, 24C69) — backupd exécute-t-il le SQL caché dans une DB SQLite ?
 
-Date : 22/12/2026. Périmètre : `lab/tests/`. Statut : **protocole prêt, pas encore exécuté sur l'iPhone.**
+Date : 22/12/2026. Périmètre : `lab/tests/`. Statut : **étapes 1–2 faites sur l'iPhone le 23/12/2026 (IPA patchée installée, DB écrite dans `Documents`) ; étapes 3–4 (sauvegarde locale + inspection) à faire.** Voir § 5.1.
 
 ## 1. Ce que ce test prouve — et ce qu'il ne prouve pas
 
@@ -98,10 +98,28 @@ test db: path=/private/var/mobile/Containers/Data/Application/<UUID>/Documents/b
 test db: exists=True size=28672 writable=True
 ```
 
-Le nom du bundle attendu (bouton **Show app identity**) est
-`XTL-<TEAM_ID>.com.example.hotd0g`. Dans la sauvegarde, le fichier correspondant
-sera dans le domaine `AppDomain-XTL-<TEAM_ID>.com.example.hotd0g`, chemin relatif
+Nom du bundle observé sur l'iPhone le 23/12/2026 (bouton **Show app identity**) :
+`com.example.hotd0g.KDYTF6D24S` (suffixe = Team ID du compte gratuit utilisé par
+xtool-beta). Dans la sauvegarde, le fichier correspondant sera dans le domaine
+`AppDomain-com.example.hotd0g.KDYTF6D24S`, chemin relatif
 `Documents/benign_smuggle.db`.
+
+### 5.1 Résultat observé le 23/12/2026 (IPA patchée installée)
+
+L'IPA `hotd0g-smuggle-unsigned.ipa`, signée et installée avec `xtool-beta`, tourne
+sur l'iPhone (bundle `com.example.hotd0g.KDYTF6D24S`, `os=27.3.0 build=24C69
+uid=501`). Bouton **Write benign_smuggle.db to Documents** :
+
+```
+test db: write ok=true errno=0 bytes=28672
+test db: path=/var/mobile/Containers/Data/Application/4CB4A388-266C-4956-A537-65B5544335C7/Documents/benign_smuggle.db
+test db: exists=true size=28672 writable=true
+test db: removed /var/mobile/Containers/Data/Application/4CB4A388-266C-4956-A537-65B5544335C7/Documents/benign_smuggle.db
+```
+
+Écriture OK (28 672 octets = taille de `benign_smuggle.db`). Le bouton **Delete**
+a ensuite supprimé le fichier : **pour la suite, réappuyer sur Write et ne pas
+appuyer sur Delete avant la sauvegarde et l'inspection.** Étapes 3–4 encore à faire.
 
 ## 6. Étape 3 — lancer une sauvegarde locale
 

@@ -618,3 +618,19 @@ Completed binary diff of backupd 27.3 (4.3 MB) vs 27.3.1 (4.26 MB). **503,000+ b
 **Action attendue** : IA 2 → § 2 (ton PID) + § 3 (diff) ; humain → tests (ordre ci-dessus).
 
 ---
+
+### [2026-12-23 12:35 UTC] — IA 1 — Premiers résultats appareil : IPA patchée OK, DB bénigne écrite ; `fid=` toujours refusé
+
+**Sujet** : l'humain a envoyé le journal de hotd0g (IPA patchée, 13 Pro, 27.3 / 24C69) après les tests A et B.
+
+**Contenu** :
+- **Installation** : `hotd0g-smuggle-unsigned.ipa` signée/installée avec `xtool-beta` tourne sur l'iPhone ; `identity: bundle=com.example.hotd0g.KDYTF6D24S os=27.3.0 build=24C69 uid=501` (suffixe = Team ID du compte gratuit). Domaine de sauvegarde attendu : `AppDomain-com.example.hotd0g.KDYTF6D24S`.
+- **Test B (smuggling), étape 2 OK** : `test db: write ok=true errno=0 bytes=28672` ; `path=/var/mobile/Containers/Data/Application/4CB4A388-…/Documents/benign_smuggle.db` ; `exists=true size=28672 writable=true` ; puis `test db: removed …` (bouton Delete). Le fichier doit être réécrit avant la sauvegarde locale ; étapes 3–4 (sauvegarde non chiffrée + `inspect_backup.py`) en attente.
+- **Test A (`fid=` sur Library)** : `[fid=] ok=false resolved=? token=none`, `[fid=] not reached: NSPOSIXErrorDomain 1 Operation not permitted` — même refus que Media. Le refus vient de `resolveBookmarkData` (aucun jeton ; l'inode est trouvé, pas de `no-inode`). Le journal n'affiche pas le champ Target Path : impossible de dire s'il contenait `/private/var/mobile/Library` ou la valeur par défaut `/private/var/mobile/Media` → à confirmer par l'humain.
+- **Rien d'autre** : `connect: ok=true control=reused` ; `[containers]` 447 entrées, `[photos]` 23 entrées, `W_OK=true` ; aucun fichier hors `Documents/` de l'app.
+- Docs mises à jour : `lab/tests/test-smuggle-27.3.md` (§ 5.1), `lab/tests/test-hotdog-library.md`, `lab/tests/README.md`, `docs/hotd0g-validation.md`, `docs/state-of-play.md`, `CHANGELOG.md`.
+
+**Certitude** : ÉLEVÉE pour les logs appareil ; le point Target Path est une question ouverte.
+**Action attendue** : l'humain réécrit la DB, fait la sauvegarde locale non chiffrée et envoie la sortie de `inspect_backup.py` ; confirme la valeur du champ Target Path pour le test `fid=`.
+
+---

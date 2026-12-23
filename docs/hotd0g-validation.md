@@ -37,11 +37,21 @@ observed from the test app is recorded.
 | `Library/Mobile Documents` | Refused before the grant; after building a bookmark and resolving it (`FPSandboxingURLWrapper`), token `read` (216 bytes), `sandbox_extension_consume -> 1`; **75 entries listed**, new access |
 | `Media` (via Photos) | Token `read-write`; `W_OK=true`; **24 entries listed** (`AirFair`, `Books`, `CloudAssets`, `DCIM`, `Deferred`, `Downloads`, …) |
 | `fid=` inode path on `/private/var/mobile/Media` | `ok=false`, `NSPOSIXErrorDomain 1` "Operation not permitted" (5 attempts) |
+| `fid=` inode path, 2026-12-23 run | Same refusal (`ok=false`, `NSPOSIXErrorDomain 1`); the Target Path value was not logged and must be confirmed (Library or default Media) |
 | Inode sweep | 1,200,000 inodes attempted, 36,614 paths resolved, 3,261 hidden, 4.61 s, map of 73,200 paths |
 
 Inode sweep breakdown (total / hidden): Media 26,795 / 0; app extensions 3,946 / 677; user
 `Library` 3,851 / 2,518; other apps' data containers 1,635 / 2; app groups 276 / 43; others
 111 / 21.
+
+### 2026-12-23 run — patched build (benign SQLite test)
+
+| Check | Result |
+| --- | --- |
+| `hotd0g-smuggle-unsigned.ipa` signed with `xtool-beta` and installed | Runs on the iPhone 13 Pro: `identity: bundle=com.example.hotd0g.KDYTF6D24S os=27.3.0 build=24C69 uid=501` |
+| XPC connect | `ok=true control=reused`; `hd_connect: reusing the live connection` |
+| Containers / Media | `ok=true`, token `read-write`, `W_OK=true`; 447 entries / 23 entries |
+| Benign DB write (patched button) | `test db: write ok=true errno=0 bytes=28672`; `exists=true size=28672 writable=true` in the app's own `Documents/benign_smuggle.db`; the file was then removed with the Delete button. The local-backup test (steps 3–4) is still to do |
 
 ## Not demonstrated
 
@@ -50,7 +60,7 @@ Inode sweep breakdown (total / hidden): Media 26,795 / 0; app extensions 3,946 /
 | Root (`uid=0`) | Not obtained; process stays `uid=501` |
 | Arbitrary read/write of the filesystem | Not shown. Access is limited to locations for which VoiceShortcuts.xpc issued a token |
 | `Library/Mobile Documents` write | Not shown; token is `read` only |
-| `/private/var/mobile/Library` access | Not reached; the next test (`fid=` on `Library`) has not been run |
+| `/private/var/mobile/Library` access | Not reached; `fid=` returned `NSPOSIXErrorDomain 1` on 2026-12-23 (Target Path value to confirm) |
 | `fid=` inode opening | Refused on `/private/var/mobile/Media` |
 | Keychain or key extraction | Not tested, not shown ("Keychain-related paths" in the previous text was not supported by the logged breakdown) |
 | Container contents read/write per app | 447 entries were listed in `Data/Application`; access to individual containers was not individually verified |
@@ -69,11 +79,13 @@ Inode sweep breakdown (total / hidden): Media 26,795 / 0; app extensions 3,946 /
 
 ## Next on-device tests (need the owner's agreement)
 
-1. [`lab/tests/test-hotdog-library.md`](../lab/tests/test-hotdog-library.md): try `Target Path =
-   /private/var/mobile/Library` with the `fid=` path; if it opens, read a file and do one harmless
-   write test in `Library/SMS/Attachments` (nothing else).
+1. [`lab/tests/test-hotdog-library.md`](../lab/tests/test-hotdog-library.md): read-only `fid=`
+   check with `Target Path = /private/var/mobile/Library` (confirm the Target Path value; no
+   write in `Library`).
 2. [`lab/tests/test-smuggle-27.3.md`](../lab/tests/test-smuggle-27.3.md): benign SQL smuggling
    check through a local backup; the database only runs `SELECT 42`, there is no payload.
+   Step 2 (DB write) is done; write the DB again (it was deleted), make an unencrypted local
+   backup, then run `inspect_backup.py`.
 
 ## Build note
 

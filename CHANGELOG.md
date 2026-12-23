@@ -5,6 +5,16 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased] — 2026-12-23 (tests appareil IA 1)
+
+### Device results — iPhone 13 Pro, iOS 27.3 (24C69)
+- IPA patchée `hotd0g-smuggle-unsigned.ipa` signée/installée avec `xtool-beta` : l'app tourne (bundle `com.example.hotd0g.KDYTF6D24S`, `uid=501`).
+- Test B, étape 2 OK : `test db: write ok=true errno=0 bytes=28672`, `exists=true size=28672 writable=true` dans `Documents/benign_smuggle.db` ; fichier supprimé ensuite par le bouton Delete → à réécrire avant la sauvegarde locale.
+- Test A : `[fid=] ok=false resolved=? token=none` + `NSPOSIXErrorDomain 1` (même refus que Media) ; le journal n'affiche pas le Target Path → valeur à confirmer.
+- Docs : `lab/tests/test-smuggle-27.3.md` (§ 5.1), `lab/tests/test-hotdog-library.md`, `lab/tests/README.md`, `docs/hotd0g-validation.md`, `docs/state-of-play.md`.
+
+---
+
 ## [Unreleased] — 2026-12-22 (soir — sous-agents IA 1)
 
 ### Added — IPAs hotd0g non signées (workflow GitHub Actions)

@@ -194,7 +194,7 @@ See [`hotd0g-validation.md`](hotd0g-validation.md).
 | --- | --- | --- | --- |
 | 1 | **Kernel / SPTM / PAC / userland (main goal)** | Check reachability of the IOHIDFamily / AppleSEPManager / network candidates and build PoCs; analyse the shared SPTM routine `0xfffffff0270d4138` and its callers; CoreTrust/AMFI 27.3 ↔ 27.4b1 diff | Kernel diff and SPTM tables located (static); no PoC, no exploit |
 | 2 | **CVE-2026-145459 chain** | Turn CVE-2026-154740 (272-byte overflow) into an arm64e heap primitive (libmalloc layout, neighbouring object, address leak); run the benign on-device test; then backup trigger and post-root | 7 out-of-bounds writes reproduced in the Linux lab; no arm64e exploit |
-| 3 | **hotd0g follow-up** | On-device `Library` `fid=` test; audit VoiceShortcuts for more tokens; read the four test files | Protocol ready |
+| 3 | **hotd0g follow-up** | On-device `Library` `fid=` test (read-only); audit VoiceShortcuts for more tokens | Patched hotd0g runs on device; benign DB written to `Documents` (28 672 o); `fid=` on Library refused (`NSPOSIXErrorDomain 1`, Target Path value to confirm); local backup + `inspect_backup.py` pending |
 | 4 | **Signature bypass (bonus)** | CoreTrust/AMFI 27.3 analysis; watch 27.4 beta 2 / final | No lead yet |
 | 5 | **Monitoring** | Watch 27.4 beta 2 and public research (TrollStore, hotd0g, SQLite) | Pending |
 

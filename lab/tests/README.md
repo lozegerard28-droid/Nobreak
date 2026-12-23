@@ -3,7 +3,10 @@
 Date : 22/12/2026. Périmètre : `lab/tests/` uniquement.
 
 Ces fichiers préparent deux essais **sûrs** à faire par l'utilisateur sur son
-iPhone 13 Pro (iOS 27.3, 24C69). Aucun n'est encore exécuté sur l'iPhone.
+iPhone 13 Pro (iOS 27.3, 24C69). État au 23/12/2026 : l'IPA patchée tourne sur
+l'iPhone et la DB a été écrite dans `Documents` (28 672 o, puis supprimée) ; la
+sauvegarde locale et l'inspection restent à faire. `fid=` est refusé
+(`NSPOSIXErrorDomain 1`) ; la valeur du champ Target Path est à confirmer.
 
 ## 1. Test principal — backupd exécute-t-il le SQL caché dans une DB SQLite ?
 
@@ -27,6 +30,11 @@ iPhone 13 Pro (iOS 27.3, 24C69). Aucun n'est encore exécuté sur l'iPhone.
   code 0.
 - Ce que ça ne prouve pas : l'exécution de code (pas de bug mémoire ici), le
   lien avec CVE-2026-145459, ni TrollStore.
+- **État au 23/12/2026** : étapes 1–2 faites sur l'iPhone (IPA patchée signée et
+  installée avec `xtool-beta`, bundle `com.example.hotd0g.KDYTF6D24S` ; DB écrite :
+  `write ok=true errno=0 bytes=28672`, puis supprimée par le bouton Delete).
+  Réécrire la DB avant la sauvegarde locale non chiffrée, puis lancer
+  `inspect_backup.py` (voir `test-smuggle-27.3.md` § 5.1 et § 7).
 
 ## 2. Mini-test hotd0g — `Library` via `fid=`
 
@@ -35,6 +43,9 @@ iPhone 13 Pro (iOS 27.3, 24C69). Aucun n'est encore exécuté sur l'iPhone.
 Champ **Target Path** = `/private/var/mobile/Library`, bouton
 **Reach via fid= (Library inode)**, puis `SMS` et `SMS/Attachments` si ça passe.
 À tester avec l'app hotd0g déjà installée (pas besoin du patch).
+**État au 23/12/2026** : `[fid=] ok=false`, `NSPOSIXErrorDomain 1` — le journal
+n'affiche pas le champ Target Path ; confirmer sa valeur (Library ou Media par
+défaut) avant de conclure.
 
 ## Fichiers
 
