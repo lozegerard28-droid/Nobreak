@@ -17,8 +17,11 @@ permissions:
 
 jobs:
   build:
-    runs-on: xcode-27
-    timeout-minutes: 20
+    # 23/12/2026 : l'ancien label self-hosted `xcode-27` n'a plus de runner
+    # (runners=0, jobs cancelées après 15 min d'attente). Dépôt public →
+    # runner macOS GitHub-hosted gratuit, Xcode inclus.
+    runs-on: macos-latest
+    timeout-minutes: 30
     steps:
       - name: Checkout Nobreak (patch tools)
         uses: actions/checkout@v4
