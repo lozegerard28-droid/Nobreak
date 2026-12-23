@@ -125,6 +125,27 @@ appuyer sur Delete avant la sauvegarde et l'inspection.** Étapes 3–4 encore �
 
 Une sauvegarde locale (pas iCloud) est utilisée car on peut l'inspecter sur le PC.
 
+### Attention — sauvegardes existantes (à lire avant de décocher)
+
+- **Sauvegardes iCloud** : ce test ne les touche pas. La case « Chiffrer la
+  sauvegarde locale » ne concerne que les sauvegardes vers un ordinateur ; les
+  sauvegardes iCloud restent chiffrées et inchangées.
+- **Sauvegarde locale chiffrée sur ce PC** : une sauvegarde locale est unique par
+  iPhone et par ordinateur ; une nouvelle sauvegarde remplace la précédente
+  (Apple : « archivez-la pour que les sauvegardes suivantes ne la remplacent
+  pas »). Décocher la case change aussi le réglage de l'iPhone : les sauvegardes
+  locales suivantes ne seront plus chiffrées tant que la case n'est pas recochée.
+- **Pour garder une sauvegarde locale chiffrée** : avant de décocher, dans Apple
+  Devices/iTunes → **Gérer les sauvegardes** → clic droit sur la sauvegarde →
+  **Archiver** (ou copier tout le dossier `<UDID>` du dossier Backup sur un
+  autre disque ; prévoir l'espace disque). Après le test, recocher « Chiffrer la
+  sauvegarde locale » avec le même mot de passe, puis supprimer la sauvegarde de
+  test.
+- **Variante sans décocher** : faire la sauvegarde locale chiffrée (comme
+  d'habitude) puis déchiffrer `Manifest.db` et `benign_smuggle.db` avec le mot
+  de passe (outil Python `iphone-backup-decrypt`) ; `inspect_backup.py` ne lit
+  que les sauvegardes non chiffrées à ce jour.
+
 ### Option A — Windows (Apple Devices ou iTunes)
 
 1. Brancher l'iPhone en USB, le déverrouiller, accepter **Faire confiance**.
