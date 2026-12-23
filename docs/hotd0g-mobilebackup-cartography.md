@@ -94,6 +94,16 @@ exclut déjà `SF_DATALESS`).
 | Sauvegarde via profil/MDM ou XPC direct | — | ❌ hors portée (pas de root) |
 
 ## 5. Protocole proposé (état : PRÉPARATOIRE — accord humain requis)
+**Mise à jour 23/12 (bouton disponible)** : le patch `lab/tests/patch_hotd0g.py`
+expose `Write test DB to Target Path` / `Delete test DB at Target Path`
+(champ Target Path). Étapes Test M : Target Path = `/private/var/mobile/Media/Downloads`
+→ **Reach via Photos (Media)** → **Write test DB to Target Path** (log
+`test db@target: write ok=true … exists=true size=28672`) → **ne pas Delete** →
+sauvegarde locale → `inspect_backup.py` (row `MediaDomain` / `Downloads/benign_smuggle.db`
+attendue, verdict EXECUTED) → **Delete test DB at Target Path**. Variante Library :
+Target Path = `/private/var/mobile/Library` + Reach `fid=`. Accord humain global
+reçu le 23/12 (fichier bénin seul, nettoyage systématique).
+
 
 Le protocole d'IA 1 (`lab/tests/`) couvre la voie **conteneur d'app**
 (bénin, verdict `EXECUTED`). Je propose en complément, **après** son test :
