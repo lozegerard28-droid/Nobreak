@@ -141,10 +141,11 @@ Une sauvegarde locale (pas iCloud) est utilisée car on peut l'inspecter sur le 
   autre disque ; prévoir l'espace disque). Après le test, recocher « Chiffrer la
   sauvegarde locale » avec le même mot de passe, puis supprimer la sauvegarde de
   test.
-- **Variante sans décocher** : faire la sauvegarde locale chiffrée (comme
-  d'habitude) puis déchiffrer `Manifest.db` et `benign_smuggle.db` avec le mot
-  de passe (outil Python `iphone-backup-decrypt`) ; `inspect_backup.py` ne lit
-  que les sauvegardes non chiffrées à ce jour.
+- **Variante sans décocher (chiffrement conservé)** : faire la sauvegarde locale
+  chiffrée comme d'habitude, puis lancer `inspect_backup.py` : il détecte la
+  sauvegarde chiffrée, demande le mot de passe (saisie masquée, non stockée) et
+  déchiffre `Manifest.db` et le seul fichier `benign_smuggle.db` (paquet Python
+  `iphone-backup-decrypt`, voir § 7).
 
 - **Durée et taille** : un iPhone Lightning est en USB 2.0 ; une sauvegarde
   locale complète va à ~15–35 Mo/s, soit 3–10 h pour 400 Go de données. Vérifier
@@ -187,8 +188,9 @@ idevicebackup2 backup --full ~/ios-backup        # première sauvegarde : peut �
 # dossier obtenu : ~/ios-backup/<UDID>/Manifest.db
 ```
 
-- Si une sauvegarde chiffrée existe déjà : `idevicebackup2 encryption off` (mot de
-  passe demandé) ou passer par Apple Devices sur Windows.
+- Si la sauvegarde est chiffrée, rien à changer : `idevicebackup2` écrit
+  « Backup will be encrypted. » et `inspect_backup.py` la lit avec le mot de
+  passe (§ 7). Pour désactiver le chiffrement : `idevicebackup2 -i encryption off`.
 - Si `idevicebackup2` ne reconnaît pas iOS 27, utiliser l'option A.
 
 ## 7. Étape 4 — inspecter la sauvegarde
@@ -206,11 +208,29 @@ Le script cherche dans `Manifest.db` les lignes dont `relativePath` contient
 SQLite (`PRAGMA writable_schema=ON`, nécessaire car la copie compactée contient à
 la fois une table `pwn` et une vue `pwn`).
 
+### Sauvegarde chiffrée
+
+Le script lit aussi les sauvegardes chiffrées : si `Manifest.db` n'est pas du
+SQLite en clair, il demande le mot de passe de sauvegarde (saisie masquée, non
+stockée ; ou variable d'environnement `NB_BACKUP_PASSWORD`), déchiffre
+`Manifest.db` et le seul fichier `benign_smuggle.db`, puis fait les mêmes
+contrôles. Il faut le paquet Python `iphone-backup-decrypt` (Python ≥ 3.9) :
+
+```sh
+python3 -m venv ~/.venv-backup
+~/.venv-backup/bin/pip install iphone-backup-decrypt
+~/.venv-backup/bin/python lab/tests/inspect_backup.py ~/sauvegarde/<UDID>
+```
+
+Rien n'est modifié dans la sauvegarde ni sur l'iPhone. Non testé sur une vraie
+sauvegarde iOS 27.3 chiffrée à ce jour (testé sur une fixture chiffrée
+synthétique, voir `README.md`).
+
 ### Résultat attendu (succès)
 
 ```
 Manifest rows matching 'benign_smuggle.db': 1
-domain       : AppDomain-XTL-<TEAM_ID>.com.example.hotd0g
+domain       : AppDomain-com.example.hotd0g.KDYTF6D24S
 relativePath : Documents/benign_smuggle.db
 flags        : 1   fileID: ...
 backup file  : .../xx/<fileID>  (taille variable)
@@ -238,8 +258,10 @@ WAL et sa taille diffère de celle du labo ; sans importance.)
 | `VERDICT: ORIGINAL` + sha256 = `d6b00a42…` | le fichier est dans la sauvegarde mais **tel quel** : pas de compaction SQLite sur ce chemin | transmettre la sortie ; vérifier que la sauvegarde a bien eu lieu après l'écriture ; on analysera (chemin iCloud à tester ensuite) |
 | `VERDICT: OTHER` | fichier différent de l'original mais pas de table `pwn` avec 42 | transmettre les lignes `schema` |
 | `NO ROW FOUND` | fichier absent de `Manifest.db` | vérifier le journal de l'étape 2, le dossier de sauvegarde, et que la sauvegarde est postérieure à l'écriture |
-| `ERROR: Manifest.db is not a plain SQLite file` | sauvegarde chiffrée | décocher « Chiffrer la sauvegarde locale », refaire une sauvegarde non chiffrée |
-| `data file not found` | sauvegarde incomplète ou chiffrée | refaire la sauvegarde |
+| `ERROR: Manifest.db is not a plain SQLite file: this backup is ENCRYPTED` + commandes d'installation | sauvegarde chiffrée sans le paquet `iphone-backup-decrypt` | installer le paquet dans un venv (§ 7) et relancer avec ce Python |
+| `ERROR: wrong backup password` | mot de passe de sauvegarde incorrect | relancer et ressaisir le mot de passe |
+| `data file not found` | sauvegarde incomplète | refaire la sauvegarde |
+| `decrypt failed: …` | fichier présent mais déchiffrement impossible | transmettre le message complet |
 
 ## 8. Étape 5 — nettoyage
 
@@ -256,9 +278,11 @@ WAL et sa taille diffère de celle du labo ; sans importance.)
 
 - Pas d'exécution de code, pas de corruption mémoire, pas de crash attendu : le
   pire cas est une erreur de sauvegarde de la copie temporaire.
-- Test sur appareil non exécuté à ce jour ; tout le parcours local (DB → VACUUM →
-  lecture de la sortie → script d'inspection sur fausse sauvegarde) a été validé
-  sur Linux.
+- Test sur appareil : étapes 1–2 faites le 23/12/2026 (IPA patchée, DB écrite
+  dans `Documents`) ; la sauvegarde locale et l'inspection restent à faire. Le
+  parcours local (DB → VACUUM → lecture de la sortie → script d'inspection sur
+  fausses sauvegardes non chiffrées et chiffrées) a été validé sur Linux ;
+  l'inspection d'une vraie sauvegarde chiffrée iOS 27.3 n'a pas été testée.
 - Garder l'iPhone en 27.3 ; ne pas installer 27.3.1 (qui exclut justement les
   dossiers Messages, mais pas les conteneurs d'apps : le test y fonctionnerait
   aussi d'après le binaire).

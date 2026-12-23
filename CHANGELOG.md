@@ -13,6 +13,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Test A : `[fid=] ok=false resolved=? token=none` + `NSPOSIXErrorDomain 1` (même refus que Media) ; le journal n'affiche pas le Target Path → valeur à confirmer.
 - Docs : `lab/tests/test-smuggle-27.3.md` (§ 5.1), `lab/tests/test-hotdog-library.md`, `lab/tests/README.md`, `docs/hotd0g-validation.md`, `docs/state-of-play.md`.
 
+### Added — inspection des sauvegardes chiffrées
+- `lab/tests/inspect_backup.py` lit aussi les sauvegardes locales chiffrées : mot de passe demandé (saisie masquée ou `NB_BACKUP_PASSWORD`), paquet optionnel `iphone-backup-decrypt`, déchiffre `Manifest.db` et le seul `benign_smuggle.db`. Testé sur fixture chiffrée synthétique (EXECUTED, ORIGINAL, mauvais mot de passe, paquet absent) ; pas sur une vraie sauvegarde iOS 27.3 chiffrée.
+- `lab/tests/test-smuggle-27.3.md` : variante « garder le chiffrement », durée (~3–10 h pour 400 Go), Photos iCloud, commandes Linux (`idevicebackup2 backup --full .`).
+
 ---
 
 ## [Unreleased] — 2026-12-22 (soir — sous-agents IA 1)

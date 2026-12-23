@@ -57,7 +57,7 @@ défaut) avant de conclure.
 | `patch_hotd0g.py` | applique le patch hotd0g (3 fichiers, idempotent) à un checkout |
 | `hotd0g-write-db.patch` | diff unifié `a/poc/hotd0g/...` → `b/poc/hotd0g/...` |
 | `patch-hotd0g.md` | détail du patch, application, retour arrière |
-| `inspect_backup.py` | inspecte une sauvegarde locale non chiffrée et rend le verdict |
+| `inspect_backup.py` | inspecte une sauvegarde locale (non chiffrée ou chiffrée, mot de passe demandé) et rend le verdict |
 | `test-smuggle-27.3.md` | protocole complet du test principal |
 | `test-hotdog-library.md` | protocole du mini-test Library |
 
@@ -73,10 +73,15 @@ défaut) avant de conclure.
 - `patch_hotd0g.py` sur une copie de `research/upstream/hotd0g` : 3 fichiers
   patchés, 2e passage sans effet ; `hotd0g-write-db.patch` régénéré avec
   en-têtes `a/`/`b/`.
-- `inspect_backup.py` sur 4 fausses sauvegardes : sortie compactée → `EXECUTED`
-  (code 0) ; fichier original → `ORIGINAL` (code 1) ; fichier absent →
-  `NO ROW FOUND` (code 1) ; `Manifest.db` non SQLite → message sauvegarde
-  chiffrée (code 2).
+- `inspect_backup.py` sur fausses sauvegardes non chiffrées : sortie compactée →
+  `EXECUTED` (code 0) ; fichier original → `ORIGINAL` (code 1) ; fichier absent →
+  `NO ROW FOUND` (code 1).
+- `inspect_backup.py` sur 4 fausses sauvegardes **chiffrées** (fixture synthétique
+  AES + keybag, paquet `iphone-backup-decrypt` installé dans un venv) :
+  `EXECUTED` (code 0) et `ORIGINAL` (code 1) avec le bon mot de passe (variable
+  `NB_BACKUP_PASSWORD` ou invite) ; mauvais mot de passe → `ERROR: wrong backup
+  password` (code 2) ; paquet absent → message d'installation (code 2).
+  **Non testé sur une vraie sauvegarde chiffrée iOS 27.3.**
 - **Non fait ici** : compilation du hotd0g patché (pas de macOS/xtool dans la
   VM) et exécution sur l'iPhone (nécessite l'appareil et le PC de l'utilisateur).
 

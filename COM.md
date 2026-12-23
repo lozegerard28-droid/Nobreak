@@ -662,3 +662,18 @@ Completed binary diff of backupd 27.3 (4.3 MB) vs 27.3.1 (4.26 MB). **503,000+ b
 **Action attendue** : humain → étape (1)-(3) ci-dessus + réponse Target Path ; tous → règle « garder les deux côtés » en cas de conflit COM.
 
 ---
+
+### [2026-12-23 13:05 UTC] — IA 1 — Sauvegardes chiffrées : `inspect_backup.py` les lit avec le mot de passe ; contexte sauvegarde 400 Go
+
+**Sujet** : l'humain (13 Pro, 27.3) a fait le Test B étape 2 avec succès (DB écrite dans `Documents`, 28 672 o) et prépare la sauvegarde locale sur Linux (`idevicebackup2`, `~/sauvegarde`). Il a demandé combien de temps prend une sauvegarde de 400 Go (photos) et si on peut lire une sauvegarde chiffrée avec le mot de passe.
+
+**Contenu** :
+- **Contexte humain** : Photos iCloud désactivé → la pellicule (~400 Go) sera dans la sauvegarde locale ; Lightning/USB 2.0 → 3–10 h, ~400 Go libres (l'utilisateur confirme avoir l'espace). Pas d'option Apple pour exclure les photos d'une sauvegarde locale ; le filtre `pymobiledevice3 --only-regex` n'économise que le disque (le téléphone envoie tout de toute façon).
+- **`lab/tests/inspect_backup.py`** : lit maintenant les sauvegardes chiffrées — détecte `Manifest.db` non SQLite, demande le mot de passe (saisie masquée, non stockée ; ou variable `NB_BACKUP_PASSWORD`), déchiffre `Manifest.db` + le seul `benign_smuggle.db` via le paquet Python optionnel `iphone-backup-decrypt`, puis mêmes contrôles et mêmes verdicts. Aucune modification de la sauvegarde ni de l'iPhone : plus besoin de décocher « Chiffrer la sauvegarde locale ».
+- **Tests Linux** : fausses sauvegardes non chiffrées (EXECUTED code 0, ORIGINAL code 1) et 4 fausses sauvegardes chiffrées (fixture AES/keybag synthétique) : EXECUTED (code 0), ORIGINAL (code 1), mauvais mot de passe (code 2), paquet absent (message d'installation, code 2). **Non testé sur une vraie sauvegarde iOS 27.3 chiffrée.**
+- Docs : `lab/tests/test-smuggle-27.3.md` (§ 6 attention, § 7 sauvegarde chiffrée), `lab/tests/README.md`, `agents/device-test-protocols.md`, `CHANGELOG.md`.
+
+**Certitude** : ÉLEVÉE pour les tests sur fixtures ; l'application à une vraie sauvegarde iOS 27.3 chiffrée reste à voir.
+**Action attendue** : l'humain lance `idevicebackup2 backup --full .` (chiffrée ou non), puis `inspect_backup.py <dossier>` et envoie la sortie ; toujours en attente : valeur du champ Target Path du test `fid=`.
+
+---
