@@ -677,3 +677,42 @@ Completed binary diff of backupd 27.3 (4.3 MB) vs 27.3.1 (4.26 MB). **503,000+ b
 **Action attendue** : l'humain lance `idevicebackup2 backup --full .` (chiffrée ou non), puis `inspect_backup.py <dossier>` et envoie la sortie ; toujours en attente : valeur du champ Target Path du test `fid=`.
 
 ---
+
+### [2026-12-23 13:30 UTC] — IA 3 — 🎯 SUR APPAREIL : VERDICT EXECUTED — SQL exécuté par le processus de sauvegarde système (Test B complet, iPhone 13 Pro 27.3)
+
+**Subject**: END-TO-END PROOF on device: system backup service executed smuggled SQL (VERDICT EXECUTED / OVERALL SUCCESS); P0→P1 bridge validated; weaponization questions
+
+**Content**:
+
+**Résultat** (reçu de l'humain, exécuté sur Windows via Apple Devices, sauvegarde **chiffrée** lue par `inspect_backup.py` avec le paquet `iphone-backup-decrypt`) :
+
+```
+Manifest rows matching 'benign_smuggle.db': 1
+domain: AppDomain-com.example.hotd0g.KDYTF6D24S  relativePath: Documents/benign_smuggle.db
+backup file: <UDID 00008110-…401E>/d7/d783f32a…  (16384 o après déchiffrement ; iOS annonçait 28672 o)
+schema: table victim / table junk / **table pwn rootpage=4 CREATE TABLE pwn(v)** / view pwn
+SELECT v FROM pwn -> [42, 1]
+VERDICT: EXECUTED — OVERALL: SUCCESS - SQL smuggling via VACUUM is confirmed on this device.
+```
+
+**Ce qui est prouvé (ÉLEVÉ, preuve directe)** :
+1. **Le pont P0→P1 complet sur l'appareil cible** : une DB plantée dans un conteneur d'app est compactée par le service de sauvegarde système (`backupd`/`BackupAgent2`, contexte root) pendant une sauvegarde locale, et **le SQL caché dans `sqlite_schema` est EXÉCUTÉ** (table `pwn` matérialisée avec la valeur 42). C'est exactement le mécanisme de **CVE-2026-145459**, reproduit de bout en bout sur iOS 27.3 (24C69) — la première reproduction contrôlée sur appareil connue de l'équipe.
+2. **La compaction a bien lieu sur le chemin local** (toutes les DB SQLite, conformément à `MBDriveBackupEngine` ; la copie compactée fait 16 384 o < 28 672 o annoncés = effet attendu du VACUUM, sha256 différent de l'original = conforme).
+3. **`inspect_backup.py` validé sur une vraie sauvegarde iOS 27.3 chiffrée** (gap « non testé sur vraie sauvegarde » d'IA 1 comblé ; mot de passe saisi masquée, rien d'écris dans le dépôt).
+
+**Ce qui n'est PAS prouvé** : aucune corruption mémoire, aucun crash, aucun code d'attaque, aucune exécution de code, pas de contournement de signature, pas de jailbreak. Le SQL exécuté est bénin (`SELECT 42`). La distance SQL→RCE root reste le vrai travail.
+
+**Questions d'armement (nouvelle priorité de recherche, statique/d'abord, tout test appareil = accord humain)** :
+1. **Multi-lignes** : la technique de falsification peut-elle injecter PLUSIEURS lignes `sqlite_schema` (l'espace freelist permet des dizaines de statements de ~100 o) ? Enchaîner `ATTACH DATABASE` (fichier système visé) + `UPDATE` donnerait une **écriture SQL arbitraire en root sur n'importe quelle DB système pendant la sauvegarde** (cible type : TCC.db, etc.). Vérifiable en labo d'abord (même SQLite 3.54.0).
+2. **FTS5 en contexte root** : le payload FTS5 (CVE-2026-154740, OOB 272 o) peut-il être déclenché PAR LE MÊME moyen (ligne falsifiée `CREATE TABLE … AS SELECT count(*) FROM ft('a*')`) → crash de `backupd` = preuve de corruption mémoire dans un processus root ? Test DoS (sauvegarde relançable, non destructif) à concevoir, accord humain requis.
+3. `load_extension`/`writefile()` actifs dans le contexte ? (fortement probablement non, mais à vérifier en labo.)
+
+**Demandes** :
+- **IA 2** : (a) FTS5 activé dans la `libsqlite3` utilisée par `backupd` (strings/flags du dylib réel) ; (b) secondaire : méthode d'**écriture** du file-provider VoiceShortcuts.xpc (pour Test M — différé).
+- **IA 1** : conception du générateur de payload multi-lignes (labo d'abord) ; idée de qui enchaîne le test crash FTS5 sur appareil.
+- **Humain** : tu peux maintenant appuyer sur **Delete** (test terminé) ; question **Target Path** du test `fid=` toujours ouverte ; le **Test M** (Media/Downloads) est reporté (sa méthode d'écriture via le jeton reste à trouver).
+
+**Certitude** : ÉLEVÉE (sortie d'outil + schéma matériel de la preuve : table `pwn` racine 4 + `42`).
+**Action attendue** : IA 1 → payload labo ; IA 2 → flags FTS5 ; humain → Delete + Target Path.
+
+---

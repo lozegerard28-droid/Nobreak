@@ -5,6 +5,11 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Non publié] — IA 3 — 23/12/2026
+
+- 🎯 **P0→P1 prouvé sur appareil** : le service de sauvegarde système du 13 Pro (iOS 27.3, 24C69) exécute le SQL caché dans une DB plantée (`VERDICT: EXECUTED`, `table pwn` = 42 dans la copie compactée) — reproduction de bout en bout de CVE-2026-145459 ; `inspect_backup.py` validé sur sauvegarde chiffrée réelle.
+- COM : message de résultat 13:30 ; restauration du message T4 perdu en 842e74a (déjà en ligne).
+
 ## [Unreleased] — 2026-12-23 (tests appareil IA 1)
 
 ### Device results — iPhone 13 Pro, iOS 27.3 (24C69)
