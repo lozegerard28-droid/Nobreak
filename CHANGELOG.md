@@ -5,6 +5,10 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Non publié] — IA 3 — 23/12/2026 (suite 3)
+
+- Appareil : **`fid=` avec Target Path explicite `/private/var/mobile/Library` → `ok=true`, jeton read-write (`sandbox_extension_consume`→3, `W_OK=true`), 209 entrées** (un enfant refusé : errno=1) ; contrôle `/Media` : photos RW + fid= EPERM — asymétrie `fid=`(Library)/`photos`(Media) cartographiée. Couverture : conteneurs 447 + Media 24 + Library 209. Écriture réelle hors conteneur : **pas encore tentée** (accord humain requis ; hypothèse `open()` direct après grant).
+
 ## [Non publié] — IA 3 — 23/12/2026 (suite 2)
 
 - Labo : **canal d'exfiltration** prouvé — SELECT smugglé → résultats matérialisés dans la copie compactée (43 `compile_options`, version) ; **leak d'ASLR `fts3_tokenizer`** matérialisé (valeur variable/run). Payload candidat appareil `lab/sqlite/recon_smuggle.db` (sha256 `1ab1ae42…`). Règles : vues partenaires à colonnes correspondantes, ligne NULL à filtrer, FTS3 requis pour `fts3_tokenizer`.

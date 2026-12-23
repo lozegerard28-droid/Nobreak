@@ -35,10 +35,17 @@ hotd0g (lostfnm) obtains userland access through `VoiceShortcuts.xpc`:
 - `/private/var/mobile/Library/Mobile Documents`: **read** token after a bookmark
   (`FPSandboxingURLWrapper`), **75 entries listed**.
 - `fid=` inode access on `/private/var/mobile/Media`: refused (`NSPOSIXErrorDomain 1`).
-- Inode sweep: 1,200,000 attempted, 36,614 resolved, 3,261 hidden, 4.61 s; user `Library` was
-  reached in the path list (3,851 paths, 2,518 hidden) but not opened for read/write.
-- Not shown: root, arbitrary filesystem read/write, `Library` write, Keychain access, kernel or
-  signature bypass, persistence. Apple did not list hotd0g in 27.3 or 27.3.1.
+- **`fid=` with explicit Target Path `/private/var/mobile/Library` (2026-12-23): `ok=true`,
+  token `read-write` (`sandbox_extension_consume` → 3, `W_OK=true`), 209 entries listed**
+  (Accessibility, Accounts, AddressBook, …); one child read denied (`AppleMediaServices`,
+  errno=1) — listing is not universal read. Asymmetry: `fid=` works for Library, fails for
+  Media; the `photos` route is the opposite (Media RW, refuses non-Media paths).
+  Nothing written yet — capability only.
+- Inode sweep: 1,200,000 attempted (9,819 resolved / 3,261 hidden in the 23/12 explicit run;
+  earlier run 36,614 resolved); inode map 19,610 paths.
+- Not shown: root, actual writes outside the app's own container (only capability proven),
+  Keychain access, kernel or signature bypass, persistence. Apple did not list hotd0g in
+  27.3 or 27.3.1.
 
 See [`hotd0g-validation.md`](hotd0g-validation.md).
 

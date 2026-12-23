@@ -35,7 +35,9 @@ déclencheur ?**
 | `/private/var/mobile/Containers/Data/Application/<UUID>` | read-write (`W_OK=true`) | **oui (capacité prouvée, rien écrit pendant le test)** | 447 conteneurs |
 | `/private/var/mobile/Media` | read-write | **oui** | 24 (dont `DCIM`, `Downloads`, `Books`, `CloudAssets`, `Deferred`, `AirFair`…) |
 | `/private/var/mobile/Library/Mobile Documents` | read (bookmark) | **non** (writable=0) | 75 |
-| `Library/SMS/…`, `fid=`, chemins système | — | **non** (EPERM / hidden) | — |
+| `/private/var/mobile/Library` **via `fid=` (Target Path explicite, 23/12)** | read-write (consume → 3) | **capacité prouvée (`W_OK=true`), rien écrit** | 209 (dont Accessibility, Accounts, AddressBook, ApplePushService…) |
+| `fid=` sur Media (Target Path défaut) | — | **non** (EPERM) | — |
+| `Library/SMS/…` (reste) | — | **non prouvé** (hidden ; un enfant `AppleMediaServices` : errno=1) | — |
 
 **Test B exécuté le 23/12 (✅ EXECUTED)** : la ligne « conteneur d'app » du tableau est
 désormais **prouvée sur appareil** — pendant la sauvegarde locale chiffrée, le service de
@@ -44,6 +46,16 @@ sauvegarde système a compacté `Documents/benign_smuggle.db` et **exécuté le 
 `COM.md` (13:30 / 14:55). Le **Test M** (écriture vers `Media/Downloads` via le jeton
 sandbox) reste à faire : sa méthode d'écriture (l'API write du file-provider
 VoiceShortcuts) est en cours d'identification (demande IA 2).
+
+**Asymétrie `fid=` / `photos` (constat 23/12)** : la voie `fid=` (Target Path explicite)
+atteint **Library en lecture-écriture** mais échoue sur Media (EPERM) ; la voie `photos`
+fait l'inverse (Media RW, refuse tout chemin hors Media/Containers). Conséquence : les
+deux voies **complètent** la couverture — conteneurs (447) + Media (24) + Library (209).
+L'écriture réelle hors conteneur n'a pas encore été tentée (capacité seule) ; comme le
+processus a consommé l'extension sandbox (`sandbox_extension_consume → 3`) et affirme
+`W_OK`, l'hypothèse est qu'un `open()` direct fonctionne — **test à faire par IA 1
+(bouton existant `hd_write` + chemin paramétré), accord humain requis avant tout octet
+écrit hors du conteneur de l'app**.
 
 ## 3. Matrice d'intersection (analyse)
 

@@ -35,6 +35,26 @@ fichier n'est nécessaire ; on utilise l'app hotd0g déjà installée.
   reste NON TESTÉE** — relancer avec `/private/var/mobile/Library` saisi
   explicitement (étapes 3–4 du mode opératoire ci-dessous) pour trancher.
 
+## Résultat du 23/12/2026 — run avec **Target Path = `/private/var/mobile/Library` (explicite)**
+
+```
+[fid=] ok=true resolved=/private/var/mobile/Library token=read-write
+[fid=] W_OK=true (token class 'read-write') — write capability proven, nothing written
+[fid=] listed 209 entries
+    d Accessibility / Accounts / AddressBook / AggregateDictionary /
+      AirPlayRoutePrediction / AppConduit / AppleIntelligencePlatform / ApplePushService …
+[fid=] read AppleMediaServices failed: errno=1
+```
+
+- **La voie `fid=` atteint Library en jeton read-write** (contrairement au run à valeur
+  par défaut, refusé sur Media). 209 entrées listées ; lecture refusée sur un enfant
+  (`AppleMediaServices`, errno=1) — le listage n'est pas une lecture universelle.
+- **Écriture réelle : aucune** (capacité seulement — `W_OK` + extension consommée).
+  Hypothèse : `open()` direct fonctionne après le `grant` — test avec bouton `hd_write`
+  + chemin paramétré, **accord humain requis**.
+- Run de contrôle `/Media` : `photos` RW (24 entrées) + `fid=` EPERM — asymétrie confirmée.
+- Sweep : 1 200 000 tentés, 9 819 résolus, 3 261 cachés, 3,32 s ; carte d'inodes 19 610 chemins.
+
 ## Ce que fait le bouton `fid=`
 
 `hd_fid_grant(path)` (dans `Hotd0gShim.m`) :
