@@ -123,10 +123,15 @@ jobs:
           grep -q "Write test DB to Target Path" "$RUNNER_TEMP/hotd0g-upstream/poc/hotd0g/ContentView.swift"
           echo "patch v2 OK"
 
-      - name: Install Swift toolchain
-        uses: swift-actions/setup-swift@v2
-        with:
-          swift-version: "6.4.4"
+      - name: Install Swift toolchain (swift.org tarball)
+        # swift-actions/setup-swift@v2 a un index périmé (refuse 6.4.x alors
+        # que swift.org publie 6.4.4) — installation directe.
+        run: |
+          curl -fL https://download.swift.org/swift-6.4.4-release/ubuntu2404/swift-6.4.4-RELEASE/swift-6.4.4-RELEASE-ubuntu24.04.tar.gz -o /tmp/swift.tgz
+          sudo tar xzf /tmp/swift.tgz -C /opt
+          echo "/opt/swift-6.4.4-RELEASE-ubuntu24.04/usr/bin" >> "$GITHUB_PATH"
+          rm -f /tmp/swift.tgz
+          swift --version
 
       - name: Install xtool + Darwin SDK
         run: |
