@@ -146,6 +146,13 @@ Une sauvegarde locale (pas iCloud) est utilisée car on peut l'inspecter sur le 
   de passe (outil Python `iphone-backup-decrypt`) ; `inspect_backup.py` ne lit
   que les sauvegardes non chiffrées à ce jour.
 
+- **Durée et taille** : un iPhone Lightning est en USB 2.0 ; une sauvegarde
+  locale complète va à ~15–35 Mo/s, soit 3–10 h pour 400 Go de données. Vérifier
+  l'espace libre avant (`df -h ~/sauvegarde`). Une sauvegarde locale n'a pas
+  d'option pour exclure les photos ; en revanche, les données déjà synchronisées
+  dans iCloud (dont **Photos iCloud** si « Synchroniser cet iPhone » est activé)
+  ne sont pas incluses : la sauvegarde est alors beaucoup plus petite.
+
 ### Option A — Windows (Apple Devices ou iTunes)
 
 1. Brancher l'iPhone en USB, le déverrouiller, accepter **Faire confiance**.
