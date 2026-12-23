@@ -200,14 +200,21 @@ See [`hotd0g-validation.md`](hotd0g-validation.md).
   buffer and every `MemPage` field (`aData`, `aCellIdx`, `aDataOfst`, `pDbPage`, `xCellSize`,
   `xParseCell`). Two `OP_SetCookie` operations (`P2=1081`, `1082`) rewrite the 8-byte
   `MemPage.xParseCell`: on the x86_64 lab build (no PAC) the first call jumps to the chosen
-  address `0x123456789abc`. **On arm64e the PAC signature of `xParseCell` is not yet checked**
-  (rejection expected if signed). Partial corruption of the data pointers gives a SIGSEGV at
-  the corrupted address + offset. Related: `OP_OpenRead/OpenWrite` out-of-bounds `P1` writes a
-  `VdbeCursor*` at `aOp+0x360+8*P1` (no heap-pointer leak channel to `pwn` found);
-  `OP_Variable P1=-14` reads a forged `Mem` at `aOp+48` (arbitrary 64-bit integer returned to
-  FTS5); `OP_SqlExec` with the 46 fixed SQL strings of the 27.3 dsc gives no escalation.
-  Limits: 2 full opcodes + 22 bytes, no absolute-address write, no arm64e exploit.
-  Details: `agents/vdbe-rop/RAPPORT.md`.
+  address `0x123456789abc`. **On arm64e the call is PAC-authenticated**: a static scan of
+  `libsqlite3` 27.3 finds no `blr` at all (6 030 `blraaz`, 135 `braaz`, 11 `blraa`, 36 `br` with
+  no loaded target) and all 37 `+0x80` (`xParseCell`) and 33 `+0x78` (`xCellSize`) sites use
+  `blraaz`, so overwriting the pointer fails authentication instead of jumping. Partial
+  corruption of the data pointers gives a SIGSEGV at the corrupted address + offset.
+  **Two-step pivot (lab)**: `OP_SetCookie` on `aData` low32 (`P2=1069`) then `OP_SetCookie`
+  `P2=0` writes 4 chosen bytes at an absolute address inside the heap's high32 window (canary
+  page: `0x11111111` → `0xcafebabe`, VACUUM `rc=11`); on iOS the dsc `0x1_9e790000` and the
+  heap `0x1_6f…` share high32 = 1, but no useful unsigned data target in the dsc is identified
+  and the heap high32 of BackupAgent2 is not measured. Related: `OP_OpenRead/OpenWrite`
+  out-of-bounds `P1` writes a `VdbeCursor*` at `aOp+0x360+8*P1` (no heap-pointer leak channel to
+  `pwn` found); `OP_Variable P1=-14` reads a forged `Mem` at `aOp+48` (arbitrary 64-bit integer
+  returned to FTS5); `OP_SqlExec` with the 46 fixed SQL strings of the 27.3 dsc gives no
+  escalation. Limits: 2 full opcodes + 22 bytes; absolute write only in the lab (same-high32
+  window), no iOS test, no heap leak, no arm64e exploit. Details: `agents/vdbe-rop/RAPPORT.md`.
 - **CVE-2026-119374 via VACUUM + trigger (new, 23 Dec 2026)**: `fts5DoSecureDelete` (fixed
   11 Aug 2026, in 3.54.0) is reproduced through the READONLY `VACUUM` + injected trigger path on
   SQLite 3.53.0 (`agents/dml-triggers/poc/trig1.db`, sha256 `eb4935f5…`): a fake `type='index'`
@@ -258,7 +265,7 @@ See [`hotd0g-validation.md`](hotd0g-validation.md).
 
 | Lead | Why it is plausible | What is missing |
 | --- | --- | --- |
-| CVE-2026-145459 is a backupd SQLite smuggling/RCE chain | Apple's wording (malicious SQLite DB, folder restriction) matches the backupd compaction path; the lab proves SQL execution from a crafted DB on READONLY compaction; on-device SQL execution confirmed 23 Dec 2026 (benign `SELECT 42` through an encrypted local backup) | An arm64e exploitation primitive (heap grooming, ASLR/PAC) and code execution; no proof that CVE-2026-145459 used this technique |
+| CVE-2026-145459 is a backupd SQLite smuggling/RCE chain | Apple's wording (malicious SQLite DB, folder restriction) matches the backupd compaction path; the lab proves SQL execution from a crafted DB on READONLY compaction; on-device SQL execution confirmed 23 Dec 2026 (benign `SELECT 42` through an encrypted local backup) | An arm64e exploitation primitive (heap grooming, ASLR/PAC) and code execution; `xParseCell` is checked (`blraaz`), no plain `blr` in `libsqlite3`; lab-only 4-byte absolute write via the `aData` low32 pivot; no proof that CVE-2026-145459 used this technique |
 | Apple's SQLite 3.53.0-era fork gives a memory-corruption chain in backupd | Bugs fixed upstream May–Dec 2026 are present in Apple's April fork: FTS5 2,056-byte write (`fce5d43893`), XZone-adjacent `Fts5Data` overwrite with a read primitive (CVE-2026-154740), R-Tree UAF, trigger DML during VACUUM, schema-load UAF | An arm64e write/flow-control primitive, PAC work, a full chain and an on-device validation; no proof that CVE-2026-145459 used this path |
 | Kernel fixes in 27.4b1 apply to 27.3 | Preliminary static diff gives concrete candidates (IOHIDFamily, AppleSEPManager, network stack) | Reachability from an app/sandbox and PoC not shown |
 | CoreTrust/AMFI changes in 27.4b1 are security fixes | CoreTrust grew in previous security releases | Identify the changed logic; check whether 27.3 is affected |
@@ -290,7 +297,7 @@ See [`hotd0g-validation.md`](hotd0g-validation.md).
 | # | Track | Next concrete step | Status |
 | --- | --- | --- | --- |
 | 1 | **Kernel / SPTM / PAC / userland (main goal)** | Check reachability of the IOHIDFamily / AppleSEPManager / network candidates and build PoCs; analyse the shared SPTM routine `0xfffffff0270d4138` and its callers; CoreTrust/AMFI 27.3 ↔ 27.4b1 diff | Kernel diff and SPTM tables located (static); no PoC, no exploit |
-| 2 | **CVE-2026-145459 chain** | Run device Test C1 (`testc_leak.db`) to validate the pointer leak, then C2; check the arm64e build of `xParseCell` for PAC auth; turn the 4-byte relative write (`OP_SetCookie`, pcache1/MemPage) and the CVE-2026-119374 overflow (194 o, bin 640) into an arm64e write/flow-control primitive | SQL execution confirmed on device 23 Dec 2026 (`VERDICT: EXECUTED`, `SELECT 42`); Linux lab: 31–32 o overflow → chosen `Fts5Data` header → varint read; 15,994 o amplified FTS5 overflow; **VDBE opcode injection** + **`OP_SetCookie` 4-byte relative write** + lab RIP control via `MemPage.xParseCell` (x86_64, no PAC); CVE-2026-119374 194-byte overflow via trigger; R-Tree UAF (DoS only); Test C protocol ready (not run); no arm64e exploit |
+| 2 | **CVE-2026-145459 chain** | Run device Test C1 (`testc_leak.db`) to validate the pointer leak, then C2; turn the 4-byte relative write (`OP_SetCookie`, pcache1/MemPage) and the `aData` low32 pivot (4-byte absolute write inside the heap high32 window) into an arm64e write/flow-control primitive; look for an unsigned data target in the dsc writable data (`__DATA*`); CVE-2026-119374 overflow (194 o, bin 640) | SQL execution confirmed on device 23 Dec 2026 (`VERDICT: EXECUTED`, `SELECT 42`); Linux lab: 31–32 o overflow → chosen `Fts5Data` header → varint read; 15,994 o amplified FTS5 overflow; **VDBE opcode injection** + **`OP_SetCookie` 4-byte relative write** + lab RIP control via `MemPage.xParseCell` (x86_64 only: `blraaz` on 27.3, 0 `blr`); **lab two-step pivot → 4-byte write at an absolute address in the heap's high32 window**; CVE-2026-119374 194-byte overflow via trigger; R-Tree UAF (DoS only); Test C protocol ready (not run); no arm64e exploit |
 | 3 | **hotd0g follow-up** | With Target Path `/private/var/mobile/Library`, try the `Library/SMS`, `Library/SMS/Attachments` and `Library/MessagesMetaData` sub-paths (read-only); then Test M (Media write) and Test C (leak); audit VoiceShortcuts for more tokens | Patched hotd0g runs on device; Test B succeeded (23 Dec 2026); **`fid=` reaches `/private/var/mobile/Library`** with token `read-write`, 209 entries listed (23 Dec; read `AppleMediaServices` failed EPERM; nothing written); Media target still refuses `fid=`; cleanup pending |
 | 4 | **Signature bypass (bonus)** | CoreTrust/AMFI 27.3 analysis; watch 27.4 beta 2 / final | No lead yet |
 | 5 | **Monitoring** | Watch 27.4 beta 2 and public research (TrollStore, hotd0g, SQLite) | Pending |

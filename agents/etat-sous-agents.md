@@ -79,8 +79,8 @@ tant que la vague 1 n'est pas importée (ne pas recommencer sans raison).*
 
 | Agent | Mission | Résultat clé | Rapport |
 | --- | --- | --- | --- |
-| vdbe-rop | Exploiter l'injection d'opcodes VDBE | `OP_SetCookie` = écriture 4 o relative (pcache1/page 1) ; RIP contrôlé via `MemPage.xParseCell` au labo x86_64 ; pas de PAC vérifié | `agents/vdbe-rop/RAPPORT.md` ✅ |
+| vdbe-rop | Exploiter l'injection d'opcodes VDBE | `OP_SetCookie` = écriture 4 o relative (pcache1/page 1) ; RIP contrôlé via `MemPage.xParseCell` au labo x86_64 ; **PAC vérifié sur 27.3 : 37/37 `blraaz`, aucun `blr` dans libsqlite3** ; **pivot `aData` low32 → écriture 4 o absolue (fenêtre high32 du tas) au labo** | `agents/vdbe-rop/RAPPORT.md` ✅ |
 | dml-triggers | Bugs DML via trigger | CVE-2026-119374 reproduit (194 o hors alloc, bac 640) ; autres non atteignables | `agents/dml-triggers/RAPPORT.md` ✅ |
 
-**Échecs / limites** : x86_64 sans PAC pour le RIP ; XZone simulé ; aucun test iPhone ; aucun exploit arm64e.
-**Suite proposée** : vérifier l'auth PAC de `xParseCell` dans le binaire 27.3 ; cibler les pointeurs de données du tampon pcache1 ; exploiter CVE-2026-119374 ; Test C1/C2 sur appareil.
+**Échecs / limites** : RIP x86_64 sans PAC uniquement (`xParseCell` est `blraaz` sur 27.3 → pas de saut contrôlé sur arm64e) ; écriture absolue du pivot limitée au labo et à la fenêtre high32 du tas (aucune cible de données non signée du dsc identifiée) ; XZone simulé ; aucun test iPhone ; aucun exploit arm64e.
+**Suite proposée** : chercher une cible de données non signée dans `__DATA*` du dsc (pivot 4 o) ; fuite de tas ; exploiter CVE-2026-119374 ; Test C1/C2 sur appareil (accord humain).

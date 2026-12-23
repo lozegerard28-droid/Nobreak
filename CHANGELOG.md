@@ -5,6 +5,15 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased] — 2026-12-23 (nuit+ — PAC de `xParseCell` vérifié ; pivot `aData` → écriture 4 o absolue au labo)
+
+### Lab results — `agents/vdbe-rop` (Linux x86_64, XZone simulé ; binaire 27.3 en statique)
+- **PAC vérifié sur `libsqlite3.dylib` 27.3 (arm64e)** : `pac_check_273.py` → `pac_xparsecell_273.txt`. Histogramme de `__text` (425 988 mots) : `blraaz` 6 030, `retab` 1 659, `braaz` 135, `br` 36, `blraa` 11, **aucun `blr`** ; les 36 `br` n'ont aucun chargement préalable de leur cible. Les **37 sites `+0x80` (`MemPage.xParseCell`) sont 37/37 en `blraaz`** (ex. `0x19e7dccc8`, `0x19e7def84`, `0x19e7e056c`, `0x19e7fec38`), les 33 sites `+0x78` (`xCellSize`) 33/33 en `blraaz`. Conséquence : l'écrasement de `xParseCell` par 2 × `OP_SetCookie` ne donne pas de saut contrôlé sur arm64e (échec d'authentification → crash), contrairement au labo x86_64 sans PAC.
+- **Pivot `aData` low32 → écriture 4 o à adresse absolue (labo)** : `sim_pivot.c` + `pivot_experiment.py` (`pivot_logs/pivot.log`). `sqlite3BtreeUpdateMeta` relit `pBt->pPage1->aData` à chaque appel ; op0 `OP_SetCookie` P1=2, P2=1069 (`aData` low32) = `bswap32(0x40000000-36)`, op1 `OP_SetCookie` P1=2, P2=0 = `bswap32(0xCAFEBABE)`, op2 `OP_Halt`. Canari mmap'é à `high32(tas)|0x40000000` (ex. `0x726e40000000`, high32 selon ASLR) : `0x11111111` → `0xcafebabe`, VACUUM `rc=11` (malformed) sans crash. Sur iOS, dsc (`0x1_9e790000`) et tas (`0x1_6f…`) partagent le high32 = 1 ; aucune cible de données non signée du dsc n'est encore identifiée, high32 du tas BackupAgent2 non mesuré, pas de test iPhone.
+- Fichiers : `agents/vdbe-rop/pac_check_273.py`, `pac_xparsecell_273.txt`, `sim_pivot.c`, `pivot_experiment.py`, `pivot_logs/` ; `RAPPORT.md` (§2.6, §2.7), `docs/state-of-play.md`, `agents/README.md`, `agents/etat-sous-agents.md`, `CHANGELOG.md`, `COM.md`.
+
+---
+
 ## [Unreleased] — 2026-12-23 (soirée — hotd0g : `/private/var/mobile/Library` atteint via `fid=` avec Target Path = Library)
 
 ### Device results — hotd0g, runs `/Library` et `/Media` (13 Pro, 27.3 / 24C69, uid=501)

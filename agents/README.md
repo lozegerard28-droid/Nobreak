@@ -70,5 +70,5 @@ Tous les rapports sont dans `agents/<nom>/RAPPORT.md` (labo Linux x86_64 ; aucun
 
 | Dossier | Sujet | Résultat clé |
 | --- | --- | --- |
-| [`vdbe-rop/RAPPORT.md`](vdbe-rop/RAPPORT.md) | Portée de l'injection d'opcodes VDBE | `OP_SetCookie` = écriture 4 o à offset relatif dans le tampon pcache1/page 1 (persiste) ; `MemPage.xParseCell` écrasé → RIP contrôlé au labo x86_64 sans PAC ; `OP_OpenRead` OOB, `OP_Variable` forgé, chaînes dsc sans escalade |
+| [`vdbe-rop/RAPPORT.md`](vdbe-rop/RAPPORT.md) | Portée de l'injection d'opcodes VDBE | `OP_SetCookie` = écriture 4 o à offset relatif dans le tampon pcache1/page 1 (persiste) ; `MemPage.xParseCell` écrasé → RIP contrôlé au labo x86_64 sans PAC, mais **37/37 `blraaz` sur 27.3 (aucun `blr` dans libsqlite3)** → pas de saut contrôlé sur arm64e ; **pivot `aData` low32 → écriture 4 o à adresse absolue (fenêtre high32 du tas) au labo** ; `OP_OpenRead` OOB, `OP_Variable` forgé, chaînes dsc sans escalade |
 | [`dml-triggers/RAPPORT.md`](dml-triggers/RAPPORT.md) | Bugs 3.53.0 exigeant du DML via trigger | CVE-2026-119374 (`fts5DoSecureDelete`) reproduit par VACUUM + trigger (194 o réels, bac 640) ; R-Tree/B-tree DML non atteignables |

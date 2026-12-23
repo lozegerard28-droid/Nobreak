@@ -939,3 +939,23 @@ OVERALL: SUCCESS - SQL smuggling via VACUUM is confirmed on this device.
 **Certitude** : ÉLEVÉE (journaux appareil, lignes exactes recopiées) ; limites clairement séparées.
 
 ---
+
+---
+## 2026-12-23 (nuit+) — IA 1 : `xParseCell` vérifié `blraaz` (PAC) ; pivot `aData` → écriture 4 o à adresse absolue au labo
+
+**Résumé** : suite du labo `vdbe-rop` (Linux x86_64, XZone simulé ; binaire 27.3 en statique). Le désassemblage du `libsqlite3.dylib` 27.3 montre que **tous** les appels indirects sont authentifiés PAC : aucun `blr`, 6 030 `blraaz`, 135 `braaz`, 11 `blraa` ; les 37 sites qui chargent `MemPage.xParseCell` (`+0x80`) et les 33 sites `xCellSize` (`+0x78`) sont **tous** en `blraaz`. Écraser `xParseCell` ne donne donc **pas** de saut contrôlé sur arm64e. En revanche, un **pivot en deux temps** (`OP_SetCookie` sur `aData` low32 puis `OP_SetCookie` P2=0) écrit 4 octets choisis à une **adresse absolue** dans la fenêtre high32 du tas : canari mmap'é à `0x773440000000` (`0x11111111` → `0xcafebabe`), VACUUM `rc=11` sans crash. Sur iOS, dsc (`0x1_9e790000`) et tas (`0x1_6f…`) partagent le high32 = 1 ; aucune cible de données non signée du dsc n'est encore identifiée, le high32 du tas de BackupAgent2 n'est pas mesuré, rien n'est testé sur iPhone.
+
+**Faits (labo / statique)** :
+- `pac_check_273.py` → `pac_xparsecell_273.txt` : `__text` 425 988 mots décodés ; histogramme des branches indirectes : `blraaz` 6 030, `retab` 1 659, `braaz` 135, `br` 36, `blraa` 11 ; **aucun `blr`** ; 0 `br` avec un chargement préalable de la cible.
+- `xParseCell` (+0x80) : 37 sites, 37 `blraaz`, 0 `blr` ; sites typiques `(x0=pPage, x1=cellule, x2=&info)` : `0x19e7dccc8`, `0x19e7def84`, `0x19e7df3ac`, `0x19e7df4b8`, `0x19e7dfe0c`, `0x19e7e056c`, `0x19e7e05f8`, `0x19e7fec38`. `xCellSize` (+0x78) : 33 sites, 33 `blraaz`.
+- Pivot (`sim_pivot.c`, `pivot_experiment.py`, `pivot_logs/pivot.log`) : op0 `OP_SetCookie` P1=2 P2=1069 (low32 de `aData`) = `bswap32(0x40000000-36)` ; op1 `OP_SetCookie` P1=2 P2=0 = `bswap32(0xCAFEBABE)` ; op2 `OP_Halt`. `sqlite3BtreeUpdateMeta` relit `pBt->pPage1->aData` avant `put4byte(&pP1[36+4*idx])`, donc op1 écrit à `aData+36`. Résultat : `XZ_PIVOT_CANARY=0x773440000000` → `XZ_PIVOT_VALUE=cafebabe`, VACUUM `rc=11` (`database disk image is malformed`), pas de crash.
+
+**Portée / limites** : contrôle de flot direct par `xParseCell` fermé sur arm64e (PAC). Le pivot donne une écriture de 4 o à une adresse absolue, mais seulement dans la fenêtre high32 du tas et seulement au labo ; pas de cible utile identifiée dans les données inscriptibles du dsc (`__DATA*`, pointeurs de code signés PAC), pas de fuite de tas, pas de test iPhone. Rien ne démontre un exploit arm64e ni un lien avec CVE-2026-145459 au-delà de l'exécution SQL déjà confirmée.
+
+**Suite** : (a) chercher dans `__DATA*` de `libsqlite3` (dsc) un pointeur de données ou un entier non signé exploitable avec une écriture 4 o ; (b) vérifier le high32 du tas (nécessite une fuite de tas) ; (c) CVE-2026-119374 avec modèle XZone (bac 640) ; (d) Test C1 puis C2 sur l'iPhone (accord humain, sauvegarde préalable).
+
+**Reste à faire (humain)** : inchangé — (1) bouton Delete de `benign_smuggle.db` s'il est encore présent ; (2) la sauvegarde du PC peut être supprimée ; (3) accorder ou non le Test C1, puis C2. Ne pas installer 27.3.1 ni 27.4.
+
+**Certitude** : ÉLEVÉE pour le désassemblage 27.3 et le pivot labo (logs et sortie recopiés) ; MOYENNE pour la transposition iOS (high32 du tas non mesuré, cible dsc non trouvée) ; NULLE pour un exploit arm64e.
+
+---

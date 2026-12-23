@@ -1,0 +1,428 @@
+== branch histogram (__text, 425988 decoded words) ==
+{'blraaz': 6030, 'retab': 1659, 'br': 36, 'braaz': 135, 'blraa': 11}
+
+== xParseCell (+0x80): 37 sites, authenticated=37, plain=0 ==
+site 0x19e7a71c8 blraaz  x9  <- 0x19e7a71b0 x9, [x8, #0x80]
+     0x19e7a71b8 mov     x23, x0
+     0x19e7a71bc mov     x0, x8
+     0x19e7a71c0 mov     w1, #0
+     0x19e7a71c4 mov     x2, #0
+     0x19e7a71c8 blraaz  x9
+site 0x19e7a939c blraaz  x8  <- 0x19e7a9394 x8, [x8, #0x80]
+     0x19e7a938c ldr     x0, [x19, #8]
+     0x19e7a9390 ldr     x8, [x0]
+     0x19e7a9394 ldr     x8, [x8, #0x80]
+     0x19e7a9398 mov     w1, #0
+     0x19e7a939c blraaz  x8
+site 0x19e7c9be0 blraaz  x9  <- 0x19e7c9bcc x9, [x8, #0x80]
+     0x19e7c9bd0 cbz     x9, #0x19e7c9be8
+     0x19e7c9bd4 mov     x0, x8
+     0x19e7c9bd8 mov     w1, #0
+     0x19e7c9bdc mov     x2, #0
+     0x19e7c9be0 blraaz  x9
+site 0x19e7dccc8 blraaz  x8  <- 0x19e7dccb8 x8, [x19, #0x80]
+     0x19e7dccb8 ldr     x8, [x19, #0x80]
+     0x19e7dccbc add     x2, sp, #0x10
+     0x19e7dccc0 mov     x0, x19
+     0x19e7dccc4 mov     x1, x22
+     0x19e7dccc8 blraaz  x8
+site 0x19e7def84 blraaz  x8  <- 0x19e7def74 x8, [x23, #0x80]
+     0x19e7def74 ldr     x8, [x23, #0x80]
+     0x19e7def78 sub     x2, x29, #0xb0
+     0x19e7def7c mov     x0, x23
+     0x19e7def80 mov     x1, x24
+     0x19e7def84 blraaz  x8
+site 0x19e7df3ac blraaz  x8  <- 0x19e7df38c x8, [x17, #0x80]
+     0x19e7df39c mov     x1, x11
+     0x19e7df3a0 str     x15, [sp, #0x160]
+     0x19e7df3a4 mov     x23, x17
+     0x19e7df3a8 mov     x20, x10
+     0x19e7df3ac blraaz  x8
+site 0x19e7df4b8 blraaz  x8  <- 0x19e7df4a8 x8, [x25, #0x80]
+     0x19e7df4a8 ldr     x8, [x25, #0x80]
+     0x19e7df4ac ldr     x1, [x23, w24, sxtw #3]
+     0x19e7df4b0 add     x2, sp, #0x1f8
+     0x19e7df4b4 mov     x0, x25
+     0x19e7df4b8 blraaz  x8
+site 0x19e7dfe0c blraaz  x8  <- 0x19e7dfdfc x8, [x23, #0x80]
+     0x19e7dfdfc ldr     x8, [x23, #0x80]
+     0x19e7dfe00 add     x2, sp, #0x40
+     0x19e7dfe04 mov     x0, x23
+     0x19e7dfe08 mov     x1, x26
+     0x19e7dfe0c blraaz  x8
+site 0x19e7e056c blraaz  x8  <- 0x19e7e055c x8, [x23, #0x80]
+     0x19e7e055c ldr     x8, [x23, #0x80]
+     0x19e7e0560 add     x2, sp, #0x40
+     0x19e7e0564 mov     x0, x23
+     0x19e7e0568 mov     x1, x26
+     0x19e7e056c blraaz  x8
+site 0x19e7e05f8 blraaz  x8  <- 0x19e7e05e8 x8, [x23, #0x80]
+     0x19e7e05e8 ldr     x8, [x23, #0x80]
+     0x19e7e05ec add     x2, sp, #0x40
+     0x19e7e05f0 mov     x0, x23
+     0x19e7e05f4 mov     x1, x26
+     0x19e7e05f8 blraaz  x8
+site 0x19e7e7f78 blraaz  x8  <- 0x19e7e7f70 x8, [x8, #0x80]
+     0x19e7e7f68 ldr     x0, [x19, #8]
+     0x19e7e7f6c ldr     x8, [x0]
+     0x19e7e7f70 ldr     x8, [x8, #0x80]
+     0x19e7e7f74 mov     x1, x21
+     0x19e7e7f78 blraaz  x8
+site 0x19e7e7f90 blraaz  x8  <- 0x19e7e7f70 x8, [x8, #0x80]
+     0x19e7e7f80 ldr     x8, [x22]
+     0x19e7e7f84 cbz     x8, #0x19e7e7f98
+     0x19e7e7f88 ldr     x8, [x8, #8]
+     0x19e7e7f8c mov     x0, x22
+     0x19e7e7f90 blraaz  x8
+site 0x19e7fec38 blraaz  x8  <- 0x19e7fec28 x8, [x19, #0x80]
+     0x19e7fec28 ldr     x8, [x19, #0x80]
+     0x19e7fec2c mov     x2, sp
+     0x19e7fec30 mov     x0, x19
+     0x19e7fec34 mov     x1, x22
+     0x19e7fec38 blraaz  x8
+site 0x19e803e74 braaz   x3  <- 0x19e803e70 x3, [x0, #0x80]
+     0x19e803e64 ldr     x2, [x0, #0x78]
+     0x19e803e68 braaz   x2
+     0x19e803e6c ldr     x0, [x0, #0x20]
+     0x19e803e70 ldr     x3, [x0, #0x80]
+     0x19e803e74 braaz   x3
+site 0x19e80c7e8 blraaz  x8  <- 0x19e80c7d4 x8, [x0, #0x80]
+     0x19e80c7d8 cbz     x8, #0x19e80c7f4
+     0x19e80c7dc mov     x21, x1
+     0x19e80c7e0 mov     w1, #0
+     0x19e80c7e4 mov     x2, #0
+     0x19e80c7e8 blraaz  x8
+site 0x19e810954 blraaz  x8  <- 0x19e810920 x8, [x20, #0x80]
+     0x19e810944 ldr     x0, [x8, #0x18]
+     0x19e810948 cbz     x0, #0x19e810958
+     0x19e81094c adrp    x8, #0x1edec2000
+     0x19e810950 ldr     x8, [x8, #0x290]
+     0x19e810954 blraaz  x8
+site 0x19e83b948 blraaz  x8  <- 0x19e83b938 x8, [x0, #0x80]
+     0x19e83b938 ldr     x8, [x0, #0x80]
+     0x19e83b93c cbz     x8, #0x19e83b964
+     0x19e83b940 mov     w1, #0
+     0x19e83b944 mov     x2, #0
+     0x19e83b948 blraaz  x8
+site 0x19e83c868 blraaz  x8  <- 0x19e83c860 x8, [x8, #0x80]
+     0x19e83c858 ldr     x0, [x21, #8]
+     0x19e83c85c ldr     x8, [x0]
+     0x19e83c860 ldr     x8, [x8, #0x80]
+     0x19e83c864 mov     w1, #0
+     0x19e83c868 blraaz  x8
+site 0x19e83c880 blraaz  x8  <- 0x19e83c860 x8, [x8, #0x80]
+     0x19e83c870 ldr     x8, [x22]
+     0x19e83c874 cbz     x8, #0x19e83c888
+     0x19e83c878 ldr     x8, [x8, #8]
+     0x19e83c87c mov     x0, x22
+     0x19e83c880 blraaz  x8
+site 0x19e83ec9c braaz   x3  <- 0x19e83ec98 x3, [x0, #0x80]
+     0x19e83ec8c ldr     x2, [x0, #0x70]
+     0x19e83ec90 braaz   x2
+     0x19e83ec94 ldr     x0, [x0, #0x20]
+     0x19e83ec98 ldr     x3, [x0, #0x80]
+     0x19e83ec9c braaz   x3
+site 0x19e841a0c braaz   x3  <- 0x19e8419dc x3, [x8, #0x80]
+     0x19e8419fc and     x9, x9, x11
+     0x19e841a00 add     x1, x10, x9
+     0x19e841a04 add     x2, x0, #0x30
+     0x19e841a08 mov     x0, x8
+     0x19e841a0c braaz   x3
+site 0x19e8423c8 blraaz  x8  <- 0x19e8423b8 x8, [x21, #0x80]
+     0x19e8423b8 ldr     x8, [x21, #0x80]
+     0x19e8423bc add     x2, sp, #8
+     0x19e8423c0 mov     x0, x21
+     0x19e8423c4 mov     x1, x22
+     0x19e8423c8 blraaz  x8
+site 0x19e842590 blraaz  x8  <- 0x19e842580 x8, [x19, #0x80]
+     0x19e842580 ldr     x8, [x19, #0x80]
+     0x19e842584 add     x2, sp, #8
+     0x19e842588 mov     x0, x19
+     0x19e84258c mov     x1, x23
+     0x19e842590 blraaz  x8
+site 0x19e84292c blraaz  x8  <- 0x19e842920 x8, [x0, #0x80]
+     0x19e84291c str     xzr, [sp, #0x18]
+     0x19e842920 ldr     x8, [x0, #0x80]
+     0x19e842924 add     x2, sp, #8
+     0x19e842928 mov     x1, x21
+     0x19e84292c blraaz  x8
+site 0x19e844a70 blraaz  x8  <- 0x19e844a68 x8, [x8, #0x80]
+     0x19e844a60 cbz     x0, #0x19e844a74
+     0x19e844a64 ldr     x8, [x0]
+     0x19e844a68 ldr     x8, [x8, #0x80]
+     0x19e844a6c cbz     x8, #0x19e844a74
+     0x19e844a70 blraaz  x8
+site 0x19e848bdc blraaz  x8  <- 0x19e848bd0 x8, [x22, #0x80]
+     0x19e848bcc add     x1, x8, x9
+     0x19e848bd0 ldr     x8, [x22, #0x80]
+     0x19e848bd4 add     x2, x19, #0x30
+     0x19e848bd8 mov     x0, x22
+     0x19e848bdc blraaz  x8
+site 0x19e854118 blraaz  x8  <- 0x19e854108 x8, [x21, #0x80]
+     0x19e854108 ldr     x8, [x21, #0x80]
+     0x19e85410c sub     x2, x29, #0x88
+     0x19e854110 mov     x0, x21
+     0x19e854114 mov     x1, x27
+     0x19e854118 blraaz  x8
+site 0x19e8d7770 blraaz  x8  <- 0x19e8d773c x8, [x22, #0x80]
+     0x19e8d7760 ldr     x8, [x22]
+     0x19e8d7764 ldr     x0, [x8, #0x18]
+     0x19e8d7768 cbz     x0, #0x19e8d7774
+     0x19e8d776c ldr     x8, [x24, #0x290]
+     0x19e8d7770 blraaz  x8
+site 0x19e8d77cc blraaz  x8  <- 0x19e8d7798 x8, [x22, #0x80]
+     0x19e8d77bc ldr     x8, [x22]
+     0x19e8d77c0 ldr     x0, [x8, #0x18]
+     0x19e8d77c4 cbz     x0, #0x19e8d76a8
+     0x19e8d77c8 ldr     x8, [x24, #0x290]
+     0x19e8d77cc blraaz  x8
+site 0x19e8dcac4 blraaz  x8  <- 0x19e8dca90 x8, [x23, #0x80]
+     0x19e8dcab4 ldr     x8, [x23]
+     0x19e8dcab8 ldr     x0, [x8, #0x18]
+     0x19e8dcabc cbz     x0, #0x19e8dcac8
+     0x19e8dcac0 ldr     x8, [x26, #0x290]
+     0x19e8dcac4 blraaz  x8
+site 0x19e8f80e0 blraaz  x8  <- 0x19e8f80b0 x8, [sp, #0x80]
+     0x19e8f80d0 ldr     x0, [x8, #0x18]
+     0x19e8f80d4 cbz     x0, #0x19e8f80e4
+     0x19e8f80d8 adrp    x8, #0x1edec2000
+     0x19e8f80dc ldr     x8, [x8, #0x290]
+     0x19e8f80e0 blraaz  x8
+site 0x19e8f9748 blraaz  x8  <- 0x19e8f9720 x8, [sp, #0x80]
+     0x19e8f9738 b       #0x19e8f9764
+     0x19e8f973c adrp    x8, #0x1edec2000
+     0x19e8f9740 ldr     x8, [x8, #0x218]
+     0x19e8f9744 mov     x0, x21
+     0x19e8f9748 blraaz  x8
+site 0x19e9065f0 blraaz  x8  <- 0x19e9065c4 x8, [x22, #0x80]
+     0x19e9065e0 mov     w2, #8
+     0x19e9065e4 mov     x3, x21
+     0x19e9065e8 mov     x4, x20
+     0x19e9065ec mov     x5, x19
+     0x19e9065f0 blraaz  x8
+site 0x19e908140 blraaz  x8  <- 0x19e908114 x8, [x22, #0x80]
+     0x19e908130 mov     w2, #8
+     0x19e908134 mov     x3, x21
+     0x19e908138 mov     x4, x20
+     0x19e90813c mov     x5, x19
+     0x19e908140 blraaz  x8
+site 0x19e90b7e4 blraaz  x8  <- 0x19e90b7b0 x8, [x26, #0x80]
+     0x19e90b7d4 mov     x5, x16
+     0x19e90b7d8 sub     x1, x29, #0xb0
+     0x19e90b7dc mov     w2, #4
+     0x19e90b7e0 mov     x3, x25
+     0x19e90b7e4 blraaz  x8
+site 0x19e924e5c blraaz  x8  <- 0x19e924e54 x8, [x19, #0x80]
+     0x19e924e4c ldrb    w8, [x25, #1]
+     0x19e924e50 cbz     w8, #0x19e925060
+     0x19e924e54 ldr     x8, [x19, #0x80]
+     0x19e924e58 ldr     x0, [x19, #0x60]
+     0x19e924e5c blraaz  x8
+site 0x19e925028 blraaz  x8  <- 0x19e925020 x8, [x19, #0x80]
+     0x19e925018 ldr     w8, [x19, #0x18]
+     0x19e92501c cbnz    w8, #0x19e925030
+     0x19e925020 ldr     x8, [x19, #0x80]
+     0x19e925024 ldr     x0, [x19, #0x60]
+     0x19e925028 blraaz  x8
+
+== xCellSize (+0x78): 33 sites, authenticated=33, plain=0 ==
+site 0x19e7a8ac0 blraaz  x8  <- 0x19e7a8abc x8, [x8, #0x78]
+     0x19e7a8ab0 b.eq    #0x19e7a8ac4
+     0x19e7a8ab4 ldr     x0, [x19, #8]
+     0x19e7a8ab8 ldr     x8, [x0]
+     0x19e7a8abc ldr     x8, [x8, #0x78]
+     0x19e7a8ac0 blraaz  x8
+site 0x19e7a8d38 blraaz  x8  <- 0x19e7a8d34 x8, [x8, #0x78]
+     0x19e7a8d28 b.eq    #0x19e7a8d3c
+     0x19e7a8d2c ldr     x0, [x19, #8]
+     0x19e7a8d30 ldr     x8, [x0]
+     0x19e7a8d34 ldr     x8, [x8, #0x78]
+     0x19e7a8d38 blraaz  x8
+site 0x19e7a9620 blraaz  x8  <- 0x19e7a961c x8, [x8, #0x78]
+     0x19e7a9610 b.eq    #0x19e7a9624
+     0x19e7a9614 ldr     x0, [x19, #8]
+     0x19e7a9618 ldr     x8, [x0]
+     0x19e7a961c ldr     x8, [x8, #0x78]
+     0x19e7a9620 blraaz  x8
+site 0x19e7a99e4 blraaz  x8  <- 0x19e7a99b4 x8, [sp, #0x78]
+     0x19e7a99d4 ldr     x8, [x8, #0x10]
+     0x19e7a99d8 mov     x1, x28
+     0x19e7a99dc ldr     x2, [sp, #0x68]
+     0x19e7a99e0 str     x3, [sp, #0x80]
+     0x19e7a99e4 blraaz  x8
+site 0x19e7aaadc blraaz  x9  <- 0x19e7aaacc x9, [x9, #0x78]
+     0x19e7aaacc ldr     x9, [x9, #0x78]
+     0x19e7aaad0 mov     x20, x0
+     0x19e7aaad4 mov     x0, x8
+     0x19e7aaad8 mov     x21, x1
+     0x19e7aaadc blraaz  x9
+site 0x19e7aaff4 blraaz  x8  <- 0x19e7aaff0 x8, [x8, #0x78]
+     0x19e7aafe4 b.eq    #0x19e7aaff8
+     0x19e7aafe8 ldr     x0, [x0, #8]
+     0x19e7aafec ldr     x8, [x0]
+     0x19e7aaff0 ldr     x8, [x8, #0x78]
+     0x19e7aaff4 blraaz  x8
+site 0x19e7be798 blraaz  x8  <- 0x19e7be790 x8, [x0, #0x78]
+     0x19e7be788 b       #0x19e7be7ac
+     0x19e7be78c str     xzr, [sp, #0x18]
+     0x19e7be790 ldr     x8, [x0, #0x78]
+     0x19e7be794 add     x1, sp, #0x18
+     0x19e7be798 blraaz  x8
+site 0x19e7cfb24 blraaz  x8  <- 0x19e7cfb18 x8, [x8, #0x78]
+     0x19e7cfb14 ldr     x8, [x21]
+     0x19e7cfb18 ldr     x8, [x8, #0x78]
+     0x19e7cfb1c cbz     x8, #0x19e7cfaf0
+     0x19e7cfb20 mov     x0, x21
+     0x19e7cfb24 blraaz  x8
+site 0x19e7dcaac blraaz  x8  <- 0x19e7dca9c x8, [x19, #0x78]
+     0x19e7dca9c ldr     x8, [x19, #0x78]
+     0x19e7dcaa0 mov     x25, x0
+     0x19e7dcaa4 mov     x0, x19
+     0x19e7dcaa8 mov     x1, x22
+     0x19e7dcaac blraaz  x8
+site 0x19e7dcf04 blraaz  x8  <- 0x19e7dcef8 x8, [x22, #0x78]
+     0x19e7dcef4 str     w8, [sp, #0xc]
+     0x19e7dcef8 ldr     x8, [x22, #0x78]
+     0x19e7dcefc mov     x0, x22
+     0x19e7dcf00 mov     x1, x25
+     0x19e7dcf04 blraaz  x8
+site 0x19e7ddbbc blraaz  x8  <- 0x19e7ddbb4 x8, [x25, #0x78]
+     0x19e7ddbac ldr     w8, [x1]
+     0x19e7ddbb0 rev     w27, w8
+     0x19e7ddbb4 ldr     x8, [x25, #0x78]
+     0x19e7ddbb8 mov     x0, x25
+     0x19e7ddbbc blraaz  x8
+site 0x19e7ddc2c blraaz  x8  <- 0x19e7ddc20 x8, [x25, #0x78]
+     0x19e7ddc1c ldr     w24, [x27]
+     0x19e7ddc20 ldr     x8, [x25, #0x78]
+     0x19e7ddc24 mov     x0, x25
+     0x19e7ddc28 mov     x1, x27
+     0x19e7ddc2c blraaz  x8
+site 0x19e7de8bc blraaz  x8  <- 0x19e7de8b0 x8, [x25, #0x78]
+     0x19e7de8ac add     x27, x25, #0x28
+     0x19e7de8b0 ldr     x8, [x25, #0x78]
+     0x19e7de8b4 ldr     x1, [x27, x26, lsl #3]
+     0x19e7de8b8 mov     x0, x25
+     0x19e7de8bc blraaz  x8
+site 0x19e7dee84 blraaz  x8  <- 0x19e7dee7c x8, [x21, #0x78]
+     0x19e7dee74 ldr     x1, [x21, #0x28]
+     0x19e7dee78 stur    x1, [x29, #-0x88]
+     0x19e7dee7c ldr     x8, [x21, #0x78]
+     0x19e7dee80 mov     x0, x21
+     0x19e7dee84 blraaz  x8
+site 0x19e7df50c blraaz  x8  <- 0x19e7df4f8 x8, [x0, #0x78]
+     0x19e7df4fc mov     x1, x2
+     0x19e7df500 mov     x26, x20
+     0x19e7df504 mov     x20, x2
+     0x19e7df508 mov     x23, x4
+     0x19e7df50c blraaz  x8
+site 0x19e7f34a0 blraaz  x8  <- 0x19e7f3494 x8, [x0, #0x78]
+     0x19e7f3490 b.gt    #0x19e7f35d0
+     0x19e7f3494 ldr     x8, [x0, #0x78]
+     0x19e7f3498 add     x22, x21, w25, uxtw
+     0x19e7f349c mov     x1, x22
+     0x19e7f34a0 blraaz  x8
+site 0x19e7f9510 blraaz  x8  <- 0x19e7f9508 x8, [x0, #0x78]
+     0x19e7f9500 b       #0x19e7f9324
+     0x19e7f9504 str     xzr, [sp, #0x80]
+     0x19e7f9508 ldr     x8, [x0, #0x78]
+     0x19e7f950c add     x1, sp, #0x80
+     0x19e7f9510 blraaz  x8
+site 0x19e7faea8 blraaz  x8  <- 0x19e7faea0 x8, [x0, #0x78]
+     0x19e7fae98 b       #0x19e7f95b8
+     0x19e7fae9c str     xzr, [sp, #0x80]
+     0x19e7faea0 ldr     x8, [x0, #0x78]
+     0x19e7faea4 add     x1, sp, #0x80
+     0x19e7faea8 blraaz  x8
+site 0x19e7faeec blraaz  x8  <- 0x19e7faee4 x8, [x0, #0x78]
+     0x19e7faedc b       #0x19e7f95b8
+     0x19e7faee0 str     xzr, [sp, #0x80]
+     0x19e7faee4 ldr     x8, [x0, #0x78]
+     0x19e7faee8 add     x1, sp, #0x80
+     0x19e7faeec blraaz  x8
+site 0x19e803e68 braaz   x2  <- 0x19e803e64 x2, [x0, #0x78]
+     0x19e803e58 ldr     x2, [x0, #0x70]
+     0x19e803e5c braaz   x2
+     0x19e803e60 ldr     x0, [x0, #0x20]
+     0x19e803e64 ldr     x2, [x0, #0x78]
+     0x19e803e68 braaz   x2
+site 0x19e803e80 braaz   x2  <- 0x19e803e64 x2, [x0, #0x78]
+     0x19e803e70 ldr     x3, [x0, #0x80]
+     0x19e803e74 braaz   x3
+     0x19e803e78 ldr     x0, [x0, #0x20]
+     0x19e803e7c ldr     x2, [x0, #0x88]
+     0x19e803e80 braaz   x2
+site 0x19e81a62c blraaz  x8  <- 0x19e81a624 x8, [x0, #0x78]
+     0x19e81a61c b       #0x19e81a690
+     0x19e81a620 str     xzr, [sp, #8]
+     0x19e81a624 ldr     x8, [x0, #0x78]
+     0x19e81a628 add     x1, sp, #8
+     0x19e81a62c blraaz  x8
+site 0x19e820088 blraaz  x8  <- 0x19e820080 x8, [x0, #0x78]
+     0x19e820078 b       #0x19e8200a8
+     0x19e82007c str     xzr, [sp, #8]
+     0x19e820080 ldr     x8, [x0, #0x78]
+     0x19e820084 add     x1, sp, #8
+     0x19e820088 blraaz  x8
+site 0x19e840430 blraaz  x8  <- 0x19e84042c x8, [x8, #0x78]
+     0x19e840420 b.eq    #0x19e840434
+     0x19e840424 ldr     x0, [x22, #8]
+     0x19e840428 ldr     x8, [x0]
+     0x19e84042c ldr     x8, [x8, #0x78]
+     0x19e840430 blraaz  x8
+site 0x19e8409c8 blraaz  x8  <- 0x19e8409c4 x8, [x8, #0x78]
+     0x19e8409b8 b.eq    #0x19e8409cc
+     0x19e8409bc ldr     x0, [x22, #8]
+     0x19e8409c0 ldr     x8, [x0]
+     0x19e8409c4 ldr     x8, [x8, #0x78]
+     0x19e8409c8 blraaz  x8
+site 0x19e842a24 blraaz  x8  <- 0x19e842a18 x8, [x19, #0x78]
+     0x19e842a14 b.gt    #0x19e842a68
+     0x19e842a18 ldr     x8, [x19, #0x78]
+     0x19e842a1c add     x1, x24, w27, uxtw
+     0x19e842a20 mov     x0, x19
+     0x19e842a24 blraaz  x8
+site 0x19e843044 blraaz  x8  <- 0x19e84303c x8, [x0, #0x78]
+     0x19e843034 b       #0x19e843064
+     0x19e843038 str     xzr, [sp, #8]
+     0x19e84303c ldr     x8, [x0, #0x78]
+     0x19e843040 add     x1, sp, #8
+     0x19e843044 blraaz  x8
+site 0x19e84fa8c blraaz  x8  <- 0x19e84fa7c x8, [x23, #0x78]
+     0x19e84fa7c ldr     x8, [x23, #0x78]
+     0x19e84fa80 ldr     x9, [x21, #0x10]
+     0x19e84fa84 ldr     x1, [x9, x25, lsl #3]
+     0x19e84fa88 mov     x0, x23
+     0x19e84fa8c blraaz  x8
+site 0x19e84fb98 blraaz  x9  <- 0x19e84fb90 x9, [x0, #0x78]
+     0x19e84fb88 ldr     x0, [x0, #8]
+     0x19e84fb8c ldr     x8, [x20, #0x10]
+     0x19e84fb90 ldr     x9, [x0, #0x78]
+     0x19e84fb94 ldr     x1, [x8, w1, sxtw #3]
+     0x19e84fb98 blraaz  x9
+site 0x19e8543ac blraaz  x8  <- 0x19e8543a0 x8, [x21, #0x78]
+     0x19e85439c rev16   w19, w8
+     0x19e8543a0 ldr     x8, [x21, #0x78]
+     0x19e8543a4 add     x1, x27, x19
+     0x19e8543a8 mov     x0, x21
+     0x19e8543ac blraaz  x8
+site 0x19e8f8fa0 blraaz  x8  <- 0x19e8f8f80 x8, [sp, #0x78]
+     0x19e8f8f90 b       #0x19e8f8fa0
+     0x19e8f8f94 adrp    x8, #0x1edec2000
+     0x19e8f8f98 ldr     x8, [x8, #0x218]
+     0x19e8f8f9c mov     x0, x20
+     0x19e8f8fa0 blraaz  x8
+site 0x19e8f8fd0 blraaz  x8  <- 0x19e8f8fa4 x8, [sp, #0x78]
+     0x19e8f8fc0 ldr     x0, [x24, #0x18]
+     0x19e8f8fc4 cbz     x0, #0x19e8f8fd4
+     0x19e8f8fc8 adrp    x8, #0x1edec2000
+     0x19e8f8fcc ldr     x8, [x8, #0x280]
+     0x19e8f8fd0 blraaz  x8
+site 0x19e910490 blraaz  x8  <- 0x19e910484 x8, [x0, #0x78]
+     0x19e910480 str     wzr, [sp, #4]
+     0x19e910484 ldr     x8, [x0, #0x78]
+     0x19e910488 mov     x0, x1
+     0x19e91048c mov     w1, #0
+     0x19e910490 blraaz  x8
+
+plain blr/br sites: 36; with a prior load of the target register: 0

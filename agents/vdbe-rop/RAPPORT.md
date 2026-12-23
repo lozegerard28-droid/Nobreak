@@ -75,6 +75,18 @@ pointeur de fonction contrôlable sans PAC). Sur iOS, les deux verrous restants 
 signature PAC des pointeurs de fonction, (b) l'absence d'adresse absolue connue pour les
 pointeurs de données/la chaîne SQL. Rien n'est démontré sur arm64e.
 
+**Suite (même jour)** :
+- **PAC vérifié sur le binaire 27.3** (§2.6) : `libsqlite3.dylib` n'a **aucun `blr`** ; tous les
+  appels indirects passent par `blraaz` (6 030), `braaz` (135) ou `blraa` (11). Les 37 sites qui
+  chargent un pointeur à `+0x80` (`MemPage.xParseCell`) et les 33 sites `+0x78` (`xCellSize`) sont
+  **tous** en `blraaz` : écraser `xParseCell` ne donne **pas** de saut contrôlé sur arm64e (échec
+  d'authentification → crash), contrairement au labo x86_64 sans PAC.
+- **Pivot en deux temps, écriture à adresse absolue au labo** (§2.7) : `OP_SetCookie` sur
+  `aData` low32 (P2=1069) puis `OP_SetCookie` P2=0 écrit 4 octets choisis à une adresse absolue de
+  la fenêtre `0x1_xxxxxxxx` (même high32 que le tas ; sur iOS le dsc `0x1_9e790000` et le tas
+  `0x1_6f…` partagent le high32 = 1). Démontré avec une page canari mmap'ée : canari
+  `0x11111111` → `0xcafebabe` (`pivot_logs/pivot.log`, VACUUM rc=11).
+
 ---
 
 ## 1. Reproduction
@@ -87,6 +99,13 @@ WORK=/tmp/vdbe-rop python3 demo.py
 # compléments de ce rapport (SetCookie, OpenRead, SqlExec)
 WORK=/tmp/vdbe-rop python3 experiments.py
 WORK=/tmp/vdbe-rop python3 experiments2.py
+
+# vérification PAC binaire 27.3 (LIEF + Capstone)
+/tmp/ios-sqlite-venv/bin/python pac_check_273.py > pac_xparsecell_273.txt
+
+# pivot aData low32 -> écriture 4 o absolue (canari mmap'é, même high32 que le tas)
+# build : gcc ... -o /tmp/vdbe-rop/sim_pivot sim_pivot.c /tmp/vdbe-rop/sqlite3_xz.c /tmp/vdbe-rop/xz_sim.c
+WORK=/tmp/vdbe-rop python3 pivot_experiment.py
 ```
 
 - `demo.py` a été rejoué : 11 PASS, `DEMO OK`, y compris `SetCookie P1=2` (deux écritures
@@ -99,7 +118,8 @@ WORK=/tmp/vdbe-rop python3 experiments2.py
 
 Fichiers du dossier : `RAPPORT.md`, `build.sh`, `patch_rop.py`, `sim_rop.c`, `gen_rop2.py`,
 `demo.py`, `experiments.py`, `experiments2.py`, `dsc_sql_strings.txt`, `results.txt`, `logs/`,
-`exp_logs/`, `exp_logs2/`.
+`exp_logs/`, `exp_logs2/`, `pac_check_273.py`, `pac_xparsecell_273.txt`,
+`sim_pivot.c`, `pivot_experiment.py`, `pivot_logs/pivot.log`.
 
 ---
 
@@ -248,6 +268,60 @@ persistant.
 
 ---
 
+### 2.6 Vérification PAC sur le binaire Apple 27.3 (`pac_check_273.py` → `pac_xparsecell_273.txt`)
+
+`/tmp/ios-sqlite-venv/bin/python pac_check_273.py` (LIEF + Capstone sur
+`/tmp/ios-sqlite/out/libsqlite3.dylib`, sha256 `9e269802…`, base `0x19e790000`, `__text`
+0x19e790998 + 0x1a0010, 425 988 mots décodés) :
+
+- **Histogramme des branches indirectes de `__text`** : `blraaz` 6 030, `retab` 1 659, `braaz`
+  135, `br` 36, `blraa` 11. **Aucun `blr`**. Les 36 `br` n'ont aucun chargement préalable de leur
+  registre cible (0 site) : sauts de table/retours, pas des appels par pointeur de fonction.
+- **`MemPage.xParseCell` (+0x80)** : 37 sites `ldr xN,[xM,#0x80]` suivi d'un appel indirect ;
+  **37/37 en `blraaz`**, 0 en `blr`/`br`. Sites caractéristiques `(x0 = pPage, x1 = cellule,
+  x2 = &info sur la pile)` : `0x19e7dccc8`, `0x19e7def84`, `0x19e7df3ac`, `0x19e7df4b8`,
+  `0x19e7dfe0c`, `0x19e7e056c`, `0x19e7e05f8`, `0x19e7fec38` (extrait : `ldr x8,[x23,#0x80] ;
+  add x2,sp,#0x40 ; mov x0,x23 ; mov x1,x26 ; blraaz x8`). Les autres sites `+0x80` sont
+  d'autres structures (vtables, io_methods) et sont aussi en `blraaz`/`braaz`.
+- **`MemPage.xCellSize` (+0x78)** : 33 sites, **33/33 en `blraaz`**.
+
+**Conséquence** : sur l'arm64e d'iOS 27.3, le pointeur `xParseCell` chargé depuis la `MemPage` est
+vérifié par `blraaz` (clé IA, mod. 0). Réécrire ses 8 octets (2 × `OP_SetCookie`, §2.2) ne peut
+que casser la signature : le saut échoue (PAC failure) au lieu d'aller à l'adresse choisie.
+Aucun appel indirect non authentifié n'a été trouvé dans `libsqlite3.dylib`. Pour un contrôle de
+flot sur arm64e il faudrait un pointeur signé valide (réutilisation = JOP, cf.
+`agents/jop-tokenizer/`) ou une cible de données non signée.
+
+### 2.7 Pivot `aData` low32 → écriture 4 o à adresse absolue (labo, `pivot_experiment.py`)
+
+Sur iOS, un pointeur de tas (`0x1_6f…`) et un pointeur du dyld shared cache (`0x1_9e790000` +
+slide) ont le **même high32 = 1** : un écrasement des 32 bits bas d'un pointeur de données peut
+le rediriger vers n'importe quelle adresse du dsc (dont les données inscriptibles `__DATA*`).
+Vérifié au labo dans les mêmes conditions (high32 du tas variable selon ASLR, p. ex. `0x726e`,
+canari mmap'é à `0x726e40000000`, low32 fixe `0x40000000`) avec 3 opcodes :
+
+| opcode | paramètres | effet |
+| --- | --- | --- |
+| op0 `OP_SetCookie` | P1=2, P2=1069 (`MemPage.aData` low32), P3=`bswap32(0x40000000-36)` | `aData` = `0x726e3fffffdc` |
+| op1 `OP_SetCookie` | P1=2, P2=0, P3=`bswap32(0xCAFEBABE)` | `put4byte(aData+36)` → `*(0x726e40000000) = 0xCAFEBABE` |
+| op2 `OP_Halt` | — | arrête le statement interne |
+
+`sqlite3BtreeUpdateMeta` relit `pBt->pPage1->aData` à chaque appel (`pP1 =
+pBt->pPage1->aData; sqlite3PagerWrite(pDbPage); put4byte(&pP1[36+idx*4], iMeta)`), donc op1
+utilise le pointeur modifié par op0. Résultat (`pivot_logs/pivot.log`, rejoué plusieurs fois avec
+des high32 différents) : `XZ_PIVOT_CANARY=0x726e40000000 low=40000000` → `XZ_PIVOT_VALUE=cafebabe` ; le VACUUM retourne
+ensuite `rc=11` (`database disk image is malformed`, page 1 devenue incohérente) sans crash.
+
+**Portée** : c'est une **écriture de 4 octets à une adresse absolue** de la fenêtre
+`high32(tas)|xxxxxxxx`, avec une valeur choisie, en 2 opcodes (le 3e termine le statement).
+Elle n'est pas démontrée sur iPhone : il faut (a) que le high32 du tas de BackupAgent2 soit
+bien 1 (le dsc l'est : `0x19e790000` + slide, fuite `fts3_tokenizer`), (b) une cible utile dans
+les données inscriptibles du dsc (les pointeurs de code y sont signés PAC ; un pointeur de
+données ou un entier de configuration non signé reste à identifier), (c) que le processus ne
+meure pas avant d'exploiter l'écriture (ici le VACUUM échoue proprement après).
+
+---
+
 ## 3. Ce qui est démontré / non démontré
 
 **Démontré au labo (Linux x86_64, XZone simulé, SQLite 3.54.0)** :
@@ -265,12 +339,18 @@ persistant.
 - `OP_Variable P1=-14` : `Mem` Int forgé (entier 64 bits arbitraire) rendu à FTS5 ; flags
   Str/Blob crash (db garbage).
 - `OP_SqlExec` : exécute les chaînes SQL fixes du dsc ; aucune n'est exploitable (tableau §2.5).
+- **PAC (binaire 27.3)** : aucun `blr` dans `libsqlite3` ; `xParseCell` (+0x80) 37/37 `blraaz`,
+  `xCellSize` (+0x78) 33/33 `blraaz` (§2.6).
+- **Pivot `aData` low32** : 2 × `OP_SetCookie` → 4 octets choisis à une adresse absolue de la
+  fenêtre `high32(tas)|low32` (canari low32 `0x40000000` : `0x11111111` → `0xcafebabe`) ; VACUUM
+  `rc=11` ensuite (§2.7).
 
 **Non démontré / limites** :
-- Aucune écriture mémoire arbitraire (adresse absolue) ni contrôle de flot sur **arm64e/iOS** :
-  `xParseCell` est PAC-signé (rejet attendu ; pas de désassemblage ciblé du binaire 27.3 pour ce
-  champ) ; les pointeurs de données ne sont pas signés mais leur cible absolue est inconnue
-  (tas ASLR).
+- Aucun contrôle de flot ni écriture arbitraire sur **arm64e/iOS** : `xParseCell` est vérifié
+  `blraaz` (la réécriture échoue à l'authentification) ; les pointeurs de données ne sont pas
+  signés mais leur low32 de tas est inconnu (ASLR) et l'écriture pivotée reste confinée au
+  high32 du tas (pas de cible utile identifiée dans les données inscriptibles du dsc ; pointeurs
+  de code signés PAC).
 - Pas de fuite de pointeur de tas vers `pwn` via `OP_OpenRead` : FTS5 ne consomme que
   `(int)(val>>1)` et `val&1` comme numéro de page ; `P1=4` remplit `aVar[0].z` mais `u.i`
   reste 1 (flags `MEM_Int`), `P1=3` crashe avant l'écriture (qword = 1), `P1=10` n'écrit que
@@ -300,17 +380,17 @@ persistant.
 
 ## 5. Prochaines étapes proposées
 
-1. **Vérifier le binaire Apple 27.3** : le site d'appel `pPage->xParseCell(...)` utilise-t-il
-   `blraaz`/auth PAC ? Si oui, l'écrasement du pointeur est bloqué tant qu'on n'a pas de
-   pointeur signé valide (réutilisation d'un pointeur signé existant = JOP, cf.
-   `agents/jop-tokenizer/`). Si non (compilé sans ptrauth pour ce champ), le contrôle de flot
-   serait direct.
-2. **Pointeur de données à cible connue** : avec la fuite `fts3_tokenizer` (base dsc, constante
-   par boot) et un second passage, écrire la low32 d'un pointeur de données `MemPage`/`PgHdr`
-   vers une adresse connue du dsc (lecture seule) ou vers une structure utile — mais `aData`
-   (donc l'offset) reste inconnu ; chercher une cible atteignable par offset seulement (autre
-   page du même tampon pcache1, `PgHdr1.pNext`/`pCache`/`pLruNext`, `PgHdr.pDirty`, `MemPage.pBt`)
-   et tester si un enchaînement donne une écriture/lecture exploitable.
+1. ~~Vérifier le binaire Apple 27.3 (`xParseCell`)~~ → **fait** (§2.6) : 37/37 `blraaz`, aucun
+   `blr` dans `libsqlite3`. Le contrôle de flot direct par `xParseCell` est fermé sur arm64e.
+2. **Cible de données non signée dans la fenêtre du dsc** : avec le pivot §2.7 (4 octets à une
+   adresse absolue du dsc, 2 opcodes), chercher dans `__DATA`/`__DATA_DIRTY` de `libsqlite3` un
+   pointeur de données ou un entier de configuration non signé dont la modification donne une
+   écriture/lecture plus large ou un appel avec des arguments choisis (les tables de pointeurs
+   de fonctions sont signées PAC ; `sqlite3GlobalConfig`, `sqlite3BuiltinFunctions`, listes de
+   VFS/mutex/pcache à examiner). Le pivot est démontré au labo avec un canari ; il faut aussi
+   vérifier que le high32 du tas de BackupAgent2 est 1 (non mesuré sur iPhone).
+3. **Fuite de tas** : toujours chercher un canal `VdbeCursor*`/tas vers `pwn` (Test C1 sur
+   appareil = fuite dsc, pas de tas) ; sans elle, les low32 du tas restent inconnus.
 3. **Fuite de tas** : explorer d'autres statement internes FTS5 ou d'autres valeurs de
    `P1`/registres pour exposer le `VdbeCursor*` (ex. `aVar[1].u` via un `OP_ResultRow`/`OP_Column`
    ou le `Mem` de curseur `aMem[3]`) ; ou utiliser `OP_SetCookie` pour écrire dans un `PgHdr` de
