@@ -22,6 +22,7 @@ jobs:
     # plus large) + un job Linux xtool en parallèle (build-linux-xtool).
     runs-on: macos-14
     timeout-minutes: 30
+    continue-on-error: true
     steps:
       - name: Checkout Nobreak (patch tools)
         uses: actions/checkout@v4
@@ -102,7 +103,8 @@ jobs:
   # runner ubuntu classique — le plan de repli si aucun runner macOS n'est
   # assigné au compte. Même source épinglée, même patch.
   build-linux-xtool:
-    runs-on: ubuntu-latest
+    # ubuntu-24.04 : setup-swift@v2 refuse Ubuntu 26.04 (actuel ubuntu-latest)
+    runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
       - name: Checkout Nobreak (patch tools)
