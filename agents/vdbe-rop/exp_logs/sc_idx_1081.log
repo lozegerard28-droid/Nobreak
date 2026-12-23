@@ -1,0 +1,32 @@
+XZ_FAKE_LEAF_ADDR=0x5353a0
+NBSETCOOKIE iDb=2 idx=2 val=00000004 pPage1=0x719bb482d4b8 aData=0x719bb482c430 aOp=0x719bb502d000 aMem=0x719bb5070a80
+NBMEMPAGE rel=4232 sizeof=136 aData_off=80 pDbPage_off=112 nCell_off=24 nFree_off=20 leaf_off=8 hdr_off=9 mask_off=26 apOvfl_off=40 pBt_off=72 aDataEnd_off=88 xCellSize_off=120 sizeofPgHdr=80
+NBPGHDR pDbPage=0x719bb482d468 rel=4152
+NBSETCOOKIE iDb=2 idx=5 val=00000001 pPage1=0x719bb482d4b8 aData=0x719bb482c430 aOp=0x719bb502d000 aMem=0x719bb5070a80
+NBMEMPAGE rel=4232 sizeof=136 aData_off=80 pDbPage_off=112 nCell_off=24 nFree_off=20 leaf_off=8 hdr_off=9 mask_off=26 apOvfl_off=40 pBt_off=72 aDataEnd_off=88 xCellSize_off=120 sizeofPgHdr=80
+NBPGHDR pDbPage=0x719bb482d468 rel=4152
+NBSETCOOKIE iDb=2 idx=1 val=00000001 pPage1=0x719bb482d4b8 aData=0x719bb482c430 aOp=0x719bb502d000 aMem=0x719bb5070a80
+NBMEMPAGE rel=4232 sizeof=136 aData_off=80 pDbPage_off=112 nCell_off=24 nFree_off=20 leaf_off=8 hdr_off=9 mask_off=26 apOvfl_off=40 pBt_off=72 aDataEnd_off=88 xCellSize_off=120 sizeofPgHdr=80
+NBPGHDR pDbPage=0x719bb482d468 rel=4152
+NBSETCOOKIE iDb=2 idx=1 val=00000002 pPage1=0x719bb482d4b8 aData=0x719bb482c430 aOp=0x719bb502d000 aMem=0x719bb47f8000
+NBMEMPAGE rel=4232 sizeof=136 aData_off=80 pDbPage_off=112 nCell_off=24 nFree_off=20 leaf_off=8 hdr_off=9 mask_off=26 apOvfl_off=40 pBt_off=72 aDataEnd_off=88 xCellSize_off=120 sizeofPgHdr=80
+NBPGHDR pDbPage=0x719bb482d468 rel=4152
+NBSETCOOKIE iDb=2 idx=1 val=00000003 pPage1=0x719bb482d4b8 aData=0x719bb482c430 aOp=0x719bb502d000 aMem=0x719bb5070a80
+NBMEMPAGE rel=4232 sizeof=136 aData_off=80 pDbPage_off=112 nCell_off=24 nFree_off=20 leaf_off=8 hdr_off=9 mask_off=26 apOvfl_off=40 pBt_off=72 aDataEnd_off=88 xCellSize_off=120 sizeofPgHdr=80
+NBPGHDR pDbPage=0x719bb482d468 rel=4152
+NBSETCOOKIE iDb=2 idx=1 val=00000004 pPage1=0x719bb482d4b8 aData=0x719bb482c430 aOp=0x719bb502d000 aMem=0x719bb47f8000
+NBMEMPAGE rel=4232 sizeof=136 aData_off=80 pDbPage_off=112 nCell_off=24 nFree_off=20 leaf_off=8 hdr_off=9 mask_off=26 apOvfl_off=40 pBt_off=72 aDataEnd_off=88 xCellSize_off=120 sizeofPgHdr=80
+NBPGHDR pDbPage=0x719bb482d468 rel=4152
+NBSETCOOKIE iDb=2 idx=1 val=00000005 pPage1=0x719bb482d4b8 aData=0x719bb482c430 aOp=0x719bb502d000 aMem=0x719bb5070a80
+NBMEMPAGE rel=4232 sizeof=136 aData_off=80 pDbPage_off=112 nCell_off=24 nFree_off=20 leaf_off=8 hdr_off=9 mask_off=26 apOvfl_off=40 pBt_off=72 aDataEnd_off=88 xCellSize_off=120 sizeofPgHdr=80
+NBPGHDR pDbPage=0x719bb482d468 rel=4152
+XZOVERFLOW rowid=96636752685 out.p=0x719bb47e8400 out.n=1018 nSpace=1024 block=1024 zone=tiny chunk=17 bidx=1 len=108 write_end=1126 beyond_block=102 src_head=8154020303036500000002000000390400004443424100000000000000000000
+NBSETCOOKIE iDb=2 idx=1081 val=41424344 pPage1=0x719bb482d4b8 aData=0x719bb482c430 aOp=0x719bb47e8800 aMem=0x719bb47b8380
+NBMEMPAGE rel=4232 sizeof=136 aData_off=80 pDbPage_off=112 nCell_off=24 nFree_off=20 leaf_off=8 hdr_off=9 mask_off=26 apOvfl_off=40 pBt_off=72 aDataEnd_off=88 xCellSize_off=120 sizeofPgHdr=80
+NBPGHDR pDbPage=0x719bb482d468 rel=4152
+XZOVERFLOW rowid=96636752685 out.p=0x719bb47e8400 out.n=1018 nSpace=1024 block=1024 zone=tiny chunk=17 bidx=1 len=108 write_end=1126 beyond_block=102 src_head=8154020303036500000002000000390400004443424100000000000000000000
+NBSETCOOKIE iDb=2 idx=1081 val=41424344 pPage1=0x719bb482d4b8 aData=0x719bb482c430 aOp=0x719bb47e8800 aMem=0x719bb47b8380
+NBMEMPAGE rel=4232 sizeof=136 aData_off=80 pDbPage_off=112 nCell_off=24 nFree_off=20 leaf_off=8 hdr_off=9 mask_off=26 apOvfl_off=40 pBt_off=72 aDataEnd_off=88 xCellSize_off=120 sizeofPgHdr=80
+NBPGHDR pDbPage=0x719bb482d468 rel=4152
+XZOVERFLOW rowid=96636752685 out.p=0x719bb47e8400 out.n=1018 nSpace=1024 block=1024 zone=tiny chunk=17 bidx=1 len=108 write_end=1126 beyond_block=102 src_head=8154020303036500000002000000390400004443424100000000000000000000
+NBSEGV sig=11 addr=0x44434241 rip=0x44434241

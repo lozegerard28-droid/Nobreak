@@ -1,0 +1,51 @@
+# Chaînes SQL complètes et valides (sqlite3_prepare OK) dans /usr/lib/libsqlite3.dylib 27.3 (24C69).
+# sha256 du dylib : 9e269802171110a4d554559400ee7df90cd1ad849618186e6a157e88b2d4123e ; base image 0x19e790000.
+# VA = base_libsqlite3 + file_offset (toutes ces chaînes sont dans __TEXT.__cstring, vmaddr == base + offset).
+# base_libsqlite3 = leak(fts3_tokenizer('simple')) - 0x459c46b8.
+# delta_sortie = file_offset - 0x459c46b8 (a ajouter au leak pour obtenir la VA de la chaîne).
+# Source : strings -t x -n 8 libsqlite3.dylib, filtre SQL, validation EXPLAIN avec SQLite 3.54.0.
+#
+# file_off   delta/leak   SQL
+0x1a94df  -0x4581b1d9  BEGIN EXCLUSIVE;
+0x1a9704  -0x4581afb4  BEGIN EXCLUSIVE
+0x1a9714  -0x4581afa4  DROP INDEX IF EXISTS "%w"
+0x1a9899  -0x4581ae1f  PRAGMA foreign_keys=OFF;
+0x1a98b2  -0x4581ae06  BEGIN TRANSACTION;
+0x1a9983  -0x4581ad35  SELECT sql FROM sqlite_schema WHERE sql NOT NULL AND type IN ('index','trigger','view')
+0x1a9acd  -0x4581abeb  PRAGMA writable_schema=OFF;
+0x1a9aea  -0x4581abce  ROLLBACK; -- due to errors
+0x1a9b5e  -0x4581ab5a  ANALYZE sqlite_schema;
+0x1a9b93  -0x4581ab25  PRAGMA writable_schema=ON;
+0x1a9baf  -0x4581ab09  INSERT INTO sqlite_schema(type,name,tbl_name,rootpage,sql)VALUES('table','%q','%q',0,'%q');
+0x1aa0b9  -0x4581a5ff  PRAGMA integrity_check
+0x1aa10c  -0x4581a5ac  SELECT 1 FROM sqlite_master LIMIT 1
+0x1aa161  -0x4581a557  PRAGMA journal_mode=wal
+0x1aa179  -0x4581a53f  PRAGMA user_version
+0x1aa4ff  -0x4581a1b9  PRAGMA page_count
+0x1aafcf  -0x458196e9  PRAGMA main.journal_mode
+0x1ab064  -0x45819654  PRAGMA main.cache_size
+0x1ab090  -0x45819628  PRAGMA main.cache_spill
+0x1ab0ed  -0x458195cb  PRAGMA journal_mode=WAL
+0x1ab105  -0x458195b3  PRAGMA journal_mode=DELETE
+0x1ab147  -0x45819571  PRAGMA schema_version
+0x1ac33e  -0x4581837a  CREATE TABLE x(type text,name text,tbl_name text,rootpage int,sql text)
+0x1ad2af  -0x45817409  CREATE TABLE x(key,value,type,atom,id,parent,fullkey,path,json HIDDEN,root HIDDEN)
+0x1ad3f1  -0x458172c7  CREATE TABLE x(value,pointer hidden,count hidden,ctype hidden)
+0x1ad828  -0x45816e90  ROLLBACK
+0x1b1b5c  -0x45812b5c  PRAGMA table_list
+0x1b1dd6  -0x458128e2  CREATE TABLE x(term, col, documents, occurrences, languageid HIDDEN)
+0x1b2e1f  -0x45811899  ROLLBACK TO fts3
+0x1b3014  -0x458116a4  CREATE TABLE x(input, token, start, end, position)
+0x1b42c2  -0x458103f6  CREATE TABlE vocab(term, col, doc, cnt)
+0x1b42ea  -0x458103ce  CREATE TABlE vocab(term, doc, cnt)
+0x1b430d  -0x458103ab  CREATE TABlE vocab(term, doc, col, offset)
+0x1b4ed3  -0x4580f7e5  CREATE TABLE x(addr INT,opcode TEXT,p1 INT,p2 INT,p3 INT,p4 TEXT,p5 INT,comment TEXT,subprog TEXT,nexec INT,ncycle INT,stmt HIDDEN);
+0x1b4f58  -0x4580f760  CREATE TABLE x(type TEXT,schema TEXT,name TEXT,wr INT,subprog TEXT,stmt HIDDEN);
+0x1b5717  -0x4580efa1  CREATE TABLE x(value INTEGER PRIMARY KEY)
+0x1b5741  -0x4580ef77  SELECT 0, 'tbl',  '', 0, '', 1, 0     UNION ALL SELECT 1, 'idx',  '', 0, '', 2, 0     UNION ALL SELECT 2, 'stat', '', 0, '', 0, 0
+0x1b59be  -0x4580ecfa  PRAGMA defer_foreign_keys = 1
+0x1b5a8b  -0x4580ec2d  PRAGMA defer_foreign_keys = 0
+0x1b5ac1  -0x4580ebf7  ROLLBACK TO changeset_apply
+0x1b5ede  -0x4580e7da  PRAGMA database_list
+0x1b5f99  -0x4580e71f  PRAGMA synchronous = 0
+0x1b5fe1  -0x4580e6d7  ATTACH '%q' AS '%q'; -- clock=%d

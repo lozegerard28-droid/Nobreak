@@ -1,0 +1,91 @@
+# unicode61 xCreate: allocates tokenizer, stores pointer to *ppTok (x2)
+
+---- 0x19e8be518..0x19e8be5f0 ----
+  0x19e8be518: pacibsp   
+  0x19e8be51c: sub       sp, sp, #0x70
+  0x19e8be520: stp       x28, x27, [sp, #0x10]
+  0x19e8be524: stp       x26, x25, [sp, #0x20]
+  0x19e8be528: stp       x24, x23, [sp, #0x30]
+  0x19e8be52c: stp       x22, x21, [sp, #0x40]
+  0x19e8be530: stp       x20, x19, [sp, #0x50]
+  0x19e8be534: stp       x29, x30, [sp, #0x60]
+  0x19e8be538: add       x29, sp, #0x60
+  0x19e8be53c: mov       x19, x2
+  0x19e8be540: mov       x21, x1
+  0x19e8be544: mov       x22, x0
+  0x19e8be548: bl        #0x19e7917f0
+  0x19e8be54c: cbz       w0, #0x19e8be558
+  0x19e8be550: mov       w0, #7
+  0x19e8be554: b         #0x19e8be760
+  0x19e8be558: mov       x1, #0x5ab
+  0x19e8be55c: movk      x1, #0x72db, lsl #16
+  0x19e8be560: movk      x1, #0x40, lsl #32
+  0x19e8be564: movk      x1, #0x107, lsl #48
+  0x19e8be568: mov       w0, #0x18
+  0x19e8be56c: bl        #0x19e807130
+  0x19e8be570: cbz       x0, #0x19e8be550
+  0x19e8be574: mov       x20, x0
+  0x19e8be578: stp       xzr, xzr, [x0]
+  0x19e8be57c: str       xzr, [x0, #0x10]
+  0x19e8be580: mov       w8, #1
+  0x19e8be584: str       w8, [x0, #8]
+  0x19e8be588: cmp       w22, #1
+  0x19e8be58c: b.lt      #0x19e8be738
+  0x19e8be590: str       x19, [sp, #8]
+  0x19e8be594: mov       x24, #0
+  0x19e8be598: mov       x25, #0x6572
+  0x19e8be59c: movk      x25, #0x6f6d, lsl #16
+  0x19e8be5a0: movk      x25, #0x6576, lsl #32
+  0x19e8be5a4: movk      x25, #0x645f, lsl #48
+  0x19e8be5a8: mov       x26, #0x6169
+  0x19e8be5ac: movk      x26, #0x7263, lsl #16
+  0x19e8be5b0: movk      x26, #0x7469, lsl #32
+  0x19e8be5b4: movk      x26, #0x6369, lsl #48
+  0x19e8be5b8: mov       x23, #0x6f74
+  0x19e8be5bc: movk      x23, #0x656b, lsl #16
+  0x19e8be5c0: movk      x23, #0x636e, lsl #32
+  0x19e8be5c4: movk      x23, #0x6168, lsl #48
+  0x19e8be5c8: mov       x28, #0x6e65
+  0x19e8be5cc: movk      x28, #0x6863, lsl #16
+  0x19e8be5d0: movk      x28, #0x7261, lsl #32
+  0x19e8be5d4: movk      x28, #0x3d73, lsl #48
+  0x19e8be5d8: mov       w19, #1
+  0x19e8be5dc: mov       w27, w22
+  0x19e8be5e0: b         #0x19e8be60c
+  0x19e8be5e4: sub       w3, w0, #0xb
+  0x19e8be5e8: add       x2, x22, #0xb
+  0x19e8be5ec: mov       x0, x20
+
+---- 0x19e8be700..0x19e8be780 ----
+  0x19e8be700: add       x2, x22, #0xb
+  0x19e8be704: mov       x0, x20
+  0x19e8be708: mov       w1, #0
+  0x19e8be70c: b         #0x19e8be5f4
+  0x19e8be710: mov       w0, #0
+  0x19e8be714: mov       w8, #1
+  0x19e8be718: str       w8, [x20, #8]
+  0x19e8be71c: cbz       w0, #0x19e8be5fc
+  0x19e8be720: b         #0x19e8be730
+  0x19e8be724: mov       w0, #0
+  0x19e8be728: str       wzr, [x20, #8]
+  0x19e8be72c: cbz       w0, #0x19e8be5fc
+  0x19e8be730: cbnz      w0, #0x19e8be744
+  0x19e8be734: b         #0x19e8be758
+  0x19e8be738: mov       w0, #0
+  0x19e8be73c: b         #0x19e8be75c
+  0x19e8be740: mov       w0, #1
+  0x19e8be744: mov       x19, x0
+  0x19e8be748: mov       x0, x20
+  0x19e8be74c: bl        #0x19e8be780
+  0x19e8be750: mov       x0, x19
+  0x19e8be754: mov       x20, #0
+  0x19e8be758: ldr       x19, [sp, #8]
+  0x19e8be75c: str       x20, [x19]
+  0x19e8be760: ldp       x29, x30, [sp, #0x60]
+  0x19e8be764: ldp       x20, x19, [sp, #0x50]
+  0x19e8be768: ldp       x22, x21, [sp, #0x40]
+  0x19e8be76c: ldp       x24, x23, [sp, #0x30]
+  0x19e8be770: ldp       x26, x25, [sp, #0x20]
+  0x19e8be774: ldp       x28, x27, [sp, #0x10]
+  0x19e8be778: add       sp, sp, #0x70
+  0x19e8be77c: retab     

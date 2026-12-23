@@ -1,0 +1,23 @@
+# sqlite3Fts3InitTokenizer (0x19e8cc7c8..0x19e8ccf24): xCreate call 0x19e8ccd28 blraaz x8; x0=iArg, x1=aArg, x2=ppTok; success path 0x19e8ccd4c/50 writes m to [*ppTok]
+
+---- 0x19e8ccd10..0x19e8ccd60 ----
+  0x19e8ccd10: mov       w25, #0
+  0x19e8ccd14: ldr       x8, [x9, #8]
+  0x19e8ccd18: mov       x0, x25
+  0x19e8ccd1c: mov       x1, x24
+  0x19e8ccd20: mov       x2, x21
+  0x19e8ccd24: mov       x25, x9
+  0x19e8ccd28: blraaz    x8
+  0x19e8ccd2c: mov       x23, x0
+  0x19e8ccd30: adrp      x22, #0x1edec2000
+  0x19e8ccd34: cbz       w0, #0x19e8ccd4c
+  0x19e8ccd38: adrp      x1, #0x19e942000
+  0x19e8ccd3c: add       x1, x1, #0x8d9
+  0x19e8ccd40: mov       x0, x20
+  0x19e8ccd44: bl        #0x19e8c0c44
+  0x19e8ccd48: b         #0x19e8ccd54
+  0x19e8ccd4c: ldr       x8, [x21]
+  0x19e8ccd50: str       x25, [x8]
+  0x19e8ccd54: cbz       x24, #0x19e8ccc78
+  0x19e8ccd58: ldr       w8, [x22, #0x1e8]
+  0x19e8ccd5c: cbz       w8, #0x19e8ccdcc

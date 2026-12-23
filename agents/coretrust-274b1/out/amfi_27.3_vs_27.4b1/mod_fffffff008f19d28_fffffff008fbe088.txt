@@ -1,0 +1,66 @@
+== changed: old=0xfffffff008f19d28 (72 B) new=0xfffffff008fbe088 (72 B) insns 18 -> 18
+
+== old annotated ==
+0xfffffff008f19d28: bti       c
+0xfffffff008f19d2c: pacibsp
+0xfffffff008f19d30: sub       sp, sp, #0x20
+0xfffffff008f19d34: stp       x29, x30, [sp, #0x10]
+0xfffffff008f19d38: add       x29, sp, #0x10
+0xfffffff008f19d3c: adrp      x8, #0xfffffff007645000
+0xfffffff008f19d40: add       x8, x8, #0xb12                              ; __TEXT.__cstring+0x5d1a; str='virtual void AppleMobileFileIntegrity::stop(IOService *)'
+0xfffffff008f19d44: str       x8, [sp]
+0xfffffff008f19d48: adrp      x0, #0xfffffff007645000
+0xfffffff008f19d4c: add       x0, x0, #0xb0e                              ; __TEXT.__cstring+0x5d16; str='%s\n'
+0xfffffff008f19d50: bl        #0xfffffff008f1acd8                         ; stub#17 got[17] raw=0x8011000003959518
+0xfffffff008f19d54: adrp      x8, #0xfffffff007645000
+0xfffffff008f19d58: add       x8, x8, #0x3ff                              ; __TEXT.__cstring+0x5607; str='AppleMobileFileIntegrity.cpp'
+0xfffffff008f19d5c: mov       w9, #0x1758
+0xfffffff008f19d60: stp       x8, x9, [sp]
+0xfffffff008f19d64: adrp      x0, #0xfffffff007645000
+0xfffffff008f19d68: add       x0, x0, #0xb4b                              ; __TEXT.__cstring+0x5d53; str='"Cannot unload AMFI - policy is not dynamic\\n" @%s:%d'
+0xfffffff008f19d6c: bl        #0xfffffff008f1b828                         ; stub#198 got[198] raw=0x8011000003aa3ed0
+
+== new annotated ==
+0xfffffff008fbe088: bti       c
+0xfffffff008fbe08c: pacibsp
+0xfffffff008fbe090: sub       sp, sp, #0x20
+0xfffffff008fbe094: stp       x29, x30, [sp, #0x10]
+0xfffffff008fbe098: add       x29, sp, #0x10
+0xfffffff008fbe09c: adrp      x8, #0xfffffff00765c000
+0xfffffff008fbe0a0: add       x8, x8, #0xf52                              ; __TEXT.__cstring+0x5d6a; str='virtual void AppleMobileFileIntegrity::stop(IOService *)'
+0xfffffff008fbe0a4: str       x8, [sp]
+0xfffffff008fbe0a8: adrp      x0, #0xfffffff00765c000
+0xfffffff008fbe0ac: add       x0, x0, #0xf4e                              ; __TEXT.__cstring+0x5d66; str='%s\n'
+0xfffffff008fbe0b0: bl        #0xfffffff008fbf038                         ; stub#17 got[17] raw=0x8011000003a0df44
+0xfffffff008fbe0b4: adrp      x8, #0xfffffff00765c000
+0xfffffff008fbe0b8: add       x8, x8, #0x7ef                              ; __TEXT.__cstring+0x5607; str='AppleMobileFileIntegrity.cpp'
+0xfffffff008fbe0bc: mov       w9, #0x1760
+0xfffffff008fbe0c0: stp       x8, x9, [sp]
+0xfffffff008fbe0c4: adrp      x0, #0xfffffff00765c000
+0xfffffff008fbe0c8: add       x0, x0, #0xf8b                              ; __TEXT.__cstring+0x5da3; str='"Cannot unload AMFI - policy is not dynamic\\n" @%s:%d'
+0xfffffff008fbe0cc: bl        #0xfffffff008fbfb88                         ; stub#198 got[198] raw=0x8011000003b5b8b8
+
+== normalised diff ==
+--- old
++++ new
+@@ -4,15 +4,15 @@
+ stp x29, x30, [sp, #0x10]
+ add x29, sp, #0x10
+ adrp x8, #TGT
+-add x8, x8, #0xb12
++add x8, x8, #0xf52
+ str x8, [sp]
+ adrp x0, #TGT
+-add x0, x0, #0xb0e
++add x0, x0, #0xf4e
+ bl #TGT
+ adrp x8, #TGT
+-add x8, x8, #0x3ff
+-mov w9, #0x1758
++add x8, x8, #0x7ef
++mov w9, #0x1760
+ stp x8, x9, [sp]
+ adrp x0, #TGT
+-add x0, x0, #0xb4b
++add x0, x0, #0xf8b
+ bl #TGT

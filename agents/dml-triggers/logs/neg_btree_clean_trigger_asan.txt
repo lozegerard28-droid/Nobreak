@@ -1,0 +1,5 @@
+# Negative test: same trigger as 2f7172e8d4 recomposition, but WITHOUT the corrupted index page.
+# Command (SQLite 3.53.0 ASan):
+#   ASAN_OPTIONS=detect_leaks=0 sqlite3_353_asan "file:neg4.db?mode=ro" "VACUUM main INTO 'neg4_out.db';"
+# Result: VACUUM rc=0, no ASan output (stderr empty), output DB has 39 rows in t
+#         (rowid=9 deleted by the trigger inside vacuum_db, on a clean B-tree).

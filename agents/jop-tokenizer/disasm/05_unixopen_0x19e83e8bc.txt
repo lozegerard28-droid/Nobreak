@@ -1,0 +1,74 @@
+# 0x19e83e8bc (slot 0x1edec2808): zeroes 0x18 bytes at x2; writes io_methods ptr 0x1e41540b0 at [x2] and heap ptr at [x2+8]; then tries open() on x1
+
+---- 0x19e83e8bc..0x19e83e9d8 ----
+  0x19e83e8bc: pacibsp   
+  0x19e83e8c0: sub       sp, sp, #0x70
+  0x19e83e8c4: stp       x28, x27, [sp, #0x10]
+  0x19e83e8c8: stp       x26, x25, [sp, #0x20]
+  0x19e83e8cc: stp       x24, x23, [sp, #0x30]
+  0x19e83e8d0: stp       x22, x21, [sp, #0x40]
+  0x19e83e8d4: stp       x20, x19, [sp, #0x50]
+  0x19e83e8d8: stp       x29, x30, [sp, #0x60]
+  0x19e83e8dc: add       x29, sp, #0x60
+  0x19e83e8e0: mov       x20, x4
+  0x19e83e8e4: mov       x21, x3
+  0x19e83e8e8: mov       x19, x2
+  0x19e83e8ec: stp       xzr, xzr, [x2]
+  0x19e83e8f0: str       xzr, [x2, #0x10]
+  0x19e83e8f4: cbz       x1, #0x19e83e95c
+  0x19e83e8f8: mov       x23, x1
+  0x19e83e8fc: mov       x0, x1
+  0x19e83e900: bl        #0x1a00d09e0
+  0x19e83e904: and       w26, w0, #0x3fffffff
+  0x19e83e908: cmp       w26, #2
+  0x19e83e90c: b.lo      #0x19e83e95c
+  0x19e83e910: ldrb      w8, [x23]
+  0x19e83e914: cmp       w8, #0x5c
+  0x19e83e918: b.eq      #0x19e83e924
+  0x19e83e91c: cmp       w8, #0x2f
+  0x19e83e920: b.ne      #0x19e83e95c
+  0x19e83e924: adrp      x8, #0x1edec2000
+  0x19e83e928: ldrb      w8, [x8, #0x1ec]
+  0x19e83e92c: cbz       w8, #0x19e83ea00
+  0x19e83e930: adrp      x8, #0x1edec2000
+  0x19e83e934: ldr       x8, [x8, #0x270]
+  0x19e83e938: mov       w0, #0xb
+  0x19e83e93c: blraaz    x8
+  0x19e83e940: cbz       x0, #0x19e83ea00
+  0x19e83e944: adrp      x8, #0x1edec2000
+  0x19e83e948: ldr       x8, [x8, #0x280]
+  0x19e83e94c: str       x0, [sp, #8]
+  0x19e83e950: blraaz    x8
+  0x19e83e954: str       wzr, [sp, #4]
+  0x19e83e958: b         #0x19e83ea0c
+  0x19e83e95c: mov       x1, #0xe0ad
+  0x19e83e960: movk      x1, #0x56c, lsl #16
+  0x19e83e964: movk      x1, #0x40, lsl #32
+  0x19e83e968: movk      x1, #0x103, lsl #48
+  0x19e83e96c: mov       w0, #0x48
+  0x19e83e970: bl        #0x19e807130
+  0x19e83e974: cbz       x0, #0x19e83e9d8
+  0x19e83e978: mov       x22, x0
+  0x19e83e97c: movi      v0.2d, #0000000000000000
+  0x19e83e980: str       xzr, [x0, #0x40]
+  0x19e83e984: stp       q0, q0, [x0, #0x20]
+  0x19e83e988: stp       q0, q0, [x0]
+  0x19e83e98c: mov       w8, #3
+  0x19e83e990: str       w8, [x0, #0x2c]
+  0x19e83e994: adrp      x8, #0x1edec2000
+  0x19e83e998: ldr       x8, [x8, #0x398]
+  0x19e83e99c: str       x8, [x0, #0x10]
+  0x19e83e9a0: str       x22, [x19, #8]
+  0x19e83e9a4: cbz       x20, #0x19e83e9b0
+  0x19e83e9a8: orr       w8, w21, #0x80
+  0x19e83e9ac: str       w8, [x20]
+  0x19e83e9b0: mov       w20, #0
+  0x19e83e9b4: adrp      x8, #0x1e4154000
+  0x19e83e9b8: add       x8, x8, #0xb0
+  0x19e83e9bc: str       x8, [x19]
+  0x19e83e9c0: ldr       x0, [x22, #0x20]
+  0x19e83e9c4: cbz       x0, #0x19e83e9dc
+  0x19e83e9c8: adrp      x8, #0x1edec2000
+  0x19e83e9cc: ldr       x8, [x8, #0x290]
+  0x19e83e9d0: blraaz    x8
+  0x19e83e9d4: b         #0x19e83e9dc

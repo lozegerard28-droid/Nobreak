@@ -1,0 +1,37 @@
+# fts3tok module xBestIndex (slot 0x1e4154848): x1 treated as sqlite3_index_info*; writes [x1+0x28], [x1+0x40]
+
+---- 0x19e8e236c..0x19e8e23f4 ----
+  0x19e8e236c: ldr       w11, [x1]
+  0x19e8e2370: cmp       w11, #1
+  0x19e8e2374: b.lt      #0x19e8e23e8
+  0x19e8e2378: mov       x8, #0
+  0x19e8e237c: mov       x9, #0
+  0x19e8e2380: ldr       x10, [x1, #8]
+  0x19e8e2384: lsl       x11, x11, #3
+  0x19e8e2388: b         #0x19e8e239c
+  0x19e8e238c: add       x9, x9, #1
+  0x19e8e2390: add       x8, x8, #8
+  0x19e8e2394: cmp       x11, x8
+  0x19e8e2398: b.eq      #0x19e8e23e8
+  0x19e8e239c: add       x13, x9, x9, lsl #1
+  0x19e8e23a0: add       x12, x10, x13, lsl #2
+  0x19e8e23a4: ldrb      w13, [x12, #5]
+  0x19e8e23a8: cbz       w13, #0x19e8e238c
+  0x19e8e23ac: ldr       w13, [x12]
+  0x19e8e23b0: cbnz      w13, #0x19e8e238c
+  0x19e8e23b4: ldrb      w12, [x12, #4]
+  0x19e8e23b8: cmp       w12, #2
+  0x19e8e23bc: b.ne      #0x19e8e238c
+  0x19e8e23c0: mov       w9, #1
+  0x19e8e23c4: str       w9, [x1, #0x28]
+  0x19e8e23c8: ldr       x10, [x1, #0x20]
+  0x19e8e23cc: add       x8, x10, x8
+  0x19e8e23d0: str       w9, [x8]
+  0x19e8e23d4: strb      w9, [x8, #4]
+  0x19e8e23d8: mov       x8, #0x3ff0000000000000
+  0x19e8e23dc: str       x8, [x1, #0x40]
+  0x19e8e23e0: mov       w0, #0
+  0x19e8e23e4: ret       
+  0x19e8e23e8: str       wzr, [x1, #0x28]
+  0x19e8e23ec: mov       w0, #0
+  0x19e8e23f0: ret       

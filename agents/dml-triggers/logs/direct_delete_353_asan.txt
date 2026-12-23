@@ -1,0 +1,93 @@
+=================================================================
+==24431==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x516000007e00 at pc 0x5adcae756efc bp 0x7ffdb91bdff0 sp 0x7ffdb91bdfe0
+WRITE of size 1 at 0x516000007e00 thread T0
+    #0 0x5adcae756efb in fts5PutVarint64 sqlite-amalgamation-3530000/sqlite3.c:267618
+    #1 0x5adcae756f3c in sqlite3Fts5PutVarint sqlite-amalgamation-3530000/sqlite3.c:267633
+    #2 0x5adcae993123 in fts5DoSecureDelete sqlite-amalgamation-3530000/sqlite3.c:255564
+    #3 0x5adcae993123 in fts5FlushSecureDelete sqlite-amalgamation-3530000/sqlite3.c:255627
+    #4 0x5adcae998447 in fts5FlushOneHash sqlite-amalgamation-3530000/sqlite3.c:255728
+    #5 0x5adcae998447 in fts5IndexFlush sqlite-amalgamation-3530000/sqlite3.c:255861
+    #6 0x5adcae9996cd in sqlite3Fts5IndexSync sqlite-amalgamation-3530000/sqlite3.c:256858
+    #7 0x5adcae9996cd in sqlite3Fts5StorageSync sqlite-amalgamation-3530000/sqlite3.c:264991
+    #8 0x5adcae9997b9 in sqlite3Fts5FlushToDisk sqlite-amalgamation-3530000/sqlite3.c:262752
+    #9 0x5adcae99a146 in fts5SyncMethod sqlite-amalgamation-3530000/sqlite3.c:261720
+    #10 0x5adcae895f79 in sqlite3VtabSync sqlite-amalgamation-3530000/sqlite3.c:162602
+    #11 0x5adcae895f79 in vdbeCommit sqlite-amalgamation-3530000/sqlite3.c:90634
+    #12 0x5adcae895f79 in sqlite3VdbeHalt sqlite-amalgamation-3530000/sqlite3.c:91115
+    #13 0x5adcae8e8a54 in sqlite3VdbeExec sqlite-amalgamation-3530000/sqlite3.c:97774
+    #14 0x5adcae901da6 in sqlite3Step sqlite-amalgamation-3530000/sqlite3.c:94365
+    #15 0x5adcae901da6 in sqlite3_step sqlite-amalgamation-3530000/sqlite3.c:94426
+    #16 0x5adcaea0fdbb in sqlite3_format_query_result sqlite-amalgamation-3530000/shell.c:3877
+    #17 0x5adcaea20b41 in shell_exec sqlite-amalgamation-3530000/shell.c:26620
+    #18 0x5adcaea27c9a in runOneSqlLine sqlite-amalgamation-3530000/shell.c:35778
+    #19 0x5adcaea3d143 in main sqlite-amalgamation-3530000/shell.c:37015
+    #20 0x7851932f61c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #21 0x7851932f628a in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #22 0x5adcae725fa4 in _start (/tmp/apple-353/sqlite3_353_asan+0x5ffa4) (BuildId: 58f37d44f3f86222b0707935ea14a34a217abe95)
+
+0x516000007e00 is located 0 bytes after 640-byte region [0x516000007b80,0x516000007e00)
+allocated by thread T0 here:
+    #0 0x7851936c59c7 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0x5adcae7d7791 in sqlite3MemMalloc sqlite-amalgamation-3530000/sqlite3.c:28005
+    #2 0x5adcae780439 in mallocWithAlarm sqlite-amalgamation-3530000/sqlite3.c:31724
+    #3 0x5adcae780439 in sqlite3Malloc sqlite-amalgamation-3530000/sqlite3.c:31749
+    #4 0x5adcae813af9 in sqlite3_malloc64 sqlite-amalgamation-3530000/sqlite3.c:31773
+    #5 0x5adcae983695 in fts5DataRead sqlite-amalgamation-3530000/sqlite3.c:250935
+    #6 0x5adcae98391c in fts5LeafRead sqlite-amalgamation-3530000/sqlite3.c:250975
+    #7 0x5adcae983b96 in fts5SegIterNextPage sqlite-amalgamation-3530000/sqlite3.c:251883
+    #8 0x5adcae98e0ad in fts5SegIterSeekInit sqlite-amalgamation-3530000/sqlite3.c:252779
+    #9 0x5adcae990650 in fts5MultiIterNew sqlite-amalgamation-3530000/sqlite3.c:254041
+    #10 0x5adcae9909b6 in fts5FlushSecureDelete sqlite-amalgamation-3530000/sqlite3.c:255615
+    #11 0x5adcae998447 in fts5FlushOneHash sqlite-amalgamation-3530000/sqlite3.c:255728
+    #12 0x5adcae998447 in fts5IndexFlush sqlite-amalgamation-3530000/sqlite3.c:255861
+    #13 0x5adcae9996cd in sqlite3Fts5IndexSync sqlite-amalgamation-3530000/sqlite3.c:256858
+    #14 0x5adcae9996cd in sqlite3Fts5StorageSync sqlite-amalgamation-3530000/sqlite3.c:264991
+    #15 0x5adcae9997b9 in sqlite3Fts5FlushToDisk sqlite-amalgamation-3530000/sqlite3.c:262752
+    #16 0x5adcae99a146 in fts5SyncMethod sqlite-amalgamation-3530000/sqlite3.c:261720
+    #17 0x5adcae895f79 in sqlite3VtabSync sqlite-amalgamation-3530000/sqlite3.c:162602
+    #18 0x5adcae895f79 in vdbeCommit sqlite-amalgamation-3530000/sqlite3.c:90634
+    #19 0x5adcae895f79 in sqlite3VdbeHalt sqlite-amalgamation-3530000/sqlite3.c:91115
+    #20 0x5adcae8e8a54 in sqlite3VdbeExec sqlite-amalgamation-3530000/sqlite3.c:97774
+    #21 0x5adcae901da6 in sqlite3Step sqlite-amalgamation-3530000/sqlite3.c:94365
+    #22 0x5adcae901da6 in sqlite3_step sqlite-amalgamation-3530000/sqlite3.c:94426
+    #23 0x5adcaea0fdbb in sqlite3_format_query_result sqlite-amalgamation-3530000/shell.c:3877
+    #24 0x5adcaea20b41 in shell_exec sqlite-amalgamation-3530000/shell.c:26620
+    #25 0x5adcaea27c9a in runOneSqlLine sqlite-amalgamation-3530000/shell.c:35778
+    #26 0x5adcaea3d143 in main sqlite-amalgamation-3530000/shell.c:37015
+    #27 0x7851932f61c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #28 0x7851932f628a in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #29 0x5adcae725fa4 in _start (/tmp/apple-353/sqlite3_353_asan+0x5ffa4) (BuildId: 58f37d44f3f86222b0707935ea14a34a217abe95)
+
+SUMMARY: AddressSanitizer: heap-buffer-overflow sqlite-amalgamation-3530000/sqlite3.c:267618 in fts5PutVarint64
+Shadow bytes around the buggy address:
+  0x516000007b80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x516000007c00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x516000007c80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x516000007d00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x516000007d80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+=>0x516000007e00:[fa]fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x516000007e80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x516000007f00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x516000007f80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x516000008000: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x516000008080: 00 00 00 00 00 00 00 00 00 00 fa fa fa fa fa fa
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==24431==ABORTING

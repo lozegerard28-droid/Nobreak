@@ -1,0 +1,79 @@
+# xBestIndex-like target (slot 0x1ef3aae58): loop over [x1] (nConstraint) reading 12-byte entries at [x1+8]; writes idxNum/estimatedCost/aConstraintUsage
+
+---- 0x19e85ece8..0x19e85ee18 ----
+  0x19e85ece8: ldr       w11, [x1]
+  0x19e85ecec: cmp       w11, #1
+  0x19e85ecf0: b.lt      #0x19e85ede4
+  0x19e85ecf4: mov       w8, #0
+  0x19e85ecf8: mov       w12, #0
+  0x19e85ecfc: ldr       x13, [x1, #8]
+  0x19e85ed00: mov       w9, #-1
+  0x19e85ed04: mov       w15, #1
+  0x19e85ed08: mov       w10, #-1
+  0x19e85ed0c: mov       w14, #-1
+  0x19e85ed10: b         #0x19e85ed24
+  0x19e85ed14: add       w12, w12, #1
+  0x19e85ed18: add       x13, x13, #0xc
+  0x19e85ed1c: cmp       w11, w12
+  0x19e85ed20: b.eq      #0x19e85ed80
+  0x19e85ed24: ldrb      w16, [x13, #4]
+  0x19e85ed28: cmp       w16, #2
+  0x19e85ed2c: b.ne      #0x19e85ed14
+  0x19e85ed30: ldr       w16, [x13]
+  0x19e85ed34: lsl       w17, w15, w16
+  0x19e85ed38: cmp       w16, #0
+  0x19e85ed3c: csel      w17, wzr, w17, lt
+  0x19e85ed40: orr       w8, w17, w8
+  0x19e85ed44: ldrb      w17, [x13, #5]
+  0x19e85ed48: cmp       w16, #1
+  0x19e85ed4c: csel      w0, w14, w12, ne
+  0x19e85ed50: cmp       w16, #2
+  0x19e85ed54: csel      w0, w14, w0, eq
+  0x19e85ed58: csel      w2, w12, w10, eq
+  0x19e85ed5c: cmp       w16, #3
+  0x19e85ed60: csel      w16, w14, w0, eq
+  0x19e85ed64: csel      w0, w10, w2, eq
+  0x19e85ed68: csel      w2, w12, w9, eq
+  0x19e85ed6c: cmp       w17, #0
+  0x19e85ed70: csel      w14, w14, w16, eq
+  0x19e85ed74: csel      w10, w10, w0, eq
+  0x19e85ed78: csel      w9, w9, w2, eq
+  0x19e85ed7c: b         #0x19e85ed14
+  0x19e85ed80: tbnz      w14, #0x1f, #0x19e85ede4
+  0x19e85ed84: ldr       x11, [x1, #0x20]
+  0x19e85ed88: add       x13, x11, w14, uxtw #3
+  0x19e85ed8c: mov       w12, #1
+  0x19e85ed90: str       w12, [x13]
+  0x19e85ed94: strb      w12, [x13, #4]
+  0x19e85ed98: mov       x13, #0x3ff0000000000000
+  0x19e85ed9c: mov       w14, #0x64
+  0x19e85eda0: stp       x13, x14, [x1, #0x40]
+  0x19e85eda4: str       w12, [x1, #0x28]
+  0x19e85eda8: tbnz      w10, #0x1f, #0x19e85ee00
+  0x19e85edac: add       x10, x11, w10, uxtw #3
+  0x19e85edb0: mov       w13, #2
+  0x19e85edb4: str       w13, [x10]
+  0x19e85edb8: strb      w12, [x10, #4]
+  0x19e85edbc: str       w13, [x1, #0x28]
+  0x19e85edc0: tbnz      w9, #0x1f, #0x19e85ee0c
+  0x19e85edc4: add       x8, x11, w9, uxtw #3
+  0x19e85edc8: mov       w9, #3
+  0x19e85edcc: str       w9, [x8]
+  0x19e85edd0: mov       w10, #1
+  0x19e85edd4: strb      w10, [x8, #4]
+  0x19e85edd8: str       w9, [x1, #0x28]
+  0x19e85eddc: mov       w0, #0
+  0x19e85ede0: ret       
+  0x19e85ede4: mov       x8, #0xffffffc00000
+  0x19e85ede8: movk      x8, #0x41df, lsl #48
+  0x19e85edec: mov       w9, #0x7fffffff
+  0x19e85edf0: stp       x8, x9, [x1, #0x40]
+  0x19e85edf4: str       wzr, [x1, #0x28]
+  0x19e85edf8: mov       w0, #0
+  0x19e85edfc: ret       
+  0x19e85ee00: tbz       w8, #2, #0x19e85edf8
+  0x19e85ee04: mov       w0, #0x13
+  0x19e85ee08: ret       
+  0x19e85ee0c: tbz       w8, #3, #0x19e85edf8
+  0x19e85ee10: mov       w0, #0x13
+  0x19e85ee14: ret       

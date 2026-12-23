@@ -1,0 +1,55 @@
+# 0x19e803cfc (slot 0x1edec1b28): zeroes 0x28 bytes at x2; returns 14 unless bit 8 of w3 set; writes io_methods ptr 0x1e4153a38 at [x2] on success path
+
+---- 0x19e803cfc..0x19e803dcc ----
+  0x19e803cfc: str       xzr, [x2, #0x20]
+  0x19e803d00: movi      v0.2d, #0000000000000000
+  0x19e803d04: stp       q0, q0, [x2]
+  0x19e803d08: tbnz      w3, #8, #0x19e803d14
+  0x19e803d0c: mov       w0, #0xe
+  0x19e803d10: ret       
+  0x19e803d14: pacibsp   
+  0x19e803d18: stp       x20, x19, [sp, #-0x20]!
+  0x19e803d1c: stp       x29, x30, [sp, #0x10]
+  0x19e803d20: add       x29, sp, #0x10
+  0x19e803d24: mov       x19, x2
+  0x19e803d28: mov       x20, x1
+  0x19e803d2c: adrp      x1, #0x19e939000
+  0x19e803d30: add       x1, x1, #0x86f
+  0x19e803d34: mov       x0, x20
+  0x19e803d38: mov       x2, #0
+  0x19e803d3c: bl        #0x19e81f8dc
+  0x19e803d40: str       x0, [x19, #0x18]
+  0x19e803d44: cbz       x0, #0x19e803d88
+  0x19e803d48: adrp      x1, #0x19e939000
+  0x19e803d4c: add       x1, x1, #0x873
+  0x19e803d50: mov       x0, x20
+  0x19e803d54: mov       x2, #0
+  0x19e803d58: bl        #0x19e81f8dc
+  0x19e803d5c: str       x0, [x19, #8]
+  0x19e803d60: tbnz      x0, #0x3f, #0x19e803d88
+  0x19e803d64: mov       x2, x0
+  0x19e803d68: adrp      x1, #0x19e939000
+  0x19e803d6c: add       x1, x1, #0x876
+  0x19e803d70: mov       x0, x20
+  0x19e803d74: bl        #0x19e81f8dc
+  0x19e803d78: str       x0, [x19, #0x10]
+  0x19e803d7c: ldr       x8, [x19, #8]
+  0x19e803d80: cmp       x0, x8
+  0x19e803d84: b.ge      #0x19e803d9c
+  0x19e803d88: mov       w0, #0xe
+  0x19e803d8c: ldp       x29, x30, [sp, #0x10]
+  0x19e803d90: ldp       x20, x19, [sp], #0x20
+  0x19e803d94: autibsp   
+  0x19e803d98: ret       
+  0x19e803d9c: adrp      x1, #0x19e939000
+  0x19e803da0: add       x1, x1, #0x87a
+  0x19e803da4: mov       x0, x20
+  0x19e803da8: mov       w2, #0
+  0x19e803dac: bl        #0x19e81f890
+  0x19e803db0: mov       x8, x0
+  0x19e803db4: mov       w0, #0
+  0x19e803db8: str       w8, [x19, #0x20]
+  0x19e803dbc: adrp      x8, #0x1e4153000
+  0x19e803dc0: add       x8, x8, #0xa38
+  0x19e803dc4: str       x8, [x19]
+  0x19e803dc8: b         #0x19e803d8c

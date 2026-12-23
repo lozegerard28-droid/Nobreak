@@ -1,0 +1,106 @@
+=================================================================
+==15173==ERROR: AddressSanitizer: heap-use-after-free on address 0x507000000ff0 at pc 0x5907885d7877 bp 0x7ffe4cf426e0 sp 0x7ffe4cf426d0
+READ of size 8 at 0x507000000ff0 thread T0
+    #0 0x5907885d7876 in sqlite3BtreeEnter sqlite-amalgamation-3530000/sqlite3.c:73059
+    #1 0x5907885d7876 in sqlite3BtreeCloseCursor sqlite-amalgamation-3530000/sqlite3.c:77923
+    #2 0x5907885d7876 in sqlite3VdbeFreeCursorNN sqlite-amalgamation-3530000/sqlite3.c:90471
+    #3 0x5907885d7af9 in closeCursorsInFrame sqlite-amalgamation-3530000/sqlite3.c:90495
+    #4 0x5907885d904b in closeAllCursors sqlite-amalgamation-3530000/sqlite3.c:90541
+    #5 0x5907885d904b in sqlite3VdbeHalt sqlite-amalgamation-3530000/sqlite3.c:91033
+    #6 0x5907885db19e in sqlite3VdbeReset sqlite-amalgamation-3530000/sqlite3.c:91292
+    #7 0x5907885db2a9 in sqlite3_finalize sqlite-amalgamation-3530000/sqlite3.c:93614
+    #8 0x5907885db49d in sqlite3_blob_close sqlite-amalgamation-3530000/sqlite3.c:106176
+    #9 0x5907885db4df in nodeBlobReset sqlite-amalgamation-3530000/sqlite3.c:218776
+    #10 0x5907885db5bf in rtreeEndTransaction sqlite-amalgamation-3530000/sqlite3.c:221327
+    #11 0x5907885db5bf in rtreeRollback sqlite-amalgamation-3530000/sqlite3.c:221331
+    #12 0x5907884bbdec in callFinaliser sqlite-amalgamation-3530000/sqlite3.c:162575
+    #13 0x5907885ad7f2 in sqlite3VtabRollback sqlite-amalgamation-3530000/sqlite3.c:162615
+    #14 0x5907885ad7f2 in sqlite3RollbackAll sqlite-amalgamation-3530000/sqlite3.c:188584
+    #15 0x5907885da77e in sqlite3VdbeHalt sqlite-amalgamation-3530000/sqlite3.c:91134
+    #16 0x5907886455bf in sqlite3VdbeExec sqlite-amalgamation-3530000/sqlite3.c:105733
+    #17 0x590788646da6 in sqlite3Step sqlite-amalgamation-3530000/sqlite3.c:94365
+    #18 0x590788646da6 in sqlite3_step sqlite-amalgamation-3530000/sqlite3.c:94426
+    #19 0x590788754dbb in sqlite3_format_query_result sqlite-amalgamation-3530000/shell.c:3877
+    #20 0x590788765b41 in shell_exec sqlite-amalgamation-3530000/shell.c:26620
+    #21 0x59078876cc9a in runOneSqlLine sqlite-amalgamation-3530000/shell.c:35778
+    #22 0x590788782143 in main sqlite-amalgamation-3530000/shell.c:37015
+    #23 0x7d5cd1ee01c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #24 0x7d5cd1ee028a in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #25 0x59078846afa4 in _start (/tmp/apple-353/sqlite3_353_asan+0x5ffa4) (BuildId: 58f37d44f3f86222b0707935ea14a34a217abe95)
+
+0x507000000ff0 is located 16 bytes inside of 80-byte region [0x507000000fe0,0x507000001030)
+freed by thread T0 here:
+    #0 0x7d5cd22ae4d8 in free ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:52
+    #1 0x5907884aef33 in sqlite3MemFree sqlite-amalgamation-3530000/sqlite3.c:28032
+    #2 0x5907884babae in sqlite3_free sqlite-amalgamation-3530000/sqlite3.c:31846
+    #3 0x5907885d6759 in sqlite3BtreeClose sqlite-amalgamation-3530000/sqlite3.c:76065
+    #4 0x59078862bf4c in sqlite3RunVacuum sqlite-amalgamation-3530000/sqlite3.c:161579
+    #5 0x59078864206b in sqlite3VdbeExec sqlite-amalgamation-3530000/sqlite3.c:104580
+    #6 0x590788646da6 in sqlite3Step sqlite-amalgamation-3530000/sqlite3.c:94365
+    #7 0x590788646da6 in sqlite3_step sqlite-amalgamation-3530000/sqlite3.c:94426
+    #8 0x590788754dbb in sqlite3_format_query_result sqlite-amalgamation-3530000/shell.c:3877
+    #9 0x590788765b41 in shell_exec sqlite-amalgamation-3530000/shell.c:26620
+    #10 0x59078876cc9a in runOneSqlLine sqlite-amalgamation-3530000/shell.c:35778
+    #11 0x590788782143 in main sqlite-amalgamation-3530000/shell.c:37015
+    #12 0x7d5cd1ee01c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #13 0x7d5cd1ee028a in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #14 0x59078846afa4 in _start (/tmp/apple-353/sqlite3_353_asan+0x5ffa4) (BuildId: 58f37d44f3f86222b0707935ea14a34a217abe95)
+
+previously allocated by thread T0 here:
+    #0 0x7d5cd22af9c7 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0x59078851c791 in sqlite3MemMalloc sqlite-amalgamation-3530000/sqlite3.c:28005
+    #2 0x5907884c5439 in mallocWithAlarm sqlite-amalgamation-3530000/sqlite3.c:31724
+    #3 0x5907884c5439 in sqlite3Malloc sqlite-amalgamation-3530000/sqlite3.c:31749
+    #4 0x5907884cc632 in sqlite3MallocZero sqlite-amalgamation-3530000/sqlite3.c:32028
+    #5 0x5907885cf18d in sqlite3BtreeOpen sqlite-amalgamation-3530000/sqlite3.c:75667
+    #6 0x5907886977db in attachFunc sqlite-amalgamation-3530000/sqlite3.c:125584
+    #7 0x59078864458a in sqlite3VdbeExec sqlite-amalgamation-3530000/sqlite3.c:105299
+    #8 0x590788646da6 in sqlite3Step sqlite-amalgamation-3530000/sqlite3.c:94365
+    #9 0x590788646da6 in sqlite3_step sqlite-amalgamation-3530000/sqlite3.c:94426
+    #10 0x59078869bb77 in execSql sqlite-amalgamation-3530000/sqlite3.c:161201
+    #11 0x59078869be0a in execSqlF sqlite-amalgamation-3530000/sqlite3.c:161232
+    #12 0x59078862b50a in sqlite3RunVacuum sqlite-amalgamation-3530000/sqlite3.c:161388
+    #13 0x59078864206b in sqlite3VdbeExec sqlite-amalgamation-3530000/sqlite3.c:104580
+    #14 0x590788646da6 in sqlite3Step sqlite-amalgamation-3530000/sqlite3.c:94365
+    #15 0x590788646da6 in sqlite3_step sqlite-amalgamation-3530000/sqlite3.c:94426
+    #16 0x590788754dbb in sqlite3_format_query_result sqlite-amalgamation-3530000/shell.c:3877
+    #17 0x590788765b41 in shell_exec sqlite-amalgamation-3530000/shell.c:26620
+    #18 0x59078876cc9a in runOneSqlLine sqlite-amalgamation-3530000/shell.c:35778
+    #19 0x590788782143 in main sqlite-amalgamation-3530000/shell.c:37015
+    #20 0x7d5cd1ee01c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #21 0x7d5cd1ee028a in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #22 0x59078846afa4 in _start (/tmp/apple-353/sqlite3_353_asan+0x5ffa4) (BuildId: 58f37d44f3f86222b0707935ea14a34a217abe95)
+
+SUMMARY: AddressSanitizer: heap-use-after-free sqlite-amalgamation-3530000/sqlite3.c:73059 in sqlite3BtreeEnter
+Shadow bytes around the buggy address:
+  0x507000000d00: fd fd fd fd fa fa fa fa fd fd fd fd fd fd fd fd
+  0x507000000d80: fd fa fa fa fa fa fd fd fd fd fd fd fd fd fd fd
+  0x507000000e00: fa fa fa fa fd fd fd fd fd fd fd fd fd fd fa fa
+  0x507000000e80: fa fa fd fd fd fd fd fd fd fd fd fd fa fa fa fa
+  0x507000000f00: fd fd fd fd fd fd fd fd fd fd fa fa fa fa fd fd
+=>0x507000000f80: fd fd fd fd fd fd fd fa fa fa fa fa fd fd[fd]fd
+  0x507000001000: fd fd fd fd fd fd fa fa fa fa fd fd fd fd fd fd
+  0x507000001080: fd fd fd fa fa fa fa fa fd fd fd fd fd fd fd fd
+  0x507000001100: fd fd fa fa fa fa fd fd fd fd fd fd fd fd fd fd
+  0x507000001180: fa fa fa fa fd fd fd fd fd fd fd fd fd fd fa fa
+  0x507000001200: fa fa fd fd fd fd fd fd fd fd fd fd fa fa fa fa
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==15173==ABORTING

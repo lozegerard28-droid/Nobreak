@@ -1,0 +1,106 @@
+=================================================================
+==3647==ERROR: AddressSanitizer: heap-use-after-free on address 0x507000000819 at pc 0x626209df77c4 bp 0x7ffec16f1f60 sp 0x7ffec16f1f50
+READ of size 1 at 0x507000000819 thread T0
+    #0 0x626209df77c3 in sqlite3BtreeEnter /tmp/rtree-trigger/sqlite-amalgamation-3530000/sqlite3.c:72874
+    #1 0x626209f1c7c5 in sqlite3BtreeCloseCursor /tmp/rtree-trigger/sqlite-amalgamation-3530000/sqlite3.c:77923
+    #2 0x626209f1c7c5 in sqlite3VdbeFreeCursorNN /tmp/rtree-trigger/sqlite-amalgamation-3530000/sqlite3.c:90471
+    #3 0x626209f1cc11 in closeCursorsInFrame /tmp/rtree-trigger/sqlite-amalgamation-3530000/sqlite3.c:90495
+    #4 0x626209f1e163 in closeAllCursors /tmp/rtree-trigger/sqlite-amalgamation-3530000/sqlite3.c:90541
+    #5 0x626209f1e163 in sqlite3VdbeHalt /tmp/rtree-trigger/sqlite-amalgamation-3530000/sqlite3.c:91033
+    #6 0x626209f20320 in sqlite3VdbeReset /tmp/rtree-trigger/sqlite-amalgamation-3530000/sqlite3.c:91292
+    #7 0x626209f20452 in sqlite3_finalize /tmp/rtree-trigger/sqlite-amalgamation-3530000/sqlite3.c:93614
+    #8 0x626209f20690 in sqlite3_blob_close /tmp/rtree-trigger/sqlite-amalgamation-3530000/sqlite3.c:106176
+    #9 0x626209f206e5 in nodeBlobReset /tmp/rtree-trigger/sqlite-amalgamation-3530000/sqlite3.c:218776
+    #10 0x626209f207c5 in rtreeEndTransaction /tmp/rtree-trigger/sqlite-amalgamation-3530000/sqlite3.c:221327
+    #11 0x626209f207c5 in rtreeRollback /tmp/rtree-trigger/sqlite-amalgamation-3530000/sqlite3.c:221331
+    #12 0x626209dfd8f5 in callFinaliser /tmp/rtree-trigger/sqlite-amalgamation-3530000/sqlite3.c:162575
+    #13 0x626209ef2349 in sqlite3VtabRollback /tmp/rtree-trigger/sqlite-amalgamation-3530000/sqlite3.c:162615
+    #14 0x626209ef2349 in sqlite3RollbackAll /tmp/rtree-trigger/sqlite-amalgamation-3530000/sqlite3.c:188584
+    #15 0x626209f1f98a in sqlite3VdbeHalt /tmp/rtree-trigger/sqlite-amalgamation-3530000/sqlite3.c:91134
+    #16 0x626209f8a89c in sqlite3VdbeExec /tmp/rtree-trigger/sqlite-amalgamation-3530000/sqlite3.c:105733
+    #17 0x626209f8c233 in sqlite3Step /tmp/rtree-trigger/sqlite-amalgamation-3530000/sqlite3.c:94365
+    #18 0x626209f8c233 in sqlite3_step /tmp/rtree-trigger/sqlite-amalgamation-3530000/sqlite3.c:94426
+    #19 0x626209d7d367 in sqlite3_format_query_result /tmp/rtree-trigger/sqlite-amalgamation-3530000/shell.c:3877
+    #20 0x626209d8e0ed in shell_exec /tmp/rtree-trigger/sqlite-amalgamation-3530000/shell.c:26620
+    #21 0x626209d95246 in runOneSqlLine /tmp/rtree-trigger/sqlite-amalgamation-3530000/shell.c:35778
+    #22 0x626209daa6ef in main /tmp/rtree-trigger/sqlite-amalgamation-3530000/shell.c:37015
+    #23 0x79339c0591c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #24 0x79339c05928a in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #25 0x626209d3b0c4 in _start (/tmp/rtree-trigger/sqlite3_ts_asan+0x600c4) (BuildId: 192f59650df8f8e60b488fc0ec4faaf54d08d2b2)
+
+0x507000000819 is located 25 bytes inside of 80-byte region [0x507000000800,0x507000000850)
+freed by thread T0 here:
+    #0 0x79339c4274d8 in free ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:52
+    #1 0x626209df02f8 in sqlite3MemFree /tmp/rtree-trigger/sqlite-amalgamation-3530000/sqlite3.c:28032
+    #2 0x626209dfc6ab in sqlite3_free /tmp/rtree-trigger/sqlite-amalgamation-3530000/sqlite3.c:31846
+    #3 0x626209f1b777 in sqlite3BtreeClose /tmp/rtree-trigger/sqlite-amalgamation-3530000/sqlite3.c:76065
+    #4 0x626209f71240 in sqlite3RunVacuum /tmp/rtree-trigger/sqlite-amalgamation-3530000/sqlite3.c:161579
+    #5 0x626209f87348 in sqlite3VdbeExec /tmp/rtree-trigger/sqlite-amalgamation-3530000/sqlite3.c:104580
+    #6 0x626209f8c233 in sqlite3Step /tmp/rtree-trigger/sqlite-amalgamation-3530000/sqlite3.c:94365
+    #7 0x626209f8c233 in sqlite3_step /tmp/rtree-trigger/sqlite-amalgamation-3530000/sqlite3.c:94426
+    #8 0x626209d7d367 in sqlite3_format_query_result /tmp/rtree-trigger/sqlite-amalgamation-3530000/shell.c:3877
+    #9 0x626209d8e0ed in shell_exec /tmp/rtree-trigger/sqlite-amalgamation-3530000/shell.c:26620
+    #10 0x626209d95246 in runOneSqlLine /tmp/rtree-trigger/sqlite-amalgamation-3530000/shell.c:35778
+    #11 0x626209daa6ef in main /tmp/rtree-trigger/sqlite-amalgamation-3530000/shell.c:37015
+    #12 0x79339c0591c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #13 0x79339c05928a in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #14 0x626209d3b0c4 in _start (/tmp/rtree-trigger/sqlite3_ts_asan+0x600c4) (BuildId: 192f59650df8f8e60b488fc0ec4faaf54d08d2b2)
+
+previously allocated by thread T0 here:
+    #0 0x79339c4289c7 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0x626209e5c911 in sqlite3MemMalloc /tmp/rtree-trigger/sqlite-amalgamation-3530000/sqlite3.c:28005
+    #2 0x626209e075dc in mallocWithAlarm /tmp/rtree-trigger/sqlite-amalgamation-3530000/sqlite3.c:31724
+    #3 0x626209e075dc in sqlite3Malloc /tmp/rtree-trigger/sqlite-amalgamation-3530000/sqlite3.c:31749
+    #4 0x626209e0dd13 in sqlite3MallocZero /tmp/rtree-trigger/sqlite-amalgamation-3530000/sqlite3.c:32028
+    #5 0x626209f13cdc in sqlite3BtreeOpen /tmp/rtree-trigger/sqlite-amalgamation-3530000/sqlite3.c:75667
+    #6 0x626209fdcf39 in attachFunc /tmp/rtree-trigger/sqlite-amalgamation-3530000/sqlite3.c:125584
+    #7 0x626209f89867 in sqlite3VdbeExec /tmp/rtree-trigger/sqlite-amalgamation-3530000/sqlite3.c:105299
+    #8 0x626209f8c233 in sqlite3Step /tmp/rtree-trigger/sqlite-amalgamation-3530000/sqlite3.c:94365
+    #9 0x626209f8c233 in sqlite3_step /tmp/rtree-trigger/sqlite-amalgamation-3530000/sqlite3.c:94426
+    #10 0x626209fe15b4 in execSql /tmp/rtree-trigger/sqlite-amalgamation-3530000/sqlite3.c:161201
+    #11 0x626209fe1847 in execSqlF /tmp/rtree-trigger/sqlite-amalgamation-3530000/sqlite3.c:161232
+    #12 0x626209f707d9 in sqlite3RunVacuum /tmp/rtree-trigger/sqlite-amalgamation-3530000/sqlite3.c:161388
+    #13 0x626209f87348 in sqlite3VdbeExec /tmp/rtree-trigger/sqlite-amalgamation-3530000/sqlite3.c:104580
+    #14 0x626209f8c233 in sqlite3Step /tmp/rtree-trigger/sqlite-amalgamation-3530000/sqlite3.c:94365
+    #15 0x626209f8c233 in sqlite3_step /tmp/rtree-trigger/sqlite-amalgamation-3530000/sqlite3.c:94426
+    #16 0x626209d7d367 in sqlite3_format_query_result /tmp/rtree-trigger/sqlite-amalgamation-3530000/shell.c:3877
+    #17 0x626209d8e0ed in shell_exec /tmp/rtree-trigger/sqlite-amalgamation-3530000/shell.c:26620
+    #18 0x626209d95246 in runOneSqlLine /tmp/rtree-trigger/sqlite-amalgamation-3530000/shell.c:35778
+    #19 0x626209daa6ef in main /tmp/rtree-trigger/sqlite-amalgamation-3530000/shell.c:37015
+    #20 0x79339c0591c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #21 0x79339c05928a in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #22 0x626209d3b0c4 in _start (/tmp/rtree-trigger/sqlite3_ts_asan+0x600c4) (BuildId: 192f59650df8f8e60b488fc0ec4faaf54d08d2b2)
+
+SUMMARY: AddressSanitizer: heap-use-after-free /tmp/rtree-trigger/sqlite-amalgamation-3530000/sqlite3.c:72874 in sqlite3BtreeEnter
+Shadow bytes around the buggy address:
+  0x507000000580: fd fd fd fd fd fa fa fa fa fa fd fd fd fd fd fd
+  0x507000000600: fd fd fd fd fa fa fa fa fd fd fd fd fd fd fd fd
+  0x507000000680: fd fd fa fa fa fa fd fd fd fd fd fd fd fd fd fd
+  0x507000000700: fa fa fa fa fd fd fd fd fd fd fd fd fd fd fa fa
+  0x507000000780: fa fa fd fd fd fd fd fd fd fd fd fa fa fa fa fa
+=>0x507000000800: fd fd fd[fd]fd fd fd fd fd fd fa fa fa fa fd fd
+  0x507000000880: fd fd fd fd fd fd fd fa fa fa fa fa fd fd fd fd
+  0x507000000900: fd fd fd fd fd fd fa fa fa fa fd fd fd fd fd fd
+  0x507000000980: fd fd fd fd fa fa fa fa fd fd fd fd fd fd fd fd
+  0x507000000a00: fd fd fa fa fa fa fd fd fd fd fd fd fd fd fd fd
+  0x507000000a80: fa fa fa fa fd fd fd fd fd fd fd fd fd fd fa fa
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==3647==ABORTING

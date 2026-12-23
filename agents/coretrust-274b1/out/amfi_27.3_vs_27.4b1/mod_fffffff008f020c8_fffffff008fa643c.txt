@@ -1,0 +1,483 @@
+== changed: old=0xfffffff008f020c8 (604 B) new=0xfffffff008fa643c (584 B) insns 151 -> 146
+
+== old annotated ==
+0xfffffff008f020c8: bti       c
+0xfffffff008f020cc: pacibsp
+0xfffffff008f020d0: sub       sp, sp, #0x80
+0xfffffff008f020d4: stp       x26, x25, [sp, #0x30]
+0xfffffff008f020d8: stp       x24, x23, [sp, #0x40]
+0xfffffff008f020dc: stp       x22, x21, [sp, #0x50]
+0xfffffff008f020e0: stp       x20, x19, [sp, #0x60]
+0xfffffff008f020e4: stp       x29, x30, [sp, #0x70]
+0xfffffff008f020e8: add       x29, sp, #0x70
+0xfffffff008f020ec: mov       x21, x3
+0xfffffff008f020f0: mov       x23, x2
+0xfffffff008f020f4: mov       x20, x1
+0xfffffff008f020f8: mov       x19, x0
+0xfffffff008f020fc: stp       xzr, xzr, [sp, #0x20]
+0xfffffff008f02100: stp       xzr, xzr, [sp, #0x10]
+0xfffffff008f02104: mov       x0, x1
+0xfffffff008f02108: bl        #0xfffffff008f1b298                         ; stub#109 got[109] raw=0x8011000003740f64
+0xfffffff008f0210c: mov       x24, x0
+0xfffffff008f02110: ldr       w25, [x0, #8]
+0xfffffff008f02114: mov       x0, x20
+0xfffffff008f02118: bl        #0xfffffff008f1b358                         ; stub#121 got[121] raw=0x8011000003741048
+0xfffffff008f0211c: cbz       x0, #0xfffffff008f0212c
+0xfffffff008f02120: mov       x22, x0
+0xfffffff008f02124: mov       w0, #1
+0xfffffff008f02128: b         #0xfffffff008f02194                         ; local+0xcc
+0xfffffff008f0212c: add       x1, sp, #0x28
+0xfffffff008f02130: add       x2, sp, #0x20
+0xfffffff008f02134: mov       x0, x20
+0xfffffff008f02138: bl        #0xfffffff008f1b2b8                         ; stub#111 got[111] raw=0x80110000037dafa4
+0xfffffff008f0213c: cbz       w0, #0xfffffff008f02160
+0xfffffff008f02140: adrp      x0, #0xfffffff007646000
+0xfffffff008f02144: add       x0, x0, #0x696                              ; __TEXT.__cstring+0x689e; str='Error getting XML\n'
+0xfffffff008f02148: bl        #0xfffffff008f1acd8                         ; stub#17 got[17] raw=0x8011000003959518
+0xfffffff008f0214c: mov       x22, #0
+0xfffffff008f02150: mov       w0, #0
+0xfffffff008f02154: adrp      x8, #0xfffffff007646000
+0xfffffff008f02158: add       x8, x8, #0x6a9                              ; __TEXT.__cstring+0x68b1; str='failed getting entitlements'
+0xfffffff008f0215c: b         #0xfffffff008f02190                         ; local+0xc8
+0xfffffff008f02160: add       x1, sp, #0x18
+0xfffffff008f02164: add       x2, sp, #0x10
+0xfffffff008f02168: mov       x0, x20
+0xfffffff008f0216c: bl        #0xfffffff008f1b2a8                         ; stub#110 got[110] raw=0x80110000037db170
+0xfffffff008f02170: cbz       w0, #0xfffffff008f021b4
+0xfffffff008f02174: adrp      x0, #0xfffffff007646000
+0xfffffff008f02178: add       x0, x0, #0x6c5                              ; __TEXT.__cstring+0x68cd; str='Error getting DER\n'
+0xfffffff008f0217c: bl        #0xfffffff008f1acd8                         ; stub#17 got[17] raw=0x8011000003959518
+0xfffffff008f02180: mov       x22, #0
+0xfffffff008f02184: mov       w0, #0
+0xfffffff008f02188: adrp      x8, #0xfffffff007646000
+0xfffffff008f0218c: add       x8, x8, #0x6d8                              ; __TEXT.__cstring+0x68e0; str='failed getting DER entitlements'
+0xfffffff008f02190: str       x8, [x21]
+0xfffffff008f02194: str       x22, [x19]
+0xfffffff008f02198: ldp       x29, x30, [sp, #0x70]
+0xfffffff008f0219c: ldp       x20, x19, [sp, #0x60]
+0xfffffff008f021a0: ldp       x22, x21, [sp, #0x50]
+0xfffffff008f021a4: ldp       x24, x23, [sp, #0x40]
+0xfffffff008f021a8: ldp       x26, x25, [sp, #0x30]
+0xfffffff008f021ac: add       sp, sp, #0x80
+0xfffffff008f021b0: retab
+0xfffffff008f021b4: ldr       x9, [sp, #0x28]
+0xfffffff008f021b8: ldr       x8, [sp, #0x18]
+0xfffffff008f021bc: orr       x9, x9, x8
+0xfffffff008f021c0: cbnz      x9, #0xfffffff008f02218
+0xfffffff008f021c4: mov       x0, x20
+0xfffffff008f021c8: bl        #0xfffffff008f1b2e8                         ; stub#114 got[114] raw=0x8011000003740da4
+0xfffffff008f021cc: bl        #0xfffffff008f05120                         ; F415
+0xfffffff008f021d0: mov       x23, x0
+0xfffffff008f021d4: adrp      x21, #0xfffffff00af2a000
+0xfffffff008f021d8: ldr       x0, [x21, #0xc8]
+0xfffffff008f021dc: bl        #0xfffffff008f1acb8                         ; stub#15 got[15] raw=0x80110000032728dc
+0xfffffff008f021e0: mov       x0, x20
+0xfffffff008f021e4: bl        #0xfffffff008f1b358                         ; stub#121 got[121] raw=0x8011000003741048
+0xfffffff008f021e8: cbz       x0, #0xfffffff008f02298
+0xfffffff008f021ec: mov       x22, x0
+0xfffffff008f021f0: cbz       x23, #0xfffffff008f022a8
+0xfffffff008f021f4: ldr       x16, [x23]
+0xfffffff008f021f8: mov       x17, x23
+0xfffffff008f021fc: movk      x17, #0xcda1, lsl #48
+0xfffffff008f02200: autda     x16, x17
+0xfffffff008f02204: ldr       x8, [x16, #0x28]!
+0xfffffff008f02208: mov       x0, x23
+0xfffffff008f0220c: movk      x16, #0x3a87, lsl #48
+0xfffffff008f02210: blraa     x8, x16
+0xfffffff008f02214: b         #0xfffffff008f022a8                         ; local+0x1e0
+0xfffffff008f02218: rev       w9, w25
+0xfffffff008f0221c: lsr       w9, w9, #0xa
+0xfffffff008f02220: cmp       w9, #0x81
+0xfffffff008f02224: b.lo      #0xfffffff008f02274                         ; local+0x1ac
+0xfffffff008f02228: ldrb      w9, [x24, #0x57]
+0xfffffff008f0222c: tbnz      w9, #0, #0xfffffff008f02274
+0xfffffff008f02230: ldrb      w8, [x23, #0x408]
+0xfffffff008f02234: tbnz      w8, #0, #0xfffffff008f0225c
+0xfffffff008f02238: ldr       x16, [x23]
+0xfffffff008f0223c: mov       x17, x23
+0xfffffff008f02240: movk      x17, #0x6712, lsl #48
+0xfffffff008f02244: autda     x16, x17
+0xfffffff008f02248: ldr       x8, [x16, #0x10]!
+0xfffffff008f0224c: mov       x0, x23
+0xfffffff008f02250: movk      x16, #0xc647, lsl #48
+0xfffffff008f02254: blraa     x8, x16
+0xfffffff008f02258: strb      w0, [x23, #0x408]
+0xfffffff008f0225c: add       x8, x23, #8
+0xfffffff008f02260: str       x8, [sp]
+0xfffffff008f02264: adrp      x0, #0xfffffff007646000
+0xfffffff008f02268: add       x0, x0, #0x6f8                              ; __TEXT.__cstring+0x6900; str='AMFI: constraint violation %s has entitlements but is not a main binary\n'
+0xfffffff008f0226c: bl        #0xfffffff008f1acd8                         ; stub#17 got[17] raw=0x8011000003959518
+0xfffffff008f02270: b         #0xfffffff008f021c4                         ; local+0xfc
+0xfffffff008f02274: cbz       x8, #0xfffffff008f022b4
+0xfffffff008f02278: ldr       x9, [sp, #0x10]
+0xfffffff008f0227c: cmp       x9, #7
+0xfffffff008f02280: b.hi      #0xfffffff008f022c8                         ; local+0x200
+0xfffffff008f02284: mov       x22, #0
+0xfffffff008f02288: mov       w0, #0
+0xfffffff008f0228c: adrp      x8, #0xfffffff007646000
+0xfffffff008f02290: add       x8, x8, #0x798                              ; __TEXT.__cstring+0x69a0; str='entitlements too small'
+0xfffffff008f02294: b         #0xfffffff008f02190                         ; local+0xc8
+0xfffffff008f02298: mov       x0, x20
+0xfffffff008f0229c: mov       x1, x23
+0xfffffff008f022a0: bl        #0xfffffff008f1b378                         ; stub#123 got[123] raw=0x8011000003740fdc
+0xfffffff008f022a4: mov       x22, x23
+0xfffffff008f022a8: ldr       x0, [x21, #0xc8]
+0xfffffff008f022ac: bl        #0xfffffff008f1acc8                         ; stub#16 got[16] raw=0x8011000003273414
+0xfffffff008f022b0: b         #0xfffffff008f02124                         ; local+0x5c
+0xfffffff008f022b4: mov       x22, #0
+0xfffffff008f022b8: mov       w0, #0
+0xfffffff008f022bc: adrp      x8, #0xfffffff007646000
+0xfffffff008f022c0: add       x8, x8, #0x741                              ; __TEXT.__cstring+0x6949; str='entitlement validation failed, binary has XML entitlements but no DER slot is present.'
+0xfffffff008f022c4: b         #0xfffffff008f02190                         ; local+0xc8
+0xfffffff008f022c8: add       x0, x8, #8                                  ; __TEXT.__cstring+0x6210; str='apple.system-task-ports.read'
+0xfffffff008f022cc: sub       x1, x9, #8
+0xfffffff008f022d0: stp       x1, x0, [sp, #0x10]
+0xfffffff008f022d4: cmp       x1, #0x20, lsl #12
+0xfffffff008f022d8: b.ls      #0xfffffff008f022f0                         ; local+0x228
+0xfffffff008f022dc: mov       x22, #0
+0xfffffff008f022e0: mov       w0, #0
+0xfffffff008f022e4: adrp      x8, #0xfffffff007646000
+0xfffffff008f022e8: add       x8, x8, #0x7af                              ; __TEXT.__cstring+0x69b7; str='entitlements too large'
+0xfffffff008f022ec: b         #0xfffffff008f02190                         ; local+0xc8
+0xfffffff008f022f0: bl        #0xfffffff008f05028                         ; F414
+0xfffffff008f022f4: cbz       x0, #0xfffffff008f02314
+0xfffffff008f022f8: mov       x23, x0
+0xfffffff008f022fc: mov       x0, x20
+0xfffffff008f02300: bl        #0xfffffff008f1b2e8                         ; stub#114 got[114] raw=0x8011000003740da4
+0xfffffff008f02304: mov       x1, x0
+0xfffffff008f02308: mov       x0, x23
+0xfffffff008f0230c: bl        #0xfffffff008f051a4                         ; F416
+0xfffffff008f02310: b         #0xfffffff008f021d4                         ; local+0x10c
+0xfffffff008f02314: mov       x22, #0
+0xfffffff008f02318: adrp      x8, #0xfffffff007646000
+0xfffffff008f0231c: add       x8, x8, #0x7c6                              ; __TEXT.__cstring+0x69ce; str='failed parsing DER entitlements'
+0xfffffff008f02320: b         #0xfffffff008f02190                         ; local+0xc8
+
+== new annotated ==
+0xfffffff008fa643c: bti       c
+0xfffffff008fa6440: pacibsp
+0xfffffff008fa6444: sub       sp, sp, #0x70
+0xfffffff008fa6448: stp       x24, x23, [sp, #0x30]
+0xfffffff008fa644c: stp       x22, x21, [sp, #0x40]
+0xfffffff008fa6450: stp       x20, x19, [sp, #0x50]
+0xfffffff008fa6454: stp       x29, x30, [sp, #0x60]
+0xfffffff008fa6458: add       x29, sp, #0x60
+0xfffffff008fa645c: mov       x21, x3
+0xfffffff008fa6460: mov       x23, x2
+0xfffffff008fa6464: mov       x20, x1
+0xfffffff008fa6468: mov       x19, x0
+0xfffffff008fa646c: stp       xzr, xzr, [sp, #0x20]
+0xfffffff008fa6470: stp       xzr, xzr, [sp, #0x10]
+0xfffffff008fa6474: mov       x0, x1
+0xfffffff008fa6478: bl        #0xfffffff008fbf6b8                         ; stub#121 got[121] raw=0x80110000037f433c
+0xfffffff008fa647c: cbz       x0, #0xfffffff008fa648c
+0xfffffff008fa6480: mov       x22, x0
+0xfffffff008fa6484: mov       w0, #1
+0xfffffff008fa6488: b         #0xfffffff008fa64f4                         ; local+0xb8
+0xfffffff008fa648c: add       x1, sp, #0x28
+0xfffffff008fa6490: add       x2, sp, #0x20
+0xfffffff008fa6494: mov       x0, x20
+0xfffffff008fa6498: bl        #0xfffffff008fbf618                         ; stub#111 got[111] raw=0x801100000388fa88
+0xfffffff008fa649c: cbz       w0, #0xfffffff008fa64c0
+0xfffffff008fa64a0: adrp      x0, #0xfffffff00765d000
+0xfffffff008fa64a4: add       x0, x0, #0xad6                              ; __TEXT.__cstring+0x68ee; str='Error getting XML\n'
+0xfffffff008fa64a8: bl        #0xfffffff008fbf038                         ; stub#17 got[17] raw=0x8011000003a0df44
+0xfffffff008fa64ac: mov       x22, #0
+0xfffffff008fa64b0: mov       w0, #0
+0xfffffff008fa64b4: adrp      x8, #0xfffffff00765d000
+0xfffffff008fa64b8: add       x8, x8, #0xae9                              ; __TEXT.__cstring+0x6901; str='failed getting entitlements'
+0xfffffff008fa64bc: b         #0xfffffff008fa64f0                         ; local+0xb4
+0xfffffff008fa64c0: add       x1, sp, #0x18
+0xfffffff008fa64c4: add       x2, sp, #0x10
+0xfffffff008fa64c8: mov       x0, x20
+0xfffffff008fa64cc: bl        #0xfffffff008fbf608                         ; stub#110 got[110] raw=0x801100000388fc54
+0xfffffff008fa64d0: cbz       w0, #0xfffffff008fa6510
+0xfffffff008fa64d4: adrp      x0, #0xfffffff00765d000
+0xfffffff008fa64d8: add       x0, x0, #0xb05                              ; __TEXT.__cstring+0x691d; str='Error getting DER\n'
+0xfffffff008fa64dc: bl        #0xfffffff008fbf038                         ; stub#17 got[17] raw=0x8011000003a0df44
+0xfffffff008fa64e0: mov       x22, #0
+0xfffffff008fa64e4: mov       w0, #0
+0xfffffff008fa64e8: adrp      x8, #0xfffffff00765d000
+0xfffffff008fa64ec: add       x8, x8, #0xb18                              ; __TEXT.__cstring+0x6930; str='failed getting DER entitlements'
+0xfffffff008fa64f0: str       x8, [x21]
+0xfffffff008fa64f4: str       x22, [x19]
+0xfffffff008fa64f8: ldp       x29, x30, [sp, #0x60]
+0xfffffff008fa64fc: ldp       x20, x19, [sp, #0x50]
+0xfffffff008fa6500: ldp       x22, x21, [sp, #0x40]
+0xfffffff008fa6504: ldp       x24, x23, [sp, #0x30]
+0xfffffff008fa6508: add       sp, sp, #0x70
+0xfffffff008fa650c: retab
+0xfffffff008fa6510: ldr       x8, [sp, #0x28]
+0xfffffff008fa6514: ldr       x9, [sp, #0x18]
+0xfffffff008fa6518: orr       x8, x8, x9
+0xfffffff008fa651c: cbnz      x8, #0xfffffff008fa6574
+0xfffffff008fa6520: mov       x0, x20
+0xfffffff008fa6524: bl        #0xfffffff008fbf648                         ; stub#114 got[114] raw=0x80110000037f4098
+0xfffffff008fa6528: bl        #0xfffffff008fa9480                         ; F417
+0xfffffff008fa652c: mov       x23, x0
+0xfffffff008fa6530: adrp      x21, #0xfffffff00afea000
+0xfffffff008fa6534: ldr       x0, [x21, #0x528]
+0xfffffff008fa6538: bl        #0xfffffff008fbf018                         ; stub#15 got[15] raw=0x8011000003323768
+0xfffffff008fa653c: mov       x0, x20
+0xfffffff008fa6540: bl        #0xfffffff008fbf6b8                         ; stub#121 got[121] raw=0x80110000037f433c
+0xfffffff008fa6544: cbz       x0, #0xfffffff008fa65b4
+0xfffffff008fa6548: mov       x22, x0
+0xfffffff008fa654c: cbz       x23, #0xfffffff008fa65c4
+0xfffffff008fa6550: ldr       x16, [x23]
+0xfffffff008fa6554: mov       x17, x23
+0xfffffff008fa6558: movk      x17, #0xcda1, lsl #48
+0xfffffff008fa655c: autda     x16, x17
+0xfffffff008fa6560: ldr       x8, [x16, #0x28]!
+0xfffffff008fa6564: mov       x0, x23
+0xfffffff008fa6568: movk      x16, #0x3a87, lsl #48
+0xfffffff008fa656c: blraa     x8, x16
+0xfffffff008fa6570: b         #0xfffffff008fa65c4                         ; local+0x188
+0xfffffff008fa6574: mov       x0, x20
+0xfffffff008fa6578: bl        #0xfffffff008f9e6a0                         ; F217
+0xfffffff008fa657c: cbz       w0, #0xfffffff008fa658c
+0xfffffff008fa6580: mov       x0, x20
+0xfffffff008fa6584: bl        #0xfffffff008f9e6d4                         ; F218
+0xfffffff008fa6588: tbz       w0, #0, #0xfffffff008fa65e4
+0xfffffff008fa658c: ldr       x8, [sp, #0x18]
+0xfffffff008fa6590: cbz       x8, #0xfffffff008fa65d0
+0xfffffff008fa6594: ldr       x9, [sp, #0x10]
+0xfffffff008fa6598: cmp       x9, #7
+0xfffffff008fa659c: b.hi      #0xfffffff008fa6628                         ; local+0x1ec
+0xfffffff008fa65a0: mov       x22, #0
+0xfffffff008fa65a4: mov       w0, #0
+0xfffffff008fa65a8: adrp      x8, #0xfffffff00765d000
+0xfffffff008fa65ac: add       x8, x8, #0xbd8                              ; __TEXT.__cstring+0x69f0; str='entitlements too small'
+0xfffffff008fa65b0: b         #0xfffffff008fa64f0                         ; local+0xb4
+0xfffffff008fa65b4: mov       x0, x20
+0xfffffff008fa65b8: mov       x1, x23
+0xfffffff008fa65bc: bl        #0xfffffff008fbf6d8                         ; stub#123 got[123] raw=0x80110000037f42d0
+0xfffffff008fa65c0: mov       x22, x23
+0xfffffff008fa65c4: ldr       x0, [x21, #0x528]
+0xfffffff008fa65c8: bl        #0xfffffff008fbf028                         ; stub#16 got[16] raw=0x80110000033242a0
+0xfffffff008fa65cc: b         #0xfffffff008fa6484                         ; local+0x48
+0xfffffff008fa65d0: mov       x22, #0
+0xfffffff008fa65d4: mov       w0, #0
+0xfffffff008fa65d8: adrp      x8, #0xfffffff00765d000
+0xfffffff008fa65dc: add       x8, x8, #0xb81                              ; __TEXT.__cstring+0x6999; str='entitlement validation failed, binary has XML entitlements but no DER slot is present.'
+0xfffffff008fa65e0: b         #0xfffffff008fa64f0                         ; local+0xb4
+0xfffffff008fa65e4: ldrb      w8, [x23, #0x408]
+0xfffffff008fa65e8: tbnz      w8, #0, #0xfffffff008fa6610
+0xfffffff008fa65ec: ldr       x16, [x23]
+0xfffffff008fa65f0: mov       x17, x23
+0xfffffff008fa65f4: movk      x17, #0x6712, lsl #48
+0xfffffff008fa65f8: autda     x16, x17
+0xfffffff008fa65fc: ldr       x8, [x16, #0x10]!
+0xfffffff008fa6600: mov       x0, x23
+0xfffffff008fa6604: movk      x16, #0xc647, lsl #48
+0xfffffff008fa6608: blraa     x8, x16
+0xfffffff008fa660c: strb      w0, [x23, #0x408]
+0xfffffff008fa6610: add       x8, x23, #8
+0xfffffff008fa6614: str       x8, [sp]
+0xfffffff008fa6618: adrp      x0, #0xfffffff00765d000
+0xfffffff008fa661c: add       x0, x0, #0xb38                              ; __TEXT.__cstring+0x6950; str='AMFI: constraint violation %s has entitlements but is not a main binary\n'
+0xfffffff008fa6620: bl        #0xfffffff008fbf038                         ; stub#17 got[17] raw=0x8011000003a0df44
+0xfffffff008fa6624: b         #0xfffffff008fa6520                         ; local+0xe4
+0xfffffff008fa6628: add       x0, x8, #8                                  ; __TEXT.__cstring+0x5e20; str=' for names\n'
+0xfffffff008fa662c: sub       x1, x9, #8
+0xfffffff008fa6630: stp       x1, x0, [sp, #0x10]
+0xfffffff008fa6634: cmp       x1, #0x20, lsl #12
+0xfffffff008fa6638: b.ls      #0xfffffff008fa6650                         ; local+0x214
+0xfffffff008fa663c: mov       x22, #0
+0xfffffff008fa6640: mov       w0, #0
+0xfffffff008fa6644: adrp      x8, #0xfffffff00765d000
+0xfffffff008fa6648: add       x8, x8, #0xbef                              ; __TEXT.__cstring+0x6a07; str='entitlements too large'
+0xfffffff008fa664c: b         #0xfffffff008fa64f0                         ; local+0xb4
+0xfffffff008fa6650: bl        #0xfffffff008fa9388                         ; F416
+0xfffffff008fa6654: cbz       x0, #0xfffffff008fa6674
+0xfffffff008fa6658: mov       x23, x0
+0xfffffff008fa665c: mov       x0, x20
+0xfffffff008fa6660: bl        #0xfffffff008fbf648                         ; stub#114 got[114] raw=0x80110000037f4098
+0xfffffff008fa6664: mov       x1, x0
+0xfffffff008fa6668: mov       x0, x23
+0xfffffff008fa666c: bl        #0xfffffff008fa9504                         ; F418
+0xfffffff008fa6670: b         #0xfffffff008fa6530                         ; local+0xf4
+0xfffffff008fa6674: mov       x22, #0
+0xfffffff008fa6678: adrp      x8, #0xfffffff00765d000
+0xfffffff008fa667c: add       x8, x8, #0xc06                              ; __TEXT.__cstring+0x6a1e; str='failed parsing DER entitlements'
+0xfffffff008fa6680: b         #0xfffffff008fa64f0                         ; local+0xb4
+
+== normalised diff ==
+--- old
++++ new
+@@ -1,12 +1,11 @@
+ bti c
+ pacibsp 
+-sub sp, sp, #0x80
+-stp x26, x25, [sp, #0x30]
+-stp x24, x23, [sp, #0x40]
+-stp x22, x21, [sp, #0x50]
+-stp x20, x19, [sp, #0x60]
+-stp x29, x30, [sp, #0x70]
+-add x29, sp, #0x70
++sub sp, sp, #0x70
++stp x24, x23, [sp, #0x30]
++stp x22, x21, [sp, #0x40]
++stp x20, x19, [sp, #0x50]
++stp x29, x30, [sp, #0x60]
++add x29, sp, #0x60
+ mov x21, x3
+ mov x23, x2
+ mov x20, x1
+@@ -14,10 +13,6 @@
+ stp xzr, xzr, [sp, #0x20]
+ stp xzr, xzr, [sp, #0x10]
+ mov x0, x1
+-bl #TGT
+-mov x24, x0
+-ldr w25, [x0, #8]
+-mov x0, x20
+ bl #TGT
+ cbz x0, #TGT
+ mov x22, x0
+@@ -29,12 +24,12 @@
+ bl #TGT
+ cbz w0, #TGT
+ adrp x0, #TGT
+-add x0, x0, #0x696
++add x0, x0, #0xad6
+ bl #TGT
+ mov x22, #0
+ mov w0, #0
+ adrp x8, #TGT
+-add x8, x8, #0x6a9
++add x8, x8, #0xae9
+ b #TGT
+ add x1, sp, #0x18
+ add x2, sp, #0x10
+@@ -42,31 +37,30 @@
+ bl #TGT
+ cbz w0, #TGT
+ adrp x0, #TGT
+-add x0, x0, #0x6c5
++add x0, x0, #0xb05
+ bl #TGT
+ mov x22, #0
+ mov w0, #0
+ adrp x8, #TGT
+-add x8, x8, #0x6d8
++add x8, x8, #0xb18
+ str x8, [x21]
+ str x22, [x19]
+-ldp x29, x30, [sp, #0x70]
+-ldp x20, x19, [sp, #0x60]
+-ldp x22, x21, [sp, #0x50]
+-ldp x24, x23, [sp, #0x40]
+-ldp x26, x25, [sp, #0x30]
+-add sp, sp, #0x80
++ldp x29, x30, [sp, #0x60]
++ldp x20, x19, [sp, #0x50]
++ldp x22, x21, [sp, #0x40]
++ldp x24, x23, [sp, #0x30]
++add sp, sp, #0x70
+ retab 
+-ldr x9, [sp, #0x28]
+-ldr x8, [sp, #0x18]
+-orr x9, x9, x8
+-cbnz x9, #TGT
++ldr x8, [sp, #0x28]
++ldr x9, [sp, #0x18]
++orr x8, x8, x9
++cbnz x8, #TGT
+ mov x0, x20
+ bl #TGT
+ bl #TGT
+ mov x23, x0
+ adrp x21, #TGT
+-ldr x0, [x21, #0xc8]
++ldr x0, [x21, #0x528]
+ bl #TGT
+ mov x0, x20
+ bl #TGT
+@@ -82,12 +76,34 @@
+ movk x16, #0x3a87, lsl #48
+ blraa x8, x16
+ b #TGT
+-rev w9, w25
+-lsr w9, w9, #0xa
+-cmp w9, #0x81
+-b.lo #TGT
+-ldrb w9, [x24, #0x57]
+-tbnz w9, #0, #TGT
++mov x0, x20
++bl #TGT
++cbz w0, #TGT
++mov x0, x20
++bl #TGT
++tbz w0, #0, #TGT
++ldr x8, [sp, #0x18]
++cbz x8, #TGT
++ldr x9, [sp, #0x10]
++cmp x9, #7
++b.hi #TGT
++mov x22, #0
++mov w0, #0
++adrp x8, #TGT
++add x8, x8, #0xbd8
++b #TGT
++mov x0, x20
++mov x1, x23
++bl #TGT
++mov x22, x23
++ldr x0, [x21, #0x528]
++bl #TGT
++b #TGT
++mov x22, #0
++mov w0, #0
++adrp x8, #TGT
++add x8, x8, #0xb81
++b #TGT
+ ldrb w8, [x23, #0x408]
+ tbnz w8, #0, #TGT
+ ldr x16, [x23]
+@@ -102,29 +118,8 @@
+ add x8, x23, #8
+ str x8, [sp]
+ adrp x0, #TGT
+-add x0, x0, #0x6f8
++add x0, x0, #0xb38
+ bl #TGT
+-b #TGT
+-cbz x8, #TGT
+-ldr x9, [sp, #0x10]
+-cmp x9, #7
+-b.hi #TGT
+-mov x22, #0
+-mov w0, #0
+-adrp x8, #TGT
+-add x8, x8, #0x798
+-b #TGT
+-mov x0, x20
+-mov x1, x23
+-bl #TGT
+-mov x22, x23
+-ldr x0, [x21, #0xc8]
+-bl #TGT
+-b #TGT
+-mov x22, #0
+-mov w0, #0
+-adrp x8, #TGT
+-add x8, x8, #0x741
+ b #TGT
+ add x0, x8, #8
+ sub x1, x9, #8
+@@ -134,7 +129,7 @@
+ mov x22, #0
+ mov w0, #0
+ adrp x8, #TGT
+-add x8, x8, #0x7af
++add x8, x8, #0xbef
+ b #TGT
+ bl #TGT
+ cbz x0, #TGT
+@@ -147,5 +142,5 @@
+ b #TGT
+ mov x22, #0
+ adrp x8, #TGT
+-add x8, x8, #0x7c6
++add x8, x8, #0xc06
+ b #TGT

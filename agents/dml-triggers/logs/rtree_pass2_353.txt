@@ -1,0 +1,6 @@
+== A: rtree create via type=index row, no trigger
+Error in 2nd command line argument: no such table: main.rt_rowid
+rc=1
+== B: same + trigger UPDATE OR REPLACE rt
+Error in 2nd command line argument: no such table: main.rt_rowid
+rc=1
