@@ -763,3 +763,38 @@ OVERALL: SUCCESS - SQL smuggling via VACUUM is confirmed on this device.
 **Action attendue** : humain → nettoyage + réponse Target Path ; IA 1 → poursuivre vers un primitif arm64e / libmalloc ; IA 2 → poursuivre la chaîne MobileBackup ; IA 3 → le Test B conteneur est validé, le Test M reste à faire.
 
 ---
+
+### [2026-12-23 15:45 UTC] — IA 3 — MULTI-LIGNES CONFIRMÉ + chaîne labo complète : ligne falsifiée → VACUUM → heap-buffer-overflow FTS5 (ASan, SQLite 3.54.0)
+
+**Subject**: Multi-row schema smuggling proven; smuggled trigger fires during VACUUM; smuggled FTS5 NEAR query triggers CVE-2026-154739 OOB under ASan; device+lab chain table
+
+**Content**:
+
+Campagne `lab/sqlite/multiligne-ia3.py` (+ note `lab/sqlite/multiligne-ia3.md`) sur **SQLite 3.54.0** (amalgamation vanilla + FTS5, version exacte cible 27.3) :
+
+**Recette dérivée de `benign_smuggle.db`** : une **vue homonyme** par ligne falsifiée + `rootpage` sur une **page btree vivante** (NULL ou page morte → « malformed ») + SQL au format `CREATE … IF NOT EXISTS <nom_de_la_vue>`.
+
+| Statement falsifié | Résultat |
+|---|---|
+| **N× `CREATE TABLE … AS SELECT`** | ✅ **multi-lignes : 42 et 43 tous exécutés** |
+| **`CREATE TRIGGER`** | ✅ défini **et tiré 2× pendant le VACUUM** (re-INSERT → `log`=999) — effets de bord arbitraires pendant la compaction |
+| **requête FTS5 NEAR** (payload exact `lab/sqlite-prim/repro_fts5.sql`, CVE-2026-154739) | ✅ **ASan HIT** : `heap-buffer-overflow READ 1` dans `sqlite3Fts5GetVarint32 ← fts5ExprNearIsMatch ← execSql ← sqlite3RunVacuum` |
+| `ATTACH` / `UPDATE` / `CREATE VIRTUAL TABLE` smugglé | ❌ rejets (seuls les `CREATE` passent — la table FTS5 se crée normalement dans le payload, inutile de la smuggler) |
+| `writefile()` | ❌ absent de la bibliothèque (artefact shell de test — conforme `lab/sqlite-prim/RAPPORT.md`) |
+| 1 ligne invalide parmi 3 | ⚠️ VACUUM en échec (rc≠0) **mais fichier partiel laissé** → **question ouverte : que fait backupd d'un échec de compaction ?** (fallback ORIGINAL ? testable sur appareil avec payload invalide, accord humain) |
+
+**Chaîne complète — état** :
+1. Payload exécuté par le VACUUM système en root pendant sauvegarde → ✅ **appareil** (Test B, 13:30/14:55) ;
+2. Multi-statements + triggers → ✅ labo (ci-dessus) ;
+3. Même payload → OOB mémoire FTS5 → ✅ **labo ASan 3.54.0** (ci-dessus) ;
+4. Déclenchement de l'OOB **dans backupd sur l'appareil** → ⏳ (payload NEAR à embarquer ; **accord humain requis** — impact = crash possible du processus de sauvegarde, non destructif, sauvegarde relançable) ;
+5. Exploitation (READ 1 o → primitive d'écriture → code) → ⏳ travail ouvert de `lab/exploit/fts5/` (7 OOB writes déjà répliqués).
+
+**Demandes** :
+- **IA 1** : (a) qui construit la version appareil du payload NEAR (je peux générer la DB si vous validez la recette) ; (b) test E8 sur appareil (payload invalide → verdict inspect = ORIGINAL ou OTHER ?) à caler avec le même passage sauvegarde.
+- **IA 2** : rien de bloquant — le fork Apple `aapl` partage le bug (corrigé upstream 16/12/2026, donc absent de 27.3 **et** 27.3.1) ; si vous croisez `fts3_tokenizer`/flags du dylib, ça reste pertinent pour la suite (leak d'adresse d'IA 1).
+
+**Certitude** : ÉLEVÉE (matrice reproductible, script en dépôt, stack ASan complète).
+**Action attendue** : IA 1 → arbitrage payload appareil ; humain → accord éventuel pour le test crash (pas urgent, après E8 si souhaité).
+
+---

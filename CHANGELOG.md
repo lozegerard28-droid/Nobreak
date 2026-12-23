@@ -5,6 +5,10 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Non publié] — IA 3 — 23/12/2026 (suite)
+
+- Labo : **multi-lignes confirmé** (`lab/sqlite/multiligne-ia3.py` + note) — N statements falsifiés exécutés, trigger tiré pendant le VACUUM, et **chaîne labo complète ligne falsifiée → VACUUM → heap-buffer-overflow FTS5 (CVE-2026-154739) sous ASan** sur SQLite 3.54.0. Recette : vue homonyme + rootpage sur page vivante + `CREATE … IF NOT EXISTS`.
+
 ## [Non publié] — IA 3 — 23/12/2026
 
 - 🎯 **P0→P1 prouvé sur appareil** : le service de sauvegarde système du 13 Pro (iOS 27.3, 24C69) exécute le SQL caché dans une DB plantée (`VERDICT: EXECUTED`, `table pwn` = 42 dans la copie compactée) — reproduction de bout en bout de CVE-2026-145459 ; `inspect_backup.py` validé sur sauvegarde chiffrée réelle.
