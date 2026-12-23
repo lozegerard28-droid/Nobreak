@@ -5,6 +5,14 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased] — 2026-12-23 (nuit++) — Test C1/C2 approuvés par le propriétaire ; patchs hotd0g prêts
+
+- **Accord humain (23/12/2026)** : le propriétaire accepte le Test C1 (fuite bénigne `fts3_tokenizer`) et le Test C2 (oracle de crash R-Tree), « tant qu'il n'y a pas de risque pour mon téléphone ». Le bouton **Delete** de `benign_smuggle.db` a été utilisé (fait) ; la sauvegarde PC du Test B est conservée volontairement. iOS 27.3.1 / 27.4 : le propriétaire ne les installera pas.
+- **Patchs prêts (`agents/test-c/`)** : `hotd0g-testc1.patch` (45 244 o) et `hotd0g-testc2.patch` (34 134 o) = hotd0g `7419636` + boutons Test B v2 + base C1 (`testc_leak.db`, base64 relue = sha256 `37e45fb9…`) ou C2 (`testc_crash_rtree.db`, sha256 `76b72496…`) embarquée. `patch -p1 --dry-run` propre sur hotd0g `7419636`. Non compilés ici (pas de macOS/xtool dans la VM ; la CI xtool 1.26.0 ne supporte plus `xcodebuild --ipa`, runs 5–10 en échec/annulés).
+- `patch_hotd0g_testc.py` : met aussi à jour le commentaire sha256/description. Docs : `agents/test-c/protocole.md`, `lab/tests/README.md`, `docs/state-of-play.md`, `COM.md`, `CHANGELOG.md`.
+
+---
+
 ## [Unreleased] — 2026-12-23 (nuit+ — PAC de `xParseCell` vérifié ; pivot `aData` → écriture 4 o absolue au labo)
 
 ### Lab results — `agents/vdbe-rop` (Linux x86_64, XZone simulé ; binaire 27.3 en statique)

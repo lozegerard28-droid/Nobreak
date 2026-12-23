@@ -26,6 +26,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 MARKER = "// BEGIN benign-smuggle test"
+ORIG_SHA256 = "d6b00a42790af5ebd65910669d36f43e343b44e22793db575043a99a3f7e16ce"
 
 
 def find_src(arg):
@@ -75,6 +76,15 @@ def main():
     old_name = "benign_smuggle.db"
     n = s.count(old_name)
     s = s.replace(old_name, filename)
+
+    # Keep the generated header comment true: sha256 and description.
+    import hashlib
+    sha = hashlib.sha256(data).hexdigest()
+    s = s.replace("(sha256 " + ORIG_SHA256 + ")", "(sha256 " + sha + ")")
+    s = s.replace("// Test-only, benign: VACUUM of this DB only executes SELECT 42.",
+                  "// Test-only (Test C): see agents/test-c/protocole.md.")
+    s = s.replace("// The DB is benign: during backup VACUUM it only runs SELECT 42.",
+                  "// The DB is the Test C database (see agents/test-c/protocole.md).")
 
     open(p, "w", encoding="utf-8").write(s)
     print("hotd0g source :", src)

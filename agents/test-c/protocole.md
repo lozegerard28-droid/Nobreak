@@ -1,7 +1,10 @@
 # Test C — fuite `fts3_tokenizer` (C1) et oracle de crash R-Tree (C2) sur iPhone 13 Pro, iOS 27.3 (24C69)
 
-Date : 2026-12-23. Statut : **protocole prêt, NON exécuté sur l'appareil** (validé au labo Linux
-seulement). Périmètre : `agents/test-c/`. Les docs `lab/tests/…` ne sont pas modifiées.
+Date : 2026-12-23. Statut : **protocole prêt, approuvé par le propriétaire le 23/12/2026, NON
+exécuté sur l'appareil** (validé au labo Linux seulement). Accord humain : C1 **et** C2 acceptés
+(« d'accord tant qu'il n'y a pas de risque pour mon téléphone ») ; le bouton **Delete** de
+`benign_smuggle.db` a été utilisé (fait) ; la sauvegarde PC du Test B est **conservée
+volontairement**. Périmètre : `agents/test-c/`. Les docs `lab/tests/…` ne sont pas modifiées.
 
 ## 0. Ce que le test prouve — et ce qu'il ne prouve pas
 
@@ -46,6 +49,8 @@ corrige SQLite).
 | `testc_crash_rtree.db` | 20 480 o | `76b724966d6e93e7a35df3707cc72a0828657898ffc8d2fb7f0869c77e6b7735` | Base C2 (PoC bug 28, identique à `agents/rtree-trigger/poc/o1.db`) |
 | `inspect_testc_backup.py` | — | — | Lit une sauvegarde locale (claire ou chiffrée) ou un fichier `.db` et décode le pointeur |
 | `patch_hotd0g_testc.py` | — | — | Ré-embarque une base Test C dans une source hotd0g déjà patchée (Test B) |
+| `hotd0g-testc1.patch` | 45 244 o | — | Patch prêt pour hotd0g (commit 7419636) : boutons Test B v2 + base **`testc_leak.db`** embarquée (base64 relue = sha256 `37e45fb9…`) ; `patch -p1` |
+| `hotd0g-testc2.patch` | 34 134 o | — | Idem avec **`testc_crash_rtree.db`** (sha256 `76b72496…`) pour C2 |
 | `build_testc_dbs.sh` | — | — | Reconstruit les deux bases (SQLite 3.53.0) |
 | `testc_leak_output_lab_x86_64.db` | 16 384 o | — | Exemple de sortie après VACUUM local (x86_64 ; pointeur non valable sur iOS) |
 | `logs/` | — | — | Traces de validation labo |
@@ -67,11 +72,27 @@ cela les modifierait ou détruirait le piège. (Le test labo passe par une conne
 
 ## 3. Étape 1 (C1) — construire une variante de hotd0g qui écrit `testc_leak.db`
 
+### Option A (recommandée) — patch prêt à appliquer
+
+Depuis la racine de la source hotd0g (commit `7419636`, celle du Test B) :
+
+```sh
+patch -p1 < /chemin/vers/Nobreak/agents/test-c/hotd0g-testc1.patch
+cd poc && xtool-beta dev run --scheme hotd0g
+```
+
+Le patch (`agents/test-c/hotd0g-testc1.patch`, 45 244 o) contient tout : boutons Test B v2 et
+base `testc_leak.db` embarquée (base64 relue = sha256 `37e45fb9…`, vérifié ; `patch -p1
+--dry-run` propre sur hotd0g `7419636`). Pour C2, utiliser `hotd0g-testc2.patch`.
+
+### Option B — scripts (si la source est déjà patchée Test B)
+
 La méthode du Test B (source hotd0g patchée + bouton Write) embarque `benign_smuggle.db` en
 base64. Pour le Test C, on remplace cette base64 par celle de `testc_leak.db` :
 
 ```sh
 python3 agents/test-c/patch_hotd0g_testc.py /chemin/vers/hotd0g --db agents/test-c/testc_leak.db
+cd /chemin/vers/hotd0g/poc && xtool-beta dev run --scheme hotd0g
 ```
 
 Le script (stdlib seulement) :
@@ -81,11 +102,8 @@ Le script (stdlib seulement) :
 - remplace `benign_smuggle.db` par `testc_leak.db` dans le code de test (boutons et chemins).
 
 Reconstruire/réinstaller hotd0g avec le même compte gratuit (bundle
-`com.example.hotd0g.<TeamID>`, comme au Test B) :
-
-```sh
-xtool-beta dev run --scheme hotd0g        # ou produire l'IPA puis xtool-beta install …
-```
+`com.example.hotd0g.<TeamID>`, comme au Test B) : `xtool-beta dev run --scheme hotd0g`
+(ou `xtool-beta install <ipa>` si une IPA est produite).
 
 > Variante manuelle si besoin : dans `ContentView.swift`, remplacer le contenu de
 > `BENIGN_SMUGGLE_B64` par `base64 testc_leak.db` et les occurrences de `benign_smuggle.db`
@@ -165,22 +183,24 @@ OVERALL: TEST C1 LEAK CONFIRMED - the compacted copy contains the fts3_tokenizer
   `SELECT v FROM pwn -> [...]` ; son verdict est `OTHER` car il cherche `42`.
 - **À noter et renvoyer** : la ligne `SELECT v FROM pwn`, `leak hex`, `base` et `slide`.
   Les adresses ne sont pas des secrets (mais inutile de les diffuser publiquement avec l'UDID).
-- **Nettoyage C1** : appuyer **Delete testc_leak.db** dans hotd0g ; supprimer la sauvegarde du
-  PC (elle contient des données personnelles). Pour la preuve, conserver seulement les lignes
-  ci-dessus.
+- **Nettoyage C1** : appuyer **Delete testc_leak.db** dans hotd0g. La sauvegarde du PC est
+  conservée par choix du propriétaire (23/12/2026) : ne pas la publier (données personnelles) ;
+  pour la preuve, conserver seulement les lignes ci-dessus.
 
 ## 6. Étape 4 (C2, optionnel) — oracle de crash R-Tree
 
-**À ne faire qu'après C1, avec l'accord explicite du propriétaire.** C2 fait échouer la
+**Accord du propriétaire donné le 23/12/2026 (« tant que pas de risque pour mon téléphone ») ;
+à ne faire qu'après C1.** C2 fait échouer la
 sauvegarde en cours et peut crasher BackupAgent2 (démon root de sauvegarde). Aucun risque noyau
 connu, aucune écriture hors de la sauvegarde temporaire ; mais la sauvegarde en cours est à
 refaire. Ne pas lancer pendant une sauvegarde importante.
 
-1. Reconstruire hotd0g avec la base de crash :
+1. Reconstruire hotd0g avec la base de crash (patch prêt `agents/test-c/hotd0g-testc2.patch`) :
 
 ```sh
-python3 agents/test-c/patch_hotd0g_testc.py /chemin/vers/hotd0g --db agents/test-c/testc_crash_rtree.db
-# (réinstaller avec xtool-beta comme à l'étape 1)
+patch -p1 < /chemin/vers/Nobreak/agents/test-c/hotd0g-testc2.patch   # racine hotd0g 7419636
+cd poc && xtool-beta dev run --scheme hotd0g
+# variante scripts : patch_hotd0g.py puis patch_hotd0g_testc.py --db agents/test-c/testc_crash_rtree.db
 ```
 
 2. Ouvrir hotd0g, appuyer **Write testc_crash_rtree.db to Documents** ; log attendu :

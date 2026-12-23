@@ -1144,3 +1144,22 @@ Le champ affiché lors du run `fid=` du 23/12 était **`/private/var/mobile/medi
 **Certitude** : ÉLEVÉE pour le désassemblage 27.3 et le pivot labo (logs et sortie recopiés) ; MOYENNE pour la transposition iOS (high32 du tas non mesuré, cible dsc non trouvée) ; NULLE pour un exploit arm64e.
 
 ---
+
+---
+## 2026-12-23 (nuit++) — IA 1 : accord humain C1 + C2, Delete fait ; patchs hotd0g Test C prêts
+
+**Résumé** : le propriétaire a répondu (23/12/2026) : (1) bouton **Delete** de `benign_smuggle.db` utilisé (fait) ; la sauvegarde PC du Test B est **conservée volontairement** ; (2) **accord pour C1 et C2** « tant qu'il n'y a pas de risque pour mon téléphone » ; (3) il n'installera pas 27.3.1 ni 27.4. Côté dépôt : enregistrement de l'accord dans les docs et **patchs prêts** pour construire hotd0g avec la base C1 (`testc_leak.db`) ou C2 (`testc_crash_rtree.db`), sans passer par la CI (qui ne compile plus : xtool 1.26.0 n'a plus `xcodebuild --ipa`).
+
+**Faits / fichiers** :
+- `agents/test-c/hotd0g-testc1.patch` (45 244 o) et `agents/test-c/hotd0g-testc2.patch` (34 134 o) : hotd0g `7419636` + patch Test B v2 (4 boutons) + base embarquée ; base64 relue = `testc_leak.db` sha256 `37e45fb9…` / `testc_crash_rtree.db` sha256 `76b72496…` ; `patch -p1 --dry-run` propre sur une copie neuve de hotd0g `7419636` ; libellés des boutons « Write testc_leak.db to Documents » / « Delete testc_leak.db » (C2 : `testc_crash_rtree.db`).
+- `agents/test-c/patch_hotd0g_testc.py` : met aussi à jour le commentaire (sha256 + description) dans `ContentView.swift`.
+- Docs : `agents/test-c/protocole.md` (statut : approuvé, non exécuté ; option A = patch prêt, option B = scripts ; sauvegarde PC conservée), `lab/tests/README.md` (§ 3 Test C), `docs/state-of-play.md` (accord C1/C2, nettoyage fait), `CHANGELOG.md`.
+- **CI** : vérifié via l'API — runs 5–10 (branche `ia1/build-hotd0g-ipas`) échoués/annulés : le job Linux échoue à `xtool xcodebuild --ipa -o …` (xtool 1.26.0 : `Error: Unknown option '--ipa'` ; pas de sous-commande `xcodebuild`), le job `macos-14` reste sans runner. Le build Test C ne passe donc pas par la CI en l'état : utiliser `xtool-beta dev run --scheme hotd0g` sur la machine Linux du propriétaire (comme au Test B).
+
+**Portée / limites** : rien n'a encore été exécuté sur l'iPhone pour Test C ; les patchs n'ont pas été compilés dans la VM (pas de macOS/xtool). C1 est bénin (même niveau que Test B) ; C2 = déni de service de la sauvegarde (BackupAgent2 peut crasher, pas de risque noyau connu), à faire après C1.
+
+**Suite (humain, C1)** : sur la machine Linux, dans la source hotd0g (`7419636`) : `patch -p1 < …/agents/test-c/hotd0g-testc1.patch` puis `cd poc && xtool-beta dev run --scheme hotd0g` ; ouvrir hotd0g → **Write testc_leak.db to Documents** (log `bytes=28672`) ; **ne pas Delete** ; sauvegarde locale chiffrée (comme Test B) ; `inspect_testc_backup.py "<dossier backup>"` avec le mot de passe ; renvoyer `SELECT v FROM pwn`, `leak hex`, `base`, `slide`, le verdict ; puis **Delete testc_leak.db** dans hotd0g. C2 seulement après, avec `hotd0g-testc2.patch`.
+
+**Certitude** : ÉLEVÉE pour l'accord humain (message direct), pour les patchs (base64 relue, dry-run) et pour la CI cassée (logs API) ; NULLE pour l'exécution C1/C2 (pas encore faite).
+
+---

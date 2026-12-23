@@ -59,6 +59,24 @@ lecture de `AppleMediaServices` refusée EPERM). Le 1er essai (Target Path = Med
 était le refus `NSPOSIXErrorDomain 1`. À suivre si accord : `Library/SMS`,
 `Library/SMS/Attachments`, `Library/MessagesMetaData` (lecture seule).
 
+## 3. Test C — fuite de pointeur (C1) et crash du service de sauvegarde (C2)
+
+→ **`../../agents/test-c/protocole.md`**
+
+- **C1 (bénin)** : `testc_leak.db` (28 672 o, sha256 `37e45fb9…`) fait écrire
+  `hex(fts3_tokenizer('simple'))` dans la copie compactée par la sauvegarde ;
+  but : obtenir l'adresse de base de `libsqlite3` (slide du cache partagé).
+- **C2 (oracle de crash)** : `testc_crash_rtree.db` (20 480 o, sha256
+  `76b72496…`) fait échouer la sauvegarde et peut crasher BackupAgent2 (pas de
+  risque noyau connu) ; à faire après C1 seulement.
+- **Accord du propriétaire (23/12/2026)** : C1 et C2 acceptés (« d'accord tant
+  qu'il n'y a pas de risque pour mon téléphone ») ; Delete de `benign_smuggle.db`
+  fait le 23/12 ; sauvegarde PC du Test B conservée volontairement.
+- Build : patchs prêts `agents/test-c/hotd0g-testc1.patch` (C1) et
+  `hotd0g-testc2.patch` (C2) à appliquer sur hotd0g `7419636` (`patch -p1`), puis
+  `cd poc && xtool-beta dev run --scheme hotd0g`.
+- **État : non exécuté sur l'appareil.**
+
 ## Fichiers
 
 | Fichier | Rôle |
