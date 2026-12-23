@@ -42,3 +42,24 @@ Tant qu'un rapport n'est pas dans le dépôt, il est marqué « non importé ».
 
 *Ne pas lancer d'agent sur FTS5 local / profil backupd / primitives SQLite
 tant que la vague 1 n'est pas importée (ne pas recommencer sans raison).*
+
+## Vague 4 (2026-12-23, IA 1 — 13 agents, tous terminés ; dossiers dans `agents/`)
+
+| Agent | Mission | Résultat clé | Rapport |
+| --- | --- | --- | --- |
+| ios-sqlite | Vrai `libsqlite3` 27.3 | `malloc(nSpace)` exact ; adresses ; one-shot | `agents/ios-sqlite/RAPPORT.md` ✅ |
+| allocator-273 | Allocateur 27.3 | XZone par défaut ; bacs exacts ; tiny/small | `agents/allocator-273/RAPPORT.md` ✅ |
+| overflow-max | Débordements maximaux | 133 o (1024) → 5542 o (16384) ; générateur | `agents/overflow-max/RAPPORT.md` ✅ |
+| neighbor-target | Voisin `Fts5Data` par jointure | `out` → `pData` ; champs relus | `agents/neighbor-target/RAPPORT.md` ✅ |
+| sqlite-leak | Fuite d'adresse | `fts3_tokenizer` = base + `0x459c46b8` → `pwn` | `agents/sqlite-leak/RAPPORT.md` ✅ |
+| heap-prim | Débordement FTS5 initial | 52 o réels, octets contrôlés | `agents/heap-prim/RAPPORT.md` ✅ (note : §6 erroné, corrigé par ios-sqlite) |
+| jop-tokenizer | `fts3_tokenizer` appel | `blraaz`, aucune cible utile | `agents/jop-tokenizer/RAPPORT.md` ✅ |
+| kernel-nday | N-day noyau atteignable | aucun candidat | `agents/kernel-nday/RAPPORT.md` ✅ |
+| sptm-deep | SPTM endpoint 51 | `bootstrap_retype_frames`, auto-fencé | `agents/sptm-deep/RAPPORT.md` ✅ |
+| coretrust-274b1 | CoreTrust/AMFI 27.4b1 | pas de N-day | `agents/coretrust-274b1/RAPPORT.md` ✅ |
+| apple-353 | Fork Apple 3.53.0 | `fce5d43893` WRITE 2056 o ; UAF `Index` ; etc. | `agents/apple-353/RAPPORT.md` ✅ |
+| rtree-trigger | UAF R-Tree + trigger | UAF `Btree` (DoS) ; trigger = DML dans `vacuum_db` | `agents/rtree-trigger/RAPPORT.md` ✅ |
+| xzone-exploit | CVE-2026-154740 sous XZone | débordement réel → lecture varint adresse connue | `agents/xzone-exploit/RAPPORT.md` ✅ |
+
+**Échecs / limites** : XZone simulé mono-thread ; aucun test iPhone ; aucun exploit arm64e.
+**Suite proposée** : `fts5-filter` (exploiter `fce5d43893`), `vdbe-target` (lecture → écriture / free arbitraire), `dml-triggers`, `sidecars`, `test-c` (protocole appareil : fuite `fts3_tokenizer` bénigne + oracle de crash).

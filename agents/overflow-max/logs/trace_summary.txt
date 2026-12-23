@@ -1,0 +1,14 @@
+== R=45 (nSpace 1024)
+NBMERGE start nBuf=15 nOut=935 out=0x5bbea11a43f8 nSpace=1024 p1=0x5bbea11a41e8 p1n=322
+NBMERGE mergedrow rowid=2147483393 out.n=20 tmp.n=14 nTail=-6 nMerge=2
+NBMERGE mergedrow rowid=4294966786 out.n=43 tmp.n=14 nTail=-6 nMerge=2
+NBMERGE mergedrow rowid=94489269292 out.n=1009 tmp.n=14 nTail=-6 nMerge=2
+NBMERGE mergedrow rowid=96636752685 out.n=1032 tmp.n=14 nTail=-6 nMerge=2
+NBMERGE end out.n=1042 nSpace=1024 out.p=0x5bbea11a43f8
+== R=471 (nSpace 8192)
+NBMERGE start nBuf=15 nOut=8177 out=0x64caee613c48 nSpace=8192 p1=0x64caee612c38 p1n=3304
+NBMERGE mergedrow rowid=2147483393 out.n=20 tmp.n=14 nTail=-6 nMerge=2
+NBMERGE mergedrow rowid=4294966786 out.n=43 tmp.n=14 nTail=-6 nMerge=2
+NBMERGE mergedrow rowid=1009317194710 out.n=10807 tmp.n=14 nTail=-6 nMerge=2
+NBMERGE mergedrow rowid=1011464678103 out.n=10830 tmp.n=14 nTail=-6 nMerge=2
+NBMERGE end out.n=10840 nSpace=8192 out.p=0x64caee613c48

@@ -1,0 +1,63 @@
+# fts3tokConnectMethod 0x19e8e1f64..0x19e8e236c: frame 0x80, x29=sp+0x70, pTok at sp+0x18; xCreate 0x19e8e2230 blraaz x8; error path 0x19e8e229c..0x19e8e22b0 xDestroy blraaz x9
+
+---- 0x19e8e1f64..0x19e8e1fac ----
+  0x19e8e1f64: pacibsp   
+  0x19e8e1f68: sub       sp, sp, #0x80
+  0x19e8e1f6c: stp       x28, x27, [sp, #0x20]
+  0x19e8e1f70: stp       x26, x25, [sp, #0x30]
+  0x19e8e1f74: stp       x24, x23, [sp, #0x40]
+  0x19e8e1f78: stp       x22, x21, [sp, #0x50]
+  0x19e8e1f7c: stp       x20, x19, [sp, #0x60]
+  0x19e8e1f80: stp       x29, x30, [sp, #0x70]
+  0x19e8e1f84: add       x29, sp, #0x70
+  0x19e8e1f88: mov       x27, x5
+  0x19e8e1f8c: mov       x28, x4
+  0x19e8e1f90: mov       x19, x3
+  0x19e8e1f94: mov       x21, x2
+  0x19e8e1f98: mov       x23, x1
+  0x19e8e1f9c: str       xzr, [sp, #0x18]
+  0x19e8e1fa0: adrp      x1, #0x19e943000
+  0x19e8e1fa4: add       x1, x1, #0x14
+  0x19e8e1fa8: bl        #0x19e816c88
+
+---- 0x19e8e21e4..0x19e8e2238 ----
+  0x19e8e21e4: ldr       x20, [x20]
+  0x19e8e21e8: cbz       x20, #0x19e8e2280
+  0x19e8e21ec: sub       w22, w22, #1
+  0x19e8e21f0: ldr       x0, [x20, #0x18]
+  0x19e8e21f4: ldr       w1, [x20, #0x20]
+  0x19e8e21f8: add       w3, w25, #1
+  0x19e8e21fc: mov       x2, x24
+  0x19e8e2200: blraaz    x23
+  0x19e8e2204: cbnz      w0, #0x19e8e21e0
+  0x19e8e2208: ldr       x20, [x20, #0x10]
+  0x19e8e220c: cbz       x20, #0x19e8e2280
+  0x19e8e2210: add       x8, x19, #8
+  0x19e8e2214: cmp       w21, #4
+  0x19e8e2218: csel      x1, x8, xzr, gt
+  0x19e8e221c: ldr       x8, [x20, #8]
+  0x19e8e2220: mov       w9, #4
+  0x19e8e2224: csel      w9, w21, w9, gt
+  0x19e8e2228: sub       w0, w9, #4
+  0x19e8e222c: add       x2, sp, #0x18
+  0x19e8e2230: blraaz    x8
+  0x19e8e2234: cbnz      w0, #0x19e8e229c
+
+---- 0x19e8e229c..0x19e8e22b8 ----
+  0x19e8e229c: ldr       x8, [sp, #0x18]
+  0x19e8e22a0: cbz       x8, #0x19e8e22b8
+  0x19e8e22a4: ldr       x9, [x20, #0x10]
+  0x19e8e22a8: mov       x20, x0
+  0x19e8e22ac: mov       x0, x8
+  0x19e8e22b0: blraaz    x9
+  0x19e8e22b4: mov       x0, x20
+
+---- 0x19e8e234c..0x19e8e236c ----
+  0x19e8e234c: ldp       x29, x30, [sp, #0x70]
+  0x19e8e2350: ldp       x20, x19, [sp, #0x60]
+  0x19e8e2354: ldp       x22, x21, [sp, #0x50]
+  0x19e8e2358: ldp       x24, x23, [sp, #0x40]
+  0x19e8e235c: ldp       x26, x25, [sp, #0x30]
+  0x19e8e2360: ldp       x28, x27, [sp, #0x20]
+  0x19e8e2364: add       sp, sp, #0x80
+  0x19e8e2368: retab     

@@ -1,0 +1,23 @@
+=================================================================
+==977==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x525000007108 at pc 0x57719e17429e bp 0x7ffeed8140f0 sp 0x7ffeed8140e0
+WRITE of size 1 at 0x525000007108 thread T0
+    #0 0x57719e17429d in sqlite3Fts5PutVarint /tmp/heap-prim/sqlite-amalgamation-3540000/sqlite3.c:269837
+    #1 0x57719e26291e in fts5MergePrefixLists /tmp/heap-prim/sqlite-amalgamation-3540000/sqlite3.c:258425
+    #2 0x57719e3cab01 in fts5SetupPrefixIter /tmp/heap-prim/sqlite-amalgamation-3540000/sqlite3.c:258966
+    #3 0x57719e3cab01 in sqlite3Fts5IndexQuery /tmp/heap-prim/sqlite-amalgamation-3540000/sqlite3.c:259683
+    #4 0x57719e3cc205 in fts5ExprNearInitAll /tmp/heap-prim/sqlite-amalgamation-3540000/sqlite3.c:249295
+    #5 0x57719e3cc205 in fts5ExprNodeFirst /tmp/heap-prim/sqlite-amalgamation-3540000/sqlite3.c:249812
+    #6 0x57719e3cc758 in sqlite3Fts5ExprFirst /tmp/heap-prim/sqlite-amalgamation-3540000/sqlite3.c:249876
+    #7 0x57719e3cc9a7 in fts5CursorFirst /tmp/heap-prim/sqlite-amalgamation-3540000/sqlite3.c:262920
+    #8 0x57719e3d06fa in fts5FilterMethod /tmp/heap-prim/sqlite-amalgamation-3540000/sqlite3.c:263401
+    #9 0x57719e328c86 in sqlite3VdbeExec /tmp/heap-prim/sqlite-amalgamation-3540000/sqlite3.c:104936
+    #10 0x57719e32cb1c in sqlite3Step /tmp/heap-prim/sqlite-amalgamation-3540000/sqlite3.c:94146
+    #11 0x57719e32cb1c in sqlite3_step /tmp/heap-prim/sqlite-amalgamation-3540000/sqlite3.c:94207
+    #12 0x57719e3832a6 in execSql /tmp/heap-prim/sqlite-amalgamation-3540000/sqlite3.c:162146
+    #13 0x57719e38331a in execSql /tmp/heap-prim/sqlite-amalgamation-3540000/sqlite3.c:162157
+    #14 0x57719e383539 in execSqlF /tmp/heap-prim/sqlite-amalgamation-3540000/sqlite3.c:162177
+    #15 0x57719e30e0c7 in sqlite3RunVacuum /tmp/heap-prim/sqlite-amalgamation-3540000/sqlite3.c:162405
+    #16 0x57719e327626 in sqlite3VdbeExec /tmp/heap-prim/sqlite-amalgamation-3540000/sqlite3.c:104568
+    #17 0x57719e32cb1c in sqlite3Step /tmp/heap-prim/sqlite-amalgamation-3540000/sqlite3.c:94146
+    #18 0x57719e32cb1c in sqlite3_step /tmp/heap-prim/sqlite-amalgamation-3540000/sqlite3.c:94207
+0x525000007108 is located 0 bytes after 8200-byte region [0x525000005100,0x525000007108)

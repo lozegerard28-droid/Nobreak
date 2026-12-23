@@ -1,0 +1,16 @@
+Tests upstream qui n'ont PAS reproduit sur SQLite 3.53.0 (amalgame officiel) :
+
+1. d829805113 (FTS3 bug 49, NEAR sur db corrompue)
+   - Blob de test trunk (198 hex) : SELECT rowid FROM t2 WHERE t2 MATCH 'aa* NEAR bb*' -> "1" (aucun ASan).
+   - Blob de test trunk (1402 hex) : idem -> "1" (aucun ASan).
+   - Le correctif est absent de 3.53.0 (fts3PutDeltaVarint/fts3ColumnlistCopy sans pEnd),
+     mais le format de segment du blob trunk ne déclenche rien sur 3.53.0.
+   - Logs : logs/x_fts3_bug49_failed_353.log, logs/x_fts3_bug49_2_failed_353.log (sortie shell seulement).
+
+2. a15b130777 (FTS5 bug 34, fts5IndexExtractColset)
+   - Bloc t_data du test trunk (misc007.sql) : SELECT rowid FROM t WHERE t MATCH '{a b}:x'
+     -> aucune ligne, aucun ASan sur 3.53.0 (ni avec l'amalgame normal, ni avec la variante
+     SQLITE_MALLOCSIZE).
+   - Le contrôle `if( p>pEnd )` est absent de 3.53.0, mais le blob trunk ne déclenche rien
+     sur cette version.
+   - Log : logs/x_fts5_bug34_failed_353.log (vide).

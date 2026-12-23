@@ -95,7 +95,7 @@ See [`hotd0g-validation.md`](hotd0g-validation.md).
   encrypted-backup reading mode. It does **not** show code execution, a privilege gain, or
   that CVE-2026-145459 used this technique. Details: `lab/tests/test-smuggle-27.3.md` § 7.1.
 
-### 2.4 SQLite 3.54.0 lab results (Linux)
+### 2.4 SQLite lab results (Linux)
 
 - **SQL smuggling proven**: a view `pwn` plus a forged `sqlite_schema` row (`type='table'`,
   `name=tbl_name='pwn'`, valid `rootpage`, `sql='CREATE TABLE IF NOT EXISTS pwn AS <SELECT>'`)
@@ -134,6 +134,30 @@ See [`hotd0g-validation.md`](hotd0g-validation.md).
 - Reference (analogy, not proof of the in-the-wild exploit): Check Point 2019, "SELECT
   code_execution FROM * USING SQLite" (Omer Gull) — Query Hijacking + QOP with `fts3_tokenizer`.
   Apple never said CVE-2026-145459 used this technique.
+- **Apple's `libsqlite3` is a 3.53.0-era fork (new, 23 Dec 2026)**: `sqlite3_sourceid()` is
+  `2026-04-09 12:25:13 8fa8248e…aapl`, 44 min after upstream 3.53.0. The 27.3 binary therefore
+  lacks the May–December 2026 fixes, including those in 3.54.0 and 3.55.0. Disassembly of 27.3
+  confirms the old 3-byte `CRE`/`INS` check in `execSql` (`0x19e854890`) and no
+  `sqlite3VtabRollback` in `sqlite3RunVacuum`. Lab builds of **3.53.0** reproduce several bugs
+  absent from the Apple binary: `fce5d43893` (FTS5 `fts5PoslistFilterCallback`, ASan `WRITE` of
+  2,056 bytes past a 4,096-byte buffer, via a smuggled `SELECT … MATCH 'c0 : a'`), the R-Tree
+  VACUUM UAF (bug 28), an `Index` UAF at schema load (`e6289517ea`), and smaller FTS3/4/5 bugs;
+  the `CREATE TRIGGER` row smuggled into `sqlite_schema` gives DML on `vacuum_db` during VACUUM
+  (including writes to its `sqlite_schema`). Details: `agents/apple-353/RAPPORT.md`,
+  `agents/rtree-trigger/RAPPORT.md`.
+- **XZone and CVE-2026-154740 (new, 23 Dec 2026)**: `libsqlite3` allocates exactly `nSpace`
+  (`malloc(nSpace)`, no +8 header) and BackupAgent2's default zone is **XZone** (libmalloc-
+  886.60.6). Under a simulated XZone, a hybrid generator makes the real `fts5MergePrefixLists`
+  `memcpy` overflow 31–32 bytes past `out` into the neighbouring `Fts5Data {p, nn, szLeaf}` of
+  a joined FTS5 cursor (`tx('a*') x, ty('a*') y`), writing a chosen header. A fake `p`/`nn`/`szLeaf`
+  pointing to a known address makes the cursor decode a varint there and copy the resulting rowid
+  into the `pwn` table of the compacted output DB (`VACUUM` returns 0). This is a **read**
+  primitive (varint at a known address, e.g. the dyld shared-cache base leaked through
+  `fts3_tokenizer('simple')` = base + `0x459c46b8`), not a write or flow-control primitive.
+  Limits: simulated single-thread XZone, `p` must be known/parseable, heap ASLR per backup, no
+  iPhone test. The R-Tree UAF frees a 72-byte `Btree` with no allocation before the stale read
+  (`DoS` only in that state). Details: `agents/allocator-273/`, `agents/xzone-exploit/`,
+  `agents/overflow-max/`, `agents/neighbor-target/`, `agents/sqlite-leak/`, `agents/ios-sqlite/`.
 
 ### 2.5 Signature and kernel components (static only)
 
@@ -173,7 +197,7 @@ See [`hotd0g-validation.md`](hotd0g-validation.md).
 | Lead | Why it is plausible | What is missing |
 | --- | --- | --- |
 | CVE-2026-145459 is a backupd SQLite smuggling/RCE chain | Apple's wording (malicious SQLite DB, folder restriction) matches the backupd compaction path; the lab proves SQL execution from a crafted DB on READONLY compaction; on-device SQL execution confirmed 23 Dec 2026 (benign `SELECT 42` through an encrypted local backup) | An arm64e exploitation primitive (heap grooming, ASLR/PAC) and code execution; no proof that CVE-2026-145459 used this technique |
-| CVE-2026-154740 and the six other SQLite bugs can be exploited in backupd | Seven out-of-bounds writes reproduced through the exact READONLY VACUUM + smuggled SELECT path; 272-byte `memcpy` overflow | Apple libsqlite3 is 3.54.0 (same bug); needs arm64e heap grooming, address leak / PAC work and a backup trigger |
+| Apple's SQLite 3.53.0-era fork gives a memory-corruption chain in backupd | Bugs fixed upstream May–Dec 2026 are present in Apple's April fork: FTS5 2,056-byte write (`fce5d43893`), XZone-adjacent `Fts5Data` overwrite with a read primitive (CVE-2026-154740), R-Tree UAF, trigger DML during VACUUM, schema-load UAF | An arm64e write/flow-control primitive, PAC work, a full chain and an on-device validation; no proof that CVE-2026-145459 used this path |
 | Kernel fixes in 27.4b1 apply to 27.3 | Preliminary static diff gives concrete candidates (IOHIDFamily, AppleSEPManager, network stack) | Reachability from an app/sandbox and PoC not shown |
 | CoreTrust/AMFI changes in 27.4b1 are security fixes | CoreTrust grew in previous security releases | Identify the changed logic; check whether 27.3 is affected |
 | TXM QA-automation/PCC strings are reachable from userland | The strings exist and look like developer-mode gates | No code path analysed; probably boot/device-tree gated |
@@ -192,8 +216,9 @@ See [`hotd0g-validation.md`](hotd0g-validation.md).
   met; error 181 not handled.
 - **`fts3_tokenizer` as a direct arbitrary-call primitive**: blocked by PAC (`blraaz`, key IA);
   only signed-pointer reuse is conceivable. Keep as leak/JOP helper.
-- **FTS5 overflow as a direct reliable RCE**: limited to malloc slack on iOS; keep as a building
-  block if a stronger corruption is found.
+- **FTS5 overflow as a direct reliable RCE (old view)**: the exact iOS allocator has no slack
+  for `nSpace`, and the lab now reaches a neighbouring `Fts5Data` header under a simulated XZone —
+  but only a varint read primitive is demonstrated; no write/flow control, no arm64e exploit.
 - **`TrollStore27`-style "installer already signed with the bug"**: circular.
 
 ---
@@ -203,7 +228,7 @@ See [`hotd0g-validation.md`](hotd0g-validation.md).
 | # | Track | Next concrete step | Status |
 | --- | --- | --- | --- |
 | 1 | **Kernel / SPTM / PAC / userland (main goal)** | Check reachability of the IOHIDFamily / AppleSEPManager / network candidates and build PoCs; analyse the shared SPTM routine `0xfffffff0270d4138` and its callers; CoreTrust/AMFI 27.3 ↔ 27.4b1 diff | Kernel diff and SPTM tables located (static); no PoC, no exploit |
-| 2 | **CVE-2026-145459 chain** | Turn CVE-2026-154740 (272-byte overflow) into an arm64e heap primitive (libmalloc layout, neighbouring object, address leak); then post-root | 7 out-of-bounds writes reproduced in the Linux lab; benign on-device test succeeded 23 Dec 2026 (encrypted local backup: `VERDICT: EXECUTED`); no arm64e exploit |
+| 2 | **CVE-2026-145459 chain** | Turn the Apple-fork primitives (`fce5d43893` 2,056-byte write; `Fts5Data` read via CVE-2026-154740; trigger DML; autoindex UAF) into an arm64e write/flow-control primitive; validate the `fts3_tokenizer` leak on device | SQL execution confirmed on device 23 Dec 2026 (`VERDICT: EXECUTED`, `SELECT 42`); Linux lab: XZone-simulated 31–32 o overflow → chosen `Fts5Data` header → varint read at a known address; 2,056-byte FTS5 write on 3.53.0; trigger DML in `vacuum_db`; R-Tree UAF (DoS only as-is); no arm64e exploit |
 | 3 | **hotd0g follow-up** | On-device `Library` `fid=` test (read-only); audit VoiceShortcuts for more tokens | Patched hotd0g runs on device; benign DB written to `Documents` (28 672 o) and Test B succeeded (23 Dec 2026, see track 2); `fid=` on Library refused (`NSPOSIXErrorDomain 1`, Target Path value to confirm); cleanup pending |
 | 4 | **Signature bypass (bonus)** | CoreTrust/AMFI 27.3 analysis; watch 27.4 beta 2 / final | No lead yet |
 | 5 | **Monitoring** | Watch 27.4 beta 2 and public research (TrollStore, hotd0g, SQLite) | Pending |

@@ -1,0 +1,655 @@
+; function 0x100075e4c..0x100076884  methods: {'compactSQLiteDatabaseAtPath:toPath:error:'}
+0x100075e4c: pacibsp                                     
+0x100075e50: stp d11, d10, [sp, #-0x80]!                 
+0x100075e54: stp d9, d8, [sp, #0x10]                     
+0x100075e58: stp x28, x27, [sp, #0x20]                   
+0x100075e5c: stp x26, x25, [sp, #0x30]                   
+0x100075e60: stp x24, x23, [sp, #0x40]                   
+0x100075e64: stp x22, x21, [sp, #0x50]                   
+0x100075e68: stp x20, x19, [sp, #0x60]                   
+0x100075e6c: stp x29, x30, [sp, #0x70]                   
+0x100075e70: add x29, sp, #0x70                          
+0x100075e74: sub sp, sp, #0x1d0                          
+0x100075e78: mov x22, x4                                 
+0x100075e7c: mov x20, x3                                 
+0x100075e80: bl #0x10009438c                               ; _objc_retain_x2
+0x100075e84: mov x19, x0                                 
+0x100075e88: bl #0x10009439c                               ; _objc_retain_x20
+0x100075e8c: cbz x22, #0x100076880                       
+0x100075e90: mov x20, x0                                 
+0x100075e94: add x27, sp, #0x100                         
+0x100075e98: mov x0, x19                                 
+0x100075e9c: bl #0x10009432c                               ; _objc_retainAutorelease
+0x100075ea0: bl #0x100099e00                               ; objc:fileSystemRepresentation
+0x100075ea4: mov x24, x0                                 
+0x100075ea8: mov x0, x20                                 
+0x100075eac: bl #0x10009432c                               ; _objc_retainAutorelease
+0x100075eb0: bl #0x100099e00                               ; objc:fileSystemRepresentation
+0x100075eb4: mov x23, x0                                 
+0x100075eb8: stur xzr, [x29, #-0x88]                     
+0x100075ebc: adrp x8, #0x100102000                       
+0x100075ec0: add x0, x8, #0x500                            ; str '(%\x10'
+0x100075ec4: bl #0x1000941fc                               ; _objc_opt_new
+0x100075ec8: mov x21, x0                                 
+0x100075ecc: movi v0.2d, #0000000000000000               
+0x100075ed0: stp q0, q0, [sp, #0x190]                    
+0x100075ed4: stp q0, q0, [sp, #0x170]                    
+0x100075ed8: stp q0, q0, [sp, #0x150]                    
+0x100075edc: stp q0, q0, [sp, #0x130]                    
+0x100075ee0: str q0, [sp, #0x120]                        
+0x100075ee4: add x1, sp, #0x120                          
+0x100075ee8: mov x0, x24                                 
+0x100075eec: bl #0x10009480c                               ; _stat
+0x100075ef0: adrp x28, #0x1000f0000                      
+0x100075ef4: cbz w0, #0x100076188                        
+0x100075ef8: bl #0x1000939dc                               ; ___error
+0x100075efc: ldr w25, [x0]                               
+0x100075f00: adrp x8, #0x1000f0000                       
+0x100075f04: ldr x0, [x8, #0x158]                          ; &_OBJC_CLASS_$_MBError
+0x100075f08: adrp x3, #0x1000ed000                       
+0x100075f0c: add x3, x3, #0x220                            ; &___CFConstantStringClassReference
+0x100075f10: mov x2, x19                                 
+0x100075f14: bl #0x10009d3c0                               ; objc:posixErrorWithPath:format:
+0x100075f18: bl #0x10009412c                               ; _objc_claimAutoreleasedReturnValue
+0x100075f1c: mov x24, x0                                 
+0x100075f20: bl #0x10009343c                               ; _MBGetDefaultLog
+0x100075f24: bl #0x10009412c                               ; _objc_claimAutoreleasedReturnValue
+0x100075f28: mov x23, x0                                 
+0x100075f2c: mov w1, #0x10                               
+0x100075f30: bl #0x10009454c                               ; _os_log_type_enabled
+0x100075f34: cbz w0, #0x100075f90                        
+0x100075f38: adrp x8, #0x1000a7000                       
+0x100075f3c: ldr d0, [x8, #0x340]                        
+0x100075f40: str s0, [sp, #0x100]                        
+0x100075f44: stur x19, [x27, #4]                         
+0x100075f48: mov w8, #0x400                              
+0x100075f4c: strh w8, [sp, #0x10c]                       
+0x100075f50: stur w25, [x27, #0xe]                       
+0x100075f54: adrp x0, #0x100000000                       
+0x100075f58: add x0, x0, #0                              
+0x100075f5c: adrp x3, #0x1000cb000                       
+0x100075f60: add x3, x3, #0xa1                             ; str 'stat failed at %@: %{errno}d'
+0x100075f64: add x4, sp, #0x100                          
+0x100075f68: mov x1, x23                                 
+0x100075f6c: mov w2, #0x10                               
+0x100075f70: mov w5, #0x12                               
+0x100075f74: bl #0x100093a1c                               ; __os_log_impl
+0x100075f78: stp x19, x25, [sp]                          
+0x100075f7c: adrp x0, #0x1000e5000                       
+0x100075f80: add x0, x0, #0xb60                            ; &___CFConstantStringClassReference
+0x100075f84: adrp x1, #0x1000ba000                       
+0x100075f88: add x1, x1, #0xedf                            ; str 'stat failed at %@: %{errno}d'
+0x100075f8c: bl #0x10009396c                               ; __MBLog
+0x100075f90: bl #0x10009429c                               ; _objc_release_x23
+0x100075f94: cbz x24, #0x100076268                       
+0x100075f98: bl #0x10009343c                               ; _MBGetDefaultLog
+0x100075f9c: bl #0x10009412c                               ; _objc_claimAutoreleasedReturnValue
+0x100075fa0: mov x23, x0                                 
+0x100075fa4: mov w1, #0x10                               
+0x100075fa8: bl #0x10009454c                               ; _os_log_type_enabled
+0x100075fac: cbz w0, #0x100076008                        
+0x100075fb0: adrp x8, #0x1000a7000                       
+0x100075fb4: ldr d0, [x8, #0x340]                        
+0x100075fb8: str s0, [sp, #0x100]                        
+0x100075fbc: stur x19, [x27, #4]                         
+0x100075fc0: mov w8, #0x840                              
+0x100075fc4: strh w8, [sp, #0x10c]                       
+0x100075fc8: stur x24, [x27, #0xe]                       
+0x100075fcc: adrp x0, #0x100000000                       
+0x100075fd0: add x0, x0, #0                              
+0x100075fd4: adrp x3, #0x1000cc000                       
+0x100075fd8: add x3, x3, #0x333                            ; str 'Failed to compact SQLite database at %@: %@'
+0x100075fdc: add x4, sp, #0x100                          
+0x100075fe0: mov x1, x23                                 
+0x100075fe4: mov w2, #0x10                               
+0x100075fe8: mov w5, #0x16                               
+0x100075fec: bl #0x100093a1c                               ; __os_log_impl
+0x100075ff0: stp x19, x24, [sp]                          
+0x100075ff4: adrp x0, #0x1000e5000                       
+0x100075ff8: add x0, x0, #0xb60                            ; &___CFConstantStringClassReference
+0x100075ffc: adrp x1, #0x1000bc000                       
+0x100076000: add x1, x1, #0x78c                            ; str 'Failed to compact SQLite database at %@: %@'
+0x100076004: bl #0x10009396c                               ; __MBLog
+0x100076008: bl #0x10009429c                               ; _objc_release_x23
+0x10007600c: mov x0, x24                                 
+0x100076010: bl #0x10009432c                               ; _objc_retainAutorelease
+0x100076014: mov w23, #0                                 
+0x100076018: str x24, [x22]                              
+0x10007601c: mov x22, x24                                
+0x100076020: ldur x0, [x29, #-0x88]                      
+0x100076024: cbz x0, #0x1000760a8                        
+0x100076028: bl #0x10009472c                               ; _sqlite3_close
+0x10007602c: cbz w0, #0x1000760a8                        
+0x100076030: mov x25, x0                                 
+0x100076034: bl #0x10009343c                               ; _MBGetDefaultLog
+0x100076038: bl #0x10009412c                               ; _objc_claimAutoreleasedReturnValue
+0x10007603c: mov x24, x0                                 
+0x100076040: mov w1, #0x10                               
+0x100076044: bl #0x10009454c                               ; _os_log_type_enabled
+0x100076048: cbz w0, #0x1000760a4                        
+0x10007604c: adrp x8, #0x1000a7000                       
+0x100076050: ldr d0, [x8, #0x340]                        
+0x100076054: str s0, [sp, #0x100]                        
+0x100076058: stur x19, [x27, #4]                         
+0x10007605c: mov w8, #0x400                              
+0x100076060: strh w8, [sp, #0x10c]                       
+0x100076064: stur w25, [x27, #0xe]                       
+0x100076068: adrp x0, #0x100000000                       
+0x10007606c: add x0, x0, #0                              
+0x100076070: adrp x3, #0x1000cc000                       
+0x100076074: add x3, x3, #0x35f                            ; str 'Failed to close SQLite database at %@: %d'
+0x100076078: add x4, sp, #0x100                          
+0x10007607c: mov x1, x24                                 
+0x100076080: mov w2, #0x10                               
+0x100076084: mov w5, #0x12                               
+0x100076088: bl #0x100093a1c                               ; __os_log_impl
+0x10007608c: stp x19, x25, [sp]                          
+0x100076090: adrp x0, #0x1000e5000                       
+0x100076094: add x0, x0, #0xb60                            ; &___CFConstantStringClassReference
+0x100076098: adrp x1, #0x1000bc000                       
+0x10007609c: add x1, x1, #0x7b8                            ; str 'Failed to close SQLite database at %@: %d'
+0x1000760a0: bl #0x10009396c                               ; __MBLog
+0x1000760a4: bl #0x1000942ac                               ; _objc_release_x24
+0x1000760a8: ldr x0, [x28, #0x30]                          ; sel '�7\x10'
+0x1000760ac: str x22, [sp, #0x58]                        
+0x1000760b0: add x3, sp, #0x58                           
+0x1000760b4: mov x2, x20                                 
+0x1000760b8: bl #0x10009dea0                               ; objc:removeJournalsForSQLiteFileAtPath:error:
+0x1000760bc: mov x25, x0                                 
+0x1000760c0: ldr x8, [sp, #0x58]                         
+0x1000760c4: bl #0x10009445c                               ; _objc_retain_x8
+0x1000760c8: mov x24, x0                                 
+0x1000760cc: bl #0x10009428c                               ; _objc_release_x22
+0x1000760d0: tbnz w25, #0, #0x100076150                  
+0x1000760d4: bl #0x10009343c                               ; _MBGetDefaultLog
+0x1000760d8: bl #0x10009412c                               ; _objc_claimAutoreleasedReturnValue
+0x1000760dc: mov x22, x0                                 
+0x1000760e0: mov w1, #0x10                               
+0x1000760e4: bl #0x10009454c                               ; _os_log_type_enabled
+0x1000760e8: cbz w0, #0x100076144                        
+0x1000760ec: adrp x8, #0x1000a7000                       
+0x1000760f0: ldr d0, [x8, #0x340]                        
+0x1000760f4: str s0, [sp, #0x100]                        
+0x1000760f8: stur x20, [x27, #4]                         
+0x1000760fc: mov w8, #0x840                              
+0x100076100: strh w8, [sp, #0x10c]                       
+0x100076104: stur x24, [x27, #0xe]                       
+0x100076108: adrp x0, #0x100000000                       
+0x10007610c: add x0, x0, #0                              
+0x100076110: adrp x3, #0x1000cc000                       
+0x100076114: add x3, x3, #0x389                            ; str 'Failed to remove SQLite files for %@: %@'
+0x100076118: add x4, sp, #0x100                          
+0x10007611c: mov x1, x22                                 
+0x100076120: mov w2, #0x10                               
+0x100076124: mov w5, #0x16                               
+0x100076128: bl #0x100093a1c                               ; __os_log_impl
+0x10007612c: stp x20, x24, [sp]                          
+0x100076130: adrp x0, #0x1000e5000                       
+0x100076134: add x0, x0, #0xb60                            ; &___CFConstantStringClassReference
+0x100076138: adrp x1, #0x1000bc000                       
+0x10007613c: add x1, x1, #0x7e2                            ; str 'Failed to remove SQLite files for %@: %@'
+0x100076140: bl #0x10009396c                               ; __MBLog
+0x100076144: bl #0x10009428c                               ; _objc_release_x22
+0x100076148: bl #0x1000942ac                               ; _objc_release_x24
+0x10007614c: mov x24, #0                                 
+0x100076150: tbnz w23, #0, #0x100076300                  
+0x100076154: ldr x0, [x28, #0x30]                          ; sel '�7\x10'
+0x100076158: str x24, [sp, #0x50]                        
+0x10007615c: add x3, sp, #0x50                           
+0x100076160: mov x2, x20                                 
+0x100076164: bl #0x10009e000                             
+0x100076168: mov x25, x0                                 
+0x10007616c: ldr x8, [sp, #0x50]                         
+0x100076170: bl #0x10009445c                               ; _objc_retain_x8
+0x100076174: mov x22, x0                                 
+0x100076178: bl #0x1000942ac                               ; _objc_release_x24
+0x10007617c: tbz w25, #0, #0x10007626c                   
+0x100076180: mov x24, x22                                
+0x100076184: b #0x100076300                              
+0x100076188: ldr x26, [sp, #0x180]                       
+0x10007618c: bl #0x10009343c                               ; _MBGetDefaultLog
+0x100076190: bl #0x10009412c                               ; _objc_claimAutoreleasedReturnValue
+0x100076194: mov x25, x0                                 
+0x100076198: mov w1, #1                                  
+0x10007619c: bl #0x10009454c                               ; _os_log_type_enabled
+0x1000761a0: cbz w0, #0x10007620c                        
+0x1000761a4: adrp x8, #0x1000a7000                       
+0x1000761a8: ldr d0, [x8, #0x348]                        
+0x1000761ac: str s0, [sp, #0x100]                        
+0x1000761b0: stur x19, [x27, #4]                         
+0x1000761b4: mov w8, #0x840                              
+0x1000761b8: strh w8, [sp, #0x10c]                       
+0x1000761bc: stur x20, [x27, #0xe]                       
+0x1000761c0: mov w8, #0x800                              
+0x1000761c4: strh w8, [sp, #0x116]                       
+0x1000761c8: str x26, [sp, #0x118]                       
+0x1000761cc: adrp x0, #0x100000000                       
+0x1000761d0: add x0, x0, #0                              
+0x1000761d4: adrp x3, #0x1000cc000                       
+0x1000761d8: add x3, x3, #0x1d9                            ; str 'Compacting SQLite database at %@ to %@ (%lld bytes)'
+0x1000761dc: add x4, sp, #0x100                          
+0x1000761e0: mov x1, x25                                 
+0x1000761e4: mov w2, #1                                  
+0x1000761e8: mov w5, #0x20                               
+0x1000761ec: bl #0x100093a1c                               ; __os_log_impl
+0x1000761f0: stp x20, x26, [sp, #8]                      
+0x1000761f4: str x19, [sp]                               
+0x1000761f8: adrp x0, #0x1000e5000                       
+0x1000761fc: add x0, x0, #0xc60                            ; &___CFConstantStringClassReference
+0x100076200: adrp x1, #0x1000bc000                       
+0x100076204: add x1, x1, #0x598                            ; str 'Compacting SQLite database at %@ to %@ (%lld bytes)'
+0x100076208: bl #0x10009396c                               ; __MBLog
+0x10007620c: bl #0x1000942bc                               ; _objc_release_x25
+0x100076210: sub x1, x29, #0x88                          
+0x100076214: mov x0, x24                                 
+0x100076218: mov w2, #1                                  
+0x10007621c: mov x3, #0                                  
+0x100076220: bl #0x1000947bc                               ; _sqlite3_open_v2
+0x100076224: cbz w0, #0x10007633c                        
+0x100076228: mov x25, x0                                 
+0x10007622c: adrp x8, #0x1000f0000                       
+0x100076230: ldr x23, [x8, #0x158]                         ; &_OBJC_CLASS_$_MBError
+0x100076234: ldur x0, [x29, #-0x88]                      
+0x100076238: cbz x0, #0x100076240                        
+0x10007623c: bl #0x10009475c                               ; _sqlite3_errmsg
+0x100076240: stp x0, x25, [sp]                           
+0x100076244: adrp x4, #0x1000ed000                       
+0x100076248: add x4, x4, #0x240                            ; &___CFConstantStringClassReference
+0x10007624c: mov x0, x23                                 
+0x100076250: mov w2, #0x10                               
+0x100076254: mov x3, x19                                 
+0x100076258: bl #0x100099720                               ; objc:errorWithCode:path:format:
+0x10007625c: bl #0x10009412c                               ; _objc_claimAutoreleasedReturnValue
+0x100076260: mov x24, x0                                 
+0x100076264: cbnz x24, #0x100075f98                      
+0x100076268: bl #0x100092578                             
+0x10007626c: adrp x8, #0x1000f0000                       
+0x100076270: ldr x0, [x8, #0x158]                          ; &_OBJC_CLASS_$_MBError
+0x100076274: mov x2, x22                                 
+0x100076278: mov w3, #4                                  
+0x10007627c: bl #0x10009b540                               ; objc:isError:withCode:
+0x100076280: tbnz w0, #0, #0x1000762f8                   
+0x100076284: bl #0x10009343c                               ; _MBGetDefaultLog
+0x100076288: bl #0x10009412c                               ; _objc_claimAutoreleasedReturnValue
+0x10007628c: mov x24, x0                                 
+0x100076290: mov w1, #0x10                               
+0x100076294: bl #0x10009454c                               ; _os_log_type_enabled
+0x100076298: cbz w0, #0x1000762f4                        
+0x10007629c: adrp x8, #0x1000a7000                       
+0x1000762a0: ldr d0, [x8, #0x340]                        
+0x1000762a4: str s0, [sp, #0x100]                        
+0x1000762a8: stur x20, [x27, #4]                         
+0x1000762ac: mov w8, #0x840                              
+0x1000762b0: strh w8, [sp, #0x10c]                       
+0x1000762b4: stur x22, [x27, #0xe]                       
+0x1000762b8: adrp x0, #0x100000000                       
+0x1000762bc: add x0, x0, #0                              
+0x1000762c0: adrp x3, #0x1000cc000                       
+0x1000762c4: add x3, x3, #0x3b2                            ; str 'Failed to remove SQLite database at %@: %@'
+0x1000762c8: add x4, sp, #0x100                          
+0x1000762cc: mov x1, x24                                 
+0x1000762d0: mov w2, #0x10                               
+0x1000762d4: mov w5, #0x16                               
+0x1000762d8: bl #0x100093a1c                               ; __os_log_impl
+0x1000762dc: stp x20, x22, [sp]                          
+0x1000762e0: adrp x0, #0x1000e5000                       
+0x1000762e4: add x0, x0, #0xb60                            ; &___CFConstantStringClassReference
+0x1000762e8: adrp x1, #0x1000bc000                       
+0x1000762ec: add x1, x1, #0x80b                            ; str 'Failed to remove SQLite database at %@: %@'
+0x1000762f0: bl #0x10009396c                               ; __MBLog
+0x1000762f4: bl #0x1000942ac                               ; _objc_release_x24
+0x1000762f8: bl #0x10009428c                               ; _objc_release_x22
+0x1000762fc: mov x24, #0                                 
+0x100076300: bl #0x10009427c                               ; _objc_release_x21
+0x100076304: bl #0x1000942ac                               ; _objc_release_x24
+0x100076308: bl #0x10009426c                               ; _objc_release_x20
+0x10007630c: bl #0x10009424c                               ; _objc_release_x19
+0x100076310: mov x0, x23                                 
+0x100076314: add sp, sp, #0x1d0                          
+0x100076318: ldp x29, x30, [sp, #0x70]                   
+0x10007631c: ldp x20, x19, [sp, #0x60]                   
+0x100076320: ldp x22, x21, [sp, #0x50]                   
+0x100076324: ldp x24, x23, [sp, #0x40]                   
+0x100076328: ldp x26, x25, [sp, #0x30]                   
+0x10007632c: ldp x28, x27, [sp, #0x20]                   
+0x100076330: ldp d9, d8, [sp, #0x10]                     
+0x100076334: ldp d11, d10, [sp], #0x80                   
+0x100076338: retab                                       
+0x10007633c: add x25, sp, #0x100                         
+0x100076340: str x21, [sp, #0x48]                        
+0x100076344: mov x0, x21                                 
+0x100076348: bl #0x100099080                               ; objc:elapsedDuration
+0x10007634c: mov v8.16b, v0.16b                          
+0x100076350: ldr x0, [x28, #0x30]                          ; sel '�7\x10'
+0x100076354: mov x2, x20                                 
+0x100076358: bl #0x10009dd20                               ; objc:removeAllSQLiteFilesAtPath:
+0x10007635c: ldur x1, [x29, #-0x88]                      
+0x100076360: mov x0, x23                                 
+0x100076364: mov x2, #0                                  
+0x100076368: bl #0x100093a2c                               ; __sqlite3_db_copy_compact
+0x10007636c: cbz w0, #0x1000764e4                        
+0x100076370: mov x27, x0                                 
+0x100076374: adrp x8, #0x1000a7000                       
+0x100076378: ldr d0, [x8, #0x348]                        
+0x10007637c: str q0, [sp, #0x30]                         
+0x100076380: fmov d10, #1.00000000                       
+0x100076384: adrp x8, #0x1000a7000                       
+0x100076388: ldr d0, [x8, #0x358]                        
+0x10007638c: str q0, [sp, #0x20]                         
+0x100076390: adrp x8, #0x1000a7000                       
+0x100076394: ldr d9, [x8, #0x450]                        
+0x100076398: mov x21, x28                                
+0x10007639c: ldur x0, [x29, #-0x88]                      
+0x1000763a0: bl #0x10009478c                               ; _sqlite3_extended_errcode
+0x1000763a4: mov x28, x0                                 
+0x1000763a8: bl #0x10009343c                               ; _MBGetDefaultLog
+0x1000763ac: bl #0x10009412c                               ; _objc_claimAutoreleasedReturnValue
+0x1000763b0: mov x26, x0                                 
+0x1000763b4: mov w1, #0x10                               
+0x1000763b8: bl #0x10009454c                               ; _os_log_type_enabled
+0x1000763bc: cbz w0, #0x100076428                        
+0x1000763c0: ldr q0, [sp, #0x30]                         
+0x1000763c4: str s0, [sp, #0x100]                        
+0x1000763c8: add x8, sp, #0x100                          
+0x1000763cc: stur x19, [x8, #4]                          
+0x1000763d0: mov w9, #0x400                              
+0x1000763d4: strh w9, [sp, #0x10c]                       
+0x1000763d8: add x25, sp, #0x100                         
+0x1000763dc: stur w27, [x8, #0xe]                        
+0x1000763e0: strh w9, [sp, #0x112]                       
+0x1000763e4: str w28, [sp, #0x114]                       
+0x1000763e8: add x4, sp, #0x100                          
+0x1000763ec: adrp x0, #0x100000000                       
+0x1000763f0: add x0, x0, #0                              
+0x1000763f4: mov x1, x26                                 
+0x1000763f8: mov w2, #0x10                               
+0x1000763fc: adrp x3, #0x1000cc000                       
+0x100076400: add x3, x3, #0x239                            ; str '_sqlite3_db_copy_compact failed at %@: %d/0x%x'
+0x100076404: mov w5, #0x18                               
+0x100076408: bl #0x100093a1c                               ; __os_log_impl
+0x10007640c: stp x27, x28, [sp, #8]                      
+0x100076410: str x19, [sp]                               
+0x100076414: adrp x0, #0x1000e5000                       
+0x100076418: add x0, x0, #0xb60                            ; &___CFConstantStringClassReference
+0x10007641c: adrp x1, #0x1000bc000                       
+0x100076420: add x1, x1, #0x61b                            ; str '_sqlite3_db_copy_compact failed at %@: %d/0x%x'
+0x100076424: bl #0x10009396c                               ; __MBLog
+0x100076428: bl #0x1000942cc                               ; _objc_release_x26
+0x10007642c: cmp w27, #5                                 
+0x100076430: b.ne #0x1000765c8                           
+0x100076434: ldr x0, [sp, #0x48]                         
+0x100076438: bl #0x100099080                               ; objc:elapsedDuration
+0x10007643c: fsub d0, d0, d8                             
+0x100076440: fcmp d0, d10                                
+0x100076444: b.pl #0x100076630                           
+0x100076448: bl #0x10009343c                               ; _MBGetDefaultLog
+0x10007644c: bl #0x10009412c                               ; _objc_claimAutoreleasedReturnValue
+0x100076450: mov x26, x0                                 
+0x100076454: mov w1, #1                                  
+0x100076458: bl #0x10009454c                               ; _os_log_type_enabled
+0x10007645c: mov x28, x21                                
+0x100076460: cbz w0, #0x1000764ac                        
+0x100076464: ldr q0, [sp, #0x20]                         
+0x100076468: str s0, [sp, #0x100]                        
+0x10007646c: stur x19, [x25, #4]                         
+0x100076470: add x4, sp, #0x100                          
+0x100076474: adrp x0, #0x100000000                       
+0x100076478: add x0, x0, #0                              
+0x10007647c: mov x1, x26                                 
+0x100076480: mov w2, #1                                  
+0x100076484: adrp x3, #0x1000cc000                       
+0x100076488: add x3, x3, #0x268                            ; str 'Waiting for busy SQLite database at %@'
+0x10007648c: mov w5, #0xc                                
+0x100076490: bl #0x100093a1c                               ; __os_log_impl
+0x100076494: str x19, [sp]                               
+0x100076498: adrp x0, #0x1000e5000                       
+0x10007649c: add x0, x0, #0xc60                            ; &___CFConstantStringClassReference
+0x1000764a0: adrp x1, #0x1000bc000                       
+0x1000764a4: add x1, x1, #0x64a                            ; str 'Waiting for busy SQLite database at %@'
+0x1000764a8: bl #0x10009396c                               ; __MBLog
+0x1000764ac: bl #0x1000942cc                               ; _objc_release_x26
+0x1000764b0: adrp x8, #0x1000f0000                       
+0x1000764b4: ldr x0, [x8, #0x300]                          ; &_OBJC_CLASS_$_NSThread
+0x1000764b8: mov v0.16b, v9.16b                          
+0x1000764bc: bl #0x10009fd20                               ; objc:sleepForTimeInterval:
+0x1000764c0: ldr x0, [x28, #0x30]                          ; sel '�7\x10'
+0x1000764c4: mov x2, x20                                 
+0x1000764c8: bl #0x10009dd20                               ; objc:removeAllSQLiteFilesAtPath:
+0x1000764cc: ldur x1, [x29, #-0x88]                      
+0x1000764d0: mov x0, x23                                 
+0x1000764d4: mov x2, #0                                  
+0x1000764d8: bl #0x100093a2c                               ; __sqlite3_db_copy_compact
+0x1000764dc: mov x27, x0                                 
+0x1000764e0: cbnz w0, #0x100076398                       
+0x1000764e4: bl #0x10009343c                               ; _MBGetDefaultLog
+0x1000764e8: bl #0x10009412c                               ; _objc_claimAutoreleasedReturnValue
+0x1000764ec: mov x25, x0                                 
+0x1000764f0: mov w1, #2                                  
+0x1000764f4: bl #0x10009454c                               ; _os_log_type_enabled
+0x1000764f8: add x27, sp, #0x100                         
+0x1000764fc: cbz w0, #0x100076558                        
+0x100076500: adrp x8, #0x1000a7000                       
+0x100076504: ldr d0, [x8, #0x340]                        
+0x100076508: str s0, [sp, #0x100]                        
+0x10007650c: stur x19, [x27, #4]                         
+0x100076510: mov w8, #0x840                              
+0x100076514: strh w8, [sp, #0x10c]                       
+0x100076518: stur x20, [x27, #0xe]                       
+0x10007651c: adrp x0, #0x100000000                       
+0x100076520: add x0, x0, #0                              
+0x100076524: adrp x3, #0x1000cc000                       
+0x100076528: add x3, x3, #0x20d                            ; str 'Created compacted SQLite file from %@ to %@'
+0x10007652c: add x4, sp, #0x100                          
+0x100076530: mov x1, x25                                 
+0x100076534: mov w2, #2                                  
+0x100076538: mov w5, #0x16                               
+0x10007653c: bl #0x100093a1c                               ; __os_log_impl
+0x100076540: stp x19, x20, [sp]                          
+0x100076544: adrp x0, #0x1000e5000                       
+0x100076548: add x0, x0, #0xb40                            ; &___CFConstantStringClassReference
+0x10007654c: adrp x1, #0x1000bc000                       
+0x100076550: add x1, x1, #0x5ef                            ; str 'Created compacted SQLite file from %@ to %@'
+0x100076554: bl #0x10009396c                               ; __MBLog
+0x100076558: bl #0x1000942bc                               ; _objc_release_x25
+0x10007655c: movi v0.2d, #0000000000000000               
+0x100076560: stp q0, q0, [sp, #0xe0]                     
+0x100076564: stp q0, q0, [sp, #0xc0]                     
+0x100076568: stp q0, q0, [sp, #0xa0]                     
+0x10007656c: stp q0, q0, [sp, #0x80]                     
+0x100076570: str q0, [sp, #0x70]                         
+0x100076574: add x1, sp, #0x70                           
+0x100076578: mov x0, x23                                 
+0x10007657c: bl #0x100093fcc                               ; _lstat
+0x100076580: ldr x21, [sp, #0x48]                        
+0x100076584: cbnz w0, #0x1000765a0                       
+0x100076588: ldrsh w8, [sp, #0x74]                       
+0x10007658c: cmn w8, #7, lsl #12                         
+0x100076590: b.ge #0x100076668                           
+0x100076594: ldrh w8, [sp, #0x76]                        
+0x100076598: cmp w8, #2                                  
+0x10007659c: b.hs #0x100076668                           
+0x1000765a0: ldr w1, [sp, #0x130]                        
+0x1000765a4: ldr w2, [sp, #0x134]                        
+0x1000765a8: mov x0, x23                                 
+0x1000765ac: bl #0x100093f1c                               ; _lchown
+0x1000765b0: cbz w0, #0x1000765e8                        
+0x1000765b4: adrp x8, #0x1000f0000                       
+0x1000765b8: ldr x0, [x8, #0x158]                          ; &_OBJC_CLASS_$_MBError
+0x1000765bc: adrp x3, #0x1000ed000                       
+0x1000765c0: add x3, x3, #0x2e0                            ; &___CFConstantStringClassReference
+0x1000765c4: b #0x100076608                              
+0x1000765c8: adrp x8, #0x1000f0000                       
+0x1000765cc: cmp w27, #0xe                               
+0x1000765d0: b.ne #0x100076618                           
+0x1000765d4: ldr x0, [x8, #0x158]                          ; &_OBJC_CLASS_$_MBError
+0x1000765d8: adrp x4, #0x1000ed000                       
+0x1000765dc: add x4, x4, #0x280                            ; &___CFConstantStringClassReference
+0x1000765e0: mov w2, #0x64                               
+0x1000765e4: b #0x100076644                              
+0x1000765e8: ldrh w1, [sp, #0x124]                       
+0x1000765ec: mov x0, x23                                 
+0x1000765f0: bl #0x100093f0c                               ; _lchmod
+0x1000765f4: cbz w0, #0x100076688                        
+0x1000765f8: adrp x8, #0x1000f0000                       
+0x1000765fc: ldr x0, [x8, #0x158]                          ; &_OBJC_CLASS_$_MBError
+0x100076600: adrp x3, #0x1000ed000                       
+0x100076604: add x3, x3, #0x300                            ; &___CFConstantStringClassReference
+0x100076608: mov x2, x20                                 
+0x10007660c: bl #0x10009d3c0                               ; objc:posixErrorWithPath:format:
+0x100076610: bl #0x10009412c                               ; _objc_claimAutoreleasedReturnValue
+0x100076614: b #0x100076260                              
+0x100076618: ldr x0, [x8, #0x158]                          ; &_OBJC_CLASS_$_MBError
+0x10007661c: str x27, [sp]                               
+0x100076620: adrp x4, #0x1000ed000                       
+0x100076624: add x4, x4, #0x2a0                            ; &___CFConstantStringClassReference
+0x100076628: mov w2, #0x10                               
+0x10007662c: b #0x100076644                              
+0x100076630: adrp x8, #0x1000f0000                       
+0x100076634: ldr x0, [x8, #0x158]                          ; &_OBJC_CLASS_$_MBError
+0x100076638: adrp x4, #0x1000ed000                       
+0x10007663c: add x4, x4, #0x260                            ; &___CFConstantStringClassReference
+0x100076640: mov w2, #0xd                                
+0x100076644: mov x3, x19                                 
+0x100076648: bl #0x100099720                               ; objc:errorWithCode:path:format:
+0x10007664c: bl #0x10009412c                               ; _objc_claimAutoreleasedReturnValue
+0x100076650: mov x24, x0                                 
+0x100076654: add x27, sp, #0x100                         
+0x100076658: mov x28, x21                                
+0x10007665c: ldr x21, [sp, #0x48]                        
+0x100076660: cbz x24, #0x100076268                       
+0x100076664: b #0x100075f98                              
+0x100076668: adrp x8, #0x1000f0000                       
+0x10007666c: ldr x0, [x8, #0x158]                          ; &_OBJC_CLASS_$_MBError
+0x100076670: adrp x3, #0x1000ed000                       
+0x100076674: add x3, x3, #0x2c0                            ; &___CFConstantStringClassReference
+0x100076678: mov w2, #1                                  
+0x10007667c: bl #0x100099700                               ; objc:errorWithCode:format:
+0x100076680: bl #0x10009412c                               ; _objc_claimAutoreleasedReturnValue
+0x100076684: b #0x100076260                              
+0x100076688: adrp x26, #0x1000f0000                      
+0x10007668c: ldr x0, [x26, #0x28]                          ; sel '�2\x10'
+0x100076690: str xzr, [sp, #0x68]                        
+0x100076694: add x3, sp, #0x68                           
+0x100076698: mov x2, x24                                 
+0x10007669c: bl #0x10009a220                               ; objc:getWithPathFSR:error:
+0x1000766a0: mov x25, x0                                 
+0x1000766a4: ldr x8, [sp, #0x68]                         
+0x1000766a8: bl #0x10009445c                               ; _objc_retain_x8
+0x1000766ac: mov x24, x0                                 
+0x1000766b0: add w8, w25, #1                             
+0x1000766b4: and w8, w8, #0xff                           
+0x1000766b8: cmp w8, #1                                  
+0x1000766bc: b.hi #0x100076730                           
+0x1000766c0: bl #0x10009343c                               ; _MBGetDefaultLog
+0x1000766c4: bl #0x10009412c                               ; _objc_claimAutoreleasedReturnValue
+0x1000766c8: mov x23, x0                                 
+0x1000766cc: mov w1, #0x10                               
+0x1000766d0: bl #0x10009454c                               ; _os_log_type_enabled
+0x1000766d4: cbz w0, #0x100075f90                        
+0x1000766d8: adrp x8, #0x1000a7000                       
+0x1000766dc: ldr d0, [x8, #0x340]                        
+0x1000766e0: str s0, [sp, #0x100]                        
+0x1000766e4: stur x19, [x27, #4]                         
+0x1000766e8: mov w8, #0x840                              
+0x1000766ec: strh w8, [sp, #0x10c]                       
+0x1000766f0: stur x24, [x27, #0xe]                       
+0x1000766f4: adrp x0, #0x100000000                       
+0x1000766f8: add x0, x0, #0                              
+0x1000766fc: adrp x3, #0x1000cc000                       
+0x100076700: add x3, x3, #0x28f                            ; str 'Failed to fetch the protection class for %@: %@'
+0x100076704: add x4, sp, #0x100                          
+0x100076708: mov x1, x23                                 
+0x10007670c: mov w2, #0x10                               
+0x100076710: mov w5, #0x16                               
+0x100076714: bl #0x100093a1c                               ; __os_log_impl
+0x100076718: stp x19, x24, [sp]                          
+0x10007671c: adrp x0, #0x1000e5000                       
+0x100076720: add x0, x0, #0xb60                            ; &___CFConstantStringClassReference
+0x100076724: adrp x1, #0x1000bc000                       
+0x100076728: add x1, x1, #0x6e8                            ; str 'Failed to fetch the protection class for %@: %@'
+0x10007672c: b #0x100075f8c                              
+0x100076730: ldr x0, [x26, #0x28]                          ; sel '�2\x10'
+0x100076734: str x24, [sp, #0x60]                        
+0x100076738: add x4, sp, #0x60                           
+0x10007673c: mov x2, x23                                 
+0x100076740: mov x3, x25                                 
+0x100076744: bl #0x10009f7c0                               ; objc:setWithPathFSR:value:error:
+0x100076748: mov x23, x0                                 
+0x10007674c: ldr x8, [sp, #0x60]                         
+0x100076750: bl #0x10009445c                               ; _objc_retain_x8
+0x100076754: mov x22, x0                                 
+0x100076758: bl #0x1000942ac                               ; _objc_release_x24
+0x10007675c: tbnz w23, #0, #0x1000767e0                  
+0x100076760: bl #0x10009343c                               ; _MBGetDefaultLog
+0x100076764: bl #0x10009412c                               ; _objc_claimAutoreleasedReturnValue
+0x100076768: mov x23, x0                                 
+0x10007676c: mov w1, #0x10                               
+0x100076770: bl #0x10009454c                               ; _os_log_type_enabled
+0x100076774: cbz w0, #0x1000767dc                        
+0x100076778: adrp x8, #0x1000a7000                       
+0x10007677c: ldr d0, [x8, #0x3f8]                        
+0x100076780: str s0, [sp, #0x100]                        
+0x100076784: str w25, [sp, #0x104]                       
+0x100076788: mov w8, #0x840                              
+0x10007678c: strh w8, [sp, #0x108]                       
+0x100076790: stur x20, [x27, #0xa]                       
+0x100076794: strh w8, [sp, #0x112]                       
+0x100076798: stur x22, [x27, #0x14]                      
+0x10007679c: adrp x0, #0x100000000                       
+0x1000767a0: add x0, x0, #0                              
+0x1000767a4: adrp x3, #0x1000cc000                       
+0x1000767a8: add x3, x3, #0x2bf                            ; str 'Failed to set the protection class (%d) for %@: %@'
+0x1000767ac: add x4, sp, #0x100                          
+0x1000767b0: mov x1, x23                                 
+0x1000767b4: mov w2, #0x10                               
+0x1000767b8: mov w5, #0x1c                               
+0x1000767bc: bl #0x100093a1c                               ; __os_log_impl
+0x1000767c0: stp x20, x22, [sp, #8]                      
+0x1000767c4: str x25, [sp]                               
+0x1000767c8: adrp x0, #0x1000e5000                       
+0x1000767cc: add x0, x0, #0xb60                            ; &___CFConstantStringClassReference
+0x1000767d0: adrp x1, #0x1000bc000                       
+0x1000767d4: add x1, x1, #0x718                            ; str 'Failed to set the protection class (%d) for %@: %@'
+0x1000767d8: bl #0x10009396c                               ; __MBLog
+0x1000767dc: bl #0x10009429c                               ; _objc_release_x23
+0x1000767e0: ldr x24, [sp, #0xd0]                        
+0x1000767e4: bl #0x10009343c                               ; _MBGetDefaultLog
+0x1000767e8: bl #0x10009412c                               ; _objc_claimAutoreleasedReturnValue
+0x1000767ec: mov x23, x0                                 
+0x1000767f0: mov w1, #1                                  
+0x1000767f4: bl #0x10009454c                               ; _os_log_type_enabled
+0x1000767f8: cbz w0, #0x100076874                        
+0x1000767fc: mov x0, x21                                 
+0x100076800: bl #0x100099080                               ; objc:elapsedDuration
+0x100076804: adrp x8, #0x1000a7000                       
+0x100076808: ldr d1, [x8, #0x348]                        
+0x10007680c: str s1, [sp, #0x100]                        
+0x100076810: stur x19, [x27, #4]                         
+0x100076814: mov w8, #0x800                              
+0x100076818: strh w8, [sp, #0x10c]                       
+0x10007681c: stur d0, [x27, #0xe]                        
+0x100076820: strh w8, [sp, #0x116]                       
+0x100076824: str x24, [sp, #0x118]                       
+0x100076828: adrp x0, #0x100000000                       
+0x10007682c: add x0, x0, #0                              
+0x100076830: adrp x3, #0x1000cc000                       
+0x100076834: add x3, x3, #0x2f2                            ; str 'Finished compacting SQLite database at %@ in %0.3fs (%lld by'
+0x100076838: add x4, sp, #0x100                          
+0x10007683c: mov x1, x23                                 
+0x100076840: mov w2, #1                                  
+0x100076844: mov w5, #0x20                               
+0x100076848: bl #0x100093a1c                               ; __os_log_impl
+0x10007684c: mov x0, x21                                 
+0x100076850: bl #0x100099080                               ; objc:elapsedDuration
+0x100076854: str x24, [sp, #0x10]                        
+0x100076858: str d0, [sp, #8]                            
+0x10007685c: str x19, [sp]                               
+0x100076860: adrp x0, #0x1000e5000                       
+0x100076864: add x0, x0, #0xc60                            ; &___CFConstantStringClassReference
+0x100076868: adrp x1, #0x1000bc000                       
+0x10007686c: add x1, x1, #0x74b                            ; str 'Finished compacting SQLite database at %@ in %0.3fs (%lld by'
+0x100076870: bl #0x10009396c                               ; __MBLog
+0x100076874: bl #0x10009429c                               ; _objc_release_x23
+0x100076878: mov w23, #1                                 
+0x10007687c: b #0x100076020                              
+0x100076880: bl #0x1000925a4                             

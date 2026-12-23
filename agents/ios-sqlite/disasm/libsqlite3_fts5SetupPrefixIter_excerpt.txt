@@ -1,0 +1,40 @@
+0x19e8f94e0: stp q0, q0, [x0, #0x30]                   
+0x19e8f94e4: stp q0, q0, [x0, #0x10]                   
+0x19e8f94e8: str q0, [x0]                              
+0x19e8f94ec: mov x3, x20                               
+0x19e8f94f0: str x0, [sp, #0xc0]                       
+0x19e8f94f4: ldr x8, [x26]                             
+0x19e8f94f8: ldr w8, [x8, #0x74]                       
+0x19e8f94fc: cmp w8, #1                                
+0x19e8f9500: b.ne #0x19e8f9528                         
+0x19e8f9504: adrp x16, #0x19e903000                    
+0x19e8f9508: add x16, x16, #0x360                        ; func 0x19e903360
+0x19e8f950c: paciza x16                                
+0x19e8f9510: mov x8, x16                               
+0x19e8f9514: adrp x16, #0x19e902000                    
+0x19e8f9518: add x16, x16, #0xfd4                        ; func 0x19e902fd4
+0x19e8f951c: paciza x16                                
+0x19e8f9520: ldur w22, [x29, #-0x88]                   
+0x19e8f9524: b #0x19e8f9554                            
+0x19e8f9528: mov w8, #0xf                              
+0x19e8f952c: mov w22, #0x78                            
+0x19e8f9530: stur w8, [x29, #-0x98]                    
+0x19e8f9534: stur w22, [x29, #-0x88]                   
+0x19e8f9538: adrp x16, #0x19e904000                    
+0x19e8f953c: add x16, x16, #0x204                        ; func 0x19e904204
+0x19e8f9540: paciza x16                                
+0x19e8f9544: mov x8, x16                               
+0x19e8f9548: adrp x16, #0x19e903000                    
+0x19e8f954c: add x16, x16, #0x45c                        ; func 0x19e90345c
+0x19e8f9550: paciza x16                                
+0x19e8f9554: str w3, [sp, #0xb0]                       
+0x19e8f9558: stp x16, x8, [x29, #-0xb0]                
+0x19e8f955c: ldr w8, [x28]                             
+0x19e8f9560: cbz w8, #0x19e8f9640                      
+0x19e8f9564: mov x20, #0                               
+0x19e8f9568: stur x20, [x29, #-0x90]                   
+0x19e8f956c: mov x0, x26                               
+0x19e8f9570: bl #0x19e8f67c4                             ; func 0x19e8f67c4
+0x19e8f9574: mov x22, x0                               
+0x19e8f9578: ldr w8, [x26, #0x3c]                      
+0x19e8f957c: cbz w8, #0x19e8f9660                      

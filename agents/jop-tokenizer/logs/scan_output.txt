@@ -1,0 +1,87 @@
+total compatible signed pointers (slots): 881
+by section: {'__AUTH_CONST.__const': 359, '__AUTH.__data': 111, '__DATA_DIRTY.__data': 411}
+distinct targets: 539 (in libsqlite3 __text: 521, outside: 18)
+targets that are exported symbols: 0
+wrote /workspace/chats/1649b7e087be247c5252312a/Nobreak/agents/jop-tokenizer/data/candidates.tsv
+wrote /workspace/chats/1649b7e087be247c5252312a/Nobreak/agents/jop-tokenizer/data/unique_targets.tsv
+
+Targets outside libsqlite3 __text (unresolved):
+  slot=0x1ef3aaad8 R=0x1ef3aaad0 target=0x23fd895c4 section=__AUTH.__data
+  slot=0x1ef3aaaf0 R=0x1ef3aaae8 target=0x18953cf94 section=__AUTH.__data
+  slot=0x1ef3aab08 R=0x1ef3aab00 target=0x23fd8983c section=__AUTH.__data
+  slot=0x1ef3aab20 R=0x1ef3aab18 target=0x23fd843d4 section=__AUTH.__data
+  slot=0x1ef3aab38 R=0x1ef3aab30 target=0x23fd8b354 section=__AUTH.__data
+  slot=0x1ef3aab50 R=0x1ef3aab48 target=0x23fd88bd0 section=__AUTH.__data
+  slot=0x1ef3aab68 R=0x1ef3aab60 target=0x23fd88ee0 section=__AUTH.__data
+  slot=0x1ef3aab80 R=0x1ef3aab78 target=0x23fd841d8 section=__AUTH.__data
+  slot=0x1ef3aabf8 R=0x1ef3aabf0 target=0x23fd8bbf4 section=__AUTH.__data
+  slot=0x1ef3aac28 R=0x1ef3aac20 target=0x23fd89490 section=__AUTH.__data
+  slot=0x1ef3aac58 R=0x1ef3aac50 target=0x23fd89438 section=__AUTH.__data
+  slot=0x1ef3aac70 R=0x1ef3aac68 target=0x23fd88b20 section=__AUTH.__data
+  slot=0x1ef3aac88 R=0x1ef3aac80 target=0x23fd885c4 section=__AUTH.__data
+  slot=0x1ef3aaca0 R=0x1ef3aac98 target=0x23fd89b18 section=__AUTH.__data
+  slot=0x1ef3aacb8 R=0x1ef3aacb0 target=0x23fd89d8c section=__AUTH.__data
+  slot=0x1ef3aacd0 R=0x1ef3aacc8 target=0x23fd8a344 section=__AUTH.__data
+  slot=0x1ef3aad18 R=0x1ef3aad10 target=0x23fd88a70 section=__AUTH.__data
+  slot=0x1ef3aad30 R=0x1ef3aad28 target=0x23fd8961c section=__AUTH.__data
+
+== tokenizer_module simple @ 0x1e41546b8 ==
+  +0x00: 0x0000000000000000 auth=0 bind=0 key=0 div=0x0 -> 0x180000000
+  +0x08: 0x801000001e8c3f54 auth=1 bind=0 key=0 div=0x0 -> 0x19e8c3f54
+  +0x10: 0x801000001e8c4120 auth=1 bind=0 key=0 div=0x0 -> 0x19e8c4120
+  +0x18: 0x801000001e8c41e0 auth=1 bind=0 key=0 div=0x0 -> 0x19e8c41e0
+  +0x20: 0x801000001e8c427c auth=1 bind=0 key=0 div=0x0 -> 0x19e8c427c
+  +0x28: 0x803000001e8c43b0 auth=1 bind=0 key=0 div=0x0 -> 0x19e8c43b0
+  +0x30: 0x0000000000000000 auth=0 bind=0 key=0 div=0x0 -> 0x180000000
+
+== tokenizer_module porter @ 0x1e41546f0 ==
+  +0x00: 0x0000000000000000 auth=0 bind=0 key=0 div=0x0 -> 0x180000000
+  +0x08: 0x801000001e8c45ac auth=1 bind=0 key=0 div=0x0 -> 0x19e8c45ac
+  +0x10: 0x801000001e8c4608 auth=1 bind=0 key=0 div=0x0 -> 0x19e8c4608
+  +0x18: 0x801000001e8c46c8 auth=1 bind=0 key=0 div=0x0 -> 0x19e8c46c8
+  +0x20: 0x801000001e8c4764 auth=1 bind=0 key=0 div=0x0 -> 0x19e8c4764
+  +0x28: 0x803000001e8c4898 auth=1 bind=0 key=0 div=0x0 -> 0x19e8c4898
+  +0x30: 0x0000000000000000 auth=0 bind=0 key=0 div=0x0 -> 0x180000000
+
+== tokenizer_module unicode61 @ 0x1e41545b8 ==
+  +0x00: 0x0000000000000000 auth=0 bind=0 key=0 div=0x0 -> 0x180000000
+  +0x08: 0x801000001e8be518 auth=1 bind=0 key=0 div=0x0 -> 0x19e8be518
+  +0x10: 0x801000001e8be780 auth=1 bind=0 key=0 div=0x0 -> 0x19e8be780
+  +0x18: 0x801000001e8be8bc auth=1 bind=0 key=0 div=0x0 -> 0x19e8be8bc
+  +0x20: 0x801000001e8be96c auth=1 bind=0 key=0 div=0x0 -> 0x19e8be96c
+  +0x28: 0x803000001e8beaa0 auth=1 bind=0 key=0 div=0x0 -> 0x19e8beaa0
+  +0x30: 0x0000000000000000 auth=0 bind=0 key=0 div=0x0 -> 0x180000000
+
+== fts3tokenize sqlite3_module @ 0x1e4154830 ==
+  +0x00: 0x0000000000000000 auth=0 bind=0 key=0 div=0x0 -> 0x180000000
+  +0x08: 0x801000001e8e1f64 auth=1 bind=0 key=0 div=0x0 -> 0x19e8e1f64
+  +0x10: 0x801000001e8e1f64 auth=1 bind=0 key=0 div=0x0 -> 0x19e8e1f64
+  +0x18: 0x801000001e8e236c auth=1 bind=0 key=0 div=0x0 -> 0x19e8e236c
+  +0x20: 0x801000001e8e23f4 auth=1 bind=0 key=0 div=0x0 -> 0x19e8e23f4
+  +0x28: 0x801000001e8e23f4 auth=1 bind=0 key=0 div=0x0 -> 0x19e8e23f4
+  +0x30: 0x801000001e8e24b4 auth=1 bind=0 key=0 div=0x0 -> 0x19e8e24b4
+  +0x38: 0x801000001e8e251c auth=1 bind=0 key=0 div=0x0 -> 0x19e8e251c
+  +0x40: 0x801000001e8e267c auth=1 bind=0 key=0 div=0x0 -> 0x19e8e267c
+  +0x48: 0x801000001e8e29cc auth=1 bind=0 key=0 div=0x0 -> 0x19e8e29cc
+  +0x50: 0x801000001e8e2a38 auth=1 bind=0 key=0 div=0x0 -> 0x19e8e2a38
+  +0x58: 0x801000001e8e2a48 auth=1 bind=0 key=0 div=0x0 -> 0x19e8e2a48
+  +0x60: 0x80e000001e8e2b0c auth=1 bind=0 key=0 div=0x0 -> 0x19e8e2b0c
+
+== call site xCreate: sqlite3Fts3InitTokenizer (0x19e8cc7c8) @ 0x19e8ccd28 ==
+  0x19e8ccd14: ldr      x8, [x9, #8]
+  0x19e8ccd18: mov      x0, x25
+  0x19e8ccd1c: mov      x1, x24
+  0x19e8ccd20: mov      x2, x21
+  0x19e8ccd24: mov      x25, x9
+  0x19e8ccd28: blraaz   x8   <-- blraaz x8 (xCreate)
+  0x19e8ccd2c: mov      x23, x0
+  0x19e8ccd30: adrp     x22, #0x1edec2000
+  0x19e8ccd34: cbz      w0, #0x19e8ccd4c
+  0x19e8ccd38: adrp     x1, #0x19e942000
+  0x19e8ccd3c: add      x1, x1, #0x8d9
+  0x19e8ccd40: mov      x0, x20
+  0x19e8ccd44: bl       #0x19e8c0c44
+  0x19e8ccd48: b        #0x19e8ccd54
+  0x19e8ccd4c: ldr      x8, [x21]
+  0x19e8ccd50: str      x25, [x8]
+  0x19e8ccd54: cbz      x24, #0x19e8ccc78

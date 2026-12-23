@@ -1,0 +1,91 @@
+== modules tokenizer (chained fixups) ==
+simple @ 0x1e41546b8 (offset image 0x459c46b8)
+  +0x00: 0x0000000000000000  auth=0 bind=0 next=0x0 key=0 addrDiv=0 div=0x0 target=0x0
+  +0x08: 0x801000001e8c3f54  auth=1 bind=0 next=0x2 key=0 addrDiv=0 div=0x0 target=0x1e8c3f54
+  +0x10: 0x801000001e8c4120  auth=1 bind=0 next=0x2 key=0 addrDiv=0 div=0x0 target=0x1e8c4120
+  +0x18: 0x801000001e8c41e0  auth=1 bind=0 next=0x2 key=0 addrDiv=0 div=0x0 target=0x1e8c41e0
+  +0x20: 0x801000001e8c427c  auth=1 bind=0 next=0x2 key=0 addrDiv=0 div=0x0 target=0x1e8c427c
+  +0x28: 0x803000001e8c43b0  auth=1 bind=0 next=0x6 key=0 addrDiv=0 div=0x0 target=0x1e8c43b0
+  +0x30: 0x0000000000000000  auth=0 bind=0 next=0x0 key=0 addrDiv=0 div=0x0 target=0x0
+porter @ 0x1e41546f0 (offset image 0x459c46f0)
+  +0x00: 0x0000000000000000  auth=0 bind=0 next=0x0 key=0 addrDiv=0 div=0x0 target=0x0
+  +0x08: 0x801000001e8c45ac  auth=1 bind=0 next=0x2 key=0 addrDiv=0 div=0x0 target=0x1e8c45ac
+  +0x10: 0x801000001e8c4608  auth=1 bind=0 next=0x2 key=0 addrDiv=0 div=0x0 target=0x1e8c4608
+  +0x18: 0x801000001e8c46c8  auth=1 bind=0 next=0x2 key=0 addrDiv=0 div=0x0 target=0x1e8c46c8
+  +0x20: 0x801000001e8c4764  auth=1 bind=0 next=0x2 key=0 addrDiv=0 div=0x0 target=0x1e8c4764
+  +0x28: 0x803000001e8c4898  auth=1 bind=0 next=0x6 key=0 addrDiv=0 div=0x0 target=0x1e8c4898
+  +0x30: 0x0000000000000000  auth=0 bind=0 next=0x0 key=0 addrDiv=0 div=0x0 target=0x0
+unicode61 @ 0x1e41545b8 (offset image 0x459c45b8)
+  +0x00: 0x0000000000000000  auth=0 bind=0 next=0x0 key=0 addrDiv=0 div=0x0 target=0x0
+  +0x08: 0x801000001e8be518  auth=1 bind=0 next=0x2 key=0 addrDiv=0 div=0x0 target=0x1e8be518
+  +0x10: 0x801000001e8be780  auth=1 bind=0 next=0x2 key=0 addrDiv=0 div=0x0 target=0x1e8be780
+  +0x18: 0x801000001e8be8bc  auth=1 bind=0 next=0x2 key=0 addrDiv=0 div=0x0 target=0x1e8be8bc
+  +0x20: 0x801000001e8be96c  auth=1 bind=0 next=0x2 key=0 addrDiv=0 div=0x0 target=0x1e8be96c
+  +0x28: 0x803000001e8beaa0  auth=1 bind=0 next=0x6 key=0 addrDiv=0 div=0x0 target=0x1e8beaa0
+  +0x30: 0x0000000000000000  auth=0 bind=0 next=0x0 key=0 addrDiv=0 div=0x0 target=0x0
+
+== pointeurs auth=1 bind=0 key=IA addrDiv=0 diversity=0 (candidats [R+8]) ==
+total (toutes sections): 881
+par section: {'__AUTH_CONST.__const': 359, '__AUTH.__data': 111, '__DATA_DIRTY.__data': 411}
+dont cible dans __text de libsqlite3: 863
+exemples (slot -> cible) :
+  __AUTH_CONST.__const slot=0x1e4153a40  R=slot-8=0x1e4153a38  target=0x19e803e84  next=0x2
+  __AUTH_CONST.__const slot=0x1e4153a48  R=slot-8=0x1e4153a40  target=0x19e803eb0  next=0x2
+  __AUTH_CONST.__const slot=0x1e4153a50  R=slot-8=0x1e4153a48  target=0x19e803ee0  next=0x2
+  __AUTH_CONST.__const slot=0x1e4153a58  R=slot-8=0x1e4153a50  target=0x19e803f84  next=0x2
+  __AUTH_CONST.__const slot=0x1e4153a60  R=slot-8=0x1e4153a58  target=0x19e803ff0  next=0x2
+  __AUTH_CONST.__const slot=0x1e4153a68  R=slot-8=0x1e4153a60  target=0x19e803ff8  next=0x2
+  __AUTH_CONST.__const slot=0x1e4153a70  R=slot-8=0x1e4153a68  target=0x19e804008  next=0x2
+  __AUTH_CONST.__const slot=0x1e4153a78  R=slot-8=0x1e4153a70  target=0x19e804010  next=0x2
+  __AUTH_CONST.__const slot=0x1e4153a80  R=slot-8=0x1e4153a78  target=0x19e804018  next=0x2
+  __AUTH_CONST.__const slot=0x1e4153a88  R=slot-8=0x1e4153a80  target=0x19e804024  next=0x2
+  __AUTH_CONST.__const slot=0x1e4153a90  R=slot-8=0x1e4153a88  target=0x19e804084  next=0x2
+  __AUTH_CONST.__const slot=0x1e4153a98  R=slot-8=0x1e4153a90  target=0x19e80408c  next=0x2
+modules tokenizer dans le lot :
+  slot=0x1e41545c0 R=0x1e41545b8 -> target=0x19e8be518
+  slot=0x1e41545c8 R=0x1e41545c0 -> target=0x19e8be780
+  slot=0x1e41545d0 R=0x1e41545c8 -> target=0x19e8be8bc
+  slot=0x1e41545d8 R=0x1e41545d0 -> target=0x19e8be96c
+  slot=0x1e41545e0 R=0x1e41545d8 -> target=0x19e8beaa0
+  slot=0x1e41545f8 R=0x1e41545f0 -> target=0x19e8bf58c
+  slot=0x1e4154600 R=0x1e41545f8 -> target=0x19e8bf58c
+  slot=0x1e4154608 R=0x1e4154600 -> target=0x19e8bf818
+  slot=0x1e4154610 R=0x1e4154608 -> target=0x19e8bf9b0
+  slot=0x1e4154618 R=0x1e4154610 -> target=0x19e8bf9b0
+  slot=0x1e4154620 R=0x1e4154618 -> target=0x19e8bfb08
+  slot=0x1e4154628 R=0x1e4154620 -> target=0x19e8bfb7c
+  slot=0x1e4154630 R=0x1e4154628 -> target=0x19e8c00e0
+  slot=0x1e4154638 R=0x1e4154630 -> target=0x19e8c0834
+  slot=0x1e4154640 R=0x1e4154638 -> target=0x19e8c0b30
+  slot=0x1e4154648 R=0x1e4154640 -> target=0x19e8c0b38
+  slot=0x1e4154650 R=0x1e4154648 -> target=0x19e8c0c34
+  slot=0x1e41546c0 R=0x1e41546b8 -> target=0x19e8c3f54
+  slot=0x1e41546c8 R=0x1e41546c0 -> target=0x19e8c4120
+  slot=0x1e41546d0 R=0x1e41546c8 -> target=0x19e8c41e0
+  slot=0x1e41546d8 R=0x1e41546d0 -> target=0x19e8c427c
+  slot=0x1e41546e0 R=0x1e41546d8 -> target=0x19e8c43b0
+  slot=0x1e41546f8 R=0x1e41546f0 -> target=0x19e8c45ac
+  slot=0x1e4154700 R=0x1e41546f8 -> target=0x19e8c4608
+  slot=0x1e4154708 R=0x1e4154700 -> target=0x19e8c46c8
+  slot=0x1e4154710 R=0x1e4154708 -> target=0x19e8c4764
+  slot=0x1e4154718 R=0x1e4154710 -> target=0x19e8c4898
+  slot=0x1e4154730 R=0x1e4154728 -> target=0x19e8c6ef0
+  slot=0x1e4154738 R=0x1e4154730 -> target=0x19e8c6f10
+
+== call site xCreate (sqlite3Fts3InitTokenizer) ==
+  0x19e8ccd00: mov      w9, #0
+  0x19e8ccd04: mov      x8, #0
+  0x19e8ccd08: b        #0x19e8cc8f4
+  0x19e8ccd0c: mov      x24, #0
+  0x19e8ccd10: mov      w25, #0
+  0x19e8ccd14: ldr      x8, [x9, #8]
+  0x19e8ccd18: mov      x0, x25
+  0x19e8ccd1c: mov      x1, x24
+  0x19e8ccd20: mov      x2, x21
+  0x19e8ccd24: mov      x25, x9
+  0x19e8ccd28: blraaz   x8   <-- blraaz
+  0x19e8ccd2c: mov      x23, x0
+  0x19e8ccd30: adrp     x22, #0x1edec2000
+  0x19e8ccd34: cbz      w0, #0x19e8ccd4c
+  0x19e8ccd38: adrp     x1, #0x19e942000
+  0x19e8ccd3c: add      x1, x1, #0x8d9

@@ -1,0 +1,27 @@
+; function 0x19e792350..0x19e7923b8
+0x19e792350: pacibsp                                   
+0x19e792354: sub sp, sp, #0x30                         
+0x19e792358: stp x20, x19, [sp, #0x10]                 
+0x19e79235c: stp x29, x30, [sp, #0x20]                 
+0x19e792360: add x29, sp, #0x20                        
+0x19e792364: mov x19, x0                               
+0x19e792368: adrp x8, #0x1eba98000                     
+0x19e79236c: ldr x0, [x8, #0x308]                      
+0x19e792370: cbnz x0, #0x19e792378                     
+0x19e792374: bl #0x1a00ddb60                           
+0x19e792378: sxtw x1, w19                              
+0x19e79237c: mov w2, #0x841e                           
+0x19e792380: movk w2, #0x1898, lsl #16                 
+0x19e792384: bl #0x1a00ddb90                           
+0x19e792388: cbnz x0, #0x19e7923a8                     
+0x19e79238c: str x19, [sp]                             
+0x19e792390: adrp x1, #0x19e941000                     
+0x19e792394: add x1, x1, #0x6e7                          ; string 'failed to allocate %u bytes of memory'
+0x19e792398: mov x19, x0                               
+0x19e79239c: mov w0, #7                                
+0x19e7923a0: bl #0x19e7ab014                             ; _sqlite3_log
+0x19e7923a4: mov x0, x19                               
+0x19e7923a8: ldp x29, x30, [sp, #0x20]                 
+0x19e7923ac: ldp x20, x19, [sp, #0x10]                 
+0x19e7923b0: add sp, sp, #0x30                         
+0x19e7923b4: retab                                     

@@ -1,0 +1,36 @@
+== added: old=- (0 B) new=0xfffffff008f9e6a0 (52 B) insns 0 -> 13
+
+== old annotated ==
+
+== new annotated ==
+0xfffffff008f9e6a0: bti       c
+0xfffffff008f9e6a4: pacibsp
+0xfffffff008f9e6a8: stp       x29, x30, [sp, #-0x10]!
+0xfffffff008f9e6ac: mov       x29, sp
+0xfffffff008f9e6b0: bl        #0xfffffff008fbf5f8                         ; stub#109 got[109] raw=0x80110000037f4258
+0xfffffff008f9e6b4: cbz       x0, #0xfffffff008f9e6cc
+0xfffffff008f9e6b8: ldr       w8, [x0, #8]
+0xfffffff008f9e6bc: rev       w8, w8
+0xfffffff008f9e6c0: lsr       w8, w8, #0xa
+0xfffffff008f9e6c4: cmp       w8, #0x80
+0xfffffff008f9e6c8: cset      w0, hi
+0xfffffff008f9e6cc: ldp       x29, x30, [sp], #0x10
+0xfffffff008f9e6d0: retab
+
+== normalised diff ==
+--- old
++++ new
+@@ -0,0 +1,13 @@
++bti c
++pacibsp 
++stp x29, x30, [sp, #-0x10]!
++mov x29, sp
++bl #TGT
++cbz x0, #TGT
++ldr w8, [x0, #8]
++rev w8, w8
++lsr w8, w8, #0xa
++cmp w8, #0x80
++cset w0, hi
++ldp x29, x30, [sp], #0x10
++retab 

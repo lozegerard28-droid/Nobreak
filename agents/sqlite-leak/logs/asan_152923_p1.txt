@@ -1,0 +1,70 @@
+=================================================================
+==23939==ERROR: AddressSanitizer: heap-use-after-free on address 0x51d00000c88a at pc 0x5bcf8f21e41e bp 0x7ffef86f1db0 sp 0x7ffef86f1da0
+READ of size 1 at 0x51d00000c88a thread T0
+    #0 0x5bcf8f21e41d in sqlite3Fts5PoslistNext64 /tmp/sqlite-leak/sqlite-amalgamation-3540000/sqlite3.c:246956
+    #1 0x5bcf8f21e60c in sqlite3Fts5PoslistReaderNext /tmp/sqlite-leak/sqlite-amalgamation-3540000/sqlite3.c:246987
+    #2 0x5bcf8f222d53 in sqlite3Fts5PoslistReaderInit /tmp/sqlite-leak/sqlite-amalgamation-3540000/sqlite3.c:247000
+    #3 0x5bcf8f43ee79 in fts5CacheInstArray /tmp/sqlite-leak/sqlite-amalgamation-3540000/sqlite3.c:264186
+    #4 0x5bcf8f43f65c in fts5ApiInstCount /tmp/sqlite-leak/sqlite-amalgamation-3540000/sqlite3.c:264242
+    #5 0x5bcf8f222b48 in fts5CInstIterInit /tmp/sqlite-leak/sqlite-amalgamation-3540000/sqlite3.c:246039
+    #6 0x5bcf8f3252f8 in fts5HighlightFunction /tmp/sqlite-leak/sqlite-amalgamation-3540000/sqlite3.c:246215
+    #7 0x5bcf8f30f7f7 in fts5ApiInvoke /tmp/sqlite-leak/sqlite-amalgamation-3540000/sqlite3.c:264690
+    #8 0x5bcf8f30f7f7 in fts5ApiCallback /tmp/sqlite-leak/sqlite-amalgamation-3540000/sqlite3.c:264736
+    #9 0x5bcf8f3d61cb in sqlite3VdbeExec /tmp/sqlite-leak/sqlite-amalgamation-3540000/sqlite3.c:105287
+    #10 0x5bcf8f3d8b1c in sqlite3Step /tmp/sqlite-leak/sqlite-amalgamation-3540000/sqlite3.c:94146
+    #11 0x5bcf8f3d8b1c in sqlite3_step /tmp/sqlite-leak/sqlite-amalgamation-3540000/sqlite3.c:94207
+    #12 0x5bcf8f42f2a6 in execSql /tmp/sqlite-leak/sqlite-amalgamation-3540000/sqlite3.c:162146
+    #13 0x5bcf8f42f31a in execSql /tmp/sqlite-leak/sqlite-amalgamation-3540000/sqlite3.c:162157
+    #14 0x5bcf8f42f539 in execSqlF /tmp/sqlite-leak/sqlite-amalgamation-3540000/sqlite3.c:162177
+    #15 0x5bcf8f3ba0c7 in sqlite3RunVacuum /tmp/sqlite-leak/sqlite-amalgamation-3540000/sqlite3.c:162405
+    #16 0x5bcf8f3d3626 in sqlite3VdbeExec /tmp/sqlite-leak/sqlite-amalgamation-3540000/sqlite3.c:104568
+    #17 0x5bcf8f3d8b1c in sqlite3Step /tmp/sqlite-leak/sqlite-amalgamation-3540000/sqlite3.c:94146
+    #18 0x5bcf8f3d8b1c in sqlite3_step /tmp/sqlite-leak/sqlite-amalgamation-3540000/sqlite3.c:94207
+    #19 0x5bcf8f3d95ad in sqlite3_exec /tmp/sqlite-leak/sqlite-amalgamation-3540000/sqlite3.c:142812
+    #20 0x5bcf8f1ecee9 in run_vacuum /workspace/chats/1649b7e087be247c5252312a/Nobreak/src/probe/vacuum_probe.c:136
+    #21 0x5bcf8f1ed4c8 in main /workspace/chats/1649b7e087be247c5252312a/Nobreak/src/probe/vacuum_probe.c:198
+    #22 0x7b223f1c91c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #23 0x7b223f1c928a in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #24 0x5bcf8f1ecaa4 in _start (/tmp/sqlite-leak/sim_asan+0x37aa4) (BuildId: 929729b34ee4ccb5c2831a7b1200b84522ea5c82)
+
+0x51d00000c88a is located 10 bytes inside of 2064-byte region [0x51d00000c880,0x51d00000d090)
+freed by thread T0 here:
+    #0 0x7b223f5974d8 in free ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:52
+    #1 0x5bcf8f234230 in sqlite3MemFree /tmp/sqlite-leak/sqlite-amalgamation-3540000/sqlite3.c:28420
+    #2 0x5bcf8f23fbd2 in sqlite3_free /tmp/sqlite-leak/sqlite-amalgamation-3540000/sqlite3.c:32209
+    #3 0x5bcf8f24345e in sqlite3DbNNFreeNN /tmp/sqlite-leak/sqlite-amalgamation-3540000/sqlite3.c:32303
+    #4 0x5bcf8f243a14 in releaseMemArray /tmp/sqlite-leak/sqlite-amalgamation-3540000/sqlite3.c:89672
+    #5 0x5bcf8f366686 in closeAllCursors /tmp/sqlite-leak/sqlite-amalgamation-3540000/sqlite3.c:90307
+    #6 0x5bcf8f366686 in sqlite3VdbeHalt /tmp/sqlite-leak/sqlite-amalgamation-3540000/sqlite3.c:90798
+    #7 0x5bcf8f3bc072 in sqlite3VdbeExec /tmp/sqlite-leak/sqlite-amalgamation-3540000/sqlite3.c:97652
+    #8 0x5bcf8f3d8b1c in sqlite3Step /tmp/sqlite-leak/sqlite-amalgamation-3540000/sqlite3.c:94146
+    #9 0x5bcf8f3d8b1c in sqlite3_step /tmp/sqlite-leak/sqlite-amalgamation-3540000/sqlite3.c:94207
+    #10 0x5bcf8f442bbd in fts5SorterNext /tmp/sqlite-leak/sqlite-amalgamation-3540000/sqlite3.c:262676
+    #11 0x5bcf8f479271 in fts5NextMethod /tmp/sqlite-leak/sqlite-amalgamation-3540000/sqlite3.c:262806
+    #12 0x5bcf8f3d5515 in sqlite3VdbeExec /tmp/sqlite-leak/sqlite-amalgamation-3540000/sqlite3.c:105040
+    #13 0x5bcf8f3d8b1c in sqlite3Step /tmp/sqlite-leak/sqlite-amalgamation-3540000/sqlite3.c:94146
+    #14 0x5bcf8f3d8b1c in sqlite3_step /tmp/sqlite-leak/sqlite-amalgamation-3540000/sqlite3.c:94207
+    #15 0x5bcf8f42f2a6 in execSql /tmp/sqlite-leak/sqlite-amalgamation-3540000/sqlite3.c:162146
+    #16 0x5bcf8f42f31a in execSql /tmp/sqlite-leak/sqlite-amalgamation-3540000/sqlite3.c:162157
+    #17 0x5bcf8f42f539 in execSqlF /tmp/sqlite-leak/sqlite-amalgamation-3540000/sqlite3.c:162177
+    #18 0x5bcf8f3ba0c7 in sqlite3RunVacuum /tmp/sqlite-leak/sqlite-amalgamation-3540000/sqlite3.c:162405
+    #19 0x5bcf8f3d3626 in sqlite3VdbeExec /tmp/sqlite-leak/sqlite-amalgamation-3540000/sqlite3.c:104568
+    #20 0x5bcf8f3d8b1c in sqlite3Step /tmp/sqlite-leak/sqlite-amalgamation-3540000/sqlite3.c:94146
+    #21 0x5bcf8f3d8b1c in sqlite3_step /tmp/sqlite-leak/sqlite-amalgamation-3540000/sqlite3.c:94207
+    #22 0x5bcf8f3d95ad in sqlite3_exec /tmp/sqlite-leak/sqlite-amalgamation-3540000/sqlite3.c:142812
+    #23 0x5bcf8f1ecee9 in run_vacuum /workspace/chats/1649b7e087be247c5252312a/Nobreak/src/probe/vacuum_probe.c:136
+    #24 0x5bcf8f1ed4c8 in main /workspace/chats/1649b7e087be247c5252312a/Nobreak/src/probe/vacuum_probe.c:198
+    #25 0x7b223f1c91c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #26 0x7b223f1c928a in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #27 0x5bcf8f1ecaa4 in _start (/tmp/sqlite-leak/sim_asan+0x37aa4) (BuildId: 929729b34ee4ccb5c2831a7b1200b84522ea5c82)
+
+previously allocated by thread T0 here:
+    #0 0x7b223f5989c7 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0x5bcf8f2b1442 in sqlite3MemMalloc /tmp/sqlite-leak/sqlite-amalgamation-3540000/sqlite3.c:28393
+    #2 0x5bcf8f24ab01 in mallocWithAlarm /tmp/sqlite-leak/sqlite-amalgamation-3540000/sqlite3.c:32087
+    #3 0x5bcf8f24ab01 in sqlite3Malloc /tmp/sqlite-leak/sqlite-amalgamation-3540000/sqlite3.c:32112
+    #4 0x5bcf8f266074 in dbMallocRawFinish /tmp/sqlite-leak/sqlite-amalgamation-3540000/sqlite3.c:32417
+    #5 0x5bcf8f26611e in sqlite3DbMallocRawNN /tmp/sqlite-leak/sqlite-amalgamation-3540000/sqlite3.c:32465
+    #6 0x5bcf8f2663bc in sqlite3DbMallocRaw /tmp/sqlite-leak/sqlite-amalgamation-3540000/sqlite3.c:32448
+    #7 0x5bcf8f275d9e in sqlite3VdbeMemGrow /tmp/sqlite-leak/sqlite-amalgamation-3540000/sqlite3.c:85440
+    #8 0x5bcf8f3c2063 in sqlite3VdbeExec /tmp/sqlite-leak/sqlite-amalgamation-3540000/sqlite3.c:99571

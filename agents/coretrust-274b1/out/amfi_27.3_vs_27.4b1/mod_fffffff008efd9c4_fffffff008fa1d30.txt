@@ -1,0 +1,1156 @@
+== changed: old=0xfffffff008efd9c4 (1688 B) new=0xfffffff008fa1d30 (1764 B) insns 422 -> 441
+
+== old annotated ==
+0xfffffff008efd9c4: bti       c
+0xfffffff008efd9c8: pacibsp
+0xfffffff008efd9cc: sub       sp, sp, #0x90
+0xfffffff008efd9d0: stp       x28, x27, [sp, #0x30]
+0xfffffff008efd9d4: stp       x26, x25, [sp, #0x40]
+0xfffffff008efd9d8: stp       x24, x23, [sp, #0x50]
+0xfffffff008efd9dc: stp       x22, x21, [sp, #0x60]
+0xfffffff008efd9e0: stp       x20, x19, [sp, #0x70]
+0xfffffff008efd9e4: stp       x29, x30, [sp, #0x80]
+0xfffffff008efd9e8: add       x29, sp, #0x80
+0xfffffff008efd9ec: cbz       x2, #0xfffffff008efe048
+0xfffffff008efd9f0: mov       x22, x3
+0xfffffff008efd9f4: cbz       x3, #0xfffffff008efe04c
+0xfffffff008efd9f8: mov       x21, x4
+0xfffffff008efd9fc: mov       x19, x2
+0xfffffff008efda00: mov       x20, x1
+0xfffffff008efda04: mov       x0, x22
+0xfffffff008efda08: bl        #0xfffffff008f1bc08                         ; stub#260 got[260] raw=0x801100000346de48
+0xfffffff008efda0c: cbz       w0, #0xfffffff008efe050
+0xfffffff008efda10: mov       x0, x22
+0xfffffff008efda14: bl        #0xfffffff008f1bbf8                         ; stub#259 got[259] raw=0x801100000346de5c
+0xfffffff008efda18: cbnz      w0, #0xfffffff008efe054
+0xfffffff008efda1c: adrp      x8, #0xfffffff007e91000
+0xfffffff008efda20: ldr       x8, [x8, #0x2e8]
+0xfffffff008efda24: ldr       w24, [x8]
+0xfffffff008efda28: mov       x0, x22
+0xfffffff008efda2c: mov       x1, x21
+0xfffffff008efda30: bl        #0xfffffff008f1b428                         ; stub#134 got[134] raw=0x8011000003740d84
+0xfffffff008efda34: mov       x23, x0
+0xfffffff008efda38: cbnz      x0, #0xfffffff008efda7c
+0xfffffff008efda3c: cbz       w24, #0xfffffff008efda7c
+0xfffffff008efda40: mov       x0, x19
+0xfffffff008efda44: bl        #0xfffffff008f1b918                         ; stub#213 got[213] raw=0x801100000377a08c
+0xfffffff008efda48: mov       x20, x0
+0xfffffff008efda4c: mov       x0, x19
+0xfffffff008efda50: bl        #0xfffffff008f1b878                         ; stub#203 got[203] raw=0x801100000377bf60
+0xfffffff008efda54: stp       x0, x20, [sp]
+0xfffffff008efda58: adrp      x0, #0xfffffff007645000
+0xfffffff008efda5c: add       x0, x0, #0x536                              ; __TEXT.__cstring+0x573e; str='AMFI: hook..execve() killing %s (pid %u): Attempt to execute completely unsigned code (must be at least ad-hoc signed).\n'
+0xfffffff008efda60: bl        #0xfffffff008f1acd8                         ; stub#17 got[17] raw=0x8011000003959518
+0xfffffff008efda64: adrp      x8, #0xfffffff007e91000
+0xfffffff008efda68: ldr       x8, [x8, #0x2f0]
+0xfffffff008efda6c: ldr       w9, [x8]
+0xfffffff008efda70: add       w9, w9, #1
+0xfffffff008efda74: str       w9, [x8]
+0xfffffff008efda78: b         #0xfffffff008efde58                         ; local+0x494
+0xfffffff008efda7c: cbz       x23, #0xfffffff008efdad8
+0xfffffff008efda80: mov       x0, x19
+0xfffffff008efda84: bl        #0xfffffff008f1b988                         ; stub#220 got[220] raw=0x801100000377c3e4
+0xfffffff008efda88: mov       x24, x0
+0xfffffff008efda8c: mov       x0, x23
+0xfffffff008efda90: bl        #0xfffffff008f1b268                         ; stub#106 got[106] raw=0x8011000003740f2c
+0xfffffff008efda94: mov       x1, x0
+0xfffffff008efda98: mov       x0, x24
+0xfffffff008efda9c: bl        #0xfffffff008f1bab8                         ; stub#239 got[239] raw=0x80110000032b087c
+0xfffffff008efdaa0: adrp      x8, #0xfffffff00af2a000
+0xfffffff008efdaa4: ldr       x16, [x8, #0xd0]
+0xfffffff008efdaa8: cbz       x16, #0xfffffff008efdae8
+0xfffffff008efdaac: adrp      x17, #0xfffffff00af2a000
+0xfffffff008efdab0: add       x17, x17, #0xd0                             ; __DATA.__common+0x50
+0xfffffff008efdab4: movk      x17, #0xe383, lsl #48
+0xfffffff008efdab8: autda     x16, x17
+0xfffffff008efdabc: mov       x17, x16
+0xfffffff008efdac0: xpacd     x17
+0xfffffff008efdac4: cmp       x16, x17
+0xfffffff008efdac8: b.eq      #0xfffffff008efdad0                         ; local+0x10c
+0xfffffff008efdacc: brk       #0xc472
+0xfffffff008efdad0: mov       x0, x16
+0xfffffff008efdad4: b         #0xfffffff008efdaec                         ; local+0x128
+0xfffffff008efdad8: mov       x1, #0
+0xfffffff008efdadc: mov       x0, #0
+0xfffffff008efdae0: strb      wzr, [sp, #0x2f]
+0xfffffff008efdae4: b         #0xfffffff008efdb0c                         ; local+0x148
+0xfffffff008efdae8: mov       x0, #0
+0xfffffff008efdaec: mov       x1, x22
+0xfffffff008efdaf0: mov       x2, x23
+0xfffffff008efdaf4: bl        #0xfffffff008ef3a68                         ; F90
+0xfffffff008efdaf8: strb      wzr, [sp, #0x2f]
+0xfffffff008efdafc: add       x1, sp, #0x2f
+0xfffffff008efdb00: mov       x0, x23
+0xfffffff008efdb04: bl        #0xfffffff008f1b288                         ; stub#108 got[108] raw=0x8011000003740e14
+0xfffffff008efdb08: ldrb      w1, [sp, #0x2f]
+0xfffffff008efdb0c: bl        #0xfffffff008ef25d4                         ; F62
+0xfffffff008efdb10: mov       x25, x0
+0xfffffff008efdb14: mov       x0, x19
+0xfffffff008efdb18: bl        #0xfffffff008f1b918                         ; stub#213 got[213] raw=0x801100000377a08c
+0xfffffff008efdb1c: mov       x24, x0
+0xfffffff008efdb20: cmp       w25, #2
+0xfffffff008efdb24: b.gt      #0xfffffff008efdb74                         ; local+0x1b0
+0xfffffff008efdb28: cmp       w25, #1
+0xfffffff008efdb2c: b.eq      #0xfffffff008efdbc0                         ; local+0x1fc
+0xfffffff008efdb30: cmp       w25, #2
+0xfffffff008efdb34: b.ne      #0xfffffff008efdbf8                         ; local+0x234
+0xfffffff008efdb38: mov       x0, x23
+0xfffffff008efdb3c: bl        #0xfffffff008f1b2e8                         ; stub#114 got[114] raw=0x8011000003740da4
+0xfffffff008efdb40: mov       x19, x0
+0xfffffff008efdb44: bl        #0xfffffff008f1b9e8                         ; stub#226 got[226] raw=0x80110000037b8c88
+0xfffffff008efdb48: adrp      x8, #0xfffffff007645000
+0xfffffff008efdb4c: add       x8, x8, #0x624                              ; __TEXT.__cstring+0x582c; str='disabled'
+0xfffffff008efdb50: adrp      x9, #0xfffffff007645000
+0xfffffff008efdb54: add       x9, x9, #0x61c                              ; __TEXT.__cstring+0x5824; str='enabled'
+0xfffffff008efdb58: cmp       w0, #0
+0xfffffff008efdb5c: csel      x8, x9, x8, eq
+0xfffffff008efdb60: stp       x24, x8, [sp, #8]
+0xfffffff008efdb64: str       x19, [sp]
+0xfffffff008efdb68: adrp      x0, #0xfffffff007645000
+0xfffffff008efdb6c: add       x0, x0, #0x62d                              ; __TEXT.__cstring+0x5835; str='%s (pid %u) not allowed for Restricted Execution Mode state (%s): code is not present in any trustcache\n'
+0xfffffff008efdb70: b         #0xfffffff008efde54                         ; local+0x490
+0xfffffff008efdb74: cmp       w25, #3
+0xfffffff008efdb78: b.eq      #0xfffffff008efdc70                         ; local+0x2ac
+0xfffffff008efdb7c: cmp       w25, #4
+0xfffffff008efdb80: b.ne      #0xfffffff008efdbf8                         ; local+0x234
+0xfffffff008efdb84: mov       x0, x23
+0xfffffff008efdb88: bl        #0xfffffff008f1b2e8                         ; stub#114 got[114] raw=0x8011000003740da4
+0xfffffff008efdb8c: mov       x19, x0
+0xfffffff008efdb90: bl        #0xfffffff008f1b9e8                         ; stub#226 got[226] raw=0x80110000037b8c88
+0xfffffff008efdb94: adrp      x8, #0xfffffff007645000
+0xfffffff008efdb98: add       x8, x8, #0x624                              ; __TEXT.__cstring+0x582c; str='disabled'
+0xfffffff008efdb9c: adrp      x9, #0xfffffff007645000
+0xfffffff008efdba0: add       x9, x9, #0x61c                              ; __TEXT.__cstring+0x5824; str='enabled'
+0xfffffff008efdba4: cmp       w0, #0
+0xfffffff008efdba8: csel      x8, x9, x8, eq
+0xfffffff008efdbac: stp       x24, x8, [sp, #8]
+0xfffffff008efdbb0: str       x19, [sp]
+0xfffffff008efdbb4: adrp      x0, #0xfffffff007645000
+0xfffffff008efdbb8: add       x0, x0, #0x6ea                              ; __TEXT.__cstring+0x58f2; str='%s (pid %u) not allowed for Restricted Execution Mode state (%s)\n'
+0xfffffff008efdbbc: b         #0xfffffff008efde54                         ; local+0x490
+0xfffffff008efdbc0: bl        #0xfffffff008f1b9e8                         ; stub#226 got[226] raw=0x80110000037b8c88
+0xfffffff008efdbc4: adrp      x8, #0xfffffff007645000
+0xfffffff008efdbc8: add       x8, x8, #0x624                              ; __TEXT.__cstring+0x582c; str='disabled'
+0xfffffff008efdbcc: adrp      x9, #0xfffffff007645000
+0xfffffff008efdbd0: add       x9, x9, #0x61c                              ; __TEXT.__cstring+0x5824; str='enabled'
+0xfffffff008efdbd4: cmp       w0, #0
+0xfffffff008efdbd8: csel      x25, x9, x8, eq
+0xfffffff008efdbdc: mov       x0, x23
+0xfffffff008efdbe0: bl        #0xfffffff008f1b2e8                         ; stub#114 got[114] raw=0x8011000003740da4
+0xfffffff008efdbe4: stp       x0, x24, [sp, #8]
+0xfffffff008efdbe8: str       x25, [sp]
+0xfffffff008efdbec: adrp      x0, #0xfffffff007645000
+0xfffffff008efdbf0: add       x0, x0, #0x5af                              ; __TEXT.__cstring+0x57b7; str='Restricted Execution Mode state(%s): %s (pid %u) would be disallowed by policy, but is allowed by boot-args\n'
+0xfffffff008efdbf4: bl        #0xfffffff008f1acd8                         ; stub#17 got[17] raw=0x8011000003959518
+0xfffffff008efdbf8: cbz       x23, #0xfffffff008efdc30
+0xfffffff008efdbfc: mov       x0, x23
+0xfffffff008efdc00: bl        #0xfffffff008f1b308                         ; stub#116 got[116] raw=0x8011000003740e2c
+0xfffffff008efdc04: cmp       w0, #5
+0xfffffff008efdc08: b.ne      #0xfffffff008efdc30                         ; local+0x26c
+0xfffffff008efdc0c: mov       x0, x19
+0xfffffff008efdc10: bl        #0xfffffff008f1b918                         ; stub#213 got[213] raw=0x801100000377a08c
+0xfffffff008efdc14: mov       x20, x0
+0xfffffff008efdc18: mov       x0, x19
+0xfffffff008efdc1c: bl        #0xfffffff008f1b878                         ; stub#203 got[203] raw=0x801100000377bf60
+0xfffffff008efdc20: stp       x0, x20, [sp]
+0xfffffff008efdc24: adrp      x0, #0xfffffff007645000
+0xfffffff008efdc28: add       x0, x0, #0x72c                              ; __TEXT.__cstring+0x5934; str='AMFI: hook..execve() killing %s (pid %u): Attempt to execute a Legacy VPN Plugin.\n'
+0xfffffff008efdc2c: b         #0xfffffff008efde54                         ; local+0x490
+0xfffffff008efdc30: ldr       x26, [x29, #0x18]
+0xfffffff008efdc34: bl        #0xfffffff008f1b238                         ; stub#103 got[103] raw=0x8011000003740a64
+0xfffffff008efdc38: ldr       w8, [x26]
+0xfffffff008efdc3c: and       w9, w8, #0x2000
+0xfffffff008efdc40: orr       w9, w0, w9
+0xfffffff008efdc44: cbz       w9, #0xfffffff008efdcd0
+0xfffffff008efdc48: tbnz      w8, #0x19, #0xfffffff008efdcac
+0xfffffff008efdc4c: mov       x0, x19
+0xfffffff008efdc50: bl        #0xfffffff008f1b918                         ; stub#213 got[213] raw=0x801100000377a08c
+0xfffffff008efdc54: mov       x20, x0
+0xfffffff008efdc58: mov       x0, x19
+0xfffffff008efdc5c: bl        #0xfffffff008f1b878                         ; stub#203 got[203] raw=0x801100000377bf60
+0xfffffff008efdc60: stp       x0, x20, [sp]
+0xfffffff008efdc64: adrp      x0, #0xfffffff007645000
+0xfffffff008efdc68: add       x0, x0, #0x77f                              ; __TEXT.__cstring+0x5987; str='AMFI: hook..execve() killing %s (pid %u): dyld signature cannot be verified. You either have a corrupt system image or a'
+0xfffffff008efdc6c: b         #0xfffffff008efde54                         ; local+0x490
+0xfffffff008efdc70: mov       x0, x23
+0xfffffff008efdc74: bl        #0xfffffff008f1b2e8                         ; stub#114 got[114] raw=0x8011000003740da4
+0xfffffff008efdc78: mov       x19, x0
+0xfffffff008efdc7c: bl        #0xfffffff008f1b9e8                         ; stub#226 got[226] raw=0x80110000037b8c88
+0xfffffff008efdc80: adrp      x8, #0xfffffff007645000
+0xfffffff008efdc84: add       x8, x8, #0x624                              ; __TEXT.__cstring+0x582c; str='disabled'
+0xfffffff008efdc88: adrp      x9, #0xfffffff007645000
+0xfffffff008efdc8c: add       x9, x9, #0x61c                              ; __TEXT.__cstring+0x5824; str='enabled'
+0xfffffff008efdc90: cmp       w0, #0
+0xfffffff008efdc94: csel      x8, x9, x8, eq
+0xfffffff008efdc98: stp       x24, x8, [sp, #8]
+0xfffffff008efdc9c: str       x19, [sp]
+0xfffffff008efdca0: adrp      x0, #0xfffffff007645000
+0xfffffff008efdca4: add       x0, x0, #0x696                              ; __TEXT.__cstring+0x589e; str='%s (pid %u) not allowed for Restricted Execution Mode state (%s): code is unsigned\n'
+0xfffffff008efdca8: b         #0xfffffff008efde54                         ; local+0x490
+0xfffffff008efdcac: bl        #0xfffffff008f1b238                         ; stub#103 got[103] raw=0x8011000003740a64
+0xfffffff008efdcb0: ldr       w8, [x26]
+0xfffffff008efdcb4: cbz       w0, #0xfffffff008efdcc0
+0xfffffff008efdcb8: mov       w9, #0x2200
+0xfffffff008efdcbc: b         #0xfffffff008efdcc8                         ; local+0x304
+0xfffffff008efdcc0: tbnz      w8, #4, #0xfffffff008efdcd0
+0xfffffff008efdcc4: mov       w9, #0x200
+0xfffffff008efdcc8: orr       w8, w8, w9
+0xfffffff008efdccc: str       w8, [x26]
+0xfffffff008efdcd0: mov       w27, #0x8008
+0xfffffff008efdcd4: movk      w27, #0x8000, lsl #16
+0xfffffff008efdcd8: tst       w8, w27
+0xfffffff008efdcdc: b.eq      #0xfffffff008efdcf0                         ; local+0x32c
+0xfffffff008efdce0: mov       w9, #0x2a00
+0xfffffff008efdce4: movk      w9, #0x80, lsl #16
+0xfffffff008efdce8: orr       w8, w8, w9
+0xfffffff008efdcec: str       w8, [x26]
+0xfffffff008efdcf0: stp       xzr, xzr, [sp, #0x18]
+0xfffffff008efdcf4: add       x0, sp, #0x20
+0xfffffff008efdcf8: add       x3, sp, #0x18
+0xfffffff008efdcfc: mov       x1, x22
+0xfffffff008efdd00: mov       x2, x21
+0xfffffff008efdd04: bl        #0xfffffff008efe05c                         ; F283
+0xfffffff008efdd08: tbz       w0, #0, #0xfffffff008efde2c
+0xfffffff008efdd0c: cbz       x20, #0xfffffff008efdde0
+0xfffffff008efdd10: mov       x21, x20
+0xfffffff008efdd14: ldr       x16, [x21, #0x78]!
+0xfffffff008efdd18: mov       x17, x21
+0xfffffff008efdd1c: movk      x17, #0x8b90, lsl #48
+0xfffffff008efdd20: autda     x16, x17
+0xfffffff008efdd24: mov       x17, x16
+0xfffffff008efdd28: xpacd     x17
+0xfffffff008efdd2c: cmp       x16, x17
+0xfffffff008efdd30: b.eq      #0xfffffff008efdd38                         ; local+0x374
+0xfffffff008efdd34: brk       #0xc472
+0xfffffff008efdd38: mov       x0, x16
+0xfffffff008efdd3c: adrp      x25, #0xfffffff007e8c000
+0xfffffff008efdd40: ldr       w1, [x25, #0x40]
+0xfffffff008efdd44: bl        #0xfffffff008f1b6f8                         ; stub#179 got[179] raw=0x8011000003a73110
+0xfffffff008efdd48: cbz       x0, #0xfffffff008efdde0
+0xfffffff008efdd4c: mov       x23, x0
+0xfffffff008efdd50: ldr       x16, [x0]
+0xfffffff008efdd54: mov       x17, x0
+0xfffffff008efdd58: movk      x17, #0xcda1, lsl #48
+0xfffffff008efdd5c: autda     x16, x17
+0xfffffff008efdd60: ldr       x8, [x16, #0x18]!
+0xfffffff008efdd64: movk      x16, #0x3607, lsl #48
+0xfffffff008efdd68: blraa     x8, x16
+0xfffffff008efdd6c: cbz       w0, #0xfffffff008efe058
+0xfffffff008efdd70: mov       x22, x0
+0xfffffff008efdd74: mov       x24, x21
+0xfffffff008efdd78: movk      x24, #0x8b90, lsl #48
+0xfffffff008efdd7c: mov       x8, x23
+0xfffffff008efdd80: movk      x8, #0xcda1, lsl #48
+0xfffffff008efdd84: ldr       x16, [x23]
+0xfffffff008efdd88: autda     x16, x8
+0xfffffff008efdd8c: ldr       x8, [x16, #0x28]!
+0xfffffff008efdd90: mov       x0, x23
+0xfffffff008efdd94: movk      x16, #0x3a87, lsl #48
+0xfffffff008efdd98: blraa     x8, x16
+0xfffffff008efdd9c: ldr       x16, [x21]
+0xfffffff008efdda0: mov       x17, x24
+0xfffffff008efdda4: autda     x16, x17
+0xfffffff008efdda8: mov       x17, x16
+0xfffffff008efddac: xpacd     x17
+0xfffffff008efddb0: cmp       x16, x17
+0xfffffff008efddb4: b.eq      #0xfffffff008efddbc                         ; local+0x3f8
+0xfffffff008efddb8: brk       #0xc472
+0xfffffff008efddbc: mov       x0, x16
+0xfffffff008efddc0: ldr       w1, [x25, #0x40]
+0xfffffff008efddc4: mov       x2, #0
+0xfffffff008efddc8: bl        #0xfffffff008f1b708                         ; stub#180 got[180] raw=0x8011000003a731a8
+0xfffffff008efddcc: cmp       w22, #1
+0xfffffff008efddd0: b.ne      #0xfffffff008efdde0                         ; local+0x41c
+0xfffffff008efddd4: adrp      x0, #0xfffffff00af2a000
+0xfffffff008efddd8: add       x0, x0, #0x1f0                              ; __DATA.__bss+0x80
+0xfffffff008efdddc: bl        #0xfffffff008f1ad98                         ; stub#29 got[29] raw=0x80110000038ea7d0
+0xfffffff008efdde0: ldr       w8, [x26]
+0xfffffff008efdde4: tbnz      w8, #0, #0xfffffff008efde7c
+0xfffffff008efdde8: tbz       w8, #0x1d, #0xfffffff008efde04
+0xfffffff008efddec: mov       x0, x19
+0xfffffff008efddf0: bl        #0xfffffff008f1b918                         ; stub#213 got[213] raw=0x801100000377a08c
+0xfffffff008efddf4: str       x0, [sp]
+0xfffffff008efddf8: adrp      x0, #0xfffffff007645000
+0xfffffff008efddfc: add       x0, x0, #0x88a                              ; __TEXT.__cstring+0x5a92; str='AMFI: process with pid %u is not CS_VALID, not honoring entitlements.\n'
+0xfffffff008efde00: bl        #0xfffffff008f1acd8                         ; stub#17 got[17] raw=0x8011000003959518
+0xfffffff008efde04: ldr       x0, [sp, #0x20]
+0xfffffff008efde08: cbz       x0, #0xfffffff008efde5c
+0xfffffff008efde0c: ldr       x16, [x0]
+0xfffffff008efde10: mov       x17, x0
+0xfffffff008efde14: movk      x17, #0xcda1, lsl #48
+0xfffffff008efde18: autda     x16, x17
+0xfffffff008efde1c: ldr       x8, [x16, #0x28]!
+0xfffffff008efde20: movk      x16, #0x3a87, lsl #48
+0xfffffff008efde24: blraa     x8, x16
+0xfffffff008efde28: b         #0xfffffff008efe040                         ; local+0x67c
+0xfffffff008efde2c: mov       x0, x19
+0xfffffff008efde30: bl        #0xfffffff008f1b918                         ; stub#213 got[213] raw=0x801100000377a08c
+0xfffffff008efde34: mov       x20, x0
+0xfffffff008efde38: mov       x0, x19
+0xfffffff008efde3c: bl        #0xfffffff008f1b878                         ; stub#203 got[203] raw=0x801100000377bf60
+0xfffffff008efde40: ldr       x8, [sp, #0x18]
+0xfffffff008efde44: stp       x20, x8, [sp, #8]
+0xfffffff008efde48: str       x0, [sp]
+0xfffffff008efde4c: adrp      x0, #0xfffffff007645000
+0xfffffff008efde50: add       x0, x0, #0x853                              ; __TEXT.__cstring+0x5a5b; str='AMFI: hook..execve() killing %s (pid %u): %s\n'
+0xfffffff008efde54: bl        #0xfffffff008f1acd8                         ; stub#17 got[17] raw=0x8011000003959518
+0xfffffff008efde58: mov       w0, #1
+0xfffffff008efde5c: ldp       x29, x30, [sp, #0x80]
+0xfffffff008efde60: ldp       x20, x19, [sp, #0x70]
+0xfffffff008efde64: ldp       x22, x21, [sp, #0x60]
+0xfffffff008efde68: ldp       x24, x23, [sp, #0x50]
+0xfffffff008efde6c: ldp       x26, x25, [sp, #0x40]
+0xfffffff008efde70: ldp       x28, x27, [sp, #0x30]
+0xfffffff008efde74: add       sp, sp, #0x90
+0xfffffff008efde78: retab
+0xfffffff008efde7c: ldr       x19, [sp, #0x20]
+0xfffffff008efde80: cbz       x20, #0xfffffff008efdef0
+0xfffffff008efde84: cbz       x19, #0xfffffff008efdef0
+0xfffffff008efde88: ldr       x16, [x19]
+0xfffffff008efde8c: mov       x17, x19
+0xfffffff008efde90: movk      x17, #0xcda1, lsl #48
+0xfffffff008efde94: autda     x16, x17
+0xfffffff008efde98: ldr       x8, [x16, #0x20]!
+0xfffffff008efde9c: mov       x0, x19
+0xfffffff008efdea0: movk      x16, #0x2e4a, lsl #48
+0xfffffff008efdea4: blraa     x8, x16
+0xfffffff008efdea8: ldr       x16, [x20, #0x78]!
+0xfffffff008efdeac: mov       x17, x20
+0xfffffff008efdeb0: movk      x17, #0x8b90, lsl #48
+0xfffffff008efdeb4: autda     x16, x17
+0xfffffff008efdeb8: mov       x17, x16
+0xfffffff008efdebc: xpacd     x17
+0xfffffff008efdec0: cmp       x16, x17
+0xfffffff008efdec4: b.eq      #0xfffffff008efdecc                         ; local+0x508
+0xfffffff008efdec8: brk       #0xc472
+0xfffffff008efdecc: mov       x0, x16
+0xfffffff008efded0: adrp      x8, #0xfffffff007e8c000
+0xfffffff008efded4: ldr       w1, [x8, #0x40]
+0xfffffff008efded8: mov       x2, x19
+0xfffffff008efdedc: bl        #0xfffffff008f1b708                         ; stub#180 got[180] raw=0x8011000003a731a8
+0xfffffff008efdee0: adrp      x0, #0xfffffff00af2a000
+0xfffffff008efdee4: add       x0, x0, #0x1f4                              ; __DATA.__bss+0x84
+0xfffffff008efdee8: bl        #0xfffffff008f1ad98                         ; stub#29 got[29] raw=0x80110000038ea7d0
+0xfffffff008efdeec: b         #0xfffffff008efdef4                         ; local+0x530
+0xfffffff008efdef0: cbz       x19, #0xfffffff008efe024
+0xfffffff008efdef4: adrp      x1, #0xfffffff007645000
+0xfffffff008efdef8: add       x1, x1, #0x8d1                              ; __TEXT.__cstring+0x5ad9; str='com.apple.private.security.install'
+0xfffffff008efdefc: mov       x0, x19
+0xfffffff008efdf00: bl        #0xfffffff008f05f3c                         ; F442
+0xfffffff008efdf04: mov       x20, x0
+0xfffffff008efdf08: adrp      x1, #0xfffffff007645000
+0xfffffff008efdf0c: add       x1, x1, #0x8f4                              ; __TEXT.__cstring+0x5afc; str='com.apple.rootless.install'
+0xfffffff008efdf10: mov       x0, x19
+0xfffffff008efdf14: bl        #0xfffffff008f05f3c                         ; F442
+0xfffffff008efdf18: mov       x21, x0
+0xfffffff008efdf1c: adrp      x1, #0xfffffff007645000
+0xfffffff008efdf20: add       x1, x1, #0x90f                              ; __TEXT.__cstring+0x5b17; str='com.apple.private.security.install.heritable'
+0xfffffff008efdf24: mov       x0, x19
+0xfffffff008efdf28: bl        #0xfffffff008f05f3c                         ; F442
+0xfffffff008efdf2c: mov       x22, x0
+0xfffffff008efdf30: adrp      x1, #0xfffffff007645000
+0xfffffff008efdf34: add       x1, x1, #0x93c                              ; __TEXT.__cstring+0x5b44; str='com.apple.rootless.install.heritable'
+0xfffffff008efdf38: mov       x0, x19
+0xfffffff008efdf3c: bl        #0xfffffff008f05f3c                         ; F442
+0xfffffff008efdf40: orr       w28, w22, w0
+0xfffffff008efdf44: adrp      x1, #0xfffffff007645000
+0xfffffff008efdf48: add       x1, x1, #0x961                              ; __TEXT.__cstring+0x5b69; str='com.apple.private.security.restricted-nvram-variables.heritable'
+0xfffffff008efdf4c: mov       x0, x19
+0xfffffff008efdf50: bl        #0xfffffff008f05f3c                         ; F442
+0xfffffff008efdf54: mov       x22, x0
+0xfffffff008efdf58: adrp      x1, #0xfffffff007645000
+0xfffffff008efdf5c: add       x1, x1, #0x9a1                              ; __TEXT.__cstring+0x5ba9; str='com.apple.rootless.restricted-nvram-variables.heritable'
+0xfffffff008efdf60: mov       x0, x19
+0xfffffff008efdf64: bl        #0xfffffff008f05f3c                         ; F442
+0xfffffff008efdf68: mov       x23, x0
+0xfffffff008efdf6c: adrp      x1, #0xfffffff007645000
+0xfffffff008efdf70: add       x1, x1, #0x9d9                              ; __TEXT.__cstring+0x5be1; str='com.apple.private.security.datavault.controller'
+0xfffffff008efdf74: mov       x0, x19
+0xfffffff008efdf78: bl        #0xfffffff008f05f3c                         ; F442
+0xfffffff008efdf7c: mov       x24, x0
+0xfffffff008efdf80: adrp      x1, #0xfffffff007645000
+0xfffffff008efdf84: add       x1, x1, #0xa09                              ; __TEXT.__cstring+0x5c11; str='com.apple.rootless.datavault.controller'
+0xfffffff008efdf88: mov       x0, x19
+0xfffffff008efdf8c: bl        #0xfffffff008f05f3c                         ; F442
+0xfffffff008efdf90: mov       x25, x0
+0xfffffff008efdf94: adrp      x1, #0xfffffff007641000
+0xfffffff008efdf98: add       x1, x1, #0xa16                              ; __TEXT.__cstring+0x1c1e; str='get-task-allow'
+0xfffffff008efdf9c: mov       x0, x19
+0xfffffff008efdfa0: bl        #0xfffffff008f05f3c                         ; F442
+0xfffffff008efdfa4: tbnz      w20, #0, #0xfffffff008efdfac
+0xfffffff008efdfa8: cbz       w21, #0xfffffff008efdfb8
+0xfffffff008efdfac: ldr       w8, [x26]
+0xfffffff008efdfb0: orr       w8, w8, #8
+0xfffffff008efdfb4: str       w8, [x26]
+0xfffffff008efdfb8: orr       w8, w24, w25
+0xfffffff008efdfbc: cbz       w28, #0xfffffff008efdfd4
+0xfffffff008efdfc0: ldr       w9, [x26]
+0xfffffff008efdfc4: mov       w10, #8
+0xfffffff008efdfc8: movk      w10, #0x80, lsl #16
+0xfffffff008efdfcc: orr       w9, w9, w10
+0xfffffff008efdfd0: str       w9, [x26]
+0xfffffff008efdfd4: orr       w9, w22, w23
+0xfffffff008efdfd8: cbz       w8, #0xfffffff008efdfe8
+0xfffffff008efdfdc: ldr       w8, [x26]
+0xfffffff008efdfe0: orr       w8, w8, #0x80000000
+0xfffffff008efdfe4: str       w8, [x26]
+0xfffffff008efdfe8: cbz       w9, #0xfffffff008efe000
+0xfffffff008efdfec: ldr       w8, [x26]
+0xfffffff008efdff0: mov       w9, #0x8000
+0xfffffff008efdff4: movk      w9, #0x80, lsl #16
+0xfffffff008efdff8: orr       w8, w8, w9
+0xfffffff008efdffc: str       w8, [x26]
+0xfffffff008efe000: ldr       x16, [x19]
+0xfffffff008efe004: mov       x17, x19
+0xfffffff008efe008: movk      x17, #0xcda1, lsl #48
+0xfffffff008efe00c: autda     x16, x17
+0xfffffff008efe010: ldr       x8, [x16, #0x28]!
+0xfffffff008efe014: mov       x0, x19
+0xfffffff008efe018: movk      x16, #0x3a87, lsl #48
+0xfffffff008efe01c: blraa     x8, x16
+0xfffffff008efe020: ldr       w8, [x26]
+0xfffffff008efe024: tst       w8, w27
+0xfffffff008efe028: b.eq      #0xfffffff008efe040                         ; local+0x67c
+0xfffffff008efe02c: mov       w0, #0
+0xfffffff008efe030: mov       w9, #0x2a00
+0xfffffff008efe034: orr       w8, w8, w9
+0xfffffff008efe038: str       w8, [x26]
+0xfffffff008efe03c: b         #0xfffffff008efde5c                         ; local+0x498
+0xfffffff008efe040: mov       w0, #0
+0xfffffff008efe044: b         #0xfffffff008efde5c                         ; local+0x498
+0xfffffff008efe048: bl        #0xfffffff008f19db0                         ; F874
+0xfffffff008efe04c: bl        #0xfffffff008f19da0                         ; F873
+0xfffffff008efe050: bl        #0xfffffff008f19d90                         ; F872
+0xfffffff008efe054: bl        #0xfffffff008f19d70                         ; F870
+0xfffffff008efe058: bl        #0xfffffff008f19d80                         ; F871
+
+== new annotated ==
+0xfffffff008fa1d30: bti       c
+0xfffffff008fa1d34: pacibsp
+0xfffffff008fa1d38: sub       sp, sp, #0x90
+0xfffffff008fa1d3c: stp       x28, x27, [sp, #0x30]
+0xfffffff008fa1d40: stp       x26, x25, [sp, #0x40]
+0xfffffff008fa1d44: stp       x24, x23, [sp, #0x50]
+0xfffffff008fa1d48: stp       x22, x21, [sp, #0x60]
+0xfffffff008fa1d4c: stp       x20, x19, [sp, #0x70]
+0xfffffff008fa1d50: stp       x29, x30, [sp, #0x80]
+0xfffffff008fa1d54: add       x29, sp, #0x80
+0xfffffff008fa1d58: cbz       x2, #0xfffffff008fa2400
+0xfffffff008fa1d5c: mov       x22, x3
+0xfffffff008fa1d60: cbz       x3, #0xfffffff008fa2404
+0xfffffff008fa1d64: mov       x21, x4
+0xfffffff008fa1d68: mov       x19, x2
+0xfffffff008fa1d6c: mov       x20, x1
+0xfffffff008fa1d70: mov       x0, x22
+0xfffffff008fa1d74: bl        #0xfffffff008fbff68                         ; stub#260 got[260] raw=0x80110000035201c0
+0xfffffff008fa1d78: cbz       w0, #0xfffffff008fa2408
+0xfffffff008fa1d7c: mov       x0, x22
+0xfffffff008fa1d80: bl        #0xfffffff008fbff58                         ; stub#259 got[259] raw=0x80110000035201d4
+0xfffffff008fa1d84: cbnz      w0, #0xfffffff008fa240c
+0xfffffff008fa1d88: adrp      x8, #0xfffffff007eaa000
+0xfffffff008fa1d8c: ldr       x8, [x8, #0xd10]
+0xfffffff008fa1d90: ldr       w24, [x8]
+0xfffffff008fa1d94: mov       x0, x22
+0xfffffff008fa1d98: mov       x1, x21
+0xfffffff008fa1d9c: bl        #0xfffffff008fbf788                         ; stub#134 got[134] raw=0x80110000037f4078
+0xfffffff008fa1da0: mov       x23, x0
+0xfffffff008fa1da4: cbnz      x0, #0xfffffff008fa1de8
+0xfffffff008fa1da8: cbz       w24, #0xfffffff008fa1de8
+0xfffffff008fa1dac: mov       x0, x19
+0xfffffff008fa1db0: bl        #0xfffffff008fbfc78                         ; stub#213 got[213] raw=0x801100000382e7ec
+0xfffffff008fa1db4: mov       x20, x0
+0xfffffff008fa1db8: mov       x0, x19
+0xfffffff008fa1dbc: bl        #0xfffffff008fbfbd8                         ; stub#203 got[203] raw=0x80110000038306c0
+0xfffffff008fa1dc0: stp       x0, x20, [sp]
+0xfffffff008fa1dc4: adrp      x0, #0xfffffff00765c000
+0xfffffff008fa1dc8: add       x0, x0, #0x926                              ; __TEXT.__cstring+0x573e; str='AMFI: hook..execve() killing %s (pid %u): Attempt to execute completely unsigned code (must be at least ad-hoc signed).\n'
+0xfffffff008fa1dcc: bl        #0xfffffff008fbf038                         ; stub#17 got[17] raw=0x8011000003a0df44
+0xfffffff008fa1dd0: adrp      x8, #0xfffffff007eaa000
+0xfffffff008fa1dd4: ldr       x8, [x8, #0xd18]
+0xfffffff008fa1dd8: ldr       w9, [x8]
+0xfffffff008fa1ddc: add       w9, w9, #1
+0xfffffff008fa1de0: str       w9, [x8]
+0xfffffff008fa1de4: b         #0xfffffff008fa2210                         ; local+0x4e0
+0xfffffff008fa1de8: cbz       x23, #0xfffffff008fa1e44
+0xfffffff008fa1dec: mov       x0, x19
+0xfffffff008fa1df0: bl        #0xfffffff008fbfce8                         ; stub#220 got[220] raw=0x8011000003830b44
+0xfffffff008fa1df4: mov       x24, x0
+0xfffffff008fa1df8: mov       x0, x23
+0xfffffff008fa1dfc: bl        #0xfffffff008fbf5c8                         ; stub#106 got[106] raw=0x80110000037f4220
+0xfffffff008fa1e00: mov       x1, x0
+0xfffffff008fa1e04: mov       x0, x24
+0xfffffff008fa1e08: bl        #0xfffffff008fbfe18                         ; stub#239 got[239] raw=0x8011000003361874
+0xfffffff008fa1e0c: adrp      x8, #0xfffffff00afea000
+0xfffffff008fa1e10: ldr       x16, [x8, #0x530]
+0xfffffff008fa1e14: cbz       x16, #0xfffffff008fa1e54
+0xfffffff008fa1e18: adrp      x17, #0xfffffff00afea000
+0xfffffff008fa1e1c: add       x17, x17, #0x530                            ; __DATA.__common+0x50
+0xfffffff008fa1e20: movk      x17, #0xe383, lsl #48
+0xfffffff008fa1e24: autda     x16, x17
+0xfffffff008fa1e28: mov       x17, x16
+0xfffffff008fa1e2c: xpacd     x17
+0xfffffff008fa1e30: cmp       x16, x17
+0xfffffff008fa1e34: b.eq      #0xfffffff008fa1e3c                         ; local+0x10c
+0xfffffff008fa1e38: brk       #0xc472
+0xfffffff008fa1e3c: mov       x0, x16
+0xfffffff008fa1e40: b         #0xfffffff008fa1e58                         ; local+0x128
+0xfffffff008fa1e44: mov       x1, #0
+0xfffffff008fa1e48: mov       x0, #0
+0xfffffff008fa1e4c: strb      wzr, [sp, #0x2f]
+0xfffffff008fa1e50: b         #0xfffffff008fa1e78                         ; local+0x148
+0xfffffff008fa1e54: mov       x0, #0
+0xfffffff008fa1e58: mov       x1, x22
+0xfffffff008fa1e5c: mov       x2, x23
+0xfffffff008fa1e60: bl        #0xfffffff008f97d48                         ; F90
+0xfffffff008fa1e64: strb      wzr, [sp, #0x2f]
+0xfffffff008fa1e68: add       x1, sp, #0x2f
+0xfffffff008fa1e6c: mov       x0, x23
+0xfffffff008fa1e70: bl        #0xfffffff008fbf5e8                         ; stub#108 got[108] raw=0x80110000037f4108
+0xfffffff008fa1e74: ldrb      w1, [sp, #0x2f]
+0xfffffff008fa1e78: bl        #0xfffffff008f968b4                         ; F62
+0xfffffff008fa1e7c: mov       x25, x0
+0xfffffff008fa1e80: mov       x0, x19
+0xfffffff008fa1e84: bl        #0xfffffff008fbfc78                         ; stub#213 got[213] raw=0x801100000382e7ec
+0xfffffff008fa1e88: mov       x24, x0
+0xfffffff008fa1e8c: cmp       w25, #2
+0xfffffff008fa1e90: b.gt      #0xfffffff008fa1ee0                         ; local+0x1b0
+0xfffffff008fa1e94: cmp       w25, #1
+0xfffffff008fa1e98: b.eq      #0xfffffff008fa1f2c                         ; local+0x1fc
+0xfffffff008fa1e9c: cmp       w25, #2
+0xfffffff008fa1ea0: b.ne      #0xfffffff008fa1f64                         ; local+0x234
+0xfffffff008fa1ea4: mov       x0, x23
+0xfffffff008fa1ea8: bl        #0xfffffff008fbf648                         ; stub#114 got[114] raw=0x80110000037f4098
+0xfffffff008fa1eac: mov       x19, x0
+0xfffffff008fa1eb0: bl        #0xfffffff008fbfd48                         ; stub#226 got[226] raw=0x801100000386d624
+0xfffffff008fa1eb4: adrp      x8, #0xfffffff00765c000
+0xfffffff008fa1eb8: add       x8, x8, #0xa14                              ; __TEXT.__cstring+0x582c; str='disabled'
+0xfffffff008fa1ebc: adrp      x9, #0xfffffff00765c000
+0xfffffff008fa1ec0: add       x9, x9, #0xa0c                              ; __TEXT.__cstring+0x5824; str='enabled'
+0xfffffff008fa1ec4: cmp       w0, #0
+0xfffffff008fa1ec8: csel      x8, x9, x8, eq
+0xfffffff008fa1ecc: stp       x24, x8, [sp, #8]
+0xfffffff008fa1ed0: str       x19, [sp]
+0xfffffff008fa1ed4: adrp      x0, #0xfffffff00765c000
+0xfffffff008fa1ed8: add       x0, x0, #0xa1d                              ; __TEXT.__cstring+0x5835; str='%s (pid %u) not allowed for Restricted Execution Mode state (%s): code is not present in any trustcache\n'
+0xfffffff008fa1edc: b         #0xfffffff008fa220c                         ; local+0x4dc
+0xfffffff008fa1ee0: cmp       w25, #3
+0xfffffff008fa1ee4: b.eq      #0xfffffff008fa1f9c                         ; local+0x26c
+0xfffffff008fa1ee8: cmp       w25, #4
+0xfffffff008fa1eec: b.ne      #0xfffffff008fa1f64                         ; local+0x234
+0xfffffff008fa1ef0: mov       x0, x23
+0xfffffff008fa1ef4: bl        #0xfffffff008fbf648                         ; stub#114 got[114] raw=0x80110000037f4098
+0xfffffff008fa1ef8: mov       x19, x0
+0xfffffff008fa1efc: bl        #0xfffffff008fbfd48                         ; stub#226 got[226] raw=0x801100000386d624
+0xfffffff008fa1f00: adrp      x8, #0xfffffff00765c000
+0xfffffff008fa1f04: add       x8, x8, #0xa14                              ; __TEXT.__cstring+0x582c; str='disabled'
+0xfffffff008fa1f08: adrp      x9, #0xfffffff00765c000
+0xfffffff008fa1f0c: add       x9, x9, #0xa0c                              ; __TEXT.__cstring+0x5824; str='enabled'
+0xfffffff008fa1f10: cmp       w0, #0
+0xfffffff008fa1f14: csel      x8, x9, x8, eq
+0xfffffff008fa1f18: stp       x24, x8, [sp, #8]
+0xfffffff008fa1f1c: str       x19, [sp]
+0xfffffff008fa1f20: adrp      x0, #0xfffffff00765c000
+0xfffffff008fa1f24: add       x0, x0, #0xada                              ; __TEXT.__cstring+0x58f2; str='%s (pid %u) not allowed for Restricted Execution Mode state (%s)\n'
+0xfffffff008fa1f28: b         #0xfffffff008fa220c                         ; local+0x4dc
+0xfffffff008fa1f2c: bl        #0xfffffff008fbfd48                         ; stub#226 got[226] raw=0x801100000386d624
+0xfffffff008fa1f30: adrp      x8, #0xfffffff00765c000
+0xfffffff008fa1f34: add       x8, x8, #0xa14                              ; __TEXT.__cstring+0x582c; str='disabled'
+0xfffffff008fa1f38: adrp      x9, #0xfffffff00765c000
+0xfffffff008fa1f3c: add       x9, x9, #0xa0c                              ; __TEXT.__cstring+0x5824; str='enabled'
+0xfffffff008fa1f40: cmp       w0, #0
+0xfffffff008fa1f44: csel      x25, x9, x8, eq
+0xfffffff008fa1f48: mov       x0, x23
+0xfffffff008fa1f4c: bl        #0xfffffff008fbf648                         ; stub#114 got[114] raw=0x80110000037f4098
+0xfffffff008fa1f50: stp       x0, x24, [sp, #8]
+0xfffffff008fa1f54: str       x25, [sp]
+0xfffffff008fa1f58: adrp      x0, #0xfffffff00765c000
+0xfffffff008fa1f5c: add       x0, x0, #0x99f                              ; __TEXT.__cstring+0x57b7; str='Restricted Execution Mode state(%s): %s (pid %u) would be disallowed by policy, but is allowed by boot-args\n'
+0xfffffff008fa1f60: bl        #0xfffffff008fbf038                         ; stub#17 got[17] raw=0x8011000003a0df44
+0xfffffff008fa1f64: cbz       x23, #0xfffffff008fa1ff0
+0xfffffff008fa1f68: mov       x0, x23
+0xfffffff008fa1f6c: bl        #0xfffffff008fbf668                         ; stub#116 got[116] raw=0x80110000037f4120
+0xfffffff008fa1f70: cmp       w0, #5
+0xfffffff008fa1f74: b.ne      #0xfffffff008fa1fd8                         ; local+0x2a8
+0xfffffff008fa1f78: mov       x0, x19
+0xfffffff008fa1f7c: bl        #0xfffffff008fbfc78                         ; stub#213 got[213] raw=0x801100000382e7ec
+0xfffffff008fa1f80: mov       x20, x0
+0xfffffff008fa1f84: mov       x0, x19
+0xfffffff008fa1f88: bl        #0xfffffff008fbfbd8                         ; stub#203 got[203] raw=0x80110000038306c0
+0xfffffff008fa1f8c: stp       x0, x20, [sp]
+0xfffffff008fa1f90: adrp      x0, #0xfffffff00765c000
+0xfffffff008fa1f94: add       x0, x0, #0xb1c                              ; __TEXT.__cstring+0x5934; str='AMFI: hook..execve() killing %s (pid %u): Attempt to execute a Legacy VPN Plugin.\n'
+0xfffffff008fa1f98: b         #0xfffffff008fa220c                         ; local+0x4dc
+0xfffffff008fa1f9c: mov       x0, x23
+0xfffffff008fa1fa0: bl        #0xfffffff008fbf648                         ; stub#114 got[114] raw=0x80110000037f4098
+0xfffffff008fa1fa4: mov       x19, x0
+0xfffffff008fa1fa8: bl        #0xfffffff008fbfd48                         ; stub#226 got[226] raw=0x801100000386d624
+0xfffffff008fa1fac: adrp      x8, #0xfffffff00765c000
+0xfffffff008fa1fb0: add       x8, x8, #0xa14                              ; __TEXT.__cstring+0x582c; str='disabled'
+0xfffffff008fa1fb4: adrp      x9, #0xfffffff00765c000
+0xfffffff008fa1fb8: add       x9, x9, #0xa0c                              ; __TEXT.__cstring+0x5824; str='enabled'
+0xfffffff008fa1fbc: cmp       w0, #0
+0xfffffff008fa1fc0: csel      x8, x9, x8, eq
+0xfffffff008fa1fc4: stp       x24, x8, [sp, #8]
+0xfffffff008fa1fc8: str       x19, [sp]
+0xfffffff008fa1fcc: adrp      x0, #0xfffffff00765c000
+0xfffffff008fa1fd0: add       x0, x0, #0xa86                              ; __TEXT.__cstring+0x589e; str='%s (pid %u) not allowed for Restricted Execution Mode state (%s): code is unsigned\n'
+0xfffffff008fa1fd4: b         #0xfffffff008fa220c                         ; local+0x4dc
+0xfffffff008fa1fd8: mov       x0, x23
+0xfffffff008fa1fdc: bl        #0xfffffff008f9e6a0                         ; F217
+0xfffffff008fa1fe0: cbz       w0, #0xfffffff008fa1ff0
+0xfffffff008fa1fe4: mov       x0, x23
+0xfffffff008fa1fe8: bl        #0xfffffff008f9e6d4                         ; F218
+0xfffffff008fa1fec: tbz       w0, #0, #0xfffffff008fa2044
+0xfffffff008fa1ff0: ldr       x26, [x29, #0x18]
+0xfffffff008fa1ff4: bl        #0xfffffff008fbf598                         ; stub#103 got[103] raw=0x80110000037f3d58
+0xfffffff008fa1ff8: ldr       w8, [x26]
+0xfffffff008fa1ffc: and       w9, w8, #0x2000
+0xfffffff008fa2000: orr       w9, w0, w9
+0xfffffff008fa2004: cbz       w9, #0xfffffff008fa2088
+0xfffffff008fa2008: tbnz      w8, #0x19, #0xfffffff008fa2030
+0xfffffff008fa200c: mov       x0, x19
+0xfffffff008fa2010: bl        #0xfffffff008fbfc78                         ; stub#213 got[213] raw=0x801100000382e7ec
+0xfffffff008fa2014: mov       x20, x0
+0xfffffff008fa2018: mov       x0, x19
+0xfffffff008fa201c: bl        #0xfffffff008fbfbd8                         ; stub#203 got[203] raw=0x80110000038306c0
+0xfffffff008fa2020: stp       x0, x20, [sp]
+0xfffffff008fa2024: adrp      x0, #0xfffffff00765c000
+0xfffffff008fa2028: add       x0, x0, #0xbbf                              ; __TEXT.__cstring+0x59d7; str='AMFI: hook..execve() killing %s (pid %u): dyld signature cannot be verified. You either have a corrupt system image or a'
+0xfffffff008fa202c: b         #0xfffffff008fa220c                         ; local+0x4dc
+0xfffffff008fa2030: bl        #0xfffffff008fbf598                         ; stub#103 got[103] raw=0x80110000037f3d58
+0xfffffff008fa2034: ldr       w8, [x26]
+0xfffffff008fa2038: cbz       w0, #0xfffffff008fa2078
+0xfffffff008fa203c: mov       w9, #0x2200
+0xfffffff008fa2040: b         #0xfffffff008fa2080                         ; local+0x350
+0xfffffff008fa2044: mov       x0, x19
+0xfffffff008fa2048: bl        #0xfffffff008fbfc78                         ; stub#213 got[213] raw=0x801100000382e7ec
+0xfffffff008fa204c: mov       x20, x0
+0xfffffff008fa2050: mov       x0, x19
+0xfffffff008fa2054: bl        #0xfffffff008fbfbd8                         ; stub#203 got[203] raw=0x80110000038306c0
+0xfffffff008fa2058: mov       x19, x0
+0xfffffff008fa205c: mov       x0, x23
+0xfffffff008fa2060: bl        #0xfffffff008fbf648                         ; stub#114 got[114] raw=0x80110000037f4098
+0xfffffff008fa2064: stp       x20, x0, [sp, #8]
+0xfffffff008fa2068: str       x19, [sp]
+0xfffffff008fa206c: adrp      x0, #0xfffffff00765c000
+0xfffffff008fa2070: add       x0, x0, #0xb6f                              ; __TEXT.__cstring+0x5987; str="AMFI: hook..execve() killing %s (pid %u): '%s' is not signed as a main binary.\n"
+0xfffffff008fa2074: b         #0xfffffff008fa220c                         ; local+0x4dc
+0xfffffff008fa2078: tbnz      w8, #4, #0xfffffff008fa2088
+0xfffffff008fa207c: mov       w9, #0x200
+0xfffffff008fa2080: orr       w8, w8, w9
+0xfffffff008fa2084: str       w8, [x26]
+0xfffffff008fa2088: mov       w27, #0x8008
+0xfffffff008fa208c: movk      w27, #0x8000, lsl #16
+0xfffffff008fa2090: tst       w8, w27
+0xfffffff008fa2094: b.eq      #0xfffffff008fa20a8                         ; local+0x378
+0xfffffff008fa2098: mov       w9, #0x2a00
+0xfffffff008fa209c: movk      w9, #0x80, lsl #16
+0xfffffff008fa20a0: orr       w8, w8, w9
+0xfffffff008fa20a4: str       w8, [x26]
+0xfffffff008fa20a8: stp       xzr, xzr, [sp, #0x18]
+0xfffffff008fa20ac: add       x0, sp, #0x20
+0xfffffff008fa20b0: add       x3, sp, #0x18
+0xfffffff008fa20b4: mov       x1, x22
+0xfffffff008fa20b8: mov       x2, x21
+0xfffffff008fa20bc: bl        #0xfffffff008fa2414                         ; F285
+0xfffffff008fa20c0: tbz       w0, #0, #0xfffffff008fa21e4
+0xfffffff008fa20c4: cbz       x20, #0xfffffff008fa2198
+0xfffffff008fa20c8: mov       x21, x20
+0xfffffff008fa20cc: ldr       x16, [x21, #0x78]!
+0xfffffff008fa20d0: mov       x17, x21
+0xfffffff008fa20d4: movk      x17, #0x8b90, lsl #48
+0xfffffff008fa20d8: autda     x16, x17
+0xfffffff008fa20dc: mov       x17, x16
+0xfffffff008fa20e0: xpacd     x17
+0xfffffff008fa20e4: cmp       x16, x17
+0xfffffff008fa20e8: b.eq      #0xfffffff008fa20f0                         ; local+0x3c0
+0xfffffff008fa20ec: brk       #0xc472
+0xfffffff008fa20f0: mov       x0, x16
+0xfffffff008fa20f4: adrp      x25, #0xfffffff007ea5000
+0xfffffff008fa20f8: ldr       w1, [x25, #0xa68]
+0xfffffff008fa20fc: bl        #0xfffffff008fbfa58                         ; stub#179 got[179] raw=0x8011000003b2aaf8
+0xfffffff008fa2100: cbz       x0, #0xfffffff008fa2198
+0xfffffff008fa2104: mov       x23, x0
+0xfffffff008fa2108: ldr       x16, [x0]
+0xfffffff008fa210c: mov       x17, x0
+0xfffffff008fa2110: movk      x17, #0xcda1, lsl #48
+0xfffffff008fa2114: autda     x16, x17
+0xfffffff008fa2118: ldr       x8, [x16, #0x18]!
+0xfffffff008fa211c: movk      x16, #0x3607, lsl #48
+0xfffffff008fa2120: blraa     x8, x16
+0xfffffff008fa2124: cbz       w0, #0xfffffff008fa2410
+0xfffffff008fa2128: mov       x22, x0
+0xfffffff008fa212c: mov       x24, x21
+0xfffffff008fa2130: movk      x24, #0x8b90, lsl #48
+0xfffffff008fa2134: mov       x8, x23
+0xfffffff008fa2138: movk      x8, #0xcda1, lsl #48
+0xfffffff008fa213c: ldr       x16, [x23]
+0xfffffff008fa2140: autda     x16, x8
+0xfffffff008fa2144: ldr       x8, [x16, #0x28]!
+0xfffffff008fa2148: mov       x0, x23
+0xfffffff008fa214c: movk      x16, #0x3a87, lsl #48
+0xfffffff008fa2150: blraa     x8, x16
+0xfffffff008fa2154: ldr       x16, [x21]
+0xfffffff008fa2158: mov       x17, x24
+0xfffffff008fa215c: autda     x16, x17
+0xfffffff008fa2160: mov       x17, x16
+0xfffffff008fa2164: xpacd     x17
+0xfffffff008fa2168: cmp       x16, x17
+0xfffffff008fa216c: b.eq      #0xfffffff008fa2174                         ; local+0x444
+0xfffffff008fa2170: brk       #0xc472
+0xfffffff008fa2174: mov       x0, x16
+0xfffffff008fa2178: ldr       w1, [x25, #0xa68]
+0xfffffff008fa217c: mov       x2, #0
+0xfffffff008fa2180: bl        #0xfffffff008fbfa68                         ; stub#180 got[180] raw=0x8011000003b2ab90
+0xfffffff008fa2184: cmp       w22, #1
+0xfffffff008fa2188: b.ne      #0xfffffff008fa2198                         ; local+0x468
+0xfffffff008fa218c: adrp      x0, #0xfffffff00afea000
+0xfffffff008fa2190: add       x0, x0, #0x650                              ; __DATA.__bss+0x80
+0xfffffff008fa2194: bl        #0xfffffff008fbf0f8                         ; stub#29 got[29] raw=0x801100000399f2b0
+0xfffffff008fa2198: ldr       w8, [x26]
+0xfffffff008fa219c: tbnz      w8, #0, #0xfffffff008fa2234
+0xfffffff008fa21a0: tbz       w8, #0x1d, #0xfffffff008fa21bc
+0xfffffff008fa21a4: mov       x0, x19
+0xfffffff008fa21a8: bl        #0xfffffff008fbfc78                         ; stub#213 got[213] raw=0x801100000382e7ec
+0xfffffff008fa21ac: str       x0, [sp]
+0xfffffff008fa21b0: adrp      x0, #0xfffffff00765c000
+0xfffffff008fa21b4: add       x0, x0, #0xcca                              ; __TEXT.__cstring+0x5ae2; str='AMFI: process with pid %u is not CS_VALID, not honoring entitlements.\n'
+0xfffffff008fa21b8: bl        #0xfffffff008fbf038                         ; stub#17 got[17] raw=0x8011000003a0df44
+0xfffffff008fa21bc: ldr       x0, [sp, #0x20]
+0xfffffff008fa21c0: cbz       x0, #0xfffffff008fa2214
+0xfffffff008fa21c4: ldr       x16, [x0]
+0xfffffff008fa21c8: mov       x17, x0
+0xfffffff008fa21cc: movk      x17, #0xcda1, lsl #48
+0xfffffff008fa21d0: autda     x16, x17
+0xfffffff008fa21d4: ldr       x8, [x16, #0x28]!
+0xfffffff008fa21d8: movk      x16, #0x3a87, lsl #48
+0xfffffff008fa21dc: blraa     x8, x16
+0xfffffff008fa21e0: b         #0xfffffff008fa23f8                         ; local+0x6c8
+0xfffffff008fa21e4: mov       x0, x19
+0xfffffff008fa21e8: bl        #0xfffffff008fbfc78                         ; stub#213 got[213] raw=0x801100000382e7ec
+0xfffffff008fa21ec: mov       x20, x0
+0xfffffff008fa21f0: mov       x0, x19
+0xfffffff008fa21f4: bl        #0xfffffff008fbfbd8                         ; stub#203 got[203] raw=0x80110000038306c0
+0xfffffff008fa21f8: ldr       x8, [sp, #0x18]
+0xfffffff008fa21fc: stp       x20, x8, [sp, #8]
+0xfffffff008fa2200: str       x0, [sp]
+0xfffffff008fa2204: adrp      x0, #0xfffffff00765c000
+0xfffffff008fa2208: add       x0, x0, #0xc93                              ; __TEXT.__cstring+0x5aab; str='AMFI: hook..execve() killing %s (pid %u): %s\n'
+0xfffffff008fa220c: bl        #0xfffffff008fbf038                         ; stub#17 got[17] raw=0x8011000003a0df44
+0xfffffff008fa2210: mov       w0, #1
+0xfffffff008fa2214: ldp       x29, x30, [sp, #0x80]
+0xfffffff008fa2218: ldp       x20, x19, [sp, #0x70]
+0xfffffff008fa221c: ldp       x22, x21, [sp, #0x60]
+0xfffffff008fa2220: ldp       x24, x23, [sp, #0x50]
+0xfffffff008fa2224: ldp       x26, x25, [sp, #0x40]
+0xfffffff008fa2228: ldp       x28, x27, [sp, #0x30]
+0xfffffff008fa222c: add       sp, sp, #0x90
+0xfffffff008fa2230: retab
+0xfffffff008fa2234: ldr       x19, [sp, #0x20]
+0xfffffff008fa2238: cbz       x20, #0xfffffff008fa22a8
+0xfffffff008fa223c: cbz       x19, #0xfffffff008fa22a8
+0xfffffff008fa2240: ldr       x16, [x19]
+0xfffffff008fa2244: mov       x17, x19
+0xfffffff008fa2248: movk      x17, #0xcda1, lsl #48
+0xfffffff008fa224c: autda     x16, x17
+0xfffffff008fa2250: ldr       x8, [x16, #0x20]!
+0xfffffff008fa2254: mov       x0, x19
+0xfffffff008fa2258: movk      x16, #0x2e4a, lsl #48
+0xfffffff008fa225c: blraa     x8, x16
+0xfffffff008fa2260: ldr       x16, [x20, #0x78]!
+0xfffffff008fa2264: mov       x17, x20
+0xfffffff008fa2268: movk      x17, #0x8b90, lsl #48
+0xfffffff008fa226c: autda     x16, x17
+0xfffffff008fa2270: mov       x17, x16
+0xfffffff008fa2274: xpacd     x17
+0xfffffff008fa2278: cmp       x16, x17
+0xfffffff008fa227c: b.eq      #0xfffffff008fa2284                         ; local+0x554
+0xfffffff008fa2280: brk       #0xc472
+0xfffffff008fa2284: mov       x0, x16
+0xfffffff008fa2288: adrp      x8, #0xfffffff007ea5000
+0xfffffff008fa228c: ldr       w1, [x8, #0xa68]
+0xfffffff008fa2290: mov       x2, x19
+0xfffffff008fa2294: bl        #0xfffffff008fbfa68                         ; stub#180 got[180] raw=0x8011000003b2ab90
+0xfffffff008fa2298: adrp      x0, #0xfffffff00afea000
+0xfffffff008fa229c: add       x0, x0, #0x654                              ; __DATA.__bss+0x84
+0xfffffff008fa22a0: bl        #0xfffffff008fbf0f8                         ; stub#29 got[29] raw=0x801100000399f2b0
+0xfffffff008fa22a4: b         #0xfffffff008fa22ac                         ; local+0x57c
+0xfffffff008fa22a8: cbz       x19, #0xfffffff008fa23dc
+0xfffffff008fa22ac: adrp      x1, #0xfffffff00765c000
+0xfffffff008fa22b0: add       x1, x1, #0xd11                              ; __TEXT.__cstring+0x5b29; str='com.apple.private.security.install'
+0xfffffff008fa22b4: mov       x0, x19
+0xfffffff008fa22b8: bl        #0xfffffff008faa29c                         ; F444
+0xfffffff008fa22bc: mov       x20, x0
+0xfffffff008fa22c0: adrp      x1, #0xfffffff00765c000
+0xfffffff008fa22c4: add       x1, x1, #0xd34                              ; __TEXT.__cstring+0x5b4c; str='com.apple.rootless.install'
+0xfffffff008fa22c8: mov       x0, x19
+0xfffffff008fa22cc: bl        #0xfffffff008faa29c                         ; F444
+0xfffffff008fa22d0: mov       x21, x0
+0xfffffff008fa22d4: adrp      x1, #0xfffffff00765c000
+0xfffffff008fa22d8: add       x1, x1, #0xd4f                              ; __TEXT.__cstring+0x5b67; str='com.apple.private.security.install.heritable'
+0xfffffff008fa22dc: mov       x0, x19
+0xfffffff008fa22e0: bl        #0xfffffff008faa29c                         ; F444
+0xfffffff008fa22e4: mov       x22, x0
+0xfffffff008fa22e8: adrp      x1, #0xfffffff00765c000
+0xfffffff008fa22ec: add       x1, x1, #0xd7c                              ; __TEXT.__cstring+0x5b94; str='com.apple.rootless.install.heritable'
+0xfffffff008fa22f0: mov       x0, x19
+0xfffffff008fa22f4: bl        #0xfffffff008faa29c                         ; F444
+0xfffffff008fa22f8: orr       w28, w22, w0
+0xfffffff008fa22fc: adrp      x1, #0xfffffff00765c000
+0xfffffff008fa2300: add       x1, x1, #0xda1                              ; __TEXT.__cstring+0x5bb9; str='com.apple.private.security.restricted-nvram-variables.heritable'
+0xfffffff008fa2304: mov       x0, x19
+0xfffffff008fa2308: bl        #0xfffffff008faa29c                         ; F444
+0xfffffff008fa230c: mov       x22, x0
+0xfffffff008fa2310: adrp      x1, #0xfffffff00765c000
+0xfffffff008fa2314: add       x1, x1, #0xde1                              ; __TEXT.__cstring+0x5bf9; str='com.apple.rootless.restricted-nvram-variables.heritable'
+0xfffffff008fa2318: mov       x0, x19
+0xfffffff008fa231c: bl        #0xfffffff008faa29c                         ; F444
+0xfffffff008fa2320: mov       x23, x0
+0xfffffff008fa2324: adrp      x1, #0xfffffff00765c000
+0xfffffff008fa2328: add       x1, x1, #0xe19                              ; __TEXT.__cstring+0x5c31; str='com.apple.private.security.datavault.controller'
+0xfffffff008fa232c: mov       x0, x19
+0xfffffff008fa2330: bl        #0xfffffff008faa29c                         ; F444
+0xfffffff008fa2334: mov       x24, x0
+0xfffffff008fa2338: adrp      x1, #0xfffffff00765c000
+0xfffffff008fa233c: add       x1, x1, #0xe49                              ; __TEXT.__cstring+0x5c61; str='com.apple.rootless.datavault.controller'
+0xfffffff008fa2340: mov       x0, x19
+0xfffffff008fa2344: bl        #0xfffffff008faa29c                         ; F444
+0xfffffff008fa2348: mov       x25, x0
+0xfffffff008fa234c: adrp      x1, #0xfffffff007658000
+0xfffffff008fa2350: add       x1, x1, #0xe06                              ; __TEXT.__cstring+0x1c1e; str='get-task-allow'
+0xfffffff008fa2354: mov       x0, x19
+0xfffffff008fa2358: bl        #0xfffffff008faa29c                         ; F444
+0xfffffff008fa235c: tbnz      w20, #0, #0xfffffff008fa2364
+0xfffffff008fa2360: cbz       w21, #0xfffffff008fa2370
+0xfffffff008fa2364: ldr       w8, [x26]
+0xfffffff008fa2368: orr       w8, w8, #8
+0xfffffff008fa236c: str       w8, [x26]
+0xfffffff008fa2370: orr       w8, w24, w25
+0xfffffff008fa2374: cbz       w28, #0xfffffff008fa238c
+0xfffffff008fa2378: ldr       w9, [x26]
+0xfffffff008fa237c: mov       w10, #8
+0xfffffff008fa2380: movk      w10, #0x80, lsl #16
+0xfffffff008fa2384: orr       w9, w9, w10
+0xfffffff008fa2388: str       w9, [x26]
+0xfffffff008fa238c: orr       w9, w22, w23
+0xfffffff008fa2390: cbz       w8, #0xfffffff008fa23a0
+0xfffffff008fa2394: ldr       w8, [x26]
+0xfffffff008fa2398: orr       w8, w8, #0x80000000
+0xfffffff008fa239c: str       w8, [x26]
+0xfffffff008fa23a0: cbz       w9, #0xfffffff008fa23b8
+0xfffffff008fa23a4: ldr       w8, [x26]
+0xfffffff008fa23a8: mov       w9, #0x8000
+0xfffffff008fa23ac: movk      w9, #0x80, lsl #16
+0xfffffff008fa23b0: orr       w8, w8, w9
+0xfffffff008fa23b4: str       w8, [x26]
+0xfffffff008fa23b8: ldr       x16, [x19]
+0xfffffff008fa23bc: mov       x17, x19
+0xfffffff008fa23c0: movk      x17, #0xcda1, lsl #48
+0xfffffff008fa23c4: autda     x16, x17
+0xfffffff008fa23c8: ldr       x8, [x16, #0x28]!
+0xfffffff008fa23cc: mov       x0, x19
+0xfffffff008fa23d0: movk      x16, #0x3a87, lsl #48
+0xfffffff008fa23d4: blraa     x8, x16
+0xfffffff008fa23d8: ldr       w8, [x26]
+0xfffffff008fa23dc: tst       w8, w27
+0xfffffff008fa23e0: b.eq      #0xfffffff008fa23f8                         ; local+0x6c8
+0xfffffff008fa23e4: mov       w0, #0
+0xfffffff008fa23e8: mov       w9, #0x2a00
+0xfffffff008fa23ec: orr       w8, w8, w9
+0xfffffff008fa23f0: str       w8, [x26]
+0xfffffff008fa23f4: b         #0xfffffff008fa2214                         ; local+0x4e4
+0xfffffff008fa23f8: mov       w0, #0
+0xfffffff008fa23fc: b         #0xfffffff008fa2214                         ; local+0x4e4
+0xfffffff008fa2400: bl        #0xfffffff008fbe110                         ; F876
+0xfffffff008fa2404: bl        #0xfffffff008fbe100                         ; F875
+0xfffffff008fa2408: bl        #0xfffffff008fbe0f0                         ; F874
+0xfffffff008fa240c: bl        #0xfffffff008fbe0d0                         ; F872
+0xfffffff008fa2410: bl        #0xfffffff008fbe0e0                         ; F873
+
+== normalised diff ==
+--- old
++++ new
+@@ -21,7 +21,7 @@
+ bl #TGT
+ cbnz w0, #TGT
+ adrp x8, #TGT
+-ldr x8, [x8, #0x2e8]
++ldr x8, [x8, #0xd10]
+ ldr w24, [x8]
+ mov x0, x22
+ mov x1, x21
+@@ -36,10 +36,10 @@
+ bl #TGT
+ stp x0, x20, [sp]
+ adrp x0, #TGT
+-add x0, x0, #0x536
+-bl #TGT
+-adrp x8, #TGT
+-ldr x8, [x8, #0x2f0]
++add x0, x0, #0x926
++bl #TGT
++adrp x8, #TGT
++ldr x8, [x8, #0xd18]
+ ldr w9, [x8]
+ add w9, w9, #1
+ str w9, [x8]
+@@ -54,10 +54,10 @@
+ mov x0, x24
+ bl #TGT
+ adrp x8, #TGT
+-ldr x16, [x8, #0xd0]
++ldr x16, [x8, #0x530]
+ cbz x16, #TGT
+ adrp x17, #TGT
+-add x17, x17, #0xd0
++add x17, x17, #0x530
+ movk x17, #0xe383, lsl #48
+ autda x16, x17
+ mov x17, x16
+@@ -96,15 +96,15 @@
+ mov x19, x0
+ bl #TGT
+ adrp x8, #TGT
+-add x8, x8, #0x624
++add x8, x8, #0xa14
+ adrp x9, #TGT
+-add x9, x9, #0x61c
++add x9, x9, #0xa0c
+ cmp w0, #0
+ csel x8, x9, x8, eq
+ stp x24, x8, [sp, #8]
+ str x19, [sp]
+ adrp x0, #TGT
+-add x0, x0, #0x62d
++add x0, x0, #0xa1d
+ b #TGT
+ cmp w25, #3
+ b.eq #TGT
+@@ -115,21 +115,21 @@
+ mov x19, x0
+ bl #TGT
+ adrp x8, #TGT
+-add x8, x8, #0x624
++add x8, x8, #0xa14
+ adrp x9, #TGT
+-add x9, x9, #0x61c
++add x9, x9, #0xa0c
+ cmp w0, #0
+ csel x8, x9, x8, eq
+ stp x24, x8, [sp, #8]
+ str x19, [sp]
+ adrp x0, #TGT
+-add x0, x0, #0x6ea
+-b #TGT
+-bl #TGT
+-adrp x8, #TGT
+-add x8, x8, #0x624
++add x0, x0, #0xada
++b #TGT
++bl #TGT
++adrp x8, #TGT
++add x8, x8, #0xa14
+ adrp x9, #TGT
+-add x9, x9, #0x61c
++add x9, x9, #0xa0c
+ cmp w0, #0
+ csel x25, x9, x8, eq
+ mov x0, x23
+@@ -137,7 +137,7 @@
+ stp x0, x24, [sp, #8]
+ str x25, [sp]
+ adrp x0, #TGT
+-add x0, x0, #0x5af
++add x0, x0, #0x99f
+ bl #TGT
+ cbz x23, #TGT
+ mov x0, x23
+@@ -151,8 +151,29 @@
+ bl #TGT
+ stp x0, x20, [sp]
+ adrp x0, #TGT
+-add x0, x0, #0x72c
+-b #TGT
++add x0, x0, #0xb1c
++b #TGT
++mov x0, x23
++bl #TGT
++mov x19, x0
++bl #TGT
++adrp x8, #TGT
++add x8, x8, #0xa14
++adrp x9, #TGT
++add x9, x9, #0xa0c
++cmp w0, #0
++csel x8, x9, x8, eq
++stp x24, x8, [sp, #8]
++str x19, [sp]
++adrp x0, #TGT
++add x0, x0, #0xa86
++b #TGT
++mov x0, x23
++bl #TGT
++cbz w0, #TGT
++mov x0, x23
++bl #TGT
++tbz w0, #0, #TGT
+ ldr x26, [x29, #0x18]
+ bl #TGT
+ ldr w8, [x26]
+@@ -167,27 +188,25 @@
+ bl #TGT
+ stp x0, x20, [sp]
+ adrp x0, #TGT
+-add x0, x0, #0x77f
+-b #TGT
+-mov x0, x23
+-bl #TGT
+-mov x19, x0
+-bl #TGT
+-adrp x8, #TGT
+-add x8, x8, #0x624
+-adrp x9, #TGT
+-add x9, x9, #0x61c
+-cmp w0, #0
+-csel x8, x9, x8, eq
+-stp x24, x8, [sp, #8]
+-str x19, [sp]
+-adrp x0, #TGT
+-add x0, x0, #0x696
++add x0, x0, #0xbbf
+ b #TGT
+ bl #TGT
+ ldr w8, [x26]
+ cbz w0, #TGT
+ mov w9, #0x2200
++b #TGT
++mov x0, x19
++bl #TGT
++mov x20, x0
++mov x0, x19
++bl #TGT
++mov x19, x0
++mov x0, x23
++bl #TGT
++stp x20, x0, [sp, #8]
++str x19, [sp]
++adrp x0, #TGT
++add x0, x0, #0xb6f
+ b #TGT
+ tbnz w8, #4, #TGT
+ mov w9, #0x200
+@@ -221,7 +240,7 @@
+ brk #0xc472
+ mov x0, x16
+ adrp x25, #TGT
+-ldr w1, [x25, #0x40]
++ldr w1, [x25, #0xa68]
+ bl #TGT
+ cbz x0, #TGT
+ mov x23, x0
+@@ -253,13 +272,13 @@
+ b.eq #TGT
+ brk #0xc472
+ mov x0, x16
+-ldr w1, [x25, #0x40]
++ldr w1, [x25, #0xa68]
+ mov x2, #0
+ bl #TGT
+ cmp w22, #1
+ b.ne #TGT
+ adrp x0, #TGT
+-add x0, x0, #0x1f0
++add x0, x0, #0x650
+ bl #TGT
+ ldr w8, [x26]
+ tbnz w8, #0, #TGT
+@@ -268,7 +287,7 @@
+ bl #TGT
+ str x0, [sp]
+ adrp x0, #TGT
+-add x0, x0, #0x88a
++add x0, x0, #0xcca
+ bl #TGT
+ ldr x0, [sp, #0x20]
+ cbz x0, #TGT
+@@ -289,7 +308,7 @@
+ stp x20, x8, [sp, #8]
+ str x0, [sp]
+ adrp x0, #TGT
+-add x0, x0, #0x853
++add x0, x0, #0xc93
+ bl #TGT
+ mov w0, #1
+ ldp x29, x30, [sp, #0x80]
+@@ -322,56 +341,56 @@
+ brk #0xc472
+ mov x0, x16
+ adrp x8, #TGT
+-ldr w1, [x8, #0x40]
++ldr w1, [x8, #0xa68]
+ mov x2, x19
+ bl #TGT
+ adrp x0, #TGT
+-add x0, x0, #0x1f4
++add x0, x0, #0x654
+ bl #TGT
+ b #TGT
+ cbz x19, #TGT
+ adrp x1, #TGT
+-add x1, x1, #0x8d1
+-mov x0, x19
+-bl #TGT
+-mov x20, x0
+-adrp x1, #TGT
+-add x1, x1, #0x8f4
++add x1, x1, #0xd11
++mov x0, x19
++bl #TGT
++mov x20, x0
++adrp x1, #TGT
++add x1, x1, #0xd34
+ mov x0, x19
+ bl #TGT
+ mov x21, x0
+ adrp x1, #TGT
+-add x1, x1, #0x90f
++add x1, x1, #0xd4f
+ mov x0, x19
+ bl #TGT
+ mov x22, x0
+ adrp x1, #TGT
+-add x1, x1, #0x93c
++add x1, x1, #0xd7c
+ mov x0, x19
+ bl #TGT
+ orr w28, w22, w0
+ adrp x1, #TGT
+-add x1, x1, #0x961
++add x1, x1, #0xda1
+ mov x0, x19
+ bl #TGT
+ mov x22, x0
+ adrp x1, #TGT
+-add x1, x1, #0x9a1
++add x1, x1, #0xde1
+ mov x0, x19
+ bl #TGT
+ mov x23, x0
+ adrp x1, #TGT
+-add x1, x1, #0x9d9
++add x1, x1, #0xe19
+ mov x0, x19
+ bl #TGT
+ mov x24, x0
+ adrp x1, #TGT
+-add x1, x1, #0xa09
++add x1, x1, #0xe49
+ mov x0, x19
+ bl #TGT
+ mov x25, x0
+ adrp x1, #TGT
+-add x1, x1, #0xa16
++add x1, x1, #0xe06
+ mov x0, x19
+ bl #TGT
+ tbnz w20, #0, #TGT
