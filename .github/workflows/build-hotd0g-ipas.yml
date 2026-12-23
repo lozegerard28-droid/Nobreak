@@ -143,8 +143,9 @@ jobs:
           sudo mv /tmp/xtool /usr/local/bin/xtool
           hash -r
           xtool --version || xtool --help | head -3
-          yes | xtool setup || true
-          yes | xtool sdk || true
+          # Pas de `xtool setup` (interactif : login Apple + chemin Xcode.xip —
+          # impossible sans provisioning). On tente le build tel quel : s'il exige
+          # setup/SDK, l'étape suivante affichera l'erreur exacte.
           swift sdk list || true
 
       - name: Build unsigned IPA (xtool xcodebuild)
