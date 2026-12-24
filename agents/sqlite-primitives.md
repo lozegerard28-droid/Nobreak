@@ -235,9 +235,17 @@ Constante = **`0x00000070e44484f0`**. Décomposition :
   fichier**). Si ses bits `0x80`/`0x100` étaient actifs, le code pourrait
   effacer `0x400000` (sauf si `0x80`) et positionner `SQLITE_Defensive`. Valant
   0 par défaut, `SQLITE_Fts3Tokenizer` reste actif.
-- backupd n'importe ni `sqlite3_db_config`, ni `sqlite3_config`, ni
-  `sqlite3_create_function`, ni `sqlite3_auto_extension` : aucun réglage
-  d'exécution ne désactive ce flag.
+- backupd n'importe ni `sqlite3_db_config`, ni `sqlite3_config`, ni `sqlite3_create_function`,
+  ni `sqlite3_auto_extension` : aucun réglage d'exécution ne désactive ce flag.
+- **Mise à jour 24/12/2026 (soir, oracle in-app)** : sur l'iPhone, le lanceur READONLY +
+  `VACUUM INTO` de hotd0g échoue encore sur `SELECT v FROM pwn` (rc=11, `malformed database
+  schema (pwn) - table pwn already exists`) : la connexion de l'app est en mode **defensive**
+  (Darwin l'active par défaut pour les SDK récents) et depuis SQLite 3.44 `PRAGMA
+  writable_schema=ON` y est ignoré. Reproduction labo 3.54.0 : `SQLITE_DBCONFIG_DEFENSIVE=1` +
+  PRAGMA → mêmes lignes ; `sqlite3_db_config(db, 1010, 0)` + PRAGMA ou `sqlite3_db_config(db,
+  1011, 1)` seul → `pwn=hex | 1`. `_sqlite3_db_config` est exporté par le dylib 27.3 (ops
+  1010/1011 génériques : masques `0x10000000`, `0x8000001`). Correctif : `lab/tests/patch_hotd0g.py`
+  + lecture brute des pages (`hd_vac_raw_table`).
 
 ### 2.4 Tests locaux (SQLite 3.54.0 reconstruit, mêmes options clés)
 

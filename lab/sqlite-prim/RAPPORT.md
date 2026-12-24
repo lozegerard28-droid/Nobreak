@@ -248,6 +248,15 @@ Constante = **`0x00000070e44484f0`**. Décomposition :
   (appels non résolus) qui peut effacer `0x400000` ; et la mesure C1 dans BackupAgent2
   montre le drapeau inactif (NULL). Le mot `0x1edec23c4` est peut-être écrit au runtime
   (aucun écrivain trouvé dans `__text`). Détail : `agents/test-c/protocole.md` §9.1.
+  **Mise à jour 24/12/2026 (soir, oracle in-app)** : le 2ᵉ essai sur l'iPhone (hotd0g, lanceur
+  READONLY + `VACUUM INTO`) échoue encore sur `SELECT v FROM pwn` (rc=11, `malformed database
+  schema (pwn) - table pwn already exists`). Reproduction labo 3.54.0 : `SQLITE_DBCONFIG_DEFENSIVE=1`
+  + `PRAGMA writable_schema=ON` → **mêmes lignes** (depuis 3.44 le pragma est ignoré en mode
+  defensive) ; `sqlite3_db_config(db, 1010, 0)` + PRAGMA, ou `sqlite3_db_config(db, 1011, 1)`
+  seul → `pwn=hex | 1`, `leak=error: no such table: leak`. La connexion de l'app est donc en mode
+  **defensive** (politique Darwin pour SDK récents). Dans le dylib 27.3, `_sqlite3_db_config` est
+  exporté ; ops 1010/1011 = chemin générique des drapeaux (masques `0x10000000`, `0x8000001`).
+  Correctif dans `lab/tests/patch_hotd0g.py` (+ lecture brute des pages, `hd_vac_raw_table`).
 
 ### 2.4 Tests locaux (SQLite 3.54.0 reconstruit, mêmes options clés)
 

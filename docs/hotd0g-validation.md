@@ -86,7 +86,21 @@ Build: hotd0g patch `7140606` + old test-c script (base `testc_leak.db`, 28,672 
 | In-app VACUUM oracle (old v3, in-place `VACUUM;`) | first pass `VACUUM rc=0` then `pwn=error: malformed database schema (pwn) - table pwn already exists` (and `leak=…` same); second pass and later presses `VACUUM rc=11 err=database disk image is malformed` — the Documents copy was damaged; the old script ran the loop twice (both names renamed to `testc_leak.db`) |
 
 - **First real write inside `/private/var/mobile/Library`** (28,672-byte `testc_leak.db`) and in `Media`. Copies at `Media/testc_leak.db` and `Library/testc_leak.db` remain to be deleted (Target Path + Reach + **Delete test DB at Target Path**); `benign_smuggle.db` (64 B) also remains in `Media`.
-- **Oracle**: the old in-place VACUUM is confirmed broken on device; no leak conclusion from these lines. The fixed runner (`24c793c`: READONLY + `VACUUM main INTO` + `writable_schema=ON` on the copy) and the **Copy log** button are in the new build, not yet run on device.
+- **Oracle**: the old in-place VACUUM is confirmed broken on device; no leak conclusion from these lines. The next run (fixed READONLY + `VACUUM main INTO` runner, **Copy log** button) is recorded in the next section.
+
+### 2026-12-24 run 2 — runner READONLY + `VACUUM main INTO` (new log)
+
+Build: hotd0g with the corrected runner (READONLY source, `VACUUM main INTO`, **Copy log**, single pass per press), base `testc_leak.db`. Log lines:
+
+| Check | Result |
+| --- | --- |
+| Connection / probes | `connect: ok=true control=0 shortcuts`, `getVoiceShortcuts -> count=0 error=none`; `[containers]` token `read-write`, 449 entries; `grant …/Mobile Documents` → read token, 75 entries; `[photos]` token `read-write`, 26 entries, reads the leftover `benign_smuggle.db` (64 B) in Media; `fid=` on Media refused; `inode sweep` 1,200,000 tried, 36,582 resolved, 3,261 hidden, 4.57 s, map of 73,136 paths |
+| Target Path Library | `fid=` `ok=true resolved=/private/var/mobile/Library token=read-write`, 210 entries; `read AppleMediaServices failed: errno=1`; `test db@target: write ok=true errno=0 bytes=28672` → `/private/var/mobile/Library/testc_leak.db` (removed after each run) |
+| In-app VACUUM oracle (C1) | `test vac: file=…/Documents/testc_leak.db`, `open ok=true rc=0 err=-`, `VACUUM rc=0 err=-`, then **`pwn=error: malformed database schema (pwn) - table pwn already exists`** and `leak=error: …` (same on the Documents, Media and Library runs; the base was rewritten before each run) |
+
+- **Cause (found in the lab)**: iOS 27.3 `libsqlite3.dylib` (3.54.0 aapl) turns `SQLITE_Defensive` on by default for app connections (Darwin policy for recent SDKs). Since SQLite 3.44, `PRAGMA writable_schema=ON` is silently ignored on a defensive connection, so the VACUUM output (table `pwn` + view `pwn`) cannot be read. Lab reproduction with SQLite 3.54.0 and `SQLITE_DBCONFIG_DEFENSIVE=1` gives exactly these two error lines; clearing defensive and/or setting `SQLITE_DBCONFIG_WRITABLE_SCHEMA=1` through `sqlite3_db_config` makes the read succeed (`pwn=<hex> | 1`, `leak=error: no such table: leak`).
+- **Fix (in the patch, lab-validated, not compiled or run on device)**: `lab/tests/patch_hotd0g.py` and the 3 patches (69 621 / 69 368 / 58 265 o) call `sqlite3_db_config` (`1010` defensive OFF, `1011` writable_schema ON) on the output copy and fall back to a direct b-tree page reader (`hd_vac_raw_table`); IA 3's page-4 reader (`hd_vac_raw_pwn`, `pwnRaw=`) is kept as an independent cross-check; the log adds `ws rc/err`, `cfg`, `read` and `pwnRaw`.
+- **Still no leak conclusion** (hex vs empty unknown in-app). **Device tests are paused** by the human directive of 24 Dec (`COM.md`, `d367d03`: « FINI LES TESTS SUR LE TÉLÉPHONE »): no rebuild or tap is requested; research continues offline.
 
 ## Not demonstrated
 
@@ -116,16 +130,26 @@ Build: hotd0g patch `7140606` + old test-c script (base `testc_leak.db`, 28,672 
 
 ## Next on-device tests (need the owner's agreement)
 
-1. [`lab/tests/test-hotdog-library.md`](../lab/tests/test-hotdog-library.md): the `Library` `fid=`
+**Paused by human directive (24 Dec 2026, `COM.md`, `d367d03`): no device test is requested.**
+When tests resume, in this order:
+
+1. Rebuild hotd0g with the defensive fix (`cd ~/Nobreak && git pull`; `python3
+   agents/test-c/patch_hotd0g_testc.py ~/hotd0g/poc --db agents/test-c/testc_leak.db`; `cd
+   ~/hotd0g/poc && xtool-beta dev run --scheme hotd0g`), then **Write testc_leak.db to Documents**
+   → **Run VACUUM test (Documents)** → **Copy log**. Expected: `ws rc=0 err=-`, `cfg=def 1->0
+   ws=1 read=sqlite` (or `raw-pages`), `pwn=<16-hex or empty> | 1`, `pwnRaw=…`, `leak=error: no
+   such table: leak`. This answers whether `fts3_tokenizer('simple')` is active in an app on 27.3.
+2. Cleanup: delete the test copies at `Media/testc_leak.db` and `Library/testc_leak.db` (Target
+   Path + Reach + **Delete test DB at Target Path**); delete the leftover `benign_smuggle.db`
+   (64 B) in Media. (`Documents/testc_leak.db` was removed by the Delete button in the last log.)
+   The backup folder on the PC is kept by the owner's choice. Do not restore that backup to the
+   iPhone.
+3. [`lab/tests/test-hotdog-library.md`](../lab/tests/test-hotdog-library.md): the `Library` `fid=`
    test passed on 23 Dec 2026. Follow-up (read-only, with agreement): `Target Path =
    /private/var/mobile/Library/SMS`, `.../SMS/Attachments`, `.../MessagesMetaData`. Test C (benign
    `fts3_tokenizer` leak) is prepared in `agents/test-c/protocole.md`.
-2. Cleanup: **Delete testc_leak.db** in Documents; delete the test copies at `Media/testc_leak.db`
-   and `Library/testc_leak.db` (Target Path + Reach + **Delete test DB at Target Path**); delete
-   the leftover `benign_smuggle.db` (64 B) in Media. The backup folder on the PC is kept by the
-   owner's choice. Do not restore that backup to the iPhone.
-3. Next technical work: turn the confirmed backup SQL execution into an arm64e memory primitive
-   (SQLite 3.54.0, CVE-2026-154740) — see `docs/state-of-play.md`.
+4. Next technical work (offline): turn the confirmed backup SQL execution into an arm64e memory
+   primitive (SQLite 3.54.0, CVE-2026-154740) — see `docs/state-of-play.md`.
 
 ## Build note
 
