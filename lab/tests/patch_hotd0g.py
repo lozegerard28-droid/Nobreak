@@ -150,6 +150,7 @@ RUN_FUNC = '''    // Run VACUUM locally on the written test DB: READONLY source,
         console.append("test vac: VACUUM rc=\\(r["vacuumRc"] ?? "?") err=\\(r["vacuumErr"] ?? "-")")
         console.append("test vac: ws rc=\\(r["wsRc"] ?? "?") err=\\(r["wsErr"] ?? "-")")
         console.append("test vac: pwn=\\(r["pwn"] ?? "?")")
+        console.append("test vac: pwnRaw=\\(r["pwnRaw"] ?? "-")")
         console.append("test vac: leak=\\(r["leak"] ?? "?")")
     }
 '''
@@ -211,6 +212,72 @@ static const char *(*g_vac_errmsg)(void *);
 
 static int hd_vac_dummy_cb(void *a, int b, char **c, char **d) {
     (void)a; (void)b; (void)c; (void)d; return 0;
+}
+
+// --- raw reader: parse the pwn table's leaf page straight from bytes.
+// iOS ignores PRAGMA writable_schema=ON (exec rc=0 but reads still fail with
+// "table pwn already exists"), so the sqlite path is unusable on-device; the
+// output file itself is plain SQLite, so parse page 4 (victim=2, junk=3,
+// pwn=4 for this payload) as a table-leaf btree and pull out the text cells.
+static uint64_t hd_vac_varint(const uint8_t *p, int *adv) {
+    uint64_t v = 0;
+    for (int i = 0; i < 9; i++) {
+        uint8_t x = p[i];
+        if (i == 8) { v = (v << 8) | x; *adv = 9; return v; }
+        v = (v << 7) | (x & 0x7F);
+        if (!(x & 0x80)) { *adv = i + 1; return v; }
+    }
+    return v;
+}
+
+static NSString *hd_vac_raw_pwn(NSString *path) {
+    NSData *d = [NSData dataWithContentsOfFile:path];
+    if (!d || d.length < 4096) return @"raw: file read fail";
+    const uint8_t *b = (const uint8_t *)d.bytes;
+    long len = (long)d.length;
+    int ps = (b[16] << 8) | b[17];
+    if (ps == 1) ps = 65536;
+    if (ps < 512 || ps > 65536) return @"raw: bad page size";
+    int pageNo = 4;  // pwn rootpage for this payload
+    if ((long)pageNo * ps > len) return @"raw: page4 out of range";
+    const uint8_t *pg = b + ((long)pageNo - 1) * ps;
+    if (pg[0] != 0x0D) return [NSString stringWithFormat:@"raw: page type 0x%02X (want 0x0D)", pg[0]];
+    int cells = (pg[3] << 8) | pg[4];
+    NSMutableArray *texts = [NSMutableArray array];
+    for (int i = 0; i < cells && i < 64; i++) {
+        int coff = (pg[8 + 2 * i] << 8) | pg[8 + 2 * i + 1];
+        if (coff <= 0 || coff + 3 >= ps) continue;
+        const uint8_t *c = pg + coff;
+        int a1 = 0; uint64_t plen = hd_vac_varint(c, &a1);
+        int a2 = 0; hd_vac_varint(c + a1, &a2);
+        const uint8_t *rec = c + a1 + a2;
+        if (plen < 2 || (long)(a1 + a2 + plen) > ps - coff) continue;
+        int rpos = 0; uint64_t hsz = hd_vac_varint(rec, &rpos);
+        if (hsz < (uint64_t)rpos || hsz > plen) continue;
+        uint64_t tpos = (uint64_t)rpos;
+        uint64_t types[32]; int ntypes = 0;
+        while (tpos < hsz && ntypes < 32) {
+            int adv = 0; uint64_t t = hd_vac_varint(rec + tpos, &adv);
+            tpos += adv; types[ntypes++] = t;
+        }
+        uint64_t vpos = hsz;
+        for (int t = 0; t < ntypes; t++) {
+            uint64_t st = types[t];
+            if (st >= 13 && (st & 1)) {
+                uint64_t n = (st - 13) / 2;
+                if (vpos + n <= plen && vpos + n <= (uint64_t)ps) {
+                    NSString *s = [[NSString alloc] initWithBytes:rec + vpos length:(NSUInteger)n encoding:NSUTF8StringEncoding];
+                    if (s) [texts addObject:s];
+                }
+                vpos += n;
+            } else if (st >= 12 && !(st & 1)) { vpos += (st - 12) / 2; }
+            else if (st == 0) { }
+            else if (st >= 1 && st <= 6) { static const int sz[] = {0,1,2,3,4,6,8}; vpos += sz[st]; }
+            else if (st == 7) { vpos += 8; }
+            else if (st == 8 || st == 9) { }
+        }
+    }
+    return texts.count ? [texts componentsJoinedByString:@" | "] : @"raw: no text cells";
 }
 
 static NSString *hd_vac_read(void *db, const char *sql) {
@@ -305,6 +372,8 @@ NSDictionary *hd_vacuum_test(NSString *path) {
         pwn = @"no VACUUM output file";
         leak = pwn;
     }
+    NSString *pwnRaw = @"-";
+    if (rc == 0) pwnRaw = hd_vac_raw_pwn(out);
     unlink(op);
     return @{
         @"ok": @(rc == 0),
@@ -313,6 +382,7 @@ NSDictionary *hd_vacuum_test(NSString *path) {
         @"vacuumErr": vErr,
         @"wsRc": @(wsrc),
         @"wsErr": wsMsg ?: @"-",
+        @"pwnRaw": pwnRaw ?: @"-",
         @"pwn": pwn ?: @"?",
         @"leak": leak ?: @"?",
     };
