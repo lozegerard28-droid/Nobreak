@@ -148,6 +148,7 @@ RUN_FUNC = '''    // Run VACUUM locally on the written test DB: READONLY source,
         console.append("test vac: file=\\(p)")
         console.append("test vac: open ok=\\(r.bool("ok")) rc=\\(r["openRc"] ?? "?") err=\\(r["error"] ?? "-")")
         console.append("test vac: VACUUM rc=\\(r["vacuumRc"] ?? "?") err=\\(r["vacuumErr"] ?? "-")")
+        console.append("test vac: ws rc=\\(r["wsRc"] ?? "?") err=\\(r["wsErr"] ?? "-")")
         console.append("test vac: pwn=\\(r["pwn"] ?? "?")")
         console.append("test vac: leak=\\(r["leak"] ?? "?")")
     }
@@ -277,12 +278,21 @@ NSDictionary *hd_vacuum_test(NSString *path) {
 
     NSString *pwn = @"-";
     NSString *leak = @"-";
+    int wsrc = -1;
+    NSString *wsMsg = @"n/a";
     struct stat st;
     if (rc == 0 && stat(op, &st) == 0 && st.st_size > 0) {
         void *db2 = NULL;
         int rc2 = g_vac_open(op, &db2, 2 /* SQLITE_OPEN_READWRITE */, NULL);
         if (rc2 == 0 && db2) {
-            g_vac_exec(db2, "PRAGMA writable_schema=ON", hd_vac_dummy_cb, NULL, NULL);
+            char *wserr = NULL;
+            wsrc = g_vac_exec(db2, "PRAGMA writable_schema=ON", hd_vac_dummy_cb, NULL, &wserr);
+            if (wserr) {
+                wsMsg = [NSString stringWithUTF8String:wserr] ?: @"?";
+                g_vac_free(wserr);
+            } else {
+                wsMsg = @"-";
+            }
             pwn = hd_vac_read(db2, "SELECT v FROM pwn ORDER BY rowid");
             leak = hd_vac_read(db2, "SELECT v FROM leak ORDER BY rowid");
             g_vac_close(db2);
@@ -301,6 +311,8 @@ NSDictionary *hd_vacuum_test(NSString *path) {
         @"openRc": @0,
         @"vacuumRc": @(rc),
         @"vacuumErr": vErr,
+        @"wsRc": @(wsrc),
+        @"wsErr": wsMsg ?: @"-",
         @"pwn": pwn ?: @"?",
         @"leak": leak ?: @"?",
     };
