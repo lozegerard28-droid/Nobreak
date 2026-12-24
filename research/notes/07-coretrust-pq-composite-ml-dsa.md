@@ -126,6 +126,49 @@ Méthode : les « strings » de3 octets sont en fait des **pointeurs fixup-encod
 - **Table OID Apple `.100.8.x`** :4 pointeurs fixup à `__DATA_CONST+0x310/320/330/340` (stride 0x10) → `{.8.2, .8.4, .8.5, **.8.7**}` — **AUCUNE référence code directe** (adrp+add) trouvée → consommation indirecte (via struct `0x74e10` ou `0x3b5c`) — **la « OID data .8.7 » de 27.2 est donc un tableaux de4 OID Apple, pas un use-site unique** ; à tracer dans `0x3b5c`.
 - Métadonnées finales du blob (`kconst+0x7f34+`) : `{0x34, aa-guard, 3, 0x13fff8, 0xd880, 3, 0x80000010, 7, 7}` = compteurs/tailles de la table (à décoder : `0x34`=52? `7,7`=compteurs d'entrées).
 
+## 5quinquies. Chaîne composite tracée de bout en bout (consumer → ML-DSA-87)
+
+Tout décodé via `lab/scripts/cfg_dump.py` (disasm CFG, branches résolues) + lecture directe du `kernelcache.bin` (fixups = offset-image : `target = 0xfffffff007004000 + (val & 0xFFFFFFFF)` ; `__text` file-off = `addr − IMG` = `0x2508370`).
+
+**Appels (bl) — le wrapper n'est appelé QUE par le consumer :**
+- `wrapper 0x85f8` ← **`0x9d28` et `0x9f98`** (dans consumer `0x9b48`) ; args = `(x0=flags/mode, w1=[sp+0x14] ou 7|4, x2=objet 0x130 borné, x3=node+0x10, x4=node+0x28, x5=node+0x38)`.
+- `orch 0x8898` ← **`0x9ea0`** (consumer) ; refait disp1+gate0x445c+lists inline.
+- `stage2 0x83bc` ← wrapper `0x868c` ET direct **`0x237c`** (fonct `0x1be0` : hash pré-calculé en stack, longueur ≤0x40 — entrée « déjà digérée »).
+- `disp1 0x86c0` ← wrapper `0x866c` + orch `0x8914`.
+- **Aucun `blr` dans `__text`** ; les appels indirects = `blraa` internes (fn-ptr calculés par adrp+add locaux).
+
+**wrapper `0x85f8`** : remplit scratch 0xaa (sp+0x20,0x40), out-hash `{sp+0x20,0x40}` (sp+0x10), `{0,0}` (sp+0) → `disp1(x0=node+0x10, x1=node+0x28, x2=out-hash, x3=out-OID, x4=scratch)` → si rc=0 → `stage2(x0..x2 passent, x3=out-hash, x4=out-OID, x5=node+0x38)`.
+
+**disp1 `0x86c0`** (cmp longueur EXACTE + memcmp via `0x66d8`) : les8 OID sig **en DER binaire** (kconst+0xd44…) → `{hash OID, len}` écrit dans out-OID + clamp digest-len + init/update SHA sur node+0x10 :
+`(.15 composite,11)→SHA-512` · `(.6.52 IANA,8)→SHA-512` · `sha1WithRSA(9)→SHA-1` · `sha256WithRSA→SHA-256` · `sha384WithRSA→SHA-384` · `ecdsa-SHA1(7)→SHA-1` · `ecdsa-SHA256(8)→SHA-256` · `ecdsa-SHA384(8)→SHA-384` ; no-match → `0xa0500`.
+
+**stage2 `0x83bc`** : `parse 0x8104(buf+0x58, &l1, &l2, &l3)` = extracteur TLV borné (pièges `brk 0x5513/0x5519` en wrap/overflow, rc=0 seulement si consommation totale) ; `l1` = 1re sous-slice **carvée dans le buffer** (pas de ptr absolu attaquant). Puis :
+1. `0x445c(l1)` : l1 ∈ {**fieldB des entrées**} = **gate composite** (bail0xa0111 sinon) ;
+2. sinon tags : ==listA `0x3f8` → fn `0x4874` (bit0), ==listB `0x408` → fn `0x4b68` (bit1), sinon `0xa0101` ;
+3. gate bit2 → fn `0x4668` (via blraa, disc. 0xb240).
+**Table de lookup de `0x4668` (fixée !)** `__DATA_CONST+0x448` stride0x20,2 entrées : **`{(SHA-512 DER len9, composite .15 DER len11), (SHA-512, IANA .6.52 DER len8)}`** → clés = {hash OID (disp1), l1} → path A (`.15`) vs path B (`.6.52`) = **stub21 vs stub22 seulement**.
+
+**Ctors (crypto, hors kext-extract, `file = abs−IMG`) :** stub21 → `0xa18bb44`, stub22 → `0xa18ba04` : identiques sauf `ctx[0] = &vtable` (**`0x81119a8`** = A / **`0x8111910`** = B — dans `__TEXT` du kext, PAS `0x7f75xxx` !) + init `ctx+8` via global **`0x8114d30`** + `ctx[0xa30]=0x30`.
+
+**Load (vtable méthode[2] via stub20 `0xa1c7690`) — A `0xa1c797c` / B `0xa1c77e8` quasi identiques :**
+```
+x22 = len − 0xa20 ; si len < 0xa20 → fail
+bl 0xa1e39dc(global_params, 0xa20, ptr, ctx+8)      // 1er bloc = CLÉ PUBLIQUE ML-DSA-87 (2592 B) → ctx+8
+bl 0xa1daad4(ctx+0xa30, rest, len−0xa20)            // reste = signature → ctx+0xa30 (= stub24)
+0xa19be2c(ctx+0xa30) == 0xc00 sinon fail            // contrôle de type/taille interne
+```
+**Global params `0x8114d30`** = `{…, +0x60=0x1d40, +0x68=0x1320=4896=sk ML-DSA-87, +0x70=0xa20=2592=pk, +0x78=0x1213=4627=sig}` + table5 méthodes crypto → **algorithm = ML-DSA-87 confirmé**.
+
+**Verify (stub23 `0xa19fa74` = dispatch méthode[9] → `0xa1e3320`) :**
+1. shuffle args via thunk `0xa19fbc8` (x0–x7 → x22,x21,x25,x23,x20,x24,x19) ;
+2. **pré-condition : `node+0x38.len == vtable[0]`** = `0x1393`(4915) en A / `0x13b3`(4947) en B (= 4627 sig + 288 trailing) ;
+3. prep digest (SHA-512 : `cmp x2,#0x40` dans `0xa1ea33c`), appel `0xa1e303c(ctx+8, sig.ptr, …, const 0x7bb6b1d, …)` puis `0xa1e30a4(ctx+0xa30, sig.ptr+0x1213, …)` = vérification ML-DSA sur **digest = SHA-512(node+0x10)** ;
+4. `bl 0xa19fb60; w0=0` = **succès** ; rc!=0 = échec (inversé par csel du stage2 : `fn!=0 → w20=0`).
+
+**Entrées consumer (3) :** call1 `0x9d28` (boucle nœuds `+0x120`, chaque rc doit être 0 → nœud suivant), call2 `0x9f98` (flags `csel 7|4` selon bit0 `[x20+0x14]`), orch `0x9ea0` (tags sp+0x18 vs lists) ; succès global = `0x9ffc` (`w0=0` + `str x26,[x25]`) ; erreurs = codes `0x90000|{1,2,4,5,6,7,8,9}` / `0xa0111` avec sous-code + flags accumulés (w19/w23/w28).
+
+**Reste à trancher (exploit) :** (a) d'où vient le contenu de `buf+0x58` (3 slices TLV : OID / reste / blob pk+sig) — **binding pk-du-blob ↔ cert ?** (si le blob est attaquant et que la chaîne ne compare pas pk_blob == pk_cert → auto-signature = bypass) ; (b) identité de `node+0x10` (input du hash) et `node+0x38` (sig 4915/4947 B) ; (c) `x7` du consumer coule jusqu'à `0x19fc18` qui écrit `{0,0}` à `[x7]` (write-16 potentiel, à tracer) ; (d) fonction `0x1be0` (entrée stage2 sans disp1) ; (e) les3 clés RSA-2048 embarquées `{SHA-1 20B, SPKI 270B}` (kconst `0x77afc5…`) = ancres pin probable (tables `+0x75910`/`+0x759a8` réelles = données, les vtables réelles sont en `0x8111xxx`).
+
 ## 6. Repro / pipeline suivant
 
 ```sh
