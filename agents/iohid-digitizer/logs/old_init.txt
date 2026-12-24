@@ -1,0 +1,115 @@
+0xfffffff009a83178: bti      c                                        
+0xfffffff009a8317c: pacibsp                                           
+0xfffffff009a83180: sub      sp, sp, #0x40                            
+0xfffffff009a83184: stp      x22, x21, [sp, #0x10]                    
+0xfffffff009a83188: stp      x20, x19, [sp, #0x20]                    
+0xfffffff009a8318c: stp      x29, x30, [sp, #0x30]                    
+0xfffffff009a83190: add      x29, sp, #0x30                           
+0xfffffff009a83194: mov      x20, x2                                  
+0xfffffff009a83198: mov      x21, x1                                  
+0xfffffff009a8319c: mov      x19, x0                                  
+0xfffffff009a831a0: adrp     x8, #0xfffffff008031000                  
+0xfffffff009a831a4: ldr      x8, [x8, #0xaf8]                         ; DATA 0xfffffff008031af8
+0xfffffff009a831a8: ldr      x9, [x8, #0x78]!                         ; DATA 0xfffffff008031078
+0xfffffff009a831ac: mov      x17, x8                                  
+0xfffffff009a831b0: movk     x17, #0x4a6a, lsl #48                    
+0xfffffff009a831b4: blraa    x9, x17                                  
+0xfffffff009a831b8: cbz      w0, #0xfffffff009a832b4                  
+0xfffffff009a831bc: adrp     x0, #0xfffffff00802f000                  
+0xfffffff009a831c0: add      x0, x0, #0xe58                           ; DATA 0xfffffff00802fe58
+0xfffffff009a831c4: bl       #0xfffffff009a97220                      
+0xfffffff009a831c8: str      x0, [x19, #0x10]                         
+0xfffffff009a831cc: cbz      x0, #0xfffffff009a832b4                  
+0xfffffff009a831d0: mov      x8, #-0x5555555555555556                 
+0xfffffff009a831d4: str      x8, [sp, #8]                             
+0xfffffff009a831d8: add      x2, sp, #8                               
+0xfffffff009a831dc: mov      x0, x21                                  
+0xfffffff009a831e0: mov      x1, x20                                  
+0xfffffff009a831e4: mov      w3, #0                                   
+0xfffffff009a831e8: bl       #0xfffffff009a403e0                       ; ->FUNC 0xfffffff009a403e0
+0xfffffff009a831ec: cbnz     w0, #0xfffffff009a832c8                  
+0xfffffff009a831f0: ldr      x1, [sp, #8]                             
+0xfffffff009a831f4: mov      x0, x19                                  
+0xfffffff009a831f8: bl       #0xfffffff009a83334                      
+0xfffffff009a831fc: cbnz     w0, #0xfffffff009a83304                  
+0xfffffff009a83200: ldr      x1, [sp, #8]                             
+0xfffffff009a83204: mov      x0, x19                                  
+0xfffffff009a83208: bl       #0xfffffff009a4552c                       ; ->FUNC 0xfffffff009a4552c
+0xfffffff009a8320c: ldr      x0, [sp, #8]                             
+0xfffffff009a83210: bl       #0xfffffff009a40364                       ; ->FUNC 0xfffffff009a40364
+0xfffffff009a83214: ldr      x8, [x19, #0x10]                         
+0xfffffff009a83218: ldr      x0, [x8]                                 ; DATA 0xfffffff008031000
+0xfffffff009a8321c: mov      x17, x0                                  
+0xfffffff009a83220: ldr      x16, [x0]                                ; DATA 0xfffffff00802fe58
+0xfffffff009a83224: movk     x17, #0xcda1, lsl #48                    
+0xfffffff009a83228: autda    x16, x17                                 
+0xfffffff009a8322c: mov      x17, x16                                 
+0xfffffff009a83230: xpacd    x17                                      
+0xfffffff009a83234: cmp      x16, x17                                 
+0xfffffff009a83238: b.eq     #0xfffffff009a83240                      
+0xfffffff009a8323c: brk      #0xc472                                  
+0xfffffff009a83240: add      x8, x16, #0x118                          
+0xfffffff009a83244: ldr      x9, [x16, #0x118]                        
+0xfffffff009a83248: mov      w1, #0                                   
+0xfffffff009a8324c: mov      x17, x8                                  
+0xfffffff009a83250: movk     x17, #0x8453, lsl #48                    
+0xfffffff009a83254: blraa    x9, x17                                  
+0xfffffff009a83258: mov      x1, x0                                   
+0xfffffff009a8325c: mov      x0, x19                                  
+0xfffffff009a83260: bl       #0xfffffff009a836a4                       ; ->FUNC 0xfffffff009a836a4
+0xfffffff009a83264: ldr      x8, [x19, #0x10]                         
+0xfffffff009a83268: str      x0, [x8, #8]                             
+0xfffffff009a8326c: cbz      x0, #0xfffffff009a832b4                  
+0xfffffff009a83270: ldr      x0, [x8]                                 ; DATA 0xfffffff008031000
+0xfffffff009a83274: bl       #0xfffffff009a1c510                       ; ->FUNC 0xfffffff009a1c510
+0xfffffff009a83278: movk     x17, #0xcda1, lsl #48                    
+0xfffffff009a8327c: autda    x16, x17                                 
+0xfffffff009a83280: mov      x17, #0x118                              
+0xfffffff009a83284: add      x16, x16, x17                            
+0xfffffff009a83288: ldr      x8, [x16]                                
+0xfffffff009a8328c: mov      w1, #0                                   
+0xfffffff009a83290: movk     x16, #0x8453, lsl #48                    
+0xfffffff009a83294: blraa    x8, x16                                  
+0xfffffff009a83298: mov      x1, x0                                   
+0xfffffff009a8329c: mov      x0, x19                                  
+0xfffffff009a832a0: bl       #0xfffffff009a8383c                       ; ->FUNC 0xfffffff009a8383c
+0xfffffff009a832a4: ldr      x8, [x19, #0x10]                         
+0xfffffff009a832a8: str      x0, [x8, #0x10]                          
+0xfffffff009a832ac: cmp      x0, #0                                   
+0xfffffff009a832b0: cset     w0, ne                                   
+0xfffffff009a832b4: ldp      x29, x30, [sp, #0x30]                    
+0xfffffff009a832b8: ldp      x20, x19, [sp, #0x20]                    
+0xfffffff009a832bc: ldp      x22, x21, [sp, #0x10]                    
+0xfffffff009a832c0: add      sp, sp, #0x40                            
+0xfffffff009a832c4: retab                                             
+0xfffffff009a832c8: mov      x22, x0                                  
+0xfffffff009a832cc: mov      w0, #0                                   
+0xfffffff009a832d0: bl       #0xfffffff009a1a9a0                       ; ->FUNC 0xfffffff009a1a9a0
+0xfffffff009a832d4: mov      x1, x0                                   
+0xfffffff009a832d8: str      x22, [sp]                                
+0xfffffff009a832dc: bl       #0xfffffff009a1c558                       ; ->FUNC 0xfffffff009a1c558
+0xfffffff009a832e0: adrp     x3, #0xfffffff00785c000                  
+0xfffffff009a832e4: add      x3, x3, #0xc0b                           ; DATA 0xfffffff00785cc0b
+0xfffffff009a832e8: mov      w2, #0                                   
+0xfffffff009a832ec: bl       #0xfffffff009a979e0                      
+0xfffffff009a832f0: mov      x0, x21                                  
+0xfffffff009a832f4: mov      x1, x20                                  
+0xfffffff009a832f8: bl       #0xfffffff009a453d8                       ; ->FUNC 0xfffffff009a453d8
+0xfffffff009a832fc: mov      w0, #0                                   
+0xfffffff009a83300: b        #0xfffffff009a832b4                      
+0xfffffff009a83304: mov      x20, x0                                  
+0xfffffff009a83308: mov      w0, #0                                   
+0xfffffff009a8330c: bl       #0xfffffff009a1a9a0                       ; ->FUNC 0xfffffff009a1a9a0
+0xfffffff009a83310: mov      x1, x0                                   
+0xfffffff009a83314: str      x20, [sp]                                
+0xfffffff009a83318: bl       #0xfffffff009a1c558                       ; ->FUNC 0xfffffff009a1c558
+0xfffffff009a8331c: adrp     x3, #0xfffffff00785c000                  
+0xfffffff009a83320: add      x3, x3, #0xc47                           ; DATA 0xfffffff00785cc47
+0xfffffff009a83324: mov      w2, #0                                   
+0xfffffff009a83328: bl       #0xfffffff009a979e0                      
+0xfffffff009a8332c: mov      w0, #0                                   
+0xfffffff009a83330: b        #0xfffffff009a832b4                      
+0xfffffff009a83334: bti      c                                        
+0xfffffff009a83338: pacibsp                                           
+0xfffffff009a8333c: sub      sp, sp, #0x80                            
+0xfffffff009a83340: stp      x22, x21, [sp, #0x50]                    

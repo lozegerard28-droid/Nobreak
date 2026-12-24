@@ -1,0 +1,416 @@
+== DIFF old 0xfffffff009a8ff38 -> new 0xfffffff009b33250 (map 0xfffffff009b33250)
+@@ replace old[10:11] new[10:11]
+  -  10 mov     x24, x2
+  +  10 mov     x25, x2
+@@ replace old[24:25] new[24:25]
+  -  24 cmp     w0, w24
+  +  24 cmp     w0, w25
+@@ replace old[43:45] new[43:44]
+  -  43 str     w20, [sp, #0x14]
+  -  44 str     w21, [sp, #0x28]
+  +  43 stp     w20, w21, [sp, #0x10]
+@@ replace old[54:55] new[53:54]
+  -  54 cmp     w0, w24
+  +  53 cmp     w0, w25
+@@ replace old[78:79] new[77:78]
+  -  78 b.eq    L+0x140
+  +  77 b.eq    L+0x13c
+@@ replace old[87:88] new[86:88]
+  -  87 csel    w28, wzr, w8, eq
+  +  86 csel    w8, wzr, w8, eq
+  +  87 stur    w8, [x29, #-0x54]
+@@ replace old[89:90] new[89:90]
+  -  89 mov     w28, #0
+  +  89 stur    wzr, [x29, #-0x54]
+@@ replace old[93:94] new[93:94]
+  -  93 cbz     L+0x680
+  +  93 cbz     L+0x614
+@@ replace old[97:98] new[97:98]
+  -  97 bl       <EXT:0xfffffff009a97790>
+  +  97 bl       <EXT:0xfffffff009b3abf4>
+@@ replace old[100:101] new[100:101]
+  - 100 cbz     L+0x680
+  + 100 cbz     L+0x614
+@@ replace old[105:106] new[105:106]
+  - 105 mov     x25, x0
+  + 105 stur    w0, [x29, #-0x58]
+@@ replace old[114:116] new[114:116]
+  - 114 cbz     L+0x658
+  - 115 stur    w28, [x29, #-0x54]
+  + 114 str     x23, [sp, #0x18]
+  + 115 cbz     L+0x5f0
+@@ replace old[117:122] new[117:122]
+  - 117 str     wzr, [sp, #0x2c]
+  - 118 str     wzr, [sp, #0x54]
+  - 119 stp     xzr, xzr, [sp, #0x40]
+  - 120 stp     xzr, xzr, [sp, #0x30]
+  - 121 stur    wzr, [x29, #-0x58]
+  + 117 str     wzr, [sp, #0x24]
+  + 118 stp     wzr, wzr, [sp, #0x4c]
+  + 119 stp     xzr, xzr, [sp, #0x38]
+  + 120 stp     xzr, xzr, [sp, #0x28]
+  + 121 str     wzr, [sp, #0x60]
+@@ delete old[123:124] new[123:123]
+  - 123 stur    wzr, [x29, #-0x5c]
+@@ replace old[125:128] new[124:125]
+  - 125 add     x28, x28, #0xa08
+  - 126 str     x23, [sp, #0x18]
+  - 127 str     w24, [sp, #0x24]
+  + 124 add     x28, x28, #0xe60
+@@ replace old[139:141] new[136:138]
+  - 139 bl       <EXT:0xfffffff009a97580>
+  - 140 cbnz    L+0x244
+  + 136 bl       <EXT:0xfffffff009b3a9e4>
+  + 137 cbnz    L+0x238
+@@ replace old[143:145] new[140:142]
+  - 143 b.ne    L+0x200
+  - 144 b       L+0x4cc
+  + 140 b.ne    L+0x1f4
+  + 141 b       L+0x4c4
+@@ replace old[148:149] new[145:146]
+  - 148 mov     x3, x24
+  + 145 mov     x3, x25
+@@ replace old[150:151] new[147:148]
+  - 150 cbz     L+0x234
+  + 147 cbz     L+0x228
+@@ replace old[154:155] new[151:152]
+  - 154 cbnz    L+0x2a0
+  + 151 cbnz    L+0x294
+@@ replace old[156:157] new[153:154]
+  - 156 cbz     L+0x8b4
+  + 153 cbz     L+0x934
+@@ replace old[178:179] new[175:176]
+  - 178 cbz     L+0x32c
+  + 175 cbz     L+0x320
+@@ replace old[186:187] new[183:184]
+  - 186 ldr     x8, [sp, #0x30]
+  + 183 ldr     x8, [sp, #0x28]
+@@ replace old[188:189] new[185:186]
+  - 188 str     x8, [sp, #0x30]
+  + 185 str     x8, [sp, #0x28]
+@@ replace old[197:198] new[194:195]
+  - 197 ldr     x8, [sp, #0x38]
+  + 194 ldr     x8, [sp, #0x30]
+@@ replace old[199:201] new[196:198]
+  - 199 str     x8, [sp, #0x38]
+  - 200 ldr     w8, [sp, #0x54]
+  + 196 str     x8, [sp, #0x30]
+  + 197 ldr     w8, [sp, #0x4c]
+@@ replace old[202:203] new[199:200]
+  - 202 str     w8, [sp, #0x54]
+  + 199 str     w8, [sp, #0x4c]
+@@ replace old[213:214] new[210:211]
+  - 213 cbz     L+0x3b8
+  + 210 cbz     L+0x3ac
+@@ replace old[221:222] new[218:219]
+  - 221 ldr     x8, [sp, #0x40]
+  + 218 ldr     x8, [sp, #0x38]
+@@ replace old[223:224] new[220:221]
+  - 223 str     x8, [sp, #0x40]
+  + 220 str     x8, [sp, #0x38]
+@@ replace old[232:233] new[229:230]
+  - 232 ldr     x8, [sp, #0x48]
+  + 229 ldr     x8, [sp, #0x40]
+@@ replace old[234:236] new[231:233]
+  - 234 str     x8, [sp, #0x48]
+  - 235 ldr     w8, [sp, #0x2c]
+  + 231 str     x8, [sp, #0x40]
+  + 232 ldr     w8, [sp, #0x24]
+@@ replace old[237:238] new[234:235]
+  - 237 str     w8, [sp, #0x2c]
+  + 234 str     w8, [sp, #0x24]
+@@ replace old[242:243] new[239:240]
+  - 242 ldur    w10, [x29, #-0x5c]
+  + 239 ldr     w10, [sp, #0x58]
+@@ replace old[244:246] new[241:243]
+  - 244 stur    w10, [x29, #-0x5c]
+  - 245 ldr     w9, [sp, #0x58]
+  + 241 str     w10, [sp, #0x58]
+  + 242 ldr     w9, [sp, #0x50]
+@@ replace old[247:248] new[244:245]
+  - 247 str     w9, [sp, #0x58]
+  + 244 str     w9, [sp, #0x50]
+@@ replace old[267:268] new[264:267]
+  - 267 orr     w25, w0, w25
+  + 264 ldur    w8, [x29, #-0x58]
+  + 265 orr     w8, w0, w8
+  + 266 stur    w8, [x29, #-0x58]
+@@ replace old[276:277] new[275:276]
+  - 276 ldur    w8, [x29, #-0x58]
+  + 275 ldr     w8, [sp, #0x60]
+@@ replace old[278:279] new[277:278]
+  - 278 stur    w8, [x29, #-0x58]
+  + 277 str     w8, [sp, #0x60]
+@@ replace old[305:314] new[304:314]
+  - 305 ldr     w24, [sp, #0x24]
+  - 306 b       L+0x234
+  - 307 str     w25, [sp, #0x24]
+  - 308 ldp     x9, x8, [sp, #0x30]
+  - 309 sbfiz   x24, x9, #0x10, #0x20
+  - 310 sbfiz   x27, x8, #0x10, #0x20
+  - 311 ldp     x9, x8, [sp, #0x40]
+  - 312 sbfiz   x21, x9, #0x10, #0x20
+  - 313 sbfiz   x25, x8, #0x10, #0x20
+  + 304 b       L+0x228
+  + 305 ldp     x10, x8, [sp, #0x28]
+  + 306 sbfiz   x9, x10, #0x10, #0x20
+  + 307 sbfiz   x10, x8, #0x10, #0x20
+  + 308 ldr     x8, [sp, #0x38]
+  + 309 sbfiz   x11, x8, #0x10, #0x20
+  + 310 ldr     x8, [sp, #0x40]
+  + 311 sbfiz   x12, x8, #0x10, #0x20
+  + 312 ldr     w8, [sp, #0x50]
+  + 313 and     w24, w8, #1
+@@ replace old[315:318] new[315:317]
+  - 315 and     w10, w8, #1
+  - 316 ldp     w11, w8, [x29, #-0x5c]
+  - 317 and     w9, w11, #1
+  + 315 and     w26, w8, #1
+  + 316 ldr     w8, [sp, #0x60]
+@@ replace old[319:326] new[318:323]
+  - 319 cset    w8, hi
+  - 320 stur    w8, [x29, #-0x58]
+  - 321 ldur    w28, [x29, #-0x54]
+  - 322 ldr     w26, [sp, #0x54]
+  - 323 cbz     L+0x680
+  - 324 stur    w10, [x29, #-0x5c]
+  - 325 stur    w9, [x29, #-0x54]
+  + 318 cset    w27, hi
+  + 319 cbz     L+0x614
+  + 320 str     x12, [sp, #0x40]
+  + 321 stp     x11, x10, [sp, #0x50]
+  + 322 str     x9, [sp, #0x60]
+@@ replace old[328:329] new[325:326]
+  - 328 cbz     L+0x62c
+  + 325 cbz     L+0x5b4
+@@ replace old[332:336] new[329:331]
+  - 332 mov     x17, #0x168
+  - 333 add     x16, x16, x17
+  - 334 ldr     x8, [x16]
+  - 335 movk    x16, #0xa7e1, lsl #48
+  + 329 ldr     x8, [x16, #0x90]!
+  + 330 movk    x16, #0x29e8, lsl #48
+@@ replace old[337:339] new[332:339]
+  - 337 cbz     L+0x62c
+  - 338 mov     x22, x0
+  + 332 cbz     L+0x5b4
+  + 333 mov     x21, x0
+  + 334 mov     w22, #0
+  + 335 bl       <H:b5ee6d8b2e>
+  + 336 ldr     x28, [x8]
+  + 337 ldr     x8, [x19, #0x100]
+  + 338 ldr     x0, [x8, #0x88]
+@@ replace old[342:344] new[342:347]
+  - 342 ldr     x8, [x16, #0xa0]!
+  - 343 movk    x16, #0xbb9b, lsl #48
+  + 342 mov     x17, #0x118
+  + 343 add     x16, x16, x17
+  + 344 ldr     x8, [x16]
+  + 345 mov     x1, x22
+  + 346 movk    x16, #0x8453, lsl #48
+@@ replace old[345:379] new[348:352]
+  - 345 cbz     L+0x62c
+  - 346 str     x25, [sp, #0x58]
+  - 347 mov     x25, x21
+  - 348 mov     x21, x22
+  - 349 movk    x21, #0xcda1, lsl #48
+  - 350 ldr     x16, [x22]
+  - 351 autda   x16, x21
+  - 352 ldr     x8, [x16, #0xd8]!
+  - 353 mov     x0, x22
+  - 354 movk    x16, #0xd240, lsl #48
+  - 355 blraa   x8, x16
+  - 356 str     w26, [sp, #0x54]
+  - 357 mov     x26, x28
+  - 358 mov     x28, x0
+  - 359 ldr     x16, [x22]
+  - 360 autda   x16, x21
+  - 361 ldr     x8, [x16, #0xa0]!
+  - 362 mov     x21, x25
+  - 363 ldr     x25, [sp, #0x58]
+  - 364 mov     x0, x22
+  - 365 movk    x16, #0xbb9b, lsl #48
+  - 366 blraa   x8, x16
+  - 367 mov     x5, x0
+  - 368 mov     x0, x23
+  - 369 mov     w1, #0xd
+  - 370 mov     w2, #0x56
+  - 371 mov     w3, #0
+  - 372 mov     x4, x28
+  - 373 mov     x28, x26
+  - 374 ldr     w26, [sp, #0x54]
+  - 375 mov     w6, #0
+  - 376 bl       <H:d6a5e9b744>
+  - 377 cbz     L+0x62c
+  - 378 mov     x22, x0
+  + 348 mov     x1, x28
+  + 349 bl       <EXT:0xfffffff009b3a9e4>
+  + 350 cbz     L+0x5a8
+  + 351 mov     x23, x0
+@@ replace old[382:386] new[355:359]
+  - 382 ldr     x8, [x16, #0x78]!
+  - 383 mov     x0, x20
+  - 384 mov     x1, x22
+  - 385 movk    x16, #0x2c9e, lsl #48
+  + 355 mov     x17, #0x148
+  + 356 add     x16, x16, x17
+  + 357 ldr     x8, [x16]
+  + 358 movk    x16, #0xa16b, lsl #48
+@@ replace old[387:397] new[360:368]
+  - 387 ldr     x16, [x22]
+  - 388 mov     x17, x22
+  - 389 movk    x17, #0xcda1, lsl #48
+  - 390 autda   x16, x17
+  - 391 ldr     x8, [x16, #0x28]!
+  - 392 mov     x0, x22
+  - 393 movk    x16, #0x3a87, lsl #48
+  - 394 blraa   x8, x16
+  - 395 cbz     L+0x6a0
+  - 396 lsl     w8, w26, #0x10
+  + 360 cmp     w0, w25
+  + 361 b.eq    L+0x670
+  + 362 add     w22, w22, #1
+  + 363 cmp     w21, w22
+  + 364 b.ne    L+0x544
+  + 365 ldr     w8, [sp, #0x4c]
+  + 366 cbz     L+0x634
+  + 367 lsl     w8, w8, #0x10
+@@ replace old[398:399] new[369:371]
+  - 398 sdiv    x2, x24, x8
+  + 369 ldp     x10, x9, [sp, #0x58]
+  + 370 sdiv    x2, x9, x8
+@@ replace old[400:401] new[372:373]
+  - 400 sdiv    x8, x27, x8
+  + 372 sdiv    x8, x10, x8
+@@ replace old[402:403] new[374:375]
+  - 402 ldr     w21, [sp, #0x28]
+  + 374 ldr     w21, [sp, #0x14]
+@@ replace old[405:416] new[377:389]
+  - 405 b       L+0x6d4
+  - 406 str     w25, [sp, #0x24]
+  - 407 mov     w9, #0
+  - 408 mov     w10, #0
+  - 409 stur    wzr, [x29, #-0x58]
+  - 410 mov     x24, #0
+  - 411 mov     x27, #0
+  - 412 mov     x21, #0
+  - 413 mov     x25, #0
+  - 414 str     wzr, [sp, #0x2c]
+  - 415 cbnz    L+0x510
+  + 377 ldp     w25, w23, [x29, #-0x58]
+  + 378 mov     x28, x24
+  + 379 b       L+0x758
+  + 380 mov     w24, #0
+  + 381 mov     w27, #0
+  + 382 mov     x9, #0
+  + 383 mov     x10, #0
+  + 384 mov     x11, #0
+  + 385 mov     x12, #0
+  + 386 str     wzr, [sp, #0x4c]
+  + 387 str     wzr, [sp, #0x24]
+  + 388 cbnz    L+0x500
+@@ replace old[427:429] new[400:404]
+  - 427 ldr     w9, [sp, #0x2c]
+  - 428 cbz     L+0x6cc
+  + 400 ldp     w25, w23, [x29, #-0x58]
+  + 401 ldr     w9, [sp, #0x24]
+  + 402 mov     x28, x24
+  + 403 cbz     L+0x750
+@@ replace old[431:433] new[406:410]
+  - 431 sdiv    x2, x21, x9
+  - 432 sdiv    x9, x25, x9
+  + 406 ldr     x10, [sp, #0x50]
+  + 407 sdiv    x2, x10, x9
+  + 408 ldr     x10, [sp, #0x40]
+  + 409 sdiv    x9, x10, x9
+@@ replace old[434:435] new[411:468]
+  - 434 b       L+0x6d0
+  + 411 b       L+0x754
+  + 412 bl       <H:35214eda6c>
+  + 413 mov     x17, #0x168
+  + 414 add     x16, x16, x17
+  + 415 ldr     x8, [x16]
+  + 416 mov     x0, x23
+  + 417 movk    x16, #0xa7e1, lsl #48
+  + 418 blraa   x8, x16
+  + 419 cbz     L+0x5b4
+  + 420 mov     x21, x0
+  + 421 bl       <H:0f6e6731f1>
+  + 422 movk    x17, #0xcda1, lsl #48
+  + 423 autda   x16, x17
+  + 424 ldr     x8, [x16, #0xa0]!
+  + 425 movk    x16, #0xbb9b, lsl #48
+  + 426 blraa   x8, x16
+  + 427 cbz     L+0x5b4
+  + 428 mov     x23, x21
+  + 429 movk    x23, #0xcda1, lsl #48
+  + 430 bl       <H:98c1460ed0>
+  + 431 ldr     x8, [x16, #0xd8]!
+  + 432 mov     x0, x21
+  + 433 movk    x16, #0xd240, lsl #48
+  + 434 blraa   x8, x16
+  + 435 mov     x22, x0
+  + 436 bl       <H:98c1460ed0>
+  + 437 ldr     x8, [x16, #0xa0]!
+  + 438 mov     x0, x21
+  + 439 movk    x16, #0xbb9b, lsl #48
+  + 440 blraa   x8, x16
+  + 441 mov     x5, x0
+  + 442 ldr     x0, [sp, #0x18]
+  + 443 mov     w1, #0xd
+  + 444 mov     w2, #0x56
+  + 445 mov     w3, #0
+  + 446 mov     x4, x22
+  + 447 mov     w6, #0
+  + 448 bl       <H:d6a5e9b744>
+  + 449 cbz     L+0x5b4
+  + 450 mov     x21, x0
+  + 451 bl       <H:0f6e6731f1>
+  + 452 movk    x17, #0xcda1, lsl #48
+  + 453 autda   x16, x17
+  + 454 ldr     x8, [x16, #0x78]!
+  + 455 mov     x0, x20
+  + 456 mov     x1, x21
+  + 457 movk    x16, #0x2c9e, lsl #48
+  + 458 blraa   x8, x16
+  + 459 ldr     x16, [x21]
+  + 460 mov     x17, x21
+  + 461 movk    x17, #0xcda1, lsl #48
+  + 462 autda   x16, x17
+  + 463 ldr     x8, [x16, #0x28]!
+  + 464 mov     x0, x21
+  + 465 movk    x16, #0x3a87, lsl #48
+  + 466 blraa   x8, x16
+  + 467 b       L+0x5b4
+@@ replace old[436:437] new[469:470]
+  - 436 ldr     w21, [sp, #0x28]
+  + 469 ldr     w21, [sp, #0x14]
+@@ replace old[468:469] new[501:502]
+  - 468 ldur    w2, [x29, #-0x5c]
+  + 501 mov     x2, x28
+@@ replace old[479:480] new[512:513]
+  - 479 mov     x2, x28
+  + 512 mov     x2, x23
+@@ replace old[490:491] new[523:524]
+  - 490 ldur    w2, [x29, #-0x54]
+  + 523 mov     x2, x26
+@@ replace old[501:502] new[534:535]
+  - 501 ldr     w2, [sp, #0x24]
+  + 534 mov     x2, x25
+@@ replace old[505:506] new[538:539]
+  - 505 cbz     L+0x80c
+  + 538 cbz     L+0x890
+@@ replace old[511:512] new[544:545]
+  - 511 ldr     w2, [sp, #0x14]
+  + 544 ldr     w2, [sp, #0x10]
+@@ replace old[515:517] new[548:549]
+  - 515 ldur    w8, [x29, #-0x58]
+  - 516 cbz     L+0x834
+  + 548 cbz     L+0x8b4
+@@ replace old[552:553] new[584:585]
+  - 552 tbz     L+0x8a8
+  + 584 tbz     L+0x928
+@@ replace old[558:559] new[590:591]
+  - 558 b       L+0x864
+  + 590 b       L+0x8e4
+== old 559 insns, new 591 insns, ~232 changées (ratio 0.607)

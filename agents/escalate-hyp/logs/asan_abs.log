@@ -1,0 +1,21 @@
+FuncDef abs before: nArg=1 flags=0x00800801 xSFunc=0x632a1be0ec4c
+patched nArg=-1; SQL: SELECT abs()
+prepare rc=0 msg=not an error
+AddressSanitizer:DEADLYSIGNAL
+=================================================================
+==20674==ERROR: AddressSanitizer: SEGV on unknown address (pc 0x632a1bd8ee63 bp 0x7ffd8304a4b0 sp 0x7ffd8304a4b0 T0)
+==20674==The signal is caused by a READ memory access.
+==20674==Hint: this fault was caused by a dereference of a high value address (see register values below).  Disassemble the provided pc to learn which register was used.
+    #0 0x632a1bd8ee63 in sqlite3_value_type amal354/sqlite3.c:93549
+    #1 0x632a1be0ec74 in absFunc amal354/sqlite3.c:134401
+    #2 0x632a1bf6afb9 in sqlite3VdbeExec amal354/sqlite3.c:105287
+    #3 0x632a1bf6d90a in sqlite3Step amal354/sqlite3.c:94146
+    #4 0x632a1bf6d90a in sqlite3_step amal354/sqlite3.c:94207
+    #5 0x632a1c03c874 in main /tmp/escalate-hyp/narg_lab.c:24
+    #6 0x736451aa51c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #7 0x736451aa528a in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #8 0x632a1bd82aa4 in _start (/tmp/escalate-hyp/narg_asan+0x37aa4) (BuildId: 0119b0da58d037dc4c3b00f26503aa25073cdf6d)
+
+AddressSanitizer can not provide additional info.
+SUMMARY: AddressSanitizer: SEGV amal354/sqlite3.c:93549 in sqlite3_value_type
+==20674==ABORTING

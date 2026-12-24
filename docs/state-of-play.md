@@ -301,6 +301,70 @@ See [`hotd0g-validation.md`](hotd0g-validation.md).
   this date is LiveContainer + SideStore (unlimited apps, 7-day refresh) or a paid developer
   account (365 days).
 
+### 2.6 SQLite exploit chain on 27.3 — status 24 Dec 2026 evening (lab + static)
+
+All of this is lab (Linux x86_64, SQLite 3.53.0/3.54.0, simulated XZone) or static on
+`libsqlite3.dylib` 27.3 (`9e269802…`). **No device test** (directive `d367d03`). Reports:
+`agents/heap-leak`, `xzone-write`, `dyn-payload`, `dyn-read`, `fce5-aop`, `arb-write`,
+`exploit-gen`, `apple-offsets`, `dsc-target`, `funcflags`, `escalate-hyp`, `jop-signed-ptrs`,
+`jop-x1`, `jop-endgame`, `jop-lab`, `rank-directonly`, `secdel-xzone`, `chain-ios`.
+
+- **Heap pointer leak in pure SQL (new)**: the built-in TVF `bytecode('<sql>')` exposes column
+  `p4`, rendered by `sqlite3VdbeDisplayP4`; for `P4_VTAB` (`OP_VOpen`) it prints `vtab:%p` = the
+  `Fts5Table*` address. A forged `sqlite_schema` row `CREATE TABLE IF NOT EXISTS pwn AS SELECT p4
+  FROM bytecode('SELECT rowid FROM ft') WHERE opcode='VOpen'` runs inside `VACUUM main INTO`
+  (READONLY, `rc=0`) and stores the pointer in the compacted output. Independent of the
+  FTS3-tokenizer flag (Test C1 only ruled out `fts3_tokenizer`). Present in 27.3: `vtab:%p`
+  0x19e93b835; `sqlite3VdbeDisplayP4` 0x19e846a44 (P4_VTAB 0x19e846bd0); bytecode vtab init
+  0x19e8be3a4 called at open 0x19e7917dc. Limits: schema-row `INSERT` → rc=11; `bytecode()` refused
+  inside triggers; the leaked pointer is per process (ASLR per backup).
+- **Dynamic payload bridge (lab)**: pass 1 (single CTE) reads the leak, builds `LE64(pointer−14)`
+  and a forged FTS5 leaf `pdyn`; pass 2 creates FTS5 vtabs `tx`/`v` + trigger in `vacuum_db`; the
+  trigger fills shadow tables; the real `fts5MergePrefixLists` overflow writes the `Fts5Data`
+  header of cursor x with `p = vtab−14`; cursor x decodes the varint at the real address and the
+  rowid lands in `pwn` (e.g. `+0x60` = first byte of `pModule`). `szLeaf` lock solved:
+  `nn=szLeaf=0x7ffffff0` + `LIMIT 1 OFFSET 266` stops the VDBE after the emitted row; `pModule`
+  read in K=0,1,2; `slide = pModule − 0x1e41548f8`, `base = pModule − 0x459c48f8`. Decoder
+  `agents/dyn-read/tools/decode_slide.py`: 49 072/49 152 slides unique in exhaustive model sweep
+  (80 ambiguous pairs → add a verification read).
+- **Arbitrary write (lab)**: `fce5d43893` in bin 1024 → 901 controlled bytes into the 1000-byte
+  `aOp` of internal statement `ty_idx` (21 usable opcodes via `OP_Goto` 18–20; 19 chained
+  `OP_SetCookie`). `aData` low32 pivot (`P2=301` at page_size 1024; 1069 at 4096) → 4-byte write
+  to a runtime address computed in SQL (dynamic payload), 10/10 runs (wrote `iSavepoint` of the
+  leaked `Fts5Table`); 8 contiguous bytes via `P2=0,1`. `agents/exploit-gen`: consolidated
+  two-backup generator demo (backup 1 → slide; backup 2 → 4-byte write) replays OK. Limits:
+  `high32(aData)==high32(target)` unmeasured on device; dynamic mount ends with `VACUUM rc=11`
+  after the write; `fts5PoslistFilterCallback` framing (1 failure in 11); 4096 variant only
+  generated.
+- **Escalation: not found (documented negatives)**: `funcFlags` (13 INTERNAL funcs, incl. 4 test
+  funcs) → SQL text rewriting only, 0 WRITE in 889 cases, DoS; `FuncDef.nArg=-1` → 52 crashes
+  (OOB read, no leak); `sqlite3_vfs.szOsFile` shrink → 56 zero bytes overflowed, but VACUUM opens
+  no sorter file and smaller pager breaks; `ORDER BY rank`/DIRECTONLY bypass (upstream fix
+  `7e4e637d` of 22 Dec is absent from 27.3: `fts5CursorFirstSorted` 0x19e8f095c called unchecked)
+  is inert (`fts3_tokenizer` still blocked); signed-pointer copy JOP: 863 IA/mod-0 slots
+  copyable, best swap `xFree` 0x1edec2218 ← gadget 0x19e913078 (slot 0x1e4154af8), but the first
+  `sqlite3_free` after the write is an uncontrolled block (440-byte Vdbe blob cursor); copyable
+  universe has no execve/system/mprotect, 0 `blr`, 0 `svc`; with a controlled buffer freed, the
+  gadget call `fn(x0)` works in lab (2nd free).
+- **Apple offsets (static)**: Fts5Table pConfig+0x18, pIndex+0x20; Fts5FullTable 0x48; Fts5Config
+  0x100; sqlite3 0x350, pVfs+0; module FTS5 0x1e41548f8 (`__AUTH_CONST`);
+  `simpleTokenizerModule` 0x1e41546b8; read path identical 3.53/3.54. Writable dsc data:
+  `sqlite3Config` 0x1edec21e8, `aBuiltinFunc` 0x1edec2840, VFS `unix` 0x1edec1bc0; all function
+  pointers PAC-signed.
+- **CVE-2026-119374 present in 27.3** (static + lab): `fts5DoSecureDelete` inlined in
+  `fts5FlushSecureDelete` 0x19e8fd434; footer loop 0x19e8fdb84–0x19e8fdc84, 32-bit `iKeyIn`, no
+  bound check. XZone lab: 180 bytes past the 640 block land in `aIdx` (own work buffer), then
+  freed → no primitive.
+- **Kernel / sandbox / CoreTrust side (24 Dec)**: IOHIDFamily C1 is a kernel OOB read but the
+  virtual-HID predicate needs `com.apple.hid.manager.user-access-device` or
+  `com.apple.developer.hid.virtual.device` (only physical HID left); AppleSEPManager C2 needs
+  `com.apple.private.applesepmanager.allow`; the other IOHIDFamily 27.4b1 diffs are features /
+  cleanup. Sandbox `__const` diff 27.3→27.4b1 = loosening, no escape lead; PF_KEY unreachable from
+  an app. 27.4 beta 1 v2 (`24D5036l`) = `24D5036h` (no section changed; SPTM/TXM identical).
+  The 27.3.1 MobileBackup fix exempts only 5 Messages paths (an app-container DB would still be
+  compacted on 27.3.1). CoreTrust: note 07 (IA 3) — composite ML-DSA subsystem analysed, no
+  exploit.
+
 ---
 
 ## 3. Hypotheses and unverified leads
@@ -339,7 +403,7 @@ See [`hotd0g-validation.md`](hotd0g-validation.md).
 | # | Track | Next concrete step | Status |
 | --- | --- | --- | --- |
 | 1 | **Kernel / SPTM / PAC / userland (main goal)** | Check reachability of the IOHIDFamily / AppleSEPManager / network candidates and build PoCs; analyse the shared SPTM routine `0xfffffff0270d4138` and its callers; CoreTrust/AMFI 27.3 ↔ 27.4b1 diff | Kernel diff and SPTM tables located (static); no PoC, no exploit |
-| 2 | **CVE-2026-145459 chain** | Run device C2 (R-Tree crash oracle) if useful; find another pointer/heap leak (the `fts3_tokenizer('simple')` route is gated in BackupAgent2; Test C1 run 24 Dec 2026 = negative); turn the 4-byte relative write (`OP_SetCookie`, pcache1/MemPage) and the `aData` low32 pivot (4-byte absolute write inside the heap high32 window) into an arm64e write/flow-control primitive; look for an unsigned data target in the dsc writable data (`__DATA*`); CVE-2026-119374 overflow (194 o, bin 640) | SQL execution confirmed on device 23 Dec 2026 (`VERDICT: EXECUTED`, `SELECT 42`); Linux lab: 31–32 o overflow → chosen `Fts5Data` header → varint read; 15,994 o amplified FTS5 overflow; **VDBE opcode injection** + **`OP_SetCookie` 4-byte relative write** + lab RIP control via `MemPage.xParseCell` (x86_64 only: `blraaz` on 27.3, 0 `blr`); **lab two-step pivot → 4-byte write at an absolute address in the heap's high32 window**; CVE-2026-119374 194-byte overflow via trigger; R-Tree UAF (DoS only); **Test C1 run on device 24 Dec 2026: hidden SQL executed, pointer leak NEGATIVE (`fts3_tokenizer` → NULL in BackupAgent2)**; C2 agreed, not run; no arm64e exploit |
+| 2 | **CVE-2026-145459 chain** | **24 Dec evening (lab)**: leak solved (`bytecode()` → `vtab:%p`), dynamic SQL payload → runtime read of `pModule` (dsc slide), arbitrary 4/8-byte write at a runtime address, two-backup generator (`agents/exploit-gen`). **Next**: chain the write to an escalation (JOP: get a controlled buffer as first free or another call target; or another dsc target than `funcFlags`/`nArg`/`szOsFile`); see §2.6 | SQL execution confirmed on device 23 Dec 2026 (`VERDICT: EXECUTED`, `SELECT 42`); Linux lab: 31–32 o overflow → chosen `Fts5Data` header → varint read; 15,994 o amplified FTS5 overflow; **VDBE opcode injection** + **`OP_SetCookie` 4-byte relative write** + lab RIP control via `MemPage.xParseCell` (x86_64 only: `blraaz` on 27.3, 0 `blr`); **lab two-step pivot → 4-byte write at an absolute address in the heap's high32 window**; CVE-2026-119374 194-byte overflow via trigger; R-Tree UAF (DoS only); **Test C1 run on device 24 Dec 2026: hidden SQL executed, pointer leak NEGATIVE (`fts3_tokenizer` → NULL in BackupAgent2)**; C2 agreed, not run; no arm64e exploit |
 | 3 | **hotd0g follow-up** | With Target Path `/private/var/mobile/Library`, try the `Library/SMS`, `Library/SMS/Attachments` and `Library/MessagesMetaData` sub-paths (read-only); write test in Library (`fid=` grant then Write test DB to Target Path); audit VoiceShortcuts for more tokens; use the in-app VACUUM oracle (24 Dec) to iterate payloads without a backup | Patched hotd0g runs on device; Test B succeeded (23 Dec 2026); **`fid=` reaches `/private/var/mobile/Library`** with token `read-write`, 209 entries listed (23 Dec; read `AppleMediaServices` failed EPERM; nothing written); Media target still refuses `fid=`; cleanup: Delete of the benign DB done by the owner 23 Dec 2026, PC backup kept by the owner's choice; **in-app VACUUM oracle added 24 Dec 2026** (button `Run VACUUM test (Documents)`, `lab/tests/patch_hotd0g.py` + `agents/test-c/patch_hotd0g_testc.py`, protocole §10): `hd_vacuum_test()` (dlopen of libsqlite3; READONLY + `VACUUM main INTO` + `writable_schema=ON` on the output copy, fixed after commit `7140606` which failed the read-back with `malformed database schema (pwn)`); `hotd0g-write-db.patch` and `hotd0g-testc1/testc2.patch` regenerated; **device log 24 Dec 2026 (old v3 build `7140606` + old test-c script, C1)**: read-back failure confirmed on device (`malformed database schema (pwn)`), in-place VACUUM damaged `Documents/testc_leak.db` (`rc=11 database disk image is malformed` afterwards), no leak conclusion; **Library write test succeeded** (`fid=` grant → `write ok=true … /private/var/mobile/Library/testc_leak.db exists=true size=28672 writable=true`; `errno=1` before the grant), Media `testc_leak.db` write ok (`exists=true`); **`Copy log` button added 24 Dec 2026** next to `Clear` (copies the whole log via `UIPasteboard`; `ensure_copy_button` in `lab/tests/patch_hotd0g.py`, upgrade path replaces the old v3 runner; patches 53 252 / 53 265 / 42 162 o); **fixed oracle + Copy log not compiled or run on device yet**; cleanup pending: `testc_leak.db` in Media and Library, `benign_smuggle.db` in Media |
 | 4 | **Signature bypass (bonus)** | CoreTrust/AMFI 27.3 analysis; watch 27.4 beta 2 / final | No lead yet |
 | 5 | **Monitoring** | Watch 27.4 beta 2 and public research (TrollStore, hotd0g, SQLite) | Pending |

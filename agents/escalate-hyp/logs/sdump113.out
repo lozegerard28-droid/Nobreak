@@ -1,0 +1,5 @@
+open rc=0 szOsFile=120 target=113
+[fill] rc=0 
+hits(before shrink)=0
+[sort] rc=0 
+hits(total)=0 ntail=0

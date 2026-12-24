@@ -1,0 +1,6 @@
+chained fixups cmd at None
+Traceback (most recent call last):
+  File "/workspace/chats/1649b7e087be247c5252312a/Nobreak/agents/jop-endgame/probe_got.py", line 66, in <module>
+    dataoff, datasize = struct.unpack_from("<II", data, p + 8)
+                                                        ~~^~~
+TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'

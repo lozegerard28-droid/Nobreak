@@ -1,0 +1,5 @@
+open ro rc=0 default szOsFile=120 new=64
+[auth] CREATE INDEX -> shrink szOsFile to 64 (was 120)
+[vacuum] rc=0 
+shrunk=1 hit=1 szOsFile=64
+done

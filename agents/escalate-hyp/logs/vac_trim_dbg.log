@@ -1,0 +1,6 @@
+open ro rc=0 default szOsFile=120 new=64
+[auth] CREATE INDEX -> shrink szOsFile to 64 (was 120)
+[DBG SORTER-INIT] mnPma=1024000 mxPma=2048000 cache=2048000 pgsz=4096
+[vacuum] rc=0 
+shrunk=1 hit=1 szOsFile=64
+done

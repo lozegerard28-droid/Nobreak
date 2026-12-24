@@ -1,0 +1,88 @@
+== DIFF old 0xfffffff009a83178 -> new 0xfffffff009b264cc (map 0xfffffff009b264cc)
+@@ insert old[10:10] new[10:11]
+  +  10 str     xzr, [sp, #8]
+@@ replace old[11:12] new[12:13]
+  -  11 ldr     x8, [x8, #0xaf8]
+  +  12 ldr     x8, [x8, #0x680]
+@@ replace old[16:17] new[17:18]
+  -  16 cbz     L+0x13c
+  +  17 cbz     L+0x134
+@@ replace old[18:20] new[19:21]
+  -  18 add     x0, x0, #0xe58
+  -  19 bl       <EXT:0xfffffff009a97220>
+  +  19 add     x0, x0, #0x9e0
+  +  20 bl       <EXT:0xfffffff009b3a684>
+@@ replace old[21:24] new[22:23]
+  -  21 cbz     L+0x13c
+  -  22 mov     x8, #-0x5555555555555556
+  -  23 str     x8, [sp, #8]
+  +  22 cbz     L+0x170
+@@ replace old[29:30] new[28:29]
+  -  29 cbnz    L+0x150
+  +  28 cbnz    L+0x13c
+@@ replace old[33:34] new[32:33]
+  -  33 cbnz    L+0x18c
+  +  32 cbnz    L+0x178
+@@ delete old[37:39] new[36:36]
+  -  37 ldr     x0, [sp, #8]
+  -  38 bl       <H:67a32919e5>
+@@ replace old[40:43] new[37:38]
+  -  40 ldr     x0, [x8]
+  -  41 mov     x17, x0
+  -  42 ldr     x16, [x0]
+  +  37 bl       <H:a1ca1287c1>
+@@ replace old[45:52] new[40:43]
+  -  45 mov     x17, x16
+  -  46 xpacd   x17
+  -  47 cmp     x16, x17
+  -  48 b.eq    L+0xc8
+  -  49 brk     #0xc472
+  -  50 add     x8, x16, #0x118
+  -  51 ldr     x9, [x16, #0x118]
+  +  40 mov     x17, #0x118
+  +  41 add     x16, x16, x17
+  +  42 ldr     x8, [x16]
+@@ replace old[53:56] new[44:46]
+  -  53 mov     x17, x8
+  -  54 movk    x17, #0x8453, lsl #48
+  -  55 blraa   x9, x17
+  +  44 movk    x16, #0x8453, lsl #48
+  +  45 blraa   x8, x16
+@@ replace old[61:64] new[51:53]
+  -  61 cbz     L+0x13c
+  -  62 ldr     x0, [x8]
+  -  63 bl       <H:0f6e6731f1>
+  +  51 cbz     L+0x170
+  +  52 bl       <H:a1ca1287c1>
+@@ replace old[78:79] new[67:72]
+  -  78 cset    w0, ne
+  +  67 cset    w19, ne
+  +  68 ldr     x0, [sp, #8]
+  +  69 cbz     L+0x11c
+  +  70 bl       <H:67a32919e5>
+  +  71 mov     x0, x19
+@@ insert old[84:84] new[77:79]
+  +  77 mov     w19, #0
+  +  78 b       L+0x11c
+@@ replace old[91:92] new[86:87]
+  -  91 add     x3, x3, #0xc0b
+  +  86 add     x3, x3, #0x18b
+@@ replace old[93:94] new[88:89]
+  -  93 bl       <EXT:0xfffffff009a979e0>
+  +  88 bl       <EXT:0xfffffff009b3ae44>
+@@ replace old[97:99] new[92:94]
+  -  97 mov     w0, #0
+  -  98 b       L+0x13c
+  +  92 mov     w19, #0
+  +  93 b       L+0x110
+@@ replace old[106:107] new[101:102]
+  - 106 add     x3, x3, #0xc47
+  + 101 add     x3, x3, #0x1c7
+@@ replace old[108:111] new[103:106]
+  - 108 bl       <EXT:0xfffffff009a979e0>
+  - 109 mov     w0, #0
+  - 110 b       L+0x13c
+  + 103 bl       <EXT:0xfffffff009b3ae44>
+  + 104 mov     w19, #0
+  + 105 b       L+0x110
+== old 111 insns, new 106 insns, ~43 changées (ratio 0.613)

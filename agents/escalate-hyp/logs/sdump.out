@@ -1,0 +1,12 @@
+open rc=0 szOsFile=120 target=64
+[fill] rc=0 
+hits(before shrink)=10
+[sort] rc=0 
+hits(total)=11 ntail=160
+bytes at +64..+191 of the 64-byte allocation (after free-copy):
+0040: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+0050: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+0060: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+0070: 00 00 00 00 00 00 00 00 aa aa aa aa aa aa aa aa 
+0080: aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa 
+0090: aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa 

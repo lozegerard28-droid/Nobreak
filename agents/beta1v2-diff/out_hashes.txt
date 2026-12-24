@@ -1,0 +1,21 @@
+== 27.3-24C69  uuid=e35e6a9abffa87c7576995d574e71612  entries=251
+  com.apple.kernel                               text=3254f7674dac2af9 taille= 9094096 funcs=20965
+  com.apple.kext.CoreTrust                       text=d8321907373c9347 taille=   45300 funcs=139
+  com.apple.driver.AppleMobileFileIntegrity      text=d0b3b4ca8ece3f6c taille=  178472 funcs=921
+  com.apple.iokit.IOHIDFamily                    text=1288c3072a185cca taille=  512640 funcs=2809
+  com.apple.security.sandbox                     text=4657697722e6126e taille=  241816 funcs=661
+  com.apple.driver.AppleSEPManager               text=7d257bb07ed1ca9d taille=  285360 funcs=2550
+== 27.4b1-24D5036h  uuid=ccc410a3129b098a39e1c86700232b55  entries=252
+  com.apple.kernel                               text=05eb345d1bac13a5 taille= 9175720 funcs=21174
+  com.apple.kext.CoreTrust                       text=ed68281a2d72ce7d taille=   45472 funcs=139
+  com.apple.driver.AppleMobileFileIntegrity      text=4b77901bed9e6739 taille=  178600 funcs=923
+  com.apple.iokit.IOHIDFamily                    text=5b6dfe054831ada1 taille=  513316 funcs=2811
+  com.apple.security.sandbox                     text=8ffe4ba4ed71c0ea taille=  241816 funcs=661
+  com.apple.driver.AppleSEPManager               text=2e5bb6085ab277c4 taille=  285456 funcs=2551
+== 27.4b1v2-24D5036l  uuid=030fc8078c2b80dda7df99f00edc2c03  entries=252
+  com.apple.kernel                               text=05eb345d1bac13a5 taille= 9175720 funcs=21174
+  com.apple.kext.CoreTrust                       text=ed68281a2d72ce7d taille=   45472 funcs=139
+  com.apple.driver.AppleMobileFileIntegrity      text=4b77901bed9e6739 taille=  178600 funcs=923
+  com.apple.iokit.IOHIDFamily                    text=5b6dfe054831ada1 taille=  513316 funcs=2811
+  com.apple.security.sandbox                     text=8ffe4ba4ed71c0ea taille=  241816 funcs=661
+  com.apple.driver.AppleSEPManager               text=2e5bb6085ab277c4 taille=  285456 funcs=2551

@@ -1,0 +1,200 @@
+== 1. imports / symbols of interest
+total imported symbols: 220
+  IMP ___mac_syscall
+  IMP __dispatch_is_fork_of_multithreaded_parent
+  IMP _dlopen
+  IMP _dlsym
+  IMP _mmap
+  IMP _vm_allocate
+  IMP _vm_deallocate
+  IMP _vm_kernel_page_mask
+  IMP _vm_purgable_control
+total exported functions: 388
+  EXP 0x19e790998 _sqlite3_open_v2
+  EXP 0x19e7923c0 _sqlite3_malloc
+  EXP 0x19e792424 _sqlite3_free
+  EXP 0x19e79253c _sqlite3_vfs_register
+  EXP 0x19e79265c _sqlite3_vfs_find
+  EXP 0x19e797f74 _sqlite3_exec
+  EXP 0x19e7d4da4 _sqlite3_free_table
+  EXP 0x19e7e21b0 _sqlite3_open
+  EXP 0x19e7eacb0 _sqlite3_randomness
+  EXP 0x19e7f5824 _sqlite3_open16
+  EXP 0x19e806a48 _sqlite3_vfs_unregister
+  EXP 0x19e806cc8 _sqlite3_mutex_free
+  EXP 0x19e8073a8 _sqlite3_malloc64
+  EXP 0x19e80b090 _sqlite3_str_free
+  EXP 0x19e80fa80 _sqlite3_value_free
+  EXP 0x19e814afc _sqlite3_blob_open
+  EXP 0x19e816354 _sqlite3_blob_reopen
+  EXP 0x19e81664c _sqlite3_exec_b
+  EXP 0x19e81f60c _sqlite3_free_filename
+  EXP 0x19e8219ec _sqlite3_snapshot_open
+  EXP 0x19e8224e8 _sqlite3_snapshot_free
+
+== 2. SVC in __text (raw sweep on 4-byte aligned words)
+svc count: 0 []
+
+== 3. BR instructions in __text
+br count: 36
+  0x19e791d10 br x16   <- csel x16, x16, xzr, ls ; adrp x17, #0x19e792000 ; add x17, x17, #0x188 ; ldrsw x16, [x17, x16, lsl #2] ; adr x17, #0x19e791d08 ; add x16, x17, x16
+  0x19e79989c br x16   <- csel x16, x16, xzr, ls ; adrp x17, #0x19e799000 ; add x17, x17, #0xf60 ; ldrsw x16, [x17, x16, lsl #2] ; adr x17, #0x19e799894 ; add x16, x17, x16
+  0x19e79a030 br x16   <- csel x16, x16, xzr, ls ; adrp x17, #0x19e79c000 ; add x17, x17, #0x7f0 ; ldrsw x16, [x17, x16, lsl #2] ; adr x17, #0x19e79a028 ; add x16, x17, x16
+  0x19e79d2d0 br x16   <- csel x16, x16, xzr, ls ; adrp x17, #0x19e7a2000 ; add x17, x17, #0x5cc ; ldrsw x16, [x17, x16, lsl #2] ; adr x17, #0x19e79d2c8 ; add x16, x17, x16
+  0x19e7a641c br x16   <- csel x16, x16, xzr, ls ; adrp x17, #0x19e7a6000 ; add x17, x17, #0x620 ; ldrsw x16, [x17, x16, lsl #2] ; adr x17, #0x19e7a6414 ; add x16, x17, x16
+  0x19e7b3bb8 br x16   <- csel x16, x16, xzr, ls ; adrp x17, #0x19e7b6000 ; add x17, x17, #0x740 ; ldrsw x16, [x17, x16, lsl #2] ; adr x17, #0x19e7b3bb0 ; add x16, x17, x16
+  0x19e7b9be0 br x16   <- csel x16, x16, xzr, ls ; adrp x17, #0x19e7ba000 ; add x17, x17, #0x97c ; ldrsw x16, [x17, x16, lsl #2] ; adr x17, #0x19e7b9bd8 ; add x16, x17, x16
+  0x19e7baa60 br x16   <- csel x16, x16, xzr, ls ; adrp x17, #0x19e7bc000 ; add x17, x17, #0x6c0 ; ldrsw x16, [x17, x16, lsl #2] ; adr x17, #0x19e7baa58 ; add x16, x17, x16
+  0x19e7bf2b0 br x16   <- csel x16, x16, xzr, ls ; adrp x17, #0x19e7c9000 ; add x17, x17, #0xde4 ; ldrsw x16, [x17, x16, lsl #2] ; adr x17, #0x19e7bf2a8 ; add x16, x17, x16
+  0x19e7cab08 br x16   <- csel x16, x16, xzr, ls ; adrp x17, #0x19e7ca000 ; add x17, x17, #0xc50 ; ldrsw x16, [x17, x16, lsl #2] ; adr x17, #0x19e7cab00 ; add x16, x17, x16
+  0x19e7f6bdc br x16   <- csel x16, x16, xzr, ls ; adrp x17, #0x19e7f8000 ; add x17, x17, #0xf38 ; ldrsw x16, [x17, x16, lsl #2] ; adr x17, #0x19e7f6bd4 ; add x16, x17, x16
+  0x19e7f9868 br x16   <- csel x16, x16, xzr, ls ; adrp x17, #0x19e7fa000 ; add x17, x17, #0xfd8 ; ldrsw x16, [x17, x16, lsl #2] ; adr x17, #0x19e7f9860 ; add x16, x17, x16
+  0x19e80604c br x16   <- csel x16, x16, xzr, ls ; adrp x17, #0x19e7fe000 ; add x17, x17, #0xd8c ; ldrsw x16, [x17, x16, lsl #2] ; adr x17, #0x19e806044 ; add x16, x17, x16
+  0x19e807c2c br x16   <- csel x16, x16, xzr, ls ; adrp x17, #0x19e7fe000 ; add x17, x17, #0xdc4 ; ldrsw x16, [x17, x16, lsl #2] ; adr x17, #0x19e807c24 ; add x16, x17, x16
+  0x19e808048 br x16   <- csel x16, x16, xzr, ls ; adrp x17, #0x19e7fe000 ; add x17, x17, #0xef8 ; ldrsw x16, [x17, x16, lsl #2] ; adr x17, #0x19e808040 ; add x16, x17, x16
+  0x19e817a5c br x16   <- csel x16, x16, xzr, ls ; adrp x17, #0x19e7fe000 ; add x17, x17, #0xf3c ; ldrsw x16, [x17, x16, lsl #2] ; adr x17, #0x19e817a54 ; add x16, x17, x16
+  0x19e819374 br x16   <- csel x16, x16, xzr, ls ; adrp x17, #0x19e7ff000 ; add x17, x17, #0xc0 ; ldrsw x16, [x17, x16, lsl #2] ; adr x17, #0x19e81936c ; add x16, x17, x16
+  0x19e81e594 br x16   <- csel x16, x16, xzr, ls ; adrp x17, #0x19e7ff000 ; add x17, x17, #0x120 ; ldrsw x16, [x17, x16, lsl #2] ; adr x17, #0x19e81e58c ; add x16, x17, x16
+  0x19e83266c br x16   <- csel x16, x16, xzr, ls ; adrp x17, #0x19e7ff000 ; add x17, x17, #0x198 ; ldrsw x16, [x17, x16, lsl #2] ; adr x17, #0x19e832664 ; add x16, x17, x16
+  0x19e846ab8 br x16   <- csel x16, x16, xzr, ls ; adrp x17, #0x19e7ff000 ; add x17, x17, #0x330 ; ldrsw x16, [x17, x16, lsl #2] ; adr x17, #0x19e846ab0 ; add x16, x17, x16
+  0x19e84e160 br x16   <- csel x16, x16, xzr, ls ; adrp x17, #0x19e7ff000 ; add x17, x17, #0x374 ; ldrsw x16, [x17, x16, lsl #2] ; adr x17, #0x19e84e158 ; add x16, x17, x16
+  0x19e85a450 br x16   <- csel x16, x16, xzr, ls ; adrp x17, #0x19e7ff000 ; add x17, x17, #0x39c ; ldrsw x16, [x17, x16, lsl #2] ; adr x17, #0x19e85a448 ; add x16, x17, x16
+  0x19e85a868 br x16   <- csel x16, x16, xzr, ls ; adrp x17, #0x19e7ff000 ; add x17, x17, #0x558 ; ldrsw x16, [x17, x16, lsl #2] ; adr x17, #0x19e85a860 ; add x16, x17, x16
+  0x19e85ad34 br x16   <- csel x16, x16, xzr, ls ; adrp x17, #0x19e7ff000 ; add x17, x17, #0x918 ; ldrsw x16, [x17, x16, lsl #2] ; adr x17, #0x19e85ad2c ; add x16, x17, x16
+  0x19e85d534 br x16   <- csel x16, x16, xzr, ls ; adrp x17, #0x19e7ff000 ; add x17, x17, #0xad4 ; ldrsw x16, [x17, x16, lsl #2] ; adr x17, #0x19e85d52c ; add x16, x17, x16
+  0x19e86d678 br x16   <- csel x16, x16, xzr, ls ; adrp x17, #0x19e7ff000 ; add x17, x17, #0xb08 ; ldrsw x16, [x17, x16, lsl #2] ; adr x17, #0x19e86d670 ; add x16, x17, x16
+  0x19e86d90c br x16   <- csel x16, x16, xzr, ls ; adrp x17, #0x19e7ff000 ; add x17, x17, #0xd94 ; ldrsw x16, [x17, x16, lsl #2] ; adr x17, #0x19e86d904 ; add x16, x17, x16
+  0x19e874690 br x16   <- csel x16, x16, xzr, ls ; adrp x17, #0x19e7ff000 ; add x17, x17, #0xfb0 ; ldrsw x16, [x17, x16, lsl #2] ; adr x17, #0x19e874688 ; add x16, x17, x16
+  0x19e87ea40 br x16   <- csel x16, x16, xzr, ls ; adrp x17, #0x19e800000 ; add x17, x17, #0x1f0 ; ldrsw x16, [x17, x16, lsl #2] ; adr x17, #0x19e87ea38 ; add x16, x17, x16
+  0x19e8b3de0 br x16   <- csel x16, x16, xzr, ls ; adrp x17, #0x19e800000 ; add x17, x17, #0x220 ; ldrsw x16, [x17, x16, lsl #2] ; adr x17, #0x19e8b3dd8 ; add x16, x17, x16
+  0x19e8c61cc br x16   <- csel x16, x16, xzr, ls ; adrp x17, #0x19e800000 ; add x17, x17, #0x36c ; ldrsw x16, [x17, x16, lsl #2] ; adr x17, #0x19e8c61c4 ; add x16, x17, x16
+  0x19e8ef63c br x16   <- csel x16, x16, xzr, ls ; adrp x17, #0x19e800000 ; add x17, x17, #0x3d4 ; ldrsw x16, [x17, x16, lsl #2] ; adr x17, #0x19e8ef634 ; add x16, x17, x16
+  0x19e8ef8b8 br x16   <- csel x16, x16, xzr, ls ; adrp x17, #0x19e800000 ; add x17, x17, #0x5cc ; ldrsw x16, [x17, x16, lsl #2] ; adr x17, #0x19e8ef8b0 ; add x16, x17, x16
+  0x19e9157bc br x16   <- csel x16, x16, xzr, ls ; adrp x17, #0x19e800000 ; add x17, x17, #0x63c ; ldrsw x16, [x17, x16, lsl #2] ; adr x17, #0x19e9157b4 ; add x16, x17, x16
+  0x19e9231fc br x16   <- csel x16, x16, xzr, ls ; adrp x17, #0x19e800000 ; add x17, x17, #0x6a4 ; ldrsw x16, [x17, x16, lsl #2] ; adr x17, #0x19e9231f4 ; add x16, x17, x16
+  0x19e923df0 br x16   <- csel x16, x16, xzr, ls ; adrp x17, #0x19e800000 ; add x17, x17, #0x6d0 ; ldrsw x16, [x17, x16, lsl #2] ; adr x17, #0x19e923de8 ; add x16, x17, x16
+
+== 4. key addresses
+--- disasm @0x19e792424
+  0x19e792424: cbz      x0, #0x19e7924dc
+  0x19e792428: adrp     x8, #0x1edec2000
+  0x19e79242c: ldr      w8, [x8, #0x1e8]
+  0x19e792430: cbz      w8, #0x19e7924e0
+  0x19e792434: pacibsp  
+  0x19e792438: stp      x22, x21, [sp, #-0x30]!
+  0x19e79243c: stp      x20, x19, [sp, #0x10]
+  0x19e792440: stp      x29, x30, [sp, #0x20]
+  0x19e792444: add      x29, sp, #0x20
+  0x19e792448: adrp     x20, #0x1edec5000
+  0x19e79244c: ldr      x8, [x20, #0xbf0]
+  0x19e792450: cbz      x8, #0x19e79246c
+  0x19e792454: adrp     x9, #0x1edec2000
+  0x19e792458: ldr      x9, [x9, #0x280]
+  0x19e79245c: mov      x19, x0
+  0x19e792460: mov      x0, x8
+  0x19e792464: blraaz   x9
+  0x19e792468: mov      x0, x19
+  0x19e79246c: adrp     x21, #0x1edec2000
+  0x19e792470: add      x21, x21, #0x218
+  0x19e792474: ldr      x8, [x21, #0x10]
+  0x19e792478: mov      x19, x0
+--- disasm @0x19e913078
+  0x19e913078: pacibsp  
+  0x19e91307c: sub      sp, sp, #0x30
+  0x19e913080: stp      x29, x30, [sp, #0x20]
+  0x19e913084: add      x29, sp, #0x20
+  0x19e913088: stp      x1, x7, [sp, #8]
+  0x19e91308c: add      x8, x0, #0x28
+  0x19e913090: str      x8, [sp, #0x18]
+  0x19e913094: ldp      x8, x0, [x0, #0x18]
+  0x19e913098: adrp     x16, #0x19e913000
+  0x19e91309c: add      x16, x16, #0x5e8
+  0x19e9130a0: paciza   x16
+  0x19e9130a4: mov      x7, x16
+  0x19e9130a8: add      x1, sp, #8
+  0x19e9130ac: blraaz   x8
+  0x19e9130b0: ldp      x29, x30, [sp, #0x20]
+  0x19e9130b4: add      sp, sp, #0x30
+  0x19e9130b8: retab    
+  0x19e9130bc: pacibsp  
+  0x19e9130c0: sub      sp, sp, #0x70
+  0x19e9130c4: stp      x28, x27, [sp, #0x10]
+  0x19e9130c8: stp      x26, x25, [sp, #0x20]
+  0x19e9130cc: stp      x24, x23, [sp, #0x30]
+--- disasm @0x19e803e18
+  0x19e803e18: ldr      x0, [x0, #0x20]
+  0x19e803e1c: ldr      x2, [x0, #0x48]
+  0x19e803e20: braaz    x2
+  0x19e803e24: ldr      x0, [x0, #0x20]
+  0x19e803e28: ldr      x3, [x0, #0x50]
+  0x19e803e2c: braaz    x3
+  0x19e803e30: ldr      x0, [x0, #0x20]
+  0x19e803e34: ldr      x3, [x0, #0x58]
+  0x19e803e38: braaz    x3
+  0x19e803e3c: ldr      x0, [x0, #0x20]
+  0x19e803e40: ldr      x2, [x0, #0x60]
+  0x19e803e44: braaz    x2
+  0x19e803e48: ldr      x0, [x0, #0x20]
+  0x19e803e4c: ldr      x3, [x0, #0x68]
+  0x19e803e50: braaz    x3
+  0x19e803e54: ldr      x0, [x0, #0x20]
+  0x19e803e58: ldr      x2, [x0, #0x70]
+  0x19e803e5c: braaz    x2
+  0x19e803e60: ldr      x0, [x0, #0x20]
+  0x19e803e64: ldr      x2, [x0, #0x78]
+  0x19e803e68: braaz    x2
+  0x19e803e6c: ldr      x0, [x0, #0x20]
+--- disasm @0x19e8e67bc
+  0x19e8e67bc: pacibsp  
+  0x19e8e67c0: stp      x20, x19, [sp, #-0x20]!
+  0x19e8e67c4: stp      x29, x30, [sp, #0x10]
+  0x19e8e67c8: add      x29, sp, #0x10
+  0x19e8e67cc: mov      x19, x0
+  0x19e8e67d0: add      x8, x0, #0x10
+  0x19e8e67d4: ldr      x9, [x0, #0x18]
+  0x19e8e67d8: str      x8, [x9, #0xf8]
+  0x19e8e67dc: ldr      x8, [x0, #0x30]
+  0x19e8e67e0: ldr      x8, [x8, #0x58]
+  0x19e8e67e4: cbnz     x8, #0x19e8e680c
+  0x19e8e67e8: ldr      x0, [x19, #0x28]
+  0x19e8e67ec: bl       #0x19e90e60c
+  0x19e8e67f0: ldr      x8, [x19, #0x18]
+  0x19e8e67f4: str      xzr, [x8, #0xf8]
+  0x19e8e67f8: ldp      x29, x30, [sp, #0x10]
+  0x19e8e67fc: ldp      x20, x19, [sp], #0x20
+  0x19e8e6800: retab    
+  0x19e8e6804: ldr      x8, [x8, #8]
+  0x19e8e6808: cbz      x8, #0x19e8e67e8
+  0x19e8e680c: ldr      w9, [x8, #0x20]
+  0x19e8e6810: cmp      w9, #1
+--- disasm @0x19e8bb180
+  0x19e8bb180: cbnz     w2, #0x19e8bb198
+  0x19e8bb184: ldr      x8, [x0]
+  0x19e8bb188: ldr      w9, [x8, #0x14]
+  0x19e8bb18c: ldr      w10, [x8, #8]
+  0x19e8bb190: cmp      w9, w10
+  0x19e8bb194: b.ls     #0x19e8bb22c
+  0x19e8bb198: pacibsp  
+  0x19e8bb19c: stp      x20, x19, [sp, #-0x20]!
+  0x19e8bb1a0: stp      x29, x30, [sp, #0x10]
+  0x19e8bb1a4: add      x29, sp, #0x10
+  0x19e8bb1a8: ldr      x19, [x1, #0x20]
+  0x19e8bb1ac: ldr      w8, [x1, #0x10]
+  0x19e8bb1b0: ldr      w9, [x19, #0x3c]
+  0x19e8bb1b4: udiv     w10, w8, w9
+  0x19e8bb1b8: msub     w8, w10, w9, w8
+  0x19e8bb1bc: ldr      x9, [x19, #0x40]
+  0x19e8bb1c0: add      x8, x9, w8, uxtw #3
+  0x19e8bb1c4: mov      x9, x8
+  0x19e8bb1c8: ldr      x10, [x8]
+  0x19e8bb1cc: add      x8, x10, #0x18
+  0x19e8bb1d0: cmp      x10, x1
+  0x19e8bb1d4: b.ne     #0x19e8bb1c4
+
+== 5. slots check (file bytes at VA)
+  VA 0x1edec2210 off=0x1cc710 bytes=0000000000000000
+  VA 0x1edec2218 off=0x1cc718 bytes=0000000000000000
+  VA 0x1edec2220 off=0x1cc720 bytes=0000000000000000
+  VA 0x1e4154af8 off=0x1c1120 bytes=7830911e00002080
+  VA 0x1edec1bc0 off=0x1cc0c0 bytes=03000000c0000000
+  VA 0x1edec1bc4 off=0x1cc0c4 bytes=c000000000040000

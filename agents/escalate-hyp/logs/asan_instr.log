@@ -1,0 +1,21 @@
+FuncDef instr before: nArg=2 flags=0x00800801 xSFunc=0x5a1f23d65f23
+patched nArg=-1; SQL: SELECT instr(1)
+prepare rc=0 msg=not an error
+AddressSanitizer:DEADLYSIGNAL
+=================================================================
+==20673==ERROR: AddressSanitizer: SEGV on unknown address 0x000000000014 (pc 0x5a1f23ca9e7b bp 0x7ffeaf771f10 sp 0x7ffeaf771f10 T0)
+==20673==The signal is caused by a READ memory access.
+==20673==Hint: address points to the zero page.
+    #0 0x5a1f23ca9e7b in sqlite3_value_type amal354/sqlite3.c:93549
+    #1 0x5a1f23d65f81 in instrFunc amal354/sqlite3.c:134465
+    #2 0x5a1f23e85fb9 in sqlite3VdbeExec amal354/sqlite3.c:105287
+    #3 0x5a1f23e8890a in sqlite3Step amal354/sqlite3.c:94146
+    #4 0x5a1f23e8890a in sqlite3_step amal354/sqlite3.c:94207
+    #5 0x5a1f23f57874 in main /tmp/escalate-hyp/narg_lab.c:24
+    #6 0x76201865c1c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #7 0x76201865c28a in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #8 0x5a1f23c9daa4 in _start (/tmp/escalate-hyp/narg_asan+0x37aa4) (BuildId: 0119b0da58d037dc4c3b00f26503aa25073cdf6d)
+
+AddressSanitizer can not provide additional info.
+SUMMARY: AddressSanitizer: SEGV amal354/sqlite3.c:93549 in sqlite3_value_type
+==20673==ABORTING

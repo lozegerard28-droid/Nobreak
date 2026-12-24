@@ -1,0 +1,86 @@
+== DIFF old 0xfffffff009a862c0 -> new 0xfffffff009b295f0 (map 0xfffffff009b295f0)
+@@ replace old[99:100] new[99:100]
+  -  99 bl       <EXT:0xfffffff009a97790>
+  +  99 bl       <EXT:0xfffffff009b3abf4>
+@@ replace old[209:210] new[209:210]
+  - 209 b.ne    L+0x3b4
+  + 209 b.ne    L+0x3ac
+@@ replace old[218:219] new[218:219]
+  - 218 b.ne    L+0x3b4
+  + 218 b.ne    L+0x3ac
+@@ replace old[221:223] new[221:229]
+  - 221 cbz     L+0x394
+  - 222 bl       <H:0f6e6731f1>
+  + 221 cbnz    L+0x38c
+  + 222 mov     w0, #4
+  + 223 bl       <EXT:0xfffffff009b3abf4>
+  + 224 ldr     x8, [x20, #0x100]
+  + 225 str     x0, [x8, #0x88]
+  + 226 cbz     L+0x12c
+  + 227 ldr     x16, [x0]
+  + 228 mov     x17, x0
+@@ replace old[225:227] new[231:234]
+  - 225 ldr     x8, [x16, #0x28]!
+  - 226 movk    x16, #0x3a87, lsl #48
+  + 231 ldr     x8, [x16, #0xe8]!
+  + 232 mov     x1, x19
+  + 233 movk    x16, #0xc302, lsl #48
+@@ delete old[228:237] new[235:235]
+  - 228 ldr     x8, [x20, #0x100]
+  - 229 str     xzr, [x8, #0x88]
+  - 230 bl       <H:98c1460ed0>
+  - 231 ldr     x8, [x16, #0x20]!
+  - 232 mov     x0, x19
+  - 233 movk    x16, #0x2e4a, lsl #48
+  - 234 blraa   x8, x16
+  - 235 ldr     x8, [x20, #0x100]
+  - 236 str     x19, [x8, #0x88]
+@@ replace old[243:244] new[241:242]
+  - 243 b.ne    L+0x43c
+  + 241 b.ne    L+0x434
+@@ replace old[252:253] new[250:251]
+  - 252 b.ne    L+0x43c
+  + 250 b.ne    L+0x434
+@@ replace old[255:256] new[253:254]
+  - 255 cbz     L+0x41c
+  + 253 cbz     L+0x414
+@@ replace old[277:278] new[275:276]
+  - 277 b.ne    L+0x53c
+  + 275 b.ne    L+0x534
+@@ replace old[286:287] new[284:285]
+  - 286 b.ne    L+0x53c
+  + 284 b.ne    L+0x534
+@@ replace old[289:290] new[287:288]
+  - 289 cbz     L+0x4a4
+  + 287 cbz     L+0x49c
+@@ replace old[311:312] new[309:310]
+  - 311 b.eq    L+0x4e4
+  + 309 b.eq    L+0x4dc
+@@ replace old[320:321] new[318:319]
+  - 320 cbz     L+0x53c
+  + 318 cbz     L+0x534
+@@ replace old[330:331] new[328:329]
+  - 330 add     x1, x1, #0x8f2
+  + 328 add     x1, x1, #0xe72
+@@ replace old[343:344] new[341:342]
+  - 343 b.ne    L+0x5d0
+  + 341 b.ne    L+0x5c8
+@@ replace old[350:351] new[348:349]
+  - 350 b.ne    L+0x5c8
+  + 348 b.ne    L+0x5c0
+@@ replace old[359:360] new[357:358]
+  - 359 b.ne    L+0x5c8
+  + 357 b.ne    L+0x5c0
+@@ replace old[373:374] new[371:372]
+  - 373 b.ne    L+0x60c
+  + 371 b.ne    L+0x604
+@@ replace old[376:377] new[374:375]
+  - 376 tbnz    L+0x5c0
+  + 374 tbnz    L+0x5b8
+@@ replace old[384:385] new[382:383]
+  - 384 tbz     L+0x608
+  + 382 tbz     L+0x600
+@@ replace old[395:396] new[393:394]
+  - 395 tbz     L+0x634
+  + 393 tbz     L+0x62c
+== old 398 insns, new 396 insns, ~39 changées (ratio 0.902)

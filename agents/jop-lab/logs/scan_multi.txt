@@ -1,0 +1,92 @@
+total indirect-call hits with struct-loaded args: 2975
+hits with >=1 arg from same base as dispatch target: 719
+hits with >=2 args from same base: 28
+FUNC 0x19e7fc550 CALL 0x19e7fc7c0 braaz x1=[x19+0x128] age=23  args: x0=[x19+0x120]* x1=[x19+0x128]*
+FUNC 0x19e803e18 CALL 0x19e803e20 braaz x2=[x0+0x48] age=1  args: x0=[x0+0x20]* x2=[x0+0x48]*
+FUNC 0x19e803e24 CALL 0x19e803e2c braaz x3=[x0+0x50] age=1  args: x0=[x0+0x20]* x3=[x0+0x50]*
+FUNC 0x19e803e30 CALL 0x19e803e38 braaz x3=[x0+0x58] age=1  args: x0=[x0+0x20]* x3=[x0+0x58]*
+FUNC 0x19e803e3c CALL 0x19e803e44 braaz x2=[x0+0x60] age=1  args: x0=[x0+0x20]* x2=[x0+0x60]*
+FUNC 0x19e803e48 CALL 0x19e803e50 braaz x3=[x0+0x68] age=1  args: x0=[x0+0x20]* x3=[x0+0x68]*
+FUNC 0x19e803e54 CALL 0x19e803e5c braaz x2=[x0+0x70] age=1  args: x0=[x0+0x20]* x2=[x0+0x70]*
+FUNC 0x19e803e60 CALL 0x19e803e68 braaz x2=[x0+0x78] age=1  args: x0=[x0+0x20]* x2=[x0+0x78]*
+FUNC 0x19e803e6c CALL 0x19e803e74 braaz x3=[x0+0x80] age=1  args: x0=[x0+0x20]* x3=[x0+0x80]*
+FUNC 0x19e803e78 CALL 0x19e803e80 braaz x2=[x0+0x88] age=1  args: x0=[x0+0x20]* x2=[x0+0x88]*
+FUNC 0x19e806e5c CALL 0x19e806f3c braaz x1=[x20+0x10] age=9  args: x0=[x20+0xbf0]* x1=[x20+0x10]*
+FUNC 0x19e814560 CALL 0x19e8145ec braaz x1=[x8+0x290] age=4  args: x0=[x8+0x18]* x1=[x8+0x290]*
+FUNC 0x19e8360d8 CALL 0x19e83613c braaz x2=[x8+0x48] age=8  args: x0=[x8+0x10]* x2=[x8+0x48]*
+FUNC 0x19e837dd4 CALL 0x19e837df0 braaz x2=[x0+0x0] age=7  args: x0=[x0+0x8]* x2=[x0+0x0]*
+FUNC 0x19e83b66c CALL 0x19e83b6b8 braaz x3=[x9+0x90] age=2  args: x0=[x9+0x48]* x2=[x0+0x8] x3=[x9+0x90]*
+FUNC 0x19e83ec4c CALL 0x19e83ec54 braaz x2=[x0+0x48] age=1  args: x0=[x0+0x20]* x2=[x0+0x48]*
+FUNC 0x19e83ec58 CALL 0x19e83ec60 braaz x3=[x0+0x50] age=1  args: x0=[x0+0x20]* x3=[x0+0x50]*
+FUNC 0x19e83ec64 CALL 0x19e83ec6c braaz x3=[x0+0x58] age=1  args: x0=[x0+0x20]* x3=[x0+0x58]*
+FUNC 0x19e83ec70 CALL 0x19e83ec78 braaz x2=[x0+0x60] age=1  args: x0=[x0+0x20]* x2=[x0+0x60]*
+FUNC 0x19e83ec7c CALL 0x19e83ec84 braaz x3=[x0+0x68] age=1  args: x0=[x0+0x20]* x3=[x0+0x68]*
+FUNC 0x19e83ec88 CALL 0x19e83ec90 braaz x2=[x0+0x70] age=1  args: x0=[x0+0x20]* x2=[x0+0x70]*
+FUNC 0x19e83ec94 CALL 0x19e83ec9c braaz x3=[x0+0x80] age=1  args: x0=[x0+0x20]* x3=[x0+0x80]*
+FUNC 0x19e83eca0 CALL 0x19e83eca8 braaz x2=[x0+0x88] age=1  args: x0=[x0+0x20]* x2=[x0+0x88]*
+FUNC 0x19e84c9d0 CALL 0x19e84c9fc braaz x5=[x2+0x18] age=7  args: x0=[x2+0x10]* x2=[x0+0x8] x4=[x1+0x8] x5=[x2+0x18]*
+FUNC 0x19e8eb934 CALL 0x19e8ebb18 braaz x1=[x8+0x290] age=11  args: x0=[x8+0x18]* x1=[x8+0x290]*
+FUNC 0x19e8fc7d8 CALL 0x19e8fcb18 braaz x1=[x8+0x290] age=10  args: x0=[x8+0x18]* x1=[x8+0x290]*
+FUNC 0x19e925abc CALL 0x19e925ac4 braaz x1=[x0+0x18] age=2  args: x0=[x0+0x0]* x1=[x0+0x18]*
+FUNC 0x19e925ac8 CALL 0x19e925ad0 braaz x1=[x0+0x20] age=2  args: x0=[x0+0x0]* x1=[x0+0x20]*
+--- sample same-base>=1 ---
+FUNC 0x19e7917f0 CALL 0x19e791aec blraaz x9=[x8+0x0] age=2  args: x0=[x8+0x10]*
+FUNC 0x19e792424 CALL 0x19e7924d8 braaz x1=[x8+0x290] age=4  args: x0=[x20+0xbf0] x1=[x8+0x290]*
+FUNC 0x19e792424 CALL 0x19e7924f4 braaz x1=[x8+0x218] age=4  args: x1=[x8+0x218]*
+FUNC 0x19e792718 CALL 0x19e792a18 blraaz x9=[x26+0x20] age=5  args: x0=[x26+0x10]*
+FUNC 0x19e792718 CALL 0x19e792a48 blraaz x9=[x26+0x48] age=5  args: x0=[x26+0x38]*
+FUNC 0x19e792718 CALL 0x19e792a78 blraaz x9=[x26+0x70] age=5  args: x0=[x26+0x60]*
+FUNC 0x19e7934e0 CALL 0x19e793fc8 blraaz x8=[x8+0x280] age=1  args: x0=[x8+0xbf0]*
+FUNC 0x19e7934e0 CALL 0x19e794020 blraaz x8=[x8+0x290] age=1  args: x0=[x8+0xbf0]*
+FUNC 0x19e7934e0 CALL 0x19e7948f0 blraaz x8=[x8+0x50] age=3  args: x0=[x8+0x48]*
+FUNC 0x19e794bdc CALL 0x19e794df8 blraaz x8=[x8+0x280] age=1  args: x0=[x8+0xbf0]*
+FUNC 0x19e796364 CALL 0x19e796504 blraaz x9=[x19+0x130] age=5  args: x0=[x19+0x140]*
+FUNC 0x19e797f74 CALL 0x19e79812c blraaz x8=[x8+0x280] age=1  args: x0=[x8+0x18]*
+FUNC 0x19e797f74 CALL 0x19e798148 blraaz x8=[x8+0x290] age=1  args: x0=[x8+0x18]*
+FUNC 0x19e7986d8 CALL 0x19e7987a4 blraaz x8=[x8+0x280] age=1  args: x0=[x8+0x18]*
+FUNC 0x19e7986d8 CALL 0x19e7987c0 blraaz x8=[x8+0x290] age=1  args: x0=[x8+0x18]*
+FUNC 0x19e7986d8 CALL 0x19e7988ac blraaz x8=[x28+0x20] age=3  args: x0=[x28+0x18]*
+FUNC 0x19e79cd60 CALL 0x19e79d7c8 blraaz x8=[x8+0x50] age=2  args: x0=[x8+0x48]*
+FUNC 0x19e7a3480 CALL 0x19e7a38c0 blraaz x8=[x9+0x210] age=15  args: x0=[x9+0x218]* x5=[x19+0x178]
+FUNC 0x19e7a69b4 CALL 0x19e7a6a94 blraaz x9=[x8+0x0] age=4  args: x0=[x8+0x8]* x1=[x20+0x0]
+FUNC 0x19e7a6ab4 CALL 0x19e7a6ca8 blraaz x8=[x23+0x10] age=3  args: x0=[x23+0x8]*
+FUNC 0x19e7a6ab4 CALL 0x19e7a6ce8 blraaz x8=[x21+0x10] age=3  args: x0=[x21+0x8]*
+FUNC 0x19e7a71fc CALL 0x19e7a7344 blraaz x8=[x21+0x20] age=3  args: x0=[x21+0x18]*
+FUNC 0x19e7a74c4 CALL 0x19e7a7604 blraaz x8=[x19+0xe8] age=1  args: x0=[x19+0xf0]*
+FUNC 0x19e7a9bc4 CALL 0x19e7a9df8 blraaz x8=[x8+0x280] age=1  args: x0=[x8+0xaf8]*
+FUNC 0x19e7a9bc4 CALL 0x19e7aa26c blraaz x8=[x8+0x290] age=1  args: x0=[x8+0xaf8]*
+FUNC 0x19e7ac0a0 CALL 0x19e7ac1a8 blraaz x8=[x21+0x128] age=7  args: x0=[x21+0x140]* x1=[x19+0x8]
+FUNC 0x19e7ad004 CALL 0x19e7ae288 blraaz x8=[x9+0x210] age=11  args: x0=[x9+0x218]* x5=[x19+0x178]
+FUNC 0x19e7be468 CALL 0x19e7beb24 blraaz x8=[x23+0x178] age=9  args: x0=[x23+0x180]*
+FUNC 0x19e7bf098 CALL 0x19e7bf674 blraaz x8=[x23+0x0] age=3  args: x0=[x23+0x8]*
+FUNC 0x19e7bf098 CALL 0x19e7bf6b4 blraaz x8=[x8+0x280] age=1  args: x0=[x8+0xbf0]*
+FUNC 0x19e7bf098 CALL 0x19e7bf714 blraaz x8=[x8+0x290] age=1  args: x0=[x8+0xbf0]*
+FUNC 0x19e7bf098 CALL 0x19e7bf780 blraaz x8=[x20+0xf0] age=4  args: x1=[x20+0xf8]*
+FUNC 0x19e7ca204 CALL 0x19e7ca2a4 blraaz x9=[x9+0x90] age=2  args: x0=[x9+0x48]* x2=[x0+0x8]
+FUNC 0x19e7ca204 CALL 0x19e7ca330 blraaz x9=[x9+0x90] age=2  args: x0=[x9+0x48]* x2=[x0+0x8]
+FUNC 0x19e7ca640 CALL 0x19e7ca740 blraaz x9=[x9+0x90] age=2  args: x0=[x9+0x48]* x2=[x0+0x8]
+FUNC 0x19e7cfab4 CALL 0x19e7cfb24 blraaz x8=[x8+0x78] age=3  args: x0=[x8+0x10]*
+FUNC 0x19e7cfab4 CALL 0x19e7cfcb0 blraaz x8=[x27+0xe8] age=1  args: x0=[x27+0xf0]*
+FUNC 0x19e7cfab4 CALL 0x19e7cfcec blraaz x8=[x19+0x118] age=3  args: x0=[x19+0x110]*
+FUNC 0x19e7cfab4 CALL 0x19e7d00b0 blraaz x9=[x9+0x18] age=5  args: x1=[x9+0xe0]*
+FUNC 0x19e7d0310 CALL 0x19e7d0530 blraaz x8=[x10+0x150] age=28  args: x0=[x10+0x140]*
+FUNC 0x19e7d4da4 CALL 0x19e7d4f34 braaz x1=[x8+0x218] age=12  args: x1=[x8+0x218]*
+FUNC 0x19e7dd5d8 CALL 0x19e7ddbbc blraaz x8=[x25+0x78] age=2  args: x1=[x25+0x28]*
+FUNC 0x19e7dd5d8 CALL 0x19e7ddcf4 blraaz x8=[x8+0x280] age=1  args: x0=[x8+0xbf0]*
+FUNC 0x19e7dd5d8 CALL 0x19e7de59c blraaz x9=[x9+0x90] age=2  args: x0=[x9+0x48]* x2=[x0+0x8]
+FUNC 0x19e7dd5d8 CALL 0x19e7de60c blraaz x9=[x9+0x90] age=2  args: x0=[x9+0x48]* x2=[x0+0x8]
+FUNC 0x19e7dd5d8 CALL 0x19e7de6a8 blraaz x9=[x9+0x90] age=2  args: x0=[x9+0x48]* x2=[x0+0x8]
+FUNC 0x19e7dd5d8 CALL 0x19e7de74c blraaz x9=[x9+0x90] age=2  args: x0=[x9+0x48]* x2=[x0+0x8]
+FUNC 0x19e7dd5d8 CALL 0x19e7de7bc blraaz x9=[x9+0x90] age=2  args: x0=[x9+0x48]* x2=[x0+0x8]
+FUNC 0x19e7dd5d8 CALL 0x19e7decd0 blraaz x9=[x9+0x90] age=2  args: x0=[x9+0x48]* x2=[x0+0x8]
+FUNC 0x19e7dfa78 CALL 0x19e7e01c0 blraaz x9=[x9+0x90] age=2  args: x0=[x9+0x48]* x2=[x0+0x8]
+FUNC 0x19e7dfa78 CALL 0x19e7e02c0 blraaz x9=[x9+0x90] age=2  args: x0=[x9+0x48]* x2=[x0+0x8]
+FUNC 0x19e7dfa78 CALL 0x19e7e079c blraaz x9=[x9+0x90] age=2  args: x0=[x9+0x48]* x2=[x0+0x8]
+FUNC 0x19e7dfa78 CALL 0x19e7e0800 blraaz x9=[x9+0x90] age=2  args: x0=[x9+0x48]* x2=[x0+0x8]
+FUNC 0x19e7e0d40 CALL 0x19e7e0f88 blraaz x8=[x8+0x90] age=1  args: x0=[x9+0x48] x2=[x8+0x8]*
+FUNC 0x19e7e1ddc CALL 0x19e7e1e0c blraaz x8=[x8+0x280] age=1  args: x0=[x8+0x18]*
+FUNC 0x19e7e1edc CALL 0x19e7e1f0c blraaz x8=[x8+0x280] age=1  args: x0=[x8+0x18]*
+FUNC 0x19e7e20d0 CALL 0x19e7e2108 blraaz x8=[x8+0x280] age=2  args: x0=[x8+0x18]*
+FUNC 0x19e7e28c4 CALL 0x19e7e28f0 blraaz x8=[x8+0x280] age=1  args: x0=[x8+0x18]*
+FUNC 0x19e7e2934 CALL 0x19e7e2964 blraaz x8=[x8+0x280] age=1  args: x0=[x8+0x18]*
+FUNC 0x19e7e3118 CALL 0x19e7e3180 blraaz x8=[x24+0x210] age=7  args: x0=[x24+0x218]* x5=[x19+0x178]

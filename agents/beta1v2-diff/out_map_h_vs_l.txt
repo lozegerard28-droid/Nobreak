@@ -1,0 +1,14 @@
+tailles fichier : old=68419584 new=68419584
+runs=47 octets=882
+UUID top old=ccc410a3129b098a39e1c86700232b55 new=030fc8078c2b80dda7df99f00edc2c03
+entrées old=252 new=252
+only old: []
+only new: []
+
+Runs par région :
+  KERNEL:__TEXT                                                          octets=16   runs_zone=0x28..0x37
+  KERNEL:__PRELINK_INFO                                                  octets=866  runs_zone=0x3d1b028..0x3dc38cf
+
+Entrées avec section changée : 0
+
+TEXT changé : aucune
