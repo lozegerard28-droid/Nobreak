@@ -206,6 +206,26 @@ bl 0xa1daad4(ctx+0xa30, rest, len−0xa20)            // reste = signature → c
 
 **Portes d'attaque restantes** : (1) orch `0x9ea0` — si `w1=4` saute une moitié du dual-verify ; (2) digest `node+0x10` choisi par attaquant (SHA-512 du contenu) ; (3) flags `node+0xf0`/`+0x108..10a` pilotant les csel ; (4) raccourci self-signed des roots si `ctx+0x10=0` (appels ctx=NULL).
 
+## 5octies. Gate dual de stage2 (bits w24 → dispatch) — pas de bypass trouvé
+
+**Appel wrapper** : `0x85f8(w0=0x1d, w1=7|4, x2=issuer, x3=digest, x4=sigalg, x5=sig)` → `bl0x86c0` (disp1) puis **`stage2 0x83bc(w0=mode, w1=mask, …)`**.
+
+**mask w1 (→ x24)** : construit par consumer `csel w1, 7, 4, ne` selon **`ctx+0x14` bit0** ; `ctx+0x14 = [message+0x14] & 1` (copié par les call sites `0x3d88`/`0x6030`) — **le message pilote 7 vs 4**.
+
+**Dans stage2 —3 dispatch PAC (disc `0xb240`), chacun `tbz w24,#bit → RETURN` (skip = fail-closed, w20 = erreur `0xa0000+` jamais effacée)** :
+| bit | masque | pacia → cible réelle | rôle |
+|---|---|---|---|
+| #2 | **4** (dans 4 **et** 7) | `0x95109d8` = **`__text+0x4668`** | **verify COMPOSITE** (contrat stub20/21/22/23/25) |
+| #0 | 1 (seulement 7) | `0x9510be4` = **`__text+0x4874`** | verify RSA/EC (gate table +0x3f8) |
+| #1 | 2 (seulement 7) | `0x9510ed8` = **`__text+0x4b68`** | verify RSA/EC (gate table +0x408) |
+
+- Entrée : parse `0x8104` (3 sous-slices issuer+0x58) → **gate `0x445c`** (match table `+0x588` → chemin RSA/EC `0x84bc` : comparaisons `0x66d8` vs `+0x3f8`/`+0x408` puis dispatch bit0/1) ; non-match → **chemin composite bit2 → `0x4668`**.
+- **`w1=4` (message+0x14 bit0 = 0) = mode composite-only** : le chemin composite (bit2) tourne normalement ; les chemins RSA/EC (bits 0/1) sont **sautés → RETURN erreur (fail-closed)** — **ce n'est PAS un bypass**.
+- **`0x4668` interne : stub23 (`0x19fa74` verify A ML-DSA) PUIS stub25 (`0x19928c` verify B) inconditionnels en séquence** → `cset w0,eq` — **dual enforce** (les deux moitiés vérifiées, aucun csel entre elles).
+- Sortie stage2 : `blraa x25` (le dispatch) → `csel w20, wzr, w20+0xf, ne` (rc≠0 du dispatch = succès… convention des fns ktext).
+
+**Bilan intermédiaire** : aucune faille dans le gate dual (4 = fail-closed, 7 = tout, dual ML-DSA+RSA inconditionnel dans `0x4668`). Restent : digest `node+0x10` (choisi par le flux signé — sans clé inutile), raccourci self-signed des roots si `ctx+0x10=0` (appels à ctx=NULL : `0x608c` rc jeté — **à vérifier si ce rc est réellement ignoré par l'appelant `0x5ec4`**), et l'éventuel écart entre pinning (`+0x58` entier) et zone parsée par le load (3 sous-slices).
+
 ## 6. Repro / pipeline suivant
 
 ```sh
