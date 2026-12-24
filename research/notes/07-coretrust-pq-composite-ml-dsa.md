@@ -234,11 +234,51 @@ bl 0xa1daad4(ctx+0xa30, rest, len−0xa20)            // reste = signature → c
 3. **CN allowlist `0xa114` : son rc est IGNORÉ** (aucun branch après `bl` @`0x9cb0`) — purement décoratif dans ce build ; il ne reste aucune confiance par chaîne de caractères.
 4. **Chemin direct `0x1be0`** (stage2 haché) : **un seul call site** (`0x244c`) et **toujours suivi du walk consumer `0xa108`** — jamais une acceptation standalone.
 
-**Fenêtre mask0 = CODE MORT** : le seul builder à ctx `mask=0` **et** `ctx+0x10=0` (pinning off) est **`0x52d8`** — chaîne prouvée (`str q0,[sp]` kconst+0xe20 `{1,0}` ; `[sp+0x180]=sp` ; cb `0x244c` : `x0=sp+0x180 → x3=[x0]=sp` → consumer) — mais **ZÉRO référence** : ni `bl`, ni branche, ni pointeur absolu (`0x095115e8`), ni offset `0x52d8`, ni `adrp+add` dans tout le kc → **injoignable**. Le template `kconst+0xe20` n'est référencé que par lui.
+**Fenêtre mask0 = CODE MORT (verdict confirmé, justification corrigée §5decies)** : le seul builder à ctx `mask=0` **et** `ctx+0x10=0` (pinning off) est **`0x52d8`** — chaîne prouvée (`str q0,[sp]` kconst+0xe20 `{1,0}` ; `[sp+0x180]=sp` ; cb `0x244c` : `x0=sp+0x180 → x3=[x0]=sp` → consumer). ~~ZÉRO référence (ni bl, ni branche, ni pointeur absolu `0x095115e8`, ni adrp+add)~~ **→ CORRECTION** : le scan initial utilisait l'encodage ABSOLU ; l'encodage réel des fn ptrs = `{low32 = VA − IMG}` → **`0x52d8` EST référencé** (file `0xf71630`, table1 `0x7f75628`) — mais **table1 = enregistrée jamais dispatchée** (§5decies) → le verdict « injoignable » tient, avec la bonne preuve. Le template `kconst+0xe20` n'est référencé que par `0x52d8`.
 
 **Appel ctx=NULL `0x608c`** : masque+allowlist sautés (`cbz x20`), mais dernier-nœud → err `0xa04c` (fail-closed) et rc jeté par `0x5ec4` — bénin (éventuellement DoS si le chemin succès avec `x4=NULL` était atteint, non démontré).
 
 **Verdict** : aucune faille de contournement trouvée dans le périmètre statique — l'ancre = pinning par correspondance exacte de slices épinglées (dont7 identités composite ML-DSA-87+RSA-3072) + dual-verify. Angles restants hors statique : faiblesse des clés épinglées (matériel Apple), interprétation dynamique des entrées `node+0x10`/digest, et l'appelant externe (inconnu, hors kc) des entries `0x4f24`/`0x5ec4`.
+
+## 5decies. Architecture de dispatch externe & verdict mask0 définitif (27.3)
+
+**Cartographie complète des interfaces (ce tour)** :
+
+1. **Composant client** (code `__TEXT_EXEC` hors du ktext CoreTrust, `0x8f19d00`–`0x8f1b000`) : expose **54 trampolines `braa` PAC** (`adrp x17,page_table; add x17,#slot; ldr x16,[x17]; braa x16,x17` — le discriminant = l'adresse du slot) :
+   - **9 LIVE** vers les entries CoreTrust : `0x8f1abc8→0x5d3c`, `abd8→0x6108`, `abe8→0x612c`, `abf8→0x56b4`, `ac08→0x5d58`, `ac18→0x5ec4`, `ac28→0x55a4`, `ac38→0x63fc`, `ac48→0x3884` ;
+   - **13 désactivées** (`brk #0xbffc` après chargement du slot — API patchée en trap) : `0x8f19d70…0x8f1a104` (slots `0x7e908e0`–`0x7e90930`) ;
+   - **45 autres** vers les fonctions du composant lui-même (slots `0x7e90a18+`).
+2. **Deux tables** :
+   - **table1** `file0xf71620–0xf71658` (VA `0x7f75620`) : header fn `0xa1dd03c` + **7 entries `{0x5290, 0x52d8, 0x55a4, 0x3884, 0x614c, 0x628c, 0x6358}`** + paire `{0xae58,0x8f30}` @`0xf71670/78`. Enregistrée par l'initializer `0x4ed8` (via auth-stub30 → setter `0xa948108` → global **`0x7c3bc10`**) ; **SEUL lecteur = `0xa7bce90` = null-check puis abandon** (aucun indexage, aucun `blraa`) → **enregistrée mais jamais dispatchée**. Cluster wrappers `0x374–0x8fc` (template `0x7f71d90` mask0) = **0 référence** (sanity encodage validée) → mort.
+   - **table2** `file0xe8c9c0+` (VA `0x7e909c0`) : **9 entries fn** = les cibles des trampolines live + `{0xae58…}` → **LE dispatch réel**.
+3. **auth-stubs (34 ×16 B, sections dédiées)** → `__auth_got` : stubs02–29 = **API crypto** (parse/ML-DSA/RSA/getters, region `0xa18xxxx–0xa1dxxxx`), stub30–33 +00/01 = composant externe (setters `0xa948108`-family). `0x4ed8` remplit aussi `0x7f75660/668` (getters) puis passe `&table1` au setter.
+
+**Sémantique EXACTE du pinning dans le consumer** (correction de lecture) : le champ masque = **`[ctx+8]`** (2ᵉ qword du template16 B) :
+- `0x9c9c ldr x8,[x20,#8]` ; `tst [node+0xf0], x8` → **≠0 → skip allowlist** ; sinon allowlist `0xa114` (rc ignoré) ;
+- accumulation `x26 &= [node+0xf0]` (x26 init −1) ; `0x9cdc ldr x8,[ctx+8]; cbz → check sauté` ; `and x8,x8,x26; cbz → err 0xa030` ;
+- **`[ctx+8] = 0` = check sauté = bypass** ; `[ctx+8] ≠ 0` = intersection obligatoire avec la chaîne.
+
+**Table des templates (mask = [ctx+8])** :
+
+| template | mask | user | statut |
+|---|---|---|---|
+| kconst+`0xe10` | `0xd8800013fff8` | **`0x5ec4`** (consumer direct) | **LIVE** ✓ |
+| kconst+`0xe30` | `0x8000000000` | **`0x55a4→0x2768→0x2520`** (cb `0x244c`) | **LIVE** ✓ |
+| kconst+`0xc00` | `0x2000000` | `0x3eec` | **0 caller** → mort |
+| kconst+`0xc10` | `0x4000000` | `0x3f70` | **0 caller** → mort |
+| kconst+`0xc20/c30` | tous bits | (utilisateurs à tracer) | — |
+| kconst+`0xe00` | `0xaaaaaaaaaaaaaaaa` | `0x4cb4` | **0 caller** → mort |
+| kconst+`0xe20` | **`0`** | **`0x52d8`** (table1) | **jamais dispatché** |
+| `0x7f71d90` | **`0`** | cluster `0x374–0x8fc` | **0 ref** |
+| struct `0x7f75350` | `0x400000` | `0x3ea4` | **0 caller** → mort |
+
+**Chaînes LIVE jusqu'au consumer** (via trampolines) :
+- `0x8f1ac18 → 0x5ec4` : construit ctx kconst+`0xe10` (`+0x10=1`) → consumer `0x606c/0x608c` (**mask `0xd8800013fff8` ✓**) ; sub-appel `0x59a4` avec cb `0x60b0` (matcher, pas de consumer).
+- `0x8f1ac28 → 0x55a4 → 0x2768 → 0x2520` : x4 = ctx kconst+`0xe30` (`+0x10=1`) → `0x12bc` cb **`0x244c`** → `0xa108` → consumer (**mask `0x8000000000` ✓**) — **seul chemin live de la cb consumer**.
+- `0x8f1ac38 → 0x63fc` : appelle `0x5ec4` (→ e10 ✓) + `0x59a4` cb `0x669c` (no-op) ; `0x8f1abd8/abf8/abc8 → 0x5d58/0x56b4/0x5d3c` : `0x59a4` avec cbs lookup `0x1be0`/helper `0x18fc` (aucun consumer) ; `0x8f1ac48 → 0x3884` : parse seul (`0x80f4/0x8308`) ; `0x6108/0x612c` = getters/copies.
+- Appels `0x12bc` : `0x26c8` (live, e30) ; `0x5d14` (dans `0x59a4`, cb=arg appelant — toujours lookup/helper sur les chemins live) ; `0x50a4/0x54fc` (dans `0x5004`/`0x52d8` — morts).
+
+**VERDICT mask0 (27.3)** : **aucun chemin vivant n'atteint le consumer avec `[ctx+8]=0`**. Toutes les entrées live imposent un masque non nul (`0xd8800013fff8` ou `0x8000000000`) ou ne font que lookup/copy/parse. Les3 seuls templates mask0 (`0xe20`, `0x7f71d90`) sont verrouillés derrière : (a) `0x52d8` dans table1 **enregistrée jamais dispatchée** (null-check unique), (b) le cluster wrappers **0 référence**. Les wrappers restants à masque non nul (`0x3ea4/0x3eec/0x3f70/0x4cb4`) sont eux aussi **sans appelant**. **Le bypass self-signed via mask0 est fermé dans ce build** — l'ancre reste le pinning par intersection exacte des flags de chaîne + dual-verify. Reste ouvert : les utilisateurs des templates `0xc20/0xc30` (mask tous bits = le pinning complet) et l'appelant EXTERNE des9 trampolines (composant client, appelé hors de ce kc via exports prelink).
 
 ## 6. Repro / pipeline suivant
 
