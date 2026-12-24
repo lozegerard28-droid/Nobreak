@@ -169,6 +169,25 @@ bl 0xa1daad4(ctx+0xa30, rest, len−0xa20)            // reste = signature → c
 
 **Reste à trancher (exploit) :** (a) d'où vient le contenu de `buf+0x58` (3 slices TLV : OID / reste / blob pk+sig) — **binding pk-du-blob ↔ cert ?** (si le blob est attaquant et que la chaîne ne compare pas pk_blob == pk_cert → auto-signature = bypass) ; (b) identité de `node+0x10` (input du hash) et `node+0x38` (sig 4915/4947 B) ; (c) `x7` du consumer coule jusqu'à `0x19fc18` qui écrit `{0,0}` à `[x7]` (write-16 potentiel, à tracer) ; (d) fonction `0x1be0` (entrée stage2 sans disp1) ; (e) les3 clés RSA-2048 embarquées `{SHA-1 20B, SPKI 270B}` (kconst `0x77afc5…`) = ancres pin probable (tables `+0x75910`/`+0x759a8` réelles = données, les vtables réelles sont en `0x8111xxx`).
 
+## 5sexies. Architecture de confiance (pinning) du consumer
+
+**Walk** : liste de nœuds `0x130` octets liés par `+0x120` ; chaque nœud : `+0x10` (input hash), `+0x20` (compteur ≥2), `+0x28`=`+0x98` (OID sig), `+0x38` (sig 4915/4947 B), `+0x58` (slice identité/pk), `+0x68/+0x78` (subject/issuer names), `+0xa8` (key-id), `+0xb0/+0xc8` (non-nuls), `+0xd0` (slice == `ctx[0x30]` si non-nul, err `0x50015`), `+0xf0` (flags pinning), `+0x108/109/10a` (flag bytes).
+
+**Dernier nœud (`0x9d4c`)** : `subject==issuer` → **self-signed : x25=self, w21=0 → wrapper tourne avec la pk du nœud lui-même** ; sinon issuer = `0x99d4(+0xa8)` (selon `ctx+0x10`) ou **`0x9a90(+0xa8)` = lookup dans registre STATIQUE `__DATA_CONST+0xed8`** (count = const `kconst+0x8dba` = **3 roots**, clé = key-id SHA-120B) ; introuvable → `ctx+0x13` bit0 → fin (w21=1, wrapper sauté) sinon err `0xa04c`.
+
+**Pinning `0xa22c(ctx, node)` — L'ancre réelle** (appelé par nœud à `0x9ccc`, **rc ignoré si ctx=NULL**) :
+1. `ctx+0x10` bit0 doit être **1** (posé par les3 call sites pleins : `0x5104`, `0x6024` = `strb1,[sp+0x10]` ; le 2e appel `0x608c` a ctx=NULL mais son rc est jeté) ;
+2. boucle **`__DATA_CONST+0x1d0`**, **40 entrées** (ranges `kconst+0x8dba`=20 → `+0x8dbb`=40) : `node+0x58` (slice) doit **== exactement** l'une des40 slices épinglées :
+   - **SPKI** : RSA-2048 (294 B ×2), RSA-4096 (550 B ×9), EC P-256 (91/158 B ×3), EC P-384 (120 B ×8), key-id SHA-1 (20 B) ;
+   - **7 blobs « composite » ~3011/3014 B** = DER `{SEQ{OID **1.3.6.1.5.5.7.6.52**}, BIT STRING(~2990 B)}` — artefacts signés composite épinglés ;
+   - match → `node+0xf0 |= [kconst+0x8f18]` (flag exigé par le masque policy `[ctx+8]` dans la boucle consumer) ;
+3. sous-liste `+0xa98` (racines : SPKI P-256 91 B + key-id20 + sig97 + SPKI P-384 120 + key-id20) + pin unique `+0x73b50` (SPKI P-256 → flag `0x6400000`).
+
+**Conséquences exploit** :
+- Le raccourci self-signed est **neutralisé par le pinning** tant que `ctx+0x10=1` (les3 évaluateurs réels le posent) : la pk du nœud (region `+0x58`) doit être une identité épinglée → auto-signature impossible.
+- **Les7 blobs composite épinglés (3011 B) sont le seul type dont `+0x58` peut alimenter le load ML-DSA (≥2592)** : `parse` extrait l'OID `.6.52` (gate ✓) puis la BIT STRING (~2990 ≥2592) → `load` = pk (2592 premiers octets) + reste → contrôle `0xa19be2c==0xc00`. **Question ouverte : que sont les ~2990 octets (pk2592+reste398 ?) — si le « pk » attaquant peut être placé dans un artefact épinglé… impossible sans clé Apple ; mais si le contenu est `{pk,sig}` auto-référent et que le pin matche le SIG seul…** → à trancher avec `0xa1daad4` (stub24, parse du reste) + `0xa19be2c`.
+- Appels consumer : `0x5138` (mode 0x1d, flags7), `0x606c` (mode 0x1d, flags `&7`, **rc checké**) + `0x608c` (ctx=NULL, rc jeté), `0x3df0` (mode **0x1c**, dans `0x3b5c`).
+
 ## 6. Repro / pipeline suivant
 
 ```sh
