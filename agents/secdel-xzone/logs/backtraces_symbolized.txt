@@ -1,0 +1,54 @@
+XZALLOC seq=2105 op=M ptr=0x791d8f07f000 binblk=640 zone=tiny chunk=22 bidx=0 req=560 block=640 alive=1 bt=0x4419fa,0x423fa7,0x42c81d,0x42c860,0x42e819,0x491e64,0x4b7f43,0x4bc363,
+     sqlite3MemMalloc @ sqlite3_xz353.c:27998
+     mallocWithAlarm @ sqlite3_xz353.c:31727
+     dbMallocRawFinish @ sqlite3_xz353.c:32057
+     sqlite3DbMallocRawNN @ sqlite3_xz353.c:32105
+     sqlite3VdbeMakeReady @ sqlite3_xz353.c:90415
+     sqlite3FinishCoding @ sqlite3_xz353.c:126562
+     yy_reduce @ sqlite3_xz353.c:183372
+     sqlite3Prepare @ sqlite3_xz353.c:148426
+XZALLOC seq=2766 op=M ptr=0x791d8f07f000 binblk=640 zone=tiny chunk=22 bidx=0 req=560 block=640 alive=1 bt=0x4419fa,0x423fa7,0x42c81d,0x42c860,0x42ea37,0x43c2b9,0x489292,0x4b8807,
+     sqlite3MemMalloc @ sqlite3_xz353.c:27998
+     mallocWithAlarm @ sqlite3_xz353.c:31727
+     dbMallocRawFinish @ sqlite3_xz353.c:32057
+     sqlite3DbMallocRawNN @ sqlite3_xz353.c:32105
+     sqlite3VdbeSetNumCols @ sqlite3_xz353.c:90573
+     sqlite3GenerateColumnNames @ sqlite3_xz353.c:150901
+     sqlite3Select @ sqlite3_xz353.c:156419
+     yy_reduce @ sqlite3_xz353.c:183668
+XZALLOC seq=3317 op=M ptr=0x791d8f07f500 binblk=640 zone=tiny chunk=22 bidx=2 req=640 block=640 alive=1 bt=0x4419fa,0x423fa7,0x4583c1,0x4d9849,0x4d9972,0x4d9a33,0x4dd970,0x4de481,
+     sqlite3MemMalloc @ sqlite3_xz353.c:27998
+     mallocWithAlarm @ sqlite3_xz353.c:31727
+     sqlite3_malloc64 @ sqlite3_xz353.c:31776
+     fts5DataRead @ sqlite3_xz353.c:250938
+     fts5LeafRead @ sqlite3_xz353.c:250986
+     fts5SegIterNextPage @ sqlite3_xz353.c:251894
+     fts5SegIterSeekInit @ sqlite3_xz353.c:252790
+     fts5MultiIterNew @ sqlite3_xz353.c:254052
+XZALLOC seq=3319 op=M ptr=0x791d8f07f780 binblk=640 zone=tiny chunk=22 bidx=3 req=592 block=640 alive=1 bt=0x4419fa,0x423fa7,0x4583c1,0x45a65b,0x4dc3de,0x4de620,0x4dfdd7,0x4e045c,
+     sqlite3MemMalloc @ sqlite3_xz353.c:27998
+     mallocWithAlarm @ sqlite3_xz353.c:31727
+     sqlite3_malloc64 @ sqlite3_xz353.c:31776
+     sqlite3Fts5MallocZero @ sqlite3_xz353.c:244906
+     fts5DoSecureDelete @ sqlite3_xz353.c:255319
+     fts5FlushSecureDelete @ sqlite3_xz353.c:255681
+     fts5FlushOneHash @ sqlite3_xz353.c:255782
+     sqlite3Fts5IndexSync @ sqlite3_xz353.c:256912
+XZALLOC seq=3325 op=M ptr=0x791d8f07f500 binblk=640 zone=tiny chunk=22 bidx=2 req=632 block=640 alive=1 bt=0x4419fa,0x423fa7,0x4583c1,0x4d9849,0x4d9972,0x4d9a33,0x4dd970,0x4de481,
+     sqlite3MemMalloc @ sqlite3_xz353.c:27998
+     mallocWithAlarm @ sqlite3_xz353.c:31727
+     sqlite3_malloc64 @ sqlite3_xz353.c:31776
+     fts5DataRead @ sqlite3_xz353.c:250938
+     fts5LeafRead @ sqlite3_xz353.c:250986
+     fts5SegIterNextPage @ sqlite3_xz353.c:251894
+     fts5SegIterSeekInit @ sqlite3_xz353.c:252790
+     fts5MultiIterNew @ sqlite3_xz353.c:254052
+XZALLOC seq=3327 op=M ptr=0x791d8f07f780 binblk=640 zone=tiny chunk=22 bidx=3 req=584 block=640 alive=1 bt=0x4419fa,0x423fa7,0x4583c1,0x45a65b,0x4dc3de,0x4de620,0x4dfdd7,0x4e045c,
+     sqlite3MemMalloc @ sqlite3_xz353.c:27998
+     mallocWithAlarm @ sqlite3_xz353.c:31727
+     sqlite3_malloc64 @ sqlite3_xz353.c:31776
+     sqlite3Fts5MallocZero @ sqlite3_xz353.c:244906
+     fts5DoSecureDelete @ sqlite3_xz353.c:255319
+     fts5FlushSecureDelete @ sqlite3_xz353.c:255681
+     fts5FlushOneHash @ sqlite3_xz353.c:255782
+     sqlite3Fts5IndexSync @ sqlite3_xz353.c:256912

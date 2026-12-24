@@ -1,0 +1,8 @@
+XZALLOC seq=1936 op=M ptr=0x7bdc253d1000 binblk=2048 zone=tiny chunk=10 bidx=2 req=1920 block=2048 alive=1 bt=0x449b75,0x4256c6,0x42cacd,0x45d49e,0x4e65ed,0x4e6e8f,0x4e70a6,0x4e7168,
+XZALLOC seq=2109 op=M ptr=0x7bdc253d1800 binblk=2048 zone=tiny chunk=10 bidx=3 req=2048 block=2048 alive=1 bt=0x449b75,0x4256c6,0x4280f5,0x461710,0x465220,0x469c52,0x4e6711,0x4e6e8f,
+XZALLOC seq=2114 op=M ptr=0x7bdc253d2000 binblk=2048 zone=tiny chunk=10 bidx=4 req=1808 block=2048 alive=1 bt=0x449b75,0x4256c6,0x42cacd,0x45d49e,0x4e67b7,0x4e6e8f,0x4e70a6,0x4e7168,
+XZALLOC seq=2138 op=M ptr=0x7bdc253d1000 binblk=2048 zone=tiny chunk=10 bidx=2 req=1920 block=2048 alive=1 bt=0x449b75,0x4256c6,0x42cacd,0x45d49e,0x4e65ed,0x4e6e8f,0x4e70a6,0x4e7168,
+XZALLOC seq=2311 op=M ptr=0x7bdc253d1800 binblk=2048 zone=tiny chunk=10 bidx=3 req=2048 block=2048 alive=1 bt=0x449b75,0x4256c6,0x4280f5,0x461710,0x465220,0x469c52,0x4e6711,0x4e6e8f,
+XZOVERFLOW rowid=191126021977 out.p=0x7bdc253d1800 out.n=2029 nSpace=2048 block=2048 zone=tiny chunk=10 bidx=3 len=51 write_end=2080 beyond_block=32 src_head=64020303030303030303030303030303030303a053
+XZAFTER merge=2 out.p=0x7bdc253d1800 out.n=2080 nSpace=2048 block=2048 over=32 zone=tiny chunk=10 bidx=3 overflow_bytes(32)=a053530000000000160000001600000003030303030303030303030303030303
+XZALLOC seq=2340 op=M ptr=0x7bdc253d1000 binblk=2048 zone=tiny chunk=10 bidx=2 req=1920 block=2048 alive=1 bt=0x449b75,0x4256c6,0x42cacd,0x45d49e,0x4e65ed,0x4e6e8f,0x4e70a6,0x4e7168,

@@ -1,0 +1,17 @@
+leaked p4 = vtab:72103A54E640 -> hex 72103a54e640
+occurrences of that address in XZALLOC trace: 6
+   XZALLOC seq=962 op=M ptr=0x72103a54e640 binblk=80 zone=tiny chunk=5 bidx=20 req=80 block=80 alive=1 bt=0x449b75,0x4256c6
+   XZALLOC seq=963 op=F ptr=0x72103a54e640 binblk=80 zone=tiny chunk=5 bidx=20 req=80 block=80 alive=0 bt=0x449b75,0x4256c6
+   XZALLOC seq=966 op=M ptr=0x72103a54e640 binblk=80 zone=tiny chunk=5 bidx=20 req=80 block=80 alive=1 bt=0x449b75,0x4256c6
+   XZALLOC seq=1058 op=F ptr=0x72103a54e640 binblk=80 zone=tiny chunk=5 bidx=20 req=80 block=80 alive=0 bt=0x449b75,0x4256c
+   XZALLOC seq=1064 op=M ptr=0x72103a54e640 binblk=80 zone=tiny chunk=5 bidx=20 req=72 block=80 alive=1 bt=0x449b75,0x4256c
+   XZALLOC seq=1299 op=F ptr=0x72103a54e640 binblk=80 zone=tiny chunk=5 bidx=20 req=72 block=80 alive=0 bt=0x449b75,0x4256c
+stack of the occurrence that is the live vtab object (last):
+   0x449b75 sqlite3MemMalloc | /tmp/xzone-write/sqlite3_xz.c:28386
+   0x4256c6 mallocWithAlarm | /tmp/xzone-write/sqlite3_xz.c:32090 | sqlite3Malloc | /tmp/xzone-write/sqlite3_xz.c:32115
+   0x42cacd sqlite3_malloc64 | /tmp/xzone-write/sqlite3_xz.c:32140
+   0x45d49e sqlite3Fts5MallocZero | /tmp/xzone-write/sqlite3_xz.c:247044
+   0x4dab91 fts5InitVtab | /tmp/xzone-write/sqlite3_xz.c:262244
+   0x4dc0e2 fts5ConnectMethod | /tmp/xzone-write/sqlite3_xz.c:262311
+   0x442de9 vtabCallConstructor | /tmp/xzone-write/sqlite3_xz.c:163158
+   0x4a3fa3 sqlite3VtabCallConnect | /tmp/xzone-write/sqlite3_xz.c:163263 | viewGetColumnNames | /tmp/xzone-write/sqlite3_xz.c:129905

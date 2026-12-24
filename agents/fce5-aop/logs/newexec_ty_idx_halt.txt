@@ -1,0 +1,10 @@
+== ty_idx internal statement executions, payload = [OP_Halt] (3 xFilter of ty: 1 normal, 2 corrupted) ==
+NBEXEC aOp=0x784374a98000 nOp=18 nOpAlloc=25 nMem=7 nVar=2 nCursor=3 zSql=SELECT pgno FROM 'main'.'ty_idx' WHERE segid=? AND term<=? ORDER BY term DES
+    xop0 op=8 p1=0 p2=16 p3=0 p4t=0 p4=0
+    xop1 op=188 p1=1 p2=3 p3=0 p4t=0 p4=0
+NBEXEC aOp=0x784374a98000 nOp=18 nOpAlloc=25 nMem=7 nVar=2 nCursor=3 zSql=SELECT pgno FROM 'main'.'ty_idx' WHERE segid=? AND term<=? ORDER BY term DES
+    xop0 op=71 p1=0 p2=0 p3=0 p4t=0 p4=0
+    xop1 op=0 p1=0 p2=0 p3=0 p4t=0 p4=0
+NBEXEC aOp=0x784374a98000 nOp=18 nOpAlloc=25 nMem=7 nVar=2 nCursor=3 zSql=SELECT pgno FROM 'main'.'ty_idx' WHERE segid=? AND term<=? ORDER BY term DES
+    xop0 op=71 p1=0 p2=0 p3=0 p4t=0 p4=0
+    xop1 op=0 p1=0 p2=0 p3=0 p4t=0 p4=0

@@ -1,0 +1,18 @@
+; ---- fts5FlushSecureDelete references 'REPLACE INTO %Q.'%q_config'...' (0x19e8fd490..0x19e8fd4a0)
+0x19e8fd490: str      x8, [sp]                                
+0x19e8fd494: adrp     x0, #0x19e943000                        
+0x19e8fd498: add      x0, x0, #0xb99                           -> 0x19e943b99
+0x19e8fd49c: bl       #0x19e7d4d58                            
+; ---- boucle footer (extrait) (0x19e8fdb84..0x19e8fdb9c)
+0x19e8fdb84: mov      w27, #0                                 
+0x19e8fdb88: mov      w25, #0                                 
+0x19e8fdb8c: mov      x24, #0                                 
+0x19e8fdb90: str      w3, [sp, #0x60]                         
+0x19e8fdb94: mov      x20, x3                                 
+0x19e8fdb98: b        #0x19e8fdbc0                            
+; ---- add w27,w8,w27 (iKeyIn 32 bits) (0x19e8fdc20..0x19e8fdc34)
+0x19e8fdc20: ldur     w8, [x29, #-0x60]                       
+0x19e8fdc24: and      w8, w8, #0x7fffffff                     
+0x19e8fdc28: add      w27, w8, w27                            
+0x19e8fdc2c: cmp      w27, w26                                
+0x19e8fdc30: b.eq     #0x19e8fdbb0                            

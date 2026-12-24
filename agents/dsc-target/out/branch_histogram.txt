@@ -1,0 +1,8 @@
+__text libsqlite3.dylib 27.3 (0x19e790998, 0x1a0010 o) — capstone :
+blraaz 6030
+retab  1659
+braaz  135
+blraa  11
+br     36   (sauts de table/retours, aucun chargement préalable de cible ; cf. vdbe-rop §2.6)
+ret    1115
+blr    0

@@ -1,0 +1,51 @@
+== aSyscall (__AUTH.__data, 24 entrees, stride 0x18) ==
+  open           slot=0x1ef3aaaa8 word=0x802000001e8332ec -> 0x19e8332ec ?
+  close          slot=0x1ef3aaac0 word=0x802000001e83334c -> 0x19e83334c ?
+  access         slot=0x1ef3aaad8 word=0x80200000bfd895c4 -> 0x23fd895c4 libsystem_kernel.dylib _access 0x23fd895c4+0x0
+  getcwd         slot=0x1ef3aaaf0 word=0x802000000953cf94 -> 0x18953cf94 libsystem_c.dylib _getcwd 0x18953cf94+0x0
+  stat           slot=0x1ef3aab08 word=0x80200000bfd8983c -> 0x23fd8983c libsystem_kernel.dylib _stat 0x23fd8983c+0x0
+  fstat          slot=0x1ef3aab20 word=0x80200000bfd843d4 -> 0x23fd843d4 libsystem_kernel.dylib _fstat 0x23fd843d4+0x0
+  ftruncate      slot=0x1ef3aab38 word=0x80200000bfd8b354 -> 0x23fd8b354 libsystem_kernel.dylib _ftruncate 0x23fd8b354+0x0
+  fcntl          slot=0x1ef3aab50 word=0x80200000bfd88bd0 -> 0x23fd88bd0 libsystem_kernel.dylib _fcntl 0x23fd88bd0+0x0
+  read           slot=0x1ef3aab68 word=0x80200000bfd88ee0 -> 0x23fd88ee0 libsystem_kernel.dylib _read 0x23fd88ee0+0x0
+  pread          slot=0x1ef3aab80 word=0x80200000bfd841d8 -> 0x23fd841d8 libsystem_kernel.dylib _pread 0x23fd841d8+0x0
+  pread64        slot=0x1ef3aab98  (pCurrent NULL)
+  write          slot=0x1ef3aabb0 word=0x802000001e833368 -> 0x19e833368 ?
+  pwrite         slot=0x1ef3aabc8 word=0x802000001e833394 -> 0x19e833394 ?
+  pwrite64       slot=0x1ef3aabe0  (pCurrent NULL)
+  fchmod         slot=0x1ef3aabf8 word=0x80200000bfd8bbf4 -> 0x23fd8bbf4 libsystem_kernel.dylib _fchmod 0x23fd8bbf4+0x0
+  fallocate      slot=0x1ef3aac10  (pCurrent NULL)
+  unlink         slot=0x1ef3aac28 word=0x80200000bfd89490 -> 0x23fd89490 libsystem_kernel.dylib _unlink 0x23fd89490+0x0
+  openDirectory  slot=0x1ef3aac40 word=0x802000001e7a8370 -> 0x19e7a8370 ?
+  mkdir          slot=0x1ef3aac58 word=0x80200000bfd89438 -> 0x23fd89438 libsystem_kernel.dylib _mkdir 0x23fd89438+0x0
+  rmdir          slot=0x1ef3aac70 word=0x80200000bfd88b20 -> 0x23fd88b20 libsystem_kernel.dylib _rmdir 0x23fd88b20+0x0
+  fchown         slot=0x1ef3aac88 word=0x80200000bfd885c4 -> 0x23fd885c4 libsystem_kernel.dylib _fchown 0x23fd885c4+0x0
+  geteuid        slot=0x1ef3aaca0 word=0x80200000bfd89b18 -> 0x23fd89b18 libsystem_kernel.dylib _geteuid 0x23fd89b18+0x0
+  mmap           slot=0x1ef3aacb8 word=0x80200000bfd89d8c -> 0x23fd89d8c libsystem_kernel.dylib _mmap 0x23fd89d8c+0x0
+  munmap         slot=0x1ef3aacd0 word=0x80200000bfd8a344 -> 0x23fd8a344 libsystem_kernel.dylib _munmap 0x23fd8a344+0x0
+
+== pUserData signes des maths (__DATA_DIRTY, entries FuncDef) ==
+  ceil         slot=0x1edec3d18 div=0 key=0 -> ?
+  ceiling      slot=0x1edec3d60 div=0 key=0 -> ?
+  floor        slot=0x1edec3da8 div=0 key=0 -> ?
+  trunc        slot=0x1edec3df0 div=1 key=0 -> libsystem_m.dylib _trunc 0x2d13af894+0x0
+  exp          slot=0x1edec3fa0 div=1 key=0 -> libsystem_m.dylib _exp 0x2d13aeb80+0x0
+  pow          slot=0x1edec3fe8 div=1 key=0 -> libsystem_m.dylib _pow 0x2d13afbe0+0x0
+  power        slot=0x1edec4030 div=1 key=0 -> libsystem_m.dylib _pow 0x2d13afbe0+0x0
+  mod          slot=0x1edec4078 div=1 key=0 -> libsystem_m.dylib _fmod 0x2d13b0d90+0x0
+  acos         slot=0x1edec40c0 div=1 key=0 -> libsystem_m.dylib _acos 0x2d13b47e4+0x0
+  asin         slot=0x1edec4108 div=1 key=0 -> libsystem_m.dylib _asin 0x2d13ae808+0x0
+  atan         slot=0x1edec4150 div=1 key=0 -> libsystem_m.dylib _atan 0x2d13b058c+0x0
+  atan2        slot=0x1edec4198 div=1 key=0 -> libsystem_m.dylib _atan2 0x2d13b0278+0x0
+  cos          slot=0x1edec41e0 div=1 key=0 -> libsystem_m.dylib _cos 0x2d13ad7b4+0x0
+  sin          slot=0x1edec4228 div=1 key=0 -> libsystem_m.dylib _sin 0x2d13ad648+0x0
+  tan          slot=0x1edec4270 div=1 key=0 -> libsystem_m.dylib _tan 0x2d13ada98+0x0
+  cosh         slot=0x1edec42b8 div=1 key=0 -> libsystem_m.dylib _cosh 0x2d13b75d0+0x0
+  sinh         slot=0x1edec4300 div=1 key=0 -> libsystem_m.dylib _sinh 0x2d13b7850+0x0
+  tanh         slot=0x1edec4348 div=1 key=0 -> libsystem_m.dylib _tanh 0x2d13b7af0+0x0
+  acosh        slot=0x1edec4390 div=1 key=0 -> libsystem_m.dylib _acosh 0x2d13b9aa0+0x0
+  asinh        slot=0x1edec43d8 div=1 key=0 -> libsystem_m.dylib _asinh 0x2d13d4ef0+0x0
+  atanh        slot=0x1edec4420 div=1 key=0 -> libsystem_m.dylib _atanh 0x2d13d4fec+0x0
+  sqrt         slot=0x1edec4468 div=1 key=0 -> libsystem_m.dylib _sqrt 0x2d13b9890+0x0
+  radians      slot=0x1edec44b0 div=0 key=0 -> ?
+  degrees      slot=0x1edec44f8 div=0 key=0 -> ?

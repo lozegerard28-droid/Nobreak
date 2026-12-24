@@ -1,0 +1,204 @@
+
+== slots in [0x1e4154ac0,0x1e4154b60] module zone for 0x1e4154af8 ==
+  slot 0x1e4154ac8 -> 0x19e8eaf9c  (__AUTH_CONST.__const)
+  slot 0x1e4154ad0 -> 0x19e8eb1f0  (__AUTH_CONST.__const)
+  slot 0x1e4154ad8 -> 0x19e9129b4  (__AUTH_CONST.__const)
+  slot 0x1e4154ae8 -> 0x19e912d78  (__AUTH_CONST.__const)
+  slot 0x1e4154af0 -> 0x19e912f98  (__AUTH_CONST.__const)
+  slot 0x1e4154af8 -> 0x19e913078  (__AUTH_CONST.__const)
+  slot 0x1e4154b08 -> 0x19e916448  (__AUTH_CONST.__const)
+  slot 0x1e4154b10 -> 0x19e91644c  (__AUTH_CONST.__const)
+  slot 0x1e4154b18 -> 0x19e916450  (__AUTH_CONST.__const)
+  slot 0x1e4154b20 -> 0x19e916590  (__AUTH_CONST.__const)
+  slot 0x1e4154b28 -> 0x19e916650  (__AUTH_CONST.__const)
+  slot 0x1e4154b30 -> 0x19e916710  (__AUTH_CONST.__const)
+  slot 0x1e4154b38 -> 0x19e9169c0  (__AUTH_CONST.__const)
+  slot 0x1e4154b40 -> 0x19e916b10  (__AUTH_CONST.__const)
+  slot 0x1e4154b48 -> 0x19e916eb0  (__AUTH_CONST.__const)
+  slot 0x1e4154b50 -> 0x19e9175a0  (__AUTH_CONST.__const)
+  slot 0x1e4154b58 -> 0x19e9175a8  (__AUTH_CONST.__const)
+
+== slots in [0x1e41548e0,0x1e4154a10] zone 0x1e4154970.. ==
+  slot 0x1e4154900 -> 0x19e8e2c00  (__AUTH_CONST.__const)
+  slot 0x1e4154908 -> 0x19e8e2c20  (__AUTH_CONST.__const)
+  slot 0x1e4154910 -> 0x19e8e2c40  (__AUTH_CONST.__const)
+  slot 0x1e4154918 -> 0x19e8e3254  (__AUTH_CONST.__const)
+  slot 0x1e4154920 -> 0x19e8e3328  (__AUTH_CONST.__const)
+  slot 0x1e4154928 -> 0x19e8e3480  (__AUTH_CONST.__const)
+  slot 0x1e4154930 -> 0x19e8e3584  (__AUTH_CONST.__const)
+  slot 0x1e4154938 -> 0x19e8e366c  (__AUTH_CONST.__const)
+  slot 0x1e4154940 -> 0x19e8e44f0  (__AUTH_CONST.__const)
+  slot 0x1e4154948 -> 0x19e8e4834  (__AUTH_CONST.__const)
+  slot 0x1e4154950 -> 0x19e8e4840  (__AUTH_CONST.__const)
+  slot 0x1e4154958 -> 0x19e8e52a0  (__AUTH_CONST.__const)
+  slot 0x1e4154960 -> 0x19e8e5318  (__AUTH_CONST.__const)
+  slot 0x1e4154968 -> 0x19e8e6744  (__AUTH_CONST.__const)
+  slot 0x1e4154970 -> 0x19e8e67bc  (__AUTH_CONST.__const)
+  slot 0x1e4154978 -> 0x19e8e6834  (__AUTH_CONST.__const)
+  slot 0x1e4154980 -> 0x19e8e683c  (__AUTH_CONST.__const)
+  slot 0x1e4154988 -> 0x19e8e686c  (__AUTH_CONST.__const)
+  slot 0x1e4154990 -> 0x19e8e68f4  (__AUTH_CONST.__const)
+  slot 0x1e4154998 -> 0x19e8e6a28  (__AUTH_CONST.__const)
+  slot 0x1e41549a0 -> 0x19e8e6a9c  (__AUTH_CONST.__const)
+  slot 0x1e41549a8 -> 0x19e8e6b28  (__AUTH_CONST.__const)
+  slot 0x1e41549b0 -> 0x19e8e6b88  (__AUTH_CONST.__const)
+  slot 0x1e41549b8 -> 0x19e8e6ccc  (__AUTH_CONST.__const)
+  slot 0x1e41549c8 -> 0x19e90640c  (__AUTH_CONST.__const)
+  slot 0x1e41549d0 -> 0x19e906418  (__AUTH_CONST.__const)
+  slot 0x1e41549d8 -> 0x19e906428  (__AUTH_CONST.__const)
+  slot 0x1e41549e0 -> 0x19e906474  (__AUTH_CONST.__const)
+  slot 0x1e41549e8 -> 0x19e90658c  (__AUTH_CONST.__const)
+  slot 0x1e41549f0 -> 0x19e906660  (__AUTH_CONST.__const)
+  slot 0x1e41549f8 -> 0x19e906678  (__AUTH_CONST.__const)
+  slot 0x1e4154a00 -> 0x19e9066a4  (__AUTH_CONST.__const)
+  slot 0x1e4154a08 -> 0x19e9066e8  (__AUTH_CONST.__const)
+
+== _sqlite3_free / xFree site ==
+
+-- around 0x19e792450 (func 0x19e792424..0x19e7924f8)
+   0x19e792424: cbz x0, #0x19e7924dc
+   0x19e792428: adrp x8, #0x1edec2000
+   0x19e79242c: ldr w8, [x8, #0x1e8]
+   0x19e792430: cbz w8, #0x19e7924e0
+   0x19e792434: pacibsp 
+   0x19e792438: stp x22, x21, [sp, #-0x30]!
+   0x19e79243c: stp x20, x19, [sp, #0x10]
+   0x19e792440: stp x29, x30, [sp, #0x20]
+   0x19e792444: add x29, sp, #0x20
+   0x19e792448: adrp x20, #0x1edec5000
+   0x19e79244c: ldr x8, [x20, #0xbf0]
+   0x19e792450: cbz x8, #0x19e79246c
+   0x19e792454: adrp x9, #0x1edec2000
+   0x19e792458: ldr x9, [x9, #0x280]
+   0x19e79245c: mov x19, x0
+   0x19e792460: mov x0, x8
+   0x19e792464: blraaz x9
+   0x19e792468: mov x0, x19
+   0x19e79246c: adrp x21, #0x1edec2000
+   0x19e792470: add x21, x21, #0x218
+   0x19e792474: ldr x8, [x21, #0x10]
+   0x19e792478: mov x19, x0
+   0x19e79247c: blraaz x8
+   0x19e792480: adrp x8, #0x1edec5000
+   0x19e792484: add x8, x8, #0xa50
+   0x19e792488: ldr x9, [x8]
+   0x19e79248c: sub x9, x9, w0, sxtw
+   0x19e792490: str x9, [x8]
+   0x19e792494: ldr x9, [x8, #0x48]
+   0x19e792498: sub x9, x9, #1
+   0x19e79249c: str x9, [x8, #0x48]
+   0x19e7924a0: ldr x8, [x21]
+   0x19e7924a4: mov x0, x19
+   0x19e7924a8: blraaz x8
+   0x19e7924ac: ldr x0, [x20, #0xbf0]
+   0x19e7924b0: ldp x29, x30, [sp, #0x20]
+   0x19e7924b4: ldp x20, x19, [sp, #0x10]
+   0x19e7924b8: ldp x22, x21, [sp], #0x30
+   0x19e7924bc: autibsp 
+   0x19e7924c0: cbz x0, #0x19e7924dc
+   0x19e7924c4: adrp x8, #0x1edec2000
+   0x19e7924c8: ldr x1, [x8, #0x290]
+   0x19e7924cc: eor x16, x30, x30, lsl #1
+   0x19e7924d0: tbz x16, #0x3e, #0x19e7924d8
+   0x19e7924d4: brk #0xc471
+   0x19e7924d8: braaz x1
+   0x19e7924dc: ret 
+   0x19e7924e0: adrp x8, #0x1edec2000
+   0x19e7924e4: ldr x1, [x8, #0x218]
+   0x19e7924e8: eor x16, x30, x30, lsl #1
+   0x19e7924ec: tbz x16, #0x3e, #0x19e7924f4
+   0x19e7924f0: brk #0xc471
+   0x19e7924f4: braaz x1
+
+-- around 0x19e7924a8 (func 0x19e792424..0x19e7924f8)
+   0x19e792424: cbz x0, #0x19e7924dc
+   0x19e792428: adrp x8, #0x1edec2000
+   0x19e79242c: ldr w8, [x8, #0x1e8]
+   0x19e792430: cbz w8, #0x19e7924e0
+   0x19e792434: pacibsp 
+   0x19e792438: stp x22, x21, [sp, #-0x30]!
+   0x19e79243c: stp x20, x19, [sp, #0x10]
+   0x19e792440: stp x29, x30, [sp, #0x20]
+   0x19e792444: add x29, sp, #0x20
+   0x19e792448: adrp x20, #0x1edec5000
+   0x19e79244c: ldr x8, [x20, #0xbf0]
+   0x19e792450: cbz x8, #0x19e79246c
+   0x19e792454: adrp x9, #0x1edec2000
+   0x19e792458: ldr x9, [x9, #0x280]
+   0x19e79245c: mov x19, x0
+   0x19e792460: mov x0, x8
+   0x19e792464: blraaz x9
+   0x19e792468: mov x0, x19
+   0x19e79246c: adrp x21, #0x1edec2000
+   0x19e792470: add x21, x21, #0x218
+   0x19e792474: ldr x8, [x21, #0x10]
+   0x19e792478: mov x19, x0
+   0x19e79247c: blraaz x8
+   0x19e792480: adrp x8, #0x1edec5000
+   0x19e792484: add x8, x8, #0xa50
+   0x19e792488: ldr x9, [x8]
+   0x19e79248c: sub x9, x9, w0, sxtw
+   0x19e792490: str x9, [x8]
+   0x19e792494: ldr x9, [x8, #0x48]
+   0x19e792498: sub x9, x9, #1
+   0x19e79249c: str x9, [x8, #0x48]
+   0x19e7924a0: ldr x8, [x21]
+   0x19e7924a4: mov x0, x19
+   0x19e7924a8: blraaz x8
+   0x19e7924ac: ldr x0, [x20, #0xbf0]
+   0x19e7924b0: ldp x29, x30, [sp, #0x20]
+   0x19e7924b4: ldp x20, x19, [sp, #0x10]
+   0x19e7924b8: ldp x22, x21, [sp], #0x30
+   0x19e7924bc: autibsp 
+   0x19e7924c0: cbz x0, #0x19e7924dc
+   0x19e7924c4: adrp x8, #0x1edec2000
+   0x19e7924c8: ldr x1, [x8, #0x290]
+   0x19e7924cc: eor x16, x30, x30, lsl #1
+   0x19e7924d0: tbz x16, #0x3e, #0x19e7924d8
+   0x19e7924d4: brk #0xc471
+   0x19e7924d8: braaz x1
+   0x19e7924dc: ret 
+   0x19e7924e0: adrp x8, #0x1edec2000
+   0x19e7924e4: ldr x1, [x8, #0x218]
+   0x19e7924e8: eor x16, x30, x30, lsl #1
+   0x19e7924ec: tbz x16, #0x3e, #0x19e7924f4
+   0x19e7924f0: brk #0xc471
+   0x19e7924f4: braaz x1
+
+== func 0x19e9135e8 ==
+bounds 0x19e9135e8..0x19e916000
+   0x19e9135e8: pacibsp 
+   0x19e9135ec: stp x28, x27, [sp, #-0x60]!
+   0x19e9135f0: stp x26, x25, [sp, #0x10]
+   0x19e9135f4: stp x24, x23, [sp, #0x20]
+   0x19e9135f8: stp x22, x21, [sp, #0x30]
+   0x19e9135fc: stp x20, x19, [sp, #0x40]
+   0x19e913600: stp x29, x30, [sp, #0x50]
+   0x19e913604: add x29, sp, #0x50
+   0x19e913608: mov x19, x0
+   0x19e91360c: sub w8, w3, #0x41
+   0x19e913610: cmn w8, #0x3e
+   0x19e913614: b.hs #0x19e913620
+   0x19e913618: ldp x0, x6, [x19]
+   0x19e91361c: b #0x19e915ad4
+   0x19e913620: mov x27, x1
+   0x19e913624: mov x26, x4
+   0x19e913628: mov x25, x5
+   0x19e91362c: ldr x20, [x19, #0x10]
+   0x19e913630: mov w8, w3
+   0x19e913634: mov x0, x20
+   0x19e913638: mov x1, x2
+   0x19e91363c: mov x2, x8
+   0x19e913640: mov x21, x3
+   0x19e913644: bl #0x1a00cf690
+   0x19e913648: mov x9, x21
+   0x19e91364c: sub w8, w21, #1
+   0x19e913650: ldrb w10, [x20, w8, uxtw]
+   0x19e913654: cmp w10, #0x73
+   0x19e913658: b.ne #0x19e9136a4
+   0x19e91365c: sub w10, w9, #2
+   0x19e913660: ldrb w11, [x20, w10, uxtw]
+   0x19e913664: cmp w11, #0x73
+
+== xrefs to slot 0x1e4154af8? (callers context) ==
+refs to 0x1e4154830..0x1e4154c00: []

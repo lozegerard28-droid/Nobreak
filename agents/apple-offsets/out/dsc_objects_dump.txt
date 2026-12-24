@@ -1,0 +1,102 @@
+== FTS5 sqlite3_module (__AUTH_CONST) 0x1e41548f8
+ iVersion 4
+  +0x08 xCreate       q=801000001e8e2c00 auth=1 bind=0 key=0 div=0x0 -> 0x19e8e2c00
+  +0x10 xConnect      q=801000001e8e2c20 auth=1 bind=0 key=0 div=0x0 -> 0x19e8e2c20
+  +0x18 xBestIndex    q=801000001e8e2c40 auth=1 bind=0 key=0 div=0x0 -> 0x19e8e2c40
+  +0x20 xDisconnect   q=801000001e8e3254 auth=1 bind=0 key=0 div=0x0 -> 0x19e8e3254
+  +0x28 xDestroy      q=801000001e8e3328 auth=1 bind=0 key=0 div=0x0 -> 0x19e8e3328
+  +0x30 xOpen         q=801000001e8e3480 auth=1 bind=0 key=0 div=0x0 -> 0x19e8e3480
+  +0x38 xClose        q=801000001e8e3584 auth=1 bind=0 key=0 div=0x0 -> 0x19e8e3584
+  +0x40 xFilter       q=801000001e8e366c auth=1 bind=0 key=0 div=0x0 -> 0x19e8e366c
+  +0x48 xNext         q=801000001e8e44f0 auth=1 bind=0 key=0 div=0x0 -> 0x19e8e44f0
+  +0x50 xEof          q=801000001e8e4834 auth=1 bind=0 key=0 div=0x0 -> 0x19e8e4834
+  +0x58 xColumn       q=801000001e8e4840 auth=1 bind=0 key=0 div=0x0 -> 0x19e8e4840
+  +0x60 xRowid        q=801000001e8e52a0 auth=1 bind=0 key=0 div=0x0 -> 0x19e8e52a0
+  +0x68 xUpdate       q=801000001e8e5318 auth=1 bind=0 key=0 div=0x0 -> 0x19e8e5318
+  +0x70 xBegin        q=801000001e8e6744 auth=1 bind=0 key=0 div=0x0 -> 0x19e8e6744
+  +0x78 xSync         q=801000001e8e67bc auth=1 bind=0 key=0 div=0x0 -> 0x19e8e67bc
+  +0x80 xCommit       q=801000001e8e6834 auth=1 bind=0 key=0 div=0x0 -> 0x19e8e6834
+  +0x88 xRollback     q=801000001e8e683c auth=1 bind=0 key=0 div=0x0 -> 0x19e8e683c
+  +0x90 xFindFunction q=801000001e8e686c auth=1 bind=0 key=0 div=0x0 -> 0x19e8e686c
+  +0x98 xRename       q=801000001e8e68f4 auth=1 bind=0 key=0 div=0x0 -> 0x19e8e68f4
+  +0xa0 xSavepoint    q=801000001e8e6a28 auth=1 bind=0 key=0 div=0x0 -> 0x19e8e6a28
+  +0xa8 xRelease      q=801000001e8e6a9c auth=1 bind=0 key=0 div=0x0 -> 0x19e8e6a9c
+  +0xb0 xRollbackTo   q=801000001e8e6b28 auth=1 bind=0 key=0 div=0x0 -> 0x19e8e6b28
+  +0xb8 xShadowName   q=801000001e8e6b88 auth=1 bind=0 key=0 div=0x0 -> 0x19e8e6b88
+  +0xc0 xIntegrity    q=802000001e8e6ccc auth=1 bind=0 key=0 div=0x0 -> 0x19e8e6ccc
+== fts5vocab 0x1e4154b00
+ iVersion 2
+  +0x08 xCreate       q=801000001e916448 auth=1 bind=0 key=0 div=0x0 -> 0x19e916448
+  +0x10 xConnect      q=801000001e91644c auth=1 bind=0 key=0 div=0x0 -> 0x19e91644c
+  +0x18 xBestIndex    q=801000001e916450 auth=1 bind=0 key=0 div=0x0 -> 0x19e916450
+  +0x20 xDisconnect   q=801000001e916590 auth=1 bind=0 key=0 div=0x0 -> 0x19e916590
+  +0x28 xDestroy      q=801000001e916650 auth=1 bind=0 key=0 div=0x0 -> 0x19e916650
+  +0x30 xOpen         q=801000001e916710 auth=1 bind=0 key=0 div=0x0 -> 0x19e916710
+  +0x38 xClose        q=801000001e9169c0 auth=1 bind=0 key=0 div=0x0 -> 0x19e9169c0
+  +0x40 xFilter       q=801000001e916b10 auth=1 bind=0 key=0 div=0x0 -> 0x19e916b10
+  +0x48 xNext         q=801000001e916eb0 auth=1 bind=0 key=0 div=0x0 -> 0x19e916eb0
+  +0x50 xEof          q=801000001e9175a0 auth=1 bind=0 key=0 div=0x0 -> 0x19e9175a0
+  +0x58 xColumn       q=801000001e9175a8 auth=1 bind=0 key=0 div=0x0 -> 0x19e9175a8
+  +0x60 xRowid        q=80d000001e91771c auth=1 bind=0 key=0 div=0x0 -> 0x19e91771c
+  +0x68 xUpdate       NULL
+  +0x70 xBegin        NULL
+  +0x78 xSync         NULL
+  +0x80 xCommit       NULL
+  +0x88 xRollback     NULL
+  +0x90 xFindFunction NULL
+  +0x98 xRename       NULL
+  +0xa0 xSavepoint    NULL
+  +0xa8 xRelease      NULL
+  +0xb0 xRollbackTo   NULL
+  +0xb8 xShadowName   NULL
+  +0xc0 xIntegrity    NULL
+== bytecode 0x1ef3ab0a0
+ iVersion 0
+  +0x08 xCreate       NULL
+  +0x10 xConnect      q=801000001e923490 auth=1 bind=0 key=0 div=0x0 -> 0x19e923490
+  +0x18 xBestIndex    q=801000001e923534 auth=1 bind=0 key=0 div=0x0 -> 0x19e923534
+  +0x20 xDisconnect   q=802000001e923600 auth=1 bind=0 key=0 div=0x0 -> 0x19e923600
+  +0x28 xDestroy      NULL
+  +0x30 xOpen         q=801000001e9236c0 auth=1 bind=0 key=0 div=0x0 -> 0x19e9236c0
+  +0x38 xClose        q=801000001e92374c auth=1 bind=0 key=0 div=0x0 -> 0x19e92374c
+  +0x40 xFilter       q=801000001e9238f0 auth=1 bind=0 key=0 div=0x0 -> 0x19e9238f0
+  +0x48 xNext         q=801000001e923ba8 auth=1 bind=0 key=0 div=0x0 -> 0x19e923ba8
+  +0x50 xEof          q=801000001e923cd8 auth=1 bind=0 key=0 div=0x0 -> 0x19e923cd8
+  +0x58 xColumn       q=801000001e923ce8 auth=1 bind=0 key=0 div=0x0 -> 0x19e923ce8
+  +0x60 xRowid        q=80e000001e923fb0 auth=1 bind=0 key=0 div=0x0 -> 0x19e923fb0
+  +0x68 xUpdate       NULL
+  +0x70 xBegin        NULL
+  +0x78 xSync         NULL
+  +0x80 xCommit       NULL
+  +0x88 xRollback     NULL
+  +0x90 xFindFunction NULL
+  +0x98 xRename       NULL
+  +0xa0 xSavepoint    NULL
+  +0xa8 xRelease      NULL
+  +0xb0 xRollbackTo   NULL
+  +0xb8 xShadowName   NULL
+  +0xc0 xIntegrity    NULL
+== unix VFS 0x1edec1bc0 iVersion=3 szOsFile=192 mxPathname=1024
+  +0x10 pNext           NULL
+  +0x18 zName           q=001000001e939e6e auth=0 bind=0 -> 0x19e939e6e zName='unix'
+  +0x20 pAppData        q=0010000064153ba8 auth=0 bind=0 -> 0x1e4153ba8
+  +0x28 xOpen           q=801000001e794bdc auth=1 bind=0 -> 0x19e794bdc
+  +0xa0 xNextSystemCall q=804000001e80b818 auth=1 bind=0 -> 0x19e80b818
+== tokenizer module simple 0x1e41546b8 iVersion=0
+  +0x08 xCreate      auth=1 bind=0 -> 0x19e8c3f54
+  +0x10 xDestroy     auth=1 bind=0 -> 0x19e8c4120
+  +0x18 xOpen        auth=1 bind=0 -> 0x19e8c41e0
+  +0x20 xClose       auth=1 bind=0 -> 0x19e8c427c
+  +0x28 xNext        auth=1 bind=0 -> 0x19e8c43b0
+== tokenizer module porter 0x1e41546f0 iVersion=0
+  +0x08 xCreate      auth=1 bind=0 -> 0x19e8c45ac
+  +0x10 xDestroy     auth=1 bind=0 -> 0x19e8c4608
+  +0x18 xOpen        auth=1 bind=0 -> 0x19e8c46c8
+  +0x20 xClose       auth=1 bind=0 -> 0x19e8c4764
+  +0x28 xNext        auth=1 bind=0 -> 0x19e8c4898
+== tokenizer module unicode61 0x1e41545b8 iVersion=0
+  +0x08 xCreate      auth=1 bind=0 -> 0x19e8be518
+  +0x10 xDestroy     auth=1 bind=0 -> 0x19e8be780
+  +0x18 xOpen        auth=1 bind=0 -> 0x19e8be8bc
+  +0x20 xClose       auth=1 bind=0 -> 0x19e8be96c
+  +0x28 xNext        auth=1 bind=0 -> 0x19e8beaa0

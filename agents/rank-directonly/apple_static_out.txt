@@ -1,0 +1,13 @@
+libsqlite3 base=0x19e790000 __text va=0x19e790998 off=0x998 size=0x1a0010
+str rank_order_sql: ['0x19e943d2e']
+str no_such_fn: ['0x19e943d65']
+str unsafe_use: ['0x19e93d717']
+str fts5rank_hdr: ['0x19e943d08']
+xrefs rank_order_sql: 1 ['0x19e905c94']
+xrefs no_such_fn: 1 ['0x19e8e527c']
+xrefs unsafe_use: 1 ['0x19e86b488']
+xrefs fts5rank_hdr: 1 ['0x19e8e42c0']
+fts5CursorFirstSorted (rank SQL): xref@0x19e905c94 -> function start~0x19e905c2c
+   BL callers of 0x19e905c2c: 1
+      0x19e8f0a44   in func~0x19e8f095c
+fts5FindRankFunction (no such function): xref@0x19e8e527c no prologue found

@@ -1,0 +1,2 @@
+VACUUM main INTO 'leak_out.db': rc=0 extended=0 err=(none)
+pwn rows: [('vtab:72103A54E640',), ('1',)]

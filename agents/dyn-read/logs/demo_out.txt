@@ -1,0 +1,13 @@
+== lectures dynamiques (K=0,1,2 : octets de Fts5FullTable.base.pModule) ==
+VACUUM main INTO 'demo0_out.db': rc=0 extended=0 err=(none)
+K=0 delta=0x60
+VACUUM main INTO 'demo1_out.db': rc=0 extended=0 err=(none)
+K=1 delta=0x3252
+VACUUM main INTO 'demo2_out.db': rc=0 extended=0 err=(none)
+K=2 delta=0x52
+pModule reconstruit = 0x52E460 (b0=60 b1=E4 b2=52) ; attendu &fts5Mod = 0x52E460
+OK
+== décodeur simulé (exemple : slide iOS 0x0A4C0000, deltas K=0..3) ==
+used K: [1, 0, 2, 3] candidates: 1
+  slide=0x0A4C0000 pModule=0x1EE6148F8 base_libsqlite3=0x1A8C50000
+UNIQUE slide=0x0A4C0000 pModule=0x1EE6148F8 base=0x1A8C50000

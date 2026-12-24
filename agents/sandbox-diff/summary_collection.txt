@@ -1,0 +1,39 @@
+MobileSlideShow:
+  - ".viewservice" "com.apple.developer.networking.manage-thread-network-credentials"
+ReportCrashService:
+  + "/private/var/db/diagnostics" "/private/var/db/timesync" "/private/var/db/uuidtext" "/private/var/userdata/diagnostics" "AppleSoCMisc" "AppleSoCMiscUserClient" "IOUSBHostDevice" "com.apple.logd.read-only" "com.apple.metrickitsource.xpc" "kern.boottime" SYS_change_fdguard_np SYS_csrctl SYS_faccessat SYS_fileport_makeport SYS_fstatfs64 SYS_ftruncate SYS_getattrlistbulk SYS_gettimeofday SYS_mkdirat SYS_msync SYS_open_dprotected_np SYS_openat_dprotected_np SYS_os_fault_with_payload SYS_pipe SYS_psynch_cvbroad SYS_psynch_cvclrprepost SYS_psynch_rw_rdlock SYS_psynch_rw_unlock SYS_psynch_rw_wrlock SYS_readlink SYS_sigaltstack SYS_sigprocmask
+app-extension-enhanced-security:
+  - "*" "com.apple.CARenderServer" "com.apple.audio.AudioComponentRegistrar" "com.apple.coremedia.mediaparserd.utilities" "com.apple.mobileassetd.v2" "com.apple.mobilegestalt.xpc" "com.apple.powerlog.plxpclogger.xpc" "com.apple.system.logger" "com.apple.system.notification_center"
+  + "com.apple.analyticsd" "com.apple.app-sandbox.read-write"
+apple-cloud-enhanced-security:
+  - "*" "com.apple.CARenderServer" "com.apple.audio.AudioComponentRegistrar" "com.apple.coremedia.mediaparserd.utilities" "com.apple.mobileassetd.v2" "com.apple.mobilegestalt.xpc" "com.apple.powerlog.plxpclogger.xpc" "com.apple.security.exception.mach-lookup.global-name" "com.apple.security.exception.mach-lookup.local-name" "com.apple.system.logger" "com.apple.system.notification_center"
+  + "com.apple.analyticsd"
+blastdoor-airlock:
+  + "com.apple.analyticsd" MSC_thread_get_special_reply_port
+blastdoor-ids:
+  + "com.apple.analyticsd"
+blastdoor-messages:
+  + "com.apple.analyticsd" MSC_thread_get_special_reply_port
+blastdoor-thumbnails:
+  - "${HOME}/Library/UserNotifications" "/private/var/preferences/Logging/com.apple.diagnosticd.filter.plist"
+  + "com.apple.analyticsd"
+com.apple.WebKit.GPU.Development:
+  - "${FRONT_USER_HOME}/Library/ConfigurationProfiles/PublicInfo" "${FRONT_USER_HOME}/Library/Preferences/.GlobalPreferences.plist" "${FRONT_USER_HOME}/Library/Preferences/.GlobalPreferences_m.plist" "${FRONT_USER_HOME}/Library/UserConfigurationProfiles/PublicInfo" "${FRONT_USER_HOME}/XcodeBuiltProducts" "${HOME}/Library/Caches/DateFormats.plist" "${HOME}/Library/Fonts" "${HOME}/Library/Preferences/com.apple.Accessibility.plist" "${HOME}/Library/Preferences/com.apple.Accessibility.plist*" "${HOME}/Library/Preferences/com.apple.Metal.plist" "${HOME}/Library/Preferences/com.apple.UIKit.plist*" "${HOME}/Library/Preferences/com.apple.avfoundation.plist" "${HOME}/Library/Preferences/com.apple.avfoundation.videoperformancehud.plist" "${HOME}/Library/Preferences/com.apple.coreanimation.plist" "${HOME}/Library/Preferences/com.apple.coreaudio.plist" "${HOME}/Library/Preferences/com.apple.coremedia.pl
+  + darwin-notification-post developer-mode process-info* process-info-codesignature process-info-dirtycontrol process-info-pidfdinfo process-info-pidfileportinfo process-info-rusage process-info-setcontrol syscall-mig
+com.apple.WebKit.Networking.Development:
+  - "" "" "${HOME}" "${HOME}/Library/Caches/powerlog.launchd" "${HOME}/Library/Logs/CrashReporter/CFNetwork_*" "${HOME}/Library/Preferences" "*" "*:*" "/dev/dtracehelper" "/private/etc/group" "/private/var/mobile/Containers/Data/PluginKitPlugin/[^/]+/Library/Caches" "/private/var/mobile/Containers/Data/PluginKitPlugin/[^/]+/tmp" "/private/var/run/mDNSResponder" "/private/var/run/syslog" "AMFI" "BlockNetworkAccess" "Sandbox" "com.apple.CFNetwork*" "com.apple.ProgressReporting" "com.apple.WebPrivacy.Service" "com.apple.aggregated" "com.apple.analyticsd" "com.apple.app-sandbox.read" "com.apple.app-sandbox.read-write" "com.apple.ciphermld" "com.apple.containermanagerd" "com.apple.containermanagerd.system" "com.apple.ctcategories.service" "com.apple.duetactivityscheduler" "com.apple.hangtracerd" "com.apple.imageio.png" "com.apple.logd" "com.apple.logd.events" "com.apple.lsd.mapdb" "com.apple.mo
+  + darwin-notification-post developer-mode process-info* process-info-codesignature process-info-dirtycontrol process-info-pidfdinfo process-info-pidfileportinfo process-info-rusage process-info-setcontrol syscall-mig
+com.apple.WebKit.WebContent:
+  - "${HOME}/Library/Preferences/com.apple.security.plist"
+  + "${HOME}/Library/Assets/com_apple_MobileAsset_VoiceServicesVocalizerVoice" "${HOME}/Library/VoiceServices/Assets"
+com.apple.WebKit.WebContent.Development:
+  - "${FRONT_USER_HOME}/Library/ConfigurationProfiles/PublicInfo" "${FRONT_USER_HOME}/Library/Preferences/.GlobalPreferences.plist" "${FRONT_USER_HOME}/Library/Preferences/.GlobalPreferences_m.plist" "${FRONT_USER_HOME}/Library/UserConfigurationProfiles/PublicInfo" "${FRONT_USER_HOME}/XcodeBuiltProducts" "${HOME}/Library/Assets" "${HOME}/Library/Assets/com_apple_MobileAsset_VoiceServicesVocalizerVoice" "${HOME}/Library/Caches/DateFormats.plist" "${HOME}/Library/Caches/com.apple.itunesstored/url-resolution.plist" "${HOME}/Library/Caches/com.apple.keyboards" "${HOME}/Library/Caches/powerlog.launchd" "${HOME}/Library/Dictionaries" "${HOME}/Library/Fonts" "${HOME}/Library/Preferences" "${HOME}/Library/Preferences/com.apple.Accessibility.plist" "${HOME}/Library/Preferences/com.apple.Accessibility.plist*" "${HOME}/Library/Preferences/com.apple.AdLib.plist.plist" "${HOME}/Library/Preferences/com.ap
+  + darwin-notification-post developer-mode mach-task-special-port-get mach-task-special-port-set process-info* process-info-dirtycontrol process-info-pidfdinfo process-info-pidfileportinfo process-info-pidinfo process-info-rusage process-info-setcontrol process-legacy-codesigning* process-legacy-codesigning-identity-get process-legacy-codesigning-status-set syscall-mig
+container:
+  - "com.apple.developer.networking.manage-thread-network-credentials"
+maild:
+  - "com.apple.developer.networking.manage-thread-network-credentials"
+quicklookd:
+  - "com.apple.developer.networking.manage-thread-network-credentials"
+runningboardd:
+  + "com.apple.logd" "com.apple.logd.events" "com.apple.media-device-discovery.logging"

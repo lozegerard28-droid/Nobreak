@@ -1,0 +1,26 @@
+aSyscall-like entries in __AUTH.__data:
+  0x1ef3aaaa0 zName=0x19e93a740 'open'         pCurrent(tgt=0x19e8332ec key=0 div=0x0) pDefault=0x0
+  0x1ef3aaab8 zName=0x19e93a745 'close'        pCurrent(tgt=0x19e83334c key=0 div=0x0) pDefault=0x0
+  0x1ef3aaad0 zName=0x19e93a74b 'access'       pCurrent(tgt=0x23fd895c4 key=0 div=0x0) pDefault=0x0
+  0x1ef3aaae8 zName=0x19e93a752 'getcwd'       pCurrent(tgt=0x18953cf94 key=0 div=0x0) pDefault=0x0
+  0x1ef3aab00 zName=0x19e93a759 'stat'         pCurrent(tgt=0x23fd8983c key=0 div=0x0) pDefault=0x0
+  0x1ef3aab18 zName=0x19e93a75e 'fstat'        pCurrent(tgt=0x23fd843d4 key=0 div=0x0) pDefault=0x0
+  0x1ef3aab30 zName=0x19e93a764 'ftruncate'    pCurrent(tgt=0x23fd8b354 key=0 div=0x0) pDefault=0x0
+  0x1ef3aab48 zName=0x19e93a76e 'fcntl'        pCurrent(tgt=0x23fd88bd0 key=0 div=0x0) pDefault=0x0
+  0x1ef3aab60 zName=0x19e93a774 'read'         pCurrent(tgt=0x23fd88ee0 key=0 div=0x0) pDefault=0x0
+  0x1ef3aab78 zName=0x19e93a779 'pread'        pCurrent(tgt=0x23fd841d8 key=0 div=0x0) pDefault=0x0
+  0x1ef3aaba8 zName=0x19e93a787 'write'        pCurrent(tgt=0x19e833368 key=0 div=0x0) pDefault=0x0
+  0x1ef3aabc0 zName=0x19e93a78d 'pwrite'       pCurrent(tgt=0x19e833394 key=0 div=0x0) pDefault=0x0
+  0x1ef3aabf0 zName=0x19e93a79d 'fchmod'       pCurrent(tgt=0x23fd8bbf4 key=0 div=0x0) pDefault=0x0
+  0x1ef3aac20 zName=0x19e93a7ae 'unlink'       pCurrent(tgt=0x23fd89490 key=0 div=0x0) pDefault=0x0
+  0x1ef3aac38 zName=0x19e93a7b5 'openDirectory' pCurrent(tgt=0x19e7a8370 key=0 div=0x0) pDefault=0x0
+  0x1ef3aac50 zName=0x19e93a7c3 'mkdir'        pCurrent(tgt=0x23fd89438 key=0 div=0x0) pDefault=0x0
+  0x1ef3aac68 zName=0x19e93a7c9 'rmdir'        pCurrent(tgt=0x23fd88b20 key=0 div=0x0) pDefault=0x0
+  0x1ef3aac80 zName=0x19e93a7cf 'fchown'       pCurrent(tgt=0x23fd885c4 key=0 div=0x0) pDefault=0x0
+  0x1ef3aac98 zName=0x19e93a7d6 'geteuid'      pCurrent(tgt=0x23fd89b18 key=0 div=0x0) pDefault=0x0
+  0x1ef3aacb0 zName=0x19e93a7de 'mmap'         pCurrent(tgt=0x23fd89d8c key=0 div=0x0) pDefault=0x0
+  0x1ef3aacc8 zName=0x19e93a7e3 'munmap'       pCurrent(tgt=0x23fd8a344 key=0 div=0x0) pDefault=0x0
+  0x1ef3aacf8 zName=0x19e93a7f1 'getpagesize'  pCurrent(tgt=0x19e8333c8 key=0 div=0x0) pDefault=0x0
+  0x1ef3aad10 zName=0x19e93a7fd 'readlink'     pCurrent(tgt=0x23fd88a70 key=0 div=0x0) pDefault=0x0
+  0x1ef3aad28 zName=0x19e93a806 'lstat'        pCurrent(tgt=0x23fd8961c key=0 div=0x0) pDefault=0x0
+  0x1ef3aada0 zName=0x180000000 '(unmapped 0x180000000)' pCurrent(tgt=0x19e857e58 key=0 div=0x0) pDefault=0x801000001e857fa4

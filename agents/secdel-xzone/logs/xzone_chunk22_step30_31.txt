@@ -1,0 +1,26 @@
+[F5FREE] pRet=0x72de1d2da300 nn=609
+XZALLOC seq=3314 op=F ptr=0x72de1d2da300 binblk=768 zone=tiny chunk=26 bidx=1 req=648 block=768 alive=0
+XZALLOC seq=3317 op=M ptr=0x72de1d306500 binblk=640 zone=tiny chunk=22 bidx=2 req=640 block=640 alive=1
+[F5READ] rowid=137438953473 nByte=599 nAlloc=635 pRet=0x72de1d306500 aPg=0x72de1d306510
+XZALLOC seq=3319 op=M ptr=0x72de1d306780 binblk=640 zone=tiny chunk=22 bidx=3 req=592 block=640 alive=1
+[SEC] #30 p=0x72de1d376540 pLeaf=0x72de1d306500 aPg=0x72de1d306510 nn=599 szLeaf=30 nPg_in=22 iPgIdx_in=22 nIdx=569 iOff=10 iNextOff=18 nShift=8 iDelKeyOff=13 bDel=0
+[SEC] after nPg=590 over_block_end=-34 iIdx=569 iKeyIn=2147454748 aIdx_mutated=0 first_mut=-1 nIdx=569 bytes_at_block_end=
+XZALLOC seq=3320 op=F ptr=0x72de1d306780 binblk=640 zone=tiny chunk=22 bidx=3 req=592 block=640 alive=0
+[F5FREE] pRet=0x72de1d306500 nn=599
+XZALLOC seq=3322 op=F ptr=0x72de1d306500 binblk=640 zone=tiny chunk=22 bidx=2 req=640 block=640 alive=0
+XZALLOC seq=3325 op=M ptr=0x72de1d306500 binblk=640 zone=tiny chunk=22 bidx=2 req=632 block=640 alive=1
+[F5READ] rowid=137438953473 nByte=590 nAlloc=626 pRet=0x72de1d306500 aPg=0x72de1d306510
+XZALLOC seq=3327 op=M ptr=0x72de1d306780 binblk=640 zone=tiny chunk=22 bidx=3 req=584 block=640 alive=1
+[SEC] #31 p=0x72de1d376540 pLeaf=0x72de1d306500 aPg=0x72de1d306510 nn=590 szLeaf=22 nPg_in=13 iPgIdx_in=13 nIdx=568 iOff=10 iNextOff=19 nShift=9 iDelKeyOff=13 bDel=0
+[SEC] CROSS nPg=630 iIdx=442 iKeyIn=4294945033 iPrevKeyOut=-22263 aIdxOff=6
+[SEC] after nPg=804 over_block_end=180 iIdx=568 iKeyIn=2147454740 aIdx_mutated=141 first_mut=0 nIdx=568 bytes_at_block_end=7bfffffffffc8080800587fffffb7bfffffffffc8080800587fffffb7bfffffffffc8080800587fffffb7bfffffffffc8080800587fffffb7bfffffffffc8080800587fffffb7bfffffffffc8080800587fffffb7bfffffffffc8080800587fffffb7bff
+XZALLOC seq=3328 op=F ptr=0x72de1d306780 binblk=640 zone=tiny chunk=22 bidx=3 req=584 block=640 alive=0
+[F5FREE] pRet=0x72de1d306500 nn=590
+XZALLOC seq=3330 op=F ptr=0x72de1d306500 binblk=640 zone=tiny chunk=22 bidx=2 req=632 block=640 alive=0
+XZALLOC seq=3333 op=M ptr=0x72de1d3b2e00 binblk=896 zone=tiny chunk=2 bidx=4 req=840 block=896 alive=1
+[F5READ] rowid=137438953473 nByte=804 nAlloc=840 pRet=0x72de1d3b2e00 aPg=0x72de1d3b2e10
+XZALLOC seq=3335 op=M ptr=0x72de1d3b3180 binblk=896 zone=tiny chunk=2 bidx=5 req=808 block=896 alive=1
+[SEC] #32 p=0x72de1d376540 pLeaf=0x72de1d3b2e00 aPg=0x72de1d3b2e10 nn=804 szLeaf=13 nPg_in=9 iPgIdx_in=9 nIdx=791 iOff=9 iNextOff=13 nShift=4 iDelKeyOff=9 bDel=0
+[SEC] after nPg=351 over_block_end=-273 iIdx=791 iKeyIn=2147454731 aIdx_mutated=0 first_mut=-1 nIdx=791 bytes_at_block_end=
+XZALLOC seq=3336 op=F ptr=0x72de1d3b3180 binblk=896 zone=tiny chunk=2 bidx=5 req=808 block=896 alive=0
+[F5FREE] pRet=0x72de1d3b2e00 nn=804

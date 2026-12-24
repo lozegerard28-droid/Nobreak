@@ -1,0 +1,8 @@
+  XZOVERFLOW rowid=0 out.p=0x7428eef40400 out.n=1019 nSpace=1024 block=1024 zone=tiny chunk=18 bidx=13 len=5 write_end=1024 beyond_block=0 src_head=8080808000
+  XZOVERFLOW rowid=0 out.p=0x7428eef40400 out.n=1024 nSpace=1024 block=1024 zone=tiny chunk=18 bidx=13 len=329 write_end=1353 beyond_block=329 src_head=0900000000000000080000000000000000000000000000000000000000000000
+  XZOVERFLOW rowid=0 out.p=0x7428eef40400 out.n=1355 nSpace=1024 block=1024 zone=tiny chunk=18 bidx=13 len=41 write_end=1396 beyond_block=372 src_head=00eefbec8c000000000000000000000000000000000000000000000000650000
+  NBSETCOOKIE iDb=2 idx=301 val=8cecfbee pPage1=0x7428eef624b8 aData=0x7428eef62030 aOp=0x7428eef40800 aMem=0x7428eef0edc0 rel_aData=1240 P2_aData=301 P2_aDataHi=302
+  NBSETCOOKIE iDb=2 idx=0 val=00000002 pPage1=0x7428eef624b8 aData=0x7428eefbec8c aOp=0x7428eef40800 aMem=0x7428eef0edc0 rel_aData=-378756 P2_aData=-94698 P2_aDataHi=-94697
+  NBSEGV sig=11 addr=0x30 rip=0x4aac3f
+  NBFTSTAB_DUMP(segv) i=0 ptr=0x7428eefbec70 iSavepoint=02000000 pad=00000000 pSortCsr=(nil) pConfig=0x7428eef71500 pStorage=0x7428eefb5140 pGlobal=0x7428eef69000
+  VERIFY ft=0x7428eefbec70 iSavepoint=02000000 want=0130983d -> FAIL

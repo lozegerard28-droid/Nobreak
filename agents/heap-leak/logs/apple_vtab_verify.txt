@@ -1,0 +1,125 @@
+== 1. chaines ==
+  'vtab:%p'                                            va=0x19e93b835 file=0x1ab835
+  'bytecode'                                           va=0x19e944ebe file=0x1b4ebe
+  'tables_used'                                        va=0x19e944ec7 file=0x1b4ec7
+  'argument to %s() is not a valid SQL statement'      va=0x19e944fb6 file=0x1b4fb6
+  'CREATE TABLE x(addr INT,opcode TEXT'                va=0x19e944ed3 file=0x1b4ed3
+== 2. references ADRP+ADD aux chaines ==
+  0x19e846bd0 -> 0x19e93b835 'vtab:%p'
+  0x19e8be43c -> 0x19e944ebe 'bytecode'
+  0x19e8be488 -> 0x19e944ec7 'tables_used'
+  0x19e923b2c -> 0x19e944ec7 'tables_used'
+  0x19e923b34 -> 0x19e944ebe 'bytecode'
+  0x19e923b48 -> 0x19e944fb6 'argument to %s() is not a valid SQL statement'
+
+== 3. sqlite3VdbeDisplayP4 : case P4_VTAB (format "vtab:%p") ==
+  contexte autour de 0x19e846bd0 :
+     0x19e846bac: ldr      w8, [x8]
+     0x19e846bb0: stp      x8, x9, [sp]
+     0x19e846bb4: adrp     x1, #0x19e93b000
+     0x19e846bb8: add      x1, x1, #0x84c
+     0x19e846bbc: b        #0x19e846c1c
+     0x19e846bc0: ldr      x8, [x1, #0x10]
+     0x19e846bc4: ldr      x8, [x8, #0x10]
+     0x19e846bc8: str      x8, [sp]
+     0x19e846bcc: adrp     x1, #0x19e93b000
+  >> 0x19e846bd0: add      x1, x1, #0x835
+     0x19e846bd4: b        #0x19e846c1c
+     0x19e846bd8: ldr      x8, [x1, #0x10]
+     0x19e846bdc: ldrh     w9, [x8, #0x14]
+     0x19e846be0: tbnz     w9, #1, #0x19e846d40
+     0x19e846be4: mov      w10, #0x24
+     0x19e846be8: tst      w9, w10
+     0x19e846bec: b.eq     #0x19e846d6c
+  debut de fonction (pacibsp) = 0x19e846a44
+  appelants directs (bl) : ['0x19e7becdc', '0x19e923e14']
+
+== 4. sqlite3VdbeBytecodeVtabInit ==
+  adresse du sqlite3_module 'bytecode' = 0x1ef3ab0a0
+     0x19e8be3ec: add      x8, x8, #0xc7d
+     0x19e8be3f0: b        #0x19e8be3fc
+     0x19e8be3f4: adrp     x8, #0x19e941000
+     0x19e8be3f8: add      x8, x8, #0xb6e
+     0x19e8be3fc: str      x8, [sp]
+     0x19e8be400: adrp     x1, #0x19e93a000
+     0x19e8be404: add      x1, x1, #0x683
+     0x19e8be408: mov      w0, #0x15
+     0x19e8be40c: bl       #0x19e7ab014
+     0x19e8be410: mov      w0, #0x9d4c
+     0x19e8be414: movk     w0, #2, lsl #16
+     0x19e8be418: ldp      x29, x30, [sp, #0x20]
+     0x19e8be41c: ldp      x20, x19, [sp, #0x10]
+     0x19e8be420: add      sp, sp, #0x30
+     0x19e8be424: autibsp  
+     0x19e8be428: eor      x16, x30, x30, lsl #1
+     0x19e8be42c: tbz      x16, #0x3e, #0x19e8be434
+     0x19e8be430: brk      #0xc471
+     0x19e8be434: b        #0x19e805e40
+     0x19e8be438: adrp     x1, #0x19e944000
+  >> 0x19e8be43c: add      x1, x1, #0xebe
+     0x19e8be440: adrp     x2, #0x1ef3ab000
+     0x19e8be444: add      x2, x2, #0xa0
+     0x19e8be448: mov      x19, x0
+     0x19e8be44c: mov      x3, #0
+     0x19e8be450: mov      x4, #0
+     0x19e8be454: bl       #0x19e797b5c
+     0x19e8be458: cbz      w0, #0x19e8be46c
+     0x19e8be45c: ldp      x29, x30, [sp, #0x20]
+     0x19e8be460: ldp      x20, x19, [sp, #0x10]
+     0x19e8be464: add      sp, sp, #0x30
+     0x19e8be468: retab    
+     0x19e8be46c: ldrb     w8, [x19, #0x71]
+     0x19e8be470: cmp      w8, #0xba
+     0x19e8be474: b.eq     #0x19e8be3dc
+     0x19e8be478: cmp      w8, #0x76
+     0x19e8be47c: b.ne     #0x19e8be3d4
+     0x19e8be480: mov      x0, x19
+     0x19e8be484: adrp     x1, #0x19e944000
+     0x19e8be488: add      x1, x1, #0xec7
+     0x19e8be48c: adrp     x2, #0x1ef3ab000
+     0x19e8be490: add      x2, x2, #0xa0
+     0x19e8be494: add      x3, sp, #8
+     0x19e8be498: mov      x4, #0
+  module :
+    +0x00 iVersion     0
+    +0x08 xCreate      0x0000000000000000 auth=0 -> 0x0
+    +0x10 xConnect     0x801000001e923490 auth=1 -> 0x19e923490
+    +0x18 xBestIndex   0x801000001e923534 auth=1 -> 0x19e923534
+    +0x20 xDisconnect  0x802000001e923600 auth=1 -> 0x19e923600
+    +0x28 xDestroy     0x0000000000000000 auth=0 -> 0x0
+    +0x30 xOpen        0x801000001e9236c0 auth=1 -> 0x19e9236c0
+    +0x38 xClose       0x801000001e92374c auth=1 -> 0x19e92374c
+    +0x40 xFilter      0x801000001e9238f0 auth=1 -> 0x19e9238f0
+    +0x48 xNext        0x801000001e923ba8 auth=1 -> 0x19e923ba8
+    +0x50 xEof         0x801000001e923cd8 auth=1 -> 0x19e923cd8
+    +0x58 xColumn      0x801000001e923ce8 auth=1 -> 0x19e923ce8
+    +0x60 xRowid       0x80e000001e923fb0 auth=1 -> 0x19e923fb0
+    +0x68 xUpdate      0x0000000000000000 auth=0 -> 0x0
+  xColumn = 0x19e923ce8 ; extrait :
+     0x19e923ce8: pacibsp  
+     0x19e923cec: stp      x22, x21, [sp, #-0x30]!
+     0x19e923cf0: stp      x20, x19, [sp, #0x10]
+     0x19e923cf4: stp      x29, x30, [sp, #0x20]
+     0x19e923cf8: add      x29, sp, #0x20
+     0x19e923cfc: ldr      x10, [x0]
+     0x19e923d00: ldr      x11, [x0, #0x20]
+     0x19e923d04: ldrsw    x9, [x0, #0x14]
+     0x19e923df4: ldr      x9, [x0, #0x28]
+     0x19e923df8: cbnz     x9, #0x19e923e28
+     0x19e923dfc: ldr      x9, [x10, #0x18]
+     0x19e923e00: mov      x21, x0
+     0x19e923e04: mov      x0, x9
+     0x19e923e08: mov      x19, x1
+     0x19e923e0c: mov      x1, x8
+     0x19e923e10: mov      x20, x2
+  >> 0x19e923e14: bl       #0x19e846a44
+     0x19e923e18: mov      x2, x20
+     0x19e923e1c: mov      x1, x19
+     0x19e923e20: mov      x9, x0
+     0x19e923e24: str      x0, [x21, #0x28]
+     0x19e923e28: cbz      x1, #0x19e923f58
+     0x19e923e2c: cmp      w2, #5
+
+== 5. appelants de sqlite3VdbeBytecodeVtabInit (0x19e8be3a4) ==
+  0x19e7917dc: bl #0x19e8be3a4
+  (openDatabase/sqlite3_open : sequence d'inits integres, voir contexte ci-dessus)

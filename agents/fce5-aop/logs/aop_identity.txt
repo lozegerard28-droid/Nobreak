@@ -1,0 +1,9 @@
+== identification of the neighbour aOp (from run d3: NB_DBG+NB_LOG, same DB t2) ==
+XZREPORT next seq=2274 alive=1 ptr=0x7bebcc548000 req=1000 block=1024 zone=tiny chunk=18 bidx=4 delta=1024 head=0800000001000000100000000000000000000000000000000100000000000000
+NBREADY aOp=0x7bebcc548000 nOp=18 nOpAlloc=25 nMem=7 nVar=2 nCursor=3 zSql=(null)
+  vop0 op=8 p1=0 p2=16 p3=0 p4t=0 p4=0
+  vop1 op=188 p1=1 p2=3 p3=0 p4t=0 p4=0
+  vop2 op=72 p1=1 p2=1 p3=0 p4t=0 p4=0
+  vop3 op=113 p1=2 p2=9 p3=0 p4t=-9 p4=7bebcc58b6c0
+NBEXEC aOp=0x7bebcc548000 nOp=18 nOpAlloc=25 nMem=7 nVar=2 nCursor=3 zSql=SELECT pgno FROM 'main'.'ty_idx' WHERE segid=? AND term<=? ORDER BY term DESC LIMIT 1
+(NBEXEC count for this aOp: 2 ; 2nd/3rd entries show op0 overwritten)

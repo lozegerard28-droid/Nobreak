@@ -1,0 +1,1 @@
+VACUUM main INTO '/tmp/dyn-payload/dyn_out.db': rc=0 extended=0 err=(none)

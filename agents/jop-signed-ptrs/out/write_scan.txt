@@ -1,0 +1,110 @@
+targets with store through loaded pointer: 43
+
+=== with store through field pointer and 0 unsafe before it ===
+
+Target 0x19e8e683c (12 insns; slots 0x1e4154980)
+   WRITE @0x19e8e685c str base=L(A0,24)+196 srcs=['U'] bl=1 unsafe=0
+
+Target 0x19e8e6b28 (24 insns; slots 0x1e41549a8)
+   WRITE @0x19e8e6b44 str base=L(A0,24)+196 srcs=['U'] bl=0 unsafe=0
+
+Target 0x19e8e67bc (30 insns; slots 0x1e4154970)
+   WRITE @0x19e8e67d8 str base=L(A0,24)+248 srcs=['D(A0,16)'] bl=0 unsafe=0
+   WRITE @0x19e8e67f4 str base=L(A0,24)+248 srcs=['U'] bl=1 unsafe=0
+
+Target 0x19e90658c (53 insns; slots 0x1e41549e8)
+   WRITE @0x19e9065ac str base=L(L(A0,0),24)+168 srcs=['U'] bl=0 unsafe=0
+   WRITE @0x19e9065b0 str base=L(L(A0,0),24)+176 srcs=['U'] bl=0 unsafe=0
+   WRITE @0x19e906644 str base=L(L(A0,0),24)+168 srcs=['U'] bl=1 unsafe=2
+   WRITE @0x19e906648 str base=L(L(A0,0),24)+176 srcs=['U'] bl=1 unsafe=2
+
+Target 0x19e908004 (54 insns; slots 0x1e4154a70)
+   WRITE @0x19e9080ac str base=L(L(A0,0),24)+168 srcs=['U'] bl=2 unsafe=0
+   WRITE @0x19e9080b0 str base=L(L(A0,0),24)+176 srcs=['U'] bl=2 unsafe=0
+
+Target 0x19e9080dc (54 insns; slots 0x1e4154a78)
+   WRITE @0x19e9080fc str base=L(L(A0,0),24)+168 srcs=['A3'] bl=0 unsafe=0
+   WRITE @0x19e908100 str base=L(L(A0,0),24)+176 srcs=['A4'] bl=0 unsafe=0
+   WRITE @0x19e908198 str base=L(L(A0,0),24)+168 srcs=['U'] bl=1 unsafe=2
+   WRITE @0x19e90819c str base=L(L(A0,0),24)+176 srcs=['U'] bl=1 unsafe=2
+
+Target 0x19e8c7e20 (80 insns; slots 0x1e4154770)
+   WRITE @0x19e8c7e54 str base=L(A0,0)+104 srcs=['L(L(A0,0),105)'] bl=0 unsafe=0
+
+Target 0x19e8e6ccc (101 insns; slots 0x1e41549b8)
+   WRITE @0x19e8e6cfc str base=L(A0,24)+248 srcs=['A4'] bl=0 unsafe=0
+   WRITE @0x19e8e6de4 str base=L(A0,32)+72 srcs=['U'] bl=3 unsafe=0
+   WRITE @0x19e8e6e28 str base=L(A0,32)+60 srcs=['U'] bl=5 unsafe=3
+   WRITE @0x19e8e6e30 str base=L(A0,24)+248 srcs=['U'] bl=5 unsafe=3
+
+Target 0x19e8bb82c (103 insns; slots 0x1e4154548)
+   WRITE @0x19e8bb858 str base=L(A0,0)+8 srcs=['U'] bl=0 unsafe=0
+   WRITE @0x19e8bb92c str base=L(L(L(A0,0),72),40)+48 srcs=['U'] bl=1 unsafe=16
+   WRITE @0x19e8bb930 str base=L(L(A0,0),72)+40 srcs=['U'] bl=1 unsafe=16
+   WRITE @0x19e8bb93c str base=L(L(L(A0,0),72),32)+52 srcs=['L(L(L(L(A0,0),72),32),51)'] bl=1 unsafe=16
+
+Target 0x19e8baf34 (117 insns; slots 0x1e4154510)
+   WRITE @0x19e8baf7c str base=L(A0,0)+8 srcs=['U'] bl=0 unsafe=0
+   WRITE @0x19e8baf88 str base=L(A0,0)+16 srcs=['U'] bl=0 unsafe=0
+
+Target 0x19e8c0834 (191 insns; slots 0x1e4154638)
+   WRITE @0x19e8c09b8 str base=L(A0,160)+0 srcs=['L(L(A0,160),1)'] bl=6 unsafe=0
+   WRITE @0x19e8c0a0c str base=L(A0,160)+16 srcs=['L(L(A0,160),17)'] bl=7 unsafe=2
+   WRITE @0x19e8c0a78 str base=L(A0,160)+8 srcs=['L(L(A0,160),9)'] bl=7 unsafe=5
+
+Target 0x19e919f04 (485 insns; slots 0x1ef3aaf50)
+   WRITE @0x19e919f50 str base=L(A0,0)+72 srcs=['L(L(A0,0),73)'] bl=0 unsafe=0
+
+Target 0x19e8e366c (929 insns; slots 0x1e4154938)
+   WRITE @0x19e8e3700 str base=L(L(A0,0),24)+248 srcs=['L(A0,16)'] bl=1 unsafe=0
+
+Target 0x19e8e5318 (1291 insns; slots 0x1e4154960)
+   WRITE @0x19e8e5364 str base=L(A0,24)+248 srcs=['D(A0,16)'] bl=0 unsafe=0
+   WRITE @0x19e8e592c str base=L(A0,32)+60 srcs=['U'] bl=16 unsafe=43
+   WRITE @0x19e8e5dfc str base=L(L(A0,40),8)+160 srcs=['U'] bl=42 unsafe=75
+   WRITE @0x19e8e5ef8 str base=L(A0,24)+192 srcs=['L(L(A0,24),191)'] bl=49 unsafe=78
+
+=== all (compact) ===
+0x19e8e683c n=12 bl=1 unsafe_first=0 | WRITE str base=L(A0,24)+196 srcs=['U'] | slots=0x1e4154980
+0x19e8e6b28 n=24 bl=0 unsafe_first=0 | WRITE str base=L(A0,24)+196 srcs=['U'] | slots=0x1e41549a8
+0x19e83b604 n=26 bl=0 unsafe_first=1 | WRITE str base=L(A0,8)+40 srcs=['L(L(A0,8),39)'] | slots=0x1e4154140
+0x19e8bb110 n=28 bl=0 unsafe_first=2 | WRITE str base=L(A0,48)+40 srcs=['U'] | slots=0x1e4154520
+0x19e8e6744 n=30 bl=2 unsafe_first=2 | WRITE str base=L(L(A0,40),8)+160 srcs=['U'] | slots=0x1e4154968
+0x19e8e67bc n=30 bl=1 unsafe_first=0 | WRITE str base=L(A0,24)+248 srcs=['D(A0,16)'] | slots=0x1e4154970
+0x19e83b1c4 n=31 bl=0 unsafe_first=1 | WRITE str base=L(A0,8)+0 srcs=['A1'] | slots=0x1e41540d0
+0x19e83b56c n=38 bl=0 unsafe_first=1 | WRITE str base=L(A0,8)+40 srcs=['L(L(A0,8),41)'] | slots=0x1e4154138
+0x19e83b3c8 n=48 bl=0 unsafe_first=1 | WRITE str base=L(A0,8)+52 srcs=['L(L(A0,8),51)'] | slots=0x1e41540f0
+0x19e8bb180 n=53 bl=1 unsafe_first=3 | WRITE str base=L(A1,32)+56 srcs=['L(L(A1,32),55)'] | slots=0x1e4154528
+0x19e90658c n=53 bl=1 unsafe_first=0 | WRITE str base=L(L(A0,0),24)+168 srcs=['U'] | slots=0x1e41549e8
+0x19e908004 n=54 bl=2 unsafe_first=0 | WRITE str base=L(L(A0,0),24)+168 srcs=['U'] | slots=0x1e4154a70
+0x19e9080dc n=54 bl=1 unsafe_first=0 | WRITE str base=L(L(A0,0),24)+168 srcs=['A3'] | slots=0x1e4154a78
+0x19e83b488 n=55 bl=1 unsafe_first=1 | WRITE str base=L(A0,8)+16 srcs=['U'] | slots=0x1e4154100
+0x19e8e3480 n=65 bl=5 unsafe_first=2 | WRITE str base=L(L(A0,40),8)+160 srcs=['U'] | slots=0x1e4154928
+0x19e83b2ac n=71 bl=0 unsafe_first=1 | WRITE str base=L(A0,8)+48 srcs=['L(L(A0,8),49)'] | slots=0x1e41540e8
+0x19e919ddc n=74 bl=4 unsafe_first=12 | WRITE str base=L(A0,0)+88 srcs=['U'] | slots=0x1ef3aaf48
+0x19e8c7e20 n=80 bl=6 unsafe_first=0 | WRITE str base=L(A0,0)+104 srcs=['L(L(A0,0),105)'] | slots=0x1e4154770
+0x19e8e6ccc n=101 bl=5 unsafe_first=0 | WRITE str base=L(A0,24)+248 srcs=['A4'] | slots=0x1e41549b8
+0x19e8bb82c n=103 bl=1 unsafe_first=0 | WRITE str base=L(A0,0)+8 srcs=['U'] | slots=0x1e4154548
+0x19e8ab618 n=104 bl=3 unsafe_first=11 | WRITE str base=L(A0,0)+0 srcs=['U'] | slots=0x1edec3fb0,0x1edec40d0
+0x19e8baf34 n=117 bl=1 unsafe_first=0 | WRITE str base=L(A0,0)+8 srcs=['U'] | slots=0x1e4154510
+0x19e7eb618 n=153 bl=10 unsafe_first=7 | WRITE str base=L(A0,48)+8 srcs=['U'] | slots=0x1e4153eb0
+0x19e92e8f0 n=164 bl=6 unsafe_first=12 | WRITE str base=L(A0,0)+16 srcs=['U'] | slots=0x1ef3ab278
+0x19e7f28b0 n=166 bl=12 unsafe_first=6 | WRITE str base=L(A0,48)+8 srcs=['L(L(A0,16),40)'] | slots=0x1e4153c50,0x1e4153e18
+0x19e906860 n=167 bl=5 unsafe_first=1 | WRITE str base=L(L(A0,0),24)+168 srcs=['U'] | slots=0x1e4154a20
+0x19e9238f0 n=174 bl=10 unsafe_first=18 | WRITE str base=L(A0,0)+16 srcs=['U'] | slots=0x1ef3ab0e0
+0x19e8c0834 n=191 bl=10 unsafe_first=0 | WRITE str base=L(A0,160)+0 srcs=['L(L(A0,160),1)'] | slots=0x1e4154638
+0x19e8576ac n=194 bl=16 unsafe_first=24 | WRITE str base=L(A0,0)+16 srcs=['U'] | slots=0x1e41542a0
+0x19e838d18 n=197 bl=11 unsafe_first=8 | WRITE str base=L(A0,48)+8 srcs=['L(L(A0,16),40)'] | slots=0x1e4153d80
+0x19e83ac98 n=201 bl=0 unsafe_first=25 | WRITE str base=L(A0,8)+56 srcs=['U'] | slots=0x1e41540b8
+0x19e8e44f0 n=209 bl=5 unsafe_first=8 | WRITE str base=L(A0,64)+0 srcs=['L(L(A0,0),32)'] | slots=0x1e4154940
+0x19e8e267c n=212 bl=9 unsafe_first=17 | WRITE str base=L(A0,16)+0 srcs=['L(L(A0,0),32)'] | slots=0x1e4154870
+0x19e916b10 n=232 bl=12 unsafe_first=25 | WRITE str base=L(L(L(A0,16),32),160)+0 srcs=['L(L(L(L(A0,16),32),160),1)'] | slots=0x1e4154b40
+0x19e85effc n=240 bl=8 unsafe_first=20 | WRITE str base=L(A0,0)+16 srcs=['U'] | slots=0x1ef3aae80
+0x19e8bb3ec n=272 bl=2 unsafe_first=19 | WRITE stp base=L(A0,0)+8 srcs=['U', 'U'] | slots=0x1e4154540
+0x19e8bfb7c n=345 bl=4 unsafe_first=5 | WRITE str base=L(L(A0,0),24)+480 srcs=['U'] | slots=0x1e4154628
+0x19e839574 n=393 bl=12 unsafe_first=11 | WRITE str base=L(A0,40)+0 srcs=['U'] | slots=0x1e4153db8
+0x19e8beaa0 n=417 bl=2 unsafe_first=20 | WRITE str base=L(A0,8)+0 srcs=['U'] | slots=0x1e41545e0
+0x19e7e80e0 n=459 bl=5 unsafe_first=9 | WRITE stp base=L(A0,136)+0 srcs=['U', 'U'] | slots=0x1e41545a8
+0x19e919f04 n=485 bl=24 unsafe_first=0 | WRITE str base=L(A0,0)+72 srcs=['L(L(A0,0),73)'] | slots=0x1ef3aaf50
+0x19e8e366c n=929 bl=29 unsafe_first=0 | WRITE str base=L(L(A0,0),24)+248 srcs=['L(A0,16)'] | slots=0x1e4154938
+0x19e8e5318 n=1291 bl=54 unsafe_first=0 | WRITE str base=L(A0,24)+248 srcs=['D(A0,16)'] | slots=0x1e4154960

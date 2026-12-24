@@ -1,0 +1,5 @@
+adv A:b2hi_b3hi_b4eq1 ['0x6ac000', '0x6b0000']
+adv B:b2hi_b3lo_b4eq1 []
+adv C:b1eqC8 ['0x8000', '0x18000']
+adv D:b2hi_b3hi_b4eq2 []
+adv E:b3hi_b4eq1_b1eq48 ['0x0', '0xc000']

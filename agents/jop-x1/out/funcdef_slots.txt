@@ -1,0 +1,81 @@
+entries 162 xSFunc non nul 162 xFinalize non nul 18
+
+=== pUserData auth (signes) ===
+  0x1edec3d18 ceil                 word=0x802000001e8ab030 auth=1 key=0 addrdiv=0 div=0 target=0x1e8ab030
+  0x1edec3d60 ceiling              word=0x802000001e8ab030 auth=1 key=0 addrdiv=0 div=0 target=0x1e8ab030
+  0x1edec3da8 floor                word=0x802000001e8ab2d8 auth=1 key=0 addrdiv=0 div=0 target=0x1e8ab2d8
+  0x1edec3df0 trunc                word=0x80200001513af894 auth=1 key=0 addrdiv=0 div=1 target=0x513af894
+  0x1edec3fa0 exp                  word=0x80200001513aeb80 auth=1 key=0 addrdiv=0 div=1 target=0x513aeb80
+  0x1edec3fe8 pow                  word=0x80200001513afbe0 auth=1 key=0 addrdiv=0 div=1 target=0x513afbe0
+  0x1edec4030 power                word=0x80200001513afbe0 auth=1 key=0 addrdiv=0 div=1 target=0x513afbe0
+  0x1edec4078 mod                  word=0x80200001513b0d90 auth=1 key=0 addrdiv=0 div=1 target=0x513b0d90
+  0x1edec40c0 acos                 word=0x80200001513b47e4 auth=1 key=0 addrdiv=0 div=1 target=0x513b47e4
+  0x1edec4108 asin                 word=0x80200001513ae808 auth=1 key=0 addrdiv=0 div=1 target=0x513ae808
+  0x1edec4150 atan                 word=0x80200001513b058c auth=1 key=0 addrdiv=0 div=1 target=0x513b058c
+  0x1edec4198 atan2                word=0x80200001513b0278 auth=1 key=0 addrdiv=0 div=1 target=0x513b0278
+  0x1edec41e0 cos                  word=0x80200001513ad7b4 auth=1 key=0 addrdiv=0 div=1 target=0x513ad7b4
+  0x1edec4228 sin                  word=0x80200001513ad648 auth=1 key=0 addrdiv=0 div=1 target=0x513ad648
+  0x1edec4270 tan                  word=0x80200001513ada98 auth=1 key=0 addrdiv=0 div=1 target=0x513ada98
+  0x1edec42b8 cosh                 word=0x80200001513b75d0 auth=1 key=0 addrdiv=0 div=1 target=0x513b75d0
+  0x1edec4300 sinh                 word=0x80200001513b7850 auth=1 key=0 addrdiv=0 div=1 target=0x513b7850
+  0x1edec4348 tanh                 word=0x80200001513b7af0 auth=1 key=0 addrdiv=0 div=1 target=0x513b7af0
+  0x1edec4390 acosh                word=0x80200001513b9aa0 auth=1 key=0 addrdiv=0 div=1 target=0x513b9aa0
+  0x1edec43d8 asinh                word=0x80200001513d4ef0 auth=1 key=0 addrdiv=0 div=1 target=0x513d4ef0
+  0x1edec4420 atanh                word=0x80200001513d4fec auth=1 key=0 addrdiv=0 div=1 target=0x513d4fec
+  0x1edec4468 sqrt                 word=0x80200001513b9890 auth=1 key=0 addrdiv=0 div=1 target=0x513b9890
+  0x1edec44b0 radians              word=0x802000001e8aba48 auth=1 key=0 addrdiv=0 div=0 target=0x1e8aba48
+  0x1edec44f8 degrees              word=0x802000001e8aba58 auth=1 key=0 addrdiv=0 div=0 target=0x1e8aba58
+
+=== xFinalize non nuls (slots) ===
+0x1edec2d28(min), 0x1edec2db8(max), 0x1edec38b0(sum), 0x1edec38f8(total), 0x1edec3940(avg), 0x1edec3988(count), 0x1edec39d0(count), 0x1edec3a18(group_concat), 0x1edec3a60(group_concat), 0x1edec3aa8(string_agg), 0x1edec3af0(median), 0x1edec3b38(percentile), 0x1edec3b80(percentile_cont), 0x1edec3bc8(percentile_disc), 0x1edec5950(json_group_array), 0x1edec5998(jsonb_group_array), 0x1edec59e0(json_group_object), 0x1edec5a28(jsonb_group_object)
+
+=== pUserData non signes (rebases) ===
+  0x1edec2890 implies_nonnull_row  word=0x0000000000000001 -> low32 0x1
+  0x1edec28d8 expr_compare         word=0x0000000000000003 -> low32 0x3
+  0x1edec2920 expr_implies_expr    word=0x0000000000000002 -> low32 0x2
+  0x1edec2968 affinity             word=0x0000000000000004 -> low32 0x4
+  0x1edec2a40 unlikely             word=0x0000000000000063 -> low32 0x63
+  0x1edec2a88 likelihood           word=0x0000000000000063 -> low32 0x63
+  0x1edec2ad0 likely               word=0x0000000000000063 -> low32 0x63
+  0x1edec2b18 ltrim                word=0x0000000000000001 -> low32 0x1
+  0x1edec2b60 ltrim                word=0x0000000000000001 -> low32 0x1
+  0x1edec2ba8 rtrim                word=0x0000000000000002 -> low32 0x2
+  0x1edec2bf0 rtrim                word=0x0000000000000002 -> low32 0x2
+  0x1edec2c38 trim                 word=0x0000000000000003 -> low32 0x3
+  0x1edec2c80 trim                 word=0x0000000000000003 -> low32 0x3
+  0x1edec2d58 max                  word=0x0000000000000001 -> low32 0x1
+  0x1edec2da0 max                  word=0x0000000000000001 -> low32 0x1
+  0x1edec35c8 unistr_quote         word=0x0000000000000001 -> low32 0x1
+  0x1edec3b20 percentile           word=0x0000000000000002 -> low32 0x2
+  0x1edec3bb0 percentile_disc      word=0x0000000000000001 -> low32 0x1
+  0x1edec3bf8 glob                 word=0x002000001e9314b9 -> low32 0x1e9314b9
+  0x1edec3c40 like                 word=0x002000001e9314bd -> low32 0x1e9314bd
+  0x1edec3c88 like                 word=0x002000001e9314bd -> low32 0x1e9314bd
+  0x1edec3e80 log                  word=0x0000000000000001 -> low32 0x1
+  0x1edec3ec8 log10                word=0x0000000000000001 -> low32 0x1
+  0x1edec3f10 log2                 word=0x0000000000000002 -> low32 0x2
+  0x1edec4618 iif                  word=0x0000000000000005 -> low32 0x5
+  0x1edec4660 if                   word=0x0000000000000005 -> low32 0x5
+  0x1edec4d68 julianday            word=0x002000006dec21e8 -> low32 0x6dec21e8
+  0x1edec4db0 unixepoch            word=0x002000006dec21e8 -> low32 0x6dec21e8
+  0x1edec4df8 date                 word=0x002000006dec21e8 -> low32 0x6dec21e8
+  0x1edec4e40 time                 word=0x002000006dec21e8 -> low32 0x6dec21e8
+  0x1edec4e88 datetime             word=0x002000006dec21e8 -> low32 0x6dec21e8
+  0x1edec4ed0 strftime             word=0x002000006dec21e8 -> low32 0x6dec21e8
+  0x1edec4f18 timediff             word=0x002000006dec21e8 -> low32 0x6dec21e8
+  0x1edec5080 jsonb                word=0x0000000000000010 -> low32 0x10
+  0x1edec5110 jsonb_array          word=0x0000000000000010 -> low32 0x10
+  0x1edec5158 json_array_insert    word=0x0000000000000008 -> low32 0x8
+  0x1edec51a0 jsonb_array_insert   word=0x0000000000000018 -> low32 0x18
+  0x1edec5308 jsonb_extract        word=0x0000000000000010 -> low32 0x10
+  0x1edec5350 ->                   word=0x0000000000000001 -> low32 0x1
+  0x1edec5398 ->>                  word=0x0000000000000002 -> low32 0x2
+  0x1edec5428 jsonb_insert         word=0x0000000000000010 -> low32 0x10
+  0x1edec54b8 jsonb_object         word=0x0000000000000010 -> low32 0x10
+  0x1edec5548 jsonb_patch          word=0x0000000000000010 -> low32 0x10
+  0x1edec56b0 jsonb_remove         word=0x0000000000000010 -> low32 0x10
+  0x1edec5740 jsonb_replace        word=0x0000000000000010 -> low32 0x10
+  0x1edec5788 json_set             word=0x0000000000000004 -> low32 0x4
+  0x1edec57d0 jsonb_set            word=0x0000000000000014 -> low32 0x14
+  0x1edec5980 jsonb_group_array    word=0x0000000000000010 -> low32 0x10
+  0x1edec5a10 jsonb_group_object   word=0x0000000000000010 -> low32 0x10

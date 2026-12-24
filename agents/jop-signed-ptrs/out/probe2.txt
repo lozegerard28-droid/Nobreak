@@ -1,0 +1,27 @@
+io_methods table @0x1e41540b0:
+  0x1e41540b0: 0000000000000003 auth=0 bind=0 key=0 addrdiv=0 div=0x0 tgt=0x180000003
+  0x1e41540b8: 801000001e83ac98 auth=1 bind=0 key=0 addrdiv=0 div=0x0 tgt=0x19e83ac98
+  0x1e41540c0: 801000001e83afbc auth=1 bind=0 key=0 addrdiv=0 div=0x0 tgt=0x19e83afbc
+  0x1e41540c8: 801000001e83b07c auth=1 bind=0 key=0 addrdiv=0 div=0x0 tgt=0x19e83b07c
+  0x1e41540d0: 801000001e83b1c4 auth=1 bind=0 key=0 addrdiv=0 div=0x0 tgt=0x19e83b1c4
+  0x1e41540d8: 801000001e83b240 auth=1 bind=0 key=0 addrdiv=0 div=0x0 tgt=0x19e83b240
+  0x1e41540e0: 801000001e83b248 auth=1 bind=0 key=0 addrdiv=0 div=0x0 tgt=0x19e83b248
+  0x1e41540e8: 801000001e83b2ac auth=1 bind=0 key=0 addrdiv=0 div=0x0 tgt=0x19e83b2ac
+io_methods table @0x1e4153a38:
+  0x1e4153a38: 0000000000000003 auth=0 bind=0 key=0 addrdiv=0 div=0x0 tgt=0x180000003
+  0x1e4153a40: 801000001e803e84 auth=1 bind=0 key=0 addrdiv=0 div=0x0 tgt=0x19e803e84
+  0x1e4153a48: 801000001e803eb0 auth=1 bind=0 key=0 addrdiv=0 div=0x0 tgt=0x19e803eb0
+  0x1e4153a50: 801000001e803ee0 auth=1 bind=0 key=0 addrdiv=0 div=0x0 tgt=0x19e803ee0
+  0x1e4153a58: 801000001e803f84 auth=1 bind=0 key=0 addrdiv=0 div=0x0 tgt=0x19e803f84
+  0x1e4153a60: 801000001e803ff0 auth=1 bind=0 key=0 addrdiv=0 div=0x0 tgt=0x19e803ff0
+  0x1e4153a68: 801000001e803ff8 auth=1 bind=0 key=0 addrdiv=0 div=0x0 tgt=0x19e803ff8
+  0x1e4153a70: 801000001e804008 auth=1 bind=0 key=0 addrdiv=0 div=0x0 tgt=0x19e804008
+ftspointer? 0x1e41539c0..0x1e4153a60:
+Traceback (most recent call last):
+  File "/workspace/chats/1649b7e087be247c5252312a/Nobreak/agents/jop-signed-ptrs/probe2.py", line 16, in <module>
+    print("ftspointer? 0x1e41539c0..0x1e4153a60:"); dumpq(0x1e41539c0, 12)
+                                                    ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/1649b7e087be247c5252312a/Nobreak/agents/jop-signed-ptrs/probe2.py", line 11, in dumpq
+    q = struct.unpack_from("<Q", data, off + 8*i)[0]
+                                       ~~~~^~~~~
+TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'

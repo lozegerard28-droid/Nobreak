@@ -1,0 +1,81 @@
+targets with x0-loaded indirect call: 29
+
+=== CLEAN candidates: first dispatch with no direct bl before and no unsafe mem access before ===
+
+Target 0x19e803e18  (3 insns, slots 0x1edec1b48)
+   dispatch @0x19e803e20 braaz tgt=L(L(A0,32),72) mod=None args=['L(A0,32)', 'A1', 'L(L(A0,32),72)', 'A3']
+
+Target 0x19e803e24  (3 insns, slots 0x1edec1b50)
+   dispatch @0x19e803e2c braaz tgt=L(L(A0,32),80) mod=None args=['L(A0,32)', 'A1', 'A2', 'L(L(A0,32),80)']
+
+Target 0x19e803e30  (3 insns, slots 0x1edec1b58)
+   dispatch @0x19e803e38 braaz tgt=L(L(A0,32),88) mod=None args=['L(A0,32)', 'A1', 'A2', 'L(L(A0,32),88)']
+
+Target 0x19e803e3c  (3 insns, slots 0x1edec1b60)
+   dispatch @0x19e803e44 braaz tgt=L(L(A0,32),96) mod=None args=['L(A0,32)', 'A1', 'L(L(A0,32),96)', 'A3']
+
+Target 0x19e803e48  (3 insns, slots 0x1edec1b68)
+   dispatch @0x19e803e50 braaz tgt=L(L(A0,32),104) mod=None args=['L(A0,32)', 'A1', 'A2', 'L(L(A0,32),104)']
+
+Target 0x19e803e54  (3 insns, slots 0x1edec1b70)
+   dispatch @0x19e803e5c braaz tgt=L(L(A0,32),112) mod=None args=['L(A0,32)', 'A1', 'L(L(A0,32),112)', 'A3']
+
+Target 0x19e803e60  (3 insns, slots 0x1edec1b78)
+   dispatch @0x19e803e68 braaz tgt=L(L(A0,32),120) mod=None args=['L(A0,32)', 'A1', 'L(L(A0,32),120)', 'A3']
+
+Target 0x19e803e6c  (3 insns, slots 0x1edec1b80)
+   dispatch @0x19e803e74 braaz tgt=L(L(A0,32),128) mod=None args=['L(A0,32)', 'A1', 'A2', 'L(L(A0,32),128)']
+
+Target 0x19e803e78  (3 insns, slots 0x1edec1b88)
+   dispatch @0x19e803e80 braaz tgt=L(L(A0,32),136) mod=None args=['L(A0,32)', 'A1', 'L(L(A0,32),136)', 'A3']
+
+Target 0x19e83ec4c  (3 insns, slots 0x1edec2828)
+   dispatch @0x19e83ec54 braaz tgt=L(L(A0,32),72) mod=None args=['L(A0,32)', 'A1', 'L(L(A0,32),72)', 'A3']
+
+Target 0x19e83ec58  (3 insns, slots 0x1edec2830)
+   dispatch @0x19e83ec60 braaz tgt=L(L(A0,32),80) mod=None args=['L(A0,32)', 'A1', 'A2', 'L(L(A0,32),80)']
+
+Target 0x19e83ec64  (3 insns, slots 0x1edec2838)
+   dispatch @0x19e83ec6c braaz tgt=L(L(A0,32),88) mod=None args=['L(A0,32)', 'A1', 'A2', 'L(L(A0,32),88)']
+
+Target 0x19e83ec70  (3 insns, slots 0x1edec2840)
+   dispatch @0x19e83ec78 braaz tgt=L(L(A0,32),96) mod=None args=['L(A0,32)', 'A1', 'L(L(A0,32),96)', 'A3']
+
+Target 0x19e83ec7c  (3 insns, slots 0x1edec2848)
+   dispatch @0x19e83ec84 braaz tgt=L(L(A0,32),104) mod=None args=['L(A0,32)', 'A1', 'A2', 'L(L(A0,32),104)']
+
+Target 0x19e83ec88  (3 insns, slots 0x1edec2850)
+   dispatch @0x19e83ec90 braaz tgt=L(L(A0,32),112) mod=None args=['L(A0,32)', 'A1', 'L(L(A0,32),112)', 'A3']
+
+Target 0x19e83ec94  (3 insns, slots 0x1edec2860)
+   dispatch @0x19e83ec9c braaz tgt=L(L(A0,32),128) mod=None args=['L(A0,32)', 'A1', 'A2', 'L(L(A0,32),128)']
+
+Target 0x19e83eca0  (3 insns, slots 0x1edec2868)
+   dispatch @0x19e83eca8 braaz tgt=L(L(A0,32),136) mod=None args=['L(A0,32)', 'A1', 'L(L(A0,32),136)', 'A3']
+
+Target 0x19e913078  (17 insns, slots 0x1e4154af8)
+   dispatch @0x19e9130ac blraaz tgt=L(A0,24) mod=None args=['A0', 'U', 'A2', 'A3']
+
+Target 0x19e8e29cc  (27 insns, slots 0x1e4154878)
+   dispatch @0x19e8e2a10 blraaz tgt=L(L(L(A0,0),24),40) mod=None args=['L(A0,16)', 'D(A0,32)', 'D(A0,40)', 'D(A0,44)']
+
+Target 0x19e8e23f4  (48 insns, slots 0x1e4154850,0x1e4154858)
+   dispatch @0x19e8e2414 blraaz tgt=L(L(A0,24),16) mod=None args=['A0', 'A1', 'A2', 'A3']
+
+Target 0x19e8e251c  (88 insns, slots 0x1e4154868)
+   dispatch @0x19e8e254c blraaz tgt=L(L(L(A0,0),24),32) mod=None args=['U', 'A1', 'A2', 'A3']
+
+Target 0x19e8e267c  (212 insns, slots 0x1e4154870)
+   dispatch @0x19e8e26bc blraaz tgt=L(L(L(A0,0),24),32) mod=None args=['U', 'A1', 'A2', 'A3']
+      next: @0x19e8e2838 blraaz tgt=L(L(L(A0,0),24),24) args=['L(A0,8)', 'L(A0,8)', 'U', 'A0'] clean_bl=False unsafe=17
+      next: @0x19e8e2878 blraaz tgt=L(L(L(A0,0),24),40) args=['L(A0,16)', 'A0', 'D(A0,40)', 'D(A0,44)'] clean_bl=False unsafe=17
+      next: @0x19e8e2898 blraaz tgt=L(L(L(A0,0),24),32) args=['U', 'U', 'U', 'U'] clean_bl=False unsafe=17
+
+=== other dispatchers (need bl or unsafe access first), first dispatch only ===
+0x19e7f6570 n=283 slots=0x1e4154160 | @0x19e7f66fc blraaz tgt=L(L(A0,64),40) args=['L(A0,64)', 'U', 'A0', 'U'] bl=4 unsafe=16 ldr [x8+2408] @0x19e7f65ac
+0x19e836000 n=27 slots=0x1e4153d18 | @0x19e836048 blraaz tgt=L(L(L(L(A0,40),16),0),56) args=['L(L(A0,40),16)', 'A1', 'U', 'U'] bl=1 unsafe=0 
+0x19e83606c n=27 slots=0x1e4153d20 | @0x19e8360b4 blraaz tgt=L(L(L(L(A0,40),16),0),64) args=['L(L(A0,40),16)', 'A1', 'U', 'U'] bl=1 unsafe=0 
+0x19e8ab618 n=104 slots=0x1edec3fb0,0x1edec40d0 | @0x19e8ab73c blraaz tgt=L(L(A0,8),8) args=['U', 'U', 'U', 'U'] bl=3 unsafe=11 ldrh [x20+20] @0x19e8ab63c
+0x19e8c71a4 n=211 slots=0x1e4154748 | @0x19e8c7464 blraaz tgt=L(L(L(A0,72),0),16) args=['L(A0,72)', 'U', 'U', 'U'] bl=2 unsafe=60 ldr [x24+488] @0x19e8c7208
+0x19e8e44f0 n=209 slots=0x1e4154940 | @0x19e8e472c blraaz tgt=L(L(L(A0,64),16),16) args=['L(A0,64)', 'L(L(A0,64),16)', 'U', 'U'] bl=5 unsafe=13 str [x13+8] @0x19e8e4560
+0x19e912d78 n=136 slots=0x1e4154ae8 | @0x19e912e98 blraaz tgt=L(A0,40) args=['A0', 'U', 'U', 'U'] bl=2 unsafe=8 ldrb [x12+0] @0x19e912dfc

@@ -1,0 +1,7 @@
+Parse error in 2nd command line argument: unsafe use of virtual table "bytecode"
+--- schema row INSERT (f3) ---
+VACUUM main INTO 'f3_out.db': rc=11 extended=11 err=database disk image is malformed
+--- CREATE IF NOT EXISTS (f4) ---
+VACUUM main INTO 'f4_out.db': rc=0 extended=0 err=(none)
+--- hex->LE blob SQL ---
+40766A4DF67D0000

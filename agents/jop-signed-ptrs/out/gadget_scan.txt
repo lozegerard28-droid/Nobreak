@@ -1,0 +1,215 @@
+targets total=539 in-text=521
+
+== targets with an indirect call on a register loaded from x0-derived memory: 88 ==
+
+Target 0x19e8bb3ec (func 0x19e8bb3ec, 272 insns; 1 slots e.g. 0x1e4154540)
+   dispatch @0x19e8bb5e8 blraaz x8=['L(L(L(A0+0)+488)+640)'] mod=None args(x0..x3)=['L(L(A0+60)+3056)', 'U', 'U', 'U']
+   dispatch @0x19e8bb5fc blraaz x8=['L(D(L(A0+64),536)+16)'] mod=None args(x0..x3)=['L(A0+80)', 'U', 'U', 'U']
+   dispatch @0x19e8bb628 blraaz x8=['L(D(L(A0+64),536)+0)'] mod=None args(x0..x3)=['L(A0+80)', 'U', 'U', 'U']
+   dispatch @0x19e8bb660 blraaz x8=['L(L(L(A0+0)+488)+640)'] mod=None args(x0..x3)=['L(L(A0+60)+3056)', 'U', 'U', 'U']
+   dispatch @0x19e8bb674 blraaz x8=['L(D(L(A0+64),1072)+16)'] mod=None args(x0..x3)=['L(A0+80)', 'U', 'U', 'U']
+   dispatch @0x19e8bb6a0 blraaz x8=['L(D(L(A0+64),1072)+0)'] mod=None args(x0..x3)=['L(A0+80)', 'U', 'U', 'U']
+   first mem: load x20 <- [x0+0] at 0x19e8bb408 (tag A0)
+
+Target 0x19e8e267c (func 0x19e8e267c, 212 insns; 1 slots e.g. 0x1e4154870)
+   dispatch @0x19e8e26bc blraaz x8=['L(L(L(A0+0)+24)+32)'] mod=None args(x0..x3)=['L(A0+16)', 'A1', 'A2', 'A3']
+   dispatch @0x19e8e2838 blraaz x8=['L(L(L(A0+0)+24)+24)'] mod=None args(x0..x3)=['L(A0+8)', 'L(A0+8)', 'U', 'A0']
+   dispatch @0x19e8e2878 blraaz x8=['L(L(L(A0+0)+24)+40)'] mod=None args(x0..x3)=['L(A0+16)', 'A0', 'D(A0,40)', 'D(A0,44)']
+   dispatch @0x19e8e2898 blraaz x8=['L(L(L(A0+0)+24)+32)'] mod=None args(x0..x3)=['L(A0+0)', 'U', 'U', 'U']
+   dispatch @0x19e8e28dc blraaz x8=['L(D(L(A0+0),536)+16)'] mod=None args(x0..x3)=['L(A0+8)', 'U', 'U', 'U']
+   dispatch @0x19e8e2908 blraaz x8=['L(D(L(A0+0),536)+0)'] mod=None args(x0..x3)=['L(A0+8)', 'U', 'U', 'U']
+   first mem: load x24 <- [x0+0] at 0x19e8e26a4 (tag A0)
+
+Target 0x19e7e80e0 (func 0x19e7e80e0, 459 insns; 1 slots e.g. 0x1e41545a8)
+   dispatch @0x19e7e81a0 blraaz x8=['L(L(A0+144)+536)'] mod=None args(x0..x3)=['U', 'U', 'U', 'U']
+   dispatch @0x19e7e8444 blraaz x8=['L(L(A0+160)+536)'] mod=None args(x0..x3)=['L(A0+136)', 'U', 'U', 'U']
+   dispatch @0x19e7e876c blraaz x8=['L(D(L(L(A0+152)+16),536)+16)'] mod=None args(x0..x3)=['A0', 'U', 'U', 'U']
+   dispatch @0x19e7e8798 blraaz x8=['L(D(L(L(A0+152)+16),536)+0)'] mod=None args(x0..x3)=['A0', 'U', 'U', 'U']
+   first mem: load x8 <- [x0+32] at 0x19e7e8108 (tag A0)
+
+Target 0x19e835bb4 (func 0x19e835bb4, 275 insns; 1 slots e.g. 0x1e4153ce8)
+   dispatch @0x19e835bf4 blraaz x8=['L(L(L(L(A0+40)+16)+0)+64)'] mod=None args(x0..x3)=['L(L(A0+40)+16)', 'U', 'A2', 'A3']
+   dispatch @0x19e835c08 blraaz x8=['L(L(L(L(A0+40)+16)+0)+8)'] mod=None args(x0..x3)=['L(L(A0+40)+16)', 'U', 'U', 'U']
+   dispatch @0x19e835cc8 blraaz x8=['L(L(L(L(A0+40)+0)+0)+64)'] mod=None args(x0..x3)=['L(L(A0+40)+0)', 'U', 'U', 'U']
+   dispatch @0x19e835ce8 blraaz x8=['L(L(L(L(A0+40)+0)+0)+8)'] mod=None args(x0..x3)=['L(L(A0+40)+0)', 'U', 'U', 'U']
+   first mem: load x20 <- [x0+40] at 0x19e835bd4 (tag A0)
+
+Target 0x19e839574 (func 0x19e839574, 393 insns; 1 slots e.g. 0x1e4153db8)
+   dispatch @0x19e8395d4 blraaz x8=['L(L(A0+28)+640)'] mod=None args(x0..x3)=['L(L(A0+16)+16)', 'A1', 'A2', 'A3']
+   dispatch @0x19e8399bc blraaz x8=['L(L(A0+16)+536)'] mod=None args(x0..x3)=['U', 'U', 'U', 'U']
+   dispatch @0x19e839a70 blraaz x8=['L(D(L(A0+40),536)+16)'] mod=None args(x0..x3)=['L(L(A0+16)+40)', 'U', 'U', 'U']
+   dispatch @0x19e839a94 blraaz x8=['L(D(L(A0+40),536)+0)'] mod=None args(x0..x3)=['L(L(A0+16)+40)', 'U', 'U', 'U']
+   first mem: load x8 <- [x0+28] at 0x19e8395a8 (tag A0)
+
+Target 0x19e8ab2e0 (func 0x19e8ab2e0, 206 insns; 5 slots e.g. 0x1edec3e48,0x1edec3e90,0x1edec3ed8)
+   dispatch @0x19e8ab344 blraaz x8=['L(L(L(A2+0)+24)+640)'] mod=None args(x0..x3)=['L(L(L(A2+0)+24)+24)', 'A1', 'A2', 'A3']
+   dispatch @0x19e8ab368 blraaz x8=['L(L(L(A2+0)+24)+656)'] mod=None args(x0..x3)=['L(L(L(A2+0)+24)+24)', 'U', 'U', 'U']
+   dispatch @0x19e8ab41c blraaz x8=['L(L(L(A2+0)+24)+640)'] mod=None args(x0..x3)=['L(L(L(A2+0)+24)+24)', 'A1', 'A2', 'U']
+   dispatch @0x19e8ab440 blraaz x8=['L(L(L(A2+0)+24)+656)'] mod=None args(x0..x3)=['L(L(L(A2+0)+24)+24)', 'U', 'U', 'U']
+   first mem: load x19 <- [x2+0] at 0x19e8ab2fc (tag A2)
+
+Target 0x19e8bf9b0 (func 0x19e8bf9b0, 86 insns; 2 slots e.g. 0x1e4154610,0x1e4154618)
+   dispatch @0x19e8bfa34 blraaz x8=['L(D(L(A0+24),648)+16)'] mod=None args(x0..x3)=['L(L(A0+24)+472)', 'U', 'U', 'U']
+   dispatch @0x19e8bfa58 blraaz x8=['L(D(L(A0+24),648)+0)'] mod=None args(x0..x3)=['L(L(A0+24)+472)', 'U', 'U', 'U']
+   dispatch @0x19e8bfaa4 blraaz x8=['L(D(L(A0+24),648)+16)'] mod=None args(x0..x3)=['A0', 'U', 'U', 'U']
+   dispatch @0x19e8bfac8 blraaz x8=['L(D(L(A0+24),648)+0)'] mod=None args(x0..x3)=['A0', 'U', 'U', 'U']
+   first mem: load x20 <- [x0+24] at 0x19e8bf9d0 (tag A0)
+
+Target 0x19e8ded70 (func 0x19e8ded70, 579 insns; 1 slots e.g. 0x1e4154808)
+   dispatch @0x19e8deed0 blraaz x8=['L(D(L(L(A2+0)+8),536)+16)'] mod=None args(x0..x3)=['U', 'U', 'U', 'U']
+   dispatch @0x19e8deefc blraaz x8=['L(D(L(L(A2+0)+8),536)+0)'] mod=None args(x0..x3)=['U', 'U', 'U', 'U']
+   dispatch @0x19e8df250 blraaz x8=['L(D(L(L(L(L(L(A2+0)+8)+0)+480)+24),536)+16)'] mod=None args(x0..x3)=['U', 'U', 'U', 'U']
+   dispatch @0x19e8df27c blraaz x8=['L(D(L(L(L(L(L(A2+0)+8)+0)+480)+24),536)+0)'] mod=None args(x0..x3)=['U', 'U', 'U', 'U']
+   first mem: load x20 <- [x2+0] at 0x19e8deda8 (tag A2)
+
+Target 0x19e7f28b0 (func 0x19e7f28b0, 166 insns; 2 slots e.g. 0x1e4153c50,0x1e4153e18)
+   dispatch @0x19e7f2980 blraaz x8=['L(L(A0+16)+656)'] mod=None args(x0..x3)=['L(L(A0+16)+16)', 'U', 'U', 'U']
+   dispatch @0x19e7f2adc blraaz x8=['L(L(L(A0+16)+656)+536)'] mod=None args(x0..x3)=['L(A0+48)', 'U', 'U', 'U']
+   dispatch @0x19e7f2b08 blraaz x8=['L(L(A0+16)+656)'] mod=None args(x0..x3)=['U', 'U', 'U', 'U']
+   first mem: load x22 <- [x0+16] at 0x19e7f28e4 (tag A0)
+
+Target 0x19e7f6570 (func 0x19e7f6570, 283 insns; 1 slots e.g. 0x1e4154160)
+   dispatch @0x19e7f6630 blraaz x8=['L(L(A0+8)+536)'] mod=None args(x0..x3)=['U', 'A1', 'A2', 'A3']
+   dispatch @0x19e7f66fc blraaz x10=['L(L(A0+64)+40)'] mod=None args(x0..x3)=['L(A0+64)', 'U', 'A0', 'U']
+   dispatch @0x19e7f6718 blraaz x8=['L(L(A0+0)+8)'] mod=None args(x0..x3)=['A0', 'U', 'U', 'U']
+   first mem: load x28 <- [x0+12] at 0x19e7f65b8 (tag A0)
+
+Target 0x19e839e80 (func 0x19e839e80, 171 insns; 1 slots e.g. 0x1e4153f48)
+   dispatch @0x19e839ec8 blraaz x8=['L(L(A0+28)+3184)'] mod=None args(x0..x3)=['L(A0+40)', 'A1', 'A2', 'A3']
+   dispatch @0x19e83a084 blraaz x8=['L(D(L(A0+56),536)+16)'] mod=None args(x0..x3)=['L(A0+48)', 'U', 'U', 'U']
+   dispatch @0x19e83a0b0 blraaz x8=['L(D(L(A0+56),536)+0)'] mod=None args(x0..x3)=['L(A0+48)', 'U', 'U', 'U']
+   first mem: load x20 <- [x0+40] at 0x19e839eb0 (tag A0)
+
+Target 0x19e8ab618 (func 0x19e8ab618, 104 insns; 16 slots e.g. 0x1edec3fb0,0x1edec40d0,0x1edec4118)
+   dispatch @0x19e8ab674 blraaz x8=['L(L(L(A2+0)+24)+640)'] mod=None args(x0..x3)=['L(L(L(A2+0)+24)+24)', 'A1', 'A2', 'A3']
+   dispatch @0x19e8ab698 blraaz x8=['L(L(L(A2+0)+24)+656)'] mod=None args(x0..x3)=['L(L(L(A2+0)+24)+24)', 'U', 'U', 'U']
+   dispatch @0x19e8ab73c blraaz x8=['L(L(A0+8)+8)'] mod=None args(x0..x3)=['U', 'U', 'U', 'U']
+   first mem: load x20 <- [x2+0] at 0x19e8ab630 (tag A2)
+
+Target 0x19e912d78 (func 0x19e912d78, 136 insns; 1 slots e.g. 0x1e4154ae8)
+   dispatch @0x19e912e98 blraaz x8=['L(A0+40)'] mod=None args(x0..x3)=['A0', 'U', 'U', 'U']
+   dispatch @0x19e912f18 blraaz x8=['L(D(A0,536)+16)'] mod=None args(x0..x3)=['U', 'U', 'U', 'U']
+   dispatch @0x19e912f44 blraaz x8=['L(D(A0,536)+0)'] mod=None args(x0..x3)=['U', 'U', 'U', 'U']
+   first mem: load x24 <- [x22+0] at 0x19e912dd0 (tag A1)
+
+Target 0x19e7ab330 (func 0x19e7ab330, 507 insns; 1 slots e.g. 0x1e4154588)
+   dispatch @0x19e7ab4fc blraaz x8=['L(D(A0,152)+536)'] mod=None args(x0..x3)=['U', 'U', 'U', 'U']
+   dispatch @0x19e7aba34 blraaz x8=['L(L(A0+40)+664)'] mod=None args(x0..x3)=['U', 'U', 'U', 'U']
+   first mem: load x8 <- [x20+64] at 0x19e7ab3a8 (tag A0)
+
+Target 0x19e832ab0 (func 0x19e832ab0, 88 insns; 2 slots e.g. 0x1e4153c90,0x1e4153e58)
+   dispatch @0x19e832ae4 blraaz x8=['L(L(A0+16)+640)'] mod=None args(x0..x3)=['L(L(A0+16)+16)', 'A1', 'A2', 'A3']
+   dispatch @0x19e832b2c blraaz x8=['L(L(A0+16)+656)'] mod=None args(x0..x3)=['L(L(A0+16)+16)', 'U', 'U', 'U']
+   first mem: load x8 <- [x0+16] at 0x19e832ad0 (tag A0)
+
+Target 0x19e83ac98 (func 0x19e83ac98, 201 insns; 1 slots e.g. 0x1e41540b8)
+   dispatch @0x19e83acd8 blraaz x8=['L(L(L(L(A0+8)+64)+492)+624)'] mod=None args(x0..x3)=['U', 'A1', 'A2', 'A3']
+   dispatch @0x19e83ae7c blraaz x8=['L(L(L(L(A0+8)+44)+488)+640)'] mod=None args(x0..x3)=['U', 'U', 'U', 'U']
+   first mem: load x19 <- [x0+8] at 0x19e83acb4 (tag A0)
+
+Target 0x19e8a8f84 (func 0x19e8a8f84, 312 insns; 3 slots e.g. 0x1edec38a8,0x1edec38f0,0x1edec3938)
+   dispatch @0x19e8a9044 blraaz x8=['L(L(L(A2+0)+24)+640)'] mod=None args(x0..x3)=['L(L(L(A2+0)+24)+24)', 'U', 'U', 'U']
+   dispatch @0x19e8a9068 blraaz x8=['L(L(L(A2+0)+24)+656)'] mod=None args(x0..x3)=['L(L(L(A2+0)+24)+24)', 'U', 'U', 'U']
+   first mem: load x9 <- [x0+8] at 0x19e8a8fac (tag A0)
+
+Target 0x19e8a95ec (func 0x19e8a95ec, 343 insns; 3 slots e.g. 0x1edec38c0,0x1edec3908,0x1edec3950)
+   dispatch @0x19e8a9698 blraaz x8=['L(L(L(A2+0)+24)+640)'] mod=None args(x0..x3)=['L(L(L(A2+0)+24)+24)', 'U', 'U', 'U']
+   dispatch @0x19e8a96bc blraaz x8=['L(L(L(A2+0)+24)+656)'] mod=None args(x0..x3)=['L(L(L(A2+0)+24)+24)', 'U', 'U', 'U']
+   first mem: load x9 <- [x0+8] at 0x19e8a9614 (tag A0)
+
+Target 0x19e8aa98c (func 0x19e8aa98c, 299 insns; 4 slots e.g. 0x1edec3ae8,0x1edec3b30,0x1edec3b78)
+   dispatch @0x19e8aaa20 blraaz x8=['L(L(L(A2+8)+24)+640)'] mod=None args(x0..x3)=['L(L(L(A2+8)+24)+24)', 'A1', 'A2', 'A3']
+   dispatch @0x19e8aaa44 blraaz x8=['L(L(L(A2+8)+24)+656)'] mod=None args(x0..x3)=['L(L(L(A2+8)+24)+24)', 'U', 'U', 'U']
+   first mem: load x8 <- [x19+8] at 0x19e8aa9c0 (tag A0)
+
+Target 0x19e8ab038 (func 0x19e8ab038, 168 insns; 4 slots e.g. 0x1edec3d28,0x1edec3d70,0x1edec3db8)
+   dispatch @0x19e8ab094 blraaz x8=['L(L(L(A2+0)+24)+640)'] mod=None args(x0..x3)=['L(L(L(A2+0)+24)+24)', 'A1', 'A2', 'A3']
+   dispatch @0x19e8ab0b8 blraaz x8=['L(L(L(A2+0)+24)+656)'] mod=None args(x0..x3)=['L(L(L(A2+0)+24)+24)', 'U', 'U', 'U']
+   first mem: load x20 <- [x2+0] at 0x19e8ab050 (tag A2)
+
+Target 0x19e8ab7b8 (func 0x19e8ab7b8, 164 insns; 4 slots e.g. 0x1edec3ff8,0x1edec4040,0x1edec4088)
+   dispatch @0x19e8ab814 blraaz x8=['L(L(L(A2+0)+24)+640)'] mod=None args(x0..x3)=['L(L(L(A2+0)+24)+24)', 'A1', 'A2', 'A3']
+   dispatch @0x19e8ab838 blraaz x8=['L(L(L(A2+0)+24)+656)'] mod=None args(x0..x3)=['L(L(L(A2+0)+24)+24)', 'U', 'U', 'U']
+   first mem: load x20 <- [x2+0] at 0x19e8ab7d0 (tag A2)
+
+Target 0x19e8abad8 (func 0x19e8abad8, 106 insns; 1 slots e.g. 0x1edec4598)
+   dispatch @0x19e8abb30 blraaz x8=['L(L(L(A2+0)+24)+640)'] mod=None args(x0..x3)=['L(L(L(A2+0)+24)+24)', 'A1', 'A2', 'A3']
+   dispatch @0x19e8abb54 blraaz x8=['L(L(L(A2+0)+24)+656)'] mod=None args(x0..x3)=['L(L(L(A2+0)+24)+24)', 'U', 'U', 'U']
+   first mem: load x19 <- [x2+0] at 0x19e8abaec (tag A2)
+
+Target 0x19e8b67fc (func 0x19e8b67fc, 649 insns; 4 slots e.g. 0x1edec52d0,0x1edec5318,0x1edec5360)
+   dispatch @0x19e8b7108 blraaz x8=['L(D(A2,536)+16)'] mod=None args(x0..x3)=['U', 'U', 'U', 'U']
+   dispatch @0x19e8b712c blraaz x8=['L(D(A2,536)+0)'] mod=None args(x0..x3)=['U', 'U', 'U', 'U']
+   first mem: load x1 <- [x2+0] at 0x19e8b6844 (tag A2)
+
+Target 0x19e8baf34 (func 0x19e8baf34, 117 insns; 1 slots e.g. 0x1e4154510)
+   dispatch @0x19e8bafe0 blraaz x8=['L(L(L(A0+56)+488)+640)'] mod=None args(x0..x3)=['U', 'A1', 'A2', 'A3']
+   dispatch @0x19e8bb0f0 blraaz x8=['L(L(L(A0+80)+72)+536)'] mod=None args(x0..x3)=['L(A0+80)', 'U', 'U', 'U']
+   first mem: load x8 <- [x0+28] at 0x19e8baf48 (tag A0)
+
+Target 0x19e8bb82c (func 0x19e8bb82c, 103 insns; 1 slots e.g. 0x1e4154548)
+   dispatch @0x19e8bb894 blraaz x8=['L(L(L(A0+56)+488)+640)'] mod=None args(x0..x3)=['U', 'A1', 'A2', 'A3']
+   dispatch @0x19e8bb9a4 blraaz x8=['L(L(L(A0+0)+72)+536)'] mod=None args(x0..x3)=['L(L(L(A0+0)+72)+32)', 'U', 'U', 'U']
+   first mem: load x8 <- [x0+28] at 0x19e8bb82c (tag A0)
+
+Target 0x19e8bfb7c (func 0x19e8bfb7c, 345 insns; 1 slots e.g. 0x1e4154628)
+   dispatch @0x19e8bfbc4 blraaz x8=['L(L(A0+0)+640)'] mod=None args(x0..x3)=['U', 'A1', 'A2', 'A3']
+   dispatch @0x19e8bfc2c blraaz x8=['L(L(A0+16)+536)'] mod=None args(x0..x3)=['L(L(L(L(A0+0)+24)+480)+24)', 'U', 'U', 'U']
+   first mem: load x8 <- [x0+0] at 0x19e8bfba0 (tag A0)
+
+Target 0x19e8c7fa0 (func 0x19e8c7fa0, 122 insns; 1 slots e.g. 0x1e4154780)
+   dispatch @0x19e8c80e0 blraaz x8=['L(L(L(A0+16)+0)+640)'] mod=None args(x0..x3)=['L(L(L(A0+16)+0)+24)', 'U', 'U', 'U']
+   dispatch @0x19e8c813c blraaz x8=['L(L(L(A0+16)+0)+656)'] mod=None args(x0..x3)=['L(L(L(A0+16)+0)+24)', 'U', 'U', 'U']
+   first mem: load x8 <- [x0+0] at 0x19e8c7fbc (tag A0)
+
+Target 0x19e8df67c (func 0x19e8df67c, 211 insns; 1 slots e.g. 0x1e4154818)
+   dispatch @0x19e8df7d0 blraaz x8=['L(D(L(L(L(A2+0)+8)+0),536)+16)'] mod=None args(x0..x3)=['U', 'U', 'U', 'U']
+   dispatch @0x19e8df7fc blraaz x8=['L(D(L(L(L(A2+0)+8)+0),536)+0)'] mod=None args(x0..x3)=['U', 'U', 'U', 'U']
+   first mem: load x20 <- [x2+0] at 0x19e8df69c (tag A2)
+
+Target 0x19e8df9c8 (func 0x19e8df9c8, 1093 insns; 1 slots e.g. 0x1e4154828)
+   dispatch @0x19e8dfaf8 blraaz x8=['L(D(A1,536)+16)'] mod=None args(x0..x3)=['U', 'U', 'U', 'U']
+   dispatch @0x19e8dfb24 blraaz x8=['L(D(A1,536)+0)'] mod=None args(x0..x3)=['U', 'U', 'U', 'U']
+   first mem: load x20 <- [x2+0] at 0x19e8df9f0 (tag A2)
+
+Target 0x19e8e44f0 (func 0x19e8e44f0, 209 insns; 1 slots e.g. 0x1e4154940)
+   dispatch @0x19e8e472c blraaz x8=['L(L(L(A0+64)+16)+16)'] mod=None args(x0..x3)=['L(A0+64)', 'L(L(A0+64)+16)', 'U', 'U']
+   dispatch @0x19e8e4794 blraaz x8=['L(L(A0+64)+16)'] mod=None args(x0..x3)=['L(A0+48)', 'L(A0+64)', 'U', 'U']
+   first mem: load x8 <- [x0+32] at 0x19e8e4510 (tag A0)
+
+Target 0x19e906afc (func 0x19e906afc, 385 insns; 1 slots e.g. 0x1e4154a28)
+   dispatch @0x19e906c34 blraaz x8=['L(D(A2,536)+16)'] mod=None args(x0..x3)=['U', 'U', 'U', 'U']
+   dispatch @0x19e906c60 blraaz x8=['L(D(A2,536)+0)'] mod=None args(x0..x3)=['U', 'U', 'U', 'U']
+   first mem: load x22 <- [x0+0] at 0x19e906b30 (tag A0)
+
+Target 0x19e907100 (func 0x19e907100, 46 insns; 1 slots e.g. 0x1e4154a30)
+   dispatch @0x19e907150 blraaz x19=['A2'] mod=None args(x0..x3)=['A1', 'U', 'U', 'U']
+   dispatch @0x19e907168 blraaz x8=['L(L(L(A0+152)+24)+16)'] mod=None args(x0..x3)=['L(L(L(A0+152)+24)+8)', 'U', 'U', 'U']
+   first mem: load x21 <- [x0+152] at 0x19e907120 (tag A0)
+
+Target 0x19e912584 (func 0x19e912584, 268 insns; 1 slots e.g. 0x1e4154ab8)
+   dispatch @0x19e9128f8 blraaz x8=['L(D(A4,536)+16)'] mod=None args(x0..x3)=['U', 'U', 'U', 'U']
+   dispatch @0x19e912924 blraaz x8=['L(D(A4,536)+0)'] mod=None args(x0..x3)=['U', 'U', 'U', 'U']
+   first mem: load x8 <- [x20+16] at 0x19e9128f0 (tag D(A4,536))
+
+Target 0x19e919f04 (func 0x19e919f04, 485 insns; 1 slots e.g. 0x1ef3aaf50)
+   dispatch @0x19e91a448 blraaz x8=['L(L(L(A4+0)+24)+640)'] mod=None args(x0..x3)=['L(L(L(A4+0)+24)+24)', 'U', 'U', 'U']
+   dispatch @0x19e91a46c blraaz x8=['L(L(L(A4+0)+24)+656)'] mod=None args(x0..x3)=['L(L(L(A4+0)+24)+24)', 'U', 'U', 'U']
+   first mem: load x19 <- [x0+0] at 0x19e919f40 (tag A0)
+
+Target 0x19e91b4a0 (func 0x19e91b4a0, 88 insns; 1 slots e.g. 0x1ef3aafa8)
+   dispatch @0x19e91b588 blraaz x8=['L(D(L(A0+112),536)+16)'] mod=None args(x0..x3)=['U', 'U', 'U', 'U']
+   dispatch @0x19e91b5b4 blraaz x8=['L(D(L(A0+112),536)+0)'] mod=None args(x0..x3)=['U', 'U', 'U', 'U']
+   first mem: load x8 <- [x0+48] at 0x19e91b4c0 (tag A0)
+
+Target 0x19e7949d4 (func 0x19e7949d4, 84 insns; 9 slots e.g. 0x1edec1c00,0x1edec1ca8,0x1edec1d50)
+   dispatch @0x19e794a30 blraaz x8=['L(L(A1+0)+2800)'] mod=None args(x0..x3)=['U', 'U', 'A2', 'A3']
+   first mem: load x8 <- [x1+0] at 0x19e794a10 (tag A1)
+
+Target 0x19e794bdc (func 0x19e794bdc, 857 insns; 9 slots e.g. 0x1edec1be8,0x1edec1c90,0x1edec1d38)
+   dispatch @0x19e794df8 blraaz x8=['L(L(A0+488)+640)'] mod=None args(x0..x3)=['L(L(A0+488)+3056)', 'U', 'U', 'U']
+   first mem: store [x19+0] at 0x19e794cf4 (tag A2)
+
+Target 0x19e7a7d9c (func 0x19e7a7d9c, 240 insns; 2 slots e.g. 0x1e4153c80,0x1e4153e48)
+   dispatch @0x19e7a7dec blraaz x8=['L(L(A0+28)+640)'] mod=None args(x0..x3)=['L(L(A0+16)+16)', 'A1', 'A2', 'A3']
+   first mem: load x8 <- [x0+28] at 0x1

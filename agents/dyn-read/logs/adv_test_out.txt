@@ -1,0 +1,5 @@
+slide=0x006AC000 b=f80880e401000000  0:ok 1:ok 2:ok 3:ok 4:ok
+slide=0x1BEAC000 b=f808000002000000  0:ok 1:ok 2:GARB(2 exp 0) 3:ok 4:ok
+slide=0x1BEB0000 b=f848000002000000  0:ok 1:ok 2:GARB(2 exp 0) 3:ok 4:ok
+slide=0x00008000 b=f8c815e401000000  0:ok 1:ok 2:ok 3:ok 4:ok
+slide=0x00018000 b=f8c816e401000000  0:ok 1:ok 2:ok 3:ok 4:ok

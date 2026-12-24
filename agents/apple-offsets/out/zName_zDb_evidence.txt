@@ -1,0 +1,28 @@
+; ---- pIdx->pConfig (x8=[x19]); db=[x8]; zDb=[x8+0x10] (0x19e8f3f40..0x19e8f3f58)
+0x19e8f3f40: ldp      x8, x2, [x19]                           
+0x19e8f3f44: ldr      x0, [x8]                                
+0x19e8f3f48: ldr      x1, [x8, #0x10]                         
+0x19e8f3f4c: adrp     x3, #0x19e942000                        
+0x19e8f3f50: add      x3, x3, #0x764                           -> 0x19e942764
+0x19e8f3f54: mov      x4, x22                                 
+; ---- zName +0x18 -> format %s (0x19e8f3f7c..0x19e8f3f90)
+0x19e8f3f7c: ldr      x0, [x19]                               
+0x19e8f3f80: ldr      x8, [x0, #0x18]                         
+0x19e8f3f84: stp      x22, x8, [sp]                           
+0x19e8f3f88: adrp     x1, #0x19e943000                        
+0x19e8f3f8c: add      x1, x1, #0xa35                           -> 0x19e943a35
+; ---- zDb: dup argv[1] -> [x21+0x10] (0x19e8e7be0..0x19e8e7c18)
+0x19e8e7be0: sxtw     x22, w22                                
+0x19e8e7be4: mov      x1, #0x4924                             
+0x19e8e7be8: movk     x1, #0x7777, lsl #16                    
+0x19e8e7bec: movk     x1, #0x40, lsl #32                      
+0x19e8e7bf0: movk     x1, #0x100, lsl #48                     
+0x19e8e7bf4: add      x0, x22, #1                             
+0x19e8e7bf8: bl       #0x19e807130                            
+0x19e8e7bfc: cbz      x0, #0x19e8e7af0                        
+0x19e8e7c00: mov      x23, x0                                 
+0x19e8e7c04: mov      x1, x27                                 
+0x19e8e7c08: mov      x2, x22                                 
+0x19e8e7c0c: bl       #0x1a00cf690                            
+0x19e8e7c10: strb     wzr, [x23, x22]                         
+0x19e8e7c14: str      x23, [x21, #0x10]                       

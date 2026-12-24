@@ -1,0 +1,149 @@
+== 1. blraa sites (context) ==
+
+--- 0x19e7965f0: blraa x8, x17
+   0x19e7965d0: stp x29, x30, [sp, #-0x10]!
+   0x19e7965d4: mov x29, sp
+   0x19e7965d8: mov x1, x0
+   0x19e7965dc: adrp x8, #0x1eba98000
+   0x19e7965e0: ldr x0, [x8, #0x308]
+   0x19e7965e4: cbz x0, #0x19e7965f8
+   0x19e7965e8: ldr x8, [x0, #0x10]
+   0x19e7965ec: mov x17, #0x91a2
+   0x19e7965f0: blraa x8, x17
+   0x19e7965f4: b #0x19e796600
+
+--- 0x19e7ab038: blraa x16, x17
+   0x19e7ab018: stp x22, x21, [sp, #-0x30]!
+   0x19e7ab01c: stp x20, x19, [sp, #0x10]
+   0x19e7ab020: stp x29, x30, [sp, #0x20]
+   0x19e7ab024: add x29, sp, #0x20
+   0x19e7ab028: mov w9, #0x1430
+   0x19e7ab02c: adrp x17, #0x1e1f50000
+   0x19e7ab030: add x17, x17, #0x8c8
+   0x19e7ab034: ldr x16, [x17]
+   0x19e7ab038: blraa x16, x17
+   0x19e7ab03c: sub sp, sp, #1, lsl #12
+
+--- 0x19e7bdf68: blraa x10, x9
+   0x19e7bdf48: tbz w8, #0xc, #0x19e7bdf80
+   0x19e7bdf4c: ldrb w9, [x19, #0x38]
+   0x19e7bdf50: ldr x8, [x19, #0x30]
+   0x19e7bdf54: cbz w9, #0x19e7bdf78
+   0x19e7bdf58: ldr x1, [x19, #8]
+   0x19e7bdf5c: mov x9, x8
+   0x19e7bdf60: ldr x10, [x9, #0x10]!
+   0x19e7bdf64: mov x0, x8
+   0x19e7bdf68: blraa x10, x9
+   0x19e7bdf6c: ldr x0, [x19, #0x30]
+
+--- 0x19e7cb25c: blraa x8, x17
+   0x19e7cb23c: bl #0x1a00ddbc0
+   0x19e7cb240: cbnz x0, #0x19e7cb284
+   0x19e7cb244: mov x21, x0
+   0x19e7cb248: ldr x0, [x22, #0x308]
+   0x19e7cb24c: cbz x0, #0x19e7cb264
+   0x19e7cb250: ldr x8, [x0, #0x10]
+   0x19e7cb254: mov x1, x20
+   0x19e7cb258: mov x17, #0x91a2
+   0x19e7cb25c: blraa x8, x17
+   0x19e7cb260: b #0x19e7cb26c
+
+--- 0x19e80370c: blraa x16, x17
+   0x19e8036ec: ldrb w8, [x0]
+   0x19e8036f0: cbz w8, #0x19e8037e4
+   0x19e8036f4: mov x19, x0
+   0x19e8036f8: mov x21, sp
+   0x19e8036fc: mov w9, #0x409
+   0x19e803700: adrp x17, #0x1e1f50000
+   0x19e803704: add x17, x17, #0x8c8
+   0x19e803708: ldr x16, [x17]
+   0x19e80370c: blraa x16, x17
+   0x19e803710: sub x20, sp, #0x410
+
+--- 0x19e81464c: blraa x9, x8
+   0x19e81462c: b.lo #0x19e814658
+   0x19e814630: pacibsp 
+   0x19e814634: stp x29, x30, [sp, #-0x10]!
+   0x19e814638: mov x29, sp
+   0x19e81463c: mov x8, x4
+   0x19e814640: ldr x9, [x8, #0x10]!
+   0x19e814644: mov x0, x4
+   0x19e814648: mov x1, x2
+   0x19e81464c: blraa x9, x8
+   0x19e814650: ldp x29, x30, [sp], #0x10
+
+--- 0x19e81474c: blraa x9, x8
+   0x19e81472c: add x8, x21, #1
+   0x19e814730: cmp x8, #2
+   0x19e814734: b.lo #0x19e814754
+   0x19e814738: mov x8, x21
+   0x19e81473c: ldr x9, [x8, #0x10]!
+   0x19e814740: mov x19, x0
+   0x19e814744: mov x0, x21
+   0x19e814748: mov x1, x20
+   0x19e81474c: blraa x9, x8
+   0x19e814750: mov x0, x19
+
+--- 0x19e8147c0: blraa x9, x8
+   0x19e8147a0: strb w8, [x24, #0x38]
+   0x19e8147a4: cbz w0, #0x19e814810
+   0x19e8147a8: mov x20, x0
+   0x19e8147ac: b #0x19e8147d0
+   0x19e8147b0: mov x8, x21
+   0x19e8147b4: ldr x9, [x8, #0x10]!
+   0x19e8147b8: mov x0, x21
+   0x19e8147bc: mov x1, #0
+   0x19e8147c0: blraa x9, x8
+   0x19e8147c4: mov w0, #0
+
+--- 0x19e8167b4: blraa x8, x23
+   0x19e816794: ldr x22, [sp, #0x10]
+   0x19e816798: cbnz x22, #0x19e8167c4
+   0x19e81679c: mov w21, #0
+   0x19e8167a0: ldr x1, [sp, #0x18]
+   0x19e8167a4: b #0x19e816764
+   0x19e8167a8: ldr x8, [x20, #0x10]
+   0x19e8167ac: mov x0, x20
+   0x19e8167b0: mov x1, x22
+   0x19e8167b4: blraa x8, x23
+   0x19e8167b8: cbnz w0, #0x19e816830
+
+--- 0x19e845a30: blraa x10, x9
+   0x19e845a10: tbz w8, #0xc, #0x19e845a4c
+   0x19e845a14: ldrb w9, [x19, #0x38]
+   0x19e845a18: ldr x8, [x19, #0x30]
+   0x19e845a1c: cbz w9, #0x19e845a44
+   0x19e845a20: ldr x1, [x19, #8]
+   0x19e845a24: mov x9, x8
+   0x19e845a28: ldr x10, [x9, #0x10]!
+   0x19e845a2c: mov x0, x8
+   0x19e845a30: blraa x10, x9
+   0x19e845a34: ldr x0, [x19, #0x30]
+
+--- 0x19e8bacb4: blraa x8, x17
+   0x19e8bac94: bl #0x1a00ddbc0
+   0x19e8bac98: cbnz x0, #0x19e8bacdc
+   0x19e8bac9c: mov x21, x0
+   0x19e8baca0: ldr x0, [x22, #0x308]
+   0x19e8baca4: cbz x0, #0x19e8bacbc
+   0x19e8baca8: ldr x8, [x0, #0x10]
+   0x19e8bacac: mov x1, x20
+   0x19e8bacb0: mov x17, #0x91a2
+   0x19e8bacb4: blraa x8, x17
+   0x19e8bacb8: b #0x19e8bacc4
+
+== 2. key=2 (DA?) auth slots: find references ==
+slot 0x1e41539e8 refs: []
+slot 0x1e4153a08 refs: []
+slot 0x1e4153a28 refs: []
+slot 0x1e4153bf8 refs: []
+slot 0x1e4153c18 refs: []
+slot 0x1e4153c38 refs: []
+slot 0x1e4153fe8 refs: []
+slot 0x1e4154008 refs: []
+slot 0x1e41541f0 refs: []
+slot 0x1e4154210 refs: []
+slot 0x1e4154230 refs: []
+slot 0x1e4154250 refs: []
+slot 0x1e4154bd8 refs: []
+slot 0x1e4154bf8 refs: []

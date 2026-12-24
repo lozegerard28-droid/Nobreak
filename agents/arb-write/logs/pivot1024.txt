@@ -1,0 +1,27 @@
+framing ok=True
+VACUUM main INTO '/tmp/arb-write/opiv1024.db': rc=11 extended=11 err=database disk image is malformed
+XZ_PIVOT_CANARY=0x7e0d40000000 low=40000000
+NBSETCOOKIE iDb=2 idx=2 val=00000004 pPage1=0x7e0dfa1044b8 aData=0x7e0dfa104030 aOp=0x7e0dfa133000 aMem=0x7e0dfa177a80 rel_aData=1240 P2_aData=301 P2_aDataHi=302
+NBSETCOOKIE iDb=2 idx=5 val=00000001 pPage1=0x7e0dfa1044b8 aData=0x7e0dfa104030 aOp=0x7e0dfa133000 aMem=0x7e0dfa177a80 rel_aData=1240 P2_aData=301 P2_aDataHi=302
+NBSETCOOKIE iDb=2 idx=1 val=00000001 pPage1=0x7e0dfa1044b8 aData=0x7e0dfa104030 aOp=0x7e0dfa133000 aMem=0x7e0dfa177a80 rel_aData=1240 P2_aData=301 P2_aDataHi=302
+NBSETCOOKIE iDb=2 idx=1 val=00000002 pPage1=0x7e0dfa1044b8 aData=0x7e0dfa104030 aOp=0x7e0dfa133000 aMem=0x7e0dfa0ef000 rel_aData=1240 P2_aData=301 P2_aDataHi=302
+NBSETCOOKIE iDb=2 idx=1 val=00000003 pPage1=0x7e0dfa1044b8 aData=0x7e0dfa104030 aOp=0x7e0dfa133000 aMem=0x7e0dfa177a80 rel_aData=1240 P2_aData=301 P2_aDataHi=302
+NBSETCOOKIE iDb=2 idx=1 val=00000004 pPage1=0x7e0dfa1044b8 aData=0x7e0dfa104030 aOp=0x7e0dfa133000 aMem=0x7e0dfa177a80 rel_aData=1240 P2_aData=301 P2_aDataHi=302
+NBSETCOOKIE iDb=2 idx=1 val=00000005 pPage1=0x7e0dfa1044b8 aData=0x7e0dfa104030 aOp=0x7e0dfa133000 aMem=0x7e0dfa0ef000 rel_aData=1240 P2_aData=301 P2_aDataHi=302
+NBSETCOOKIE iDb=2 idx=1 val=00000006 pPage1=0x7e0dfa1044b8 aData=0x7e0dfa104030 aOp=0x7e0dfa133000 aMem=0x7e0dfa177a80 rel_aData=1240 P2_aData=301 P2_aDataHi=302
+NBSETCOOKIE iDb=2 idx=1 val=00000007 pPage1=0x7e0dfa1044b8 aData=0x7e0dfa104030 aOp=0x7e0dfa133000 aMem=0x7e0dfa177a80 rel_aData=1240 P2_aData=301 P2_aDataHi=302
+NBSETCOOKIE iDb=2 idx=1 val=00000008 pPage1=0x7e0dfa1044b8 aData=0x7e0dfa104030 aOp=0x7e0dfa133000 aMem=0x7e0dfa0ef000 rel_aData=1240 P2_aData=301 P2_aDataHi=302
+NBSETCOOKIE iDb=2 idx=1 val=00000009 pPage1=0x7e0dfa1044b8 aData=0x7e0dfa104030 aOp=0x7e0dfa133000 aMem=0x7e0dfa177a80 rel_aData=1240 P2_aData=301 P2_aDataHi=302
+NBSETCOOKIE iDb=2 idx=1 val=0000000a pPage1=0x7e0dfa1044b8 aData=0x7e0dfa104030 aOp=0x7e0dfa133000 aMem=0x7e0dfa0ef000 rel_aData=1240 P2_aData=301 P2_aDataHi=302
+NBFTSTAB_INIT=0x7e0dfa1674b0 sizeof=72
+NBFTSTAB_INIT=0x7e0dfa167460 sizeof=72
+NBSETCOOKIE iDb=2 idx=301 val=dcffff3f pPage1=0x7e0dfa1044b8 aData=0x7e0dfa104030 aOp=0x7e0dfa0e0000 aMem=0x7e0dfa0b7380 rel_aData=1240 P2_aData=301 P2_aDataHi=302
+NBSETCOOKIE iDb=2 idx=0 val=bebafeca pPage1=0x7e0dfa1044b8 aData=0x7e0d3fffffdc aOp=0x7e0dfa0e0000 aMem=0x7e0dfa0b7380 rel_aData=3121628460 P2_aData=780407106 P2_aDataHi=780407107
+NBSETCOOKIE iDb=2 idx=301 val=dcffff3f pPage1=0x7e0dfa1044b8 aData=0x7e0d3fffffdc aOp=0x7e0dfa0e0000 aMem=0x7e0dfa0b7380 rel_aData=3121628460 P2_aData=780407106 P2_aDataHi=780407107
+NBSETCOOKIE iDb=2 idx=0 val=bebafeca pPage1=0x7e0dfa1044b8 aData=0x7e0d3fffffdc aOp=0x7e0dfa0e0000 aMem=0x7e0dfa0b7380 rel_aData=3121628460 P2_aData=780407106 P2_aDataHi=780407107
+NBFTSTAB_FREE=0x7e0dfa1674b0 iSavepoint=0 pSortCsr=(nil) pConfig=0x7e0dfa113400 pStorage=0x7e0dfa15f140 pGlobal=0x7e0dfa10b000
+NBFTSTAB_FREE=0x7e0dfa167460 iSavepoint=0 pSortCsr=(nil) pConfig=0x7e0dfa113500 pStorage=0x7e0dfa15f1e0 pGlobal=0x7e0dfa10b000
+XZ_PIVOT_VALUE=cafebabe qword=00000000cafebabe
+NBFTSTAB_DUMP(end) i=0 ptr=0x7e0dfa1674b0 iSavepoint=0 pSortCsr=(nil) pConfig=(nil) pStorage=(nil) pGlobal=(nil)
+NBFTSTAB_DUMP(end) i=1 ptr=0x7e0dfa167460 iSavepoint=0 pSortCsr=(nil) pConfig=(nil) pStorage=(nil) pGlobal=(nil)
+exit=3

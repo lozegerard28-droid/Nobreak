@@ -1,0 +1,380 @@
+==========================================================================================
+REGION DATA
+
+## 0x1eba97e00
+  0x1eba97e20 (+0x20) q=0000040040000000  x40 ldr w8;ldrsw x8;ldr w9;ldr w0 <- 0x19e796364, 0x19e7a7d9c, 0x19e7bf098, 0x19e7d0310, 0x19e7dd5d8
+  0x1eba97e24 (+0x24) q=0000000000000400  x7 ldr w8;str w8                <- 0x19e8259b0, 0x19e82764c, 0x19e8281f8, 0x19e82b6d0, 0x19e82c47c
+
+## 0x1eba97e40
+  0x1eba97e40 (+0x00) q=0000000000000000  x12 add                          <- 0x19e80aea8[_sqlite3_str_finish], 0x19e80b090[_sqlite3_str_free], 0x19e80b1b0[_sqlite3_str_new], 0x19e812638[_sqlite3_normalized_sql], 0x19e820aa8[__sqlite3_db_truncate]
+
+## 0x1eba97e80
+  0x1eba97e98 (+0x18) q=08fd4dbfade2dead  x7 ldr x8;add                   <- 0x19e794bdc, 0x19e8332ec, 0x19e83334c, 0x19e833368, 0x19e833394
+
+## 0x1eba97ec0
+  0x1eba97ec8 (+0x08) q=001000001e93c1a8  x10 add                          <- 0x19e79099c, 0x19e79cd60, 0x19e7a3164, 0x19e7a3cb0, 0x19e7bf098
+
+## 0x1eba97f00
+  0x1eba97f10 (+0x10) q=0000000000000000  x1 add                          <- 0x19e912250
+
+## 0x1eba97f80
+  0x1eba97f98 (+0x18) q=0000000000000000  x2 str x19;str x8               <- 0x19e831f10, 0x19e836e8c
+
+## 0x1eba97fc0
+  0x1eba97fc8 (+0x08) q=0000000000000000  x1 str x8                       <- 0x19e836e8c
+
+## 0x1eba98000
+  0x1eba98000 (+0x00) q=0000000000000000  x18 ldp x9;ldr x22;stp w9;str w11 <- 0x19e792b0c, 0x19e794bdc, 0x19e818c88, 0x19e81e538[_sqlite3_test_control], 0x19e83de98
+  0x1eba98004 (+0x04) q=0000000000000000  x3 stur x0;ldr w2               <- 0x19e818c88, 0x19e870ff8
+  0x1eba98008 (+0x08) q=0000000000000000  x22 str w8;str w23;str w20;stp w8 <- 0x19e79cd60, 0x19e7ba9b0, 0x19e7e1630, 0x19e7e4e0c, 0x19e7f0950
+  0x1eba9800c (+0x0c) q=0000000000000000  x3 str w8;str wzr               <- 0x19e79cd60, 0x19e86e400, 0x19e870ff8
+  0x1eba98010 (+0x10) q=0000000000000000  x36 ldr x8;ldr x26;ldr x20;stp x2 <- 0x19e792718, 0x19e792b0c, 0x19e796ad0, 0x19e797b5c, 0x19e7a27ac
+  0x1eba9801c (+0x1c) q=0000000000000000  x4 stur xzr;ldur x9;stur x19;stur x8 <- 0x19e818c88, 0x19e83de98, 0x19e83e044
+  0x1eba98020 (+0x20) q=0000000000000000  x2 ldr x8;ldp q0                <- 0x19e8070a4, 0x19e81e538[_sqlite3_test_control]
+  0x1eba98024 (+0x24) q=0000000000000000  x5 ldr w9;str w9;ldr w8;str w10 <- 0x19e83de98, 0x19e83e044, 0x19e8bacf0
+  0x1eba98028 (+0x28) q=0000000000000000  x4 str wzr;str w9;str w8        <- 0x19e818c88, 0x19e83de98, 0x19e83e044
+  0x1eba9802c (+0x2c) q=0000000000000000  x1 str w8                       <- 0x19e818c88
+  0x1eba98030 (+0x30) q=0000000000000000  x2 stp q0                       <- 0x19e8bacf0, 0x19e8bade8
+
+## 0x1eba98040
+  0x1eba98040 (+0x00) q=0000000000000000  x2 ldp q1;str w8                <- 0x19e81e538[_sqlite3_test_control], 0x19e8bacf0
+  0x1eba98048 (+0x08) q=0000000000000000  x1 str w8                       <- 0x19e8bacf0
+  0x1eba98050 (+0x10) q=0000000000000000  x2 stp q0                       <- 0x19e8bacf0, 0x19e8bade8
+  0x1eba98054 (+0x14) q=0000000000000000  x1 ldr w8                       <- 0x19e8bae0c
+  0x1eba98060 (+0x20) q=0000000000000000  x1 ldp q0                       <- 0x19e81e538[_sqlite3_test_control]
+  0x1eba98070 (+0x30) q=0000000000000000  x2 stp q0                       <- 0x19e8bacf0, 0x19e8bade8
+
+## 0x1eba98080
+  0x1eba98080 (+0x00) q=0000000000000000  x1 ldr w10                      <- 0x19e81e538[_sqlite3_test_control]
+  0x1eba98088 (+0x08) q=0000000000000000  x4 ldr x10;ldr x11              <- 0x19e7bc94c, 0x19e861a74, 0x19e861b68, 0x19e89cbdc
+  0x1eba98090 (+0x10) q=0000000000000000  x2 ldrsw x9                     <- 0x19e7bc94c, 0x19e89cbdc
+
+## 0x1eba980c0
+  0x1eba980d8 (+0x18) q=0000000000000000  x3 ldr x8;add                   <- 0x19e800b18[__sqlite3_apple_archive], 0x19e8025d8[__sqlite3_apple_unarchive], 0x19e803c90
+  0x1eba980e0 (+0x20) q=0000000000000000  x5 ldr x8;str x0                <- 0x19e800b18[__sqlite3_apple_archive], 0x19e8032e4, 0x19e803980
+  0x1eba980e8 (+0x28) q=0000000000000000  x3 ldr x8;str x0                <- 0x19e800b18[__sqlite3_apple_archive], 0x19e8032e4
+  0x1eba980f0 (+0x30) q=0000000000000000  x7 ldr x8;str x0                <- 0x19e800b18[__sqlite3_apple_archive], 0x19e8025d8[__sqlite3_apple_unarchive], 0x19e8032e4, 0x19e803980
+  0x1eba980f8 (+0x38) q=0000000000000000  x2 ldr x8;add                   <- 0x19e806f40[_sqlite3_hard_heap_limit64]
+
+## 0x1eba98100
+  0x1eba98100 (+0x00) q=0000000000000000  x2 str w8;ldr w9                <- 0x19e81e538[_sqlite3_test_control]
+  0x1eba98104 (+0x04) q=0000000000000000  x2 str w8;ldr w9                <- 0x19e81e538[_sqlite3_test_control]
+  0x1eba98108 (+0x08) q=0000000000000000  x6 ldr x8;add                   <- 0x19e830e04[_sqlite3_activate_see], 0x19e83100c[_sqlite3_key_v3], 0x19e8311f8[_sqlite3_rekey_v3]
+  0x1eba98110 (+0x10) q=0000000000000000  x4 ldr w8                       <- 0x19e830ea0, 0x19e83100c[_sqlite3_key_v3], 0x19e8311f8[_sqlite3_rekey_v3]
+  0x1eba98114 (+0x14) q=0000000000000000  x5 ldrb w8;strb w9              <- 0x19e831f10, 0x19e831fa0
+  0x1eba98118 (+0x18) q=0000000000000000  x2 ldr x8;add                   <- 0x19e831f10
+  0x1eba98120 (+0x20) q=0000000000000000  x3 add;str x19                  <- 0x19e794bdc, 0x19e83a2d4
+
+## 0x1eba981c0
+  0x1eba981f0 (+0x30) q=0000000000000000  x5 ldr w10;ldr w24;ldrsw x8;str w9 <- 0x19e83ac98, 0x19e83e8bc
+  0x1eba981f8 (+0x38) q=0000000000000000  x2 ldr x9;ldr x27               <- 0x19e83ac98, 0x19e83e8bc
+
+## 0x1eba98200
+  0x1eba98200 (+0x00) q=0000000000000000  x5 add;str x0                   <- 0x19e8bacf0, 0x19e8bade8, 0x19e8bae0c, 0x19e92fb90
+  0x1eba98210 (+0x10) q=0000000000000000  x1 add                          <- 0x19e8bacf0
+
+## 0x1eba98240
+  0x1eba98250 (+0x10) q=0000000000000000  x1 ldr w8                       <- 0x19e818c88
+  0x1eba98254 (+0x14) q=0000000000000000  x2 add;ldrsw x8                 <- 0x19e8bacf0, 0x19e8bae0c
+  0x1eba98258 (+0x18) q=0000000000000000  x2 ldr w8                       <- 0x19e8bcf3c
+  0x1eba9825c (+0x1c) q=0000000000000000  x4 add;ldr w8;ldr w12;ldr w10   <- 0x19e818c88, 0x19e83e044, 0x19e8bcf3c
+  0x1eba98260 (+0x20) q=0000000000000000  x2 ldr w11;ldr w9               <- 0x19e8bcf3c
+  0x1eba98264 (+0x24) q=0000000000000000  x4 add                          <- 0x19e818c88, 0x19e83de98, 0x19e83e044
+  0x1eba98268 (+0x28) q=0000000000000000  x1 add                          <- 0x19e83de98
+  0x1eba98270 (+0x30) q=0000000000000000  x1 str x0                       <- 0x19e818c88
+  0x1eba98278 (+0x38) q=0000000000000000  x8 add;ldr x0                   <- 0x19e805d40[_sqlite3_status64], 0x19e805e7c[_sqlite3_status], 0x19e83de98, 0x19e83e044
+
+## 0x1eba98280
+  0x1eba98280 (+0x00) q=0000000000000000  x2 str x10;ldr x19              <- 0x19e818c88, 0x19e83e044
+  0x1eba9828c (+0x0c) q=0000000000000000  x2 ldr w11;ldr w9               <- 0x19e8bcf3c
+  0x1eba98290 (+0x10) q=0000000000000000  x19 ldr x8;str x9;ldr x9         <- 0x19e792b0c, 0x19e7a74c4, 0x19e7ab330, 0x19e7cfab4, 0x19e7e15bc
+  0x1eba98298 (+0x18) q=0000000000000000  x19 ldr x8;str x8                <- 0x19e792b0c, 0x19e7a74c4, 0x19e7ab330, 0x19e7cfab4, 0x19e7e15bc
+  0x1eba982a0 (+0x20) q=0000000000000000  x6 ldr x22;ldr x9;str x22;ldr x8 <- 0x19e7934e0, 0x19e7e744c
+  0x1eba982a8 (+0x28) q=0000000000000000  x2 add                          <- 0x19e7bf098
+  0x1eba982b0 (+0x30) q=0000000000000000  x66 add                          <- 0x19e792718, 0x19e792b0c, 0x19e796ad0, 0x19e797b5c, 0x19e7a27ac
+
+## 0x1eba982c0
+  0x1eba982c0 (+0x00) q=0000000000000000  x1 ldr x8                       <- 0x19e873600
+  0x1eba982d8 (+0x18) q=0000000000000000  x157 add                          <- 0x19e79cd60, 0x19e7a3480, 0x19e7a46f8, 0x19e7a5734, 0x19e7ad004
+
+## 0x1eba98300
+  0x1eba98300 (+0x00) q=0000000000000000  x1 add                          <- 0x19e8b9050
+  0x1eba98308 (+0x08) q=0000000000000000  x11 str x0;ldr x0                <- 0x19e792200, 0x19e792350, 0x19e7924f8, 0x19e7965c8, 0x19e7cb1fc
+  0x1eba98314 (+0x14) q=0000000000000000  x2 ldr w8;str w20               <- 0x19e79099c, 0x19e923fc0
+  0x1eba98318 (+0x18) q=0000000000000000  x2 ldr w8;str w19               <- 0x19e79099c, 0x19e923fc0
+  0x1eba98320 (+0x20) q=0000000000000000  x2 add                          <- 0x19e81e538[_sqlite3_test_control]
+
+## 0x1eba98380
+  0x1eba983a8 (+0x28) q=0000000000000000  x2 ldr x8;add                   <- 0x19e92faa8, 0x19e930994
+  0x1eba983b0 (+0x30) q=0000000000000000  x8 add;ldr x8;str x0;ldr x0     <- 0x19e92faa8, 0x19e92fb90
+  0x1eba983b8 (+0x38) q=0000000000000000  x2 ldr w26;add                  <- 0x19e92fb90
+  0x1eba983bc (+0x3c) q=0000000000000000  x2 str w20;ldr w8               <- 0x19e92faa8, 0x19e92fb90
+
+## 0x1eba983c0
+  0x1eba983c0 (+0x00) q=0000000000000000  x2 str w0;ldr w8                <- 0x19e92fb90, 0x19e930058
+  0x1eba983c4 (+0x04) q=0000000000000000  x5 ldrb w8;add                  <- 0x19e92fb90, 0x19e930058
+
+## 0x1eba98400
+  0x1eba98404 (+0x04) q=0000000000000000  x2 ldr w23;str w8               <- 0x19e930058
+  0x1eba98408 (+0x08) q=0000000000000000  x1 str w8                       <- 0x19e930058
+  0x1eba9840c (+0x0c) q=0000000000000000  x2 ldr w9;str w10               <- 0x19e92fb90
+  0x1eba9841c (+0x1c) q=0000000000000000  x2 ldr w8                       <- 0x19e92fb90
+  0x1eba98420 (+0x20) q=0000000000000000  x1 add                          <- 0x19e92fb90
+
+## 0x1eba985c0
+  0x1eba985c4 (+0x04) q=0000000000000000  x3 add                          <- 0x19e92fb90, 0x19e930058
+
+## 0x1eba987c0
+  0x1eba987cc (+0x0c) q=0000000000000000  x4 str wzr;str w8               <- 0x19e930058, 0x19e9303dc
+  0x1eba987d0 (+0x10) q=0000000000000000  x4 ldr w9;str w10               <- 0x19e92fb90, 0x19e930058
+  0x1eba987d8 (+0x18) q=0000000000000000  x2 add                          <- 0x19e92fb90
+
+## 0x1eba9a000
+  0x1eba9a000 (+0x00) q=0000000000000000  x1 ldr x19                      <- 0x19e834c28
+
+## 0x1eba9a7c0
+  0x1eba9a7d8 (+0x18) q=0000000000000000  x6 ldr x0;str x0;ldr x1;str xzr <- 0x19e79cd60, 0x19e818d44[_sqlite3_shutdown], 0x19e834af0, 0x19e834c28
+  0x1eba9a7e0 (+0x20) q=0000000000000000  x1 str xzr                      <- 0x19e818d44[_sqlite3_shutdown]
+==========================================================================================
+REGION DATA_DIRTY
+
+## 0x1edec1b00
+  0x1edec1b00 (+0x00) q=0000000000000002  x1 add                          <- 0x19e803ca4
+  0x1edec1b20 (+0x20) q=0000000000000000  x1 str x0                       <- 0x19e803ca4
+
+## 0x1edec1bc0
+  0x1edec1bc0 (+0x00) q=000000c000000003  x1 add                          <- 0x19e80b3a8[_sqlite3_os_init]
+
+## 0x1edec1fc0
+  0x1edec1fff (+0x3f) q=0000000000000000  x1 sub                          <- 0x19e7bf098
+
+## 0x1edec2000
+  0x1edec2000 (+0x00) q=0000000000000000  x84 ldrb w8;ldr x8;ldp w2;ldp w8 <- 0x19e79099c, 0x19e7917f0[_sqlite3_initialize], 0x19e791ca4[_sqlite3_config], 0x19e7934e0, 0x19e7a69b4
+  0x1edec2004 (+0x04) q=0000000000000000  x3 ldr w8;str w8                <- 0x19e7917f0[_sqlite3_initialize], 0x19e791ca4[_sqlite3_config], 0x19e818d44[_sqlite3_shutdown]
+  0x1edec2008 (+0x08) q=0000000000000000  x10 ldr w9;str wzr;ldp w1;str x8 <- 0x19e7917f0[_sqlite3_initialize], 0x19e791ca4[_sqlite3_config], 0x19e807528, 0x19e80b3a8[_sqlite3_os_init], 0x19e818eb8
+  0x1edec200c (+0x0c) q=0000000000000000  x2 ldr w9;str w8                <- 0x19e7917f0[_sqlite3_initialize], 0x19e791ca4[_sqlite3_config]
+  0x1edec2010 (+0x10) q=0000000000000000  x647 ldr x8;ldr x0;stp q1;ldp q0  <- 0x19e79099c, 0x19e7917f0[_sqlite3_initialize], 0x19e791ca4[_sqlite3_config], 0x19e792424[_sqlite3_free], 0x19e792b0c
+  0x1edec2014 (+0x14) q=1e7ead0800000000  x1 strh w9                      <- 0x19e81e538[_sqlite3_test_control]
+  0x1edec2018 (+0x18) q=801000001e7ead08  x1 stur q1                      <- 0x19e791ca4[_sqlite3_config]
+  0x1edec201c (+0x1c) q=1e80b5b480100000  x2 str w8;stur x21              <- 0x19e7917f0[_sqlite3_initialize], 0x19e818b04
+  0x1edec2020 (+0x20) q=801000001e80b5b4  x6 stp q0;ldp q2;ldr q2;stp q1  <- 0x19e7917f0[_sqlite3_initialize], 0x19e791ca4[_sqlite3_config], 0x19e83b978
+  0x1edec2028 (+0x28) q=801000001e80b620  x1 stur q2                      <- 0x19e791ca4[_sqlite3_config]
+  0x1edec2030 (+0x30) q=801000001e80b6ac  x4 str q0;ldp q0;ldr q2;str x9  <- 0x19e791ca4[_sqlite3_config], 0x19e81e538[_sqlite3_test_control]
+  0x1edec2038 (+0x38) q=801000001e7fb10c  x1 stur q3                      <- 0x19e791ca4[_sqlite3_config]
+
+## 0x1edec2040
+  0x1edec2040 (+0x00) q=801000001e80b6c8  x7 str q0;stp q1;ldr x9;str x8  <- 0x19e7917f0[_sqlite3_initialize], 0x19e791ca4[_sqlite3_config], 0x19e7be468[_sqlite3_step], 0x19e9252cc
+  0x1edec2048 (+0x08) q=801000001e80b7a4  x5 str xzr;ldr x2;ldr x8        <- 0x19e791ca4[_sqlite3_config], 0x19e807130, 0x19e807528
+  0x1edec2050 (+0x10) q=804000001e80b818  x3 str x10;ldr q2               <- 0x19e7917f0[_sqlite3_initialize], 0x19e791ca4[_sqlite3_config]
+  0x1edec2060 (+0x20) q=0000000000000400  x2 str x8;ldr x9                <- 0x19e791ca4[_sqlite3_config]
+  0x1edec2074 (+0x34) q=64153bd800100000  x2 stur x8                      <- 0x19e7917f0[_sqlite3_initialize], 0x19e806b34[_sqlite3_mutex_alloc]
+
+## 0x1edec2080
+  0x1edec2084 (+0x04) q=1e7eb99880100000  x3 ldur x8                      <- 0x19e7917f0[_sqlite3_initialize], 0x19e7934e0, 0x19e8bacf0
+  0x1edec20b0 (+0x30) q=0000000000000000  x1 ldr x9                       <- 0x19e805f94[_sqlite3_db_status64]
+
+## 0x1edec2140
+  0x1edec214c (+0x0c) q=0000000000000000  x1 add                          <- 0x19e8bacf0
+  0x1edec2160 (+0x20) q=0000000000000000  x1 ldr w9                       <- 0x19e7bf098
+
+## 0x1edec2180
+  0x1edec2184 (+0x04) q=1e7fb10c80100000  x1 add                          <- 0x19e7917f0[_sqlite3_initialize]
+  0x1edec21a8 (+0x28) q=0000000000000000  x3 str x0;add                   <- 0x19e80b3a8[_sqlite3_os_init], 0x19e834af0, 0x19e834c28
+  0x1edec21b0 (+0x30) q=0000000000000000  x6 add;ldr x0;str xzr;ldr x8    <- 0x19e80b3a8[_sqlite3_os_init], 0x19e80b954[_sqlite3_os_end], 0x19e818d44[_sqlite3_shutdown], 0x19e834c28
+
+## 0x1edec21c0
+  0x1edec21d8 (+0x18) q=0c4000001e939e3f  x1 ldrb w9                      <- 0x19e79099c
+  0x1edec21e8 (+0x28) q=0101000100000000  x673 ldr w8;str w8;ldr w9;add     <- 0x19e79099c, 0x19e791ca4[_sqlite3_config], 0x19e792424[_sqlite3_free], 0x19e792b0c, 0x19e7934e0
+  0x1edec21ec (+0x2c) q=0000010001010001  x30 ldrb w8;add;strh w9;ldrb w10 <- 0x19e79099c, 0x19e7917f0[_sqlite3_initialize], 0x19e791ca4[_sqlite3_config], 0x19e79253c[_sqlite3_vfs_register], 0x19e79265c[_sqlite3_vfs_find]
+  0x1edec21ed (+0x2d) q=fe00000100010100  x1 ldrb w8                      <- 0x19e79099c
+  0x1edec21ee (+0x2e) q=fffe000001000101  x2 strb w8;ldrb w8              <- 0x19e791ca4[_sqlite3_config], 0x19e8a0620
+  0x1edec21ef (+0x2f) q=fffffe0000010001  x2 strb w8;ldrb w8              <- 0x19e791ca4[_sqlite3_config], 0x19e889488
+  0x1edec21f0 (+0x30) q=7ffffffe00000100  x2 strb w8;add                  <- 0x19e791ca4[_sqlite3_config], 0x19e7bf098
+  0x1edec21f1 (+0x31) q=007ffffffe000001  x4 ldrb w8;strb w8;ldrb w11     <- 0x19e7a3164, 0x19e81e538[_sqlite3_test_control], 0x19e86fd28
+  0x1edec21f8 (+0x38) q=000004b000000000  x1 str w8                       <- 0x19e81e538[_sqlite3_test_control]
+  0x1edec21fc (+0x3c) q=00000028000004b0  x2 add                          <- 0x19e79099c, 0x19e791ca4[_sqlite3_config]
+
+## 0x1edec2200
+  0x1edec2204 (+0x04) q=0000000000020000  x3 str w8;ldr w9                <- 0x19e791ca4[_sqlite3_config], 0x19e7dcfec, 0x19e83ee54
+  0x1edec2208 (+0x08) q=0000000000000000  x7 add                          <- 0x19e7917f0[_sqlite3_initialize], 0x19e791ca4[_sqlite3_config], 0x19e807130, 0x19e807528
+  0x1edec2210 (+0x10) q=0000000000000000  x5 ldr x8;add;ldr x1            <- 0x19e7917f0[_sqlite3_initialize], 0x19e791ca4[_sqlite3_config], 0x19e807130
+  0x1edec2218 (+0x18) q=0000000000000000  x1673 add;ldr x8;ldr x1;ldr x2     <- 0x19e79099c, 0x19e792424[_sqlite3_free], 0x19e792b0c, 0x19e7934e0, 0x19e794bdc
+  0x1edec2220 (+0x20) q=0000000000000000  x2 ldr x2;ldr x8                <- 0x19e807528
+  0x1edec2228 (+0x28) q=0000000000000000  x36 ldr x8;add;ldr x9            <- 0x19e792b0c, 0x19e793110, 0x19e7bde10, 0x19e7cbb04, 0x19e7e2608
+  0x1edec2230 (+0x30) q=0000000000000000  x2 ldr x8                       <- 0x19e805f94[_sqlite3_db_status64], 0x19e807130
+  0x1edec2238 (+0x38) q=0000000000000000  x1 add                          <- 0x19e7917f0[_sqlite3_initialize]
+
+## 0x1edec2240
+  0x1edec2240 (+0x00) q=0000000000000000  x1 ldr x8                       <- 0x19e818d44[_sqlite3_shutdown]
+  0x1edec2248 (+0x08) q=0000000000000000  x1 ldr x0                       <- 0x19e818d44[_sqlite3_shutdown]
+  0x1edec2258 (+0x18) q=0000000000000000  x2 ldr x8;ldr x3                <- 0x19e807528
+  0x1edec2260 (+0x20) q=0000000000000000  x4 ldr x8;add                   <- 0x19e7917f0[_sqlite3_initialize], 0x19e791ca4[_sqlite3_config], 0x19e806b34[_sqlite3_mutex_alloc]
+  0x1edec2268 (+0x28) q=0000000000000000  x1 ldr x8                       <- 0x19e818d44[_sqlite3_shutdown]
+  0x1edec2270 (+0x30) q=0000000000000000  x35 ldr x8;ldr x1                <- 0x19e79099c, 0x19e7917f0[_sqlite3_initialize], 0x19e79253c[_sqlite3_vfs_register], 0x19e79265c[_sqlite3_vfs_find], 0x19e7934e0
+  0x1edec2278 (+0x38) q=0000000000000000  x9 ldr x8;ldr x1                <- 0x19e7917f0[_sqlite3_initialize], 0x19e7e744c, 0x19e806cc8[_sqlite3_mutex_free], 0x19e80df60, 0x19e833050
+
+## 0x1edec2280
+  0x1edec2280 (+0x00) q=0000000000000000  x1180 ldr x8;ldr x9;add;ldr x1     <- 0x19e79099c, 0x19e7917f0[_sqlite3_initialize], 0x19e792424[_sqlite3_free], 0x19e79253c[_sqlite3_vfs_register], 0x19e79265c[_sqlite3_vfs_find]
+  0x1edec2288 (+0x08) q=0000000000000000  x3 ldr x8;ldr x1                <- 0x19e7aa744, 0x19e806cdc[_sqlite3_mutex_try], 0x19e83b978
+  0x1edec2290 (+0x10) q=0000000000000000  x1281 ldr x8;ldr x1;ldr x9;ldr x10 <- 0x19e79099c, 0x19e7917f0[_sqlite3_initialize], 0x19e792424[_sqlite3_free], 0x19e79253c[_sqlite3_vfs_register], 0x19e79265c[_sqlite3_vfs_find]
+  0x1edec22a8 (+0x28) q=0000000000000000  x2 add                          <- 0x19e791ca4[_sqlite3_config]
+  0x1edec22b0 (+0x30) q=0000000000000000  x2 ldr x0                       <- 0x19e7917f0[_sqlite3_initialize], 0x19e818d44[_sqlite3_shutdown]
+  0x1edec22b8 (+0x38) q=0000000000000000  x3 ldr x8                       <- 0x19e7917f0[_sqlite3_initialize], 0x19e791ca4[_sqlite3_config]
+
+## 0x1edec22c0
+  0x1edec22c0 (+0x00) q=0000000000000000  x1 ldr x8                       <- 0x19e818d44[_sqlite3_shutdown]
+  0x1edec22c8 (+0x08) q=0000000000000000  x2 ldr x8                       <- 0x19e7934e0, 0x19e796364
+  0x1edec22d0 (+0x10) q=0000000000000000  x3 ldr x8                       <- 0x19e7934e0, 0x19e796364, 0x19e84d9f0
+  0x1edec22d8 (+0x18) q=0000000000000000  x1 ldr x8                       <- 0x19e83ce00
+  0x1edec22e0 (+0x20) q=0000000000000000  x9 ldr x8;ldr x9;ldr x10        <- 0x19e7d0ad4, 0x19e7f4f9c, 0x19e83cb5c, 0x19e83ce00, 0x19e83d120
+  0x1edec22e8 (+0x28) q=0000000000000000  x7 ldr x3;ldr x9                <- 0x19e83b6bc, 0x19e83ce00, 0x19e83d7a8, 0x19e841bc8, 0x19e8426fc
+  0x1edec22f0 (+0x30) q=0000000000000000  x1 ldr x8                       <- 0x19e8426fc
+  0x1edec22f8 (+0x38) q=0000000000000000  x2 ldr x8;ldr x2                <- 0x19e7d0ad4, 0x19e83db24
+
+## 0x1edec2300
+  0x1edec2300 (+0x00) q=0000000000000000  x3 ldr x8;ldr x9                <- 0x19e7934e0, 0x19e796364, 0x19e7e7a3c
+  0x1edec2308 (+0x08) q=0000000000000000  x1 ldr x9                       <- 0x19e818f9c[_sqlite3_db_release_memory]
+  0x1edec2328 (+0x28) q=0000000000000000  x4 add;ldr x8                   <- 0x19e79099c, 0x19e791ca4[_sqlite3_config], 0x19e795940, 0x19e79cd60
+  0x1edec2330 (+0x30) q=0000000001400000  x1 ldr x9                       <- 0x19e7f6b4c
+  0x1edec2338 (+0x38) q=0000000000000000  x5 add;ldr x8                   <- 0x19e7917f0[_sqlite3_initialize], 0x19e791ca4[_sqlite3_config], 0x19e818eb8, 0x19e8bacf0
+
+## 0x1edec2340
+  0x1edec2344 (+0x04) q=0000000000000014  x1 ldr w10                      <- 0x19e8bacf0
+  0x1edec234c (+0x0c) q=000000fa00000000  x1 ldr w8                       <- 0x19e79099c
+  0x1edec2350 (+0x10) q=00000000000000fa  x1 str w8                       <- 0x19e791ca4[_sqlite3_config]
+  0x1edec2354 (+0x14) q=0000000000000000  x6 ldr w8;add                   <- 0x19e7917f0[_sqlite3_initialize], 0x19e791ca4[_sqlite3_config], 0x19e818d44[_sqlite3_shutdown], 0x19e81e538[_sqlite3_test_control]
+  0x1edec2358 (+0x18) q=0000000000000000  x3 add;str wzr                  <- 0x19e7917f0[_sqlite3_initialize], 0x19e818d44[_sqlite3_shutdown]
+  0x1edec235c (+0x1c) q=0000000000000000  x3 add;ldr w8;str wzr           <- 0x19e7917f0[_sqlite3_initialize], 0x19e818d44[_sqlite3_shutdown]
+  0x1edec2360 (+0x20) q=0000000000000000  x2 add;ldr w8                   <- 0x19e7917f0[_sqlite3_initialize], 0x19e818d44[_sqlite3_shutdown]
+  0x1edec2364 (+0x24) q=0000000000000000  x3 str w23;ldr w8;str wzr       <- 0x19e7917f0[_sqlite3_initialize], 0x19e818d44[_sqlite3_shutdown]
+  0x1edec2368 (+0x28) q=0000000000000000  x2 ldr w8;str w8                <- 0x19e7917f0[_sqlite3_initialize]
+  0x1edec2370 (+0x30) q=0000000000000000  x2 ldr x0;str xzr               <- 0x19e7917f0[_sqlite3_initialize]
+  0x1edec2378 (+0x38) q=0000000000000000  x2 add;ldr x8                   <- 0x19e791ca4[_sqlite3_config], 0x19e7ab014[_sqlite3_log]
+
+## 0x1edec2380
+  0x1edec2380 (+0x00) q=0000000000000000  x1 ldr x0                       <- 0x19e7ab014[_sqlite3_log]
+  0x1edec2388 (+0x08) q=0000000000000000  x5 ldr x8;add                   <- 0x19e79099c, 0x19e791ca4[_sqlite3_config], 0x19e7a69b4, 0x19e819e44
+  0x1edec2390 (+0x10) q=0000000000000000  x2 ldr x0                       <- 0x19e79099c, 0x19e819e44
+  0x1edec2398 (+0x18) q=0000000040000000  x4 str x8;ldr x10;ldr x8        <- 0x19e791ca4[_sqlite3_config], 0x19e80bf48[_sqlite3_deserialize], 0x19e83e8bc
+  0x1edec23a0 (+0x20) q=0000000000000000  x28 ldr x8;str x8;ldr x1         <- 0x19e7bf098, 0x19e7dc7e0, 0x19e7e0d40, 0x19e7f2dd0, 0x19e7f3c54
+  0x1edec23a8 (+0x28) q=0000000000000000  x2 str w8;ldr w8                <- 0x19e81e538[_sqlite3_test_control], 0x19e8b5878
+  0x1edec23b0 (+0x30) q=0000000000000000  x3 str x8;str xzr;ldr x8        <- 0x19e81e538[_sqlite3_test_control], 0x19e8b5878
+  0x1edec23b8 (+0x38) q=7fffffff7ffffffe  x2 ldr w9;str w8                <- 0x19e7bf098, 0x19e81e538[_sqlite3_test_control]
+
+## 0x1edec23c0
+  0x1edec23c4 (+0x04) q=0000000000000000  x12 ldr w8;ldrb w8;str wzr;str w21 <- 0x19e794bdc, 0x19e7ab014[_sqlite3_log], 0x19e7be468[_sqlite3_step], 0x19e80e8e0, 0x19e8183e0
+  0x1edec23c5 (+0x05) q=0000000000000000  x1 ldrb w8                      <- 0x19e819e44
+
+## 0x1edec2400
+  0x1edec2400 (+0x00) q=0000000000000000  x1 add                          <- 0x19e831e5c
+
+## 0x1edec2700
+  0x1edec2700 (+0x00) q=0000000000000002  x1 add                          <- 0x19e831a70
+
+## 0x1edec27c0
+  0x1edec27e0 (+0x20) q=0000000000000002  x9 add                          <- 0x19e79cd60, 0x19e7bf098, 0x19e7cfab4, 0x19e7f6b4c, 0x19e815464
+  0x1edec27e4 (+0x24) q=0000040000000000  x1 add                          <- 0x19e818b04
+  0x1edec27f0 (+0x30) q=0000000000000000  x2 ldr x12;ldr x10              <- 0x19e818b04
+
+## 0x1edec2880
+  0x1edec2888 (+0x08) q=00c4480100000002  x1 add                          <- 0x19e8185a8
+
+## 0x1edec4680
+  0x1edec46a0 (+0x20) q=0084080100000009  x1 add                          <- 0x19e8185a8
+
+## 0x1edec4900
+  0x1edec4928 (+0x28) q=0081000100000000  x1 add                          <- 0x19e8185a8
+
+## 0x1edec4d40
+  0x1edec4d60 (+0x20) q=008028010000ffff  x1 add                          <- 0x19e8185a8
+
+## 0x1edec5000
+  0x1edec5000 (+0x00) q=804000001e8b51dc  x1219 ldr x9;str x9;stp q0;str q0  <- 0x19e79099c, 0x19e7917f0[_sqlite3_initialize], 0x19e792424[_sqlite3_free], 0x19e792b0c, 0x19e7934e0
+  0x1edec5008 (+0x08) q=0000000000000000  x3 str x9;ldr x9;str x19        <- 0x19e806d00[_sqlite3_soft_heap_limit64], 0x19e806e5c[_sqlite3_soft_heap_limit], 0x19e806f40[_sqlite3_hard_heap_limit64]
+  0x1edec5010 (+0x10) q=0000000000000000  x2 stp q0;ldr x9                <- 0x19e7917f0[_sqlite3_initialize], 0x19e806d00[_sqlite3_soft_heap_limit64]
+  0x1edec5018 (+0x18) q=0000000000000000  x1 str w9                       <- 0x19e807130
+  0x1edec5020 (+0x20) q=005000001e9412d3  x1 stp q0                       <- 0x19e81e538[_sqlite3_test_control]
+  0x1edec5021 (+0x21) q=00005000001e9412  x1 ldrb w8                      <- 0x19e930904
+  0x1edec5030 (+0x30) q=0180880100000001  x2 stp q0;add                   <- 0x19e7917f0[_sqlite3_initialize], 0x19e8185a8
+
+## 0x1edec5040
+  0x1edec5040 (+0x00) q=0000000000000000  x1 stp q1                       <- 0x19e81e538[_sqlite3_test_control]
+  0x1edec5042 (+0x02) q=5dac000000000000  x1 ldrb w9                      <- 0x19e930830
+  0x1edec5046 (+0x06) q=00001e8b5dac0000  x1 ldrb w8                      <- 0x19e930830
+  0x1edec5048 (+0x08) q=804000001e8b5dac  x1184 ldr x9;str x9;ldr x8;str x8  <- 0x19e79099c, 0x19e792424[_sqlite3_free], 0x19e792b0c, 0x19e7934e0, 0x19e794bdc
+  0x1edec5050 (+0x10) q=0000000000000000  x11 stp q0;ldr x9;add;str x9     <- 0x19e7917f0[_sqlite3_initialize], 0x19e7ab330, 0x19e805d40[_sqlite3_status64], 0x19e805e7c[_sqlite3_status], 0x19e8070b8[_sqlite3_memory_highwater]
+  0x1edec5060 (+0x20) q=0000000000000000  x1 stp q0                       <- 0x19e81e538[_sqlite3_test_control]
+  0x1edec5070 (+0x30) q=0000000000000000  x1 stp q0                       <- 0x19e7917f0[_sqlite3_initialize]
+
+## 0x1edec5080
+  0x1edec5080 (+0x00) q=0000000000000010  x1 str w10                      <- 0x19e81e538[_sqlite3_test_control]
+  0x1edec5090 (+0x10) q=804000001e8b5dac  x1 stp q0                       <- 0x19e7917f0[_sqlite3_initialize]
+  0x1edec50b0 (+0x30) q=005000001e941449  x1 str xzr                      <- 0x19e7917f0[_sqlite3_initialize]
+
+## 0x1edec5a40
+  0x1edec5a50 (+0x10) q=0000000000000000  x720 add;ldr x10;ldr x20;ldr x9   <- 0x19e79099c, 0x19e792424[_sqlite3_free], 0x19e792b0c, 0x19e7934e0, 0x19e794bdc
+  0x1edec5a58 (+0x18) q=0000000000000000  x3 ldr x9;str x9;add            <- 0x19e83de98, 0x19e83e044
+  0x1edec5a60 (+0x20) q=0000000000000000  x5 ldr x9;str x9;add            <- 0x19e83de98, 0x19e83e044
+
+## 0x1edec5a80
+  0x1edec5a98 (+0x18) q=0000000000000000  x2 add                          <- 0x19e7ab330, 0x19e807130
+  0x1edec5aa0 (+0x20) q=0000000000000000  x6 str x8;add;ldr x20           <- 0x19e7ab330, 0x19e805d40[_sqlite3_status64], 0x19e805e7c[_sqlite3_status], 0x19e8070b8[_sqlite3_memory_highwater], 0x19e807130
+  0x1edec5aa8 (+0x28) q=0000000000000000  x1 str x8                       <- 0x19e83e044
+  0x1edec5ab0 (+0x30) q=0000000000000000  x1 str x8                       <- 0x19e83e044
+
+## 0x1edec5ac0
+  0x1edec5ac8 (+0x08) q=0000000000000000  x4 ldr x9;str x20;str x25       <- 0x19e807130, 0x19e807528
+  0x1edec5ad8 (+0x18) q=0000000000000000  x4 ldr x10;str x8;ldr x9;str x20 <- 0x19e83e044
+  0x1edec5ae8 (+0x28) q=0000000000000000  x2 str x8                       <- 0x19e7ab330, 0x19e807130
+  0x1edec5af0 (+0x30) q=0000000000000000  x10 ldr x10;ldr x21;ldr x20;ldr x25 <- 0x19e79253c[_sqlite3_vfs_register], 0x19e79265c[_sqlite3_vfs_find], 0x19e806a48[_sqlite3_vfs_unregister], 0x19e818b04, 0x19e81ded0[_sqlite3_sleep]
+  0x1edec5af8 (+0x38) q=0000000000000000  x13 ldr x0;ldr x8;str x0;str xzr <- 0x19e795940, 0x19e7a9bc4, 0x19e7eb618, 0x19e7f28b0, 0x19e80b3a8[_sqlite3_os_init]
+
+## 0x1edec5b00
+  0x1edec5b00 (+0x00) q=0000000000000000  x2 ldr x8;add                   <- 0x19e80b3a8[_sqlite3_os_init], 0x19e930520
+  0x1edec5b08 (+0x08) q=0000000000000000  x3 str x16;ldr x9;ldr x8        <- 0x19e80b8b4, 0x19e8332ec, 0x19e8334c0
+  0x1edec5b10 (+0x10) q=0000000000000000  x3 str x16;ldr x8;ldr x9        <- 0x19e80b8b4, 0x19e8332ec, 0x19e8334c0
+  0x1edec5b18 (+0x18) q=0000000000000000  x2 str x16;ldr x8               <- 0x19e80b8b4, 0x19e83334c
+  0x1edec5b20 (+0x20) q=0000000000000000  x3 str x16;ldr x8;ldr x9        <- 0x19e80b8b4, 0x19e833394, 0x19e8334c0
+  0x1edec5b28 (+0x28) q=0000000000000000  x4 str x16;str xzr;ldr x8;ldr x10 <- 0x19e80b8b4, 0x19e833368, 0x19e8334c0
+  0x1edec5b30 (+0x30) q=0000000000000000  x5 add                          <- 0x19e7917f0[_sqlite3_initialize], 0x19e818d44[_sqlite3_shutdown]
+  0x1edec5b38 (+0x38) q=0000000000000000  x4 add                          <- 0x19e7917f0[_sqlite3_initialize], 0x19e796ad0, 0x19e79cd60, 0x19e8185a8
+
+## 0x1edec5bc0
+  0x1edec5bf0 (+0x30) q=0000000000000000  x786 ldr x0;str x0;add;ldr x8     <- 0x19e79099c, 0x19e7917f0[_sqlite3_initialize], 0x19e792424[_sqlite3_free], 0x19e792b0c, 0x19e7934e0
+  0x1edec5bf8 (+0x38) q=0000000000000000  x6 ldr x0;add;str x19;ldr x8    <- 0x19e806d00[_sqlite3_soft_heap_limit64], 0x19e806e5c[_sqlite3_soft_heap_limit], 0x19e806f40[_sqlite3_hard_heap_limit64], 0x19e807130, 0x19e807528
+
+## 0x1edec5c00
+  0x1edec5c00 (+0x00) q=0000000000000000  x3 ldr x0;ldr x8                <- 0x19e806f40[_sqlite3_hard_heap_limit64], 0x19e807130, 0x19e807528
+  0x1edec5c08 (+0x08) q=0000000000000000  x4 ldr w8;str wzr;ldr w11;ldr w9 <- 0x19e7bf098, 0x19e807130, 0x19e8bcf3c
+  0x1edec5c10 (+0x10) q=0000000000000000  x5 ldr x21;ldr x20;str x8;ldr x19 <- 0x19e7a84d4, 0x19e8325d0, 0x19e83274c, 0x19e924170, 0x19e92423c
+  0x1edec5c18 (+0x18) q=0000000000000000  x2 ldr x20;str x8               <- 0x19e8325d0, 0x19e83274c
+  0x1edec5c20 (+0x20) q=0000000000000000  x2 ldr x20;str x8               <- 0x19e80e8e0, 0x19e83274c
+  0x1edec5c28 (+0x28) q=0000000000000000  x2 ldr x21;str x8               <- 0x19e80e8e0, 0x19e83274c
+  0x1edec5c30 (+0x30) q=0000000000000000  x2 ldr x20;str x8               <- 0x19e80e8e0, 0x19e83274c
+  0x1edec5c38 (+0x38) q=0000000000000000  x3 ldr x24;ldr x21;str x8       <- 0x19e79099c, 0x19e819e44, 0x19e83274c
+
+## 0x1edec5c40
+  0x1edec5c40 (+0x00) q=0000000000000000  x2 ldr x22;str x8               <- 0x19e815464, 0x19e83274c
+  0x1edec5c48 (+0x08) q=0000000000000000  x12 ldr x8;add                   <- 0x19e79099c, 0x19e7a84d4, 0x19e80e8e0, 0x19e815464, 0x19e819e44
+  0x1edec5c50 (+0x10) q=0000000000000000  x3 ldr x20;str x9;ldr x8        <- 0x19e796098, 0x19e833050, 0x19e836bb4
+  0x1edec5c58 (+0x18) q=0000000000000000  x2 ldr x8;add                   <- 0x19e794bdc, 0x19e93059c
+  0x1edec5c60 (+0x20) q=0000000000000000  x3 ldr w24;str w0               <- 0x19e794bdc, 0x19e7ead08
+  0x1edec5c64 (+0x24) q=0000000000000000  x2 ldrb w8;strb w8              <- 0x19e83a3b8, 0x19e83a800
+  0x1edec5c68 (+0x28) q=0000000000000000  x1 add                          <- 0x19e930808
+  0x1edec5c70 (+0x30) q=0000000000000000  x2 ldr d0;str d0                <- 0x19e80e8e0, 0x19e8430c0
+  0x1edec5c78 (+0x38) q=0000000000000000  x2 ldr x9;str x0                <- 0x19e80e8e0, 0x19e8430c0
+
+## 0x1edec5c80
+  0x1edec5c80 (+0x00) q=0000000000000000  x2 ldr x8;str x0                <- 0x19e80e8e0, 0x19e8430c0
+  0x1edec5c88 (+0x08) q=0000000000000000  x2 ldr x8;add                   <- 0x19e80e8e0, 0x19e9305c8
+  0x1edec5c90 (+0x10) q=0000000000000000  x2 ldr w8;str w0                <- 0x19e84d9f0, 0x19e84e054
+  0x1edec5c98 (+0x18) q=0000000000000000  x2 ldr x8;add                   <- 0x19e84d9f0, 0x19e9308d4
+  0x1edec5ca0 (+0x20) q=0000000000000000  x1 ldrb w8                      <- 0x19e815464
+  0x1edec5ca8 (+0x28) q=0000000000000000  x2 ldr x8;add                   <- 0x19e815464, 0x19e9305f4
+  0x1edec5cb0 (+0x30) q=0000000000000000  x2 ldr x25;str x0               <- 0x19e815464, 0x19e8562c0
+  0x1edec5cb8 (+0x38) q=0000000000000000  x2 ldr x8;add                   <- 0x19e815464, 0x19e93061c
+
+## 0x1edec5cc0
+  0x1edec5cc0 (+0x00) q=0000000000000000  x1 ldrb w8                      <- 0x19e792200
+  0x1edec5cc8 (+0x08) q=0000000000000000  x2 ldr x8;add                   <- 0x19e79099c, 0x19e9306b4
+  0x1edec5cd4 (+0x14) q=0000000000000000  x2 add                          <- 0x19e81e538[_sqlite3_test_control]

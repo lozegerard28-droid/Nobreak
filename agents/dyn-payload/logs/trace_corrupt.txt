@@ -1,0 +1,2 @@
+NBSEGNEXT pSeg=(nil) pLeaf=0x748dd1477800 a=0x748dd14aa262 nn=6458 szLeaf=6458 iLeafOffset=6 nPos=8 iRowid=2147483393
+NBSEGNEXT pSeg=(nil) pLeaf=0x748dd1477800 a=0x748dd14aa262 nn=6458 szLeaf=6458 iLeafOffset=17 nPos=6441 iRowid=2147483489

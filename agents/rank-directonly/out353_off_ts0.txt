@@ -1,0 +1,138 @@
+version=3.53.0
+config: fts3_tokenizer=0 trusted_schema=0 defensive=1
+
+== A top-level DIRECTONLY dfunc(1) ==
+SQL: SELECT dfunc(1)
+row: [1]
+done rc=0
+>>> dfunc call count = 1
+
+== B1 setup ft ==
+SQL: CREATE VIRTUAL TABLE ft USING fts5(x)
+done rc=0
+
+== B2 insert ==
+SQL: INSERT INTO ft VALUES('a b'),('a c'),('a d')
+done rc=0
+
+== B3 set rank dfunc() ==
+SQL: INSERT INTO ft(ft, rank) VALUES('rank', 'dfunc()')
+done rc=0
+
+== B4 dump ft_config ==
+SQL: SELECT * FROM ft_config
+row: [rank] [dfunc()]
+row: [version] [4]
+done rc=0
+
+== B5 ORDER BY rank with rank=dfunc() ==
+SQL: SELECT rowid FROM ft WHERE ft MATCH 'a' ORDER BY rank
+row: [1]
+row: [2]
+row: [3]
+done rc=0
+>>> dfunc call count = 3
+
+== C SELECT rowid, rank (control) ==
+SQL: SELECT rowid, rank FROM ft WHERE ft MATCH 'a'
+step rc=1 ext=1 (SQL logic error) err=[no such function: dfunc]
+>>> dfunc call count = 0
+
+== D1 sink ==
+SQL: CREATE TABLE sink(v)
+done rc=0
+
+== D2 go ==
+SQL: CREATE TABLE go(x)
+done rc=0
+
+== D3 trigger direct dfunc() ==
+SQL: CREATE TRIGGER tr_direct AFTER INSERT ON go BEGIN INSERT INTO sink VALUES(dfunc()); END
+done rc=0
+
+== D4 fire trigger direct ==
+SQL: INSERT INTO go VALUES(1)
+prepare rc=1 (SQL logic error) err=[unsafe use of dfunc()]
+
+== E1 drop tr_direct ==
+SQL: DROP TRIGGER tr_direct
+done rc=0
+
+== E2 delete sink ==
+SQL: DELETE FROM sink
+done rc=0
+
+== E3 trigger rank ==
+SQL: CREATE TRIGGER tr_rank AFTER INSERT ON go BEGIN INSERT INTO sink SELECT rowid FROM ft WHERE ft MATCH 'a' ORDER BY rank; END
+done rc=0
+
+== E4 fire trigger rank ==
+SQL: INSERT INTO go VALUES(1)
+prepare rc=1 (SQL logic error) err=[unsafe use of MATCH()]
+>>> dfunc call count = 0
+
+== E5 sink rows ==
+SQL: SELECT v FROM sink
+done rc=0
+
+== F1 create simple ==
+SQL: CREATE VIRTUAL TABLE simple USING fts5(x)
+done rc=0
+
+== F2 insert ==
+SQL: INSERT INTO simple VALUES('a b'),('a c')
+done rc=0
+
+== F3 set rank fts3_tokenizer() ==
+SQL: INSERT INTO simple(simple, rank) VALUES('rank', 'fts3_tokenizer()')
+done rc=0
+
+== F4 direct hex(fts3_tokenizer('simple')) ==
+SQL: SELECT hex(fts3_tokenizer('simple'))
+row: []
+done rc=0
+
+== F5 ORDER BY rank -> fts3_tokenizer(hidden col) ==
+SQL: SELECT rowid FROM simple WHERE simple MATCH 'a' ORDER BY rank
+step rc=1 ext=1 (SQL logic error) err=[SQL logic error]
+
+== F6 rank args fts3_tokenizer(X'4142') 2 args ==
+SQL: SELECT rowid FROM simple WHERE simple MATCH 'a' ORDER BY rank
+step rc=1 ext=1 (SQL logic error) err=[SQL logic error]
+
+== F6b cfg ==
+SQL: SELECT * FROM simple_config
+row: [rank] [fts3_tokenizer(X'4142')]
+row: [version] [4]
+done rc=0
+
+== F7 rank args json_extract('x') ==
+SQL: SELECT rowid FROM simple WHERE simple MATCH 'a' ORDER BY rank
+step rc=1 ext=1 (SQL logic error) err=[SQL logic error]
+
+== F8 rank args printf('%d', 77) ==
+SQL: SELECT rowid FROM simple WHERE simple MATCH 'a' ORDER BY rank
+row: [1]
+row: [2]
+done rc=0
+SETRANK(fts3_tokenizer(?)) rc=1 err=[SQL logic error]
+
+== F9 rank args '?' ==
+SQL: SELECT rowid FROM simple WHERE simple MATCH 'a' ORDER BY rank
+row: [1]
+row: [2]
+done rc=0
+
+== F10 injection attempt in rank args ==
+SQL: SELECT rowid FROM simple WHERE simple MATCH 'a' ORDER BY rank
+step rc=1 ext=1 (SQL logic error) err=[SQL logic error]
+
+== F11 rank args fts3_tokenizer('simple') text arg ==
+SQL: SELECT rowid FROM simple WHERE simple MATCH 'a' ORDER BY rank
+step rc=1 ext=1 (SQL logic error) err=[SQL logic error]
+
+== F12 control bm25(10.0) ==
+SQL: SELECT rowid FROM simple WHERE simple MATCH 'a' ORDER BY rank
+row: [1]
+row: [2]
+done rc=0

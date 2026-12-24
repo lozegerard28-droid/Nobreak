@@ -1,0 +1,70 @@
+text 0x19e790998..0x19e9309a8  base 0x19e790000
+
+== fixup classification (all non-text sections, 8-byte aligned, nonzero) ==
+('auth', 0, 0, 0, False, 'dsc')             1
+('auth', 0, 0, 0, False, 'other')          17
+('auth', 0, 0, 0, False, 'text')          863
+('auth', 0, 0, 0, True, 'dsc')             19
+('auth', 0, 2, 0, False, 'text')           14
+('auth', 0, 2, 1, True, 'dsc')             14
+('rebase', 0, 0, 0, False, 'dsc')        1278
+('rebase', 0, 0, 0, True, 'dsc')          184
+('rebase', 0, 0, 1, True, 'dsc')           23
+('rebase', 0, 1, 0, False, 'dsc')           1
+('rebase', 0, 2, 0, True, 'dsc')           13
+('rebase', 0, 2, 1, True, 'other')          1
+('rebase', 1, 3, 1, True, 'dsc')            2
+
+compatible IA/mod0/div0 signed->text slots: 863 ; other key/div signed->text slots: 14
+  OTHER slot=0x1e41539e8 sec=__AUTH_CONST.__const key=2 addrdiv=0 div=0x0 target=0x19e8032e4
+  OTHER slot=0x1e4153a08 sec=__AUTH_CONST.__const key=2 addrdiv=0 div=0x0 target=0x19e8036c0
+  OTHER slot=0x1e4153a28 sec=__AUTH_CONST.__const key=2 addrdiv=0 div=0x0 target=0x19e803c8c
+  OTHER slot=0x1e4153bf8 sec=__AUTH_CONST.__const key=2 addrdiv=0 div=0x0 target=0x19e80b8b4
+  OTHER slot=0x1e4153c18 sec=__AUTH_CONST.__const key=2 addrdiv=0 div=0x0 target=0x19e831fa0
+  OTHER slot=0x1e4153c38 sec=__AUTH_CONST.__const key=2 addrdiv=0 div=0x0 target=0x19e83274c
+  OTHER slot=0x1e4153fe8 sec=__AUTH_CONST.__const key=2 addrdiv=0 div=0x0 target=0x19e83a2d4
+  OTHER slot=0x1e4154008 sec=__AUTH_CONST.__const key=2 addrdiv=0 div=0x0 target=0x19e83a800
+  OTHER slot=0x1e41541f0 sec=__AUTH_CONST.__const key=2 addrdiv=0 div=0x0 target=0x19e8430c0
+  OTHER slot=0x1e4154210 sec=__AUTH_CONST.__const key=2 addrdiv=0 div=0x0 target=0x19e84e054
+  OTHER slot=0x1e4154230 sec=__AUTH_CONST.__const key=2 addrdiv=0 div=0x0 target=0x19e856158
+  OTHER slot=0x1e4154250 sec=__AUTH_CONST.__const key=2 addrdiv=0 div=0x0 target=0x19e8562c0
+  OTHER slot=0x1e4154bd8 sec=__AUTH_CONST.__const key=2 addrdiv=0 div=0x0 target=0x19e923fc0
+  OTHER slot=0x1e4154bf8 sec=__AUTH_CONST.__const key=2 addrdiv=0 div=0x0 target=0x19e92fb58
+unsigned (rebase) slots pointing into __text: 0
+
+== branch mnemonics in __text ==
+bl          16789
+b.ne         6861
+blraaz       6030
+b.eq         5015
+b.lt         2389
+b.le         1704
+retab        1659
+b.ge         1123
+ret          1115
+b.hs         1030
+b.lo          965
+b.hi          941
+b.gt          742
+brk           728
+b.ls          454
+braaz         135
+b.mi           82
+b.pl           50
+br             36
+b.vs           22
+blraa          11
+b.vc           10
+
+== blraa / braa (register modifier) sites ==
+  0x19e7965f0: blraa x8, x17
+  0x19e7ab038: blraa x16, x17
+  0x19e7bdf68: blraa x10, x9
+  0x19e7cb25c: blraa x8, x17
+  0x19e80370c: blraa x16, x17
+  0x19e81464c: blraa x9, x8
+  0x19e81474c: blraa x9, x8
+  0x19e8147c0: blraa x9, x8
+  0x19e8167b4: blraa x8, x23
+  0x19e845a30: blraa x10, x9
+  0x19e8bacb4: blraa x8, x17

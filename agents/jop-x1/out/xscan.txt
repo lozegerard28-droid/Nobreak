@@ -1,0 +1,218 @@
+json -> out/xscan.json
+targets: 521 in-text; 18 out-of-text
+targets with A1 events: 78
+targets with A2 events: 106
+targets with A1/A2 events before first bl ('clean'): 127
+event counts (kind,arg): {('load', 'x1'): 181, ('store', 'x2'): 45, ('load', 'x2'): 738, ('store', 'x1'): 112}
+
+=== A1 events clean (before first bl) ===
+
+Target 0x19e921208  nins=92  nA1=28 slots=0x1ef3aaff0
+   @0x19e921208 load  x10 <- [A1]
+   @0x19e921218 load  x12 <- [A1+0x8]
+   @0x19e921280 load  x10 <- [A1+0x20]
+   @0x19e921294 load  x11 <- [A1+0x28]
+   @0x19e92129c STORE [A1+0x28] = U
+
+Target 0x19e916450  nins=80  nA1=20 slots=0x1e4154b18
+   @0x19e916450 load  x8 <- [A1+0x58]
+   @0x19e916454 load  x10 <- [A1]
+   @0x19e916464 load  x13 <- [A1+0x8]
+   @0x19e9164cc load  x9 <- [A1+0x20]
+   @0x19e9164d8 STORE [DYN(L[A1+0x20]+U)] = U
+
+Target 0x19e8bb180  nins=53  nA1=14 slots=0x1e4154528
+   @0x19e8bb1a8 load  x19 <- [A1+0x20]
+   @0x19e8bb1ac load  x8 <- [A1+0x10]
+   @0x19e8bb1b0 load  x9 <- [L[A1+0x20]+0x3c]
+   @0x19e8bb1bc load  x9 <- [L[A1+0x20]+0x40]
+   @0x19e8bb1e0 load  x8 <- [L[A1+0x20]+0x38]
+
+Target 0x19e857cd8  nins=87  nA1=13 slots=0x1ef3aad90
+   @0x19e857d00 load  x9 <- [A1]
+   @0x19e857d18 load  x12 <- [A1+0x8]
+   @0x19e857d3c load  x15 <- [L[A1+0x8]+0xc]
+   @0x19e857d4c load  x17 <- [L[A1+0x8]++0x11]
+   @0x19e857d54 load  x17 <- [L[A1+0x8]++0x10]
+
+Target 0x19e8bf818  nins=102  nA1=13 slots=0x1e4154608
+   @0x19e8bf818 load  x8 <- [A1+0x10]
+   @0x19e8bf824 load  x8 <- [A1+0x18]
+   @0x19e8bf828 load  x9 <- [L[A1+0x18]]
+   @0x19e8bf830 load  x8 <- [L[A1+0x18]+0x4]
+   @0x19e8bf83c STORE [A1+0x3c] = U
+
+Target 0x19e923534  nins=51  nA1=11 slots=0x1ef3ab0b8
+   @0x19e923550 STORE [A1+0x40] = U
+   @0x19e923554 STORE [A1+0x28] = U
+   @0x19e923558 load  x13 <- [A1]
+   @0x19e92356c load  x11 <- [A1+0x8]
+   @0x19e923598 load  x15 <- [L[A1+0x8]++0x11]
+
+Target 0x19e85ece8  nins=76  nA1=10 slots=0x1ef3aae58
+   @0x19e85ece8 load  x11 <- [A1]
+   @0x19e85ecfc load  x13 <- [A1+0x8]
+   @0x19e85ed24 load  x16 <- [L[A1+0x8]++0x10]
+   @0x19e85ed30 load  x16 <- [L[A1+0x8]+0xc]
+   @0x19e85ed44 load  x17 <- [L[A1+0x8]++0x11]
+
+Target 0x19e857068  nins=201  nA1=9 slots=0x1e4154270
+   @0x19e8570e8 load  x8 <- [A1+0xb]
+   @0x19e8570f0 load  x25 <- [A1+0xa]
+   @0x19e8570fc load  x8 <- [DYN(C+0xbc0+L[A1+0xa])]
+
+Target 0x19e85738c  nins=78  nA1=9 slots=0x1e4154278
+   @0x19e8573b0 STORE [A1+0x40] = U
+   @0x19e8573bc load  x8 <- [A1+0x8]
+   @0x19e8573c4 load  x10 <- [A1]
+   @0x19e8573f8 load  x13 <- [L[A1+0x8]+0xc]
+   @0x19e857404 load  x14 <- [L[A1+0x8]++0x10]
+
+Target 0x19e8c7fa0  nins=122  nA1=9 slots=0x1e4154780
+   @0x19e8c7fe0 load  x20 <- [A1]
+   @0x19e8c7fe4 load  x8 <- [L[A1]+0x14]
+   @0x19e8c7ff4 load  x8 <- [L[A1]+0x20]
+
+Target 0x19e907280  nins=135  nA1=7 slots=0x1e4154a48
+   @0x19e90729c load  x20 <- [A1]
+   @0x19e9072a8 load  x8 <- [L[A1]]
+   @0x19e9072c8 load  x10 <- [L[A1]+0x1]
+   @0x19e9072e4 load  x10 <- [L[A1]+0x2]
+
+Target 0x19e923ce8  nins=178  nA1=7 slots=0x1ef3ab0f8
+   @0x19e923d50 load  x12 <- [A1+0x30]
+   @0x19e923d74 STORE [A1+0x38] = U
+   @0x19e923dac STORE [A1+0x40] = U
+   @0x19e923db8 STORE [A1+0x30] = C+0xc3a
+   @0x19e923dbc load  x14 <- [A1+0x40]
+
+Target 0x19e8e4840  nins=664  nA1=6 slots=0x1e4154950
+   @0x19e8e48a4 load  x8 <- [A1]
+   @0x19e8e48a8 load  x9 <- [L[A1]+0x14]
+
+Target 0x19e9076f4  nins=123  nA1=6 slots=0x1e4154a58
+   @0x19e907720 load  x19 <- [A1]
+   @0x19e90772c load  x9 <- [L[A1]]
+   @0x19e907740 load  x19 <- [A1]
+   @0x19e907760 STORE [A1] = U
+
+Target 0x19e8e236c  nins=34  nA1=5 slots=0x1e4154848
+   @0x19e8e236c load  x11 <- [A1]
+   @0x19e8e2380 load  x10 <- [A1+0x8]
+   @0x19e8e23c4 STORE [A1+0x28] = U
+   @0x19e8e23c8 load  x10 <- [A1+0x20]
+   @0x19e8e23dc STORE [A1+0x40] = U
+
+Target 0x19e9193e8  nins=502  nA1=4 slots=0x1ef3aaf28
+   @0x19e919430 load  x5 <- [A1]
+   @0x19e91943c load  x9 <- [A1+0x8]
+   @0x19e91945c STORE [A1+0x28] = U
+   @0x19e919464 STORE [A1+0x38] = U
+
+Target 0x19e8bb254  nins=23  nA1=3 slots=0x1e4154530
+   @0x19e8bb27c load  x11 <- [A1+0x18]
+   @0x19e8bb290 STORE [A1+0x10] = A3
+   @0x19e8bb294 STORE [A1+0x18] = L[DYN(L[A0+0x40]+U)]
+
+Target 0x19e8c0b38  nins=63  nA1=3 slots=0x1e4154648
+   @0x19e8c0bc4 load  x8 <- [A1+0xa0]
+   @0x19e8c0bc8 load  x9 <- [A1+0x98]
+   @0x19e8c0bd0 load  x8 <- [DYN(L[A1+0xa0]+U)]
+
+Target 0x19e8e2a48  nins=49  nA1=3 slots=0x1e4154888
+   @0x19e8e2a94 load  x8 <- [A1+0x30]
+   @0x19e8e2aa0 load  x8 <- [A1+0x34]
+   @0x19e8e2aac load  x8 <- [A1+0x8]
+
+Target 0x19e83b248  nins=25  nA1=2 slots=0x1e41540e0
+   @0x19e83b27c STORE [A1] = L[L[A0+0x8]]
+   @0x19e83b298 STORE [A1] = L[L[A0+0x8]]
+
+Target 0x19e85f3e4  nins=122  nA1=2 slots=0x1ef3aae98
+   @0x19e85f418 load  x0 <- [A1]
+   @0x19e85f41c load  x9 <- [L[A1]+0x14]
+
+Target 0x19e906678  nins=11  nA1=2 slots=0x1e41549f8
+   @0x19e906690 load  x8 <- [DYN(L[L[A0+0x40]+0x20]+A1)]
+   @0x19e906694 load  x0 <- [L[DYN(L[L[A0+0x40]+0x20]+A1)]+0x18]
+
+Target 0x19e9078e0  nins=23  nA1=2 slots=0x1e4154a60
+   @0x19e9078fc load  x8 <- [DYN(L[L[A0+0x40]+0x20]+A1)]
+   @0x19e907900 load  x9 <- [L[DYN(L[L[A0+0x40]+0x20]+A1)]+0x18]
+
+Target 0x19e912d78  nins=136  nA1=2 slots=0x1e4154ae8
+   @0x19e912dd0 load  x24 <- [A1]
+   @0x19e912dfc load  x14 <- [L[A1]+0x1]
+
+Target 0x19e9246c0  nins=29  nA1=2 slots=0x1ef3ab1c0
+   @0x19e9246e8 load  x0 <- [A1]
+   @0x19e9246ec load  x9 <- [L[A1]+0x14]
+
+Target 0x19e7949d4  nins=84  nA1=1 slots=0x1edec1c00,0x1edec1ca8,0x1edec1d50
+   @0x19e794a10 load  x8 <- [A1]
+
+Target 0x19e7fd0cc  nins=4  nA1=1 slots=0x1e4154178
+   @0x19e7fd0d0 STORE [A1] = L[A0+0x18]
+
+Target 0x19e803ff8  nins=4  nA1=1 slots=0x1e4153a68
+   @0x19e803ffc STORE [A1] = L[A0+0x8]
+
+Target 0x19e804018  nins=3  nA1=1 slots=0x1e4153a80
+   @0x19e804018 STORE [A1] = U
+
+Target 0x19e832ab0  nins=88  nA1=1 slots=0x1e4153c90,0x1e4153e58
+   @0x19e832b30 STORE [A1] = U
+
+Target 0x19e839e74  nins=3  nA1=1 slots=0x1e4153ef0
+   @0x19e839e74 STORE [A1] = U
+
+Target 0x19e83a280  nins=21  nA1=1 slots=0x1e4153f88
+   @0x19e83a2c0 STORE [A1] = U
+
+Target 0x19e83ac68  nins=3  nA1=1 slots=0x1e4154060
+   @0x19e83ac68 STORE [A1] = U
+
+Target 0x19e857a90  nins=4  nA1=1 slots=0x1e41542c0
+   @0x19e857a94 STORE [A1] = L[A0+0x10]
+
+Target 0x19e858d98  nins=4  nA1=1 slots=0x1ef3aadd8
+   @0x19e858d9c STORE [A1] = L[A0+0x8]
+
+Target 0x19e85f5cc  nins=4  nA1=1 slots=0x1ef3aaea0
+   @0x19e85f5d0 STORE [A1] = L[A0+0x8]
+
+Target 0x19e8c0c34  nins=4  nA1=1 slots=0x1e4154650
+   @0x19e8c0c38 STORE [A1] = L[A0+0x90]
+
+Target 0x19e8c8188  nins=4  nA1=1 slots=0x1e4154788
+   @0x19e8c818c STORE [A1] = L[A0+0x30]
+
+Target 0x19e8e2b0c  nins=4  nA1=1 slots=0x1e4154890
+   @0x19e8e2b10 STORE [A1] = L[A0+0x18]
+
+Target 0x19e906860  nins=167  nA1=1 slots=0x1e4154a20
+   @0x19e9068b4 load  x8 <- [DYN(L[A0+0x10]+A1)]
+
+Target 0x19e90749c  nins=150  nA1=1 slots=0x1e4154a50
+   @0x19e9074f8 load  x10 <- [DYN(L[A0+0x48]+0x1c+A1-0x1)]
+
+Target 0x19e908004  nins=54  nA1=1 slots=0x1e4154a70
+   @0x19e908044 load  x8 <- [DYN(L[L[L[A0]+0x18]+0x30]+A1)]
+
+Target 0x19e91771c  nins=4  nA1=1 slots=0x1e4154b60
+   @0x19e917720 STORE [A1] = L[A0+0x58]
+
+Target 0x19e923334  nins=4  nA1=1 slots=0x1ef3ab038
+   @0x19e923338 STORE [A1] = L[A0+0x81c]
+
+Target 0x19e923fb0  nins=4  nA1=1 slots=0x1ef3ab100
+   @0x19e923fb4 STORE [A1] = L[A0+0x10]
+
+Target 0x19e924734  nins=4  nA1=1 slots=0x1ef3ab1c8
+   @0x19e924738 STORE [A1] = L[A0+0x8]
+
+Target 0x19e92e28c  nins=5  nA1=1 slots=0x1ef3ab248
+   @0x19e92e294 STORE [A1+0x40] = C
+
+Target 0x19e92ebe4  nins=4  nA1=1 slots=0x1ef3ab290
+   @0x19e92ebe8 STORE [A1] = L[A0+0x128]

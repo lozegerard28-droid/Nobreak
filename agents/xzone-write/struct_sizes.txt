@@ -1,0 +1,170 @@
+Fts5Buffer             size=   16
+Fts5Data               size=   16
+Fts5SegIter            size=  128
+Fts5CResult            size=    4
+Fts5StructureSegment   size=   56
+Fts5Structure          size=   32
+Fts5Config             size=  256
+Fts5Storage            size=  144
+Fts5Index              size=  168
+Fts5Table              size=   40
+Fts5Cursor             size=  184
+Fts5DlidxIter          size=    8
+Fts5DlidxLvl           size=   32
+Fts5IndexIter          size=   24
+Fts5Hash               size=   40
+Fts5TokenDataIter      size=   72
+SZ_FTS5ITER(2)=360 (4)=616 (8)=1128 (16)=2152 (32)=4200 (64)=8296
+Vdbe                   size=  344
+VdbeOp                 size=   40
+VdbeCursor             size=  112
+BtCursor               size=  296
+Btree                  size=   72
+MemPage                size=  136
+PgHdr                  size=   80
+PgHdr1                 size=   56
+Mem                    size=   56
+sqlite3                size=  824
+Parse                  size=  432
+KeyInfo                size=   32
+UnpackedRecord         size=   40
+Index                  size=  112
+Table                  size=  120
+WhereLoop              size=  104
+WhereInfo              size=  856
+SrcList                size=    8
+Expr                   size=   72
+ExprList               size=    8
+SubProgram             size=   48
+Trigger                size=   72
+PCache                 size=   80
+PCache1                size=   88
+Pager                  size=  312
+Hash                   size=   24
+HashElem               size=   40
+CollSeq                size=   40
+FuncDef                size=   72
+sqlite3_context        size=   48
+sqlite3_value          size=   56
+StrAccum               size=   32
+Fts5PoslistReader      size=   32
+Fts5DoclistIter        size=   32
+Fts5Buffer             size=   16
+Bitvec                 size=  512
+RowSet                 size=   56
+Column                 size=   16
+Select                 size=  120
+IdList                 size=    8
+With                   size=   16
+Window                 size=  144
+AggInfo                size=   64
+NameContext            size=   56
+Returning              size=  232
+TableLock              size=   24
+--- Fts5Iter
+   base               +0
+   pIndex             +32
+   poslist            +40
+   xSetOutputs        +64
+   nSeg               +72
+   aFirst             +96
+   aSeg               +104
+--- Fts5IndexIter
+   iRowid             +0
+   bEof               +20
+   nData              +16
+--- Fts5SegIter
+   pSeg               +0
+   pLeaf              +16
+   iLeafOffset        +32
+   xNext              +48
+   term               +96
+   iRowid             +112
+   nPos               +120
+--- Fts5Data
+   p                  +0
+   nn                 +8
+   szLeaf             +12
+--- Fts5Config
+   db                 +0
+   zDb                +16
+   zName              +24
+   nCol               +32
+   azCol              +40
+--- Fts5Storage
+   pConfig            +0
+   pIndex             +8
+   aStmt              +48
+--- Fts5Index
+   pConfig            +0
+   pHash              +24
+   pReader            +72
+   rc                 +60
+--- Fts5Table
+   base               +0
+   pConfig            +24
+   pIndex             +32
+--- Fts5Cursor
+   base               +0
+   pStmt              +56
+   pNext              +8
+   ePlan              +32
+   iSpecial           +88
+--- Vdbe
+   db                 +0
+   aOp                +136
+   nOp                +144
+   nOpAlloc           +148
+   aMem               +104
+   nMem               +36
+   nCursor            +40
+   apCsr              +120
+   aVar               +128
+   nVar               +32
+   rc                 +52
+--- VdbeOp
+   opcode             +0
+   p4type             +1
+   p1                 +4
+   p2                 +8
+   p3                 +12
+   p4                 +16
+   nExec              +24
+--- VdbeCursor
+   eCurType           +0
+   iDb                +1
+   nullRow            +2
+   uc                 +40
+   pKeyInfo           +48
+   pgnoRoot           +60
+   aOffset            +80
+   aRow               +88
+--- Mem
+   u                  +0
+   z                  +8
+   n                  +16
+   flags              +20
+   enc                +22
+   db                 +24
+   szMalloc           +32
+   zMalloc            +40
+--- Fts5Structure
+   nRef               +0
+   nSegment           +24
+   nLevel             +28
+   aLevel             +32
+--- PgHdr1
+   page               +0
+   iKey               +16
+   pNext              +24
+   pLruNext           +40
+--- MemPage
+   leaf               +8
+   hdrOffset          +9
+   nCell              +24
+   aData              +80
+   aCellIdx           +96
+   aDataOfst          +104
+   pDbPage            +112
+   xCellSize          +120
+   xParseCell         +128

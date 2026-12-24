@@ -1,0 +1,27 @@
+built /tmp/fce5-aop/sim_f (fts5-filter), /tmp/fce5-aop/sim_dbg, /tmp/fce5-aop/sim_fc
+halt       framing=True rc=0 VACUUM main INTO '/tmp/fce5-aop/ohalt.db': rc=0 extended=0 err=(none)
+  integrity: ('malformed inverted index for FTS5 table main.tx',)
+  pwn: [(381,), (1,)]
+result     framing=True rc=0 VACUUM main INTO '/tmp/fce5-aop/oresult.db': rc=0 extended=0 err=(none)
+  integrity: ('malformed inverted index for FTS5 table main.tx',)
+  pwn: [(127,), (1,)]
+sqlexec    framing=True rc=0 VACUUM main INTO '/tmp/fce5-aop/osqlexec.db': rc=0 extended=0 err=(none)
+  integrity: ('malformed inverted index for FTS5 table main.tx',)
+  pwn: [(381,), (1,)]
+chain      framing=True rc=0 VACUUM main INTO '/tmp/fce5-aop/ochain.db': rc=0 extended=0 err=(none)
+  ERR open out: unsupported file format
+  offset  44 (P2=2): got a1b2000f expected a1b2000f OK
+  offset  52 (P2=4): got a1b20010 expected a1b20010 OK
+  offset  64 (P2=7): got a1b20011 expected a1b20011 OK
+  offset  72 (P2=9): got a1b20012 expected a1b20012 OK
+  offset  76 (P2=10): got a1b2000b expected a1b2000b OK
+  offset  80 (P2=11): got a1b2000c expected a1b2000c OK
+  offset  84 (P2=12): got a1b2000d expected a1b2000d OK
+  offset  88 (P2=13): got a1b2000e expected a1b2000e OK
+  chain result: ALL WRITES PRESENT
+func       framing=True rc=0 VACUUM main INTO '/tmp/fce5-aop/ofunc.db': rc=0 extended=0 err=(none)
+  xz_fake_leaf=0x5353e0 nb_native_probe=0x407896
+  NBPROBE called: a=0x5353e0 b=3 c=0x535410 argv0=0x72ffa773e3b8 u={16706,17220,17734}
+  NBPROBE called: a=0x5353e0 b=3 c=0x535410 argv0=0x72ffa773e3b8 u={16706,17220,17734}
+  integrity: ('malformed inverted index for FTS5 table main.tx',)
+  pwn: [(381,), (1,)]

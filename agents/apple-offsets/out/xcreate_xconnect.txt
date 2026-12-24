@@ -1,0 +1,17 @@
+; ---- FTS5 module xCreate/xConnect -> fts5InitVtab 0x19e8e797c (0x19e8e2c00..0x19e8e2c40)
+0x19e8e2c00: mov      x6, x5                                  
+0x19e8e2c04: mov      x5, x4                                  
+0x19e8e2c08: mov      x4, x3                                  
+0x19e8e2c0c: mov      x3, x2                                  
+0x19e8e2c10: mov      x2, x1                                  
+0x19e8e2c14: mov      x1, x0                                  
+0x19e8e2c18: mov      w0, #1                                  
+0x19e8e2c1c: b        #0x19e8e797c                            
+0x19e8e2c20: mov      x6, x5                                  
+0x19e8e2c24: mov      x5, x4                                  
+0x19e8e2c28: mov      x4, x3                                  
+0x19e8e2c2c: mov      x3, x2                                  
+0x19e8e2c30: mov      x2, x1                                  
+0x19e8e2c34: mov      x1, x0                                  
+0x19e8e2c38: mov      w0, #0                                  
+0x19e8e2c3c: b        #0x19e8e797c                            

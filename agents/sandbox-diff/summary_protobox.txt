@@ -1,0 +1,848 @@
+ABDatabaseDoctor:
+  + "com.apple.CoreServices.coreservicesd"
+ACCFeatureAudioProductService:
+  + "com.apple.CoreServices.coreservicesd"
+ACCHWComponentAuthService:
+  + mach_vm_remap_external
+ACCNowPlayingFeature:
+  + "com.apple.MTLCompilerService"
+ANECompilerService:
+  + F_SETLKW
+ANEStorageMaintainer:
+  + "com.apple.CoreServices.coreservicesd" mach_vm_remap_external
+ASPCarryLog:
+  + task_policy_set
+AccessibilityUIServer:
+  + "com.apple.ScreenTimeSettingsAgent.private" task_policy_set
+AccountSubscriber:
+  + task_policy_set
+AfibBurdenClassifierService:
+  + io_registry_entry_get_property_bin_buf io_service_get_matching_service_bin
+AppIntentsRunnerXPCService:
+  + F_RDADVISE semaphore_destroy
+AppStoreService:
+  + "com.apple.CoreServices.coreservicesd"
+AppleCredentialManagerDaemon:
+  + mach_vm_remap_external
+AppleDeviceQueryService:
+  + io_registry_entry_get_child_iterator
+AppleIntelligenceReportingProcessingService:
+  + "com.apple.CoreServices.coreservicesd"
+AppleQEMUGuestAgent:
+  + mach_vm_remap_external
+AppleVirtualPlatformHIDBridge:
+  + mach_vm_remap_external
+ArchiveService:
+  + MSC_semaphore_signal_trap MSC_semaphore_timedwait_trap MSC_semaphore_wait_trap mach_vm_remap_external semaphore_destroy
+AssetLoader:
+  + mach_vm_remap_external
+AudioConverterHighCapacityService:
+  + mach_vm_remap_external
+BTLEServer:
+  + "com.apple.CoreServices.coreservicesd" "com.apple.idsremoteurlconnectionagent.embedded.auth"
+BluetoothUIService:
+  + "AppleVirtIONeuralEngineDeviceUserClient"
+BrailleTranslationService:
+  + mach_vm_remap_external
+BrowserEngineKit.Intermediary:
+  + "com.apple.CoreServices.coreservicesd" mach_vm_remap_external
+BundleComplicationMigrationService:
+  + "com.apple.CoreServices.coreservicesd"
+CFNetworkAgent:
+  + "apple.cfprefs.system.daemonv1" "apple.cfprefs.user.daemonv1" "com.apple.system.notification_center" SYS_posix_spawn
+CSExattrCryptoService:
+  + mach_vm_remap_external
+CTParserService:
+  + mach_vm_remap_external
+CallAudioService:
+  + host_get_io_master
+Camera:
+  + "com.apple.CoreServices.coreservicesd"
+Campo:
+  + "com.catchingnow.madamada.keyboard"
+CarPlay:
+  + "com.apple.CoreServices.coreservicesd" "com.apple.TextInputUI.SystemKeyboard" "com.apple.iphone.axserver" "com.apple.timed.xpc"
+CategoriesService:
+  + "com.apple.CoreServices.coreservicesd"
+CheckerBoard:
+  + "AppleVirtIONeuralEngineDevice" "com.apple.CoreServices.coreservicesd" "com.apple.dt.xctestd.target" "com.apple.nano.nanoregistry.paireddeviceregistry"
+ClarityBoard:
+  + "com.apple.CoreServices.coreservicesd" "com.apple.StatusKit.subscribe"
+CommCenter:
+  + "com.apple.audio.AURemoteIOServer" "com.apple.coremedia.capturesource" "com.apple.systemstatus" "com.apple.tccd"
+CommCenterMobileHelper:
+  + "com.apple.FileCoordination" "com.apple.idsremoteurlconnectionagent.embedded.auth" task_policy_set
+CommandAndControl:
+  + "com.apple.CoreServices.coreservicesd"
+ContainerMetadataExtractor:
+  + MSC__kernelrpc_mach_port_get_attributes_trap
+ContinuityCaptureAgent:
+  + task_policy_set
+CoreRoutineHelperService:
+  + task_policy_set
+CoreSpotlightService:
+  + "com.apple.FileCoordination"
+DASDelegateService:
+  + mach_vm_remap_external
+DayStreamProcessorService:
+  + "com.apple.CoreServices.coreservicesd"
+DeviceConfigurationSubscriber:
+  + mach_vm_remap_external
+DiagnosticsSessionAvailabilityService:
+  + "com.apple.runningboard"
+EAUpdaterService:
+  + task_policy_set
+EnforcementService:
+  + "com.apple.CoreServices.coreservicesd"
+EscrowSecurityAlert:
+  + "com.apple.CoreServices.coreservicesd"
+FPCKService:
+  + "com.apple.CoreServices.coreservicesd"
+Family:
+  + "com.apple.CoreServices.coreservicesd" SYS_renameatx_np SYS_utimes
+FamilyControlsAgent:
+  + task_policy_set
+FilesystemMetadataSnapshotService:
+  + MSC_swtch_pri SYS_psynch_cvclrprepost SYS_psynch_cvsignal
+FinHealthXPCServices:
+  + task_policy_set
+FinanceImageProcessingService:
+  + "com.apple.CoreServices.coreservicesd"
+FitnessIntelligenceInferenceService:
+  + "com.apple.siri.accessoryinteractions.announce" "com.apple.siri.accessoryinteractions.announce.assistantd"
+GSSCred:
+  + mach_vm_remap_external
+GenericKextUpdaterService:
+  + mach_vm_remap_external
+HearingMLHelperService:
+  + "com.apple.CoreServices.coreservicesd"
+HeuristicInterpreter:
+  + task_policy_set
+HistoricalAnalyzerService:
+  + "com.apple.CoreServices.coreservicesd"
+IDSRemoteURLConnectionAgent:
+  + SIOCGIFLINKQUALITYMETRIC
+IMAutomaticHistoryDeletionAgent:
+  + "com.apple.CoreServices.coreservicesd" task_policy_set
+IMDMessageServicesAgent:
+  + task_policy_set
+IOAccelMemoryInfoCollector:
+  + mach_vm_remap_external
+IOMFB_bics_daemon:
+  + mach_vm_remap_external
+IPConfigurationHelper:
+  + "com.apple.timed.xpc"
+ImageConversionService:
+  + "AppleJPEGDriverUserClient" "IOSurfaceAcceleratorClient" "com.apple.accessibility.AXBackBoardServer" "com.apple.fontservicesd"
+InputUI:
+  + "com.apple.bird" "com.apple.bird.token" "com.apple.remote-text-editing-legacy" "com.apple.rti-screencontinuity" "com.apple.rti-stagertool" "com.apple.sharing.remote-text-editing" task_policy_set
+IntelligencePlatformComputeService:
+  + task_policy_set
+IntelligentLight:
+  + task_policy_set
+InteractiveLegacyProfilesSubscriber:
+  + mach_vm_remap_external
+LegacyProfilesSubscriber:
+  + mach_vm_remap_external
+MIBULoopbackServerHelper:
+  + "apple.cfprefs.user.daemonv1" "com.apple.cfprefsd.daemon.system"
+Managed Background Assets Helper Service:
+  + "com.apple.CoreServices.coreservicesd" "com.apple.timed.xpc"
+ManagedSettingsSubscriber:
+  + mach_vm_remap_external
+MessagesViewService:
+  + "com.apple.CoreServices.coreservicesd"
+MobileGestaltHelper:
+  + io_iterator_is_valid
+MomentsUIService:
+  + task_policy_set
+NANDTaskScheduler:
+  + "com.apple.CoreServices.coreservicesd" SYS_iopolicysys task_create_identity_token
+NPKCompanionAgent:
+  + "apple.cfprefs.system.daemonv1" "apple.cfprefs.user.daemonv1" "apple.shm.notification_center" "com.apple.CoreServices.coreservicesd"
+NRDUpdated:
+  + "com.apple.xpc.activity.unmanaged"
+NTKFaceSnapshotService:
+  + "com.apple.CoreServices.coreservicesd"
+NewsScoringService:
+  + MSC_mk_timer_arm_leeway
+PassKitWrapperXPCServiceUI:
+  + "com.apple.accessibility.AXBackBoardServer"
+PerfPowerServices:
+  + SYS_lchown
+PerfPowerServicesExtended:
+  + "com.apple.CoreServices.coreservicesd"
+PersonalizedSensingService:
+  + "com.apple.timed.xpc"
+Photos:
+  + "anomaly.hex.mobile.keyboard" "com.apple.CoreServices.coreservicesd" "com.apple.replayd" "com.roeyaretzki.AK.EnglishKeyboard" task_policy_set
+ProductKitService:
+  + SYS_iopolicysys
+PromotedContentJetService:
+  + "com.apple.fairplayd" task_create_identity_token
+ReportCrashService:
+  + SYS_fgetattrlist
+ResolverService:
+  + mach_vm_remap_external
+SPIHelper-iOS:
+  + "com.apple.CoreServices.coreservicesd" MSC_mk_timer_arm_leeway
+STExtractionService:
+  + mach_vm_remap_external
+SUCoreHelperService:
+  + "com.apple.CoreServices.coreservicesd" "com.apple.dt.testmanagerd.uiprocess" developer-mode task_create_identity_token
+ScreenTimeAgent:
+  + "/var/mobile/Library/Preferences/com.apple.ScreenTimeAgent.accessresponder" "AppleKeyStore" "apple.cfprefs.system.daemonv1" "apple.cfprefs.user.daemonv1" "com.apple.identityservicesd.nsxpc" "com.apple.privacyaccountingd" "com.apple.system.notification_center" task_policy_set
+ScreenTimeSettingsAgent:
+  + MSC__kernelrpc_mach_port_get_attributes_trap
+SensorKitALSHelper:
+  + "com.apple.CoreServices.coreservicesd"
+ServicesAccountLinkingService:
+  + SIOCGCONNINFO SYS_getsockname
+SessionFilterPreferenceProvider:
+  + mach_vm_remap_external
+SessionFilterRecordingUpdater:
+  + mach_vm_remap_external
+SeymourAppStoreService:
+  + F_RDADVISE
+SharingXPCHelper:
+  + task_policy_set
+SidebarFileDispatcherService:
+  + mach_vm_remap_external
+Siri AI:
+  + "com.JoeHolt.SwiftBoard1.Keyboard" "com.apple.TextInputUI.SystemKeyboard" "com.apple.assistant.device-context" "com.apple.cdp.daemon" "com.apple.homehubd.manage" "com.apple.internal.soundautoconfigservice" "com.apple.mediaartworkd.xpc" "com.apple.proactive.visual-action-prediction" "com.apple.siri.deviceselection" "com.apple.siri.tether" "com.apple.soundboardservices.server" "com.apple.usernotifications.usernotificationservice" "com.apple.vani.ios.keyboard" "com.kurdapps.ckb.qwerty" "com.roeyaretzki.AK.HebrewKeyboard"
+SiriHeadlessService:
+  + SIOCGIFCONSTRAINED SIOCGIFDELEGATE SIOCGIFEXPENSIVE SIOCGIFFLAGS SIOCGIFFUNCTIONALTYPE SIOCGIFLINKQUALITYMETRIC SIOCGIFMTU SIOCGIFULTRACONSTRAINED socket-ioctl
+SiriSuggestionsBookkeepingService:
+  + task_policy_set
+SiriTTSTrainingAgent:
+  + io_service_get_matching_service_bin
+SoftwareUpdateUIService:
+  + "com.apple.SystemConfiguration.configd" "com.apple.timed.xpc"
+Spotlight:
+  + "com.apple.GSSCred" "keyboard-flush.boot" SYS_wait4 SYS_wait4_nocancel ipc-posix-sem-create task_policy_set
+SpringBoard:
+  + "com.apple.relaunch-reporter.deny-probe" "com.apple.siri.accessoryinteractions.announce" "com.apple.siri.accessoryinteractions.announce.assistantd" task_policy_set
+StatusKitAgent:
+  + APFSIOC_GET_PURGEABLE_FILE_FLAGS SYS_flistxattr mach_vm_page_range_query
+SystemIntents:
+  + "com.apple.intents.intents-helper"
+TelemetryDiskChecker:
+  + "com.apple.CoreServices.coreservicesd"
+ThreeBarsXPCService:
+  + "com.apple.managedconfiguration.profiled.public"
+TodayFeedConfigDecoder:
+  + MSC_mk_timer_arm_leeway MSC_mk_timer_cancel host_get_io_master
+TrustMe:
+  + "com.apple.FileCoordination"
+UARPAssetManagerServiceMobileAsset:
+  + "com.apple.CoreServices.coreservicesd" MSC_semaphore_signal_trap MSC_semaphore_timedwait_trap SYS_fsetxattr mach_vm_copy mach_vm_remap_external
+UARPUpdaterServiceHID:
+  + "com.apple.FileCoordination"
+UARPUpdaterServiceLegacyAudio:
+  + task_policy_set
+USBCAccessoryUpdaterService:
+  + "com.apple.FileCoordination" 4 SYS_renameat mac-syscall-number mach_vm_copy
+UserEventAgent:
+  + task_policy_set
+UserFontManager:
+  + F_OFD_SETLKWTIMEOUT
+UserFontServices:
+  + mach_vm_remap_external
+ValidUpdater:
+  + SYS_renameatx_np
+WatchEnrollmentSubscriber:
+  + mach_vm_remap_external
+WiFiCloudAssetsXPCService:
+  + mach_vm_remap_external
+WorkoutKitXPCService:
+  + task_policy_set
+accountsd:
+  + "AppleM2ScalerCSCDriver" task_policy_set
+adid:
+  + mach_vm_remap_external
+agentmanagerd:
+  + "com.apple.CoreServices.coreservicesd" "com.apple.iokit.powerdxpc"
+agentstored:
+  + "AppleM2ScalerParavirtDriver" "IOSurfaceAcceleratorParavirtClient" SYS_getrusage io_service_close task_policy_set
+akd:
+  + "apple.shm.notification_center" "com.apple.cfnetwork.cfnetworkagent" "com.apple.nano.nanoregistry.paireddeviceregistry"
+amsaccountsd:
+  + SYS_setattrlist
+amsengagementd:
+  + SYS_getrusage task_policy_set
+amsondevicestoraged:
+  + SYS_faccessat
+analyticsagent:
+  + "com.apple.airplay.endpoint.xpc" "com.apple.iap2d.xpc" "com.apple.iapd.xpc"
+aned:
+  + F_SETLKW
+announced:
+  + task_policy_set
+anomalydetectiond:
+  + "IOHIDEventServiceFastPathUserClient" SYS_thread_selfusage io_connect_get_service
+aonsensed:
+  + "com.apple.CoreServices.coreservicesd" task_policy_set
+appconduitd:
+  + "com.apple.CoreServices.coreservicesd"
+appinstallationmetricsd:
+  + "com.apple.CoreServices.coreservicesd" "com.apple.symptom_diagnostics"
+appleaccountd:
+  + task_policy_set
+appleh13camerad:
+  + "com.apple.appleh13camerad" SYS_setgid
+appleh16camerad:
+  + SYS_setgid SYS_setuid
+appleidsetupd:
+  + "com.apple.CoreServices.coreservicesd" "com.apple.idsremoteurlconnectionagent.embedded.auth" task_policy_set
+appmanagedfeaturesd:
+  + "com.apple.CoreServices.coreservicesd" task_create_identity_token
+appprotectiond:
+  + SYS_fileport_makefd
+appstorecomponentsd:
+  + "AppleKeyStoreUserClient" "apple.shm.notification_center" "com.apple.CoreServices.coreservicesd" "com.apple.linkd.application-service" "com.apple.linkd.autoShortcut" "com.apple.trustd" "com.apple.usymptomsd" task_create_identity_token
+appstored:
+  + "AppleKeyStore" "apple.cfprefs.system.daemonv1" "apple.cfprefs.user.daemonv1" "com.apple.AppSSO.service-xpc" "com.apple.AssetCacheLocatorService" "com.apple.SystemConfiguration.DNSConfiguration" "com.apple.accountsd.accountmanager" "com.apple.dnssd.service" "com.apple.duetactivityscheduler" "com.apple.frontboard.systemappservices" "com.apple.identityservicesd.embedded.auth" "com.apple.lsd.advertisingidentifiers" "com.apple.nsurlsessiond" "com.apple.system.notification_center" "com.apple.trustd" "purplebuddy.sentinel" SYS_flock mach_vm_page_range_query task_policy_set
+apsd:
+  + "com.apple.idsremoteurlconnectionagent.embedded.auth"
+arkitd:
+  + "AppleParavirtGPU"
+asd:
+  + "com.apple.CoreServices.coreservicesd" task_policy_set
+askpermissiond:
+  + "IOSurfaceAcceleratorParavirtClient" MSC_pid_for_task io_connect_set_notification_port_64 io_registry_entry_create_iterator
+asktod:
+  + NECP_CLIENT_ACTION_COPY_UPDATED_RESULT_FINAL
+assessmentagent:
+  + "com.apple.FileCoordination" SYS_rename
+assetsd:
+  + "AppleCamera" "com.apple.mobileassetd.v2" APFSIOC_PURGEABLE_GET_FILE_INFO task_policy_set
+assistant_cdmd:
+  + task_policy_set
+assistant_service:
+  + "com.apple.CloudSharing.SPIHelper-iOS" task_policy_set
+assistantd:
+  + task_policy_set
+atc:
+  + task_policy_set
+attributionkitd:
+  + "com.apple.CoreServices.coreservicesd"
+audioaccessoryd:
+  + "com.apple.identityservicesd.nsxpc" task_policy_set
+audioanalyticsd:
+  + "com.apple.CoreServices.coreservicesd" "com.apple.siri.orchestration.capabilities" task_policy_set
+audiomxd:
+  + task_policy_set
+avatarsd:
+  + task_policy_set
+avconferenced:
+  + task_policy_set
+backgroundassets.user:
+  + "com.apple.backgroundassets.bapoc.absent" "com.apple.cloudd" "com.apple.tccd" "com.apple.xpc.activity.unmanaged" SYS_dup2 SYS_fsetxattr
+batteryintelligenced:
+  + "com.apple.CARenderServer"
+biomed:
+  + task_policy_set
+biomesyncd:
+  + "com.apple.identityservicesd.nsxpc"
+biometrickitd:
+  + "/usr/local/bin/xcvmtouchid" "XCVMACMGrant" "XCVMACMGrantUserClient" internal-build
+bird:
+  + "com.apple.CoreServices.coreservicesd"
+bluetoothd:
+  + "AppleCredentialManager" "com.apple.deviceconfigurationd.consumer" "com.apple.deviceconfigurationd.publisher"
+bluetoothuserd:
+  + "com.apple.CoreServices.coreservicesd" "com.apple.FileCoordination"
+bubbled:
+  + "com.apple.manageddeviceactivityd.usermanager.sync"
+budd:
+  + "com.apple.CoreServices.coreservicesd" task_create_identity_token
+calaccessd:
+  + task_policy_set
+callintelligenced:
+  + "com.apple.identityservicesd.nsxpc" "com.apple.recap-services.service"
+cameracaptured:
+  + task_policy_set
+cameraispd:
+  + "com.apple.cameraispd" SYS_chmod SYS_chown SYS_fork SYS_setitimer mach_ports_register
+captiveagent:
+  + "apple.cfprefs.system.daemonv1" "apple.cfprefs.user.daemonv1" "apple.shm.notification_center" "com.apple.AppSSO.service-xpc" "com.apple.SystemConfiguration.configd" "com.apple.dnssd.service" "com.apple.timed.xpc" "com.apple.trustd" "com.apple.usymptomsd" clock_get_time
+caraccessoryd:
+  + "com.apple.CoreServices.coreservicesd"
+cdpd:
+  + "com.apple.CoreServices.coreservicesd"
+chronod:
+  + "com.apple.linkd.liveactivity" "com.apple.misagent" task_policy_set
+ciphermld:
+  + "com.apple.CoreServices.coreservicesd" SYS_getsockname task_create_identity_token
+cksharingmanagementd:
+  + "com.apple.CoreServices.coreservicesd" "com.apple.cloudkit.audience-provider.com.apple.cksharing.lab"
+cloudphotod:
+  + "com.apple.CoreServices.coreservicesd"
+cloudtelemetryd:
+  + SYS_getsockname
+com.apple.BarcodeSupport.Helper:
+  + mach_vm_remap_external
+com.apple.BarcodeSupport.ParsingService:
+  + mach_vm_remap_external
+com.apple.Bridge.appremoval:
+  + "com.apple.CoreServices.coreservicesd"
+com.apple.CallKit.CallDirectoryMaintenance:
+  + thread_policy_set
+com.apple.FTLivePhotoService:
+  + "com.apple.CoreServices.coreservicesd"
+com.apple.IdentityLookup.MessageFilter:
+  + MSC_semaphore_timedwait_trap SYS_setitimer
+com.apple.MessageSecurity.MSTimestampXPCService:
+  + SIOCGCONNINFO SYS_getsockname
+com.apple.MobileAsset.DownloadService.Builtin:
+  + task_policy_set
+com.apple.MobileSoftwareUpdate.CleanupPreparePathService:
+  + "com.apple.wifi.manager" MSC__kernelrpc_mach_port_get_attributes_trap
+com.apple.MobileStore.appremoval:
+  + mach_vm_remap_external
+com.apple.NeighborhoodActivityConduitService:
+  + "AppleKeyStore" "apple.cfprefs.system.daemonv1" "apple.cfprefs.user.daemonv1" task_policy_set
+com.apple.PerformanceTrace.PerformanceTraceService:
+  + "/usr/bin/plutil" "com.apple.CoreServices.coreservicesd"
+com.apple.SensorKit.SKMediaEventsHelper:
+  + mach_vm_remap_external
+com.apple.SensorKitAppHelper:
+  + "com.apple.CoreServices.coreservicesd"
+com.apple.StreamingUnzipService:
+  + mach_vm_remap_external
+com.apple.Translate.appremoval:
+  + mach_vm_remap_external
+com.apple.Virtualization.VirtualMachine:
+  + F_PREALLOCATE SYS_fchmodat SYS_fremovexattr SYS_getpeername SYS_linkat SYS_mkfifoat SYS_mknodat SYS_symlinkat
+com.apple.accessibility.mediaaccessibilityd:
+  + mach_vm_remap_external
+com.apple.accounts.dom:
+  + "com.apple.CoreServices.coreservicesd" "com.apple.photos.service" MSC_pid_for_task io_connect_set_notification_port_64 io_registry_entry_create_iterator
+com.apple.automation.defaultslockdownserviced:
+  + mach_vm_remap_external
+com.apple.dt.DTConditionInducerSupportService:
+  + "com.apple.CoreServices.coreservicesd"
+com.apple.dt.instruments.dtsecurity:
+  + mach_vm_remap_external
+com.apple.health.records.assembler:
+  + "com.apple.FileCoordination"
+com.apple.migrationpluginwrapper:
+  + F_SETNOSIGPIPE
+com.apple.mobilemail.appremoval:
+  + mach_vm_remap_external
+com.apple.news:
+  + "com.apple.CoreServices.coreservicesd"
+com.apple.photos.ImageConversionService:
+  + "com.apple.CoreServices.coreservicesd" "com.apple.identityservicesd.nsxpc" "com.apple.symptom_diagnostics" task_policy_set
+com.apple.photos.VideoConversionService:
+  + "com.apple.CoreServices.coreservicesd"
+com.apple.sbd:
+  + SYS_dup2 mach_vm_read_overwrite
+com.apple.siri.embeddedspeech:
+  + task_policy_set
+com.apple.weatherkit.authservice:
+  + "com.apple.CoreServices.coreservicesd" SYS_renameat task_create_identity_token
+communicationtrustd:
+  + "com.apple.cfnetwork.cfnetworkagent" F_FULLFSYNC thread_policy
+companion_proxy:
+  + MSC_task_dyld_process_info_notify_get
+companionappd:
+  + SYS_fstat SYS_fstat_extended SYS_lstat SYS_lstat_extended SYS_stat SYS_stat_extended
+companiond:
+  + "com.apple.CoreServices.coreservicesd" "com.apple.FileCoordination" SYS_fsetxattr
+companionfindlocallyd:
+  + SYS_fstat SYS_fstat_extended SYS_lstat SYS_lstat_extended SYS_stat SYS_stat_extended
+conversationd:
+  + "com.apple.siri.orchestration.capabilities" SYS_accept SYS_listen
+corecaptured:
+  + "apple.cfprefs.user.daemonv1" 12 ipc-posix-shm-write-data mac-syscall-number
+coreduetd:
+  + task_policy_set
+coreidvd:
+  + SYS_fchdir
+corepersonalizationd:
+  + "com.apple.CoreServices.coreservicesd" "com.apple.audio.AudioComponentRegistrar" "com.apple.audioanalyticsd" "com.apple.fairplayd.versioned" "com.apple.siri.uaf.subscription.service" "com.apple.symptom_diagnostics" "com.apple.watchlistd.xpc" "com.apple.xpc.amsengagementd"
+corerepaird:
+  + "apple.cfprefs.user.daemonv1" ipc-posix-shm-write-data task_policy_set
+coreservicesd:
+  + mach_vm_remap_external
+corespeechd:
+  + MSC_mach_wait_until task_policy_set
+dataaccessd:
+  + "apple.cfprefs.system.daemonv1" "apple.cfprefs.user.daemonv1" "com.apple.system.notification_center" task_policy_set
+datamigratorhelper:
+  + SYS_iopolicysys
+deferredmediad:
+  + "com.apple.CoreServices.coreservicesd"
+deleted:
+  + "com.apple.PerfPowerTelemetryClientRegistrationService"
+demod_helper:
+  + "com.apple.featureflags.shm"
+destinationd:
+  + "com.apple.Maps.MapsSync.shared" F_OFD_SETLKWTIMEOUT
+devicecheckd:
+  + SYS_fileport_makefd
+deviceconfigurationd:
+  + "com.apple.CoreServices.coreservicesd" "com.apple.dt.testmanagerd.uiprocess" developer-mode task_create_identity_token
+diagnosticextensionsd:
+  + "com.apple.CoreServices.coreservicesd" task_create_identity_token
+diagnosticspushd:
+  + mach_vm_remap_external
+diskimagescontroller:
+  + mach_vm_remap_external
+diskimagesiod:
+  + mach_vm_remap_external
+dockaccessoryd:
+  + "com.apple.CoreServices.coreservicesd"
+documentprocessingd:
+  + "com.apple.OSLogService" "com.apple.cascade.donationrequest.Siri.ConversationRecap"
+donotdisturbd:
+  + task_policy_set
+doorsd:
+  + "com.apple.CoreServices.coreservicesd"
+druid:
+  + "com.apple.CoreServices.coreservicesd" "com.apple.TextInputUI.SystemKeyboard" host_statistics_from_user
+dtfetchsymbolsd:
+  + "com.apple.logd.events"
+dtfilesandboxd:
+  + mach_vm_remap_external
+dtfileserviced:
+  + "com.apple.CoreServices.coreservicesd" task_create_identity_token
+duetexpertd:
+  + task_policy_set
+eapolclient:
+  + "IOUserNetworkEthernet"
+ecosystemanalyticsd:
+  + "com.apple.CoreServices.coreservicesd"
+eventkitsyncd:
+  + "com.apple.CoreServices.coreservicesd"
+exchangesyncd:
+  + SYS_fileport_makefd task_policy_set
+facetimemessagestored:
+  + "com.apple.FileCoordination" task_policy_set
+fairplaydeviceidentityd:
+  + io_registry_entry_in_plane mach_vm_remap_external
+familycircled:
+  + "com.apple.UsageTrackingAgent.private" "com.apple.springboard.services" F_DUPFD_CLOEXEC io_service_add_interest_notification_64
+fileindexerd:
+  + "com.apple.CoreServices.coreservicesd" task_policy_set
+fileproviderd:
+  + task_policy_set
+financed:
+  + task_policy_set
+fitcored:
+  + "com.apple.modelmanager"
+fitcoresessiond:
+  + "com.apple.CoreServices.coreservicesd"
+fitnesscoachingd:
+  + task_policy_set
+followupd:
+  + 5 F_NOCACHE F_PREALLOCATE F_SINGLE_WRITER SYS_clonefileat SYS_fchflags SYS_fchmod_extended SYS_fchown SYS_ffsctl SYS_fgetxattr SYS_flistxattr SYS_fsetattrlist SYS_listxattr mac-syscall-number
+fskitd:
+  + "com.apple.containermanagerd.system" "com.apple.distributed_notifications@1v3" 5 mac-syscall-number
+gamecontrollerd:
+  + task_policy_set
+gamed:
+  + task_policy_set
+generativeexperiencesd:
+  + task_policy_set
+generativelearningd:
+  + "com.apple.biome.PublicStreamAccessService" "com.apple.biome.access.user"
+gputoolsserviced:
+  + "com.apple.CoreServices.coreservicesd"
+guidedbrowsingd:
+  + SYS_faccessat SYS_iopolicysys
+hangreporter:
+  + io_registry_entry_get_child_iterator
+hangtelemetryd:
+  + mach_vm_remap_external
+healthappd:
+  + "com.apple.healthchatd" task_policy_set
+healthchatd:
+  + "com.apple.CoreServices.coreservicesd"
+healthcontentd:
+  + "com.apple.coremedia.asset.xpc" SYS_access_extended
+healthd:
+  + SYS_setattrlist
+heartbeatd:
+  + mach_vm_remap_external
+heartratecoordinatord:
+  + "com.apple.CoreServices.coreservicesd" host_request_notification task_create_identity_token
+homed:
+  + "com.apple.FileCoordination" "com.apple.coremedia.mediaplaybackd.assetdownloader.xpc" "com.apple.mobilestoredemod" SYS_fpathconf SYS_symlink task_policy_get task_policy_set
+iWorkFileFormat:
+  + "com.apple.CoreServices.coreservicesd"
+iapauthd:
+  + MSC__kernelrpc_mach_port_request_notification_trap MSC__kernelrpc_mach_port_type_trap SYS_close SYS_munmap SYS_persona _mach_make_memory_entry mach_port_is_connection_for_service
+iapd:
+  + "com.apple.accessibility.AXBackBoardServer" "com.apple.frontboard.systemappservices" "com.apple.system.notification_center" SYS_chmod SYS_chown SYS_posix_spawn SYS_setgid SYS_setitimer SYS_setuid
+icloudmailagent:
+  + task_policy_set
+icloudsubscriptionoptimizerd:
+  + NECP_CLIENT_ACTION_ACQUIRE_AGENT_TOKEN
+icloudwebd:
+  + "com.apple.ABDatabaseDoctor" "com.apple.ManagedSettingsAgent.publisher" "com.apple.ScreenTimeAgent.communication" "com.apple.ScreenTimeAgent.private" "com.apple.ScreenTimeSettingsAgent.private" "com.apple.StatusKit.subscribe" "com.apple.biome.PublicStreamAccessService" "com.apple.biome.access.user" "com.apple.businessservicesd" "com.apple.contacts.poster.api" "com.apple.contactsd" "com.apple.coreduetd.knowledge" "com.apple.corerecents.recentsd" "com.apple.dmd.emergency-mode" "com.apple.dmd.policy" "com.apple.familycircle.agent" "com.apple.frontboard.systemappservices" "com.apple.geod" "com.apple.inputanalyticsd" "com.apple.lsd.xpc" "com.apple.remindd" "com.apple.synapse.backlink-service" "com.apple.telephonyutilities.callservicesdaemon.callcapabilities" "com.apple.telephonyutilities.callservicesdaemon.callstatecontroller" "com.apple.telephonyutilities.callservicesdaemon.conversationmanag
+iconservicesagent:
+  + task_policy_set
+imageplaygroundd:
+  + task_policy_set
+inboxupdaterd:
+  + "/usr/bin/atos" SYS_dup2 TIOCSCTTY
+ind:
+  + task_policy_set
+inputanalyticsd:
+  + "com.apple.generativeexperiences.ExternalProviderTCCManagingXPC" task_policy_set
+installcoordination_proxy:
+  + SYS_chflags
+installcoordinationd:
+  + task_policy_set
+intelligencecontextd:
+  + "com.apple.CoreServices.coreservicesd" task_create_identity_token task_policy_set
+intelligenceflowd:
+  + "com.apple.linkd.liveactivity" "com.apple.uiintelligenced" "com.apple.usernotifications.usernotificationsettingsservice" task_policy_set
+intelligenceplatformd:
+  + task_policy_set
+intelligentroutingd:
+  + task_policy_set
+intentrecommendd:
+  + "com.apple.CoreServices.coreservicesd"
+itunescloudd:
+  + "com.apple.contacts.poster.api" "com.apple.contactsd"
+kbd:
+  + "com.apple.iohideventsystem"
+knowledgeconstructiond:
+  + task_policy_set
+languageassetd:
+  + "com.apple.CoreServices.coreservicesd"
+linkd:
+  + "apple.shm.notification_center" "com.apple.FileCoordination" "com.apple.linkd.liveactivity" MSC__kernelrpc_mach_port_extract_member_trap SYS_getrusage
+liveactivitiesd:
+  + "com.apple.identityservicesd.nsxpc" task_policy_set
+localizationswitcherd:
+  + "AppleVirtIONeuralEngineDevice" io_iterator_next task_policy_set
+lockdownmoded:
+  + task_policy_set
+logd_helper:
+  + mach_vm_remap_external
+mDNSResponderHelper:
+  + mach_vm_remap_external
+managedappdistributiond:
+  + "com.apple.AssetCacheLocatorService" task_policy_set
+mapinspectord:
+  + SYS_fstatfs64
+mapspushd:
+  + "com.apple.Maps.MapsSync.shared"
+matd:
+  + SYS_fork mach_ports_register
+mc_mobile_tunnel:
+  + "com.apple.mobilerepair.shipmode"
+mdmd:
+  + "com.apple.mobilerepair.shipmode" task_policy_set
+mediaanalysisd:
+  + task_policy_set
+medialibraryd:
+  + "apple.shm.notification_center" 5 SYS_pipe mac-syscall-number
+mediaplaybackd:
+  + task_policy_set
+mediaremoted:
+  + SYS_setitimer task_policy_set
+mediasetupd:
+  + "com.apple.FileCoordination"
+merchantd:
+  + task_policy_set
+migrationd:
+  + "com.apple.CoreServices.coreservicesd"
+misagent:
+  + mach_vm_remap_external
+mlruntimed:
+  + "com.apple.CoreServices.coreservicesd"
+mobile_diagnostics_relay:
+  + mach_vm_remap_external
+mobileassetd:
+  + task_policy_set
+momentsd:
+  + task_policy_set
+momentslited:
+  + "com.apple.CoreServices.coreservicesd" task_create_identity_token
+mstreamd:
+  + "AppleM2ScalerParavirtDriver" "com.apple.CoreServices.coreservicesd" "com.apple.FileCoordination" task_policy_set
+mtmergeprops:
+  + mach_vm_remap_external
+musicd:
+  + "com.apple.CoreServices.coreservicesd" "com.apple.musicd.NotifyMeService"
+nanoappregistryd:
+  + "com.apple.CoreServices.coreservicesd" SYS_fstat SYS_fstat_extended SYS_lstat SYS_lstat_extended SYS_stat SYS_stat_extended
+nanobackupd:
+  + "com.apple.CoreServices.coreservicesd"
+nanopassd:
+  + "apple.cfprefs.user.daemonv1" "com.apple.cfprefsd.daemon.system" "com.apple.system.notification_center" SYS_close_nocancel SYS_statfs64 SYS_write_nocancel
+nanoregistryd:
+  + mach_vm_read_overwrite
+nanoregistrylaunchd:
+  + mach_vm_remap_external
+nanotimekitcompaniond:
+  + task_policy_set
+naturallanguaged:
+  + "com.apple.CoreServices.coreservicesd"
+navd:
+  + "com.apple.Maps.MapsSync.shared"
+nebulad:
+  + io_registry_entry_get_child_iterator task_policy_set
+networkdiagnosticsd:
+  + "apple.cfprefs.user.daemonv1" "com.apple.CoreServices.coreservicesd" ipc-posix-shm-write-data task_create_identity_token
+newsd:
+  + "AppleVideoToolboxParavirtualizationUserClient"
+notification_proxy:
+  + mach_vm_remap_external
+nsattributedstringagent:
+  + "com.apple.AuthenticationServices.AuthenticationServicesAgent.PhoneNumberVerification" "com.apple.CoreServices.coreservicesd"
+nsurlsessiond:
+  + "com.apple.coremedia.asset.xpc"
+pairedunlockd:
+  + mach_vm_remap_external
+passd:
+  + SYS_symlinkat task_policy_set
+pcapd:
+  + mach_vm_remap_external
+pebbleplayd:
+  + "com.apple.backboard.hid-services.xpc" "com.apple.intelligenceflow.uiContext" mach_port_extract_right
+peopled:
+  + "com.apple.CoreServices.coreservicesd"
+perceptiond:
+  + task_create_identity_token task_policy_set
+perfdiagsselfenabled:
+  + "apple.cfprefs.user.daemonv1" ipc-posix-shm-write-data
+photosfaced:
+  + task_policy_set
+postersyncd:
+  + "com.apple.CoreServices.coreservicesd" task_create_identity_token
+powerd:
+  + "AppleBatteryAuth" "TrustedBatteryDataRequest" iokit-property iokit-set-properties
+powerexperienced:
+  + "apple.cfprefs.user.daemonv1" ipc-posix-shm-write-data
+profiled:
+  + task_policy_set
+progressd:
+  + "com.apple.timed.xpc"
+proximitycontrold:
+  + "com.apple.CoreServices.coreservicesd"
+ptpd:
+  + task_policy_set
+rapportd:
+  + "apple.cfprefs.system.daemonv1" "apple.cfprefs.user.daemonv1" "com.apple.securityd" "com.apple.system.notification_center" SYS_setitimer
+relatived:
+  + "com.apple.CoreServices.coreservicesd"
+remindd:
+  + task_policy_set
+remoteappintentsd:
+  + "com.apple.CoreServices.coreservicesd"
+remotemediaservicesd:
+  + io_connect_method io_service_close
+remotepairingdeviced:
+  + SYS_rename io_service_close
+retimerd:
+  + SYS_fstatfs SYS_statfs
+reversetemplated:
+  + task_policy_set
+revisiond:
+  + F_GETFD
+routined:
+  + "com.apple.Maps.MapsSync.shared" task_policy_set
+safetyalertsd:
+  + "com.apple.siri.uaf.service" "com.apple.siri.uaf.subscription.service" "com.apple.symptom_diagnostics"
+safetycheckd:
+  + "com.apple.Maps.MapsSync.shared"
+searchd:
+  + task_policy_set
+searchtoold:
+  + "AppleM2ScalerCSCDriver" "com.apple.CallHistorySyncHelper" "com.apple.CoreServices.coreservicesd" "com.apple.facetimemessagestored.service" "com.apple.generativeexperiences.agentSessionStore" "com.apple.icloud.searchpartyd.beaconmanager.simplebeacon" "com.apple.passd.library" "com.apple.routined.registration" SYS_getrusage
+securityresearchdevice-init:
+  + SYS_connectx
+sensornetd:
+  + host_request_notification
+shazamd:
+  + "com.apple.CoreServices.coreservicesd"
+shazameventsd:
+  + SYS_getsockname
+signpost_reporter:
+  + "com.apple.CoreServices.coreservicesd"
+siriactionsd:
+  + task_policy_set
+sirievaluationd:
+  + "com.apple.mobile.keybagd.UserManager.xpc"
+siriinferenced:
+  + task_policy_set
+siriknowledged:
+  + task_policy_set
+sirittsd:
+  + task_policy_set
+siriusergroundingd:
+  + "AppleVirtIONeuralEngineDeviceUserClient" "com.apple.biome.access.user"
+skateboardcompaniond:
+  + mach_vm_remap_external
+sociallayerd:
+  + task_policy_set
+softposreaderd:
+  + "com.apple.iohideventsystem" MSC__kernelrpc_mach_port_get_attributes_trap
+softwareupdateservicesd:
+  + "com.apple.coremedia.videocodecd.compressionsession" task_policy_set
+soundanalysisd:
+  - host_get_clock_service host_info io_service_open_extended kernel-mig-routine mach_exception_raise mach_exception_raise_state mach_exception_raise_state_identity mach_port_get_context_from_user mach_vm_reallocate semaphore_create task_info_from_user task_restartable_ranges_register task_restartable_ranges_synchronize vm_reallocate vm_remap_external
+  + "apple.cfprefs.system.daemonv1" "apple.cfprefs.user.daemonv1" "com.apple.OSLogService" "com.apple.runningboard" "com.apple.soundanalysisd" "com.apple.system.notification_center" "com.apple.tccd" F_PREALLOCATE F_SINGLE_WRITER MSC_iokit_user_client_trap SYS_chmod SYS_clonefileat SYS_dup2 SYS_execve SYS_fchflags SYS_fchmod SYS_fchmod_extended SYS_fchown SYS_ffsctl SYS_fgetxattr SYS_flistxattr SYS_fsetxattr SYS_getattrlistbulk SYS_mkfifo SYS_pipe SYS_posix_spawn SYS_renameat SYS_rmdir SYS_unlink SYS_unlinkat SYS_utimes syscall-mig
+speechmaintenanced:
+  + "com.apple.audio.AudioComponentRegistrar" F_SETPROTECTIONCLASS SYS_kqueue_workloop_ctl task_policy_set
+spindump:
+  + mach_ports_lookup
+splashboardd:
+  + "com.apple.AppSSO.service-xpc" "com.apple.audio.AudioSession" "com.apple.audioanalyticsd" "com.apple.coremedia.routediscoverer.xpc" "com.apple.trustd" "com.apple.usymptomsd" "com.apple.webinspector" "vnguard" 1 F_GETCONFINED F_OFD_SETLK F_SETPROTECTIONCLASS NECP_CLIENT_ACTION_ADD_FLOW NECP_CLIENT_ACTION_REMOVE SYS_listxattr SYS_openat_dprotected_np SYS_quotactl SYS_setxattr mac-policy-name mac-syscall-number system-mac-syscall with-filter
+sportsd:
+  + "com.apple.CoreServices.coreservicesd"
+spotlightknowledged:
+  + task_policy_set
+srsupporttool:
+  + SYS_persona
+suggestd:
+  + task_policy_set
+swiftuitraced:
+  + MSC_semaphore_signal_trap MSC_semaphore_wait_trap SYS___channel_get_info SYS___channel_open SYS___channel_sync SYS___nexus_create SYS___nexus_deregister SYS___nexus_destroy SYS___nexus_open SYS___nexus_register SYS___nexus_set_opt SYS_csops_audittoken SYS_gethostuuid host_get_io_master io_iterator_next io_registry_entry_get_child_iterator io_registry_entry_get_properties_bin_buf io_server_version io_service_get_matching_service io_service_get_matching_service_bin semaphore_destroy
+tailspind:
+  + F_SETLEASE
+textcomposerd:
+  + "com.apple.CoreServices.coreservicesd"
+textunderstandingd:
+  + "com.apple.CoreServices.coreservicesd" host_request_notification task_policy_set
+timed:
+  + "com.apple.idsremoteurlconnectionagent.embedded.auth"
+tipsd:
+  + task_policy_set
+toolkitd:
+  + "com.apple.featureflags.shm"
+transitd:
+  - host_get_clock_service host_info io_service_open_extended kernel-mig-routine mach_exception_raise mach_exception_raise_state mach_exception_raise_state_identity mach_port_get_context_from_user mach_vm_reallocate semaphore_create task_info_from_user task_restartable_ranges_register task_restartable_ranges_synchronize vm_reallocate vm_remap_external
+  + MSC__kernelrpc_mach_port_type_trap syscall-mig
+triald:
+  + SYS_renameatx_np
+tvremoted:
+  + "com.apple.CoreServices.coreservicesd"
+tzlinkd:
+  + mach_vm_remap_external
+uarpd:
+  + "com.apple.timed.xpc" task_policy_set
+uarppersonalizationd:
+  + io_service_get_matching_service_bin
+usbctelemetryd:
+  + mach_vm_remap_external
+usernotificationsd:
+  + task_policy_set
+visioncompaniond:
+  + SYS_setattrlist
+visualintelligenced:
+  + "com.apple.spotlight.SearchAgent"
+vmd:
+  + task_policy_set
+wifid:
+  + "com.apple.xpc.activity.unmanaged"
+wifip2pd:
+  + task_policy_set
+xpcroleaccountd:
+  + mach_vm_remap_external
