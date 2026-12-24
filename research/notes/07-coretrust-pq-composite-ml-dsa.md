@@ -226,6 +226,20 @@ bl 0xa1daad4(ctx+0xa30, rest, len−0xa20)            // reste = signature → c
 
 **Bilan intermédiaire** : aucune faille dans le gate dual (4 = fail-closed, 7 = tout, dual ML-DSA+RSA inconditionnel dans `0x4668`). Restent : digest `node+0x10` (choisi par le flux signé — sans clé inutile), raccourci self-signed des roots si `ctx+0x10=0` (appels à ctx=NULL : `0x608c` rc jeté — **à vérifier si ce rc est réellement ignoré par l'appelant `0x5ec4`**), et l'éventuel écart entre pinning (`+0x58` entier) et zone parsée par le load (3 sous-slices).
 
+## 5novenies. Verdict d'exploitabilité (bilan de la passe)
+
+**Modèle de confiance final (27.3, tous flux atteignables)** :
+1. **Pinning ENFORCÉ** : chaque nœud doit porter le flag du masque policy — `x26=-1` (intersection sur toute la chaîne), test `[ctx+8] ∩ x26 ≠ 0` sinon **err `0xa030`**. Masques réels des call sites atteignables : `0xd8800013fff8` (flux `0x5138`/`0x606c`, template kconst+0xe10), `0x8000000000` (flux `0x2768`/+0xe30), `0x400000` (flux `0x3ea4`, struct `0x7f75350`), `0xaaaaaaaaaaaaaaaa` (flux `0x4cb4`, +0xe00) — **tous non nuls**. Flag posé uniquement par match exact `node+0x58` ∈ table40 (`orr |=0x3d8e30653fff8` qui contient bit39 ✓) ou pin unique (`0x6400000` ⊇ bit22 ✓ = SPKI P-256 `0x7f73b50`).
+2. **Dual verify inconditionnel** dans `0x4668` (stub23 puis stub25) ; `w1=4` = fail-closed (RETURN err).
+3. **CN allowlist `0xa114` : son rc est IGNORÉ** (aucun branch après `bl` @`0x9cb0`) — purement décoratif dans ce build ; il ne reste aucune confiance par chaîne de caractères.
+4. **Chemin direct `0x1be0`** (stage2 haché) : **un seul call site** (`0x244c`) et **toujours suivi du walk consumer `0xa108`** — jamais une acceptation standalone.
+
+**Fenêtre mask0 = CODE MORT** : le seul builder à ctx `mask=0` **et** `ctx+0x10=0` (pinning off) est **`0x52d8`** — chaîne prouvée (`str q0,[sp]` kconst+0xe20 `{1,0}` ; `[sp+0x180]=sp` ; cb `0x244c` : `x0=sp+0x180 → x3=[x0]=sp` → consumer) — mais **ZÉRO référence** : ni `bl`, ni branche, ni pointeur absolu (`0x095115e8`), ni offset `0x52d8`, ni `adrp+add` dans tout le kc → **injoignable**. Le template `kconst+0xe20` n'est référencé que par lui.
+
+**Appel ctx=NULL `0x608c`** : masque+allowlist sautés (`cbz x20`), mais dernier-nœud → err `0xa04c` (fail-closed) et rc jeté par `0x5ec4` — bénin (éventuellement DoS si le chemin succès avec `x4=NULL` était atteint, non démontré).
+
+**Verdict** : aucune faille de contournement trouvée dans le périmètre statique — l'ancre = pinning par correspondance exacte de slices épinglées (dont7 identités composite ML-DSA-87+RSA-3072) + dual-verify. Angles restants hors statique : faiblesse des clés épinglées (matériel Apple), interprétation dynamique des entrées `node+0x10`/digest, et l'appelant externe (inconnu, hors kc) des entries `0x4f24`/`0x5ec4`.
+
 ## 6. Repro / pipeline suivant
 
 ```sh
