@@ -1,6 +1,14 @@
 --- a/poc/hotd0g/ContentView.swift
 +++ b/poc/hotd0g/ContentView.swift
-@@ -56,6 +56,16 @@ struct ContentView: View {
+@@ -6,6 +6,7 @@
+ //
+ 
+ import SwiftUI
++import UIKit
+ 
+ /// Captures the shim's logger block into an observable string for the UI.
+ final class Console: ObservableObject {
+@@ -56,6 +57,16 @@ struct ContentView: View {
                      Button("Show app identity (unentitled)") { showIdentity() }
                  }
  
@@ -17,7 +25,19 @@
                  Section("Log") {
                      ScrollViewReader { proxy in
                          ScrollView {
-@@ -110,6 +120,95 @@ struct ContentView: View {
+@@ -71,7 +82,10 @@ struct ContentView: View {
+                             withAnimation { proxy.scrollTo("bottom", anchor: .bottom) }
+                         }
+                     }
+-                    Button("Clear") { console.output = "" }
++                    HStack {
++                        Button("Copy log") { copyLog() }
++                        Button("Clear") { console.output = "" }
++                    }
+                 }
+             }
+             .navigationTitle("hotd0g")
+@@ -110,6 +124,99 @@ struct ContentView: View {
          console.append("identity: bundle=\(r["bundleID"] ?? "?") os=\(r["os"] ?? "?") build=\(r["build"] ?? "?") uid=\(r["uid"] ?? "?")")
      }
  
@@ -110,10 +130,14 @@
 +    }
 +    // END benign-smuggle test
 +
++    func copyLog() {
++        UIPasteboard.general.string = console.output
++    }
++
      /// Prove the reach: resolve the path, then list it, read one file, and show the
      /// write capability via access(W_OK) / the issued token class — never a destructive write.
      private func report(route: String, grant: [AnyHashable: Any], resolvedKey: String) {
-@@ -151,3 +250,409 @@ private extension Dictionary where Key == AnyHashable {
+@@ -151,3 +258,409 @@ private extension Dictionary where Key == AnyHashable {
      func str(_ k: String) -> String { self[k] as? String ?? "" }
      func bool(_ k: String) -> Bool { self[k] as? Bool ?? false }
  }

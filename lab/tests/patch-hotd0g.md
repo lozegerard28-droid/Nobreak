@@ -1,6 +1,6 @@
 # Patch hotd0g — boutons de test SQLite (Write, Target Path, Run VACUUM test)
 
-Date : 22/12/2026 (mise à jour 24/12/2026 : lanceur VACUUM v3, voir « Lanceur VACUUM »).
+Date : 22/12/2026 (mises à jour 24/12/2026 : lanceur VACUUM v3 corrigé + bouton **Copy log**, voir « Lanceur VACUUM » et « Copy log »).
 Périmètre : `lab/tests/` uniquement ; le dépôt amont `research/upstream/hotd0g` n'est **pas** modifié.
 
 ## Pourquoi
@@ -17,7 +17,7 @@ sandbox ; il n'utilise donc pas la faille hotd0g).
 | Fichier | Contenu |
 |---|---|
 | `patch_hotd0g.py` | applique le patch à un checkout hotd0g (3 fichiers), idempotent, sauvegarde les originaux en `*.pre-smuggle-test.bak` |
-| `hotd0g-write-db.patch` | diff unifié `a/poc/hotd0g/...` → `b/poc/hotd0g/...` (52 Ko, dont ~38 Ko de base64) |
+| `hotd0g-write-db.patch` | diff unifié `a/poc/hotd0g/...` → `b/poc/hotd0g/...` (53 252 o, dont ~38 Ko de base64) |
 | `benign_smuggle.b64` | base64 (largeur 96) de `benign_smuggle.db`, embarqué dans `ContentView.swift` |
 
 ## Modifications apportées (3 fichiers)
@@ -45,6 +45,7 @@ sandbox ; il n'utilise donc pas la faille hotd0g).
      `/private/var/mobile/Media/Downloads` après Reach `photos`, ou
      `/private/var/mobile/Library` après Reach `fid=`), et
      `Run VACUUM test (Documents)` (lanceur VACUUM, voir ci-dessous) ;
+   - un bouton **Copy log** à côté de **Clear** dans la section Log (voir « Copy log ») ;
    - `writeBenignSmuggleDB()` / `deleteBenignSmuggleDB()` (même style que
      `reachPhotos()`/`showIdentity()` : `asDict(hd_write(...))`, journal dans
      `console.append(...)`) ;
@@ -84,8 +85,22 @@ sandbox ; il n'utilise donc pas la faille hotd0g).
   `writable_schema=ON`) et la base source est écrasée. Corrigé le 24/12 comme ci-dessus.
 - **Mise à niveau** : `python3 patch_hotd0g.py <hotd0g>` sur une source déjà patchée sans le
   lanceur (ancien Test B v2 / C1) ajoute seulement les morceaux manquants (`ensure_runner`,
-  idempotent) ; `agents/test-c/patch_hotd0g_testc.py` importe ce script et l'appelle après le
-  renommage de la base.
+  idempotent) ; sur une source avec l'**ancien lanceur v3** (`7140606` : `VACUUM;` en place +
+  relecture cassée), `ensure_runner` **remplace** `runVacuumTest()` et `hd_vacuum_test()` par les
+  versions corrigées (détection : `VACUUM main INTO` / `READONLY source` absents).
+  `agents/test-c/patch_hotd0g_testc.py` importe ce script et l'appelle après le renommage de la
+  base.
+
+### Copy log (24/12/2026)
+
+- **Bouton** `Copy log` à côté de `Clear` : `copyLog()` fait
+  `UIPasteboard.general.string = console.output` (tout le journal, un seul appui, plus besoin de
+  tout sélectionner à la main). `import UIKit` est ajouté à `ContentView.swift`.
+- **Mise à niveau** : `ensure_copy_button(src)` (idempotent) ajoute le bouton, `import UIKit` et
+  `copyLog()` à une source déjà patchée ; `patch_hotd0g_testc.py` l'appelle aussi.
+- **Vérifié** : arbres après `patch -p1` identiques aux arbres de référence ; ancienne source v3
+  (avec ou sans base C1 ré-embarquée) mise à niveau par le script → arbre identique à une source
+  neuve C1.
 
 ## Application
 
@@ -135,8 +150,9 @@ patch -p1 < /chemin/vers/lab/tests/hotd0g-write-db.patch
 - `benign_smuggle.b64` décodé → sha256
   `d6b00a42790af5ebd65910669d36f43e343b44e22793db575043a99a3f7e16ce` = celui de
   `benign_smuggle.db`.
-- `hotd0g-write-db.patch` : en-têtes `a/poc/hotd0g/...` `b/poc/hotd0g/...`,
-  s'applique proprement sur la copie amont (vérifié avec `patch -p1 --dry-run`).
+- `hotd0g-write-db.patch` (53 252 o) : en-têtes `a/poc/hotd0g/...` `b/poc/hotd0g/...`,
+  s'applique proprement sur la copie amont (vérifié avec `patch -p1 --dry-run`), arbre obtenu
+  identique à celui du script (24/12).
 - **Compilé le 22/12/2026** sur runner GitHub Actions `xcode-27` (Xcode 27, SDK iOS 27)
   via `.github/workflows/build-hotd0g-ipas.yml` : `hotd0g-smuggle-unsigned.ipa`
   (sha256 `7c518e2b2cb71c1071c5a55fc4833873c715c818f5faacf17080c82087c5f78f`, 79 840 o) et

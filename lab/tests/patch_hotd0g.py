@@ -25,15 +25,20 @@ What it changes (3 files, originals saved as *.pre-smuggle-test.bak):
     "VACUUM main INTO <path>.vacuum", reopen the output copy with
     writable_schema=ON, read pwn and leak rows, delete the copy)
   * ContentView.swift : adds a "Test SQLite (VACUUM smuggling)" section with the
-    buttons and embeds lab/tests/benign_smuggle.db as base64 (BENIGN_SMUGGLE_B64).
+    buttons, a "Copy log" button next to "Clear" in the Log section (copies the
+    whole log to the clipboard via UIPasteboard), and embeds
+    lab/tests/benign_smuggle.db as base64 (BENIGN_SMUGGLE_B64).
 The DB is benign: during a backup, VACUUM only executes SELECT 42 to create a
 table pwn(v) in the compacted copy.  No memory-corruption content (no FTS5).
 The source tree is NOT modified in place unless you pass its path; a copy of
 the upstream repo can be patched freely.  hotd0g is GPL-3.0: this patch is
 offered under the same license.
 
-Upgrade: re-running the script on a tree patched with an older version (Test B
-v2, without the VACUUM runner) adds the missing runner pieces only (idempotent).
+Upgrade: re-running the script on a tree patched with an older version adds the
+missing pieces only (idempotent): Test B v2 (no VACUUM runner) gets the runner
+added; a tree with the first v3 runner (commit 7140606, in-place `VACUUM;` and a
+broken read-back) gets the fixed runner; an old tree without the Copy log
+button gets the button.
 """
 import os
 import re
@@ -130,28 +135,6 @@ RUN_FUNC = '''    // Run VACUUM locally on the written test DB: READONLY source,
     // modified. The crash oracle is never vacuumed here.
     func runVacuumTest() {
         let docs = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
-        var found = false
-        for n in ["benign_smuggle.db", "testc_leak.db"] {
-            let p = docs.appendingPathComponent(n).path
-            guard asDict(hd_status(p)).bool("exists") else { continue }
-            found = true
-            // Snapshot the pristine file once, before the first VACUUM (name
-            // without ".db" suffix so backup inspect name-matching ignores it).
-            let snap = docs.appendingPathComponent("preVac_" + n.replacingOccurrences(of: ".db", with: "") + ".bak").path
-            if !FileManager.default.fileExists(atPath: snap) {
-                do {
-                    try FileManager.default.copyItem(atPath: p, toPath: snap)
-                    console.append("test vac: snapshot saved \\(snap)")
-                } catch {
-                    console.append("test vac: snapshot failed: \\(error.localizedDescription)")
-                }
-            }
-            let r = asDict(hd_vacuum_test(p))
-            console.append("test vac: file=\\(p)")
-            console.append("test vac: open ok=\\(r.bool("ok")) rc=\\(r["openRc"] ?? "?")")
-            console.append("test vac: VACUUM rc=\\(r["vacuumRc"] ?? "?") err=\\(r["vacuumErr"] ?? "-")")
-            console.append("test vac: pwn=\\(r["pwn"] ?? "?")")
-            console.append("test vac: leak=\\(r["leak"] ?? "?")")
         let p = docs.appendingPathComponent("benign_smuggle.db").path
         if p.contains("crash_rtree") {
             console.append("test vac: crash oracle — skipped in-app (C2 stays a backup test)")
@@ -175,8 +158,6 @@ FUNCS = FUNCS_CORE + RUN_FUNC + '''    // END benign-smuggle test
 '''
 
 SECTION_ANCHOR = '                Section("Log") {'
-CLEAR_ANCHOR = '                    Button("Clear") { console.output = "" }'
-IMPORT_ANCHOR = 'import SwiftUI'
 FUNC_ANCHOR = '    /// Prove the reach: resolve the path, then list it, read one file, and show the'
 H_ANCHOR = 'NSDictionary *hd_read(NSString *path, unsigned long long offset, unsigned long long maxBytes);'
 
@@ -326,11 +307,25 @@ NSDictionary *hd_vacuum_test(NSString *path) {
 }
 '''
 
-# --- upgrade anchors (add the VACUUM runner to a tree patched before it existed)
+# --- upgrade anchors (add the VACUUM runner / Copy log button to older trees)
 RUNNER_BUTTON = '                    Button("Run VACUUM test (Documents)") { runVacuumTest() }\n'
 SWIFT_BUTTON_ANCHOR = '                    Button("Delete test DB at Target Path") { deleteSmuggleDBAtTargetPath() }\n'
 H_RUNNER_LINE = 'NSDictionary *hd_vacuum_test(NSString *path);  // benign-smuggle VACUUM runner (dlopen sqlite3)\n'
 H_WRITE_RE = r"NSDictionary \*hd_write\(NSString \*path, NSData \*data\);[^\n]*\n"
+OLD_RUN_PRAGMA = "\n#pragma mark - benign-smuggle test helper (VACUUM runner, dlopen'd sqlite3)"
+OLD_FUNC_RE = re.compile(r"    // Run VACUUM locally on a written test DB.*?\n    // END benign-smuggle test\n", re.S)
+
+# --- Copy log button (next to Clear in the Log section)
+COPY_OLD = '                    Button("Clear") { console.output = "" }\n'
+COPY_NEW = ('                    HStack {\n'
+            '                        Button("Copy log") { copyLog() }\n'
+            '                        Button("Clear") { console.output = "" }\n'
+            '                    }\n')
+COPY_FUNC = '''    func copyLog() {
+        UIPasteboard.general.string = console.output
+    }
+
+'''
 
 
 def find_src(arg):
@@ -360,30 +355,47 @@ def wrap96(s, width=96):
 
 
 def detect_db_name(swift_text):
-    for n in ("testc_crash_rtree.db", "testc_leak.db", "benign_smuggle.db"):
-        if n in swift_text:
-            return n
-    return "benign_smuggle.db"
+    # Most frequent embedded-DB name (old v3 trees mention testc_crash_rtree.db /
+    # testc_leak.db in extra strings: pick the name the buttons actually use).
+    best, bestn = "benign_smuggle.db", -1
+    for n in ("benign_smuggle.db", "testc_leak.db", "testc_crash_rtree.db"):
+        c = swift_text.count(n)
+        if c > bestn:
+            best, bestn = n, c
+    return best
 
 
 def ensure_runner(src, db_name=None):
-    """Add the VACUUM runner to a Test-B-patched tree that lacks it (idempotent).
+    """Add (or upgrade) the VACUUM runner in a Test-B-patched tree (idempotent).
+    Handles trees without the runner (Test B v2 / C1) and trees carrying the
+    first v3 runner (commit 7140606: in-place VACUUM; + broken read-back) — the
+    old runVacuumTest()/hd_vacuum_test() are replaced by the fixed versions.
     db_name = embedded DB file name for runVacuumTest() (default: detected).
     Returns the list of files changed."""
     changed = []
+    name = db_name or detect_db_name(open(os.path.join(src, "ContentView.swift"), encoding="utf-8").read())
+    new_func = RUN_FUNC.replace("benign_smuggle.db", name)
     # --- ContentView.swift: button + runVacuumTest()
     p = os.path.join(src, "ContentView.swift")
     s = open(p, "r", encoding="utf-8").read()
     if "runVacuumTest" not in s:
         if SWIFT_BUTTON_ANCHOR not in s or FUNC_ANCHOR not in s:
             sys.exit("ERROR: anchors for the VACUUM runner not found in ContentView.swift")
-        name = db_name or detect_db_name(s)
         backup_once(p)
         s = s.replace(SWIFT_BUTTON_ANCHOR, SWIFT_BUTTON_ANCHOR + RUNNER_BUTTON, 1)
         end_anchor = '    // END benign-smuggle test\n\n' + FUNC_ANCHOR
         if end_anchor not in s:
             sys.exit("ERROR: END anchor for the VACUUM runner not found in ContentView.swift")
-        s = s.replace(end_anchor, '\n' + RUN_FUNC.replace("benign_smuggle.db", name) + end_anchor, 1)
+        s = s.replace(end_anchor, '\n' + new_func + end_anchor, 1)
+        open(p, "w", encoding="utf-8").write(s)
+        changed.append("ContentView.swift")
+    elif "READONLY source" not in s:
+        # old v3 (7140606) runVacuumTest(): replace the whole function
+        m = OLD_FUNC_RE.search(s)
+        if not m:
+            sys.exit("ERROR: old v3 runVacuumTest() found but its block could not be located")
+        backup_once(p)
+        s = s[:m.start()] + new_func + "    // END benign-smuggle test\n" + s[m.end():]
         open(p, "w", encoding="utf-8").write(s)
         changed.append("ContentView.swift")
     # --- Hotd0gShim.h: declaration
@@ -407,8 +419,36 @@ def ensure_runner(src, db_name=None):
         s += VACUUM_M
         open(p, "w", encoding="utf-8").write(s)
         changed.append("Hotd0gShim.m")
+    elif "VACUUM main INTO" not in s:
+        # old v3 (7140606) hd_vacuum_test(): in-place VACUUM;, broken read-back
+        idx = s.find(OLD_RUN_PRAGMA)
+        if idx < 0:
+            sys.exit("ERROR: old v3 hd_vacuum_test() found but its block could not be located")
+        backup_once(p)
+        s = s[:idx] + VACUUM_M
+        open(p, "w", encoding="utf-8").write(s)
+        changed.append("Hotd0gShim.m")
     return changed
 
+
+def ensure_copy_button(src):
+    """Add the 'Copy log' button + copyLog() next to 'Clear' (idempotent).
+    Returns the list of files changed."""
+    p = os.path.join(src, "ContentView.swift")
+    s = open(p, "r", encoding="utf-8").read()
+    if "Copy log" in s:
+        return []
+    if COPY_OLD not in s or FUNC_ANCHOR not in s:
+        sys.exit("ERROR: anchors for the Copy log button not found in ContentView.swift")
+    backup_once(p)
+    if "import UIKit" not in s:
+        if "import SwiftUI\n" not in s:
+            sys.exit("ERROR: import SwiftUI anchor not found in ContentView.swift")
+        s = s.replace("import SwiftUI\n", "import SwiftUI\nimport UIKit\n", 1)
+    s = s.replace(COPY_OLD, COPY_NEW, 1)
+    s = s.replace(FUNC_ANCHOR, COPY_FUNC + FUNC_ANCHOR, 1)
+    open(p, "w", encoding="utf-8").write(s)
+    return ["ContentView.swift"]
 
 def main():
     src = find_src(sys.argv[1] if len(sys.argv) > 1 else None)
@@ -452,19 +492,9 @@ def main():
     else:
         if SECTION_ANCHOR not in s or FUNC_ANCHOR not in s:
             sys.exit("ERROR: anchors not found in ContentView.swift")
-        if CLEAR_ANCHOR not in s:
-            sys.exit("ERROR: Clear-button anchor not found in ContentView.swift")
         backup_once(p)
         s = s.replace(SECTION_ANCHOR, SECTION.lstrip("\n") + "\n" + SECTION_ANCHOR, 1)
         s = s.replace(FUNC_ANCHOR, FUNCS + FUNC_ANCHOR, 1)
-        # "Copy log" next to "Clear" (user request: no more select-all).
-        if "import UIKit" not in s:
-            s = s.replace(IMPORT_ANCHOR, IMPORT_ANCHOR + "\nimport UIKit", 1)
-        s = s.replace(CLEAR_ANCHOR,
-                      '                    Button("Copy log") {\n'
-                      '                        UIPasteboard.general.string = console.output\n'
-                      '                        console.append("log: copied to clipboard (\\(console.output.count) chars)")\n'
-                      '                    }\n' + CLEAR_ANCHOR, 1)
         if not s.endswith("\n"):
             s += "\n"
         s += ('\n// BEGIN benign-smuggle test\n'
@@ -475,10 +505,13 @@ def main():
         open(p, "w", encoding="utf-8").write(s)
         print("patched", p)
 
-    # --- upgrade: add the VACUUM runner to a tree patched before it existed
+    # --- upgrade: add the VACUUM runner / Copy log button to older trees
     vac = ensure_runner(src)
     if vac:
-        print("VACUUM runner : added to " + ", ".join(vac))
+        print("VACUUM runner : added/upgraded in " + ", ".join(vac))
+    cp = ensure_copy_button(src)
+    if cp:
+        print("Copy log btn  : added to " + ", ".join(cp))
 
     print("done. Rebuild/reinstall hotd0g (e.g. `xtool-beta dev run --scheme hotd0g`),")
     print("open the app, press 'Write benign_smuggle.db to Documents', then 'Run VACUUM test (Documents)'.")

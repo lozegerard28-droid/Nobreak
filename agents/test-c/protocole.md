@@ -89,10 +89,10 @@ patch -p1 < /chemin/vers/Nobreak/agents/test-c/hotd0g-testc1.patch
 cd poc && xtool-beta dev run --scheme hotd0g
 ```
 
-Le patch (`agents/test-c/hotd0g-testc1.patch`, 52 513 o ; C2 : `hotd0g-testc2.patch`, 41 410 o)
-contient tout : boutons Test B v3 (5 boutons), base embarquée (base64 relue = sha256
-`37e45fb9…` pour C1, `76b72496…` pour C2 ; `patch -p1 --dry-run` propre sur hotd0g `7419636`)
-et le bouton **Run VACUUM test (Documents)** (§10).
+Le patch (`agents/test-c/hotd0g-testc1.patch`, 53 265 o ; C2 : `hotd0g-testc2.patch`, 42 162 o)
+contient tout : boutons Test B v3 (5 boutons), bouton **Copy log** à côté de Clear, base embarquée
+(base64 relue = sha256 `37e45fb9…` pour C1, `76b72496…` pour C2 ; `patch -p1 --dry-run` propre
+sur hotd0g `7419636`) et le bouton **Run VACUUM test (Documents)** (§10).
 
 ### Option B — scripts (si la source est déjà patchée Test B)
 
@@ -113,8 +113,11 @@ Le script (stdlib seulement) :
 - le lanceur VACUUM (**Run VACUUM test (Documents)** → `runVacuumTest()` → `hd_vacuum_test()`,
   §10) vit dans `lab/tests/patch_hotd0g.py` ; le script l'importe et appelle `ensure_runner()` :
   une source déjà patchée sans le lanceur (ancien Test B v2 ou C1) reçoit les morceaux manquants
-  (idempotent, sauvegarde `*.pre-smuggle-test.bak`), avec le bon nom de base. Une source déjà en
-  C2 (`testc_crash_rtree.db`) est acceptée aussi (le lanceur refuse alors le VACUUM en app).
+  (idempotent, sauvegarde `*.pre-smuggle-test.bak`), avec le bon nom de base ; une source avec
+  l'**ancien lanceur v3** (`7140606`, VACUUM en place cassé) est **remplacée** par le lanceur
+  corrigé. Une source déjà en C2 (`testc_crash_rtree.db`) est acceptée aussi (le lanceur refuse
+  alors le VACUUM en app). Le script ajoute aussi le bouton **Copy log** s'il manque
+  (`ensure_copy_button`) : il copie tout le journal dans le presse-papiers.
 
 Reconstruire/réinstaller hotd0g avec le même compte gratuit (bundle
 `com.example.hotd0g.<TeamID>`, comme au Test B) : `xtool-beta dev run --scheme hotd0g`
@@ -357,7 +360,8 @@ Le lanceur vit dans `lab/tests/patch_hotd0g.py` (v3) et `lab/tests/hotd0g-write-
 bouton **Run VACUUM test (Documents)**, `runVacuumTest()`, `hd_vacuum_test(NSString *path)`
 dans `Hotd0gShim.h/.m` (symboles sqlite3 par `dlopen/dlsym` de `/usr/lib/libsqlite3.dylib`,
 aucun changement du projet Xcode). `patch_hotd0g_testc.py` importe ce script et ajoute le
-lanceur s'il manque (`ensure_runner`, idempotent).
+lanceur s'il manque (`ensure_runner`, idempotent) et le bouton **Copy log** (`ensure_copy_button` :
+`copyLog()` → `UIPasteboard.general.string = console.output`, `import UIKit`).
 
 Sur le téléphone : ouvrir hotd0g, appuyer **Write … to Documents** (le bouton VACUUM ne crée
 pas la base : sans elle, il affiche « no test db in Documents »), puis **Run VACUUM test
@@ -384,3 +388,34 @@ par le témoin C, le code suit le style du shim existant.
 
 Nettoyage : bouton **Delete testc_leak.db** (la copie `.vacuum` est déjà supprimée par le
 lanceur).
+
+### 10.1 Résultat sur l'iPhone (24/12/2026) — ancien build v3 (avant correctif)
+
+Log envoyé par le propriétaire : build `7140606` + ancien script test-c, base C1 `testc_leak.db`.
+
+- **Oracle v3 en place confirmé cassé sur l'appareil** : `test vac: open ok=true rc=0`,
+  `VACUUM rc=0 err=-`, puis `test vac: pwn=error: malformed database schema (pwn) - table pwn
+  already exists` et `leak=error: …` (même erreur qu'au labo). Dans le même appui, une 2e passe
+  (l'ancien script renommait les deux entrées de la boucle en `testc_leak.db`) donne
+  `VACUUM rc=11 err=database disk image is malformed`, et tous les appuis suivants aussi : le
+  `VACUUM;` en place a **abîmé `Documents/testc_leak.db`**. Le nouveau lanceur n'a plus de boucle,
+  refuse `testc_crash_rtree.db` et n'écrit pas dans la source.
+- **Aucune conclusion sur la fuite** : la relecture a échoué avant `pwn` ; on ne sait pas si la
+  valeur aurait été hex ou vide.
+- **Écriture Library confirmée** (même essai) : sans jeton → `test db@target: write ok=false
+  errno=1 path=/private/var/mobile/Library/testc_leak.db` ; après `[fid=] ok=true
+  resolved=/private/var/mobile/Library token=read-write` → `test db@target: write ok=true errno=0
+  bytes=28672`, `path=/private/var/mobile/Library/testc_leak.db`, `exists=true size=28672
+  writable=true`. **L'app (uid 501) a écrit un fichier dans `/private/var/mobile/Library`.**
+- **Media** : `test db@target: write ok=true … /private/var/mobile/Media/testc_leak.db
+  exists=true` (déjà connu) ; `[photos]` lit toujours `benign_smuggle.db` (64 o) dans Media
+  (reste du Test B).
+- **À refaire avec le build corrigé** (`git pull` + script + `xtool-beta dev run`, §10) :
+  1. **Write testc_leak.db to Documents** (réécrit la base saine : la copie de Documents est
+     abîmée) ; 2. **Run VACUUM test (Documents)** ; 3. bouton **Copy log** (copie tout le
+     journal) puis coller ici. Attendu : `open ok=true … err=-`, `VACUUM rc=0 err=-`,
+     `pwn=<hex ou vide> | 1`, `leak=error: no such table: leak`.
+  4. Nettoyage : **Delete testc_leak.db** (Documents) ; puis Target Path
+     `/private/var/mobile/Media` + **Reach photos** + **Delete test DB at Target Path**, et
+     Target Path `/private/var/mobile/Library` + **Reach fid=** + **Delete test DB at Target
+     Path** (efface les copies `testc_leak.db` de Media et Library).
