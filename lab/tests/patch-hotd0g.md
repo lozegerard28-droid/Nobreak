@@ -1,7 +1,7 @@
-# Patch hotd0g — bouton « Write benign_smuggle.db to Documents »
+# Patch hotd0g — boutons de test SQLite (Write, Target Path, Run VACUUM test)
 
-Date : 22/12/2026. Périmètre : `lab/tests/` uniquement ; le dépôt amont
-`research/upstream/hotd0g` n'est **pas** modifié.
+Date : 22/12/2026 (mise à jour 24/12/2026 : lanceur VACUUM v3, voir « Lanceur VACUUM »).
+Périmètre : `lab/tests/` uniquement ; le dépôt amont `research/upstream/hotd0g` n'est **pas** modifié.
 
 ## Pourquoi
 
@@ -17,15 +17,16 @@ sandbox ; il n'utilise donc pas la faille hotd0g).
 | Fichier | Contenu |
 |---|---|
 | `patch_hotd0g.py` | applique le patch à un checkout hotd0g (3 fichiers), idempotent, sauvegarde les originaux en `*.pre-smuggle-test.bak` |
-| `hotd0g-write-db.patch` | diff unifié `a/poc/hotd0g/...` → `b/poc/hotd0g/...` (44 Ko, dont ~38 Ko de base64) |
+| `hotd0g-write-db.patch` | diff unifié `a/poc/hotd0g/...` → `b/poc/hotd0g/...` (52 Ko, dont ~38 Ko de base64) |
 | `benign_smuggle.b64` | base64 (largeur 96) de `benign_smuggle.db`, embarqué dans `ContentView.swift` |
 
 ## Modifications apportées (3 fichiers)
 
-1. **`poc/hotd0g/Hotd0gShim.h`** — ajoute la déclaration :
+1. **`poc/hotd0g/Hotd0gShim.h`** — ajoute les déclarations :
 
    ```objc
    NSDictionary *hd_write(NSString *path, NSData *data);  // benign-smuggle test helper
+   NSDictionary *hd_vacuum_test(NSString *path);  // benign-smuggle VACUUM runner (dlopen sqlite3)
    ```
 
 2. **`poc/hotd0g/Hotd0gShim.m`** — ajoute en fin de fichier `hd_write()` :
@@ -37,12 +38,13 @@ sandbox ; il n'utilise donc pas la faille hotd0g).
 
 3. **`poc/hotd0g/ContentView.swift`** — ajoute :
    - une section `Section("Test SQLite (VACUUM smuggling)")` avant `Section("Log")`
-     avec **quatre** boutons : `Write benign_smuggle.db to Documents` et
+     avec **cinq** boutons : `Write benign_smuggle.db to Documents` et
      `Delete benign_smuggle.db` (conteneur propre de l'app), plus
      `Write test DB to Target Path` et `Delete test DB at Target Path`
      (chemin pris dans le champ **Target Path** — ex.
      `/private/var/mobile/Media/Downloads` après Reach `photos`, ou
-     `/private/var/mobile/Library` après Reach `fid=`) ;
+     `/private/var/mobile/Library` après Reach `fid=`), et
+     `Run VACUUM test (Documents)` (lanceur VACUUM, voir ci-dessous) ;
    - `writeBenignSmuggleDB()` / `deleteBenignSmuggleDB()` (même style que
      `reachPhotos()`/`showIdentity()` : `asDict(hd_write(...))`, journal dans
      `console.append(...)`) ;
@@ -60,6 +62,30 @@ sandbox ; il n'utilise donc pas la faille hotd0g).
    test db: path=/private/var/mobile/Containers/Data/Application/<UUID>/Documents/benign_smuggle.db
    test db: exists=True size=28672 writable=True
    ```
+
+### Lanceur VACUUM (v3, 24/12/2026)
+
+- **Bouton** `Run VACUUM test (Documents)` → `runVacuumTest()` : itère sur une base piégée
+  **sans sauvegarde Windows** (oracle côté app, uid 501 ; **pas** une preuve de ce que fait
+  backupd/root). Il ne vise que la base embarquée dans `Documents` (nom remplacé par
+  `patch_hotd0g_testc.py` : `benign_smuggle.db`, `testc_leak.db`, …) et **refuse**
+  `testc_crash_rtree.db` (`crash_rtree` → « skipped in-app » : C2 reste une sauvegarde).
+- **Shim** `hd_vacuum_test(NSString *path)` : symboles sqlite3 par `dlopen/dlsym` de
+  `/usr/lib/libsqlite3.dylib` (aucun lien à ajouter au projet Xcode) ; ouverture **READONLY** de
+  la base, `VACUUM main INTO '<base>.vacuum'`, réouverture de la copie avec
+  `PRAGMA writable_schema=ON`, lecture `SELECT v FROM pwn ORDER BY rowid` et `SELECT v FROM leak
+  ORDER BY rowid` (`sqlite3_get_table`), puis suppression de la copie `.vacuum` ; la base source
+  n'est pas modifiée. Renvoie `ok`, `openRc`, `vacuumRc`, `vacuumErr`, `pwn`, `leak` (+ `error`
+  en cas d'échec d'ouverture). Journal : préfixe `test vac:`.
+- **Pourquoi pas `VACUUM;` en place** : la version `7140606` ouvrait la base en READWRITE,
+  faisait `VACUUM;` en place et relisait `SELECT v FROM pwn` sur la même connexion. Vérifié au
+  labo (SQLite 3.54.0) : le VACUUM rend rc=0 mais la relecture échoue en **rc=11 `malformed
+  database schema (pwn) - table pwn already exists`** (table et vue `pwn` homonymes, sans
+  `writable_schema=ON`) et la base source est écrasée. Corrigé le 24/12 comme ci-dessus.
+- **Mise à niveau** : `python3 patch_hotd0g.py <hotd0g>` sur une source déjà patchée sans le
+  lanceur (ancien Test B v2 / C1) ajoute seulement les morceaux manquants (`ensure_runner`,
+  idempotent) ; `agents/test-c/patch_hotd0g_testc.py` importe ce script et l'appelle après le
+  renommage de la base.
 
 ## Application
 
