@@ -262,11 +262,11 @@ bl 0xa1daad4(ctx+0xa30, rest, len−0xa20)            // reste = signature → c
 
 | template | mask | user | statut |
 |---|---|---|---|
-| kconst+`0xe10` | `0xd8800013fff8` | **`0x5ec4`** (consumer direct) | **LIVE** ✓ |
+| kconst+`0xe10` | `0xd8800013fff8` | **`0x5ec4`** (consumer direct) + `0x4f24` (site `0x5138`, appelé **uniquement** par l'entrée table1 `0x5290` → jamais dispatché) | **LIVE** ✓ (`0x5ec4` via trampoline) |
 | kconst+`0xe30` | `0x8000000000` | **`0x55a4→0x2768→0x2520`** (cb `0x244c`) | **LIVE** ✓ |
 | kconst+`0xc00` | `0x2000000` | `0x3eec` | **0 caller** → mort |
 | kconst+`0xc10` | `0x4000000` | `0x3f70` | **0 caller** → mort |
-| kconst+`0xc20/c30` | tous bits | (utilisateurs à tracer) | — |
+| kconst+`0xc20/c30` | tous bits | **aucun user** (scan adrp+ldr q complet) | inutilisé |
 | kconst+`0xe00` | `0xaaaaaaaaaaaaaaaa` | `0x4cb4` | **0 caller** → mort |
 | kconst+`0xe20` | **`0`** | **`0x52d8`** (table1) | **jamais dispatché** |
 | `0x7f71d90` | **`0`** | cluster `0x374–0x8fc` | **0 ref** |
@@ -278,7 +278,7 @@ bl 0xa1daad4(ctx+0xa30, rest, len−0xa20)            // reste = signature → c
 - `0x8f1ac38 → 0x63fc` : appelle `0x5ec4` (→ e10 ✓) + `0x59a4` cb `0x669c` (no-op) ; `0x8f1abd8/abf8/abc8 → 0x5d58/0x56b4/0x5d3c` : `0x59a4` avec cbs lookup `0x1be0`/helper `0x18fc` (aucun consumer) ; `0x8f1ac48 → 0x3884` : parse seul (`0x80f4/0x8308`) ; `0x6108/0x612c` = getters/copies.
 - Appels `0x12bc` : `0x26c8` (live, e30) ; `0x5d14` (dans `0x59a4`, cb=arg appelant — toujours lookup/helper sur les chemins live) ; `0x50a4/0x54fc` (dans `0x5004`/`0x52d8` — morts).
 
-**VERDICT mask0 (27.3)** : **aucun chemin vivant n'atteint le consumer avec `[ctx+8]=0`**. Toutes les entrées live imposent un masque non nul (`0xd8800013fff8` ou `0x8000000000`) ou ne font que lookup/copy/parse. Les3 seuls templates mask0 (`0xe20`, `0x7f71d90`) sont verrouillés derrière : (a) `0x52d8` dans table1 **enregistrée jamais dispatchée** (null-check unique), (b) le cluster wrappers **0 référence**. Les wrappers restants à masque non nul (`0x3ea4/0x3eec/0x3f70/0x4cb4`) sont eux aussi **sans appelant**. **Le bypass self-signed via mask0 est fermé dans ce build** — l'ancre reste le pinning par intersection exacte des flags de chaîne + dual-verify. Reste ouvert : les utilisateurs des templates `0xc20/0xc30` (mask tous bits = le pinning complet) et l'appelant EXTERNE des9 trampolines (composant client, appelé hors de ce kc via exports prelink).
+**VERDICT mask0 (27.3)** : **aucun chemin vivant n'atteint le consumer avec `[ctx+8]=0`**. Toutes les entrées live imposent un masque non nul (`0xd8800013fff8` ou `0x8000000000`) ou ne font que lookup/copy/parse. Les3 seuls templates mask0 (`0xe20`, `0x7f71d90`) sont verrouillés derrière : (a) `0x52d8` dans table1 **enregistrée jamais dispatchée** (null-check unique), (b) le cluster wrappers **0 référence**. Les wrappers restants à masque non nul (`0x3ea4/0x3eec/0x3f70/0x4cb4`) sont eux aussi **sans appelant**. **Le bypass self-signed via mask0 est fermé dans ce build** — l'ancre reste le pinning par intersection exacte des flags de chaîne + dual-verify. Reste ouvert : **l'appelant EXTERNE des9 trampolines** (composant client, joignable via exports prelink — un pointeur vers `0x8f1abc8` existe à file `0x63b860`, hauteur `__PRELINK_TEXT`) ; angles hors pinning : digest `node+0x10`, split-sig stub25 `0x19928c`, faiblesse des clés épinglées.
 
 ## 6. Repro / pipeline suivant
 
