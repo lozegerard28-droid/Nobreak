@@ -69,6 +69,39 @@
 5. **Consumer sans cap sur la boucle signataires `[+0x120]`** (DoS/corner) + statuts arithmétiques (`csel`, `sub w20,#1`) à auditer pour un retour succès parasite.
 6. **Reproduire l'harness** : `CTEvaluate*` (coretrust_cli d'alfiecg24) — **bloqué (directive no-device)** ; en attendant, test statique : construire un CMS draft-OID vs IANA-OID et comparer les parcours décodés à la main.
 
+## 5bis. Architecture verify (27.3) — résolution des stubs via `__auth_got`
+
+KC = **strippé** (nsyms=0) mais les34 stubs du kext (`__TEXT_EXEC.__auth_stubs`, stride16) pointent vers `__DATA_CONST.__auth_got` dont les valeurs = fixups auth (`target = __TEXT.vmaddr(0xfffffff007004000) + (val & 0xFFFFFFFF)`). Classification par disasm des cibles :
+
+| stub | addr kext | rôle (confirmé par disasm) |
+|---|---|---|
+| 0 | 0x9517244 | wrapper trampoline (appels de queue) |
+| 1 | 0x9517254 | **bzero** (`eor x1,x1,x1`) — init ctx 0xed0 o |
+| 19 | 0x9517354 | dispatch par longueur de clé EC : 64/65/97/133/49/57/33 → erreurs `0x209` (X25519/P-256/384/521, comp/unc) |
+| 20 | 0x9517384 | **appel méthode via vtable** (`ldr x16,[x3,#0x18]!; movk #0x7ba3`) |
+| 21 | 0x9517394 | constructeur objet, vtable `__const+0x9a8`, buffer `0x30` |
+| 22 | 0x95173a4 | constructeur objet, vtable `__const+0x910`, buffer `0x30` |
+| **23** | 0x95173b4 | **verify final (7 args)** → `0xfffffff00a19fa74` (région crypto) |
+| **24** | 0x95173c4 | prep path OID-égal → `0xa1daad4` |
+| **25** | 0x95173d4 | **2e verify (7 args)** → `0xa19928c` (région crypto) |
+| 26/27 | 0x95173e4/3f4 | getters de singletons digest (`adrp+add; ret` → `0x8114b90`/`0x8114e68`) |
+| 28/29 | 0x9517404/414 | getters de singletons (2 pointeurs consts) |
+| 30 | 0x9517424 | **once-init** (`str x0,[page+0xc10]`) — enregistré par l'init `0x4ed8` |
+| 31/32/33 | 0x9517434/444/454 | **memcmp / memmove / memset** |
+
+**Flux de la primitive composite `text+0x4668`** (appelée par stage2 avec policy `w22=0x1d` via flags chainés) :
+1. NULL-checks x0-x4 ; bornes `[x21+0x18..0x28]` et `[x21+0x38..0x48]`.
+2. setup tag `__const+0x448` (valeur `65 ad 77 00 | 20 00 09 00`) ; **bzero ctx 0xed0 o**.
+3. **`ldr x8,[ctx+0x10]; cmp x8, &OID(1.3.6.1.5.5.7.6.52); b.eq → path A`** — égalité d'ADRESSE sur l'OID IANA.
+ - **Path A (égal)** : stub24 → (succès) → **stub25 verify** avec `x1=&local`, `x4/x5=[x21+0x58]` (les2 slices signature), `x6=&local`.
+   - **Path B (≠)** : stub22 (vtable 0x910) → stub21 (vtable 0x9a8) → **stub20 vtable-call(ctx,x23,x22)** → rejoint **stub25** au milieu du setup (`b →0x4ac4`) — **x4/x5/x1 sur ce chemin = à tracer (valeurs potentiellement différentes du path A)**.
+4. `cset w0,eq` sur le rc de stub25 → retour.
+
+**Anomalies/ouvertures** :
+- **Égalité d'adresse d'OID** : si le parseur stocke dans `[ctx+0x10]` un pointeur vers le buffer CMS de l'attaquant (et non vers `__TEXT.__const`), le path A est **inatteignable** et tout passe par le path B (double constructeur → vtable) — vérifier où le parseur (appelé via `0x950d620`/`0x9514474`) prend l'adresse de l'OID.
+- Les deux constructeurs (vtable 0x910 vs 0x9a8) = **deux classes jumelles** (probablement « composite » vs « classique ») — comparer leurs méthodes (slot vtable +0x18).
+- Path A vs path B alimentent stub25 avec des arguments de sources différentes — asymétrie = cible n°1 d'audit (binding des sous-signatures hybrides).
+
 ## 6. Repro / pipeline suivant
 
 ```sh
