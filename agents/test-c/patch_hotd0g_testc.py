@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
 """
 patch_hotd0g_testc.py - re-embed a Test C database in an already patched hotd0g
-source tree (lab/tests/patch_hotd0g.py) so its Write button puts THAT database
-in the app's own Documents folder.
+source tree (lab/tests/patch_hotd0g.py) and keep the in-app VACUUM runner.
 
 Prerequisite: hotd0g source already patched with lab/tests/patch_hotd0g.py
 (marker "// BEGIN benign-smuggle test" present), or already carrying a Test C
@@ -10,18 +9,25 @@ database from a previous run (benign_smuggle.db, testc_leak.db or
 testc_crash_rtree.db in ContentView.swift). Re-running the script swaps the
 embedded database, the file name and the sha256 comment.
 
+The VACUUM runner ("Run VACUUM test (Documents)" -> runVacuumTest() ->
+hd_vacuum_test()) lives in lab/tests/patch_hotd0g.py. This script imports it and
+calls ensure_runner(src, filename): a tree patched with an older version (Test B
+v2, without the runner) gets the missing runner pieces added (idempotent), with
+the right DB file name. See agents/test-c/protocole.md section 10.
+
 Usage:
     python3 patch_hotd0g_testc.py <path-to-hotd0g-source> [--db testc_leak.db]
 
 The default --db is agents/test-c/testc_leak.db next to this script. You can
-pass testc_crash_rtree.db for the crash oracle (test C2).
-Originals are saved once as *.pre-testc.bak.
-It only edits ContentView.swift (embedded base64 and file name in the test
-section / functions); it does not touch lab/tests/ or the hotd0g upstream repo
-unless you pass its path.
+pass testc_crash_rtree.db for the crash oracle (test C2) or any other crafted DB.
+Originals are saved once as *.pre-testc.bak (ContentView.swift).
+It only edits ContentView.swift, Hotd0gShim.h and Hotd0gShim.m; it does not
+touch lab/tests/ or the hotd0g upstream repo.
 """
 import argparse
 import base64
+import hashlib
+import importlib.util
 import os
 import re
 import shutil
@@ -45,8 +51,19 @@ def wrap96(s, width=96):
     return "\n".join(s[i:i + width] for i in range(0, len(s), width))
 
 
+def load_base():
+    """Load lab/tests/patch_hotd0g.py (same repo) for ensure_runner()."""
+    base = os.path.normpath(os.path.join(HERE, "..", "..", "lab", "tests", "patch_hotd0g.py"))
+    if not os.path.isfile(base):
+        sys.exit("ERROR: %s not found — run this script from the Nobreak repo (git pull)" % base)
+    spec = importlib.util.spec_from_file_location("nb_patch_hotd0g", base)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
 def main():
-    ap = argparse.ArgumentParser(description="Embed a Test C DB in patched hotd0g.")
+    ap = argparse.ArgumentParser(description="Embed a Test C DB in patched hotd0g (runner + rename).")
     ap.add_argument("hotd0g_src", help="hotd0g source folder (root, poc/ or poc/hotd0g/)")
     ap.add_argument("--db", default=os.path.join(HERE, "testc_leak.db"),
                     help="database to embed (default: agents/test-c/testc_leak.db)")
@@ -75,10 +92,10 @@ def main():
         sys.exit("ERROR: BENIGN_SMUGGLE_B64 literal not found in ContentView.swift")
     s = pat.sub(lambda m: m.group(1) + wrap96(b64) + m.group(3), s, count=1)
 
-    # File name used by the Write/Delete buttons and the two Swift functions.
-    # The source may be at Test B (benign_smuggle.db) or already at Test C
-    # (testc_leak.db / testc_crash_rtree.db): replace whichever name is present.
-    import hashlib
+    # File name used by the Write/Delete buttons, the VACUUM runner and the
+    # Swift functions. The source may be at Test B (benign_smuggle.db) or
+    # already at Test C (testc_leak.db / testc_crash_rtree.db): replace
+    # whichever name is present.
     sha = hashlib.sha256(data).hexdigest()
     n = 0
     for old_name in ("benign_smuggle.db", "testc_leak.db", "testc_crash_rtree.db"):
@@ -99,13 +116,18 @@ def main():
                   "// The DB is the Test C database (see agents/test-c/protocole.md).")
 
     open(p, "w", encoding="utf-8").write(s)
+
+    base = load_base()
+    vac = base.ensure_runner(src, filename)
+
     print("hotd0g source :", src)
     print("embedded DB   : %s (%d bytes, sha256 %s)" % (filename, len(data), sha))
     print("renamed       : %d occurrence(s) -> %r" % (n, filename))
+    print("vacuum runner : %s" % (("added to " + ", ".join(vac)) if vac else "already present"))
     print("patched       :", p)
     print("backup        :", bak)
     print("Next: rebuild/reinstall hotd0g (e.g. `xtool-beta dev run --scheme hotd0g`),")
-    print("open the app, press 'Write %s to Documents', check the log." % filename)
+    print("open the app, press 'Write %s to Documents', then 'Run VACUUM test (Documents)'." % filename)
 
 
 if __name__ == "__main__":

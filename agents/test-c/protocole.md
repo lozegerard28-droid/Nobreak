@@ -5,7 +5,8 @@ Date : 2026-12-23 (protocole), 2026-12-24 (résultat C1). Statut : **C1 exécut�
 C2 non exécuté**. Accord humain : C1 **et** C2 acceptés (« d'accord tant qu'il n'y a pas de risque
 pour mon téléphone ») ; le bouton **Delete** de `benign_smuggle.db` a été utilisé (fait) ; la
 sauvegarde PC du Test B est **conservée volontairement**. Périmètre : `agents/test-c/`. Les docs
-`lab/tests/…` ne sont pas modifiées.
+`lab/tests/…` ne sont pas modifiées. Ajout du 24/12/2026 : bouton **Run VACUUM test (Documents)**
+dans hotd0g (oracle côté app, pour itérer sans sauvegarde Windows) — §10.
 
 > **Résultat C1 (24/12/2026)** : la copie compactée de `testc_leak.db` (16 384 o au lieu de
 > 28 672 o) contient la table `pwn` créée par le SQL caché, mais avec une valeur **vide**
@@ -88,9 +89,10 @@ patch -p1 < /chemin/vers/Nobreak/agents/test-c/hotd0g-testc1.patch
 cd poc && xtool-beta dev run --scheme hotd0g
 ```
 
-Le patch (`agents/test-c/hotd0g-testc1.patch`, 45 244 o) contient tout : boutons Test B v2 et
-base `testc_leak.db` embarquée (base64 relue = sha256 `37e45fb9…`, vérifié ; `patch -p1
---dry-run` propre sur hotd0g `7419636`). Pour C2, utiliser `hotd0g-testc2.patch`.
+Le patch (`agents/test-c/hotd0g-testc1.patch`, 52 513 o ; C2 : `hotd0g-testc2.patch`, 41 410 o)
+contient tout : boutons Test B v3 (5 boutons), base embarquée (base64 relue = sha256
+`37e45fb9…` pour C1, `76b72496…` pour C2 ; `patch -p1 --dry-run` propre sur hotd0g `7419636`)
+et le bouton **Run VACUUM test (Documents)** (§10).
 
 ### Option B — scripts (si la source est déjà patchée Test B)
 
@@ -106,7 +108,13 @@ Le script (stdlib seulement) :
 - exige que `ContentView.swift` soit déjà patché Test B ;
 - sauvegarde `ContentView.swift.pre-testc.bak` (une seule fois) ;
 - remplace le littéral `BENIGN_SMUGGLE_B64` par le base64 de `testc_leak.db` ;
-- remplace `benign_smuggle.db` par `testc_leak.db` dans le code de test (boutons et chemins).
+- remplace `benign_smuggle.db` par `testc_leak.db` dans le code de test (boutons, chemins,
+  lanceur VACUUM) ;
+- le lanceur VACUUM (**Run VACUUM test (Documents)** → `runVacuumTest()` → `hd_vacuum_test()`,
+  §10) vit dans `lab/tests/patch_hotd0g.py` ; le script l'importe et appelle `ensure_runner()` :
+  une source déjà patchée sans le lanceur (ancien Test B v2 ou C1) reçoit les morceaux manquants
+  (idempotent, sauvegarde `*.pre-smuggle-test.bak`), avec le bon nom de base. Une source déjà en
+  C2 (`testc_crash_rtree.db`) est acceptée aussi (le lanceur refuse alors le VACUUM en app).
 
 Reconstruire/réinstaller hotd0g avec le même compte gratuit (bundle
 `com.example.hotd0g.<TeamID>`, comme au Test B) : `xtool-beta dev run --scheme hotd0g`
@@ -307,3 +315,72 @@ Logs : `agents/test-c/logs/`. Détail : `agents/test-c/RAPPORT.md`.
 À remplir si C2 est fait : date/heure, version iOS (27.3 / 24C69), log Write
 (`bytes=20480`), erreur de sauvegarde observée / redémarrage BackupAgent2 / entrée de crash
 éventuelle ; nettoyage fait ?
+
+## 10. Oracle VACUUM dans l'app (sans sauvegarde) — 24/12/2026
+
+But : **itérer sur une base piégée sans aucune sauvegarde Windows**. Le bouton **Run VACUUM test
+(Documents)** exécute, dans le processus de l'app (uid 501, même `libsqlite3.dylib` 27.3), le
+même chemin que backupd : ouverture **READONLY** de `Documents/<base>.db`, `VACUUM main INTO
+'<base>.db.vacuum'`, réouverture de la copie avec `PRAGMA writable_schema=ON` (lignes `pwn` et
+`leak`), puis suppression de la copie `.vacuum`. La base source n'est pas modifiée.
+
+- **Pourquoi READONLY + `VACUUM INTO` et pas `VACUUM;` en place** : la version `7140606` (IA 3)
+  ouvrait la base en READWRITE, faisait `VACUUM;` en place puis relisait `SELECT v FROM pwn` sur
+  la même connexion. Vérifié au labo (SQLite 3.54.0) : le VACUUM rend rc=0 mais la relecture
+  échoue en **rc=11 `malformed database schema (pwn) - table pwn already exists`** (table et
+  vue `pwn` homonymes, sans `writable_schema=ON`), et la base source est écrasée. Corrigé le
+  24/12 : même bouton, même nom de fonction (`hd_vacuum_test(NSString *path)`), mais READONLY +
+  `VACUUM main INTO` + lecture `writable_schema=ON` sur la copie.
+- **Ce que ça prouve** : le SQL caché s'exécute ou non dans la libsqlite3 de l'appareil, et avec
+  quelles valeurs (pointeur hex, `42`, `''`, erreur) ; utile pour valider une charge (H1/H2,
+  nouveau payload, C1 v2) avant une sauvegarde de confirmation.
+- **Ce que ça ne prouve pas** : l'exécution par BackupAgent2/backupd (root) — l'app est en
+  uid 501 et n'a ni les mêmes droits ni forcément les mêmes drapeaux de connexion. La preuve
+  « backupd » reste une sauvegarde locale (C1/C2, §5–§6).
+- **C1 dans l'app** (`testc_leak.db`) : à observer. Si `pwn` contient un hex de 16 caractères,
+  `fts3_tokenizer('simple')` est actif dans une app non privilégiée ; si `''`, le drapeau est
+  inactif là aussi. Dans BackupAgent2, C1 a rendu `''` (§9.1).
+- **C2 dans l'app** : le lanceur **refuse** `testc_crash_rtree.db` (`p.contains("crash_rtree")`
+  → « skipped in-app ») : C2 reste une sauvegarde (l'UAF ne doit pas être déclenché dans l'app).
+
+Mise en place (Linux, source hotd0g `7419636` déjà patchée Test B ou C1) :
+
+```sh
+cd ~/Nobreak && git pull
+python3 agents/test-c/patch_hotd0g_testc.py ~/hotd0g/poc --db agents/test-c/testc_leak.db
+cd ~/hotd0g/poc && xtool-beta dev run --scheme hotd0g
+# source vierge : patch -p1 < agents/test-c/hotd0g-testc1.patch (ou testc2.patch)
+# ou : python3 lab/tests/patch_hotd0g.py ~/hotd0g   (met aussi à niveau une ancienne source v2)
+```
+
+Le lanceur vit dans `lab/tests/patch_hotd0g.py` (v3) et `lab/tests/hotd0g-write-db.patch` :
+bouton **Run VACUUM test (Documents)**, `runVacuumTest()`, `hd_vacuum_test(NSString *path)`
+dans `Hotd0gShim.h/.m` (symboles sqlite3 par `dlopen/dlsym` de `/usr/lib/libsqlite3.dylib`,
+aucun changement du projet Xcode). `patch_hotd0g_testc.py` importe ce script et ajoute le
+lanceur s'il manque (`ensure_runner`, idempotent).
+
+Sur le téléphone : ouvrir hotd0g, appuyer **Write … to Documents** (le bouton VACUUM ne crée
+pas la base : sans elle, il affiche « no test db in Documents »), puis **Run VACUUM test
+(Documents)**. Lignes attendues dans le journal (préfixe `test vac:`) :
+
+```
+test vac: file=/.../Documents/testc_leak.db
+test vac: open ok=true rc=0 err=-
+test vac: VACUUM rc=0 err=-
+test vac: pwn=<hex ou vide> | 1
+test vac: leak=error: no such table: leak
+```
+
+Témoin labo (même séquence en C, SQLite 3.54.0 avec FTS3/FTS5/R-Tree, `gcc`) :
+`testc_leak.db` → `VACUUM rc=0`, `pwn` = `C032385864620000 | 1` (pointeur x86_64), `leak` =
+`error: no such table: leak`, base source inchangée (sha256) ; `benign_smuggle.db` → `42 | 1` ;
+`testc_crash_rtree.db` → `VACUUM rc=1`, `err=no such table: main.r_rowid`, pas de sortie
+(refusé côté app par le lanceur).
+
+Limites : la copie `.vacuum` est écrite dans `Documents` de l'app puis supprimée après lecture ;
+ce n'est pas une preuve d'écriture hors conteneur (ça reste les boutons Target Path). Le code
+ObjC/Swift n'a pas été compilé dans la VM (pas de xtool/macOS) : la séquence SQL est validée
+par le témoin C, le code suit le style du shim existant.
+
+Nettoyage : bouton **Delete testc_leak.db** (la copie `.vacuum` est déjà supprimée par le
+lanceur).
