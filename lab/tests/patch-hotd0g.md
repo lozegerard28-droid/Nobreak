@@ -1,6 +1,6 @@
 # Patch hotd0g — boutons de test SQLite (Write, Target Path, Run VACUUM test)
 
-Date : 22/12/2026 (mises à jour 24/12/2026 : lanceur VACUUM v3 corrigé + bouton **Copy log**, voir « Lanceur VACUUM » et « Copy log »).
+Date : 22/12/2026 (mises à jour 24/12/2026 : lanceur VACUUM corrigé + bouton **Copy log** ; correctif mode « defensive » d'Apple — `sqlite3_db_config` + lecture brute des pages — voir « Lanceur VACUUM » et « Copy log »).
 Périmètre : `lab/tests/` uniquement ; le dépôt amont `research/upstream/hotd0g` n'est **pas** modifié.
 
 ## Pourquoi
@@ -17,7 +17,7 @@ sandbox ; il n'utilise donc pas la faille hotd0g).
 | Fichier | Contenu |
 |---|---|
 | `patch_hotd0g.py` | applique le patch à un checkout hotd0g (3 fichiers), idempotent, sauvegarde les originaux en `*.pre-smuggle-test.bak` |
-| `hotd0g-write-db.patch` | diff unifié `a/poc/hotd0g/...` → `b/poc/hotd0g/...` (53 252 o, dont ~38 Ko de base64) |
+| `hotd0g-write-db.patch` | diff unifié `a/poc/hotd0g/...` → `b/poc/hotd0g/...` (69 621 o, dont ~38 Ko de base64) |
 | `benign_smuggle.b64` | base64 (largeur 96) de `benign_smuggle.db`, embarqué dans `ContentView.swift` |
 
 ## Modifications apportées (3 fichiers)
@@ -73,23 +73,46 @@ sandbox ; il n'utilise donc pas la faille hotd0g).
   `testc_crash_rtree.db` (`crash_rtree` → « skipped in-app » : C2 reste une sauvegarde).
 - **Shim** `hd_vacuum_test(NSString *path)` : symboles sqlite3 par `dlopen/dlsym` de
   `/usr/lib/libsqlite3.dylib` (aucun lien à ajouter au projet Xcode) ; ouverture **READONLY** de
-  la base, `VACUUM main INTO '<base>.vacuum'`, réouverture de la copie avec
-  `PRAGMA writable_schema=ON`, lecture `SELECT v FROM pwn ORDER BY rowid` et `SELECT v FROM leak
-  ORDER BY rowid` (`sqlite3_get_table`), puis suppression de la copie `.vacuum` ; la base source
-  n'est pas modifiée. Renvoie `ok`, `openRc`, `vacuumRc`, `vacuumErr`, `pwn`, `leak` (+ `error`
-  en cas d'échec d'ouverture). Journal : préfixe `test vac:`.
+  la base, `VACUUM main INTO '<base>.vacuum'`, réouverture de la copie, **`sqlite3_db_config`
+  DEFENSIVE=0 + WRITABLE_SCHEMA=1** puis `PRAGMA writable_schema=ON`, lecture `SELECT v FROM pwn
+  ORDER BY rowid` et `SELECT v FROM leak ORDER BY rowid` (`sqlite3_get_table`) ; si SQLite refuse
+  encore, **lecture directe des pages** de la copie (lecteur b-tree minimal en C,
+  `hd_vac_raw_table`, libc seul) ; puis suppression de la copie `.vacuum` ; la base source n'est
+  pas modifiée. Renvoie `ok`, `openRc`, `vacuumRc`, `vacuumErr`, `wsRc`, `wsErr`, `cfg`, `read`
+  (`sqlite` | `raw-pages`), `pwn`, `pwnRaw` (lecteur brut de la page 4 d'IA 3, `2af0f95`), `leak`
+  (+ `error` en cas d'échec d'ouverture). Journal : préfixe `test vac:`, dont `test vac: ws
+  rc=… err=…`, `test vac: cfg=def <a>-><b> ws=<n> read=<…>` et `test vac: pwnRaw=…`.
 - **Pourquoi pas `VACUUM;` en place** : la version `7140606` ouvrait la base en READWRITE,
   faisait `VACUUM;` en place et relisait `SELECT v FROM pwn` sur la même connexion. Vérifié au
   labo (SQLite 3.54.0) : le VACUUM rend rc=0 mais la relecture échoue en **rc=11 `malformed
   database schema (pwn) - table pwn already exists`** (table et vue `pwn` homonymes, sans
   `writable_schema=ON`) et la base source est écrasée. Corrigé le 24/12 comme ci-dessus.
+- **Mode « defensive » d'Apple (24/12 soir)** : le 2ᵉ log iPhone (lanceur READONLY + `VACUUM INTO`)
+  échouait encore sur `SELECT v FROM pwn` (`malformed database schema (pwn) - table pwn already
+  exists`). Cause : `libsqlite3.dylib` 27.3 (3.54.0 `aapl`) active `SQLITE_Defensive` par défaut
+  pour les connexions des apps (politique Darwin pour SDK récents) ; depuis SQLite 3.44,
+  `PRAGMA writable_schema=ON` est alors ignoré sans erreur. Reproduit au labo (témoin C
+  `h5.c`, 3.54.0, `SQLITE_DBCONFIG_DEFENSIVE=1`) : mêmes deux lignes d'erreur ; avec
+  `sqlite3_db_config(db, 1010, 0)` + PRAGMA ou `sqlite3_db_config(db, 1011, 1)` seul → `pwn=hex |
+  1`, `leak=error: no such table: leak` (`db_config(1010, 0)` seul ne suffit pas). Dans le dylib
+  27.3, `_sqlite3_db_config` est exporté et les ops 1010/1011 (masques `0x10000000`, `0x8000001`)
+  passent par le chemin générique des drapeaux. `sqlite3_db_config` est appelé via un pointeur
+  **variadique** (ABI arm64). Le secours `hd_vac_raw_table` (extrait du module et compilé à part,
+  `h6.c`) rend `C032F9D08F620000 | 1` (C1), `42 | 1` (benign), ` | 1` (texte vide), `NULL` si la
+  table manque.
+- **Merge avec IA 3 (`2af0f95`, 24/12 14:41 UTC)** : IA 3 a ajouté en parallèle son propre
+  lecteur brut `hd_vac_raw_pwn` (page 4 codée en dur, `pwnRaw=` dans le journal) et le champ
+  `pwnRaw`. Les deux sont conservés : `pwnRaw` = contrôle croisé indépendant de `pwn` (sans
+  SQLite) ; `hd_vac_raw_table` reste le secours générique qui remplit `pwn`/`leak` si SQLite
+  refuse. Commentaire d'IA 3 adapté (defensive + `sqlite3_db_config`).
 - **Mise à niveau** : `python3 patch_hotd0g.py <hotd0g>` sur une source déjà patchée sans le
   lanceur (ancien Test B v2 / C1) ajoute seulement les morceaux manquants (`ensure_runner`,
-  idempotent) ; sur une source avec l'**ancien lanceur v3** (`7140606` : `VACUUM;` en place +
-  relecture cassée), `ensure_runner` **remplace** `runVacuumTest()` et `hd_vacuum_test()` par les
-  versions corrigées (détection : `VACUUM main INTO` / `READONLY source` absents).
-  `agents/test-c/patch_hotd0g_testc.py` importe ce script et l'appelle après le renommage de la
-  base.
+  idempotent) ; sur une source avec un **ancien lanceur** (v3 `7140606` : `VACUUM;` en place +
+  relecture cassée ; ou le lanceur READONLY + `VACUUM INTO` + PRAGMA du 24/12, sans
+  `sqlite3_db_config` ni lecture brute), `ensure_runner` **remplace** `runVacuumTest()` et
+  `hd_vacuum_test()` par les versions corrigées (détection : marqueurs `test vac: cfg=` dans le
+  Swift / `hd_vac_raw_table` dans le `.m` absents). `agents/test-c/patch_hotd0g_testc.py` importe
+  ce script et l'appelle après le renommage de la base.
 
 ### Copy log (24/12/2026)
 
@@ -150,9 +173,17 @@ patch -p1 < /chemin/vers/lab/tests/hotd0g-write-db.patch
 - `benign_smuggle.b64` décodé → sha256
   `d6b00a42790af5ebd65910669d36f43e343b44e22793db575043a99a3f7e16ce` = celui de
   `benign_smuggle.db`.
-- `hotd0g-write-db.patch` (53 252 o) : en-têtes `a/poc/hotd0g/...` `b/poc/hotd0g/...`,
-  s'applique proprement sur la copie amont (vérifié avec `patch -p1 --dry-run`), arbre obtenu
-  identique à celui du script (24/12).
+- `hotd0g-write-db.patch` (69 621 o) : en-têtes `a/poc/hotd0g/...` `b/poc/hotd0g/...`,
+  s'applique proprement sur la copie amont (`patch -p1`), arbre obtenu identique à celui du
+  script (24/12, version fusionnée avec IA 3). Patchs Test C : `hotd0g-testc1.patch` 69 368 o,
+  `hotd0g-testc2.patch` 58 265 o (même vérification, arbres identiques).
+- **24/12 soir (correctif defensive)** : mises à niveau testées et identiques aux sources neuves :
+  v2, v3 `7140606`, Test B READONLY + Copy log (sans fix) → Test B neuve ; C1 READONLY + Copy
+  log, v3 + nouveau script, « propriétaire » (v3 + ancien script C1 + nouveau script) → C1 neuve ;
+  C1 → C2 ; idempotence. Témoins C 3.54.0 : `h5.c` (defensive ON → erreur identique à l'iPhone ;
+  `db_config` → `pwn=hex | 1`) et lecteur brut extrait du module (`h6.c`). Arbres identiques aux
+  sources neuves et patchs applicables sur clone vierge ; `hd_vac_raw_pwn` d'IA 3 présent dans
+  les 3 patchs.
 - **Compilé le 22/12/2026** sur runner GitHub Actions `xcode-27` (Xcode 27, SDK iOS 27)
   via `.github/workflows/build-hotd0g-ipas.yml` : `hotd0g-smuggle-unsigned.ipa`
   (sha256 `7c518e2b2cb71c1071c5a55fc4833873c715c818f5faacf17080c82087c5f78f`, 79 840 o) et

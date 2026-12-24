@@ -55,12 +55,26 @@ hotd0g (lostfnm) obtains userland access through `VoiceShortcuts.xpc`:
   `/private/var/mobile/Library/testc_leak.db`, `exists=true size=28672 writable=true` — **the app
   (uid 501) wrote a file inside `/private/var/mobile/Library`**. `read AppleMediaServices` still
   failed `errno=1`; 209 entries listed. Copies left to clean: Media and Library `testc_leak.db`.
-- **In-app VACUUM oracle, device log of 24 Dec (old v3 build `7140606`)**: the in-place `VACUUM;`
-  ran (`rc=0`) but the read-back failed (`malformed database schema (pwn) - table pwn already
-  exists`, for `pwn` and `leak`), then `VACUUM rc=11 database disk image is malformed` on every
-  later pass: the Documents copy was damaged. No leak conclusion from this run. The fixed runner
-  (`24c793c`: READONLY + `VACUUM main INTO` + `writable_schema=ON` on the copy) and the
-  **Copy log** button are in the new build, not yet run on device.
+- **In-app VACUUM oracle, 24 Dec 2026 (two device logs)**: (1) old v3 build `7140606`: in-place
+  `VACUUM;` ran (`rc=0`) but the read-back failed (`malformed database schema (pwn) - table pwn
+  already exists`), then `VACUUM rc=11 database disk image is malformed` on every later pass —
+  the Documents copy was damaged. (2) Corrected build (READONLY + `VACUUM main INTO`, **Copy log**,
+  single-pass Swift): `test vac: open ok=true rc=0 err=-`, `VACUUM rc=0 err=-`, but the **same**
+  read-back error on the output copy (Documents, Media, Library). **Cause found**: iOS 27.3
+  `libsqlite3.dylib` (3.54.0 `aapl`) runs app connections in **defensive** mode by default
+  (Darwin policy for recent SDKs); since SQLite 3.44 `PRAGMA writable_schema=ON` is silently
+  ignored on such a connection, so the VACUUM output schema (table `pwn` + view `pwn`) cannot be
+  read. Reproduced in the lab (SQLite 3.54.0 C witness with `SQLITE_DBCONFIG_DEFENSIVE=1`:
+  identical error lines; with `sqlite3_db_config(db, 1010, 0)` + PRAGMA, or
+  `sqlite3_db_config(db, 1011, 1)` alone: `pwn=<hex> | 1`, `leak=error: no such table: leak`).
+  Apple's `sqlite3_db_config` is exported and handles ops 1010/1011 (masks `0x10000000`,
+  `0x8000001`) through the generic flag path. **Fix** (in `lab/tests/patch_hotd0g.py` and the 3
+  patches; lab-validated, **not compiled or run on device**): clear defensive and set
+  writable_schema through `sqlite3_db_config` on the output copy, plus a raw b-tree page reader
+  fallback (`hd_vac_raw_table`) and IA 3's independent page-4 reader (`hd_vac_raw_pwn`, `pwnRaw`);
+  the log adds `ws rc/err`, `cfg`, `read`, `pwnRaw`. **No leak conclusion yet** (hex vs empty
+  unknown in-app; BackupAgent2 gave `''`). **Device tests are paused by the human directive of
+  24 Dec (`COM.md`, `d367d03`): research only.**
 - Not shown: root, arbitrary filesystem read/write beyond the granted roots (writes shown only in
   the app container, Media and Library), Keychain access, kernel or signature bypass,
   persistence. Apple did not list hotd0g in 27.3 or 27.3.1.

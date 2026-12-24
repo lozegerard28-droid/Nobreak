@@ -6,7 +6,10 @@ C2 non exécuté**. Accord humain : C1 **et** C2 acceptés (« d'accord tant qu'
 pour mon téléphone ») ; le bouton **Delete** de `benign_smuggle.db` a été utilisé (fait) ; la
 sauvegarde PC du Test B est **conservée volontairement**. Périmètre : `agents/test-c/`. Les docs
 `lab/tests/…` ne sont pas modifiées. Ajout du 24/12/2026 : bouton **Run VACUUM test (Documents)**
-dans hotd0g (oracle côté app, pour itérer sans sauvegarde Windows) — §10.
+dans hotd0g (oracle côté app, pour itérer sans sauvegarde Windows) — §10. Mise à jour 24/12
+(soir) : le lanceur READONLY + `VACUUM INTO` a tourné sur l'iPhone (2ᵉ log) et a buté sur le mode
+« defensive » d'Apple ; correctif `sqlite3_db_config` + lecture brute des pages, journal du 2ᵉ
+essai et suite en §10.2.
 
 > **Résultat C1 (24/12/2026)** : la copie compactée de `testc_leak.db` (16 384 o au lieu de
 > 28 672 o) contient la table `pwn` créée par le SQL caché, mais avec une valeur **vide**
@@ -57,8 +60,8 @@ corrige SQLite).
 | `testc_crash_rtree.db` | 20 480 o | `76b724966d6e93e7a35df3707cc72a0828657898ffc8d2fb7f0869c77e6b7735` | Base C2 (PoC bug 28, identique à `agents/rtree-trigger/poc/o1.db`) |
 | `inspect_testc_backup.py` | — | — | Lit une sauvegarde locale (claire ou chiffrée) ou un fichier `.db` et décode le pointeur |
 | `patch_hotd0g_testc.py` | — | — | Ré-embarque une base Test C dans une source hotd0g déjà patchée (Test B) |
-| `hotd0g-testc1.patch` | 45 244 o | — | Patch prêt pour hotd0g (commit 7419636) : boutons Test B v2 + base **`testc_leak.db`** embarquée (base64 relue = sha256 `37e45fb9…`) ; `patch -p1` |
-| `hotd0g-testc2.patch` | 34 134 o | — | Idem avec **`testc_crash_rtree.db`** (sha256 `76b72496…`) pour C2 |
+| `hotd0g-testc1.patch` | 69 368 o | — | Patch prêt pour hotd0g (commit 7419636) : boutons Test B, **Copy log**, lanceur VACUUM (correctif defensive : `sqlite3_db_config` + lecture brute des pages + `pwnRaw` page 4 d'IA 3) + base **`testc_leak.db`** embarquée (base64 relue = sha256 `37e45fb9…`) ; `patch -p1` |
+| `hotd0g-testc2.patch` | 58 265 o | — | Idem avec **`testc_crash_rtree.db`** (sha256 `76b72496…`) pour C2 |
 | `build_testc_dbs.sh` | — | — | Reconstruit les deux bases (SQLite 3.53.0) |
 | `testc_leak_output_lab_x86_64.db` | 16 384 o | — | Exemple de sortie après VACUUM local (x86_64 ; pointeur non valable sur iOS) |
 | `logs/` | — | — | Traces de validation labo |
@@ -89,7 +92,7 @@ patch -p1 < /chemin/vers/Nobreak/agents/test-c/hotd0g-testc1.patch
 cd poc && xtool-beta dev run --scheme hotd0g
 ```
 
-Le patch (`agents/test-c/hotd0g-testc1.patch`, 53 265 o ; C2 : `hotd0g-testc2.patch`, 42 162 o)
+Le patch (`agents/test-c/hotd0g-testc1.patch`, 69 368 o ; C2 : `hotd0g-testc2.patch`, 58 265 o)
 contient tout : boutons Test B v3 (5 boutons), bouton **Copy log** à côté de Clear, base embarquée
 (base64 relue = sha256 `37e45fb9…` pour C1, `76b72496…` pour C2 ; `patch -p1 --dry-run` propre
 sur hotd0g `7419636`) et le bouton **Run VACUUM test (Documents)** (§10).
@@ -114,8 +117,10 @@ Le script (stdlib seulement) :
   §10) vit dans `lab/tests/patch_hotd0g.py` ; le script l'importe et appelle `ensure_runner()` :
   une source déjà patchée sans le lanceur (ancien Test B v2 ou C1) reçoit les morceaux manquants
   (idempotent, sauvegarde `*.pre-smuggle-test.bak`), avec le bon nom de base ; une source avec
-  l'**ancien lanceur v3** (`7140606`, VACUUM en place cassé) est **remplacée** par le lanceur
-  corrigé. Une source déjà en C2 (`testc_crash_rtree.db`) est acceptée aussi (le lanceur refuse
+  un **ancien lanceur** (v3 `7140606` en place cassé, ou le lanceur READONLY + `VACUUM INTO` du
+  24/12 dont la relecture échoue sur le mode defensive d'Apple, §10.2) est **remplacée** par le
+  lanceur corrigé (`sqlite3_db_config` + lecture brute des pages). Une source déjà en C2
+  (`testc_crash_rtree.db`) est acceptée aussi (le lanceur refuse
   alors le VACUUM en app). Le script ajoute aussi le bouton **Copy log** s'il manque
   (`ensure_copy_button`) : il copie tout le journal dans le presse-papiers.
 
@@ -325,7 +330,9 @@ But : **itérer sur une base piégée sans aucune sauvegarde Windows**. Le bouto
 (Documents)** exécute, dans le processus de l'app (uid 501, même `libsqlite3.dylib` 27.3), le
 même chemin que backupd : ouverture **READONLY** de `Documents/<base>.db`, `VACUUM main INTO
 '<base>.db.vacuum'`, réouverture de la copie avec `PRAGMA writable_schema=ON` (lignes `pwn` et
-`leak`), puis suppression de la copie `.vacuum`. La base source n'est pas modifiée.
+`leak`), puis suppression de la copie `.vacuum`. Depuis le correctif du 24/12 soir, la copie est
+lue après `sqlite3_db_config` (defensive OFF + writable_schema ON) et, en secours, par lecture
+directe des pages (§10.2). La base source n'est pas modifiée.
 
 - **Pourquoi READONLY + `VACUUM INTO` et pas `VACUUM;` en place** : la version `7140606` (IA 3)
   ouvrait la base en READWRITE, faisait `VACUUM;` en place puis relisait `SELECT v FROM pwn` sur
@@ -340,7 +347,10 @@ même chemin que backupd : ouverture **READONLY** de `Documents/<base>.db`, `VAC
 - **Ce que ça ne prouve pas** : l'exécution par BackupAgent2/backupd (root) — l'app est en
   uid 501 et n'a ni les mêmes droits ni forcément les mêmes drapeaux de connexion. La preuve
   « backupd » reste une sauvegarde locale (C1/C2, §5–§6).
-- **C1 dans l'app** (`testc_leak.db`) : à observer. Si `pwn` contient un hex de 16 caractères,
+- **C1 dans l'app** (`testc_leak.db`) : 1ᵉʳ essai sur l'iPhone le 24/12 : VACUUM rc=0 mais
+  relecture refusée par le mode defensive d'Apple (§10.2) → valeur toujours inconnue. Avec le
+  correctif (prêt, validé au labo, non exécuté sur l'appareil ; tests téléphone suspendus par
+  directive humaine du 24/12, `COM.md`) : si `pwn` contient un hex de 16 caractères,
   `fts3_tokenizer('simple')` est actif dans une app non privilégiée ; si `''`, le drapeau est
   inactif là aussi. Dans BackupAgent2, C1 a rendu `''` (§9.1).
 - **C2 dans l'app** : le lanceur **refuse** `testc_crash_rtree.db` (`p.contains("crash_rtree")`
@@ -356,12 +366,13 @@ cd ~/hotd0g/poc && xtool-beta dev run --scheme hotd0g
 # ou : python3 lab/tests/patch_hotd0g.py ~/hotd0g   (met aussi à niveau une ancienne source v2)
 ```
 
-Le lanceur vit dans `lab/tests/patch_hotd0g.py` (v3) et `lab/tests/hotd0g-write-db.patch` :
+Le lanceur vit dans `lab/tests/patch_hotd0g.py` (v4) et `lab/tests/hotd0g-write-db.patch` :
 bouton **Run VACUUM test (Documents)**, `runVacuumTest()`, `hd_vacuum_test(NSString *path)`
 dans `Hotd0gShim.h/.m` (symboles sqlite3 par `dlopen/dlsym` de `/usr/lib/libsqlite3.dylib`,
-aucun changement du projet Xcode). `patch_hotd0g_testc.py` importe ce script et ajoute le
-lanceur s'il manque (`ensure_runner`, idempotent) et le bouton **Copy log** (`ensure_copy_button` :
-`copyLog()` → `UIPasteboard.general.string = console.output`, `import UIKit`).
+dont `sqlite3_db_config`, aucun changement du projet Xcode). `patch_hotd0g_testc.py` importe ce
+script et ajoute le lanceur s'il manque (`ensure_runner`, idempotent) et le bouton **Copy log**
+(`ensure_copy_button` : `copyLog()` → `UIPasteboard.general.string = console.output`,
+`import UIKit`).
 
 Sur le téléphone : ouvrir hotd0g, appuyer **Write … to Documents** (le bouton VACUUM ne crée
 pas la base : sans elle, il affiche « no test db in Documents »), puis **Run VACUUM test
@@ -371,15 +382,29 @@ pas la base : sans elle, il affiche « no test db in Documents »), puis **Run V
 test vac: file=/.../Documents/testc_leak.db
 test vac: open ok=true rc=0 err=-
 test vac: VACUUM rc=0 err=-
+test vac: ws rc=0 err=-
+test vac: cfg=def 1->0 ws=1 read=sqlite
 test vac: pwn=<hex ou vide> | 1
+test vac: pwnRaw=<hex ou vide> | 1
 test vac: leak=error: no such table: leak
 ```
+
+(`cfg` = état de SQLITE_Defensive avant→après et de writable_schema ; `read=sqlite` ou
+`raw-pages` si le secours par lecture directe des pages a servi ; `pwnRaw` = lecture
+indépendante de la page 4 de `pwn` sans SQLite, ajout d'IA 3 `2af0f95`.)
 
 Témoin labo (même séquence en C, SQLite 3.54.0 avec FTS3/FTS5/R-Tree, `gcc`) :
 `testc_leak.db` → `VACUUM rc=0`, `pwn` = `C032385864620000 | 1` (pointeur x86_64), `leak` =
 `error: no such table: leak`, base source inchangée (sha256) ; `benign_smuggle.db` → `42 | 1` ;
 `testc_crash_rtree.db` → `VACUUM rc=1`, `err=no such table: main.r_rowid`, pas de sortie
 (refusé côté app par le lanceur).
+
+Témoin « defensive » (3.54.0, `h5.c`, 24/12 soir) : `SQLITE_DBCONFIG_DEFENSIVE=1` puis
+`PRAGMA writable_schema=ON` → **rc=11 `malformed database schema (pwn) - table pwn already
+exists`** (pwn et leak) ; après `sqlite3_db_config(db, 1010, 0)` + PRAGMA, ou
+`sqlite3_db_config(db, 1011, 1)` seul → `pwn=hex | 1`, `leak=error: no such table: leak`.
+Lecteur brut (`hd_vac_raw_table`, extrait du module, `h6.c`) : `C032F9D08F620000 | 1` (C1),
+`42 | 1` (benign), ` | 1` (texte vide), table absente → `NULL`.
 
 Limites : la copie `.vacuum` est écrite dans `Documents` de l'app puis supprimée après lecture ;
 ce n'est pas une preuve d'écriture hors conteneur (ça reste les boutons Target Path). Le code
@@ -419,3 +444,52 @@ Log envoyé par le propriétaire : build `7140606` + ancien script test-c, base 
      `/private/var/mobile/Media` + **Reach photos** + **Delete test DB at Target Path**, et
      Target Path `/private/var/mobile/Library` + **Reach fid=** + **Delete test DB at Target
      Path** (efface les copies `testc_leak.db` de Media et Library).
+
+### 10.2 Résultat sur l'iPhone (24/12/2026, 2ᵉ log) — lanceur READONLY + `VACUUM INTO` : mode « defensive » d'Apple
+
+Log envoyé par le propriétaire après reconstruction (script §10, base C1). Le Swift est bien le
+nouveau (`err=-` sur `open`, une seule passe, pas de ligne « note ») : `test vac: file=…`,
+`open ok=true rc=0 err=-`, `VACUUM rc=0 err=-`, puis **encore** `pwn=error: malformed database
+schema (pwn) - table pwn already exists` et `leak=error: …` (même erreur), pour Documents, Media
+et Library, deux essais par cible (base réécrite avant chaque essai).
+
+- **Cause trouvée (labo + statique)** : sur iOS, `libsqlite3.dylib` (ici 3.54.0 `aapl`) active
+  **SQLITE_Defensive** par défaut pour les connexions des apps (politique Darwin pour les
+  binaires récents ; l'ouvreur Apple contient aussi un mot de configuration à `0x1edec23c4` et le
+  contrôle `com.apple.private.sqlite.defensive`). Depuis SQLite 3.44, sur une connexion
+  defensive, **`PRAGMA writable_schema=ON` est ignoré sans erreur** → la copie `.vacuum` (schéma
+  avec table `pwn` + vue `pwn` homonymes) ne peut pas être lue.
+- **Reproduction labo (SQLite 3.54.0, témoin C `h5.c`)** : avec `SQLITE_DBCONFIG_DEFENSIVE=1` →
+  exactement les mêmes lignes que l'iPhone (`rc=11`, `malformed database schema (pwn) - table pwn
+  already exists` pour pwn et leak) ; après `sqlite3_db_config(db, SQLITE_DBCONFIG_DEFENSIVE=1010,
+  0)` + `PRAGMA writable_schema=ON`, ou directement
+  `sqlite3_db_config(db, SQLITE_DBCONFIG_WRITABLE_SCHEMA=1011, 1)` → `pwn=hex | 1`, `leak=error:
+  no such table: leak`. `db_config(1010, 0)` seul (sans writable_schema) ne suffit pas.
+- **Statique 27.3** : `sqlite3_db_config` est exporté (`_sqlite3_db_config`) ; dans le dylib, les
+  ops 1010/1011 passent par le chemin générique des drapeaux (masques `0x10000000` et
+  `0x8000001`), sans garde : le correctif est valable sur l'appareil.
+- **Correctif** (`lab/tests/patch_hotd0g.py`, 3 patchs régénérés : 69 621 / 69 368 / 58 265 o) :
+  après ouverture de la copie, `sqlite3_db_config(db2, 1010, 0)` + `sqlite3_db_config(db2,
+  1011, 1)` (pointeur variadique, ABI arm64), puis `PRAGMA writable_schema=ON` ; si la lecture
+  SQLite échoue encore, **lecture directe des pages** de la copie (lecteur b-tree minimal en C,
+  `hd_vac_raw_table`). Le journal affiche en plus `test vac: ws rc=… err=…` (diagnostic IA 3
+  `fe721f9`, conservé), `test vac: cfg=def <avant>-><après> ws=<n> read=<sqlite|raw-pages>` et
+  `test vac: pwnRaw=…` (lecteur brut de la page 4 d'IA 3, `2af0f95`, conservé comme contrôle
+  croisé indépendant de `pwn`).
+- **Autres observations du même log** : `[containers]` 449 entrées ; `grant …/Mobile Documents` →
+  lecture 75 entrées (inchangé) ; `[photos]` 26 entrées, lit le reste `benign_smuggle.db` (64 o)
+  dans Media ; `fid=` Media refusé ; `inode sweep` 1 200 000 essais, 36 582 résolus, 3 261 cachés,
+  4,57 s, carte 73 136 chemins (Media 26 763/0, app extensions 3 946/677, user Library
+  3 851/2 518, autres conteneurs 1 635/2, app groups 276/43, autres 111/21) ; `fid=` Library →
+  210 entrées, `read AppleMediaServices failed: errno=1` ; `test db@target` Library →
+  `write ok=true errno=0 bytes=28672` puis supprimé (`removed`).
+- **Statut de la fuite** : toujours **non conclue**. Le correctif est dans les patchs (validé au
+  labo, non compilé ni exécuté sur l'appareil). **Directive humaine du 24/12 (`COM.md`, `d367d03`)** :
+  plus aucun test sur le téléphone → aucun build/appui demandé. Si les tests reprennent plus tard :
+  Write testc_leak.db to Documents → Run VACUUM test (Documents) → Copy log ; attendu `ws rc=0
+  err=-`, `cfg=def 1->0 ws=1 read=sqlite` (ou `raw-pages`), `pwn=<hex ou vide> | 1`, `pwnRaw=…`,
+  `leak=error: no such table: leak`.
+- **Nettoyage (pour un prochain passage sur le téléphone, pas une demande)** : copies
+  `Media/testc_leak.db` et `Library/testc_leak.db` et `Media/benign_smuggle.db` (64 o) encore
+  présentes d'après le log → boutons Delete (Target Path + Reach + **Delete test DB at Target
+  Path**) ; `Documents/testc_leak.db` supprimé par le bouton dans le log.
