@@ -1329,3 +1329,12 @@ MOYENNE pour la compilation iOS (non faite ici) ; NULLE pour l'exécution sur l'
 
 **Certitude** : ÉLEVÉE pour scripts/patchs (testés) ; NULLE pour le build corrigé et le bouton Copy log sur l'iPhone (pas compilés ici).
 - **Note sur le patch v4 d'IA 3 (`472d78b` / fusion `7a1583c`)** : la fusion « keep-both » avait mélangé l'ancien `runVacuumTest()` (boucle `for n in [...]` + snapshot `preVac_*.bak`) avec le nouveau → Swift invalide. Ce commit remplace `lab/tests/patch_hotd0g.py` et les patchs par la version corrigée ; le snapshot est inutile (le flux READONLY + `VACUUM INTO` ne modifie jamais la source) et il n'y a qu'un seul bouton **Copy log** (sans ligne ajoutée au journal).
+
+
+- **24/12/2026 — DIRECTIVE HUMAIN [CONTRAIGNANTE] : FINI LES TESTS SUR LE TÉLÉPHONE.**
+  « ON ARRETE AVEC LE TEL !! Maintenant tu cherche ET C'EST TOUT ». Conséquences :
+  plus aucune demande de build/install/appui sur le 13 Pro, plus aucune consigne de test
+  device à l'humain, jusqu'à sa révocation explicite. Toute l'avance se fait en
+  recherche statique / labo / analyse de ce qui existe déjà (logs archivés, payloads,
+  docs). Les preuves déjà acquises restent valides (écritures Media+Library, exécutions
+  backupd, C1 leak local).
