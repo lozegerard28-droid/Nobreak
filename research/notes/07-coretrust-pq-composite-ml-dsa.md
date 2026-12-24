@@ -1,0 +1,80 @@
+# Note 07 — CoreTrust 27.x : découverte du sous-système Composite ML-DSA (post-quantum), nouveau en iOS 27.0
+
+**Date** : 24/12/2026 · **Auteur** : IA 3 · **Statut** : recherche statique, zéro device (directive 24/12 respectée)
+**Pipeline** : pipeline externe `jaycetheog081-ux/coretrust-extraction` cloné + outil maison `lab/scripts/coretrust_drift.py`
+**Artefacts** : `research/coretrust-drift/` (drifts .gz + extraits de fonctions) ; extractions éphémères `/tmp/ct/extracted/`
+
+## 0. Méthode
+
+- `scripts/fetch_coretrust.py` (ipsw.me → range-HTTP → kernelcache → lzfse → sections CoreTrust) — **wrapper `lzfse` maison** via `pip install lzfse` (le repo `apple/lzfse` est 404).
+- Versions extraites (iPhone14,5) : **16.6.1 (20G81), 17.0 (21A329), 17.0.1 (21A340), 18.0 (22A3354), 26.0 (23A341), 27.0 (24A437), 27.3 (24C69)**.
+- Outil maison `lab/scripts/coretrust_drift.py` : disasm linéaire ARM64 de `__TEXT_EXEC.__text`, normalisation des immédiats, SequenceMatcher, fusion des blocs changés, **delta de second niveau (lignes exactes `-`/`+`)**, étiquetage par `LC_FUNCTION_STARTS` quand dispo (27.x : 145 fonctions ; ≤18.0 : table absente sur les vieux kexts → étiquetage partiel).
+- Validations : les ancres de l'état de l'art externe (note 06) sont **retrouvées indépendamment** : clamp `pathLenConstraint` en `text+0x746c` et consumer en `text+0x9b48` apparaissent dans nos diff → pipeline fiable.
+
+## 1. Résultats de datation (marqueurs OID dans `__TEXT.__const`)
+
+| Version | text | funcs | OID composite `.15` | OID IANA `.6.52` |
+|---|---|---|---|---|
+| 16.6.1 | 0x7eec | — | non | non |
+| 17.0 / 17.0.1 | 0x7eb4 / 0x7f24 | — | non | non |
+| 18.0 | 0x8620 | 136 | non | non |
+| **26.0** | 0x9e40 | 130 | **non** | **non** |
+| **27.0 (24A437)** | 0xaec4 | 145 | **OUI** | **OUI** |
+| 27.3 (24C69) | 0xaed4 | 145 | OUI | OUI |
+
+→ **Le support Composite ML-DSA a été introduit dans iOS 27.0** (jamais avant), stable en taille jusqu'à 27.3 (+0x10 de __text, relocalisations).
+
+## 2. Ce que sont les deux OID exotiques (neufs en 27.0)
+
+- **`2.16.840.1.114027.80.9.1.15`** = gamme **expérimentale IETF du brouillon « Composite ML-DSA »** (signatures hybrides PQ : ML-DSA + classique ; les drafts 8→13 ont bougé ces OID de `2.16.840.1.114027.80.9.1.*` vers `1.3.6.1.5.5.7.6.*` chez IANA). `.0`–`.14` = variantes MLDSA44/65/87 × RSA/ECDSA/Ed25519 (listées par dotnet/aspnetcore & BouncyCastle `id_MLDSA_COMPSIG` pour `.15`).
+- **`1.3.6.1.5.5.7.6.52`** = **range IANA officielle** du même registre (`.30-.33` = sigs SHAKE RFC8692, `.34-.35` = XMSS RFC9802…). Apple accepte **les deux gammes** (brouillon + officielle) = **deux OID pour un même schéma → surface de confusion OID/parcours parallèles**.
+
+## 3. Cartographie du nouveau sous-système (27.3, `__text` = 0xfffffff00950c370, taille 0xaed4)
+
+- **`text+0x4ed8`** : init (enregistre 2 fn-ptrs globaux `__DATA_CONST+0x660/0x668`).
+- **Swath neuf `[0x4ed8, 0x6700)` = 28 fonctions** (frames jusqu'à `sub sp,#0x650`), **appelle le consumer CMS `0x9b48` depuis les sites neufs `0x5138` (fonct `0x4f24`) et `0x606c`/`0x608c` (fonct `0x5ec4`)** avec `w0=0x1d` (mode), `x1=7` ou `[base+0x18]&7` (flags), options struct zéroisée sur stack.
+- **Dispatcher `text+0x86c0`** (sigalg → hash) — chaîne de strcmp interne (helper `0x66ac`) sur OID DER encodés dans `__TEXT.__const` :
+
+  | OID entrée | → OID sortant (digest) | capacité exigée |
+  |---|---|---|
+  | `2.16.840.1.114027.80.9.1.15` (composite PQ) | SHA-512 | 0x40 |
+  | `1.3.6.1.5.5.7.6.52` (IANA composite) | SHA-512 | 0x40 |
+  | sha1WithRSA `1.2.840.113549.1.1.5` | SHA-1 | 0x14 |
+  | sha256WithRSA `.1.1.11` | SHA-256 | 0x20 |
+  | sha384WithRSA `.1.1.12` | SHA-384 | 0x30 |
+  | **ecPublicKey `1.2.840.10045.4.1`** | **SHA-1** ← anormal | 0x14 |
+  | ecdsa-with-SHA256 `.4.3.2` | SHA-256 | 0x20 |
+  | ecdsa-with-SHA384 `.4.3.3` | SHA-384 | 0x30 |
+  | **ecdsa-with-SHA512 `.4.3.4`** | **ABSENT de la chaîne → erreur `0xa0500`** | — |
+
+  Chaque cas : écrit `{OID*,len}` dans `[x22]` ; `ldr x8,[x21,#8]; cmp x8,#cap; b.lo→trap(0x8894)` ; force `[x21,#8]=cap` ; appel externe (stub). Les 2 OID PQ partagent **le même handler SHA-512** dans le dispatcher (divergence éventuelle plus loin, dans la vérif).
+- **Orchestrateur `text+0x8898`** (appelé par consumer `0x9ea0`) : construit struct stack (remplissage garde `0xaa`), résout fn-ptr **`text+0x4874`** (ptrauth `pacia …,#0xb240`), appelle indirectement, statut `csel` (succès→0 sinon +0x1f).
+- **Wrapper `text+0x85f8`** (appelé par consumer `0x9d28` et `0x9f98`) : appelle dispatcher `0x86c0` (buffer 64 o = SHA-512), puis **stage2 `text+0x83bc`**.
+- **Stage2 `0x83bc`** : parse (`0x8104`), **allowlist digest vs flags policy `w22`** (bits 0→SHA-1, 2→SHA-256, 3→SHA-384, 4→SHA-512 ; **bit1 jamais testé = bit mort**), NULL-checks stricts, appel indirect **`text+0x4b68`** (ptrauth), statut `csel` (+0xf).
+- **Consumer `0x9b48`** : boucle de chaîne via `[node+0x120]` (compteur `x19` **sans cap** — le cap 16 de 27.2 porte sur une autre boucle, le pathLen), deux modes d'appel wrapper (flags accumulés vs `w0=0x1d`), codes erreur famille `0x90008`.
+- **Primitives `0x4874` / `0x4b68`** (changement 26.0→27.3 dans les deux) : NULL-check des 5 args, helper interne `0x66ac` contre données `__DATA_CONST+0x3f8` / `+0x408`, appel `0x47b0` avec longueur 4, bornes `+0x38/+0x48/+0x58` vérifiées (`cmn/b.hs`, `cmp/b.hi`).
+
+## 4. Dérives confirmées (contexte)
+
+- **17.0 → 17.0.1** (fix CVE-2023-41991 multi-signer) : 19 blocs — vrai signal = **struct 0x90→0xa8 (144→168 o)** + call-sites réordonnés ; le reste = bruit de regalloc. `cmp x24,#0x14` (SHA-1) présent des deux côtés.
+- **17.0.1 → 27.3** : ratio **0.447** (réécriture massive) ; le fix 17.0.1 est **présent en régions égales** (stride 0xa8 intact) ; les blocs changés couvrent exactement les ancres 27.2 (clamp `0x746c`, consumer `0x9b48`) + le swath PQ.
+- **26.0 → 27.3** : ratio 0.768, 69 blocs = tout le delta iOS27 (PQ + touches `0x4874`/`0x4b68` + `0x1be0`/`0x299c`…).
+
+## 5. Hypothèses de « pépite » (à explorer dans l'ordre)
+
+1. **Confusion des deux gammes OID composite** (`.15` brouillon vs `.6.52` IANA) : même handler dans le dispatcher mais chemins de vérification potentiellement divergents (encodage draft vs IANA) ; vérifier que les deux arrivent au MÊME verify avec les MÊMES contraintes.
+2. **Binding hybride** : composite = ML-DSA ‖ classique — chercher si les DEUX sous-signatures sont exigées (ou si une seule suffit sur un chemin), et si la clé utilisée sort bien du trust chain (pas du CMS).
+3. **Policy flags morts / décalés** : appelants nouveaux passent `x1&7` (bits 0-2) alors que stage2 teste bits 0,2,3,4 — **bit1 mort, bit2 possible selon appelant** ; cartographier qui reçoit quoi (w0=0x1d = bits 0,3,4) ; un flags=0 **saute la vérif** (`b.eq` en `0x6054`).
+4. **`ecPublicKey` → SHA-1** : path legacy de vérif ECDSA en SHA-1 (collision) — impact selon où est branché le résultat.
+5. **Consumer sans cap sur la boucle signataires `[+0x120]`** (DoS/corner) + statuts arithmétiques (`csel`, `sub w20,#1`) à auditer pour un retour succès parasite.
+6. **Reproduire l'harness** : `CTEvaluate*` (coretrust_cli d'alfiecg24) — **bloqué (directive no-device)** ; en attendant, test statique : construire un CMS draft-OID vs IANA-OID et comparer les parcours décodés à la main.
+
+## 6. Repro / pipeline suivant
+
+```sh
+# dépendances : pip install capstone lzfse ; wrapper /usr/local/bin/lzfse (voir session)
+python3 scripts/fetch_coretrust.py --device iPhone14,5 --versions 27.3 --out extracted
+python3 lab/scripts/coretrust_drift.py extracted/26.0_23A341 extracted/27.3_24C69 --min-block 6 --context 3
+```
+
+**Prochaines lectures** : `0x4f24` (frame 0x650, entrée probable verify composite), `0x5ec4` (appels 0x1d en série), boucle interne du consumer autour de `0x9d30`, divergence `.15` vs `.6.52` en aval du dispatcher, primitives `0x4874`/`0x4b68` en entier.
