@@ -1175,3 +1175,25 @@ Le champ affiché lors du run `fid=` du 23/12 était **`/private/var/mobile/medi
   (73 136 carte), `fid=` refusé (Target Path=Media, contrôle négatif cohérent).
   **Suite Test M** : ré-écrire (Write seul, PAS Delete) → sauvegarde chiffrée Windows →
   `inspect_backup.py` attend une rangée **MediaDomain** (au lieu d'AppDomain) → puis Delete.
+
+
+- **24/12/2026 — IA 3 : C1 (testc_leak.db) exécuté — LEAK NON CONFIRMÉ** —
+  build C1 sur 13 Pro (chaîne : checkout pristine + hotd0g-write-db.patch + `patch_hotd0g_testc.py
+  --db testc_leak.db`), écriture Documents OK (`exists=true size=28672`, container D96606F2-…),
+  sauvegarde chiffrée neuve → `inspect_testc_backup.py` : 1 rangée `AppDomain-XTL-U3H4L9TSJ4 /
+  Documents/testc_leak.db`, sha256 `f395eca9…72ed4`, **décryptée 16 384 o (présumé 28 672) =
+  même signature de compaction que le cas EXECUTED** → `SELECT v FROM pwn -> ['', 1]` →
+  **VERDICT: OTHER — pas de hex 16 caractères ; OVERALL: leak not confirmé.**
+  **Deux hypothèses non discriminées** : (H1) `hex(fts3_tokenizer('simple'))` rendu vide côté
+  device (module/tokenizer FTS3 absent ou NULL dans le sqlite de backupd — à noter : nos E9/E10
+  valident en labo local, PAS sur device) ; (H2) `CREATE TABLE IF NOT EXISTS pwn` no-op sur la
+  fausse table pwn déjà présente dans le schéma smugglé (les valeurs vides = lignes factices).
+  **Discrimination proposée pour C1 v2** : payload à 2 marqueurs —
+  `CREATE TABLE IF NOT EXISTS pwn AS SELECT 42 AS v` (marqueur d'exécution connu, comme benign)
+  + `CREATE TABLE IF NOT EXISTS leak AS SELECT hex(fts3_tokenizer('simple'))` → si pwn=42 et
+  leak='' → exécution prouvée + fts3 vide sur device (H1) ; si pwn=['',…] → H2.
+  Option complémentaire : exfil `pragma_compile_options` (recette E9) pour voir FTS3/FTS4.
+  Nettoyage : bouton Delete testc_leak.db demandé à l'humain ; sauvegarde PC conservée.
+  **Effet de bord constaté** : `test db@target:` échoue (`errno=1`) si le bouton `[photos]`
+  (grant Media) n'a pas été pressé avant — le jeton sandbox est processus ; à intégrer dans
+  le protocole Test M : **[photos] TOUJOURS avant l'écriture Target Path**.
