@@ -5,7 +5,10 @@ source tree (lab/tests/patch_hotd0g.py) so its Write button puts THAT database
 in the app's own Documents folder.
 
 Prerequisite: hotd0g source already patched with lab/tests/patch_hotd0g.py
-(marker "// BEGIN benign-smuggle test" present).
+(marker "// BEGIN benign-smuggle test" present), or already carrying a Test C
+database from a previous run (benign_smuggle.db, testc_leak.db or
+testc_crash_rtree.db in ContentView.swift). Re-running the script swaps the
+embedded database, the file name and the sha256 comment.
 
 Usage:
     python3 patch_hotd0g_testc.py <path-to-hotd0g-source> [--db testc_leak.db]
@@ -73,14 +76,23 @@ def main():
     s = pat.sub(lambda m: m.group(1) + wrap96(b64) + m.group(3), s, count=1)
 
     # File name used by the Write/Delete buttons and the two Swift functions.
-    old_name = "benign_smuggle.db"
-    n = s.count(old_name)
-    s = s.replace(old_name, filename)
-
-    # Keep the generated header comment true: sha256 and description.
+    # The source may be at Test B (benign_smuggle.db) or already at Test C
+    # (testc_leak.db / testc_crash_rtree.db): replace whichever name is present.
     import hashlib
     sha = hashlib.sha256(data).hexdigest()
-    s = s.replace("(sha256 " + ORIG_SHA256 + ")", "(sha256 " + sha + ")")
+    n = 0
+    for old_name in ("benign_smuggle.db", "testc_leak.db", "testc_crash_rtree.db"):
+        if old_name == filename:
+            continue
+        c = s.count(old_name)
+        if c:
+            s = s.replace(old_name, filename)
+            n += c
+
+    # Keep the generated header comment true: sha256 and description.
+    s, nsha = re.subn(r"\(sha256 [0-9a-f]{64}\)", "(sha256 " + sha + ")", s, count=1)
+    if nsha == 0:
+        s = s.replace("(sha256 " + ORIG_SHA256 + ")", "(sha256 " + sha + ")")
     s = s.replace("// Test-only, benign: VACUUM of this DB only executes SELECT 42.",
                   "// Test-only (Test C): see agents/test-c/protocole.md.")
     s = s.replace("// The DB is benign: during backup VACUUM it only runs SELECT 42.",
@@ -88,9 +100,8 @@ def main():
 
     open(p, "w", encoding="utf-8").write(s)
     print("hotd0g source :", src)
-    print("embedded DB   : %s (%d bytes, sha256 %s)" % (filename, len(data),
-          __import__("hashlib").sha256(data).hexdigest()))
-    print("renamed       : %d occurrence(s) of %r -> %r" % (n, old_name, filename))
+    print("embedded DB   : %s (%d bytes, sha256 %s)" % (filename, len(data), sha))
+    print("renamed       : %d occurrence(s) -> %r" % (n, filename))
     print("patched       :", p)
     print("backup        :", bak)
     print("Next: rebuild/reinstall hotd0g (e.g. `xtool-beta dev run --scheme hotd0g`),")

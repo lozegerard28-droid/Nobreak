@@ -72,6 +72,10 @@ lecture de `AppleMediaServices` refusée EPERM). Le 1er essai (Target Path = Med
 - **Accord du propriétaire (23/12/2026)** : C1 et C2 acceptés (« d'accord tant
   qu'il n'y a pas de risque pour mon téléphone ») ; Delete de `benign_smuggle.db`
   fait le 23/12 ; sauvegarde PC du Test B conservée volontairement.
+- **Résultat (24/12/2026)** : C1 exécuté sur l'appareil — le SQL caché s'exécute
+  (table `pwn` créée, base compactée 16 384 o) mais la valeur est vide :
+  `fts3_tokenizer` a rendu NULL dans BackupAgent2, pas de fuite. C2 non exécuté.
+  Détail : `agents/test-c/protocole.md` §9.1.
 - Build : patchs prêts `agents/test-c/hotd0g-testc1.patch` (C1) et
   `hotd0g-testc2.patch` (C2) à appliquer sur hotd0g `7419636` (`patch -p1`), puis
   `cd poc && xtool-beta dev run --scheme hotd0g`.

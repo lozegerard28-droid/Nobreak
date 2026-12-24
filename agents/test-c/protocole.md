@@ -1,10 +1,17 @@
 # Test C — fuite `fts3_tokenizer` (C1) et oracle de crash R-Tree (C2) sur iPhone 13 Pro, iOS 27.3 (24C69)
 
-Date : 2026-12-23. Statut : **protocole prêt, approuvé par le propriétaire le 23/12/2026, NON
-exécuté sur l'appareil** (validé au labo Linux seulement). Accord humain : C1 **et** C2 acceptés
-(« d'accord tant qu'il n'y a pas de risque pour mon téléphone ») ; le bouton **Delete** de
-`benign_smuggle.db` a été utilisé (fait) ; la sauvegarde PC du Test B est **conservée
-volontairement**. Périmètre : `agents/test-c/`. Les docs `lab/tests/…` ne sont pas modifiées.
+Date : 2026-12-23 (protocole), 2026-12-24 (résultat C1). Statut : **C1 exécuté sur l'appareil le
+24/12/2026 — SQL caché exécuté, fuite `fts3_tokenizer` NON confirmée (la fonction a rendu NULL) ;
+C2 non exécuté**. Accord humain : C1 **et** C2 acceptés (« d'accord tant qu'il n'y a pas de risque
+pour mon téléphone ») ; le bouton **Delete** de `benign_smuggle.db` a été utilisé (fait) ; la
+sauvegarde PC du Test B est **conservée volontairement**. Périmètre : `agents/test-c/`. Les docs
+`lab/tests/…` ne sont pas modifiées.
+
+> **Résultat C1 (24/12/2026)** : la copie compactée de `testc_leak.db` (16 384 o au lieu de
+> 28 672 o) contient la table `pwn` créée par le SQL caché, mais avec une valeur **vide**
+> (`SELECT v FROM pwn` → `['', 1]`) : `hex(fts3_tokenizer('simple'))` = `''`, donc
+> `fts3_tokenizer` a rendu NULL (drapeau FTS3-tokenizer inactif dans la connexion BackupAgent2).
+> Pas de fuite, pas de crash, sauvegarde réussie. Détail et analyse : §9.1.
 
 ## 0. Ce que le test prouve — et ce qu'il ne prouve pas
 
@@ -195,12 +202,15 @@ sauvegarde en cours et peut crasher BackupAgent2 (démon root de sauvegarde). Au
 connu, aucune écriture hors de la sauvegarde temporaire ; mais la sauvegarde en cours est à
 refaire. Ne pas lancer pendant une sauvegarde importante.
 
-1. Reconstruire hotd0g avec la base de crash (patch prêt `agents/test-c/hotd0g-testc2.patch`) :
+1. Reconstruire hotd0g avec la base de crash. **Si la source est déjà en C1** (cas normal après
+   l'étape 3 : `ContentView.swift` contient `testc_leak.db`), faire d'abord `git pull` dans le
+   dossier Nobreak (script mis à jour le 24/12 pour remplacer la base, le nom et le sha256) :
 
 ```sh
-patch -p1 < /chemin/vers/Nobreak/agents/test-c/hotd0g-testc2.patch   # racine hotd0g 7419636
-cd poc && xtool-beta dev run --scheme hotd0g
-# variante scripts : patch_hotd0g.py puis patch_hotd0g_testc.py --db agents/test-c/testc_crash_rtree.db
+python3 agents/test-c/patch_hotd0g_testc.py /chemin/vers/hotd0g --db agents/test-c/testc_crash_rtree.db
+cd /chemin/vers/hotd0g/poc && xtool-beta dev run --scheme hotd0g
+
+# si la source est vierge (hotd0g 7419636) : patch -p1 < agents/test-c/hotd0g-testc2.patch
 ```
 
 2. Ouvrir hotd0g, appuyer **Write testc_crash_rtree.db to Documents** ; log attendu :
@@ -244,10 +254,56 @@ cd poc && xtool-beta dev run --scheme hotd0g
 
 Logs : `agents/test-c/logs/`. Détail : `agents/test-c/RAPPORT.md`.
 
-## 9. Résultats à renvoyer (remplir après le test)
+## 9. Résultats (remplis après le test)
 
-- Date/heure, version iOS (doit être 27.3 / 24C69), build hotd0g.
-- C1 : log Write (`bytes=28672`), sortie d'`inspect_testc_backup.py` (ou `SELECT v FROM pwn`),
-  `leak hex`, `base libsqlite3`, `slide`, code de sortie. Nettoyage fait ?
-- C2 (si fait) : erreur de sauvegarde observée / redémarrage BackupAgent2 / entrée de crash
-  éventuelle ; nettoyage fait ?
+### 9.1 C1 — EXÉCUTÉ le 24/12/2026 (iPhone 13 Pro, 27.3 / 24C69) : SQL exécuté, fuite NON confirmée
+
+- Base écrite par hotd0g (Write `testc_leak.db`, 28 672 o), sauvegarde locale **chiffrée** (Apple
+  Devices/iTunes, PC Windows), inspection par `inspect_testc_backup.py` (sauvegarde déchiffrée).
+- `Manifest.db` : 1 seule ligne, domaine `AppDomain-…com.example.hotd0g` (domaine non recopié ici),
+  `Documents/testc_leak.db`, flags 1, metadata_blob 597 o.
+- Fichier déchiffré : **16 384 o** (la métadonnée iOS annonce 28 672 o = taille de la base source)
+  → c'est bien la **copie compactée** par le VACUUM de BackupAgent2 ; sha256
+  `f395eca9356955b07fd81d7b3bf924176c06ef3608315fd48c15441510a72ed4`.
+- Schéma de la copie : `table victim` (rootpage 2), `table junk` (3), **`table pwn` (4,
+  `CREATE TABLE pwn(v)`)**, `view pwn`. `SELECT v FROM pwn` → **`['', 1]`**.
+- Verdict du script : `VERDICT: OTHER - no 16-hex pointer in table pwn` /
+  `OVERALL: leak not confirmed` (code 1). **Pas de crash, sauvegarde terminée normalement.**
+- **Interprétation** : la table `pwn` n'existe que parce que le `VACUUM` a exécuté le
+  `CREATE TABLE ... AS SELECT ...` caché (elle est stockée sous sa forme canonique
+  `CREATE TABLE pwn(v)` et contient une ligne). La valeur est une chaîne vide : `hex(X)` rend `''`
+  quand `X` est `NULL`, donc **`fts3_tokenizer('simple')` a rendu `NULL`**.
+  Dans SQLite 3.54.0 (`fts3TokenizerFunc`), la forme à 1 argument rend `NULL` (sans erreur)
+  quand le tokenizer existe mais que `fts3TokenizerEnabled()` est faux **et** que l'argument
+  n'est pas un paramètre lié (`MEM_FromBind`) ; si le tokenizer était inconnu, la requête
+  aurait échoué (`unknown tokenizer: simple`) et la table n'aurait pas été créée. Ici l'argument
+  est le littéral `'simple'` écrit dans le schéma, jamais lié par `sqlite3_bind`.
+- **Hypothèse H2 (bloc IA 3 dans COM.md, 24/12) écartée** : un `CREATE TABLE IF NOT EXISTS pwn`
+  no-op sur une table factice préexistante ne tient pas — la même base source, dans le labo
+  3.53.0/3.54.0, donne une table `pwn` contenant le pointeur de 16 caractères (témoin) ; la
+  copie appareil contient `''` (texte, résultat de `hex(NULL)`), pas NULL. H1 (valeur vide côté
+  appareil) est confirmée et expliquée par le drapeau inactif. Pas besoin de C1 v2.
+- **Pourquoi le drapeau est inactif dans BackupAgent2** : le désassemblage du `libsqlite3.dylib`
+  27.3 (`sha256 9e269802…`) montre, dans `openDatabase` (0x19e790be0–0x19e790c50), un ajout
+  Apple après le `OR` des drapeaux par défaut (`0x70e44484f0`, qui contient
+  `SQLITE_Fts3Tokenizer` 0x00400000) :
+  1. lecture du mot 32 bits à `0x1edec23c4` (dans `sqlite3GlobalConfig`, à `szMmap`+0x9c ; 0
+     dans le fichier ; aucun écrivain trouvé dans `__text`) : si le bit 0x100 est posé,
+     `SQLITE_Fts3Tokenizer` est effacé (sauf si le bit 0x80 est aussi posé) et
+     `SQLITE_Defensive` (0x10000000) est posé ;
+  2. puis appel avec la chaîne **`com.apple.private.sqlite.defensive`** (stubs non résolus) ;
+     si les contrôles passent, le bit `SQLITE_Fts3Tokenizer` est effacé pour la connexion.
+  La mesure sur l'appareil prouve que, dans la connexion de BackupAgent2, le drapeau est
+  effectivement **inactif** (cause exacte non tranchée : mot de config posé au runtime par un
+  autre composant, ou contrôle `com.apple.private.sqlite.defensive`). **L'hypothèse antérieure
+  « `fts3_tokenizer` actif par défaut dans backupd/BackupAgent2 » est donc fausse en pratique.**
+- **Conséquence** : la fuite de pointeur par `fts3_tokenizer('simple')` (littéral) est **fermée**
+  dans la sauvegarde locale. Aucune autre fuite n'a été tentée par ce test (C1 est bénin).
+- **Nettoyage** : bouton **Delete testc_leak.db** dans hotd0g (à confirmer) ; la sauvegarde PC est
+  conservée par choix du propriétaire (23/12/2026).
+
+### 9.2 C2 — non exécuté (accord du 23/12/2026 toujours valable)
+
+À remplir si C2 est fait : date/heure, version iOS (27.3 / 24C69), log Write
+(`bytes=20480`), erreur de sauvegarde observée / redémarrage BackupAgent2 / entrée de crash
+éventuelle ; nettoyage fait ?

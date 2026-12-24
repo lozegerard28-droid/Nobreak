@@ -1197,3 +1197,46 @@ Le champ affiché lors du run `fid=` du 23/12 était **`/private/var/mobile/medi
   **Effet de bord constaté** : `test db@target:` échoue (`errno=1`) si le bouton `[photos]`
   (grant Media) n'a pas été pressé avant — le jeton sandbox est processus ; à intégrer dans
   le protocole Test M : **[photos] TOUJOURS avant l'écriture Target Path**.
+
+## 2026-12-24 — IA 1 — Test C1 exécuté sur l'iPhone : SQL caché exécuté, fuite `fts3_tokenizer` NON confirmée
+
+- **Appareil (iPhone 13 Pro, 27.3, 24/12/2026)** : sortie de `inspect_testc_backup.py` sur la
+  sauvegarde locale **chiffrée** (PC Windows) collée par le propriétaire. 1 rangée Manifest
+  (`Documents/testc_leak.db`, flags 1, metadata_blob 597 o). Fichier déchiffré **16 384 o**
+  (métadonnée iOS : 28 672 o = base source) → copie **compactée** par le VACUUM de BackupAgent2 ;
+  sha256 `f395eca9356955b07fd81d7b3bf924176c06ef3608315fd48c15441510a72ed4`. Schéma : `victim`,
+  `junk`, **`table pwn` rootpage=4 (`CREATE TABLE pwn(v)`)**, `view pwn`. `SELECT v FROM pwn`
+  → **`['', 1]`**. Verdict : `OTHER` / `OVERALL: leak not confirmed`. **Pas de crash.**
+- **Analyse** : la table `pwn` prouve que le VACUUM a exécuté le `CREATE TABLE … AS SELECT`
+  caché ; la valeur vide = `hex(NULL)`, donc `fts3_tokenizer('simple')` a rendu **NULL** (sans
+  erreur). Source 3.54.0 (`fts3TokenizerFunc`) : la forme à 1 argument rend NULL quand le
+  drapeau FTS3-tokenizer de la connexion est inactif et que l'argument n'est pas lié
+  (`sqlite3_bind`) ; `'simple'` est un littéral du schéma. Le drapeau est donc **inactif dans
+  BackupAgent2**, contrairement à l'hypothèse antérieure.
+- **H1/H2 (bloc IA 3 du 24/12)** : H1 (valeur vide côté appareil) est confirmée et expliquée :
+  le tokenizer existe (sinon erreur `unknown tokenizer: simple` et pas de table `pwn`) mais le
+  drapeau est inactif → NULL → `hex(NULL)` = `''` (texte). H2 (`CREATE TABLE IF NOT EXISTS`
+  no-op sur la table factice) est **écartée** : la même base source `testc_leak.db`
+  (sha256 `37e45fb9…`) donne en labo 3.53.0/3.54.0 une table `pwn` contenant un pointeur de
+  16 caractères (témoin), et la copie appareil contient `''` (texte, résultat de `hex(NULL)`),
+  pas une colonne NULL. Pas besoin de C1 v2 pour trancher.
+- **Statique 27.3 (`libsqlite3.dylib`, sha256 `9e269802…`)** : `openDatabase` ajoute, après le
+  `OR` des drapeaux (`0x70e44484f0`), (a) la lecture du mot `0x1edec23c4` (0 dans le fichier ;
+  aucun écrivain trouvé dans `__text`) : bit 0x100 → efface `SQLITE_Fts3Tokenizer` (sauf bit
+  0x80) et pose `SQLITE_Defensive` ; (b) un contrôle via la chaîne
+  `com.apple.private.sqlite.defensive` (stubs non résolus) qui peut aussi effacer le drapeau.
+  Cause exacte non tranchée.
+- **Conséquence** : fuite d'adresse par `fts3_tokenizer('simple')` **fermée** dans la
+  sauvegarde locale ; prévoir une autre fuite (labo). C2 (oracle crash R-Tree) : accord
+  toujours valable, non exécuté ; hotd0g est en C1 → script corrigé pour ré-embarquer C2.
+- **Outils** : `inspect_testc_backup.py` → verdict dédié `VACUUM RAN, LEAK EMPTY` (table `pwn`
+  + valeur vide) au lieu de « VACUUM did not run » ; `patch_hotd0g_testc.py` remplace aussi le
+  nom courant (`testc_leak.db` → `testc_crash_rtree.db`) et le sha256 (regex). Testés en local
+  (copie labo avec `v=''` → verdict EMPTY, code 1 ; base64 C2 relue = sha256 `76b72496…` ;
+  Test B → C1 OK).
+- **Docs** : `agents/test-c/protocole.md` (en-tête, §6 C2, §9.1 résultat C1, §9.2 C2 à remplir),
+  `docs/state-of-play.md`, `docs/mobilebackup.md` §5.3, `lab/sqlite-prim/RAPPORT.md`
+  (correction §2.3), `lab/tests/README.md`, `agents/README.md`, `CHANGELOG.md`.
+- **À faire par le propriétaire** : bouton **Delete testc_leak.db** dans hotd0g (nettoyage) ;
+  sauvegarde PC conservée par son choix ; puis C2 s'il veut (`protocole.md` §6 : `git pull`,
+  script C2, rebuild, Write, sauvegarde locale, observer, Delete).

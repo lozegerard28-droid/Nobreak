@@ -167,6 +167,18 @@ def report(info):
         print("VERDICT: ORIGINAL - file identical to testc_leak.db (not compacted).")
         return "ORIGINAL"
     if not info["hex_values"]:
+        has_pwn_table = any(t == "table" and n == "pwn" for t, n, _, _ in info["schema"])
+        empty_leak = has_pwn_table and any(
+            v is None or v == "" for v in (info["pwn_rows"] or [])
+        )
+        if empty_leak:
+            print("VERDICT: VACUUM RAN, LEAK EMPTY - table pwn exists and was filled by the "
+                  "smuggled SQL, but the value is empty (NULL), not a 16-hex pointer.")
+            print("         fts3_tokenizer() returned NULL. In SQLite 3.54 the 1-argument form "
+                  "returns a pointer only if the connection's FTS3-tokenizer flag is enabled "
+                  "or the name argument comes from sqlite3_bind(). A constant argument "
+                  "('simple') on a connection where the flag is off gives NULL, no error.")
+            return "EMPTY"
         print("VERDICT: OTHER - no 16-hex pointer in table pwn (VACUUM did not run, "
               "or the SQL failed).")
         return "OTHER"

@@ -19,11 +19,18 @@ sur le binaire et reproduit un bug mémoire public sur la version exacte.
 - Version SQLite : **3.54.0** ; `SQLITE_SOURCE_ID` Apple :
   `2026-04-09 12:25:13 8fa8248e303219400c646a885e36dfc52eae33d83f4412e3f369b2be5373aapl`
   (build Apple, fork `aapl` ; FTS5 : `…73aapl` / `…53737732`).
-- **`fts3_tokenizer` est activé par défaut** dans le binaire Apple :
+- **`fts3_tokenizer` est activé par défaut** dans le binaire Apple (analyse statique) :
   l'option de compilation `ENABLE_FTS3_TOKENIZER` est présente, le masque de
   flags initial de `sqlite3_open_v2` contient le bit `SQLITE_Fts3Tokenizer`
   (`0x00400000`), et le global qui pourrait l'effacer (bit `0x100`) vaut 0
   dans le fichier. backupd n'appelle ni `sqlite3_db_config` ni `sqlite3_config`.
+  **Correction (appareil, 24/12/2026)** : cette conclusion est fausse en pratique.
+  Test C1 sur iPhone 13 Pro 27.3 : dans BackupAgent2, `hex(fts3_tokenizer('simple'))`
+  rend `''` (fonction → NULL) alors que le SQL caché s'exécute. Le désassemblage
+  montre en plus, dans `openDatabase`, un contrôle Apple sur la chaîne
+  `com.apple.private.sqlite.defensive` et le mot `0x1edec23c4` (bits 0x80/0x100)
+  qui peuvent effacer le drapeau (stubs non résolus). Voir
+  `agents/test-c/protocole.md` §9.1.
 - **Primitive la plus prometteuse : FTS5 CVE-2026-154739** (heap buffer
   overflow, `pgsz=65536` + requête `NEAR`), présent dans 3.54.0 **et** 3.55.0,
   corrigé upstream seulement le 16/12/2026 (donc absent de 27.3 et 27.3.1).
@@ -236,6 +243,11 @@ Constante = **`0x00000070e44484f0`**. Décomposition :
 - backupd n'importe ni `sqlite3_db_config`, ni `sqlite3_config`, ni
   `sqlite3_create_function`, ni `sqlite3_auto_extension` : aucun réglage
   d'exécution ne désactive ce flag.
+  **Mise à jour 24/12/2026** : faux sur appareil. Le même `openDatabase` contient
+  aussi, après ce bloc, un contrôle sur la chaîne `com.apple.private.sqlite.defensive`
+  (appels non résolus) qui peut effacer `0x400000` ; et la mesure C1 dans BackupAgent2
+  montre le drapeau inactif (NULL). Le mot `0x1edec23c4` est peut-être écrit au runtime
+  (aucun écrivain trouvé dans `__text`). Détail : `agents/test-c/protocole.md` §9.1.
 
 ### 2.4 Tests locaux (SQLite 3.54.0 reconstruit, mêmes options clés)
 

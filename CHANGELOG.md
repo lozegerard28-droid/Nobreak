@@ -5,6 +5,16 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased] — 2026-12-24 — Test C1 exécuté sur l'iPhone : SQL caché exécuté, fuite `fts3_tokenizer` non confirmée (NULL)
+
+- **Test C1 (iPhone 13 Pro, iOS 27.3, 24/12/2026)** : la copie de `testc_leak.db` dans la sauvegarde locale chiffrée fait **16 384 o** (base source 28 672 o) et contient `table pwn` (rootpage 4) + `view pwn` ; `SELECT v FROM pwn` → **`['', 1]`**. Le VACUUM a donc exécuté le SQL caché (`CREATE TABLE pwn AS SELECT hex(fts3_tokenizer('simple'))`), mais la valeur est vide : `hex(NULL)` = `''`. Dans SQLite 3.54, la forme à 1 argument rend NULL (sans erreur) quand le tokenizer existe mais que le drapeau FTS3-tokenizer de la connexion est inactif et que l'argument est un littéral (pas `sqlite3_bind`). Le drapeau est donc **inactif dans BackupAgent2**. Aucune fuite d'adresse, pas de crash, sauvegarde réussie. Hypothèses H1/H2 d'IA 3 : H1 confirmée (valeur vide côté appareil), H2 écartée (le témoin labo avec la même base donne un pointeur ; `''` est du texte = `hex(NULL)`). sha256 de la copie compactée : `f395eca9…`.
+- **Analyse 27.3 (`libsqlite3.dylib`, sha256 `9e269802…`)** : `openDatabase` (0x19e790be0–0x19e790c50) ajoute, après le `OR` des drapeaux par défaut (`0x70e44484f0`, qui contient `SQLITE_Fts3Tokenizer` 0x00400000) : (a) la lecture du mot à `0x1edec23c4` (0 dans le fichier ; aucun écrivain trouvé dans `__text`) — bit 0x100 : efface le drapeau (sauf bit 0x80) et pose `SQLITE_Defensive` ; (b) un contrôle via la chaîne `com.apple.private.sqlite.defensive` (stubs non résolus) qui peut aussi effacer le drapeau. Cause exacte non tranchée. **Correction de l'hypothèse antérieure « fts3_tokenizer actif par défaut dans backupd »**, fausse en pratique.
+- **Outils** : `agents/test-c/inspect_testc_backup.py` distingue maintenant `VACUUM RAN, LEAK EMPTY` (table `pwn` présente + valeur vide) de `OTHER` ; `agents/test-c/patch_hotd0g_testc.py` peut ré-embarquer une base C2 dans une source déjà en C1 (nom de fichier courant et sha256 mis à jour). Testés en local (copie labo avec `v=''` → verdict EMPTY, code 1 ; base64 C2 relue = sha256 `76b72496…` ; Test B → C1 OK).
+- **Docs** : `agents/test-c/protocole.md` (en-tête, §6, §9.1, §9.2), `docs/state-of-play.md`, `docs/mobilebackup.md` §5.3, `lab/sqlite-prim/RAPPORT.md` (§2.3), `lab/tests/README.md`, `agents/README.md`, `COM.md`, `CHANGELOG.md`.
+- **Reste** : C2 (oracle de crash R-Tree) non exécuté ; suppression de `testc_leak.db` à confirmer ; sauvegarde PC conservée par choix du propriétaire.
+
+---
+
 ## [Unreleased] — 2026-12-23 (nuit++) — Test C1/C2 approuvés par le propriétaire ; patchs hotd0g prêts
 
 - **Accord humain (23/12/2026)** : le propriétaire accepte le Test C1 (fuite bénigne `fts3_tokenizer`) et le Test C2 (oracle de crash R-Tree), « tant qu'il n'y a pas de risque pour mon téléphone ». Le bouton **Delete** de `benign_smuggle.db` a été utilisé (fait) ; la sauvegarde PC du Test B est conservée volontairement. iOS 27.3.1 / 27.4 : le propriétaire ne les installera pas.

@@ -151,9 +151,11 @@ See [`hotd0g-validation.md`](hotd0g-validation.md).
   NORMALIZE, STMT_SCANSTATUS, UPDATE_DELETE_LIMIT, UNKNOWN_SQL_FUNCTION, COLUMN_METADATA,
   `OMIT_LOAD_EXTENSION`, `THREADSAFE=2`, `DQS=3`, `SYSTEM_MALLOC`, `MAX_PAGE_SIZE=65536`,
   `MAX_EXPR_DEPTH=1000`, `MAX_ATTACHED=10`). `fts3_tokenizer` (1 and 2 arguments) is active by
-  default: 1 argument leaks a `libsqlite3` pointer, 2 arguments register an arbitrary pointer
-  (local SIGSEGV with `0x4141…`), but `xCreate` is called via `blraaz` (PAC key IA), so a forged
-  pointer is rejected; only reuse of signed pointers (JOP) is conceivable.
+  default in the Linux lab build: 1 argument leaks a `libsqlite3` pointer, 2 arguments register
+  an arbitrary pointer (local SIGSEGV with `0x4141…`), but `xCreate` is called via `blraaz`
+  (PAC key IA), so a forged pointer is rejected; only reuse of signed pointers (JOP) is
+  conceivable. **On the device, however, the flag is off in BackupAgent2** (Test C1, 24 Dec
+  2026, see below): no leak through this path in the local backup.
 - **Other SQLite CVEs checked**: CVE-2026-152923 (FTS5 UAF read, credit Qi Qin / depthfirst)
   reproduced under ASan; CVE-2026-156329 (VACUUM recursion) not reachable through a fresh
   connection; CVE-2026-156335 not present (`ENABLE_HIDDEN_COLUMNS` not compiled in).
@@ -203,10 +205,22 @@ See [`hotd0g-validation.md`](hotd0g-validation.md).
   added → **15,994-byte overflow with `VACUUM rc=0`** (theoretical max 32,696). Overflow bytes are
   controllable (16-byte chosen `Fts5Data` header in `agents/fts5-filter`), but the effect remains
   the same varint-read primitive, not a write. SQLite 3.55.0 rejects the DB (`rc=1`).
-- **Device test C ready (not run)**: `agents/test-c/protocole.md` — C1 benign leak DB
-  (`testc_leak.db`, sha256 `37e45fb9…`, writes `hex(fts3_tokenizer('simple'))` into `pwn` in the
-  backup; validated on 3.53.0/3.54.0), C2 R-Tree crash oracle (`testc_crash_rtree.db`, sha256
-  `76b72496…`), inspection script `inspect_testc_backup.py`, hotd0g patch helper.
+- **Device test C1 run, negative for the leak (24 Dec 2026)**: the compacted copy of
+  `testc_leak.db` in the encrypted local backup is 16,384 o (source 28,672 o) and contains the
+  `pwn(v)` table created by the smuggled SQL, but its value is empty (`SELECT v FROM pwn` →
+  `['', 1]`, sha256 `f395eca9…`): `hex(fts3_tokenizer('simple'))` = `''`, so the function
+  returned NULL. No crash, backup succeeded. In SQLite 3.54 the 1-argument form returns NULL
+  (no error) when the tokenizer exists but the connection's FTS3-tokenizer flag is off and the
+  argument is a constant (not `sqlite3_bind`). So the flag is off in BackupAgent2's connection:
+  the earlier "active by default in backupd" assumption does **not** hold in the real process.
+  Static 27.3 `libsqlite3` (`openDatabase` 0x19e790be0–0x19e790c50): after OR-ing the default
+  flags (`0x70e44484f0`, includes `SQLITE_Fts3Tokenizer` 0x00400000), Apple (a) reads a config
+  word at `0x1edec23c4` (0 in the file, no writer found in `__text`): bit 0x100 clears the
+  tokenizer flag (unless 0x80) and sets `SQLITE_Defensive`; (b) checks the string
+  `com.apple.private.sqlite.defensive` and can also clear the flag (stub names unresolved).
+  Which path fired is unknown; the pointer-leak route via `fts3_tokenizer('simple')` in the local
+  backup is closed. C2 (R-Tree crash oracle, `testc_crash_rtree.db`, sha256 `76b72496…`) not run.
+  Details: `agents/test-c/protocole.md` §9.1.
 - **VDBE opcodes → 4-byte relative write and lab flow control (new, 23 Dec 2026)**: from the
   opcode injection, `OP_SetCookie` (`P1=2`) writes an arbitrary 32-bit value (big-endian)
   at `aData_page1 + 36 + 4*P2` with no bounds check, and the write persists in the compacted
@@ -312,14 +326,16 @@ See [`hotd0g-validation.md`](hotd0g-validation.md).
 | # | Track | Next concrete step | Status |
 | --- | --- | --- | --- |
 | 1 | **Kernel / SPTM / PAC / userland (main goal)** | Check reachability of the IOHIDFamily / AppleSEPManager / network candidates and build PoCs; analyse the shared SPTM routine `0xfffffff0270d4138` and its callers; CoreTrust/AMFI 27.3 ↔ 27.4b1 diff | Kernel diff and SPTM tables located (static); no PoC, no exploit |
-| 2 | **CVE-2026-145459 chain** | Run device Test C1 (`testc_leak.db`) to validate the pointer leak, then C2; turn the 4-byte relative write (`OP_SetCookie`, pcache1/MemPage) and the `aData` low32 pivot (4-byte absolute write inside the heap high32 window) into an arm64e write/flow-control primitive; look for an unsigned data target in the dsc writable data (`__DATA*`); CVE-2026-119374 overflow (194 o, bin 640) | SQL execution confirmed on device 23 Dec 2026 (`VERDICT: EXECUTED`, `SELECT 42`); Linux lab: 31–32 o overflow → chosen `Fts5Data` header → varint read; 15,994 o amplified FTS5 overflow; **VDBE opcode injection** + **`OP_SetCookie` 4-byte relative write** + lab RIP control via `MemPage.xParseCell` (x86_64 only: `blraaz` on 27.3, 0 `blr`); **lab two-step pivot → 4-byte write at an absolute address in the heap's high32 window**; CVE-2026-119374 194-byte overflow via trigger; R-Tree UAF (DoS only); Test C1/C2 approved by the owner 23 Dec 2026, ready patches `agents/test-c/hotd0g-testc1.patch` / `hotd0g-testc2.patch` (not run); no arm64e exploit |
+| 2 | **CVE-2026-145459 chain** | Run device C2 (R-Tree crash oracle) if useful; find another pointer/heap leak (the `fts3_tokenizer('simple')` route is gated in BackupAgent2; Test C1 run 24 Dec 2026 = negative); turn the 4-byte relative write (`OP_SetCookie`, pcache1/MemPage) and the `aData` low32 pivot (4-byte absolute write inside the heap high32 window) into an arm64e write/flow-control primitive; look for an unsigned data target in the dsc writable data (`__DATA*`); CVE-2026-119374 overflow (194 o, bin 640) | SQL execution confirmed on device 23 Dec 2026 (`VERDICT: EXECUTED`, `SELECT 42`); Linux lab: 31–32 o overflow → chosen `Fts5Data` header → varint read; 15,994 o amplified FTS5 overflow; **VDBE opcode injection** + **`OP_SetCookie` 4-byte relative write** + lab RIP control via `MemPage.xParseCell` (x86_64 only: `blraaz` on 27.3, 0 `blr`); **lab two-step pivot → 4-byte write at an absolute address in the heap's high32 window**; CVE-2026-119374 194-byte overflow via trigger; R-Tree UAF (DoS only); **Test C1 run on device 24 Dec 2026: hidden SQL executed, pointer leak NEGATIVE (`fts3_tokenizer` → NULL in BackupAgent2)**; C2 agreed, not run; no arm64e exploit |
 | 3 | **hotd0g follow-up** | With Target Path `/private/var/mobile/Library`, try the `Library/SMS`, `Library/SMS/Attachments` and `Library/MessagesMetaData` sub-paths (read-only); then Test M (Media write) and Test C (leak); audit VoiceShortcuts for more tokens | Patched hotd0g runs on device; Test B succeeded (23 Dec 2026); **`fid=` reaches `/private/var/mobile/Library`** with token `read-write`, 209 entries listed (23 Dec; read `AppleMediaServices` failed EPERM; nothing written); Media target still refuses `fid=`; cleanup: Delete of the benign DB done by the owner 23 Dec 2026, PC backup kept by the owner's choice |
 | 4 | **Signature bypass (bonus)** | CoreTrust/AMFI 27.3 analysis; watch 27.4 beta 2 / final | No lead yet |
 | 5 | **Monitoring** | Watch 27.4 beta 2 and public research (TrollStore, hotd0g, SQLite) | Pending |
 
 Required from the device owner before any on-device test: explicit agreement after reading the
 risks, and a backup. Test C1/C2 agreement given on 23 Dec 2026 ("as long as there is no risk for
-my phone"); the PC backup of Test B is kept by the owner's choice. Tests ready:
+my phone"); C1 was run on 24 Dec 2026 (negative for the leak, see above; Delete of
+`testc_leak.db` requested), C2 is still agreed and not run; the PC backup of Test B is kept by the
+owner's choice. Tests ready:
 [`lab/tests/test-hotdog-library.md`](../lab/tests/test-hotdog-library.md),
 [`lab/tests/test-smuggle-27.3.md`](../lab/tests/test-smuggle-27.3.md),
 [`agents/test-c/protocole.md`](../agents/test-c/protocole.md).

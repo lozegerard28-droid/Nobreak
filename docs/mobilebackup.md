@@ -124,11 +124,18 @@ exploit primitive. Report: `lab/exploit/fts5/RAPPORT.md`.
   STMT_SCANSTATUS, UNKNOWN_SQL_FUNCTION, `OMIT_LOAD_EXTENSION`, `SYSTEM_MALLOC`, `DQS=3`,
   `MAX_PAGE_SIZE=65536`, `MAX_EXPR_DEPTH=1000`, `MAX_ATTACHED=10`; no `load_extension`, `eval`,
   `writefile`, `readfile` or `sqlite_dbpage`.
-- `fts3_tokenizer` works with 1 and 2 arguments (flag `SQLITE_Fts3Tokenizer` 0x00400000 set by
-  default; `backupd` calls neither `sqlite3_db_config` nor `sqlite3_config`). One argument leaks
-  a `libsqlite3` pointer; two arguments register an arbitrary pointer and give a local SIGSEGV
-  with `0x4141…`, but `xCreate` is invoked through `blraaz` (PAC key IA), so a forged pointer is
-  rejected. Only reuse of signed pointers (JOP) is conceivable.
+- `fts3_tokenizer` works with 1 and 2 arguments in the lab build (flag `SQLITE_Fts3Tokenizer`
+  0x00400000); one argument leaks a `libsqlite3` pointer, two arguments register an arbitrary
+  pointer and give a local SIGSEGV with `0x4141…`, but `xCreate` is invoked through `blraaz`
+  (PAC key IA), so a forged pointer is rejected. Only reuse of signed pointers (JOP) is
+  conceivable. **In BackupAgent2 on the device the flag is off** (Test C1, iPhone 13 Pro 27.3,
+  24 Dec 2026: `hex(fts3_tokenizer('simple'))` returned `''`, i.e. NULL, while the injected
+  `CREATE TABLE pwn AS SELECT …` did run during the backup's `VACUUM`). The 27.3 `libsqlite3`
+  `openDatabase` adds a gate after the default flags: config word at `0x1edec23c4` (bits
+  0x80/0x100) and a check on `com.apple.private.sqlite.defensive`, either of which can clear
+  `SQLITE_Fts3Tokenizer`. So the 1-argument leak is **not available** through the local backup;
+  the "set by default, `backupd` does not disable it" assumption was not verified on device.
+  Details: `agents/test-c/protocole.md` §9.1.
 - CVE-2026-152923 (FTS5 UAF read, Qi Qin / depthfirst) reproduced under ASan: read/crash, not a
   write primitive. CVE-2026-156329 (VACUUM recursion) is not reachable through a fresh
   connection; CVE-2026-156335 is absent (`ENABLE_HIDDEN_COLUMNS` not compiled in).
