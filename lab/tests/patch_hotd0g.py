@@ -44,6 +44,7 @@ SECTION = '''
                     Button("Delete benign_smuggle.db") { deleteBenignSmuggleDB() }
                     Button("Write test DB to Target Path") { writeSmuggleDBToTargetPath() }
                     Button("Delete test DB at Target Path") { deleteSmuggleDBAtTargetPath() }
+                    Button("Run VACUUM test (Documents)") { runVacuumTest() }
                 }
                 // END benign-smuggle test
 '''
@@ -111,6 +112,31 @@ FUNCS = '''    // BEGIN benign-smuggle test
             console.append("test db@target: remove failed: \\(error.localizedDescription)")
         }
     }
+
+    // Run VACUUM locally on a written test DB (same sqlite code path backupd
+    // uses) and print the smuggled results — payload iteration without a
+    // Windows backup cycle. The crash oracle is never vacuumed here.
+    func runVacuumTest() {
+        let docs = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
+        var found = false
+        for n in ["benign_smuggle.db", "testc_leak.db"] {
+            let p = docs.appendingPathComponent(n).path
+            guard asDict(hd_status(p)).bool("exists") else { continue }
+            found = true
+            let r = asDict(hd_vacuum_test(p))
+            console.append("test vac: file=\\(p)")
+            console.append("test vac: open ok=\\(r.bool("ok")) rc=\\(r["openRc"] ?? "?")")
+            console.append("test vac: VACUUM rc=\\(r["vacuumRc"] ?? "?") err=\\(r["vacuumErr"] ?? "-")")
+            console.append("test vac: pwn=\\(r["pwn"] ?? "?")")
+            console.append("test vac: leak=\\(r["leak"] ?? "?")")
+        }
+        if asDict(hd_status(docs.appendingPathComponent("testc_crash_rtree.db").path)).bool("exists") {
+            console.append("test vac: note: testc_crash_rtree.db present — never vacuumed here (C2/backup protocol only)")
+        }
+        if !found {
+            console.append("test vac: no test db in Documents — press a Write button first")
+        }
+    }
     // END benign-smuggle test
 
 '''
@@ -143,6 +169,91 @@ NSDictionary *hd_write(NSString *path, NSData *data) {
     fsync(fd);
     close(fd);
     return @{ @"ok": @YES, @"errnoValue": @0, @"size": @(data.length) };
+}
+'''
+
+VACUUM_M = '''
+#pragma mark - benign-smuggle test helper (VACUUM runner, dlopen'd sqlite3)
+
+// Run VACUUM on a test DB and read back the smuggled results — the same sqlite
+// code path backupd uses, executed in-app so payloads can be iterated without
+// a Windows backup cycle. System libsqlite3 is dlopen'd (no link-time change,
+// same pattern as the dlopen probes above). The crash oracle is never opened.
+static void *g_vac_hs = NULL;
+static int (*g_vac_open)(const char *, void **, int, const char *);
+static int (*g_vac_exec)(void *, const char *, int (*)(void *, int, char **, char **), void *, char **);
+static int (*g_vac_close)(void *);
+static int (*g_vac_gettable)(void *, const char *, char ***, int *, int *, char **);
+static void (*g_vac_freetable)(char **);
+static void (*g_vac_free)(void *);
+static const char *(*g_vac_errmsg)(void *);
+
+static int hd_vac_dummy_cb(void *a, int b, char **c, char **d) {
+    (void)a; (void)b; (void)c; (void)d; return 0;
+}
+
+static NSString *hd_vac_read(void *db, const char *sql) {
+    char **res = NULL;
+    int nr = 0, nc = 0;
+    char *err = NULL;
+    int rc = g_vac_gettable(db, sql, &res, &nr, &nc, &err);
+    if (err) {
+        NSString *s = [NSString stringWithUTF8String:err];
+        g_vac_free(err);
+        if (rc != 0) return [NSString stringWithFormat:@"error: %@", s ?: @"?"];
+    }
+    if (rc != 0 || !res) return @"query failed";
+    NSMutableArray *rows = [NSMutableArray array];
+    for (int i = 1; i <= nr; i++) {  // row 0 = column headers
+        const char *cell = res[i * nc];
+        [rows addObject: cell ? [NSString stringWithUTF8String:cell] : @"NULL"];
+    }
+    g_vac_freetable(res);
+    return rows.count ? [rows componentsJoinedByString:@" | "] : @"(0 rows)";
+}
+
+NSDictionary *hd_vacuum_test(NSString *path) {
+    const char *p = path ? path.fileSystemRepresentation : NULL;
+    if (!p) return @{ @"ok": @NO, @"error": @"null path" };
+    if (!g_vac_hs) {
+        g_vac_hs = dlopen("/usr/lib/libsqlite3.dylib", RTLD_LAZY);
+        if (g_vac_hs) {
+            g_vac_open = (int (*)(const char *, void **, int, const char *))dlsym(g_vac_hs, "sqlite3_open_v2");
+            g_vac_exec = (int (*)(void *, const char *, int (*)(void *, int, char **, char **), void *, char **))dlsym(g_vac_hs, "sqlite3_exec");
+            g_vac_close = (int (*)(void *))dlsym(g_vac_hs, "sqlite3_close");
+            g_vac_gettable = (int (*)(void *, const char *, char ***, int *, int *, char **))dlsym(g_vac_hs, "sqlite3_get_table");
+            g_vac_freetable = (void (*)(char **))dlsym(g_vac_hs, "sqlite3_free_table");
+            g_vac_free = (void (*)(void *))dlsym(g_vac_hs, "sqlite3_free");
+            g_vac_errmsg = (const char *(*)(void *))dlsym(g_vac_hs, "sqlite3_errmsg");
+        }
+    }
+    if (!g_vac_hs || !g_vac_open || !g_vac_exec || !g_vac_close || !g_vac_gettable || !g_vac_freetable || !g_vac_errmsg)
+        return @{ @"ok": @NO, @"error": @"sqlite3 dlopen/dlsym failed" };
+    void *db = NULL;
+    int rc = g_vac_open(p, &db, 2 /* SQLITE_OPEN_READWRITE */, NULL);
+    if (rc != 0) {
+        NSString *msg = (db && g_vac_errmsg) ? [NSString stringWithUTF8String:g_vac_errmsg(db)] : nil;
+        if (db) g_vac_close(db);
+        return @{ @"ok": @NO, @"openRc": @(rc), @"error": msg ?: @"open failed" };
+    }
+    char *err = NULL;
+    rc = g_vac_exec(db, "VACUUM;", hd_vac_dummy_cb, NULL, &err);
+    NSString *vErr = @"-";
+    if (err) {
+        vErr = [NSString stringWithUTF8String:err] ?: @"?";
+        g_vac_free(err);
+    }
+    NSString *pwn = hd_vac_read(db, "SELECT v FROM pwn");
+    NSString *leak = hd_vac_read(db, "SELECT v FROM leak");
+    g_vac_close(db);
+    return @{
+        @"ok": @YES,
+        @"openRc": @0,
+        @"vacuumRc": @(rc),
+        @"vacuumErr": vErr,
+        @"pwn": pwn ?: @"?",
+        @"leak": leak ?: @"?",
+    };
 }
 '''
 
@@ -189,7 +300,8 @@ def main():
         if H_ANCHOR not in s:
             sys.exit("ERROR: anchor not found in Hotd0gShim.h")
         backup_once(p)
-        s = s.replace(H_ANCHOR, H_ANCHOR + "\nNSDictionary *hd_write(NSString *path, NSData *data);  // benign-smuggle test helper", 1)
+        s = s.replace(H_ANCHOR, H_ANCHOR + "\nNSDictionary *hd_write(NSString *path, NSData *data);  // benign-smuggle test helper"
+                      + "\nNSDictionary *hd_vacuum_test(NSString *path);  // benign-smuggle VACUUM runner (dlopen sqlite3)", 1)
         open(p, "w", encoding="utf-8").write(s)
         print("patched", p)
 
@@ -202,7 +314,7 @@ def main():
         backup_once(p)
         if not s.endswith("\n"):
             s += "\n"
-        s += WRITE_M
+        s += WRITE_M + VACUUM_M
         open(p, "w", encoding="utf-8").write(s)
         print("patched", p)
 
