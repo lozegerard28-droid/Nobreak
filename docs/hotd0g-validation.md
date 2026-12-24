@@ -69,16 +69,33 @@ Two runs of the patched hotd0g (`identity: bundle=com.example.hotd0g.KDYTF6D24S 
 | Inode sweep | 1,200,000 tried, 9,819 resolved, 3,261 hidden, 3.32 s; map 19,610 paths (app extensions 3,946/677; user Library 3,851/2,518; other apps 1,635/2; app groups 276/43; other 111/21) | not re-run |
 
 - **Answers the open Target Path question**: `/private/var/mobile/Library`. With the default `Media` target, `fid=` is refused; with `Library`, it returns a read-write token and lists 209 entries.
-- **Scope**: the Library token is `read-write` and `W_OK=true`, but **nothing was written**; a direct read of `Library/AppleMediaServices` failed with `errno=1` (EPERM), so the token does not cover every child. The `SMS`, `SMS/Attachments` and `MessagesMetaData` sub-paths are not tested yet.
+- **Scope**: the Library token is `read-write` and `W_OK=true`, but **nothing was written** (23 Dec run); a direct read of `Library/AppleMediaServices` failed with `errno=1` (EPERM), so the token does not cover every child. The `SMS`, `SMS/Attachments` and `MessagesMetaData` sub-paths are not tested yet.
+
+### 2026-12-24 run — C1 build (`testc_leak.db`), write tests, in-app VACUUM oracle (old v3)
+
+Build: hotd0g patch `7140606` + old test-c script (base `testc_leak.db`, 28,672 bytes). Log lines:
+
+| Check | Result |
+| --- | --- |
+| Target Path Media (default) | `test db@target: write ok=true errno=0 bytes=28672`, path `/private/var/mobile/Media/testc_leak.db`, `exists=true size=28672 writable=true` |
+| `fid=` on Media target | refused: `[fid=] ok=false resolved=? token=none`, `NSPOSIXErrorDomain 1` |
+| Target Path Library, write before grant | `test db@target: write ok=false errno=1`, `exists=false size=0 writable=false` |
+| `fid=` on Library target | `[fid=] ok=true resolved=/private/var/mobile/Library token=read-write`, `W_OK=true`, 209 entries; `read AppleMediaServices failed: errno=1` |
+| Target Path Library, write after grant | **`test db@target: write ok=true errno=0 bytes=28672`, path `/private/var/mobile/Library/testc_leak.db`, `exists=true size=28672 writable=true`** |
+| Media read | `[photos] read 64 B from benign_smuggle.db` (leftover of Test B in Media) |
+| In-app VACUUM oracle (old v3, in-place `VACUUM;`) | first pass `VACUUM rc=0` then `pwn=error: malformed database schema (pwn) - table pwn already exists` (and `leak=…` same); second pass and later presses `VACUUM rc=11 err=database disk image is malformed` — the Documents copy was damaged; the old script ran the loop twice (both names renamed to `testc_leak.db`) |
+
+- **First real write inside `/private/var/mobile/Library`** (28,672-byte `testc_leak.db`) and in `Media`. Copies at `Media/testc_leak.db` and `Library/testc_leak.db` remain to be deleted (Target Path + Reach + **Delete test DB at Target Path**); `benign_smuggle.db` (64 B) also remains in `Media`.
+- **Oracle**: the old in-place VACUUM is confirmed broken on device; no leak conclusion from these lines. The fixed runner (`24c793c`: READONLY + `VACUUM main INTO` + `writable_schema=ON` on the copy) and the **Copy log** button are in the new build, not yet run on device.
 
 ## Not demonstrated
 
 | Capability | Status |
 | --- | --- |
 | Root (`uid=0`) | Not obtained; process stays `uid=501` |
-| Arbitrary read/write of the filesystem | Not shown. Access is limited to locations for which VoiceShortcuts.xpc issued a token |
+| Arbitrary read/write of the filesystem | Not shown. Access is limited to locations for which VoiceShortcuts.xpc issued a token. Writes shown so far: the app's own `Documents` (23 Dec), `Media` and `Library` (24 Dec, 28,672-byte `testc_leak.db`) |
 | `Library/Mobile Documents` write | Not shown; token is `read` only |
-| `/private/var/mobile/Library` access | Reached via `fid=` on 23 Dec 2026 with Target Path `/private/var/mobile/Library`: token `read-write`, `W_OK=true`, 209 entries listed; a direct read of `AppleMediaServices` failed EPERM (`errno=1`). No write was performed |
+| `/private/var/mobile/Library` access | Reached via `fid=` on 23 Dec 2026 with Target Path `/private/var/mobile/Library`: token `read-write`, `W_OK=true`, 209 entries listed; a direct read of `AppleMediaServices` failed EPERM (`errno=1`). **Write confirmed 24 Dec 2026**: after the `fid=` grant, `test db@target: write ok=true errno=0 bytes=28672`, `/private/var/mobile/Library/testc_leak.db`, `exists=true size=28672 writable=true` (before the grant: `write ok=false errno=1`) |
 | `fid=` inode opening | Refused on `/private/var/mobile/Media` (Target Path = Media); works for `/private/var/mobile/Library` |
 | Keychain or key extraction | Not tested, not shown ("Keychain-related paths" in the previous text was not supported by the logged breakdown) |
 | Container contents read/write per app | 447 entries were listed in `Data/Application`; access to individual containers was not individually verified |
@@ -103,8 +120,10 @@ Two runs of the patched hotd0g (`identity: bundle=com.example.hotd0g.KDYTF6D24S 
    test passed on 23 Dec 2026. Follow-up (read-only, with agreement): `Target Path =
    /private/var/mobile/Library/SMS`, `.../SMS/Attachments`, `.../MessagesMetaData`. Test C (benign
    `fts3_tokenizer` leak) is prepared in `agents/test-c/protocole.md`.
-2. Cleanup of Test B: press **Delete benign_smuggle.db** in hotd0g; the backup folder on the PC
-   can be removed. Do not restore that backup to the iPhone.
+2. Cleanup: **Delete testc_leak.db** in Documents; delete the test copies at `Media/testc_leak.db`
+   and `Library/testc_leak.db` (Target Path + Reach + **Delete test DB at Target Path**); delete
+   the leftover `benign_smuggle.db` (64 B) in Media. The backup folder on the PC is kept by the
+   owner's choice. Do not restore that backup to the iPhone.
 3. Next technical work: turn the confirmed backup SQL execution into an arm64e memory primitive
    (SQLite 3.54.0, CVE-2026-154740) — see `docs/state-of-play.md`.
 

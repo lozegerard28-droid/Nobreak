@@ -10,10 +10,11 @@ testc_crash_rtree.db in ContentView.swift). Re-running the script swaps the
 embedded database, the file name and the sha256 comment.
 
 The VACUUM runner ("Run VACUUM test (Documents)" -> runVacuumTest() ->
-hd_vacuum_test()) lives in lab/tests/patch_hotd0g.py. This script imports it and
-calls ensure_runner(src, filename): a tree patched with an older version (Test B
-v2, without the runner) gets the missing runner pieces added (idempotent), with
-the right DB file name. See agents/test-c/protocole.md section 10.
+hd_vacuum_test()) and the "Copy log" button live in lab/tests/patch_hotd0g.py. This
+script imports it and calls ensure_runner(src, filename) + ensure_copy_button(src):
+a tree patched with an older version (Test B v2, or the first v3 runner of commit
+7140606) gets the missing pieces or the fixed runner (idempotent), with the right
+DB file name. See agents/test-c/protocole.md section 10.
 
 Usage:
     python3 patch_hotd0g_testc.py <path-to-hotd0g-source> [--db testc_leak.db]
@@ -119,11 +120,13 @@ def main():
 
     base = load_base()
     vac = base.ensure_runner(src, filename)
+    cp = base.ensure_copy_button(src)
 
     print("hotd0g source :", src)
     print("embedded DB   : %s (%d bytes, sha256 %s)" % (filename, len(data), sha))
     print("renamed       : %d occurrence(s) -> %r" % (n, filename))
-    print("vacuum runner : %s" % (("added to " + ", ".join(vac)) if vac else "already present"))
+    print("vacuum runner : %s" % (("added/upgraded in " + ", ".join(vac)) if vac else "already present (fixed version)"))
+    print("copy button   : %s" % (("added to " + ", ".join(cp)) if cp else "already present"))
     print("patched       :", p)
     print("backup        :", bak)
     print("Next: rebuild/reinstall hotd0g (e.g. `xtool-beta dev run --scheme hotd0g`),")

@@ -35,36 +35,35 @@ hotd0g (lostfnm) obtains userland access through `VoiceShortcuts.xpc`:
   `com.apple.itunes.lock_sync` returned 0 bytes (23 Dec run).
 - `/private/var/mobile/Library/Mobile Documents`: **read** token after a bookmark
   (`FPSandboxingURLWrapper`), **75 entries listed**.
-<<<<<<< HEAD
-- `fid=` inode access on `/private/var/mobile/Media`: refused (`NSPOSIXErrorDomain 1`).
-- **`fid=` with explicit Target Path `/private/var/mobile/Library` (2026-12-23): `ok=true`,
-  token `read-write` (`sandbox_extension_consume` → 3, `W_OK=true`), 209 entries listed**
-  (Accessibility, Accounts, AddressBook, …); one child read denied (`AppleMediaServices`,
-  errno=1) — listing is not universal read. Asymmetry: `fid=` works for Library, fails for
-  Media; the `photos` route is the opposite (Media RW, refuses non-Media paths).
-  Nothing written yet — capability only.
-- Inode sweep: 1,200,000 attempted (9,819 resolved / 3,261 hidden in the 23/12 explicit run;
-  earlier run 36,614 resolved); inode map 19,610 paths.
-- Not shown: root, actual writes outside the app's own container (only capability proven),
-  Keychain access, kernel or signature bypass, persistence. Apple did not list hotd0g in
-  27.3 or 27.3.1.
-=======
 - `fid=` inode access depends on the **Target Path** field:
   - target `/private/var/mobile/Media` (default): refused (`NSPOSIXErrorDomain 1`, EPERM), both on
     22 Dec and in the 23 Dec "/Media" run;
   - target `/private/var/mobile/Library`: on 23 Dec 2026, `[fid=] ok=true
-    resolved=/private/var/mobile/Library token=read-write`, `W_OK=true`, **209 entries listed**
-    (nothing written). A direct read of `Library/AppleMediaServices` failed with `errno=1` (EPERM),
-    so the token does not mean every child is readable/writable. The earlier 23 Dec refusal was
-    the default Media target; the Target Path question is answered: `/private/var/mobile/Library`.
+    resolved=/private/var/mobile/Library token=read-write`, `W_OK=true`, **209 entries listed**.
+    A direct read of `Library/AppleMediaServices` failed with `errno=1` (EPERM), so the token does
+    not mean every child is readable/writable. The earlier 23 Dec refusal was the default Media
+    target; the Target Path question is answered: `/private/var/mobile/Library`.
 - Inode sweep: 22 Dec run 1,200,000 attempted, 36,614 resolved, 3,261 hidden, 4.61 s, map of
   73,200 paths; 23 Dec `/Library` run 1,200,000 attempted, 9,819 resolved, 3,261 hidden, 3.32 s,
   map of 19,610 paths (Media category absent because Target Path was Library). User `Library`
   paths: 3,851 total, 2,518 hidden.
-- Not shown: root, arbitrary filesystem read/write, write into `Library` (only `W_OK=true` on the
-  token; nothing written), Keychain access, kernel or signature bypass, persistence. Apple did
-  not list hotd0g in 27.3 or 27.3.1.
->>>>>>> origin/main
+- **Write tests (2026-12-24, C1 build with `testc_leak.db`, 28 672 o)**: Media target:
+  `test db@target: write ok=true errno=0 bytes=28672`, `/private/var/mobile/Media/testc_leak.db`,
+  `exists=true size=28672 writable=true`. Library target: first attempt before the grant
+  `write ok=false errno=1`; after `[fid=] ok=true resolved=/private/var/mobile/Library
+  token=read-write`, `test db@target: write ok=true errno=0 bytes=28672`,
+  `/private/var/mobile/Library/testc_leak.db`, `exists=true size=28672 writable=true` — **the app
+  (uid 501) wrote a file inside `/private/var/mobile/Library`**. `read AppleMediaServices` still
+  failed `errno=1`; 209 entries listed. Copies left to clean: Media and Library `testc_leak.db`.
+- **In-app VACUUM oracle, device log of 24 Dec (old v3 build `7140606`)**: the in-place `VACUUM;`
+  ran (`rc=0`) but the read-back failed (`malformed database schema (pwn) - table pwn already
+  exists`, for `pwn` and `leak`), then `VACUUM rc=11 database disk image is malformed` on every
+  later pass: the Documents copy was damaged. No leak conclusion from this run. The fixed runner
+  (`24c793c`: READONLY + `VACUUM main INTO` + `writable_schema=ON` on the copy) and the
+  **Copy log** button are in the new build, not yet run on device.
+- Not shown: root, arbitrary filesystem read/write beyond the granted roots (writes shown only in
+  the app container, Media and Library), Keychain access, kernel or signature bypass,
+  persistence. Apple did not list hotd0g in 27.3 or 27.3.1.
 
 See [`hotd0g-validation.md`](hotd0g-validation.md).
 
@@ -299,7 +298,7 @@ See [`hotd0g-validation.md`](hotd0g-validation.md).
 | Kernel fixes in 27.4b1 apply to 27.3 | Preliminary static diff gives concrete candidates (IOHIDFamily, AppleSEPManager, network stack) | Reachability from an app/sandbox and PoC not shown |
 | CoreTrust/AMFI changes in 27.4b1 are security fixes | CoreTrust grew in previous security releases | Identify the changed logic; check whether 27.3 is affected |
 | TXM QA-automation/PCC strings are reachable from userland | The strings exist and look like developer-mode gates | No code path analysed; probably boot/device-tree gated |
-| hotd0g can be extended to `Library` | The sandbox extensions come from VoiceShortcuts; `Library` paths appear in the inode map | **Confirmed 23 Dec 2026**: `fid=` with Target Path `/private/var/mobile/Library` gives token `read-write` and lists 209 entries (`AppleMediaServices` read failed EPERM). Missing: SMS sub-paths, a write test, XPC service audit |
+| hotd0g can be extended to `Library` | The sandbox extensions come from VoiceShortcuts; `Library` paths appear in the inode map | **Confirmed 23 Dec 2026**: `fid=` with Target Path `/private/var/mobile/Library` gives token `read-write` and lists 209 entries (`AppleMediaServices` read failed EPERM). **Write confirmed 24 Dec 2026**: after the `fid=` grant, `test db@target: write ok=true … /private/var/mobile/Library/testc_leak.db exists=true size=28672 writable=true` (before the grant: `errno=1`). Missing: SMS sub-paths, XPC service audit; cleanup of the Media/Library test copies pending |
 
 ---
 
@@ -327,7 +326,7 @@ See [`hotd0g-validation.md`](hotd0g-validation.md).
 | --- | --- | --- | --- |
 | 1 | **Kernel / SPTM / PAC / userland (main goal)** | Check reachability of the IOHIDFamily / AppleSEPManager / network candidates and build PoCs; analyse the shared SPTM routine `0xfffffff0270d4138` and its callers; CoreTrust/AMFI 27.3 ↔ 27.4b1 diff | Kernel diff and SPTM tables located (static); no PoC, no exploit |
 | 2 | **CVE-2026-145459 chain** | Run device C2 (R-Tree crash oracle) if useful; find another pointer/heap leak (the `fts3_tokenizer('simple')` route is gated in BackupAgent2; Test C1 run 24 Dec 2026 = negative); turn the 4-byte relative write (`OP_SetCookie`, pcache1/MemPage) and the `aData` low32 pivot (4-byte absolute write inside the heap high32 window) into an arm64e write/flow-control primitive; look for an unsigned data target in the dsc writable data (`__DATA*`); CVE-2026-119374 overflow (194 o, bin 640) | SQL execution confirmed on device 23 Dec 2026 (`VERDICT: EXECUTED`, `SELECT 42`); Linux lab: 31–32 o overflow → chosen `Fts5Data` header → varint read; 15,994 o amplified FTS5 overflow; **VDBE opcode injection** + **`OP_SetCookie` 4-byte relative write** + lab RIP control via `MemPage.xParseCell` (x86_64 only: `blraaz` on 27.3, 0 `blr`); **lab two-step pivot → 4-byte write at an absolute address in the heap's high32 window**; CVE-2026-119374 194-byte overflow via trigger; R-Tree UAF (DoS only); **Test C1 run on device 24 Dec 2026: hidden SQL executed, pointer leak NEGATIVE (`fts3_tokenizer` → NULL in BackupAgent2)**; C2 agreed, not run; no arm64e exploit |
-| 3 | **hotd0g follow-up** | With Target Path `/private/var/mobile/Library`, try the `Library/SMS`, `Library/SMS/Attachments` and `Library/MessagesMetaData` sub-paths (read-only); write test in Library (`fid=` grant then Write test DB to Target Path); audit VoiceShortcuts for more tokens; use the in-app VACUUM oracle (24 Dec) to iterate payloads without a backup | Patched hotd0g runs on device; Test B succeeded (23 Dec 2026); **`fid=` reaches `/private/var/mobile/Library`** with token `read-write`, 209 entries listed (23 Dec; read `AppleMediaServices` failed EPERM; nothing written); Media target still refuses `fid=`; cleanup: Delete of the benign DB done by the owner 23 Dec 2026, PC backup kept by the owner's choice; **in-app VACUUM oracle added 24 Dec 2026** (button `Run VACUUM test (Documents)`, `lab/tests/patch_hotd0g.py` + `agents/test-c/patch_hotd0g_testc.py`, protocole §10): `hd_vacuum_test()` (dlopen of libsqlite3; READONLY + `VACUUM main INTO` + `writable_schema=ON` on the output copy, fixed after commit `7140606` which failed the read-back with `malformed database schema (pwn)`); `hotd0g-write-db.patch` and `hotd0g-testc1/testc2.patch` regenerated; **not compiled or run on device yet** |
+| 3 | **hotd0g follow-up** | With Target Path `/private/var/mobile/Library`, try the `Library/SMS`, `Library/SMS/Attachments` and `Library/MessagesMetaData` sub-paths (read-only); write test in Library (`fid=` grant then Write test DB to Target Path); audit VoiceShortcuts for more tokens; use the in-app VACUUM oracle (24 Dec) to iterate payloads without a backup | Patched hotd0g runs on device; Test B succeeded (23 Dec 2026); **`fid=` reaches `/private/var/mobile/Library`** with token `read-write`, 209 entries listed (23 Dec; read `AppleMediaServices` failed EPERM; nothing written); Media target still refuses `fid=`; cleanup: Delete of the benign DB done by the owner 23 Dec 2026, PC backup kept by the owner's choice; **in-app VACUUM oracle added 24 Dec 2026** (button `Run VACUUM test (Documents)`, `lab/tests/patch_hotd0g.py` + `agents/test-c/patch_hotd0g_testc.py`, protocole §10): `hd_vacuum_test()` (dlopen of libsqlite3; READONLY + `VACUUM main INTO` + `writable_schema=ON` on the output copy, fixed after commit `7140606` which failed the read-back with `malformed database schema (pwn)`); `hotd0g-write-db.patch` and `hotd0g-testc1/testc2.patch` regenerated; **device log 24 Dec 2026 (old v3 build `7140606` + old test-c script, C1)**: read-back failure confirmed on device (`malformed database schema (pwn)`), in-place VACUUM damaged `Documents/testc_leak.db` (`rc=11 database disk image is malformed` afterwards), no leak conclusion; **Library write test succeeded** (`fid=` grant → `write ok=true … /private/var/mobile/Library/testc_leak.db exists=true size=28672 writable=true`; `errno=1` before the grant), Media `testc_leak.db` write ok (`exists=true`); **`Copy log` button added 24 Dec 2026** next to `Clear` (copies the whole log via `UIPasteboard`; `ensure_copy_button` in `lab/tests/patch_hotd0g.py`, upgrade path replaces the old v3 runner; patches 53 252 / 53 265 / 42 162 o); **fixed oracle + Copy log not compiled or run on device yet**; cleanup pending: `testc_leak.db` in Media and Library, `benign_smuggle.db` in Media |
 | 4 | **Signature bypass (bonus)** | CoreTrust/AMFI 27.3 analysis; watch 27.4 beta 2 / final | No lead yet |
 | 5 | **Monitoring** | Watch 27.4 beta 2 and public research (TrollStore, hotd0g, SQLite) | Pending |
 
