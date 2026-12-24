@@ -359,9 +359,9 @@ dans `Hotd0gShim.h/.m` (symboles sqlite3 par `dlopen/dlsym` de `/usr/lib/libsqli
 aucun changement du projet Xcode). `patch_hotd0g_testc.py` importe ce script et ajoute le
 lanceur s'il manque (`ensure_runner`, idempotent).
 
-Sur le téléphone : ouvrir hotd0g, appuyer **Write … to Documents** (ou directement le bouton
-VACUUM, qui écrit la base depuis le base64 embarqué si elle est absente), puis **Run VACUUM
-test (Documents)**. Lignes attendues dans le journal (préfixe `test vac:`) :
+Sur le téléphone : ouvrir hotd0g, appuyer **Write … to Documents** (le bouton VACUUM ne crée
+pas la base : sans elle, il affiche « no test db in Documents »), puis **Run VACUUM test
+(Documents)**. Lignes attendues dans le journal (préfixe `test vac:`) :
 
 ```
 test vac: file=/.../Documents/testc_leak.db
