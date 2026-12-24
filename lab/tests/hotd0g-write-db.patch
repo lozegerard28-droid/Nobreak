@@ -1,5 +1,5 @@
 --- a/poc/hotd0g/ContentView.swift	2026-12-24 13:36:06.351905975 +0000
-+++ b/poc/hotd0g/ContentView.swift	2026-12-24 13:58:11.459427004 +0000
++++ b/poc/hotd0g/ContentView.swift	2026-12-24 14:03:30.833905112 +0000
 @@ -6,6 +6,7 @@
  //
  
@@ -9,9 +9,6 @@
  /// Captures the shim's logger block into an observable string for the UI.
  final class Console: ObservableObject {
 @@ -56,6 +57,16 @@
---- a/poc/hotd0g/ContentView.swift	2026-12-24 13:50:12.820054162 +0000
-+++ b/poc/hotd0g/ContentView.swift	2026-12-24 13:50:12.823197206 +0000
-@@ -56,6 +56,16 @@
                      Button("Show app identity (unentitled)") { showIdentity() }
                  }
  
@@ -39,8 +36,7 @@
                      Button("Clear") { console.output = "" }
                  }
              }
-@@ -110,6 +125,107 @@
-@@ -110,6 +120,95 @@
+@@ -110,6 +125,117 @@
          console.append("identity: bundle=\(r["bundleID"] ?? "?") os=\(r["os"] ?? "?") build=\(r["build"] ?? "?") uid=\(r["uid"] ?? "?")")
      }
  
@@ -158,8 +154,7 @@
      /// Prove the reach: resolve the path, then list it, read one file, and show the
      /// write capability via access(W_OK) / the issued token class — never a destructive write.
      private func report(route: String, grant: [AnyHashable: Any], resolvedKey: String) {
-@@ -151,3 +267,409 @@
-@@ -151,3 +250,409 @@
+@@ -151,3 +277,409 @@
      func str(_ k: String) -> String { self[k] as? String ?? "" }
      func bool(_ k: String) -> Bool { self[k] as? Bool ?? false }
  }
@@ -570,9 +565,7 @@
 +"""
 +// END benign-smuggle test
 --- a/poc/hotd0g/Hotd0gShim.h	2026-12-24 13:36:06.351905975 +0000
-+++ b/poc/hotd0g/Hotd0gShim.h	2026-12-24 13:58:11.459427004 +0000
---- a/poc/hotd0g/Hotd0gShim.h	2026-12-24 13:50:12.824054162 +0000
-+++ b/poc/hotd0g/Hotd0gShim.h	2026-12-24 13:50:12.827134101 +0000
++++ b/poc/hotd0g/Hotd0gShim.h	2026-12-24 14:03:30.829905112 +0000
 @@ -36,6 +36,8 @@
  NSDictionary *hd_status(NSString *path);
  NSDictionary *hd_list(NSString *path);
@@ -583,10 +576,7 @@
  NSDictionary *hd_identity(void);
  
 --- a/poc/hotd0g/Hotd0gShim.m	2026-12-24 13:36:06.351905975 +0000
-+++ b/poc/hotd0g/Hotd0gShim.m	2026-12-24 13:58:11.459427004 +0000
-@@ -1300,3 +1300,111 @@
---- a/poc/hotd0g/Hotd0gShim.m	2026-12-24 13:50:12.830054162 +0000
-+++ b/poc/hotd0g/Hotd0gShim.m	2026-12-24 13:50:12.833072852 +0000
++++ b/poc/hotd0g/Hotd0gShim.m	2026-12-24 14:03:30.829905112 +0000
 @@ -1300,3 +1300,145 @@
  }
  
