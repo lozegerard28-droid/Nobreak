@@ -118,6 +118,14 @@ Méthode : les « strings » de3 octets sont en fait des **pointeurs fixup-encod
 - **Ancres de confiance (allowlist CN) `+0xa28…+0xa68`** : `Apple iPhone Certification Authority` · `Apple Code Signing Certification Authority` · `Apple Accessories Certification Authority` · `Apple Accessory Host Attestation Authority` · `Apple Accessories Provisioning Authority` — testés par la fonction `0xa114` (5-way strcmp) appelée **par nœud** dans la boucle consumer (`0x9cb0`).
 - `+0x660/+0x668` = zéros en fichier → **remplis à runtime** par l'init `0x4ed8` (singletons digest via stubs 26/27/28/29).
 
+## 5quater. Deuxième dispatcher, second vérificateur, table `.8.x`
+
+- **Dispatcher2 `text+0x44d8`** (appelé UNIQUEMENT par `0x9204`, dans la fonct **`0x9170`**) : résolution complète (10 OID) → `stp {hash_oid*, len}, [x19]` : sha1WithRSA/ecPub→SHA-1(5), sha256WithRSA/ecdsa256→SHA-256, sha384/ecdsa384→SHA-384, **sha512WithRSA (`0xd92` = `1.2.840.113549.1.1.13`), ecdsa512, composite15, iana52 → SHA-512(9)** ; no-match → retour 0. **Couverture > dispatcher1 (`0x86c0`)** : ce dernier ignore sha512WithRSA+ecdsa512 (anomalie de couverture entre les deux dispatchers).
+- **Vérificateur `0x9170`** (pas de bl-xrefs = entrée registrée) : resolve (dispatcher2) → vérifie sigalg ∈ listeA(`+0x3f8`)/listeB(`+0x408`) → envoie à la primitive **`0x4874`** (fn-ptr signé `0xbe4`) ou **`0x4b68`** (`0xed8`) ; appelle aussi `0x4b04` (fonction entre les deux prims).
+- **`text+0x3ea4`** (wrapper sans xrefs) : passe `&{3,…}` (`__DATA_CONST+0x350`) + w3=1 + x6=x7=0 à la fonct **`0x3b5c`**.
+- **Table OID Apple `.100.8.x`** :4 pointeurs fixup à `__DATA_CONST+0x310/320/330/340` (stride 0x10) → `{.8.2, .8.4, .8.5, **.8.7**}` — **AUCUNE référence code directe** (adrp+add) trouvée → consommation indirecte (via struct `0x74e10` ou `0x3b5c`) — **la « OID data .8.7 » de 27.2 est donc un tableaux de4 OID Apple, pas un use-site unique** ; à tracer dans `0x3b5c`.
+- Métadonnées finales du blob (`kconst+0x7f34+`) : `{0x34, aa-guard, 3, 0x13fff8, 0xd880, 3, 0x80000010, 7, 7}` = compteurs/tailles de la table (à décoder : `0x34`=52? `7,7`=compteurs d'entrées).
+
 ## 6. Repro / pipeline suivant
 
 ```sh
