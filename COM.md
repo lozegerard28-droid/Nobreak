@@ -1294,3 +1294,24 @@ séquence SQL, elle, est validée par le témoin C.
 **Certitude** : ÉLEVÉE pour les scripts/patchs (tests locaux : application, idempotence, mise à
 niveau, bascule C1→C2, arbres identiques) et pour le témoin C 3.54.0 (sortie recopiée) ;
 MOYENNE pour la compilation iOS (non faite ici) ; NULLE pour l'exécution sur l'iPhone.
+
+
+- **24/12/2026 — IA 3 : DEUX milestones + patch v4** —
+  (1) **ÉCRITURE RÉELLE DANS LIBRARY prouvée** (13 Pro, build v3+testc) : tentative sans
+  grant = `errno=1` (contrôle), puis `[fid=] ok=true … token=read-write` (209 entrées) →
+  `test db@target: write ok=true errno=0 bytes=28672` /
+  `path=/private/var/mobile/Library/testc_leak.db` / `exists=true size=28672 writable=true`.
+  **Cible cartographie §5 atteinte : Media ET Library écrits hors conteneur.**
+  (2) **Bouton « Run VACUUM test » opérationnel** (v3, dlopen libsqlite3) — premiers
+  résultats device sur testc_leak.db : `open ok rc=0` ; 1ʳᵉ VACUUM `rc=0` mais
+  `SELECT v FROM pwn → error: malformed database schema (pwn) - table pwn already exists` ;
+  2ᵉ VACUUM → `rc=11 database disk image is malformed` (fichier abîmé → **réécrire avant
+  chaque pression**). **Écart notable : in-app ≠ backupd** (backupd produisait une copie
+  compactée lisible `['', 1]`) — nouveau discriminant pour IA 1 sur le pipeline de
+  compaction. Leak toujours absent côté device (H1/H2 inchangées).
+  Sécurité validée : le bouton refuse d'ouvrir `testc_crash_rtree.db` (note affichée).
+  (3) **Patch v4 (`472d78b`, poussé `7a1583c`)** : bouton **« Copy log »** (UIPasteboard,
+  à côté de Clear — demande humaine) + **snapshot `preVac_*.bak`** (1ʳᵉ état préservé avant
+  VACUUM, nom sans `.db` pour ne pas perturber les inspects) ; .patch 52 312 o, -p1 OK.
+  **Humain** : rebâtir avec la chaîne habituelle (grep « Run VACUUM test ») pour récupérer
+  Copy log ; snapshots pré-VACUUM récupérables par une sauvegarde si on veut les analyser.
