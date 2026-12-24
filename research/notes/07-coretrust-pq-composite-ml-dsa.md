@@ -188,6 +188,24 @@ bl 0xa1daad4(ctx+0xa30, rest, len−0xa20)            // reste = signature → c
 - **Les7 blobs composite épinglés (3011 B) sont le seul type dont `+0x58` peut alimenter le load ML-DSA (≥2592)** : `parse` extrait l'OID `.6.52` (gate ✓) puis la BIT STRING (~2990 ≥2592) → `load` = pk (2592 premiers octets) + reste → contrôle `0xa19be2c==0xc00`. **Question ouverte : que sont les ~2990 octets (pk2592+reste398 ?) — si le « pk » attaquant peut être placé dans un artefact épinglé… impossible sans clé Apple ; mais si le contenu est `{pk,sig}` auto-référent et que le pin matche le SIG seul…** → à trancher avec `0xa1daad4` (stub24, parse du reste) + `0xa19be2c`.
 - Appels consumer : `0x5138` (mode 0x1d, flags7), `0x606c` (mode 0x1d, flags `&7`, **rc checké**) + `0x608c` (ctx=NULL, rc jeté), `0x3df0` (mode **0x1c**, dans `0x3b5c`).
 
+## 5septies. Structure composite = ML-DSA-87 + RSA-3072 (confirmé)
+
+**Identité composite (pinnable) = blob DER 3011 B** (les7 entrées épinglées `~3011/3014 B` de la table `+0x1d0`) :
+```
+30 82 0b bf                             # SEQUENCE len 2999
+  30 0a 06 08 2b06010505070634          # SEQ { OID 1.3.6.1.5.5.7.6.52 = IANA composite }
+  03 82 0b af 00                        # BIT STRING len 2991
+     <2592 B>  clé publique ML-DSA-87
+     <398 B>   30 82 01 8a 02 82 01 81 00 <385 B> …  # SPKI/SEQ RSA-3072 (modulus 3072 bits)
+```
+- **`load` méthode[2]** : pk = **premiers 2592 B** (ML-DSA-87) ; reste → parse ASN.1 (`0xa18c650` → lecteurs `0xa1d03f0`/`0xa1d0900`) ; contrôle `getter [struct+8] == 0xc00` (**3072 = bits modulus RSA**) — thunk `0xa19be2c → 0xa1d2d6c = ldr x0,[x0,#8]; ret`.
+- **stub24 `0xa1daad4`** : wrapper parse/validate (`0xa18c650` puis `0xa18b11c`) — rc ∈ {0, −7}.
+- Les4 blobs composite du kconst (`0x776842/0x7738c0/0x77476a/0x7756a1`) partagent exactement l'en-tête ; clés/RSA différentes.
+- **Signature composite** = node+0x38 (4915/4947 B) — attendu ≈ ML-DSA-87 sig (4627) + RSA-3072 sig (384) ; split exact = via parse stub25/verify B (`0x19928c`) et orch `0x9ea0` (w1 = **7** ou **4** = parties duale à vérifier).
+- **Pinning** : `node+0x58` (le blob3011) doit == une des7 entrées composite épinglées → l'identité composite est celle d'Apple (clé publique embarquée épinglée) ; la forger exigerait de connaître la clé privée ML-DSA-87 **et** RSA-3072 d'Apple.
+
+**Portes d'attaque restantes** : (1) orch `0x9ea0` — si `w1=4` saute une moitié du dual-verify ; (2) digest `node+0x10` choisi par attaquant (SHA-512 du contenu) ; (3) flags `node+0xf0`/`+0x108..10a` pilotant les csel ; (4) raccourci self-signed des roots si `ctx+0x10=0` (appels ctx=NULL).
+
 ## 6. Repro / pipeline suivant
 
 ```sh
