@@ -102,6 +102,22 @@ KC = **strippé** (nsyms=0) mais les34 stubs du kext (`__TEXT_EXEC.__auth_stubs`
 - Les deux constructeurs (vtable 0x910 vs 0x9a8) = **deux classes jumelles** (probablement « composite » vs « classique ») — comparer leurs méthodes (slot vtable +0x18).
 - Path A vs path B alimentent stub25 avec des arguments de sources différentes — asymétrie = cible n°1 d'audit (binding des sous-signatures hybrides).
 
+## 5ter. Univers des OID décodé (globals `__DATA_CONST.__const+0x3f8…` = fixups → `__TEXT.__const`)
+
+Méthode : les « strings » de3 octets sont en fait des **pointeurs fixup-encoded** (`target = __TEXT.vmaddr(0xfffffff007004000) + (val & 0xFFFFFFFFFF)`), résolus vers le blob OID du kext (`kconst+0x7e7c…0x7f33`) :
+
+```
+… .100.8.5 · 1.2.840.113635.100.8.7 (NOUVEAU en 27.2 !) · SHA-1 · SHA-256 · SHA-384 · SHA-512 · SHA-512/256
+· sha1WithRSA · sha256WithRSA · sha384WithRSA · sha512WithRSA · rsaEncryption · ecPublicKey(4.1)
+· ecdsa-SHA256/384/512 · ec-key(2.1)+params · Apple .100.8.34 · Apple .100.8.35
+· COMPOSITE 2.16.840.1.114027.80.9.1.15 · IANA 1.3.6.1.5.5.7.6.52
+```
+- **`1.2.840.113635.100.8.7` absent de 27.0, présent de 27.2** → confirmation indépendante du delta27.2 de l'état de l'art (FINDINGS) ; adjacents dans le blob : `[.8.7][SHA-1]` (paires possibles sigalg→hash à vérifier).
+- `.8.5/.8.34/.8.35` = présents depuis ≥16.6.1 (vieux OID Apple, pas nouveaux).
+- Slices utilisées par les primitives : `+0x3f8` = {rsaEncryption, ecPub, ecdsa-*} ; `+0x408` = {ec-key, params, Apple…} ; `+0x488`/`+0x508` = {SHA-1, SHA-256, SHA-384, SHA-512,…} (w1=4) ; `+0x448` = zone SHA-512/RSA (w1=2).
+- **Ancres de confiance (allowlist CN) `+0xa28…+0xa68`** : `Apple iPhone Certification Authority` · `Apple Code Signing Certification Authority` · `Apple Accessories Certification Authority` · `Apple Accessory Host Attestation Authority` · `Apple Accessories Provisioning Authority` — testés par la fonction `0xa114` (5-way strcmp) appelée **par nœud** dans la boucle consumer (`0x9cb0`).
+- `+0x660/+0x668` = zéros en fichier → **remplis à runtime** par l'init `0x4ed8` (singletons digest via stubs 26/27/28/29).
+
 ## 6. Repro / pipeline suivant
 
 ```sh
