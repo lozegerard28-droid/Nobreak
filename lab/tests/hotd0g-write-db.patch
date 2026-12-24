@@ -1,6 +1,14 @@
 --- a/poc/hotd0g/ContentView.swift	2026-12-24 13:36:06.351905975 +0000
-+++ b/poc/hotd0g/ContentView.swift	2026-12-24 13:37:55.815905975 +0000
-@@ -56,6 +56,16 @@
++++ b/poc/hotd0g/ContentView.swift	2026-12-24 13:58:11.459427004 +0000
+@@ -6,6 +6,7 @@
+ //
+ 
+ import SwiftUI
++import UIKit
+ 
+ /// Captures the shim's logger block into an observable string for the UI.
+ final class Console: ObservableObject {
+@@ -56,6 +57,16 @@
                      Button("Show app identity (unentitled)") { showIdentity() }
                  }
  
@@ -17,7 +25,18 @@
                  Section("Log") {
                      ScrollViewReader { proxy in
                          ScrollView {
-@@ -110,6 +120,96 @@
+@@ -71,6 +82,10 @@
+                             withAnimation { proxy.scrollTo("bottom", anchor: .bottom) }
+                         }
+                     }
++                    Button("Copy log") {
++                        UIPasteboard.general.string = console.output
++                        console.append("log: copied to clipboard (\(console.output.count) chars)")
++                    }
+                     Button("Clear") { console.output = "" }
+                 }
+             }
+@@ -110,6 +125,107 @@
          console.append("identity: bundle=\(r["bundleID"] ?? "?") os=\(r["os"] ?? "?") build=\(r["build"] ?? "?") uid=\(r["uid"] ?? "?")")
      }
  
@@ -95,6 +114,17 @@
 +            let p = docs.appendingPathComponent(n).path
 +            guard asDict(hd_status(p)).bool("exists") else { continue }
 +            found = true
++            // Snapshot the pristine file once, before the first VACUUM (name
++            // without ".db" suffix so backup inspect name-matching ignores it).
++            let snap = docs.appendingPathComponent("preVac_" + n.replacingOccurrences(of: ".db", with: "") + ".bak").path
++            if !FileManager.default.fileExists(atPath: snap) {
++                do {
++                    try FileManager.default.copyItem(atPath: p, toPath: snap)
++                    console.append("test vac: snapshot saved \(snap)")
++                } catch {
++                    console.append("test vac: snapshot failed: \(error.localizedDescription)")
++                }
++            }
 +            let r = asDict(hd_vacuum_test(p))
 +            console.append("test vac: file=\(p)")
 +            console.append("test vac: open ok=\(r.bool("ok")) rc=\(r["openRc"] ?? "?")")
@@ -114,7 +144,7 @@
      /// Prove the reach: resolve the path, then list it, read one file, and show the
      /// write capability via access(W_OK) / the issued token class — never a destructive write.
      private func report(route: String, grant: [AnyHashable: Any], resolvedKey: String) {
-@@ -151,3 +251,409 @@
+@@ -151,3 +267,409 @@
      func str(_ k: String) -> String { self[k] as? String ?? "" }
      func bool(_ k: String) -> Bool { self[k] as? Bool ?? false }
  }
@@ -525,7 +555,7 @@
 +"""
 +// END benign-smuggle test
 --- a/poc/hotd0g/Hotd0gShim.h	2026-12-24 13:36:06.351905975 +0000
-+++ b/poc/hotd0g/Hotd0gShim.h	2026-12-24 13:37:55.811905975 +0000
++++ b/poc/hotd0g/Hotd0gShim.h	2026-12-24 13:58:11.459427004 +0000
 @@ -36,6 +36,8 @@
  NSDictionary *hd_status(NSString *path);
  NSDictionary *hd_list(NSString *path);
@@ -536,7 +566,7 @@
  NSDictionary *hd_identity(void);
  
 --- a/poc/hotd0g/Hotd0gShim.m	2026-12-24 13:36:06.351905975 +0000
-+++ b/poc/hotd0g/Hotd0gShim.m	2026-12-24 13:37:55.811905975 +0000
++++ b/poc/hotd0g/Hotd0gShim.m	2026-12-24 13:58:11.459427004 +0000
 @@ -1300,3 +1300,111 @@
  }
  

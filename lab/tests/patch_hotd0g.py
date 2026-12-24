@@ -123,6 +123,17 @@ FUNCS = '''    // BEGIN benign-smuggle test
             let p = docs.appendingPathComponent(n).path
             guard asDict(hd_status(p)).bool("exists") else { continue }
             found = true
+            // Snapshot the pristine file once, before the first VACUUM (name
+            // without ".db" suffix so backup inspect name-matching ignores it).
+            let snap = docs.appendingPathComponent("preVac_" + n.replacingOccurrences(of: ".db", with: "") + ".bak").path
+            if !FileManager.default.fileExists(atPath: snap) {
+                do {
+                    try FileManager.default.copyItem(atPath: p, toPath: snap)
+                    console.append("test vac: snapshot saved \\(snap)")
+                } catch {
+                    console.append("test vac: snapshot failed: \\(error.localizedDescription)")
+                }
+            }
             let r = asDict(hd_vacuum_test(p))
             console.append("test vac: file=\\(p)")
             console.append("test vac: open ok=\\(r.bool("ok")) rc=\\(r["openRc"] ?? "?")")
@@ -142,6 +153,8 @@ FUNCS = '''    // BEGIN benign-smuggle test
 '''
 
 SECTION_ANCHOR = '                Section("Log") {'
+CLEAR_ANCHOR = '                    Button("Clear") { console.output = "" }'
+IMPORT_ANCHOR = 'import SwiftUI'
 FUNC_ANCHOR = '    /// Prove the reach: resolve the path, then list it, read one file, and show the'
 H_ANCHOR = 'NSDictionary *hd_read(NSString *path, unsigned long long offset, unsigned long long maxBytes);'
 
@@ -326,9 +339,19 @@ def main():
     else:
         if SECTION_ANCHOR not in s or FUNC_ANCHOR not in s:
             sys.exit("ERROR: anchors not found in ContentView.swift")
+        if CLEAR_ANCHOR not in s:
+            sys.exit("ERROR: Clear-button anchor not found in ContentView.swift")
         backup_once(p)
         s = s.replace(SECTION_ANCHOR, SECTION.lstrip("\n") + "\n" + SECTION_ANCHOR, 1)
         s = s.replace(FUNC_ANCHOR, FUNCS + FUNC_ANCHOR, 1)
+        # "Copy log" next to "Clear" (user request: no more select-all).
+        if "import UIKit" not in s:
+            s = s.replace(IMPORT_ANCHOR, IMPORT_ANCHOR + "\nimport UIKit", 1)
+        s = s.replace(CLEAR_ANCHOR,
+                      '                    Button("Copy log") {\n'
+                      '                        UIPasteboard.general.string = console.output\n'
+                      '                        console.append("log: copied to clipboard (\\(console.output.count) chars)")\n'
+                      '                    }\n' + CLEAR_ANCHOR, 1)
         if not s.endswith("\n"):
             s += "\n"
         s += ('\n// BEGIN benign-smuggle test\n'
