@@ -1,0 +1,51 @@
+==========================================================================================
+LIB: libsystem_malloc.dylib 516096
+  UUID: Command: UUID
+Offset:  0x960
+Size:    0x18
+d8 7d 35 e9 3c 73 34 f0 8a 43 99 8a 5a da 64 67  
+  symbols: 1550
+  sec __TEXT           __text             va=0x180548c98 size=0x431f0 off=0xc98 flags=0x80000400 type=0x0 perm=
+  sec __TEXT           __const            va=0x18058be90 size=0x614 off=0x43e90 flags=0x0 type=0x0 perm=
+  sec __TEXT           __cstring          va=0x18058c4a4 size=0xb4f9 off=0x444a4 flags=0x0 type=0x2 perm=
+  sec __TEXT           __dof_magmalloc    va=0x18059799d size=0x912 off=0x4f99d flags=0x0 type=0xf perm=
+  sec __TEXT           __unwind_info      va=0x1805982b0 size=0xae8 off=0x502b0 flags=0x0 type=0x0 perm=
+  sec __TEXT           __eh_frame         va=0x180598d98 size=0x80 off=0x50d98 flags=0x68000000 type=0xb perm=
+  sec __TEXT           __auth_stubs       va=0x180598e18 size=0x780 off=0x50e18 flags=0x80000400 type=0x8 perm=
+  sec __DATA_CONST     __const            va=0x1e015f2a0 size=0xb90 off=0x54000 flags=0x0 type=0x0 perm=
+  sec __DATA_CONST     __got              va=0x1e015fe30 size=0xa8 off=0x54b90 flags=0x0 type=0x0 perm=
+  sec __AUTH_CONST     __const            va=0x1e1f574d8 size=0x8a0 off=0x58000 flags=0x0 type=0x0 perm=
+  sec __AUTH_CONST     __auth_got         va=0x1e1f57d78 size=0x3c0 off=0x588a0 flags=0x0 type=0x0 perm=
+  sec __AUTH_CONST     __auth_ptr         va=0x1e1f58170 size=0x0 off=0x0 flags=0x0 type=0x0 perm=
+  sec __AUTH           __data             va=0x1ef0c4000 size=0x128 off=0x5c000 flags=0x0 type=0x0 perm=
+  sec __AUTH           __v_zone           va=0x1ef0c8000 size=0x4000 off=0x60000 flags=0x0 type=0x0 perm=
+  sec __DATA           __data             va=0x1eaf64020 size=0xb8 off=0x64000 flags=0x0 type=0x0 perm=
+  sec __DATA           __crash_info       va=0x1eaf640d8 size=0x148 off=0x640b8 flags=0x0 type=0x0 perm=
+  sec __DATA           __bss              va=0x1eaf64220 size=0x211c off=0x0 flags=0x0 type=0x1 perm=
+  sec __DATA           __common           va=0x1eaf66340 size=0x78 off=0x0 flags=0x0 type=0x1 perm=
+  sec __DATA_DIRTY     __data             va=0x1eddf6728 size=0x30 off=0x68000 flags=0x0 type=0x0 perm=
+  sec __DATA_DIRTY     __bss              va=0x1eddf6758 size=0xc0 off=0x0 flags=0x0 type=0x1 perm=
+  sec __DATA_DIRTY     __common           va=0x1eddf6818 size=0x210 off=0x0 flags=0x0 type=0x1 perm=
+  hist: autia=32 b=2576 bl=2581 blraa=130 blraaz=453 br=5 braa=107 braaz=10 pacibsp=576 paciza=102 ret=268 retab=512
+  text range: 0x180548c98 - 0x18058be88
+  plain blr sites: 0
+  plain br sites: 5
+    br  0x18056ca8c x16      in __xzm_xzone_chunk_memtag_init
+    br  0x1805775dc x16      in ___xzm_print_block_invoke_5
+    br  0x180588704 x16      in __xzm_segment_group_free_huge_chunk_to_cache
+    br  0x180588d0c x16      in __xzm_segment_group_alloc_huge_chunk.cold.1
+    br  0x180588e80 x16      in _xzm_segment_group_try_realloc_large_chunk.cold.5
+  DATA __DATA_CONST   __const                size=0xb90   qwords=370    raw_code_ptrs=0    pac_like=157
+  DATA __DATA_CONST   __got                  size=0xa8    qwords=21     raw_code_ptrs=0    pac_like=12
+  DATA __AUTH_CONST   __const                size=0x8a0   qwords=276    raw_code_ptrs=0    pac_like=206
+  DATA __AUTH_CONST   __auth_got             size=0x3c0   qwords=120    raw_code_ptrs=0    pac_like=13
+  DATA __AUTH         __data                 size=0x128   qwords=37     raw_code_ptrs=0    pac_like=25
+  DATA __AUTH         __v_zone               size=0x4000  qwords=2048   raw_code_ptrs=0    pac_like=15
+  DATA __DATA         __data                 size=0xb8    qwords=23     raw_code_ptrs=0    pac_like=6
+  DATA __DATA         __crash_info           size=0x148   qwords=41     raw_code_ptrs=0    pac_like=0
+  DATA __DATA         __bss                  size=0x211c  qwords=0      raw_code_ptrs=0    pac_like=0
+  DATA __DATA         __common               size=0x78    qwords=0      raw_code_ptrs=0    pac_like=0
+  DATA __DATA_DIRTY   __data                 size=0x30    qwords=6      raw_code_ptrs=0    pac_like=1
+  DATA __DATA_DIRTY   __bss                  size=0xc0    qwords=0      raw_code_ptrs=0    pac_like=0
+  DATA __DATA_DIRTY   __common               size=0x210   qwords=0      raw_code_ptrs=0    pac_like=0
+

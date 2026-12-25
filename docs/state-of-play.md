@@ -432,6 +432,31 @@ All lab (Linux x86_64, SQLite 3.54.0, simulated XZone, `-no-pie`, no PAC) or sta
   persistent data-only TLS trust store modification; **no code execution, signature bypass or
   persistence for code found**. `rootless.install` is not a signature bypass; MobileInstallation
   SPI accept only signed apps; restore domains alter data, not code.
+- **Stage 2 demonstrated in lab** (`stage2lab`): one VACUUM READONLY, dynamic payload, 20 slots
+  (12 opcodes): `xLog` → gadget → `unixClose` (fake `unixFile`, offsets +0xa0/+0x10/+0x30/+0x68/
+  +0x58/+0x18, zeroed 0xc0) → swapped `munmap` slot → `F(arg0, arg1)` → `F = write-8 thunk`
+  (`*(u64*)[x1] = *(u64*)[x0+off]`) → 8-byte arbitrary write to a chosen address (12/12 runs,
+  three different markers); controls: slot not swapped → original munmap called, no write;
+  `Halt(11)` alone → no call. Not simulated: PAC, `unixBigLock`, real `close(fd)`.
+- **Bi-numbering generator** (`gen-apple-nums`): `vdbeop.py` + `gen_stage2.py` produce the three
+  plans in vanilla or Apple numbering (`--nums apple|vanilla`), full tables (Apple 192 names,
+  vanilla 191), round-trip validator; Apple `xlog_gadget` (901 o) byte-identical to the
+  blueprint-root payload (sha256 `8bdc5cac…`); vanilla path retested in the xlog-lab harness
+  (2/2 PASS). Caveat: with `Halt p2=2` the lab shows **two** `sqlite3_log` calls → two `fn(arg)`
+  calls (second: “statement aborts … database disk image is malformed”) vs one with `Halt p2=0`.
+- **Unsigned-pointers lead closed** (`plainptr-scan`): 15 dsc libraries of 27.3 (libsystem_*,
+  libdispatch, libxpc, libc++, libobjc, CoreFoundation, Foundation, MobileBackup): **0 `blr`**
+  (all indirect calls `blraaz`/`blraa`/`braaz`/`braa`), 0 raw code pointers in writable sections;
+  only bounded `br x16` switch tables. Residual: decode the signed-pointer tables of the other
+  dylibs (their universe may hold targets outside libsqlite3) — wave 15.
+- **`trustd-private` lead** (`truststore-273`): `/private/var/protected/trustd/private/
+  TrustStore.sqlite3` (schema v2 `tsettings(sha256, subj, tset, data, uuid)`; admin = same file,
+  uuid of `_trustd`); BackupAgent2 carries `com.apple.private.security.storage.trustd-private`
+  and the sandbox has no deny on that path (class-control caller and Data Vault check not traced).
+  Adding a self-signed root in `tset` (empty array or `kSecTrustSettingsResult=1`) would be a
+  persistent TLS trust anchor (limited by Apple pinning and `anchorsOnly`); trustd caches
+  `containsSettings` at init → needs trustd restart/reboot. **No code exec, no signature
+  bypass**, and the SQLite chain still has no root file-write primitive.
 
 ---
 

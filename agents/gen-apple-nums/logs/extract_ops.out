@@ -1,0 +1,22 @@
+dylib : /tmp/nb-ios-sqlite/out/libsqlite3.dylib
+sha256: 9e269802171110a4d554559400ee7df90cd1ad849618186e6a157e88b2d4123e  (matches 27.3)
+apple  : 192 opcodes (0..191)
+vanilla: 191 opcodes (0..190)  [/tmp/nb-sq/sqlite-amalgamation-3540000/sqlite3.c]
+
+name       apple vanil delta      handler
+Goto           9     9     0  0x19e7c5adc
+Once          15    15     0  0x19e7c1e8c
+Halt          72    71     1  0x19e7c2200
+Integer       73    72     1  0x19e7c1cc0
+Null          77    76     1  0x19e7bfa00
+Blob          79    78     1  0x19e7c2334
+Move          81    80     1  0x19e7c1698
+ResultRow     86    85     1  0x19e7c9490
+SetCookie    102   101     1  0x19e7c0a0c
+Concat       112   112     0  0x19e7c0464
+OpenRead     114   113     1  0x19e7c0084
+String8      118   118     0  0x19e7c0ecc
+SqlExec      150   149     1  0x19e7c05f0
+handler cross-check (Goto/Halt/SetCookie): OK
+switch entries: 0..186 (187)
+wrote out/apple_ops.tsv (192), out/vanilla_ops.tsv (191), out/apple_handlers.tsv, out/ops_diff.txt

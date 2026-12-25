@@ -1,0 +1,99 @@
+==========================================================================================
+LIB: CoreFoundation 11370496
+  UUID: Command: UUID
+Offset:  0x1290
+Size:    0x18
+41 af 13 49 0b 32 3a e5 86 68 c6 ae ec ab c8 28  
+  symbols: 16020
+  sec __TEXT           __text             va=0x1805fd4b0 size=0x1d4f6c off=0x14b0 flags=0x80000400 type=0x0 perm=
+  sec __TEXT           __init_offsets     va=0x1807d241c size=0x4 off=0x1d641c flags=0x0 type=0x16 perm=
+  sec __TEXT           __objc_methlist    va=0x1807d2420 size=0x7b2c off=0x1d6420 flags=0x0 type=0x0 perm=
+  sec __TEXT           __const            va=0x1807d9f50 size=0x1a7d30 off=0x1ddf50 flags=0x0 type=0x0 perm=
+  sec __TEXT           __oslogstring      va=0x180981c80 size=0x59f1 off=0x385c80 flags=0x0 type=0x2 perm=
+  sec __TEXT           __cstring          va=0x180987671 size=0x14b445 off=0x38b671 flags=0x0 type=0x2 perm=
+  sec __TEXT           __gcc_except_tab   va=0x180ad2ab8 size=0x5e50 off=0x4d6ab8 flags=0x0 type=0x0 perm=
+  sec __TEXT           __ustring          va=0x180ad8908 size=0x48a off=0x4dc908 flags=0x0 type=0x0 perm=
+  sec __TEXT           __dof_CFRunLoop    va=0x180ad8d92 size=0x964 off=0x4dcd92 flags=0x0 type=0xf perm=
+  sec __TEXT           __dof_Cocoa_Aut    va=0x180ad96f6 size=0x652 off=0x4dd6f6 flags=0x0 type=0xf perm=
+  sec __TEXT           __unwind_info      va=0x180ad9d48 size=0x6598 off=0x4ddd48 flags=0x0 type=0x0 perm=
+  sec __TEXT           __eh_frame         va=0x180ae02e0 size=0x3f8 off=0x4e42e0 flags=0x68000000 type=0xb perm=
+  sec __TEXT           __objc_stubs       va=0x180ae06d8 size=0x0 off=0x0 flags=0x80000400 type=0x0 perm=
+  sec __TEXT           __auth_stubs       va=0x180ae06d8 size=0x0 off=0x0 flags=0x80000400 type=0x8 perm=
+  sec __TEXT           __objc_classname   va=0x180ae06d8 size=0x0 off=0x0 flags=0x0 type=0x2 perm=
+  sec __TEXT           __objc_methname    va=0x180ae06d8 size=0x0 off=0x0 flags=0x0 type=0x2 perm=
+  sec __TEXT           __objc_methtype    va=0x180ae06d8 size=0x0 off=0x0 flags=0x0 type=0x2 perm=
+  sec __DATA_CONST     __const            va=0x1e0162358 size=0x3c89f0 off=0x4e8000 flags=0x0 type=0x0 perm=
+  sec __DATA_CONST     __objc_classlist   va=0x1e052ad48 size=0x468 off=0x8b09f0 flags=0x10000000 type=0x0 perm=
+  sec __DATA_CONST     __objc_nlclslist   va=0x1e052b1b0 size=0x58 off=0x8b0e58 flags=0x10000000 type=0x0 perm=
+  sec __DATA_CONST     __objc_catlist     va=0x1e052b208 size=0x18 off=0x8b0eb0 flags=0x10000000 type=0x0 perm=
+  sec __DATA_CONST     __objc_nlcatlist   va=0x1e052b220 size=0x8 off=0x8b0ec8 flags=0x10000000 type=0x0 perm=
+  sec __DATA_CONST     __objc_protolist   va=0x1e052b228 size=0x48 off=0x8b0ed0 flags=0x0 type=0x0 perm=
+  sec __DATA_CONST     __objc_imageinfo   va=0x1e052b270 size=0x8 off=0x8b0f18 flags=0x0 type=0x0 perm=
+  sec __DATA_CONST     __objc_selrefs     va=0x1e052b278 size=0x2b30 off=0x8b0f20 flags=0x0 type=0x0 perm=
+  sec __DATA_CONST     __objc_protorefs   va=0x1e052dda8 size=0x8 off=0x8b3a50 flags=0x0 type=0x0 perm=
+  sec __DATA_CONST     __objc_superrefs   va=0x1e052ddb0 size=0x2c8 off=0x8b3a58 flags=0x0 type=0x0 perm=
+  sec __DATA_CONST     __objc_arraydata   va=0x1e052e078 size=0x16f0 off=0x8b3d20 flags=0x0 type=0x0 perm=
+  sec __DATA_CONST     __got              va=0x1e052f768 size=0x4b0 off=0x8b5410 flags=0x0 type=0x0 perm=
+  sec __AUTH_CONST     __const            va=0x1e1f5c948 size=0x4d48 off=0x8b8000 flags=0x0 type=0x0 perm=
+  sec __AUTH_CONST     __cfstring         va=0x1e1f61690 size=0x140dc0 off=0x8bcd48 flags=0x0 type=0x0 perm=
+  sec __AUTH_CONST     __objc_const       va=0x1e20a2450 size=0x9c18 off=0x9fdb08 flags=0x0 type=0x0 perm=
+  sec __AUTH_CONST     __const_cfobj2     va=0x1e20ac068 size=0x40 off=0xa07720 flags=0x0 type=0x0 perm=
+  sec __AUTH_CONST     __objc_dictobj     va=0x1e20ac0a8 size=0x7f8 off=0xa07760 flags=0x0 type=0x0 perm=
+  sec __AUTH_CONST     __objc_arrayobj    va=0x1e20ac8a0 size=0x30 off=0xa07f58 flags=0x0 type=0x0 perm=
+  sec __AUTH_CONST     __auth_got         va=0x1e20ac8d0 size=0x1910 off=0xa07f88 flags=0x0 type=0x0 perm=
+  sec __AUTH_CONST     __auth_ptr         va=0x1e20ae428 size=0x0 off=0x0 flags=0x0 type=0x0 perm=
+  sec __AUTH           __objc_data        va=0x1ef0cc050 size=0xa50 off=0xa0c000 flags=0x0 type=0x0 perm=
+  sec __AUTH           __data             va=0x1ef0ccaa0 size=0x10 off=0xa0ca50 flags=0x0 type=0x0 perm=
+  sec __DATA           __objc_ivar        va=0x1eaf670f8 size=0x544 off=0xa10000 flags=0x0 type=0x0 perm=
+  sec __DATA           __data             va=0x1eaf67640 size=0x734 off=0xa10548 flags=0x0 type=0x0 perm=
+  sec __DATA           __cf_except_bt     va=0x1eaf67d74 size=0x2000 off=0xa10c7c flags=0x0 type=0x0 perm=
+  sec __DATA           __cf_except_pack   va=0x1eaf69d78 size=0x410 off=0xa12c80 flags=0x0 type=0x0 perm=
+  sec __DATA           __crash_info       va=0x1eaf6a188 size=0x148 off=0xa13090 flags=0x0 type=0x0 perm=
+  sec __DATA           __bss              va=0x1eaf6a2d0 size=0x854 off=0x0 flags=0x0 type=0x1 perm=
+  sec __DATA           __common           va=0x1eaf6ab28 size=0x98 off=0x0 flags=0x0 type=0x1 perm=
+  sec __DATA_DIRTY     __objc_data        va=0x1ede43d38 size=0x21c0 off=0xa14000 flags=0x0 type=0x0 perm=
+  sec __DATA_DIRTY     __data             va=0x1ede45ef8 size=0x148 off=0xa161c0 flags=0x0 type=0x0 perm=
+  sec __DATA_DIRTY     __bss              va=0x1ede46040 size=0xf20 off=0x0 flags=0x0 type=0x1 perm=
+  sec __DATA_DIRTY     __common           va=0x1ede46f60 size=0x398 off=0x0 flags=0x0 type=0x1 perm=
+  hist: autia=4 b=3790 bl=6078 blraa=211 blraaz=158 br=5 braa=3 braaz=25 pacibsp=629 paciza=42 ret=283 retab=516
+  text range: 0x1805fd4b0 - 0x1807d241c
+  plain blr sites: 0
+  plain br sites: 5
+    br  0x180603910 x16      in ___CFStringAppendFormatCore
+    br  0x180605a9c x16      in ___CFStringAppendFormatCore
+    br  0x18060b054 x16      in __CFNonObjCHash
+    br  0x18061e4a4 x16      in ___CFBinaryPlistCreateObjectFiltered
+    br  0x18065107c x16      in ___NSGetSizeAndAlignment
+  DATA __DATA_CONST   __const                size=0x3c89f0 qwords=495934 raw_code_ptrs=0    pac_like=252545
+  DATA __DATA_CONST   __objc_classlist       size=0x468   qwords=141    raw_code_ptrs=0    pac_like=141
+  DATA __DATA_CONST   __objc_nlclslist       size=0x58    qwords=11     raw_code_ptrs=0    pac_like=11
+  DATA __DATA_CONST   __objc_catlist         size=0x18    qwords=3      raw_code_ptrs=0    pac_like=3
+  DATA __DATA_CONST   __objc_nlcatlist       size=0x8     qwords=1      raw_code_ptrs=0    pac_like=1
+  DATA __DATA_CONST   __objc_protolist       size=0x48    qwords=9      raw_code_ptrs=0    pac_like=9
+  DATA __DATA_CONST   __objc_imageinfo       size=0x8     qwords=1      raw_code_ptrs=0    pac_like=0
+  DATA __DATA_CONST   __objc_selrefs         size=0x2b30  qwords=1382   raw_code_ptrs=0    pac_like=1381
+  DATA __DATA_CONST   __objc_protorefs       size=0x8     qwords=1      raw_code_ptrs=0    pac_like=1
+  DATA __DATA_CONST   __objc_superrefs       size=0x2c8   qwords=89     raw_code_ptrs=0    pac_like=89
+  DATA __DATA_CONST   __objc_arraydata       size=0x16f0  qwords=734    raw_code_ptrs=0    pac_like=734
+  DATA __DATA_CONST   __got                  size=0x4b0   qwords=150    raw_code_ptrs=0    pac_like=80
+  DATA __AUTH_CONST   __const                size=0x4d48  qwords=2473   raw_code_ptrs=0    pac_like=1253
+  DATA __AUTH_CONST   __cfstring             size=0x140dc0 qwords=164280 raw_code_ptrs=0    pac_like=82140
+  DATA __AUTH_CONST   __objc_const           size=0x9c18  qwords=4995   raw_code_ptrs=0    pac_like=2427
+  DATA __AUTH_CONST   __const_cfobj2         size=0x40    qwords=8      raw_code_ptrs=0    pac_like=4
+  DATA __AUTH_CONST   __objc_dictobj         size=0x7f8   qwords=255    raw_code_ptrs=0    pac_like=153
+  DATA __AUTH_CONST   __objc_arrayobj        size=0x30    qwords=6      raw_code_ptrs=0    pac_like=4
+  DATA __AUTH_CONST   __auth_got             size=0x1910  qwords=802    raw_code_ptrs=0    pac_like=0
+  DATA __AUTH         __objc_data            size=0xa50   qwords=330    raw_code_ptrs=0    pac_like=274
+  DATA __AUTH         __data                 size=0x10    qwords=2      raw_code_ptrs=0    pac_like=2
+  DATA __DATA         __objc_ivar            size=0x544   qwords=168    raw_code_ptrs=0    pac_like=0
+  DATA __DATA         __data                 size=0x734   qwords=230    raw_code_ptrs=0    pac_like=114
+  DATA __DATA         __cf_except_bt         size=0x2000  qwords=1024   raw_code_ptrs=0    pac_like=0
+  DATA __DATA         __cf_except_pack       size=0x410   qwords=130    raw_code_ptrs=0    pac_like=0
+  DATA __DATA         __crash_info           size=0x148   qwords=41     raw_code_ptrs=0    pac_like=0
+  DATA __DATA         __bss                  size=0x854   qwords=0      raw_code_ptrs=0    pac_like=0
+  DATA __DATA         __common               size=0x98    qwords=0      raw_code_ptrs=0    pac_like=0
+  DATA __DATA_DIRTY   __objc_data            size=0x21c0  qwords=1080   raw_code_ptrs=0    pac_like=973
+  DATA __DATA_DIRTY   __data                 size=0x148   qwords=41     raw_code_ptrs=0    pac_like=17
+  DATA __DATA_DIRTY   __bss                  size=0xf20   qwords=0      raw_code_ptrs=0    pac_like=0
+  DATA __DATA_DIRTY   __common               size=0x398   qwords=0      raw_code_ptrs=0    pac_like=0
+

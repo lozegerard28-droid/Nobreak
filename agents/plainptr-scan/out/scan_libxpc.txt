@@ -1,0 +1,59 @@
+==========================================================================================
+LIB: libxpc.dylib 651264
+  UUID: Command: UUID
+Offset:  0xc28
+Size:    0x18
+d3 cb 32 a4 83 3f 35 16 9b 12 ff a9 1f 02 ee 6b  
+  symbols: 3067
+  sec __TEXT           __text             va=0x18059b250 size=0x531ec off=0x1250 flags=0x80000400 type=0x0 perm=
+  sec __TEXT           __objc_methlist    va=0x1805ee440 size=0x374 off=0x54440 flags=0x0 type=0x0 perm=
+  sec __TEXT           __const            va=0x1805ee7c0 size=0x618 off=0x547c0 flags=0x0 type=0x0 perm=
+  sec __TEXT           __cstring          va=0x1805eedd8 size=0x7d30 off=0x54dd8 flags=0x0 type=0x2 perm=
+  sec __TEXT           __oslogstring      va=0x1805f6b08 size=0x3109 off=0x5cb08 flags=0x0 type=0x2 perm=
+  sec __TEXT           __dof_libxpc       va=0x1805f9c11 size=0xa5d off=0x5fc11 flags=0x0 type=0xf perm=
+  sec __TEXT           __unwind_info      va=0x1805fa670 size=0xfd0 off=0x60670 flags=0x0 type=0x0 perm=
+  sec __TEXT           __objc_stubs       va=0x1805fb640 size=0x0 off=0x0 flags=0x80000400 type=0x0 perm=
+  sec __TEXT           __auth_stubs       va=0x1805fb640 size=0x0 off=0x0 flags=0x80000400 type=0x8 perm=
+  sec __TEXT           __objc_classname   va=0x1805fb640 size=0x0 off=0x0 flags=0x0 type=0x2 perm=
+  sec __TEXT           __objc_methname    va=0x1805fb640 size=0x0 off=0x0 flags=0x0 type=0x2 perm=
+  sec __TEXT           __objc_methtype    va=0x1805fb640 size=0x0 off=0x0 flags=0x0 type=0x2 perm=
+  sec __DATA_CONST     __const            va=0x1e015fee0 size=0x1e40 off=0x64000 flags=0x0 type=0x0 perm=
+  sec __DATA_CONST     __objc_classlist   va=0x1e0161d20 size=0x120 off=0x65e40 flags=0x10000000 type=0x0 perm=
+  sec __DATA_CONST     __objc_nlclslist   va=0x1e0161e40 size=0xe8 off=0x65f60 flags=0x10000000 type=0x0 perm=
+  sec __DATA_CONST     __objc_protolist   va=0x1e0161f28 size=0xf8 off=0x66048 flags=0x0 type=0x0 perm=
+  sec __DATA_CONST     __objc_imageinfo   va=0x1e0162020 size=0x8 off=0x66140 flags=0x0 type=0x0 perm=
+  sec __DATA_CONST     __objc_selrefs     va=0x1e0162028 size=0x100 off=0x66148 flags=0x0 type=0x0 perm=
+  sec __DATA_CONST     __objc_superrefs   va=0x1e0162128 size=0x58 off=0x66248 flags=0x0 type=0x0 perm=
+  sec __DATA_CONST     __got              va=0x1e0162180 size=0x1d8 off=0x662a0 flags=0x0 type=0x0 perm=
+  sec __AUTH_CONST     __const            va=0x1e1f58170 size=0x1b60 off=0x68000 flags=0x0 type=0x0 perm=
+  sec __AUTH_CONST     __objc_const       va=0x1e1f59cd0 size=0x2338 off=0x69b60 flags=0x0 type=0x0 perm=
+  sec __AUTH_CONST     __auth_got         va=0x1e1f5c008 size=0x930 off=0x6be98 flags=0x0 type=0x0 perm=
+  sec __AUTH_CONST     __auth_ptr         va=0x1e1f5c948 size=0x0 off=0x0 flags=0x0 type=0x0 perm=
+  sec __AUTH           __objc_data        va=0x1ef0cc000 size=0x50 off=0x70000 flags=0x0 type=0x0 perm=
+  sec __DATA           __data             va=0x1eaf663b8 size=0xba8 off=0x74000 flags=0x0 type=0x0 perm=
+  sec __DATA           __crash_info       va=0x1eaf66f60 size=0x148 off=0x74ba8 flags=0x0 type=0x0 perm=
+  sec __DATA           __bss              va=0x1eaf670a8 size=0x50 off=0x0 flags=0x0 type=0x1 perm=
+  sec __DATA_DIRTY     __objc_data        va=0x1eddf9fb0 size=0xaf0 off=0x78000 flags=0x0 type=0x0 perm=
+  sec __DATA_DIRTY     __bss              va=0x1eddfaaa0 size=0x140 off=0x0 flags=0x0 type=0x1 perm=
+  hist: b=13 bl=30 braa=1 pacibsp=7 retab=6
+  text range: 0x18059b250 - 0x1805ee43c
+  plain blr sites: 0
+  plain br sites: 0
+  DATA __DATA_CONST   __const                size=0x1e40  qwords=968    raw_code_ptrs=0    pac_like=397
+  DATA __DATA_CONST   __objc_classlist       size=0x120   qwords=36     raw_code_ptrs=0    pac_like=36
+  DATA __DATA_CONST   __objc_nlclslist       size=0xe8    qwords=29     raw_code_ptrs=0    pac_like=29
+  DATA __DATA_CONST   __objc_protolist       size=0xf8    qwords=31     raw_code_ptrs=0    pac_like=31
+  DATA __DATA_CONST   __objc_imageinfo       size=0x8     qwords=1      raw_code_ptrs=0    pac_like=0
+  DATA __DATA_CONST   __objc_selrefs         size=0x100   qwords=32     raw_code_ptrs=0    pac_like=32
+  DATA __DATA_CONST   __objc_superrefs       size=0x58    qwords=11     raw_code_ptrs=0    pac_like=11
+  DATA __DATA_CONST   __got                  size=0x1d8   qwords=59     raw_code_ptrs=0    pac_like=30
+  DATA __AUTH_CONST   __const                size=0x1b60  qwords=876    raw_code_ptrs=0    pac_like=441
+  DATA __AUTH_CONST   __objc_const           size=0x2338  qwords=1127   raw_code_ptrs=0    pac_like=501
+  DATA __AUTH_CONST   __auth_got             size=0x930   qwords=294    raw_code_ptrs=0    pac_like=0
+  DATA __AUTH         __objc_data            size=0x50    qwords=10     raw_code_ptrs=0    pac_like=10
+  DATA __DATA         __data                 size=0xba8   qwords=373    raw_code_ptrs=0    pac_like=66
+  DATA __DATA         __crash_info           size=0x148   qwords=41     raw_code_ptrs=0    pac_like=0
+  DATA __DATA         __bss                  size=0x50    qwords=0      raw_code_ptrs=0    pac_like=0
+  DATA __DATA_DIRTY   __objc_data            size=0xaf0   qwords=350    raw_code_ptrs=0    pac_like=349
+  DATA __DATA_DIRTY   __bss                  size=0x140   qwords=0      raw_code_ptrs=0    pac_like=0
+

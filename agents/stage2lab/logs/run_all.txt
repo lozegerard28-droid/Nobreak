@@ -1,0 +1,102 @@
+T(&sqlite3Config.xLog)=0x533598  gadget=0x4079ec  unixclose(T)=0x407b9f  write8(F)=0x407999
+A0=0x5383d0 src=0x5383c0 target=0x533210 munmapslot=0x538490 marker=0x1122334455667788
+opcodes: pivot + 10 SetCookie + Halt = 12 (trampoline 8 Goto)
+framing=True est=1 outlen=901
+built /tmp/stage2lab/s2.db (LEAK patch ranges: [])
+=== s2 exit=139
+  NBX2_SETUP munmapslot_init=0x0000000000407958 target_init=0xcafebabe12345678
+  NBXLOG_LOG rc=11 xLog=0x4079ec pLogArg=0x533598 fmt=statement aborts at %d: %s; [%s%s]
+  NBXLOG_GADGET n=1 p=0x533598 rc=11 fn=0000000000407b9f arg=00000000005383d0 zMsg=statement aborts at 19: ; []
+  NBX2_UNIXCLOSE T pFile=0x00000000005383d0 x1=0x51
+  NBX2_CALL slot(munmap)@0x538490=0x0000000000407999 arg0=0x00000000005383c0 arg1=0x0000000000533210
+  NBX2_WRITE8 F=write8 dst=0x0000000000533210 old=0xcafebabe12345678 new=0x1122334455667788 hits=1
+  NBX2_UNIXCLOSE close skipped ([pFile+0x18]=0xffffffff)
+  NBX2_UNIXCLOSE zeroised pFile..pFile+0xbf
+  NBSEGV sig=11 addr=0x70 rip=0x40ba41
+  NBXLOG_SUMMARY(segv) gadget_hits=1 fn_big=0 fn_small=0 arg=0x0000000000000000
+  NBX2_SUMMARY(segv) gadget=1 unixclose=1 write8=1 munmap_orig=0 call_arg0=0x00000000005383c0 call_arg1=0x0000000000533210 target=0x1122334455667788 a0_zero=1
+VERDICT s2: OK
+built /tmp/stage2lab/s2r_r00.db (LEAK patch ranges: [])
+s2r_r00 exit=139 framing=True OK  NBX2_SUMMARY(segv) gadget=1 unixclose=1 write8=1 munmap_orig=0 call_arg0=0x00000000005383c0 call_arg1=0x0000000000533210 target=0x1122334455667788 a0_zero=1
+built /tmp/stage2lab/s2r_r01.db (LEAK patch ranges: [])
+s2r_r01 exit=139 framing=True OK  NBX2_SUMMARY(segv) gadget=1 unixclose=1 write8=1 munmap_orig=0 call_arg0=0x00000000005383c0 call_arg1=0x0000000000533210 target=0x1122334455667788 a0_zero=1
+built /tmp/stage2lab/s2r_r02.db (LEAK patch ranges: [])
+s2r_r02 exit=139 framing=True OK  NBX2_SUMMARY(segv) gadget=1 unixclose=1 write8=1 munmap_orig=0 call_arg0=0x00000000005383c0 call_arg1=0x0000000000533210 target=0x1122334455667788 a0_zero=1
+built /tmp/stage2lab/s2r_r03.db (LEAK patch ranges: [])
+s2r_r03 exit=139 framing=True OK  NBX2_SUMMARY(segv) gadget=1 unixclose=1 write8=1 munmap_orig=0 call_arg0=0x00000000005383c0 call_arg1=0x0000000000533210 target=0x1122334455667788 a0_zero=1
+built /tmp/stage2lab/s2r_r04.db (LEAK patch ranges: [])
+s2r_r04 exit=139 framing=True OK  NBX2_SUMMARY(segv) gadget=1 unixclose=1 write8=1 munmap_orig=0 call_arg0=0x00000000005383c0 call_arg1=0x0000000000533210 target=0x1122334455667788 a0_zero=1
+built /tmp/stage2lab/s2r_r05.db (LEAK patch ranges: [])
+s2r_r05 exit=139 framing=True OK  NBX2_SUMMARY(segv) gadget=1 unixclose=1 write8=1 munmap_orig=0 call_arg0=0x00000000005383c0 call_arg1=0x0000000000533210 target=0x1122334455667788 a0_zero=1
+built /tmp/stage2lab/s2r_r06.db (LEAK patch ranges: [])
+s2r_r06 exit=139 framing=True OK  NBX2_SUMMARY(segv) gadget=1 unixclose=1 write8=1 munmap_orig=0 call_arg0=0x00000000005383c0 call_arg1=0x0000000000533210 target=0x1122334455667788 a0_zero=1
+built /tmp/stage2lab/s2r_r07.db (LEAK patch ranges: [])
+s2r_r07 exit=139 framing=True OK  NBX2_SUMMARY(segv) gadget=1 unixclose=1 write8=1 munmap_orig=0 call_arg0=0x00000000005383c0 call_arg1=0x0000000000533210 target=0x1122334455667788 a0_zero=1
+built /tmp/stage2lab/s2r_r08.db (LEAK patch ranges: [])
+s2r_r08 exit=139 framing=True OK  NBX2_SUMMARY(segv) gadget=1 unixclose=1 write8=1 munmap_orig=0 call_arg0=0x00000000005383c0 call_arg1=0x0000000000533210 target=0x1122334455667788 a0_zero=1
+built /tmp/stage2lab/s2r_r09.db (LEAK patch ranges: [])
+s2r_r09 exit=139 framing=True OK  NBX2_SUMMARY(segv) gadget=1 unixclose=1 write8=1 munmap_orig=0 call_arg0=0x00000000005383c0 call_arg1=0x0000000000533210 target=0x1122334455667788 a0_zero=1
+built /tmp/stage2lab/s2r_r10.db (LEAK patch ranges: [])
+s2r_r10 exit=139 framing=True OK  NBX2_SUMMARY(segv) gadget=1 unixclose=1 write8=1 munmap_orig=0 call_arg0=0x00000000005383c0 call_arg1=0x0000000000533210 target=0x1122334455667788 a0_zero=1
+built /tmp/stage2lab/s2r_r11.db (LEAK patch ranges: [])
+s2r_r11 exit=139 framing=True OK  NBX2_SUMMARY(segv) gadget=1 unixclose=1 write8=1 munmap_orig=0 call_arg0=0x00000000005383c0 call_arg1=0x0000000000533210 target=0x1122334455667788 a0_zero=1
+REPEAT 12/12 OK
+T(&sqlite3Config.xLog)=0x533598  gadget=0x4079ec  unixclose(T)=0x407b9f  write8(F)=0x407999
+A0=0x5383d0 src=0x5383c0 target=0x533210 munmapslot=0x538490 marker=0xdeadbeefcafebabe
+opcodes: pivot + 10 SetCookie + Halt = 12 (trampoline 8 Goto)
+framing=True est=1 outlen=901
+built /tmp/stage2lab/s2c1.db (LEAK patch ranges: [])
+=== s2c1 exit=139
+  NBX2_SETUP munmapslot_init=0x0000000000407958 target_init=0xcafebabe12345678
+  NBXLOG_LOG rc=11 xLog=0x4079ec pLogArg=0x533598 fmt=statement aborts at %d: %s; [%s%s]
+  NBXLOG_GADGET n=1 p=0x533598 rc=11 fn=0000000000407b9f arg=00000000005383d0 zMsg=statement aborts at 19: ; []
+  NBX2_UNIXCLOSE T pFile=0x00000000005383d0 x1=0x51
+  NBX2_CALL slot(munmap)@0x538490=0x0000000000407999 arg0=0x00000000005383c0 arg1=0x0000000000533210
+  NBX2_WRITE8 F=write8 dst=0x0000000000533210 old=0xcafebabe12345678 new=0xdeadbeefcafebabe hits=1
+  NBX2_UNIXCLOSE close skipped ([pFile+0x18]=0xffffffff)
+  NBX2_UNIXCLOSE zeroised pFile..pFile+0xbf
+  NBSEGV sig=11 addr=0x70 rip=0x40ba41
+  NBXLOG_SUMMARY(segv) gadget_hits=1 fn_big=0 fn_small=0 arg=0x0000000000000000
+  NBX2_SUMMARY(segv) gadget=1 unixclose=1 write8=1 munmap_orig=0 call_arg0=0x00000000005383c0 call_arg1=0x0000000000533210 target=0xdeadbeefcafebabe a0_zero=1
+VERDICT s2c1: OK
+T(&sqlite3Config.xLog)=0x533598  gadget=0x4079ec  unixclose(T)=0x407b9f  write8(F)=0x407999
+A0=0x5383d0 src=0x5383c0 target=0x533210 munmapslot=0x538490 marker=0x100000002
+opcodes: pivot + 10 SetCookie + Halt = 12 (trampoline 8 Goto)
+framing=True est=1 outlen=901
+built /tmp/stage2lab/s2c2.db (LEAK patch ranges: [])
+=== s2c2 exit=139
+  NBX2_SETUP munmapslot_init=0x0000000000407958 target_init=0xcafebabe12345678
+  NBXLOG_LOG rc=11 xLog=0x4079ec pLogArg=0x533598 fmt=statement aborts at %d: %s; [%s%s]
+  NBXLOG_GADGET n=1 p=0x533598 rc=11 fn=0000000000407b9f arg=00000000005383d0 zMsg=statement aborts at 19: ; []
+  NBX2_UNIXCLOSE T pFile=0x00000000005383d0 x1=0x51
+  NBX2_CALL slot(munmap)@0x538490=0x0000000000407999 arg0=0x00000000005383c0 arg1=0x0000000000533210
+  NBX2_WRITE8 F=write8 dst=0x0000000000533210 old=0xcafebabe12345678 new=0x0000000100000002 hits=1
+  NBX2_UNIXCLOSE close skipped ([pFile+0x18]=0xffffffff)
+  NBX2_UNIXCLOSE zeroised pFile..pFile+0xbf
+  NBSEGV sig=11 addr=0x70 rip=0x40ba41
+  NBXLOG_SUMMARY(segv) gadget_hits=1 fn_big=0 fn_small=0 arg=0x0000000000000000
+  NBX2_SUMMARY(segv) gadget=1 unixclose=1 write8=1 munmap_orig=0 call_arg0=0x00000000005383c0 call_arg1=0x0000000000533210 target=0x0000000100000002 a0_zero=1
+VERDICT s2c2: OK
+T(&sqlite3Config.xLog)=0x533598  gadget=0x4079ec  unixclose(T)=0x407b9f  write8(F)=0x407999
+A0=0x5383d0 src=0x5383c0 target=0x533210 munmapslot=0x538490 marker=0xfffffffffffffff0
+opcodes: pivot + 10 SetCookie + Halt = 12 (trampoline 8 Goto)
+framing=True est=1 outlen=901
+built /tmp/stage2lab/s2c3.db (LEAK patch ranges: [])
+=== s2c3 exit=139
+  NBX2_SETUP munmapslot_init=0x0000000000407958 target_init=0xcafebabe12345678
+  NBXLOG_LOG rc=11 xLog=0x4079ec pLogArg=0x533598 fmt=statement aborts at %d: %s; [%s%s]
+  NBXLOG_GADGET n=1 p=0x533598 rc=11 fn=0000000000407b9f arg=00000000005383d0 zMsg=statement aborts at 19: ; []
+  NBX2_UNIXCLOSE T pFile=0x00000000005383d0 x1=0x51
+  NBX2_CALL slot(munmap)@0x538490=0x0000000000407999 arg0=0x00000000005383c0 arg1=0x0000000000533210
+  NBX2_WRITE8 F=write8 dst=0x0000000000533210 old=0xcafebabe12345678 new=0xfffffffffffffff0 hits=1
+  NBX2_UNIXCLOSE close skipped ([pFile+0x18]=0xffffffff)
+  NBX2_UNIXCLOSE zeroised pFile..pFile+0xbf
+  NBSEGV sig=11 addr=0x70 rip=0x40ba41
+  NBXLOG_SUMMARY(segv) gadget_hits=1 fn_big=0 fn_small=0 arg=0x0000000000000000
+  NBX2_SUMMARY(segv) gadget=1 unixclose=1 write8=1 munmap_orig=0 call_arg0=0x00000000005383c0 call_arg1=0x0000000000533210 target=0xfffffffffffffff0 a0_zero=1
+VERDICT s2c3: OK
+built /tmp/stage2lab/s2n.db (LEAK patch ranges: [])
+s2n    exit=139 framing=True OK  NBX2_SUMMARY(segv) gadget=1 unixclose=1 write8=0 munmap_orig=1 call_arg0=0x00000000005383c0 call_arg1=0x0000000000533210 target=0xcafebabe12345678 a0_zero=1
+built /tmp/stage2lab/s2x.db (LEAK patch ranges: [])
+s2x    exit=139 framing=True OK  NBX2_SUMMARY(segv) gadget=0 unixclose=0 write8=0 munmap_orig=0 call_arg0=0x0000000000000000 call_arg1=0x0000000000000000 target=0xcafebabe12345678 a0_zero=1
+run_all: done

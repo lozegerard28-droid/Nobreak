@@ -1,0 +1,29 @@
+== /usr/lib/system/libsystem_platform.dylib
+ok libsystem_platform.dylib 151552
+== /usr/lib/system/libsystem_pthread.dylib
+ok libsystem_pthread.dylib 143360
+== /usr/lib/system/libsystem_c.dylib
+ok libsystem_c.dylib 729088
+== /usr/lib/system/libsystem_kernel.dylib
+ok libsystem_kernel.dylib 430080
+== /usr/lib/system/libsystem_trace.dylib
+ok libsystem_trace.dylib 258048
+== /usr/lib/system/libsystem_blocks.dylib
+ok libsystem_blocks.dylib 98304
+== /usr/lib/system/libsystem_info.dylib
+ok libsystem_info.dylib 323584
+== /usr/lib/system/libdispatch.dylib
+ok libdispatch.dylib 577536
+== /usr/lib/system/libxpc.dylib
+ok libxpc.dylib 651264
+== /usr/lib/libobjc.A.dylib
+ok libobjc.A.dylib 142602240
+== /usr/lib/libc++.1.dylib
+ok libc++.1.dylib 1093632
+== /System/Library/Frameworks/CoreFoundation.framework/CoreFoundation
+ok CoreFoundation 11370496
+== /System/Library/Frameworks/Foundation.framework/Foundation
+ok Foundation 28659712
+== /System/Library/PrivateFrameworks/MobileBackup.framework/MobileBackup
+ok MobileBackup 528384
+FETCHDONE

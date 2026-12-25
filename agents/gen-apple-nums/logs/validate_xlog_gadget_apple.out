@@ -1,0 +1,28 @@
+file  : out/payloads/xlog_gadget_apple.bin (901 bytes)
+table : apple (192 names)
+  slot  0 @  0: op=102 SetCookie p1=2 p2=301 p3=0x5423eced p4type=0 p4=0x0 p5=0x0 handler=0x19e7c0a0c
+  slot  1 @ 40: op=102 SetCookie p1=2 p2=8 p3=0x88776655 p4type=0 p4=0x0 p5=0x0 handler=0x19e7c0a0c
+  slot  2 @ 80: op=102 SetCookie p1=2 p2=9 p3=0x44332211 p4type=0 p4=0x0 p5=0x0 handler=0x19e7c0a0c
+  slot  3 @120: op=102 SetCookie p1=2 p2=6 p3=0x18b67e1e p4type=0 p4=0x0 p5=0x0 handler=0x19e7c0a0c
+  slot  4 @160: op=102 SetCookie p1=2 p2=7 p3=0x00001080 p4type=0 p4=0x0 p5=0x0 handler=0x19e7c0a0c
+  slot  5 @200: op=102 SetCookie p1=2 p2=4 p3=0x00000000 p4type=0 p4=0x0 p5=0x0 handler=0x19e7c0a0c
+  slot  6 @240: op=102 SetCookie p1=2 p2=5 p3=0x00000000 p4type=0 p4=0x0 p5=0x0 handler=0x19e7c0a0c
+  slot  7 @280: op=102 SetCookie p1=2 p2=2 p3=0x7823eced p4type=0 p4=0x0 p5=0x0 handler=0x19e7c0a0c
+  slot  8 @320: op=102 SetCookie p1=2 p2=3 p3=0x01000000 p4type=0 p4=0x0 p5=0x0 handler=0x19e7c0a0c
+  slot  9 @360: op=102 SetCookie p1=2 p2=0 p3=0x7830911e p4type=0 p4=0x0 p5=0x0 handler=0x19e7c0a0c
+  slot 10 @400: op=102 SetCookie p1=2 p2=1 p3=0x00002080 p4type=0 p4=0x0 p5=0x0 handler=0x19e7c0a0c
+  slot 11 @440: op= 72 Halt      p1=11 p2=2 p3=0x00000000 p4type=0 p4=0x0 p5=0x0 handler=0x19e7c2200
+  slot 12 @480: (zero filler - opcode 0 by table, never executed after Halt)
+  slot 13 @520: (zero filler - opcode 0 by table, never executed after Halt)
+  slot 14 @560: (zero filler - opcode 0 by table, never executed after Halt)
+  slot 15 @600: (zero filler - opcode 0 by table, never executed after Halt)
+  slot 16 @640: (zero filler - opcode 0 by table, never executed after Halt)
+  slot 17 @680: (zero filler - opcode 0 by table, never executed after Halt)
+  slot 18 @720: (zero filler - opcode 0 by table, never executed after Halt)
+  slot 19 @760: (zero filler - opcode 0 by table, never executed after Halt)
+  slot 20 @800: (zero filler - opcode 0 by table, never executed after Halt)
+  slot 21 @840: (zero filler - opcode 0 by table, never executed after Halt)
+apCsr bytes 864..887 non-zero: 0
+framing: True (est=1)
+expected ops from sidecar: 12
+RESULT: VALID

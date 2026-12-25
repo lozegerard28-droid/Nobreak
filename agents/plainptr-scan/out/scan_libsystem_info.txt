@@ -1,0 +1,40 @@
+==========================================================================================
+LIB: libsystem_info.dylib 323584
+  UUID: Command: UUID
+Offset:  0x820
+Size:    0x18
+b9 34 c7 31 c3 eb 3c b4 b7 a9 9b f2 26 d9 cd c2  
+  symbols: 1551
+  sec __TEXT           __text             va=0x19e766d90 size=0x248b4 off=0xd90 flags=0x80000400 type=0x0 perm=
+  sec __TEXT           __const            va=0x19e78b650 size=0x340 off=0x25650 flags=0x0 type=0x0 perm=
+  sec __TEXT           __cstring          va=0x19e78b990 size=0x1fd7 off=0x25990 flags=0x0 type=0x2 perm=
+  sec __TEXT           __oslogstring      va=0x19e78d967 size=0xe88 off=0x27967 flags=0x0 type=0x2 perm=
+  sec __TEXT           __unwind_info      va=0x19e78e7f0 size=0x8a0 off=0x287f0 flags=0x0 type=0x0 perm=
+  sec __TEXT           __auth_stubs       va=0x19e78f090 size=0x0 off=0x0 flags=0x80000400 type=0x8 perm=
+  sec __DATA_CONST     __const            va=0x1e0d43100 size=0x9e0 off=0x2c000 flags=0x0 type=0x0 perm=
+  sec __DATA_CONST     __got              va=0x1e0d43ae0 size=0x0 off=0x0 flags=0x0 type=0x6 perm=
+  sec __AUTH_CONST     __const            va=0x1e4152bc8 size=0x798 off=0x30000 flags=0x0 type=0x0 perm=
+  sec __AUTH_CONST     __auth_got         va=0x1e4153360 size=0x650 off=0x30798 flags=0x0 type=0x0 perm=
+  sec __AUTH_CONST     __auth_ptr         va=0x1e41539d8 size=0x0 off=0x0 flags=0x0 type=0x0 perm=
+  sec __AUTH           __data             va=0x1ef3aa890 size=0x1d0 off=0x34000 flags=0x0 type=0x0 perm=
+  sec __DATA           __data             va=0x1eba97260 size=0x21c off=0x38000 flags=0x0 type=0x0 perm=
+  sec __DATA           __common           va=0x1eba97480 size=0x3f8 off=0x0 flags=0x0 type=0x1 perm=
+  sec __DATA           __bss              va=0x1eba97878 size=0x571 off=0x0 flags=0x0 type=0x1 perm=
+  sec __DATA_DIRTY     __data             va=0x1ede11520 size=0x490 off=0x3c000 flags=0x0 type=0x0 perm=
+  sec __DATA_DIRTY     __bss              va=0x1ede119b0 size=0xe8 off=0x0 flags=0x0 type=0x1 perm=
+  hist: b=1330 bl=2729 blraa=11 blraaz=171 br=2 braa=6 braaz=72 pacibsp=558 paciza=111 ret=320 retab=462
+  text range: 0x19e766d90 - 0x19e78b644
+  plain blr sites: 0
+  plain br sites: 2
+    br  0x19e76748c x16      in _si_item_match
+    br  0x19e77a030 x16      in _si_item_call
+  DATA __DATA_CONST   __const                size=0x9e0   qwords=316    raw_code_ptrs=0    pac_like=123
+  DATA __AUTH_CONST   __const                size=0x798   qwords=243    raw_code_ptrs=0    pac_like=166
+  DATA __AUTH_CONST   __auth_got             size=0x650   qwords=202    raw_code_ptrs=0    pac_like=0
+  DATA __AUTH         __data                 size=0x1d0   qwords=58     raw_code_ptrs=0    pac_like=54
+  DATA __DATA         __data                 size=0x21c   qwords=67     raw_code_ptrs=0    pac_like=3
+  DATA __DATA         __common               size=0x3f8   qwords=0      raw_code_ptrs=0    pac_like=0
+  DATA __DATA         __bss                  size=0x571   qwords=0      raw_code_ptrs=0    pac_like=0
+  DATA __DATA_DIRTY   __data                 size=0x490   qwords=146    raw_code_ptrs=0    pac_like=34
+  DATA __DATA_DIRTY   __bss                  size=0xe8    qwords=0      raw_code_ptrs=0    pac_like=0
+

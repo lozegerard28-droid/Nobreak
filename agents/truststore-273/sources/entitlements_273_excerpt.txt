@@ -1,0 +1,45 @@
+BackupAgent2 27.3 entitlements (extract) — lab/backupd/env/entitlements-BackupAgent2-27.3.plist
+
+177:	<key>com.apple.private.mobileinstall.allowedSPI</key>
+178-	<array>
+--
+195:	<key>com.apple.private.security.storage.DoNotDisturb</key>
+196-	<true/>
+197:	<key>com.apple.private.security.storage.FileProvider</key>
+198-	<true/>
+199:	<key>com.apple.private.security.storage.ManagedConfiguration</key>
+200-	<true/>
+201:	<key>com.apple.private.security.storage.MessagesMetaData</key>
+202-	<true/>
+203:	<key>com.apple.private.security.storage.MobileBackup</key>
+204-	<true/>
+205:	<key>com.apple.private.security.storage.eligibilityd</key>
+206-	<true/>
+207:	<key>com.apple.private.security.storage.trustd-private</key>
+208-	<true/>
+--
+220:	<key>com.apple.rootless.install</key>
+221-	<true/>
+
+backupd 27.3 (same keys):
+278:	<key>com.apple.private.security.storage.trustd-private</key>
+279-	<true/>
+--
+295:	<key>com.apple.rootless.install</key>
+296-	<true/>
+
+Sandbox profile MobileBackup 27.3: (allow default) + denies only:
+2:(allow default)
+4:(deny file-mknod)
+12:(deny file-mount
+25:(deny file-mount-update
+32:(deny file-read*
+43:(deny file-unmount
+50:(deny file-write*
+55:(deny file-write-setugid
+59:(deny file-write-setugid)
+64:(deny file-write-unlink
+68:(deny file-write-unlink
+76:(deny job-creation)
+78:(deny qtn-exec-no-quarantine)
+83:(deny system-kas-info)

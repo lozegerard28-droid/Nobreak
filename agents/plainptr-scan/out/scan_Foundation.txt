@@ -1,0 +1,138 @@
+==========================================================================================
+LIB: Foundation 28659712
+  UUID: Command: UUID
+Offset:  0x18c8
+Size:    0x18
+3e c1 86 b1 7d 63 30 2a be ef 42 99 5c fb 02 fb  
+  symbols: 121285
+  sec __TEXT           __text             va=0x180ae3310 size=0xc1bbd0 off=0x2310 flags=0x80000400 type=0x0 perm=
+  sec __TEXT           __delay_stubs      va=0x1816feee0 size=0x800 off=0xc1dee0 flags=0x80000400 type=0x0 perm=
+  sec __TEXT           __delay_helper     va=0x1816ff6e0 size=0x184 off=0xc1e6e0 flags=0x80000400 type=0x0 perm=
+  sec __TEXT           __objc_methlist    va=0x1816ff868 size=0x247e4 off=0xc1e868 flags=0x0 type=0x0 perm=
+  sec __TEXT           __const            va=0x181724050 size=0x407ec3 off=0xc43050 flags=0x0 type=0x0 perm=
+  sec __TEXT           __cstring          va=0x181b2bf20 size=0x33fbe off=0x104af20 flags=0x0 type=0x2 perm=
+  sec __TEXT           __dlopen_cstrs     va=0x181b5fede size=0x5d off=0x107eede flags=0x0 type=0x2 perm=
+  sec __TEXT           __swift5_typeref   va=0x181b5ff40 size=0xddf9 off=0x107ef40 flags=0x0 type=0x0 perm=
+  sec __TEXT           __swift5_capture   va=0x181b6dd3c size=0x3ab0 off=0x108cd3c flags=0x0 type=0x0 perm=
+  sec __TEXT           __swift5_reflstr   va=0x181b717f0 size=0x9e9c off=0x10907f0 flags=0x0 type=0x0 perm=
+  sec __TEXT           __swift5_assocty   va=0x181b7b68c size=0x53f8 off=0x109a68c flags=0x0 type=0x0 perm=
+  sec __TEXT           __swift5_fieldmd   va=0x181b80a84 size=0xf108 off=0x109fa84 flags=0x0 type=0x0 perm=
+  sec __TEXT           __constg_swiftt    va=0x181b8fb8c size=0xece8 off=0x10aeb8c flags=0x0 type=0x0 perm=
+  sec __TEXT           __swift5_builtin   va=0x181b9e874 size=0x8fc off=0x10bd874 flags=0x0 type=0x0 perm=
+  sec __TEXT           __swift5_protos    va=0x181b9f170 size=0x134 off=0x10be170 flags=0x0 type=0x0 perm=
+  sec __TEXT           __swift5_proto     va=0x181b9f2a4 size=0x3af4 off=0x10be2a4 flags=0x0 type=0x0 perm=
+  sec __TEXT           __swift5_types     va=0x181ba2d98 size=0x122c off=0x10c1d98 flags=0x0 type=0x0 perm=
+  sec __TEXT           __swift5_mpenum    va=0x181ba3fc4 size=0x324 off=0x10c2fc4 flags=0x0 type=0x0 perm=
+  sec __TEXT           __oslogstring      va=0x181ba42f0 size=0xfbd6 off=0x10c32f0 flags=0x0 type=0x2 perm=
+  sec __TEXT           __swift5_types2    va=0x181bb3ec8 size=0x58 off=0x10d2ec8 flags=0x0 type=0x0 perm=
+  sec __TEXT           __swift_as_entry   va=0x181bb3f20 size=0x104 off=0x10d2f20 flags=0x0 type=0x0 perm=
+  sec __TEXT           __swift_as_ret     va=0x181bb4024 size=0x170 off=0x10d3024 flags=0x0 type=0x0 perm=
+  sec __TEXT           __swift_as_cont    va=0x181bb4194 size=0x26c off=0x10d3194 flags=0x0 type=0x0 perm=
+  sec __TEXT           __gcc_except_tab   va=0x181bb4400 size=0x609c off=0x10d3400 flags=0x0 type=0x0 perm=
+  sec __TEXT           __ustring          va=0x181bba49c size=0x53a off=0x10d949c flags=0x0 type=0x0 perm=
+  sec __TEXT           __dof_NSProcess    va=0x181bba9d6 size=0x34f off=0x10d99d6 flags=0x0 type=0xf perm=
+  sec __TEXT           __dof_NSXPCProx    va=0x181bbad25 size=0x7a2 off=0x10d9d25 flags=0x0 type=0xf perm=
+  sec __TEXT           __dof_NSXPCList    va=0x181bbb4c7 size=0x2e9 off=0x10da4c7 flags=0x0 type=0xf perm=
+  sec __TEXT           __dof_NSXPCConn    va=0x181bbb7b0 size=0x26cc off=0x10da7b0 flags=0x0 type=0xf perm=
+  sec __TEXT           __dof_NSXPCLis0    va=0x181bbde7c size=0x865 off=0x10dce7c flags=0x0 type=0xf perm=
+  sec __TEXT           __dof_NSProgres    va=0x181bbe6e1 size=0x115b off=0x10dd6e1 flags=0x0 type=0xf perm=
+  sec __TEXT           __unwind_info      va=0x181bbf83c size=0x1e0c8 off=0x10de83c flags=0x0 type=0x0 perm=
+  sec __TEXT           __eh_frame         va=0x181bdd908 size=0x22ac8 off=0x10fc908 flags=0x68000000 type=0xb perm=
+  sec __TEXT           __objc_stubs       va=0x181c003d0 size=0x0 off=0x0 flags=0x80000400 type=0x0 perm=
+  sec __TEXT           __auth_stubs       va=0x181c003d0 size=0x0 off=0x0 flags=0x80000400 type=0x8 perm=
+  sec __TEXT           __objc_classname   va=0x181c003d0 size=0x0 off=0x0 flags=0x0 type=0x2 perm=
+  sec __TEXT           __objc_methname    va=0x181c003d0 size=0x0 off=0x0 flags=0x0 type=0x2 perm=
+  sec __TEXT           __objc_methtype    va=0x181c003d0 size=0x0 off=0x0 flags=0x0 type=0x2 perm=
+  sec __DATA_CONST     __const            va=0x1e052fc18 size=0xb718 off=0x1120000 flags=0x0 type=0x0 perm=
+  sec __DATA_CONST     __objc_classlist   va=0x1e053b330 size=0x1728 off=0x112b718 flags=0x10000000 type=0x0 perm=
+  sec __DATA_CONST     __objc_nlclslist   va=0x1e053ca58 size=0x30 off=0x112ce40 flags=0x10000000 type=0x0 perm=
+  sec __DATA_CONST     __objc_catlist     va=0x1e053ca88 size=0x1a8 off=0x112ce70 flags=0x10000000 type=0x0 perm=
+  sec __DATA_CONST     __objc_nlcatlist   va=0x1e053cc30 size=0x8 off=0x112d018 flags=0x10000000 type=0x0 perm=
+  sec __DATA_CONST     __objc_protolist   va=0x1e053cc38 size=0x208 off=0x112d020 flags=0x0 type=0x0 perm=
+  sec __DATA_CONST     __objc_imageinfo   va=0x1e053ce40 size=0x8 off=0x112d228 flags=0x0 type=0x0 perm=
+  sec __DATA_CONST     __objc_selrefs     va=0x1e053ce48 size=0xc970 off=0x112d230 flags=0x0 type=0x0 perm=
+  sec __DATA_CONST     __objc_protorefs   va=0x1e05497b8 size=0x128 off=0x1139ba0 flags=0x0 type=0x0 perm=
+  sec __DATA_CONST     __objc_superrefs   va=0x1e05498e0 size=0xf80 off=0x1139cc8 flags=0x0 type=0x0 perm=
+  sec __DATA_CONST     __objc_arraydata   va=0x1e054a860 size=0xe068 off=0x113ac48 flags=0x0 type=0x0 perm=
+  sec __DATA_CONST     __got              va=0x1e05588c8 size=0x2a40 off=0x1148cb0 flags=0x0 type=0x0 perm=
+  sec __AUTH_CONST     __const            va=0x1e20ae428 size=0x38388 off=0x114c000 flags=0x0 type=0x0 perm=
+  sec __AUTH_CONST     __cfstring         va=0x1e20e67b0 size=0x25fe0 off=0x1184388 flags=0x0 type=0x0 perm=
+  sec __AUTH_CONST     __objc_const       va=0x1e210c790 size=0x34720 off=0x11aa368 flags=0x0 type=0x0 perm=
+  sec __AUTH_CONST     __objc_intobj      va=0x1e2140eb0 size=0x1260 off=0x11dea88 flags=0x0 type=0x0 perm=
+  sec __AUTH_CONST     __objc_arrayobj    va=0x1e2142110 size=0x2220 off=0x11dfce8 flags=0x0 type=0x0 perm=
+  sec __AUTH_CONST     __objc_dictobj     va=0x1e2144330 size=0x20a8 off=0x11e1f08 flags=0x0 type=0x0 perm=
+  sec __AUTH_CONST     __auth_got         va=0x1e21463d8 size=0x5450 off=0x11e3fb0 flags=0x0 type=0x0 perm=
+  sec __AUTH_CONST     __auth_ptr         va=0x1e214b828 size=0x2d80 off=0x11e9400 flags=0x0 type=0x0 perm=
+  sec __AUTH           __objc_data        va=0x1ef0ccab0 size=0x77e8 off=0x11f0000 flags=0x0 type=0x0 perm=
+  sec __AUTH           __data             va=0x1ef0d42a0 size=0x6908 off=0x11f77f0 flags=0x0 type=0x0 perm=
+  sec __DATA           __objc_ivar        va=0x1eaf6abc0 size=0x149c off=0x1200000 flags=0x0 type=0x0 perm=
+  sec __DATA           __data             va=0x1eaf6c060 size=0xd04c off=0x12014a0 flags=0x0 type=0x0 perm=
+  sec __DATA           __crash_info       va=0x1eaf790b0 size=0x148 off=0x120e4f0 flags=0x0 type=0x0 perm=
+  sec __DATA           __bss              va=0x1eaf79200 size=0x689c8 off=0x0 flags=0x0 type=0x1 perm=
+  sec __DATA           __common           va=0x1eafe1bc8 size=0x89e1 off=0x0 flags=0x0 type=0x1 perm=
+  sec __DATA_DIRTY     __objc_ivar        va=0x1ede2f680 size=0x574 off=0x1210000 flags=0x0 type=0x0 perm=
+  sec __DATA_DIRTY     __objc_data        va=0x1ede2fbf8 size=0x6430 off=0x1210578 flags=0x0 type=0x0 perm=
+  sec __DATA_DIRTY     __data             va=0x1ede36030 size=0x52b8 off=0x12169b0 flags=0x0 type=0x0 perm=
+  sec __DATA_DIRTY     __bss              va=0x1ede3b2f0 size=0x8750 off=0x0 flags=0x0 type=0x1 perm=
+  sec __DATA_DIRTY     __common           va=0x1ede43a40 size=0x2f8 off=0x0 flags=0x0 type=0x1 perm=
+  hist: b=11048 bl=35680 blraa=1408 blraaz=238 br=24 braa=6 braaz=20 pacibsp=2628 paciza=505 ret=864 retab=2012
+  text range: 0x180ae3310 - 0x1816feee0
+  plain blr sites: 0
+  plain br sites: 24
+    br  0x180aff534 x16      in __getLastByteOfValueIncludingMarker
+    br  0x180b088b4 x16      in __decodeObject
+    br  0x180b107f8 x16      in ___NSMapTableCallback
+    br  0x180b2088c x16      in _$s10Foundation8CalendarV10IdentifierO02cfbC0SSvg
+    br  0x180b2106c x16      in _$s10Foundation10_LocaleICUC4pref3forypSgSS_tF
+    br  0x180b21670 x16      in _$s10Foundation10_LocaleICUC4pref3forypSgSS_tF
+    br  0x180b287d4 x16      in -[NSFunctionExpression expressionValueWithObject:context:]
+    br  0x180b3ad70 x16      in _$s10Foundation16BPlistTypeMarker33_36CF2CDE94309805295FA58E9A70119CLLOyADSgs5UInt8VcfCTf4nd_n
+    br  0x180b3fb9c x16      in _$s10Foundation7JSONMapC9loadValue2atAC0D0OSgSi_tF
+    br  0x180b48704 x16      in _$s10Foundation25NSFastEnumerationIteratorV4nextypSgyF
+    br  0x180b4e01c x16      in +[NSPredicateOperator _newOperatorWithType:modifier:options:]
+    br  0x180b71438 x16      in __qfqp2_performParsing
+    br  0x180b72948 x16      in __qfqp2lex
+    br  0x180b73c68 x16      in _yydestruct
+    br  0x180b99b7c x16      in _ResolvePredicateArgument
+    br  0x180b99c0c x16      in _ResolvePredicateArgument
+    br  0x180bebbc4 x16      in _$s10Foundation14DateComponentsV8setValue_3forySiSg_AA8CalendarV9ComponentOtF
+    br  0x180c1e6cc x16      in _$s10Foundation8CalendarV10IdentifierO04cldrC0SSvg
+    br  0x180c246e8 x16      in _$s10Foundation18_CalendarGregorianC13_firstInstant2of2atAA4DateVAA0B0V9ComponentO_AHtKF
+    br  0x180c25170 x16      in _$s10Foundation18_CalendarGregorianC12dateInterval2of3forAA04DateE0VSgAA0B0V9ComponentO_AA0H0VtF
+    br  0x180c25bec x16      in _$s10Foundation18_CalendarGregorianC3add_2to6amount10inTimeZoneAA4DateVAA0B0V9ComponentO_AISiAA0hI0VtAA0cB5ErrorOYKF
+    br  0x180c27700 x16      in _$s10Foundation18_CalendarGregorianC13dateComponent_4fromSiAA0B0V0E0O_AA4DateVtF
+    br  0x180c291d8 x16      in _$s10Foundation21_BPlistEncodingFormatV6WriterV6appendyy19CollectionsInternal17OrderedDictionaryVyAC9ReferenceCAKGFTf4xn_n
+    br  0x180c2986c x16      in _$s10Foundation21_BPlistEncodingFormatV6WriterV6appendyy19CollectionsInternal17OrderedDictionaryVyAC9ReferenceCAKGFTf4xn_n
+  DATA __DATA_CONST   __const                size=0xb718  qwords=5859   raw_code_ptrs=0    pac_like=2508
+  DATA __DATA_CONST   __objc_classlist       size=0x1728  qwords=741    raw_code_ptrs=0    pac_like=740
+  DATA __DATA_CONST   __objc_nlclslist       size=0x30    qwords=6      raw_code_ptrs=0    pac_like=6
+  DATA __DATA_CONST   __objc_catlist         size=0x1a8   qwords=53     raw_code_ptrs=0    pac_like=53
+  DATA __DATA_CONST   __objc_nlcatlist       size=0x8     qwords=1      raw_code_ptrs=0    pac_like=1
+  DATA __DATA_CONST   __objc_protolist       size=0x208   qwords=65     raw_code_ptrs=0    pac_like=65
+  DATA __DATA_CONST   __objc_imageinfo       size=0x8     qwords=1      raw_code_ptrs=0    pac_like=0
+  DATA __DATA_CONST   __objc_selrefs         size=0xc970  qwords=6446   raw_code_ptrs=0    pac_like=6443
+  DATA __DATA_CONST   __objc_protorefs       size=0x128   qwords=37     raw_code_ptrs=0    pac_like=37
+  DATA __DATA_CONST   __objc_superrefs       size=0xf80   qwords=496    raw_code_ptrs=0    pac_like=496
+  DATA __DATA_CONST   __objc_arraydata       size=0xe068  qwords=7181   raw_code_ptrs=0    pac_like=7177
+  DATA __DATA_CONST   __got                  size=0x2a40  qwords=1352   raw_code_ptrs=0    pac_like=436
+  DATA __AUTH_CONST   __const                size=0x38388 qwords=28785  raw_code_ptrs=0    pac_like=17911
+  DATA __AUTH_CONST   __cfstring             size=0x25fe0 qwords=19452  raw_code_ptrs=0    pac_like=9726
+  DATA __AUTH_CONST   __objc_const           size=0x34720 qwords=26852  raw_code_ptrs=0    pac_like=13818
+  DATA __AUTH_CONST   __objc_intobj          size=0x1260  qwords=588    raw_code_ptrs=0    pac_like=396
+  DATA __AUTH_CONST   __objc_arrayobj        size=0x2220  qwords=1092   raw_code_ptrs=0    pac_like=727
+  DATA __AUTH_CONST   __objc_dictobj         size=0x20a8  qwords=1045   raw_code_ptrs=0    pac_like=626
+  DATA __AUTH_CONST   __auth_got             size=0x5450  qwords=2698   raw_code_ptrs=0    pac_like=0
+  DATA __AUTH_CONST   __auth_ptr             size=0x2d80  qwords=1456   raw_code_ptrs=0    pac_like=446
+  DATA __AUTH         __objc_data            size=0x77e8  qwords=3837   raw_code_ptrs=0    pac_like=2967
+  DATA __AUTH         __data                 size=0x6908  qwords=3361   raw_code_ptrs=0    pac_like=2475
+  DATA __DATA         __objc_ivar            size=0x149c  qwords=659    raw_code_ptrs=0    pac_like=0
+  DATA __DATA         __data                 size=0xd04c  qwords=6665   raw_code_ptrs=0    pac_like=203
+  DATA __DATA         __crash_info           size=0x148   qwords=41     raw_code_ptrs=0    pac_like=0
+  DATA __DATA         __bss                  size=0x689c8 qwords=0      raw_code_ptrs=0    pac_like=0
+  DATA __DATA         __common               size=0x89e1  qwords=0      raw_code_ptrs=0    pac_like=0
+  DATA __DATA_DIRTY   __objc_ivar            size=0x574   qwords=174    raw_code_ptrs=0    pac_like=0
+  DATA __DATA_DIRTY   __objc_data            size=0x6430  qwords=3206   raw_code_ptrs=0    pac_like=2737
+  DATA __DATA_DIRTY   __data                 size=0x52b8  qwords=2647   raw_code_ptrs=0    pac_like=1003
+  DATA __DATA_DIRTY   __bss                  size=0x8750  qwords=0      raw_code_ptrs=0    pac_like=0
+  DATA __DATA_DIRTY   __common               size=0x2f8   qwords=0      raw_code_ptrs=0    pac_like=0
+

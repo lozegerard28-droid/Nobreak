@@ -132,5 +132,9 @@ Voir `docs/state-of-play.md` §2.6 (synthèse) et `agents/chain-ios/RAPPORT.md` 
 | wal-leak-273 | CVE-2026-119375 dans 27.3 | Correctif présent (`readDbPage` 0x19e7ac0a0 : `bzero` + clamp) → fermé | `agents/wal-leak-273/RAPPORT.md` |
 | post-root-273 | Ce que root dans BackupAgent2 permet | Entitlements, bit 0x8, classes rootless ; pas de persistance de code | `agents/post-root-273/RAPPORT.md` |
 | rootless-data | Classes rootless modifiables par root | Table classe→chemin ; `trustd-private` = piste data-only persistante ; rien vers code exec | `agents/rootless-data/RAPPORT.md` |
+| stage2lab | Démo labo étape 2 (`F(arg0,arg1)`) | `xLog` → gadget → `unixClose` → slot `munmap` échangé → thunk write-8 → écriture 8 o arbitraire (12/12) | `agents/stage2lab/RAPPORT.md` |
+| gen-apple-nums | Générateur bi-numérotation | `--nums apple|vanilla`, round-trip, payload identique à `blueprint-root` ; `Halt p2=2` = deux appels | `agents/gen-apple-nums/RAPPORT.md` |
+| plainptr-scan | Pointeurs non signés (autres dylibs) | 15 libs : 0 `blr`, 0 pointeur brut inscriptible → fermé | `agents/plainptr-scan/RAPPORT.md` |
+| truststore-273 | Magasin de confiance admin | `TrustStore.sqlite3` schéma v2 ; classe `trustd-private` OK ; ancre TLS persistante ; ni code exec ni bypass | `agents/truststore-273/RAPPORT.md` |
 
 Voir `docs/state-of-play.md` §2.7 (synthèse du 25/12).

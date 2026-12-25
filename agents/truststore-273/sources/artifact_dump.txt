@@ -1,0 +1,14 @@
+Dump of the real iOS TrustStore.sqlite3 published by tweaselORG/appstraction issue #44
+(GitHub asset 10934299, taken on an iPhone on iOS 16.2, March 2023).
+
+schema:
+  table tsettings: CREATE TABLE tsettings(sha256 BLOB NOT NULL DEFAULT '',subj BLOB NOT NULL DEFAULT '',tset BLOB,data BLOB,PRIMARY KEY(sha256))
+  index sqlite_autoindex_tsettings_1: None
+  index isubj: CREATE INDEX isubj ON tsettings(subj)
+
+row:
+  sha256 = e487d9636b769d4582f1d5f44cbf23e985b698cf60b1417d891647ff74ad096d
+  subj   = 3112301006035504030c096d69746d70726f787931123010060355040a0c096d69746d70726f7879  (40 bytes = DER content of the Subject SEQUENCE)
+  tset   = '<?xml version="1.0" encoding="UTF-8"?>\n<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">\n<plist version="1.0">\n<array/>\n</plist>\n'  (182 bytes)
+  data   = 933 bytes DER, sha256(data)=e487d9636b769d4582f1d5f44cbf23e985b698cf60b1417d891647ff74ad096d
+  uuid   = column absent (schema v1, before the uuid migration)

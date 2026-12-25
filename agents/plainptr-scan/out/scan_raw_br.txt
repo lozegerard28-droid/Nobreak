@@ -1,0 +1,807 @@
+libsystem_c.dylib: __text=496244 bytes, raw BLR=0, raw BR=19
+  BR x16 @0x189527500 context:
+      0x1895274e4  cmp      x16, #0x5a
+      0x1895274e8  csel     x16, x16, xzr, ls
+      0x1895274ec  adrp     x17, #0x18952a000
+      0x1895274f0  add      x17, x17, #0x22c
+      0x1895274f4  ldrsw    x16, [x17, x16, lsl #2]
+      0x1895274f8  adr      x17, #0x1895274f8
+      0x1895274fc  add      x16, x17, x16
+      0x189527500  br       x16
+      0x189527504  ldrsb    w25, [x27], #1
+      0x189527508  cmp      w25, #0x2a
+      0x18952750c  b.eq     #0x189527730
+  BR x16 @0x189531770 context:
+      0x189531754  cmp      x16, #0xc7
+      0x189531758  csel     x16, x16, xzr, ls
+      0x18953175c  adrp     x17, #0x189531000
+      0x189531760  add      x17, x17, #0xa90
+      0x189531764  ldrsw    x16, [x17, x16, lsl #2]
+      0x189531768  adr      x17, #0x189531768
+      0x18953176c  add      x16, x17, x16
+      0x189531770  br       x16
+      0x189531774  mov      x19, #-1
+      0x189531778  b        #0x189531a4c
+      0x18953177c  mov      w19, #0xdb0
+  BR x16 @0x1895349d8 context:
+      0x1895349bc  cmp      x16, #0x56
+      0x1895349c0  csel     x16, x16, xzr, ls
+      0x1895349c4  adrp     x17, #0x189536000
+      0x1895349c8  add      x17, x17, #0x364
+      0x1895349cc  ldrsw    x16, [x17, x16, lsl #2]
+      0x1895349d0  adr      x17, #0x1895349d0
+      0x1895349d4  add      x16, x17, x16
+      0x1895349d8  br       x16
+      0x1895349dc  mov      w9, #0xa
+      0x1895349e0  madd     x8, x24, x9, x8
+      0x1895349e4  sub      x24, x8, #0x30
+  BR x16 @0x1895352d8 context:
+      0x1895352bc  cmp      x16, #0xa
+      0x1895352c0  csel     x16, x16, xzr, ls
+      0x1895352c4  adrp     x17, #0x189536000
+      0x1895352c8  add      x17, x17, #0x4c0
+      0x1895352cc  ldrsw    x16, [x17, x16, lsl #2]
+      0x1895352d0  adr      x17, #0x1895352d0
+      0x1895352d4  add      x16, x17, x16
+      0x1895352d8  br       x16
+      0x1895352dc  mov      w27, #1
+      0x1895352e0  b        #0x1895352e8
+      0x1895352e4  mov      w27, #0xa
+  BR x16 @0x189536be4 context:
+      0x189536bc8  cmp      x16, #0x12
+      0x189536bcc  csel     x16, x16, xzr, ls
+      0x189536bd0  adrp     x17, #0x189536000
+      0x189536bd4  add      x17, x17, #0xc74
+      0x189536bd8  ldrsw    x16, [x17, x16, lsl #2]
+      0x189536bdc  adr      x17, #0x189536bdc
+      0x189536be0  add      x16, x17, x16
+      0x189536be4  br       x16
+      0x189536be8  mov      w0, #0
+      0x189536bec  str      wzr, [x2]
+      0x189536bf0  b        #0x189536b18
+  BR x16 @0x189537e5c context:
+      0x189537e40  cmp      x16, #0x4f
+      0x189537e44  csel     x16, x16, xzr, ls
+      0x189537e48  adrp     x17, #0x189538000
+      0x189537e4c  add      x17, x17, #0xa14
+      0x189537e50  ldrsw    x16, [x17, x16, lsl #2]
+      0x189537e54  adr      x17, #0x189537e54
+      0x189537e58  add      x16, x17, x16
+      0x189537e5c  br       x16
+      0x189537e60  mov      w8, #1
+      0x189537e64  b        #0x189537e74
+      0x189537e68  mov      w8, #2
+  BR x16 @0x18953c630 context:
+      0x18953c614  cmp      x16, #0x22
+      0x18953c618  csel     x16, x16, xzr, ls
+      0x18953c61c  adrp     x17, #0x18953c000
+      0x18953c620  add      x17, x17, #0x918
+      0x18953c624  ldrsw    x16, [x17, x16, lsl #2]
+      0x18953c628  adr      x17, #0x18953c628
+      0x18953c62c  add      x16, x17, x16
+      0x18953c630  br       x16
+      0x18953c634  mov      x22, #0
+      0x18953c638  adrp     x21, #0x1895a2000
+      0x18953c63c  add      x21, x21, #0xb5f
+  BR x16 @0x189541b98 context:
+      0x189541b7c  cmp      x16, #0x4e
+      0x189541b80  csel     x16, x16, xzr, ls
+      0x189541b84  adrp     x17, #0x189542000
+      0x189541b88  add      x17, x17, #0x69c
+      0x189541b8c  ldrsw    x16, [x17, x16, lsl #2]
+      0x189541b90  adr      x17, #0x189541b90
+      0x189541b94  add      x16, x17, x16
+      0x189541b98  br       x16
+      0x189541b9c  ldrb     w8, [x19, #0x40]
+      0x189541ba0  mov      x20, x22
+      0x189541ba4  tbnz     w8, #2, #0x189541c1c
+  BR x16 @0x18954ba04 context:
+      0x18954b9e8  cmp      x16, #9
+      0x18954b9ec  csel     x16, x16, xzr, ls
+      0x18954b9f0  adrp     x17, #0x18954c000
+      0x18954b9f4  add      x17, x17, #0xe20
+      0x18954b9f8  ldrsw    x16, [x17, x16, lsl #2]
+      0x18954b9fc  adr      x17, #0x18954b9fc
+      0x18954ba00  add      x16, x17, x16
+      0x18954ba04  br       x16
+      0x18954ba08  mov      x0, x20
+      0x18954ba0c  bl       #0x18954cf18
+      0x18954ba10  mov      x25, x0
+  BR x16 @0x1895552a4 context:
+      0x189555288  cmp      x16, #0x2c
+      0x18955528c  csel     x16, x16, xzr, ls
+      0x189555290  adrp     x17, #0x189555000
+      0x189555294  add      x17, x17, #0x6d0
+      0x189555298  ldrsw    x16, [x17, x16, lsl #2]
+      0x18955529c  adr      x17, #0x18955529c
+      0x1895552a0  add      x16, x17, x16
+      0x1895552a4  br       x16
+      0x1895552a8  str      wzr, [x21, #0x14]
+      0x1895552ac  mov      x8, x24
+      0x1895552b0  ldrsb    w10, [x8, #1]!
+  BR x16 @0x189556fe4 context:
+      0x189556fc8  cmp      x16, #0x55
+      0x189556fcc  csel     x16, x16, xzr, ls
+      0x189556fd0  adrp     x17, #0x189558000
+      0x189556fd4  add      x17, x17, #0x404
+      0x189556fd8  ldrsw    x16, [x17, x16, lsl #2]
+      0x189556fdc  adr      x17, #0x189556fdc
+      0x189556fe0  add      x16, x17, x16
+      0x189556fe4  br       x16
+      0x189556fe8  orr      w8, w27, w28
+      0x189556fec  tbnz     w8, #0, #0x189557670
+      0x189556ff0  mov      w28, #0
+  BR x16 @0x18957852c context:
+      0x189578510  cmp      x16, #0xf
+      0x189578514  csel     x16, x16, xzr, ls
+      0x189578518  adrp     x17, #0x189559000
+      0x18957851c  add      x17, x17, #0x154
+      0x189578520  ldrsw    x16, [x17, x16, lsl #2]
+      0x189578524  adr      x17, #0x189578524
+      0x189578528  add      x16, x17, x16
+      0x18957852c  br       x16
+      0x189578530  strb     wzr, [x20]
+      0x189578534  cmp      w21, #0x5c
+      0x189578538  b.ne     #0x1895787cc
+libdispatch.dylib: __text=254040 bytes, raw BLR=0, raw BR=4
+  BR x16 @0x1af73d84c context:
+      0x1af73d830  cmp      x16, #3
+      0x1af73d834  csel     x16, x16, xzr, ls
+      0x1af73d838  adrp     x17, #0x1af705000
+      0x1af73d83c  add      x17, x17, #0xa0
+      0x1af73d840  ldrsw    x16, [x17, x16, lsl #2]
+      0x1af73d844  adr      x17, #0x1af73d844
+      0x1af73d848  add      x16, x17, x16
+      0x1af73d84c  br       x16
+      0x1af73d850  adrp     x2, #0x1af745000
+      0x1af73d854  add      x2, x2, #0xaaa
+      0x1af73d858  b        #0x1af73d864
+  BR x16 @0x1af73f324 context:
+      0x1af73f308  cmp      x16, #6
+      0x1af73f30c  csel     x16, x16, xzr, ls
+      0x1af73f310  adrp     x17, #0x1af705000
+      0x1af73f314  add      x17, x17, #0xb0
+      0x1af73f318  ldrsw    x16, [x17, x16, lsl #2]
+      0x1af73f31c  adr      x17, #0x1af73f31c
+      0x1af73f320  add      x16, x17, x16
+      0x1af73f324  br       x16
+      0x1af73f328  ldrb     w0, [x22, #2]
+      0x1af73f32c  bl       #0x1af71b4c8
+      0x1af73f330  cbz      x8, #0x1af73f348
+  BR x16 @0x1af73f564 context:
+      0x1af73f548  cmp      x16, #6
+      0x1af73f54c  csel     x16, x16, xzr, ls
+      0x1af73f550  adrp     x17, #0x1af705000
+      0x1af73f554  add      x17, x17, #0xcc
+      0x1af73f558  ldrsw    x16, [x17, x16, lsl #2]
+      0x1af73f55c  adr      x17, #0x1af73f55c
+      0x1af73f560  add      x16, x17, x16
+      0x1af73f564  br       x16
+      0x1af73f568  mov      w0, #5
+      0x1af73f56c  b        #0x1af73f594
+      0x1af73f570  mov      w0, #0x19
+  BR x16 @0x1af73f718 context:
+      0x1af73f6fc  cmp      x16, #6
+      0x1af73f700  csel     x16, x16, xzr, ls
+      0x1af73f704  adrp     x17, #0x1af705000
+      0x1af73f708  add      x17, x17, #0xe8
+      0x1af73f70c  ldrsw    x16, [x17, x16, lsl #2]
+      0x1af73f710  adr      x17, #0x1af73f710
+      0x1af73f714  add      x16, x17, x16
+      0x1af73f718  br       x16
+      0x1af73f71c  mov      w0, #5
+      0x1af73f720  b        #0x1af73f748
+      0x1af73f724  mov      w0, #0x19
+libsystem_info.dylib: __text=149684 bytes, raw BLR=0, raw BR=2
+  BR x16 @0x19e76748c context:
+      0x19e767470  cmp      x16, #0xc
+      0x19e767474  csel     x16, x16, xzr, ls
+      0x19e767478  adrp     x17, #0x19e767000
+      0x19e76747c  add      x17, x17, #0x6f4
+      0x19e767480  ldrsw    x16, [x17, x16, lsl #2]
+      0x19e767484  adr      x17, #0x19e767484
+      0x19e767488  add      x16, x17, x16
+      0x19e76748c  br       x16
+      0x19e767490  cmp      w4, #1
+      0x19e767494  b.eq     #0x19e7674bc
+      0x19e767498  b        #0x19e767624
+  BR x16 @0x19e77a030 context:
+      0x19e77a014  cmp      x16, #0x24
+      0x19e77a018  csel     x16, x16, xzr, ls
+      0x19e77a01c  adrp     x17, #0x19e771000
+      0x19e77a020  add      x17, x17, #0xa54
+      0x19e77a024  ldrsw    x16, [x17, x16, lsl #2]
+      0x19e77a028  adr      x17, #0x19e77a028
+      0x19e77a02c  add      x16, x17, x16
+      0x19e77a030  br       x16
+      0x19e77a034  ldr      x8, [x0, #0x28]
+      0x19e77a038  ldr      x3, [x8, #0x90]
+      0x19e77a03c  cbnz     x3, #0x19e77a1a4
+libc++.1.dylib: __text=431820 bytes, raw BLR=0, raw BR=3
+  BR x16 @0x197a706b0 context:
+      0x197a70694  cmp      x16, #0x38
+      0x197a70698  csel     x16, x16, xzr, ls
+      0x197a7069c  adrp     x17, #0x197a70000
+      0x197a706a0  add      x17, x17, #0xbd8
+      0x197a706a4  ldrsw    x16, [x17, x16, lsl #2]
+      0x197a706a8  adr      x17, #0x197a706a8
+      0x197a706ac  add      x16, x17, x16
+      0x197a706b0  br       x16
+      0x197a706b4  add      x1, x20, #0x10
+      0x197a706b8  mov      x2, sp
+      0x197a706bc  mov      x0, x22
+  BR x16 @0x197a71aa0 context:
+      0x197a71a84  cmp      x16, #0x1c
+      0x197a71a88  csel     x16, x16, xzr, ls
+      0x197a71a8c  adrp     x17, #0x197a71000
+      0x197a71a90  add      x17, x17, #0xbcc
+      0x197a71a94  ldrsw    x16, [x17, x16, lsl #2]
+      0x197a71a98  adr      x17, #0x197a71a98
+      0x197a71a9c  add      x16, x17, x16
+      0x197a71aa0  br       x16
+      0x197a71aa4  adrp     x0, #0x197af7000
+      0x197a71aa8  add      x0, x0, #0xff9
+      0x197a71aac  ret      
+  BR x16 @0x197ab8960 context:
+      0x197ab8944  cmp      x16, #0x38
+      0x197ab8948  csel     x16, x16, xzr, ls
+      0x197ab894c  adrp     x17, #0x197a81000
+      0x197ab8950  add      x17, x17, #0xeec
+      0x197ab8954  ldrsw    x16, [x17, x16, lsl #2]
+      0x197ab8958  adr      x17, #0x197ab8958
+      0x197ab895c  add      x16, x17, x16
+      0x197ab8960  br       x16
+      0x197ab8964  add      x1, x20, #0x10
+      0x197ab8968  add      x2, sp, #8
+      0x197ab896c  mov      x0, x22
+CoreFoundation: __text=1920876 bytes, raw BLR=0, raw BR=50
+  BR x16 @0x180603910 context:
+      0x1806038f4  cmp      x16, #0x5a
+      0x1806038f8  csel     x16, x16, xzr, ls
+      0x1806038fc  adrp     x17, #0x180606000
+      0x180603900  add      x17, x17, #0xe1c
+      0x180603904  ldrsw    x16, [x17, x16, lsl #2]
+      0x180603908  adr      x17, #0x180603908
+      0x18060390c  add      x16, x17, x16
+      0x180603910  br       x16
+      0x180603914  str      w10, [sp, #0x90]
+      0x180603918  str      x9, [sp, #0x98]
+      0x18060391c  mov      x8, #0
+  BR x16 @0x180605a9c context:
+      0x180605a80  cmp      x16, #0x5a
+      0x180605a84  csel     x16, x16, xzr, ls
+      0x180605a88  adrp     x17, #0x180606000
+      0x180605a8c  add      x17, x17, #0xf88
+      0x180605a90  ldrsw    x16, [x17, x16, lsl #2]
+      0x180605a94  adr      x17, #0x180605a94
+      0x180605a98  add      x16, x17, x16
+      0x180605a9c  br       x16
+      0x180605aa0  mov      w0, #8
+      0x180605aa4  bl       #0x18060cfb0
+      0x180605aa8  mov      w8, #0x21
+  BR x16 @0x18060b054 context:
+      0x18060b038  cmp      x16, #6
+      0x18060b03c  csel     x16, x16, xzr, ls
+      0x18060b040  adrp     x17, #0x18060b000
+      0x18060b044  add      x17, x17, #0x128
+      0x18060b048  ldrsw    x16, [x17, x16, lsl #2]
+      0x18060b04c  adr      x17, #0x18060b04c
+      0x18060b050  add      x16, x17, x16
+      0x18060b054  br       x16
+      0x18060b058  mov      x0, #-0xf6fe00000001
+      0x18060b05c  movk     x0, #0x7e3, lsl #48
+      0x18060b060  bl       #0x18813c360
+  BR x16 @0x18061e4a4 context:
+      0x18061e488  cmp      x16, #0xd
+      0x18061e48c  csel     x16, x16, xzr, ls
+      0x18061e490  adrp     x17, #0x180620000
+      0x18061e494  add      x17, x17, #0x4f4
+      0x18061e498  ldrsw    x16, [x17, x16, lsl #2]
+      0x18061e49c  adr      x17, #0x18061e49c
+      0x18061e4a0  add      x16, x17, x16
+      0x18061e4a4  br       x16
+      0x18061e4a8  add      x8, x19, #0x100
+      0x18061e4ac  adrp     x16, #0x1e0158000
+      0x18061e4b0  ldr      x16, [x16, #0x950]
+  BR x16 @0x18065107c context:
+      0x180651060  cmp      x16, #0x59
+      0x180651064  csel     x16, x16, xzr, ls
+      0x180651068  adrp     x17, #0x180651000
+      0x18065106c  add      x17, x17, #0x918
+      0x180651070  ldrsw    x16, [x17, x16, lsl #2]
+      0x180651074  adr      x17, #0x180651074
+      0x180651078  add      x16, x17, x16
+      0x18065107c  br       x16
+      0x180651080  cbnz     x22, #0x1806511dc
+      0x180651084  cbz      x19, #0x180651090
+      0x180651088  mov      w8, #8
+  BR x16 @0x180668d20 context:
+      0x180668d04  cmp      x16, #0xa
+      0x180668d08  csel     x16, x16, xzr, ls
+      0x180668d0c  adrp     x17, #0x180669000
+      0x180668d10  add      x17, x17, #0x81c
+      0x180668d14  ldrsw    x16, [x17, x16, lsl #2]
+      0x180668d18  adr      x17, #0x180668d18
+      0x180668d1c  add      x16, x17, x16
+      0x180668d20  br       x16
+      0x180668d24  ldr      x8, [x19, #0xb0]
+      0x180668d28  adrp     x9, #0x180ad0000
+      0x180668d2c  add      x9, x9, #0x9d2
+  BR x16 @0x18066fe64 context:
+      0x18066fe48  cmp      x16, #0x20
+      0x18066fe4c  csel     x16, x16, xzr, ls
+      0x18066fe50  adrp     x17, #0x180670000
+      0x18066fe54  add      x17, x17, #0xc0
+      0x18066fe58  ldrsw    x16, [x17, x16, lsl #2]
+      0x18066fe5c  adr      x17, #0x18066fe5c
+      0x18066fe60  add      x16, x17, x16
+      0x18066fe64  br       x16
+      0x18066fe68  orr      x21, x21, #8
+      0x18066fe6c  b        #0x18066fe2c
+      0x18066fe70  cbz      w10, #0x18066fe98
+  BR x16 @0x18066ff08 context:
+      0x18066feec  cmp      x16, #0x29
+      0x18066fef0  csel     x16, x16, xzr, ls
+      0x18066fef4  adrp     x17, #0x180670000
+      0x18066fef8  add      x17, x17, #0x144
+      0x18066fefc  ldrsw    x16, [x17, x16, lsl #2]
+      0x18066ff00  adr      x17, #0x18066ff00
+      0x18066ff04  add      x16, x17, x16
+      0x18066ff08  br       x16
+      0x18066ff0c  mov      x0, x20
+      0x18066ff10  bl       #0x1880027d0
+      0x18066ff14  str      w0, [x22]
+  BR x16 @0x18069f894 context:
+      0x18069f878  cmp      x16, #0xe
+      0x18069f87c  csel     x16, x16, xzr, ls
+      0x18069f880  adrp     x17, #0x18069f000
+      0x18069f884  add      x17, x17, #0xa3c
+      0x18069f888  ldrsw    x16, [x17, x16, lsl #2]
+      0x18069f88c  adr      x17, #0x18069f88c
+      0x18069f890  add      x16, x17, x16
+      0x18069f894  br       x16
+      0x18069f898  ldp      x29, x30, [sp, #0x10]
+      0x18069f89c  ldp      x20, x19, [sp], #0x20
+      0x18069f8a0  autibsp  
+  BR x16 @0x1806b4924 context:
+      0x1806b4908  cmp      x16, #0x58
+      0x1806b490c  csel     x16, x16, xzr, ls
+      0x1806b4910  adrp     x17, #0x1806b5000
+      0x1806b4914  add      x17, x17, #0x910
+      0x1806b4918  ldrsw    x16, [x17, x16, lsl #2]
+      0x1806b491c  adr      x17, #0x1806b491c
+      0x1806b4920  add      x16, x17, x16
+      0x1806b4924  br       x16
+      0x1806b4928  strb     w8, [x19, #0x24]
+      0x1806b492c  ldr      x9, [sp, #0x60]
+      0x1806b4930  cmp      x9, x25
+  BR x16 @0x1806ba440 context:
+      0x1806ba424  cmp      x16, #0x5a
+      0x1806ba428  csel     x16, x16, xzr, ls
+      0x1806ba42c  adrp     x17, #0x1806ba000
+      0x1806ba430  add      x17, x17, #0xa50
+      0x1806ba434  ldrsw    x16, [x17, x16, lsl #2]
+      0x1806ba438  adr      x17, #0x1806ba438
+      0x1806ba43c  add      x16, x17, x16
+      0x1806ba440  br       x16
+      0x1806ba444  mov      x8, #0
+      0x1806ba448  sxtw     x10, w28
+      0x1806ba44c  ldr      x11, [sp, #0x58]
+  BR x16 @0x1806c794c context:
+      0x1806c7930  cmp      x16, #0x15
+      0x1806c7934  csel     x16, x16, xzr, ls
+      0x1806c7938  adrp     x17, #0x1806c7000
+      0x1806c793c  add      x17, x17, #0xb0c
+      0x1806c7940  ldrsw    x16, [x17, x16, lsl #2]
+      0x1806c7944  adr      x17, #0x1806c7944
+      0x1806c7948  add      x16, x17, x16
+      0x1806c794c  br       x16
+      0x1806c7950  sxtw     x2, w0
+      0x1806c7954  mov      x0, x22
+      0x1806c7958  bl       #0x1880042e0
+Foundation: __text=12696528 bytes, raw BLR=0, raw BR=157
+  BR x16 @0x180aff534 context:
+      0x180aff518  cmp      x16, #0xe
+      0x180aff51c  csel     x16, x16, xzr, ls
+      0x180aff520  adrp     x17, #0x180aff000
+      0x180aff524  add      x17, x17, #0x68c
+      0x180aff528  ldrsw    x16, [x17, x16, lsl #2]
+      0x180aff52c  adr      x17, #0x180aff52c
+      0x180aff530  add      x16, x17, x16
+      0x180aff534  br       x16
+      0x180aff538  and      x8, x22, #0xf
+      0x180aff53c  adds     x8, x1, x8
+      0x180aff540  str      x8, [x20]
+  BR x16 @0x180b088b4 context:
+      0x180b08898  cmp      x16, #0xe
+      0x180b0889c  csel     x16, x16, xzr, ls
+      0x180b088a0  adrp     x17, #0x180b09000
+      0x180b088a4  add      x17, x17, #0x6c
+      0x180b088a8  ldrsw    x16, [x17, x16, lsl #2]
+      0x180b088ac  adr      x17, #0x180b088ac
+      0x180b088b0  add      x16, x17, x16
+      0x180b088b4  br       x16
+      0x180b088b8  adrp     x8, #0x1e0558000
+      0x180b088bc  ldr      x2, [x8, #0xed0]
+      0x180b088c0  mov      x0, x19
+  BR x16 @0x180b107f8 context:
+      0x180b107dc  cmp      x16, #0x12
+      0x180b107e0  csel     x16, x16, xzr, ls
+      0x180b107e4  adrp     x17, #0x180b10000
+      0x180b107e8  add      x17, x17, #0x93c
+      0x180b107ec  ldrsw    x16, [x17, x16, lsl #2]
+      0x180b107f0  adr      x17, #0x180b107f0
+      0x180b107f4  add      x16, x17, x16
+      0x180b107f8  br       x16
+      0x180b107fc  mov      w0, #0x10
+      0x180b10800  mov      w1, #0x1c72
+      0x180b10804  movk     w1, #0x71b1, lsl #16
+  BR x16 @0x180b2088c context:
+      0x180b20870  cmp      x16, #0x1a
+      0x180b20874  csel     x16, x16, xzr, ls
+      0x180b20878  adrp     x17, #0x180b20000
+      0x180b2087c  add      x17, x17, #0xae8
+      0x180b20880  ldrsw    x16, [x17, x16, lsl #2]
+      0x180b20884  adr      x17, #0x180b20884
+      0x180b20888  add      x16, x17, x16
+      0x180b2088c  br       x16
+      0x180b20890  mov      x1, #-0x1800000000000000
+      0x180b20894  mov      x0, #0x7562
+      0x180b20898  movk     x0, #0x6464, lsl #16
+  BR x16 @0x180b2106c context:
+      0x180b21050  cmp      x16, #0x1a
+      0x180b21054  csel     x16, x16, xzr, ls
+      0x180b21058  adrp     x17, #0x180b21000
+      0x180b2105c  add      x17, x17, #0xe78
+      0x180b21060  ldrsw    x16, [x17, x16, lsl #2]
+      0x180b21064  adr      x17, #0x180b21064
+      0x180b21068  add      x16, x17, x16
+      0x180b2106c  br       x16
+      0x180b21070  mov      x24, #-0x1800000000000000
+      0x180b21074  mov      x28, #0x7562
+      0x180b21078  movk     x28, #0x6464, lsl #16
+  BR x16 @0x180b21670 context:
+      0x180b21654  cmp      x16, #0x1a
+      0x180b21658  csel     x16, x16, xzr, ls
+      0x180b2165c  adrp     x17, #0x180b21000
+      0x180b21660  add      x17, x17, #0xe0c
+      0x180b21664  ldrsw    x16, [x17, x16, lsl #2]
+      0x180b21668  adr      x17, #0x180b21668
+      0x180b2166c  add      x16, x17, x16
+      0x180b21670  br       x16
+      0x180b21674  mov      x24, #-0x1800000000000000
+      0x180b21678  mov      x28, #0x7562
+      0x180b2167c  movk     x28, #0x6464, lsl #16
+  BR x16 @0x180b287d4 context:
+      0x180b287b8  cmp      x16, #9
+      0x180b287bc  csel     x16, x16, xzr, ls
+      0x180b287c0  adrp     x17, #0x180b29000
+      0x180b287c4  add      x17, x17, #0x33c
+      0x180b287c8  ldrsw    x16, [x17, x16, lsl #2]
+      0x180b287cc  adr      x17, #0x180b287cc
+      0x180b287d0  add      x16, x17, x16
+      0x180b287d4  br       x16
+      0x180b287d8  ldr      x0, [x19, #0x60]
+      0x180b287dc  mov      x1, x26
+      0x180b287e0  bl       #0x18813f3b0
+  BR x16 @0x180b3ad70 context:
+      0x180b3ad54  cmp      x16, #0xe
+      0x180b3ad58  csel     x16, x16, xzr, ls
+      0x180b3ad5c  adrp     x17, #0x180b3a000
+      0x180b3ad60  add      x17, x17, #0xe00
+      0x180b3ad64  ldrsw    x16, [x17, x16, lsl #2]
+      0x180b3ad68  adr      x17, #0x180b3ad68
+      0x180b3ad6c  add      x16, x17, x16
+      0x180b3ad70  br       x16
+      0x180b3ad74  mov      w0, #9
+      0x180b3ad78  ret      
+      0x180b3ad7c  mov      w0, #8
+  BR x16 @0x180b3fb9c context:
+      0x180b3fb80  cmp      x16, #9
+      0x180b3fb84  csel     x16, x16, xzr, ls
+      0x180b3fb88  adrp     x17, #0x180b3f000
+      0x180b3fb8c  add      x17, x17, #0xd3c
+      0x180b3fb90  ldrsw    x16, [x17, x16, lsl #2]
+      0x180b3fb94  adr      x17, #0x180b3fb94
+      0x180b3fb98  add      x16, x17, x16
+      0x180b3fb9c  br       x16
+      0x180b3fba0  mov      w0, #0
+      0x180b3fba4  add      x11, x8, #1
+      0x180b3fba8  cmp      x11, x10
+  BR x16 @0x180b48704 context:
+      0x180b486e8  cmp      x16, #0xf
+      0x180b486ec  csel     x16, x16, xzr, ls
+      0x180b486f0  adrp     x17, #0x180b48000
+      0x180b486f4  add      x17, x17, #0x8cc
+      0x180b486f8  ldrsw    x16, [x17, x16, lsl #2]
+      0x180b486fc  adr      x17, #0x180b486fc
+      0x180b48700  add      x16, x17, x16
+      0x180b48704  br       x16
+      0x180b48708  ldr      x21, [x20, #8]
+      0x180b4870c  cbz      x21, #0x180b48878
+      0x180b48710  mov      x0, x21
+  BR x16 @0x180b4e01c context:
+      0x180b4e000  cmp      x16, #0xa
+      0x180b4e004  csel     x16, x16, xzr, ls
+      0x180b4e008  adrp     x17, #0x180b4e000
+      0x180b4e00c  add      x17, x17, #0x2c4
+      0x180b4e010  ldrsw    x16, [x17, x16, lsl #2]
+      0x180b4e014  adr      x17, #0x180b4e014
+      0x180b4e018  add      x16, x17, x16
+      0x180b4e01c  br       x16
+      0x180b4e020  adrp     x8, #0x1e0558000
+      0x180b4e024  ldr      x0, [x8, #0xa68]
+      0x180b4e028  bl       #0x18813d910
+  BR x16 @0x180b71438 context:
+      0x180b7141c  cmp      x16, #0x7f
+      0x180b71420  csel     x16, x16, xzr, ls
+      0x180b71424  adrp     x17, #0x180b72000
+      0x180b71428  add      x17, x17, #0x340
+      0x180b7142c  ldrsw    x16, [x17, x16, lsl #2]
+      0x180b71430  adr      x17, #0x180b71430
+      0x180b71434  add      x16, x17, x16
+      0x180b71438  br       x16
+      0x180b7143c  ldr      x0, [x23]
+      0x180b71440  str      x0, [sp, #0x38]
+      0x180b71444  b        #0x180b71fbc
+MobileBackup: __text=189168 bytes, raw BLR=0, raw BR=0
+libsystem_malloc.dylib: __text=274928 bytes, raw BLR=0, raw BR=5
+  BR x16 @0x18056ca8c context:
+      0x18056ca70  cmp      x16, #8
+      0x18056ca74  csel     x16, x16, xzr, ls
+      0x18056ca78  adrp     x17, #0x18056c000
+      0x18056ca7c  add      x17, x17, #0xaec
+      0x18056ca80  ldrsw    x16, [x17, x16, lsl #2]
+      0x18056ca84  adr      x17, #0x18056ca84
+      0x18056ca88  add      x16, x17, x16
+      0x18056ca8c  br       x16
+      0x18056ca90  ldr      w8, [x1, #0x28]
+      0x18056ca94  lsl      x9, x8, #0xe
+      0x18056ca98  and      x8, x1, #0xffffffffffffc000
+  BR x16 @0x1805775dc context:
+      0x1805775c0  cmp      x16, #0xa
+      0x1805775c4  csel     x16, x16, xzr, ls
+      0x1805775c8  adrp     x17, #0x18056c000
+      0x1805775cc  add      x17, x17, #0xd5c
+      0x1805775d0  ldrsw    x16, [x17, x16, lsl #2]
+      0x1805775d4  adr      x17, #0x1805775d4
+      0x1805775d8  add      x16, x17, x16
+      0x1805775dc  br       x16
+      0x1805775e0  adrp     x8, #0x180592000
+      0x1805775e4  add      x8, x8, #0xc39
+      0x1805775e8  b        #0x180577660
+  BR x16 @0x180588704 context:
+      0x1805886e8  cmp      x16, #8
+      0x1805886ec  csel     x16, x16, xzr, ls
+      0x1805886f0  adrp     x17, #0x18056c000
+      0x1805886f4  add      x17, x17, #0xcf0
+      0x1805886f8  ldrsw    x16, [x17, x16, lsl #2]
+      0x1805886fc  adr      x17, #0x1805886fc
+      0x180588700  add      x16, x17, x16
+      0x180588704  br       x16
+      0x180588708  ldr      w8, [x2, #0x28]
+      0x18058870c  lsl      x9, x8, #0xe
+      0x180588710  mov      x8, #-0x40
+  BR x16 @0x180588d0c context:
+      0x180588cf0  cmp      x16, #8
+      0x180588cf4  csel     x16, x16, xzr, ls
+      0x180588cf8  adrp     x17, #0x18056c000
+      0x180588cfc  add      x17, x17, #0xd14
+      0x180588d00  ldrsw    x16, [x17, x16, lsl #2]
+      0x180588d04  adr      x17, #0x180588d04
+      0x180588d08  add      x16, x17, x16
+      0x180588d0c  br       x16
+      0x180588d10  ldr      w8, [x1, #0x28]
+      0x180588d14  lsl      x2, x8, #0xe
+      0x180588d18  and      x8, x1, #0xffffffffffffc000
+  BR x16 @0x180588e80 context:
+      0x180588e64  cmp      x16, #8
+      0x180588e68  csel     x16, x16, xzr, ls
+      0x180588e6c  adrp     x17, #0x18056c000
+      0x180588e70  add      x17, x17, #0xd38
+      0x180588e74  ldrsw    x16, [x17, x16, lsl #2]
+      0x180588e78  adr      x17, #0x180588e78
+      0x180588e7c  add      x16, x17, x16
+      0x180588e80  br       x16
+      0x180588e84  ldr      w8, [x2]
+      0x180588e88  lsl      x9, x8, #0xe
+      0x180588e8c  ubfiz    x8, x0, #0xe, #0x20
+libsystem_platform.dylib: __text=28616 bytes, raw BLR=0, raw BR=1
+  BR x16 @0x18c570b94 context:
+      0x18c570b78  cmp      x16, #0x16
+      0x18c570b7c  csel     x16, x16, xzr, ls
+      0x18c570b80  adrp     x17, #0x18c570000
+      0x18c570b84  add      x17, x17, #0xe2c
+      0x18c570b88  ldrsw    x16, [x17, x16, lsl #2]
+      0x18c570b8c  adr      x17, #0x18c570b8c
+      0x18c570b90  add      x16, x17, x16
+      0x18c570b94  br       x16
+      0x18c570b98  mul      w8, w24, w26
+      0x18c570b9c  sub      w9, w2, #0x30
+      0x18c570ba0  ldrb     w2, [x22, #1]!
+libsystem_pthread.dylib: __text=42620 bytes, raw BLR=0, raw BR=0
+libsystem_kernel.dylib: __text=217240 bytes, raw BLR=0, raw BR=5
+  BR x16 @0x23fd887e0 context:
+      0x23fd887c4  cmp      x16, #0x4a
+      0x23fd887c8  csel     x16, x16, xzr, ls
+      0x23fd887cc  adrp     x17, #0x23fd88000
+      0x23fd887d0  add      x17, x17, #0x824
+      0x23fd887d4  ldrsw    x16, [x17, x16, lsl #2]
+      0x23fd887d8  adr      x17, #0x23fd887d8
+      0x23fd887dc  add      x16, x17, x16
+      0x23fd887e0  br       x16
+      0x23fd887e4  ldr      x8, [sp, #8]
+      0x23fd887e8  add      x9, x8, #8
+      0x23fd887ec  str      x9, [sp, #8]
+  BR x16 @0x23fd88c10 context:
+      0x23fd88bf4  cmp      x16, #0x4a
+      0x23fd88bf8  csel     x16, x16, xzr, ls
+      0x23fd88bfc  adrp     x17, #0x23fd88000
+      0x23fd88c00  add      x17, x17, #0xc54
+      0x23fd88c04  ldrsw    x16, [x17, x16, lsl #2]
+      0x23fd88c08  adr      x17, #0x23fd88c08
+      0x23fd88c0c  add      x16, x17, x16
+      0x23fd88c10  br       x16
+      0x23fd88c14  ldr      x8, [sp, #8]
+      0x23fd88c18  add      x9, x8, #8
+      0x23fd88c1c  str      x9, [sp, #8]
+  BR x16 @0x23fd8df90 context:
+      0x23fd8df74  cmp      x16, #0x20
+      0x23fd8df78  csel     x16, x16, xzr, ls
+      0x23fd8df7c  adrp     x17, #0x23fd8e000
+      0x23fd8df80  add      x17, x17, #0x88
+      0x23fd8df84  ldrsw    x16, [x17, x16, lsl #2]
+      0x23fd8df88  adr      x17, #0x23fd8df88
+      0x23fd8df8c  add      x16, x17, x16
+      0x23fd8df90  br       x16
+      0x23fd8df94  ldr      w9, [x0]
+      0x23fd8df98  b        #0x23fd8e078
+      0x23fd8df9c  ldr      w9, [x0, #0x54]
+  BR x16 @0x23fd8f534 context:
+      0x23fd8f518  cmp      x16, #0x20
+      0x23fd8f51c  csel     x16, x16, xzr, ls
+      0x23fd8f520  adrp     x17, #0x23fd8f000
+      0x23fd8f524  add      x17, x17, #0x5fc
+      0x23fd8f528  ldrsw    x16, [x17, x16, lsl #2]
+      0x23fd8f52c  adr      x17, #0x23fd8f52c
+      0x23fd8f530  add      x16, x17, x16
+      0x23fd8f534  br       x16
+      0x23fd8f538  ret      
+      0x23fd8f53c  cmp      x2, #1
+      0x23fd8f540  b.hi     #0x23fd8f558
+  BR x16 @0x23fda0960 context:
+      0x23fda0944  cmp      x16, #0x14
+      0x23fda0948  csel     x16, x16, xzr, ls
+      0x23fda094c  adrp     x17, #0x23fd98000
+      0x23fda0950  add      x17, x17, #0x890
+      0x23fda0954  ldrsw    x16, [x17, x16, lsl #2]
+      0x23fda0958  adr      x17, #0x23fda0958
+      0x23fda095c  add      x16, x17, x16
+      0x23fda0960  br       x16
+      0x23fda0964  ret      
+      0x23fda0968  mov      w0, #0x16
+      0x23fda096c  ret      
+libobjc.A.dylib: __text=248544 bytes, raw BLR=0, raw BR=0
+libxpc.dylib: __text=340460 bytes, raw BLR=0, raw BR=6
+  BR x16 @0x1805a9a00 context:
+      0x1805a99e4  cmp      x16, #9
+      0x1805a99e8  csel     x16, x16, xzr, ls
+      0x1805a99ec  adrp     x17, #0x18059b000
+      0x1805a99f0  add      x17, x17, #0x7f0
+      0x1805a99f4  ldrsw    x16, [x17, x16, lsl #2]
+      0x1805a99f8  adr      x17, #0x1805a99f8
+      0x1805a99fc  add      x16, x17, x16
+      0x1805a9a00  br       x16
+      0x1805a9a04  adrp     x0, #0x1e0162000
+      0x1805a9a08  ldr      x0, [x0, #0x1c0]
+      0x1805a9a0c  mov      w1, #0x60
+  BR x16 @0x1805cbe10 context:
+      0x1805cbdf4  cmp      x16, #9
+      0x1805cbdf8  csel     x16, x16, xzr, ls
+      0x1805cbdfc  adrp     x17, #0x18059b000
+      0x1805cbe00  add      x17, x17, #0x818
+      0x1805cbe04  ldrsw    x16, [x17, x16, lsl #2]
+      0x1805cbe08  adr      x17, #0x1805cbe08
+      0x1805cbe0c  add      x16, x17, x16
+      0x1805cbe10  br       x16
+      0x1805cbe14  add      x8, sp, #0x238
+      0x1805cbe18  ldr      w9, [x0, #4]
+      0x1805cbe1c  cmp      w9, #1
+  BR x16 @0x1805ccb1c context:
+      0x1805ccb00  cmp      x16, #9
+      0x1805ccb04  csel     x16, x16, xzr, ls
+      0x1805ccb08  adrp     x17, #0x18059b000
+      0x1805ccb0c  add      x17, x17, #0x840
+      0x1805ccb10  ldrsw    x16, [x17, x16, lsl #2]
+      0x1805ccb14  adr      x17, #0x1805ccb14
+      0x1805ccb18  add      x16, x17, x16
+      0x1805ccb1c  br       x16
+      0x1805ccb20  ldr      w23, [x0, #4]
+      0x1805ccb24  ldr      x8, [x19, #0x50]
+      0x1805ccb28  ldr      x8, [x8, #8]
+  BR x16 @0x1805d78bc context:
+      0x1805d78a0  cmp      x16, #0xd
+      0x1805d78a4  csel     x16, x16, xzr, ls
+      0x1805d78a8  adrp     x17, #0x18059b000
+      0x1805d78ac  add      x17, x17, #0x868
+      0x1805d78b0  ldrsw    x16, [x17, x16, lsl #2]
+      0x1805d78b4  adr      x17, #0x1805d78b4
+      0x1805d78b8  add      x16, x17, x16
+      0x1805d78bc  br       x16
+      0x1805d78c0  ldur     x8, [x29, #-0xa8]
+      0x1805d78c4  cbz      x8, #0x1805d8f94
+      0x1805d78c8  ldr      w9, [x8, #8]
+  BR x16 @0x1805dc088 context:
+      0x1805dc06c  cmp      x16, #0xd
+      0x1805dc070  csel     x16, x16, xzr, ls
+      0x1805dc074  adrp     x17, #0x18059b000
+      0x1805dc078  add      x17, x17, #0x8a0
+      0x1805dc07c  ldrsw    x16, [x17, x16, lsl #2]
+      0x1805dc080  adr      x17, #0x1805dc080
+      0x1805dc084  add      x16, x17, x16
+      0x1805dc088  br       x16
+      0x1805dc08c  ldrb     w0, [x19, #0xe2]
+      0x1805dc090  ldp      x29, x30, [sp, #0x40]
+      0x1805dc094  ldp      x20, x19, [sp, #0x30]
+  BR x16 @0x1805ea500 context:
+      0x1805ea4e4  cmp      x16, #0xb
+      0x1805ea4e8  csel     x16, x16, xzr, ls
+      0x1805ea4ec  adrp     x17, #0x18059b000
+      0x1805ea4f0  add      x17, x17, #0x8d8
+      0x1805ea4f4  ldrsw    x16, [x17, x16, lsl #2]
+      0x1805ea4f8  adr      x17, #0x1805ea4f8
+      0x1805ea4fc  add      x16, x17, x16
+      0x1805ea500  br       x16
+      0x1805ea504  ldr      x8, [x20, #0x18]
+      0x1805ea508  cbz      x8, #0x1805ea538
+      0x1805ea50c  cmp      x20, x25
+libsystem_trace.dylib: __text=113508 bytes, raw BLR=0, raw BR=4
+  BR x16 @0x18eba52d0 context:
+      0x18eba52b4  cmp      x16, #0x5a
+      0x18eba52b8  csel     x16, x16, xzr, ls
+      0x18eba52bc  adrp     x17, #0x18eba5000
+      0x18eba52c0  add      x17, x17, #0x5b4
+      0x18eba52c4  ldrsw    x16, [x17, x16, lsl #2]
+      0x18eba52c8  adr      x17, #0x18eba52c8
+      0x18eba52cc  add      x16, x17, x16
+      0x18eba52d0  br       x16
+      0x18eba52d4  ldrsb    w9, [x0], #1
+      0x18eba52d8  cmp      w9, #0x2a
+      0x18eba52dc  b.eq     #0x18eba53d0
+  BR x16 @0x18eba6f24 context:
+      0x18eba6f08  cmp      x16, #0x12
+      0x18eba6f0c  csel     x16, x16, xzr, ls
+      0x18eba6f10  adrp     x17, #0x18eba7000
+      0x18eba6f14  add      x17, x17, #0x558
+      0x18eba6f18  ldrsw    x16, [x17, x16, lsl #2]
+      0x18eba6f1c  adr      x17, #0x18eba6f1c
+      0x18eba6f20  add      x16, x17, x16
+      0x18eba6f24  br       x16
+      0x18eba6f28  and      w8, w20, #0xffff
+      0x18eba6f2c  mov      x21, x20
+      0x18eba6f30  cmp      w8, #5
+  BR x16 @0x18eba8c9c context:
+      0x18eba8c80  cmp      x16, #0x13
+      0x18eba8c84  csel     x16, x16, xzr, ls
+      0x18eba8c88  adrp     x17, #0x18eba9000
+      0x18eba8c8c  add      x17, x17, #0xa8
+      0x18eba8c90  ldrsw    x16, [x17, x16, lsl #2]
+      0x18eba8c94  adr      x17, #0x18eba8c94
+      0x18eba8c98  add      x16, x17, x16
+      0x18eba8c9c  br       x16
+      0x18eba8ca0  ldur     x8, [x29, #-0x58]
+      0x18eba8ca4  add      x9, x8, #8
+      0x18eba8ca8  stur     x9, [x29, #-0x58]
+  BR x16 @0x18ebb0e10 context:
+      0x18ebb0df4  cmp      x16, #0x12
+      0x18ebb0df8  csel     x16, x16, xzr, ls
+      0x18ebb0dfc  adrp     x17, #0x18ebb1000
+      0x18ebb0e00  add      x17, x17, #0xb4
+      0x18ebb0e04  ldrsw    x16, [x17, x16, lsl #2]
+      0x18ebb0e08  adr      x17, #0x18ebb0e08
+      0x18ebb0e0c  add      x16, x17, x16
+      0x18ebb0e10  br       x16
+      0x18ebb0e14  and      w8, w27, #0xf0
+      0x18ebb0e18  cmp      w8, #0x30
+      0x18ebb0e1c  b.ne     #0x18ebb0e3c
+libsystem_blocks.dylib: __text=7952 bytes, raw BLR=0, raw BR=0

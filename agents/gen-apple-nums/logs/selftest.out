@@ -1,0 +1,4 @@
+apple: opcodes=12 size=901 framing=True valid=True sha256=8bdc5cace0a5cf51
+vanilla: opcodes=12 size=901 framing=True valid=True sha256=5e44c630505d4582
+byte diffs apple vs vanilla: 12 (opcode bytes: 12, elsewhere: 0)
+SELFTEST OK

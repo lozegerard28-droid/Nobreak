@@ -1,0 +1,36 @@
+==========================================================================================
+LIB: libsystem_kernel.dylib 430080
+  UUID: Command: UUID
+Offset:  0x698
+Size:    0x18
+dc db 89 d3 8f ce 3f f6 94 b8 dc be 2e 42 f8 6f  
+  symbols: 3339
+  sec __TEXT           __text             va=0x23fd83760 size=0x35098 off=0x760 flags=0x80000400 type=0x0 perm=
+  sec __TEXT           __const            va=0x23fdb8800 size=0xc98 off=0x35800 flags=0x0 type=0x0 perm=
+  sec __TEXT           __cstring          va=0x23fdb9498 size=0x5cda off=0x36498 flags=0x0 type=0x2 perm=
+  sec __TEXT           __unwind_info      va=0x23fdbf174 size=0x1208 off=0x3c174 flags=0x0 type=0x0 perm=
+  sec __DATA_CONST     __const            va=0x268ea0170 size=0x28d8 off=0x40000 flags=0x0 type=0x0 perm=
+  sec __AUTH_CONST     __const            va=0x26cd01d00 size=0x150 off=0x44000 flags=0x0 type=0x0 perm=
+  sec __DATA           __crash_info       va=0x272e5b778 size=0x148 off=0x48000 flags=0x0 type=0x0 perm=
+  sec __DATA           __data             va=0x272e5b8c0 size=0x1c0 off=0x48148 flags=0x0 type=0x0 perm=
+  sec __DATA           __bss              va=0x272e5ba80 size=0x2c off=0x0 flags=0x0 type=0x1 perm=
+  sec __DATA           __common           va=0x272e5bab0 size=0x30 off=0x0 flags=0x0 type=0x1 perm=
+  sec __DATA_DIRTY     __data             va=0x275268000 size=0x18 off=0x4c000 flags=0x0 type=0x0 perm=
+  sec __DATA_DIRTY     __bss              va=0x275268018 size=0x38 off=0x0 flags=0x0 type=0x1 perm=
+  sec __DATA_DIRTY     __common           va=0x275268050 size=0x680 off=0x0 flags=0x0 type=0x1 perm=
+  hist: autia=7 b=314 bl=426 blraa=8 blraaz=16 br=2 braaz=5 pacibsp=288 paciza=7 ret=312 retab=282 svc=217
+  text range: 0x23fd83760 - 0x23fdb87f8
+  plain blr sites: 0
+  plain br sites: 2
+    br  0x23fd887e0 x16      in _fcntl$NOCANCEL
+    br  0x23fd88c10 x16      in _fcntl
+  DATA __DATA_CONST   __const                size=0x28d8  qwords=1307   raw_code_ptrs=0    pac_like=866
+  DATA __AUTH_CONST   __const                size=0x150   qwords=42     raw_code_ptrs=0    pac_like=14
+  DATA __DATA         __crash_info           size=0x148   qwords=41     raw_code_ptrs=0    pac_like=0
+  DATA __DATA         __data                 size=0x1c0   qwords=56     raw_code_ptrs=0    pac_like=45
+  DATA __DATA         __bss                  size=0x2c    qwords=0      raw_code_ptrs=0    pac_like=0
+  DATA __DATA         __common               size=0x30    qwords=0      raw_code_ptrs=0    pac_like=0
+  DATA __DATA_DIRTY   __data                 size=0x18    qwords=3      raw_code_ptrs=0    pac_like=2
+  DATA __DATA_DIRTY   __bss                  size=0x38    qwords=0      raw_code_ptrs=0    pac_like=0
+  DATA __DATA_DIRTY   __common               size=0x680   qwords=0      raw_code_ptrs=0    pac_like=0
+

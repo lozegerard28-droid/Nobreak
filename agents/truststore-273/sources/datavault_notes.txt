@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<title>Security Check</title>
+
+	<meta name="viewport" content="width=device-width">
+	<meta name="color-scheme" content="light dark">
+
+	<style>
+	:root {
+		color-scheme: light dark;
+	}
+
+	* {
+		box-sizing: border-box;
+	}
+
+	body {
+		display: flex;
+		align-items: center;
+		height: calc(100vh - 2em);
+		margin: 1em;
+		font: 11pt/1.4 system-ui, -apple-system, "Helvetica Neue", sans-serif;
+		text-align: center;
+		user-select: none;
+		cursor: default;
+	}
+
+	@media (prefers-color-scheme: dark) {
+		body {
+			background: #000;
+			color: #fff;
+		}
+	}
+
+	body > div {
+		max-width: 400px;
+		margin: 0 auto;
+	}
+
+	.challenge-form {
+		display: table;
+		min-width: 302px;
+		margin: 2rem auto;
+	}
+
+	#recaptcha_widget {
+		min-width: 302px;
+		min-height: 76px;
+		margin-bottom: 0.5rem;
+	}
+
+	.zone-name-title,
+	#challenge-running {
+		display: none;
+	}
+	</style>
+<meta http-equiv="refresh" content="360"></head>
+<body>
+	<div>
+		<div id="content"><div class="main-wrapper" role="main"><div class="main-content"><noscript><div class="h2"><span id="challenge-error-text">Enable JavaScript and cookies to continue</span></div></noscript></div></div><script>(function(){window._cf_chl_opt = {cFPWv: 'g',cH: 'Ct40SzPYrqMSteVV7miazTKfTwsRWOt8VM0O-Imo3eCVJFBlTelttK9x7Fqi0bzGp7H_2mWPv8NC_leAtKEeBQsFeADBv_dW4prHiJcmM0xM1AAM3FhxsVkzEmz1rs-A6Q',cITimeS: '1798234693',cRay: 'a6fafdd3dd63adbe',cTplC:1,cTplO:0,cTplV:5,cType: 'managed',cUPMDTk:"/wiki/Data_Vault?__cf_chl_tk=CmZ4D05VOUoQ0v-Sf76mZA1Vx16aru6LWIDWOS5Jed7GG36z4UiXo0GII-4ry9DQH8XXLOVUdxPwmQjj6pZEqskBRJm6cfPFxe96_Kb6nqOLnqe_jb51PfyGp80--iejyaDK8MRRnPc90yAGm_g9pg",cvId: '3',cZone: 'theapplewiki.com',fa:"/wiki/Data_Vault?__cf_chl_f_tk=CmZ4D05VOUoQ0v-Sf76mZA1Vx16aru6LWIDWOS5Jed7GG36z4UiXo0GII-4ry9DQH8XXLOVUdxPwmQjj6pZEqskBRJm6cfPFxe96_Kb6nqOLnqe_jb51PfyGp80--iejyaDK8MRRnPc90yAGm_g9pg",md: 'CtZ0tC022DGjUKhgKDe1XzSVtxNqnqK_A4109A46vHpgP850QkQVooItn-IVMid_wobKVUwyYziSzL422udBvCOKOZwgpZ9HQeFemvv6i2BNM3fgTyuNWGIiy_CGFd28rSfExV-vgYvm4t75VvG2f4Vei3ZZPDa006q5L8wc5aZGm0uv6OND90chlRCXM5q6jE-_aK7ZvfGmZLpqBQ_iW4IhWVaV9Q4wk2gSsHN5kKO5MmsfjJs4gYjiw6BM5jjmzcku6ozXGfqkgU5F8q_vwVudUnPe-nJc4Rbo06tYd_yx4HFezXpPAjIoCEjzNI6P_Ap3Sn-Q5o8C9ktyh7iv64oQDbEMhqHrwSyasssIHzHJ3BkOdONH_KJiO59CbjE6OhMCPgx7COPpXOe-mx9ssg4S-n5C6KLUrziXzpg-7H9P1Io5Pl72qb5e3cWAJ87Sd1OOE_ZK3PqOA6DdLW-4x0npEpOCfIxUUQF3RaiTddPb6MRpofFt9OJnwE-7quDLRhSopvKKfoK153IZIZEEegDSeDyXn41gQ-FU4RBvUdmLUoi4IgCxjfBKtVeI_eliVcc7lofn11_0jf9Cv6D253PrCKLuZno8KFyA3wSh07NEVEcM61fdCijbxi40sbTJog',mdrd: 'CrV16nO6fpUvtbyc_MRHfBwJmPN1PGfKeXSunfDLnpcEuIUdJvxcZK1fxNJkig0R-817DppSAUE_RiaPJaBEjRiYYe9LBmK_OH_0E6vbINY3fOvAZJOghMBc1847pLGAn-QxNklxUGvQcz648Gxkq9myobb_3Zua2PUgZx1l5N1KGVCxDklXchBPndnJA6sCXU7KOLSdcfBJwN7QYWKu935AE5XoS1N-ObWK1HXcmLEmN6ifjmokSVxT15CccpVzldV5bWiPixgiUKUyopwRb_Vz',};var a = document.createElement('script');a.src = '/cdn-cgi/challenge-platform/h/g/orchestrate/chl_page/v1?ray=a6fafdd3dd63adbe';window._cf_chl_opt.cOgUHash = location.hash === '' && location.href.indexOf('#') !== -1 ? '#' : location.hash;window._cf_chl_opt.cOgUQuery = location.search === '' && location.href.slice(0, location.href.length - window._cf_chl_opt.cOgUHash.length).indexOf('?') !== -1 ? '?' : location.search;if (window.history && window.history.replaceState) {var ogU = location.pathname + window._cf_chl_opt.cOgUQuery + window._cf_chl_opt.cOgUHash;history.replaceState(null, null,"/wiki/Data_Vault?__cf_chl_rt_tk=CmZ4D05VOUoQ0v-Sf76mZA1Vx16aru6LWIDWOS5Jed7GG36z4UiXo0GII-4ry9DQH8XXLOVUdxPwmQjj6pZEqskBRJm6cfPFxe96_Kb6nqOLnqe_jb51PfyGp80--iejyaDK8MRRnPc90yAGm_g9pg"+ window._cf_chl_opt.cOgUHash);a.onload = function() {history.replaceState(null, null, ogU);}}document.getElementsByTagName('head')[0].appendChild(a);}());</script></div>
+	</div>
+</body>
+</html>

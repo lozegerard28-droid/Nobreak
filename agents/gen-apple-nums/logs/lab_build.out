@@ -1,0 +1,6 @@
+wrote /tmp/gen-apple-nums/sqlite3_xlog.c
+built /tmp/gen-apple-nums/sim_xlog
+/tmp/gen-apple-nums/sqlite3_xlog.c: In function ‘sqlite3VdbeMemGrow’:
+/tmp/gen-apple-nums/sqlite3_xlog.c:85459:32: warning: implicit declaration of function ‘backtrace’ [-Wimplicit-function-declaration]
+85459 |       void *_bt[16]; int _nb = backtrace(_bt, 16); int _i;
+      |                                ^~~~~~~~~

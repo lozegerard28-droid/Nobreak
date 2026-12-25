@@ -1,0 +1,32 @@
+==========================================================================================
+LIB: libsystem_platform.dylib 151552
+  UUID: Command: UUID
+Offset:  0x788
+Size:    0x18
+43 07 23 40 00 eb 30 e6 b8 97 5a 69 9b 44 b3 d5  
+  symbols: 501
+  sec __TEXT           __text             va=0x18c56d8e0 size=0x6fc8 off=0x8e0 flags=0x80000400 type=0x0 perm=
+  sec __TEXT           __resolver_help    va=0x18c5748a8 size=0x288 off=0x78a8 flags=0x80000400 type=0x0 perm=
+  sec __TEXT           __const            va=0x18c574b30 size=0xb0 off=0x7b30 flags=0x0 type=0x0 perm=
+  sec __TEXT           __cstring          va=0x18c574be0 size=0x815 off=0x7be0 flags=0x0 type=0x2 perm=
+  sec __TEXT           __unwind_info      va=0x18c5753f8 size=0x310 off=0x83f8 flags=0x0 type=0x0 perm=
+  sec __TEXT           __stubs            va=0x18c575708 size=0x48 off=0x8708 flags=0x80000400 type=0x8 perm=
+  sec __TEXT           __auth_stubs       va=0x18c575750 size=0x0 off=0x0 flags=0x80000400 type=0x8 perm=
+  sec __DATA_CONST     __got              va=0x1e092b340 size=0x0 off=0x0 flags=0x0 type=0x6 perm=
+  sec __AUTH_CONST     __const            va=0x1e2e4cfb0 size=0x108 off=0xc000 flags=0x0 type=0x0 perm=
+  sec __AUTH_CONST     __auth_got         va=0x1e2e4d0b8 size=0x0 off=0x0 flags=0x0 type=0x6 perm=
+  sec __DATA           __script_config    va=0x1eb4a0000 size=0x4000 off=0x10000 flags=0x0 type=0x0 perm=
+  sec __DATA           __crash_info       va=0x1eb4a4000 size=0x148 off=0x14000 flags=0x0 type=0x0 perm=
+  sec __DATA_DIRTY     __la_resolver      va=0x1eddf9f68 size=0x30 off=0x18000 flags=0x0 type=0x7 perm=
+  sec __DATA_DIRTY     __common           va=0x1eddf9f98 size=0x18 off=0x0 flags=0x0 type=0x1 perm=
+  sec __TPRO_CONST     __data             va=0x1eda800b0 size=0x8 off=0x1c000 flags=0x0 type=0x0 perm=
+  hist: b=2 bl=2 pacibsp=1 ret=4 retab=1
+  text range: 0x18c56d8e0 - 0x18c5748a8
+  plain blr sites: 0
+  plain br sites: 0
+  DATA __AUTH_CONST   __const                size=0x108   qwords=33     raw_code_ptrs=0    pac_like=32
+  DATA __DATA         __script_config        size=0x4000  qwords=2048   raw_code_ptrs=0    pac_like=0
+  DATA __DATA         __crash_info           size=0x148   qwords=41     raw_code_ptrs=0    pac_like=0
+  DATA __DATA_DIRTY   __la_resolver          size=0x30    qwords=6      raw_code_ptrs=0    pac_like=6
+  DATA __DATA_DIRTY   __common               size=0x18    qwords=0      raw_code_ptrs=0    pac_like=0
+

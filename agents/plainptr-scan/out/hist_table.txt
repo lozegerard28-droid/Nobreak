@@ -1,0 +1,15 @@
+CoreFoundation             autia=4 b=3790 bl=6078 blraa=211 blraaz=158 br=5 braa=3 braaz=25 pacibsp=629 paciza=42 ret=283 retab=516
+Foundation                 b=11048 bl=35680 blraa=1408 blraaz=238 br=24 braa=6 braaz=20 pacibsp=2628 paciza=505 ret=864 retab=2012
+MobileBackup               b=1221 bl=9083 blraa=45 blraaz=3 braa=2 pacibsp=950 ret=347 retab=557
+libc++.1.dylib             b=4230 bl=6286 blraa=888 blraaz=34 br=3 braa=42 braaz=4 pacibsp=1340 paciza=49 ret=645 retab=1057
+libdispatch                autia=33 autib=10 b=2644 bl=3002 blraa=75 blraaz=74 br=4 braa=48 braaz=15 pacibsp=809 paciza=142 ret=323 retab=622
+libobjc.A.dylib            autia=1 autib=1 b=767 bl=748 blraa=9 blraaz=8 braaz=1 pacibsp=165 paciza=40 ret=142 retab=130
+libsystem_blocks           autia=6 b=111 bl=122 blraa=2 blraaz=2 braa=3 braaz=1 pacibsp=47 paciza=3 ret=42 retab=23
+libsystem_c                autia=32 b=909 bl=752 blraa=32 blraaz=53 br=6 braaz=1 pacibsp=135 paciza=50 ret=36 retab=121
+libsystem_info             b=1330 bl=2729 blraa=11 blraaz=171 br=2 braa=6 braaz=72 pacibsp=558 paciza=111 ret=320 retab=462
+libsystem_kernel           autia=7 b=314 bl=426 blraa=8 blraaz=16 br=2 braaz=5 pacibsp=288 paciza=7 ret=312 retab=282 svc=217
+libsystem_platform         b=2 bl=2 pacibsp=1 ret=4 retab=1
+libsystem_pthread          b=342 bl=411 blraaz=25 braaz=3 pacibsp=151 paciza=16 ret=150 retab=119
+libsystem_trace            autia=2 b=316 bl=391 blraa=5 blraaz=5 br=1 pacibsp=43 paciza=13 ret=3 retab=38
+libxpc                     b=13 bl=30 braa=1 pacibsp=7 retab=6
+malloc                     autia=32 b=2576 bl=2581 blraa=130 blraaz=453 br=5 braa=107 braaz=10 pacibsp=576 paciza=102 ret=268 retab=512

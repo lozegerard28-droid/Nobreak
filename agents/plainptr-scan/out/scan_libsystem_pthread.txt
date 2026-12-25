@@ -1,0 +1,35 @@
+==========================================================================================
+LIB: libsystem_pthread.dylib 143360
+  UUID: Command: UUID
+Offset:  0x738
+Size:    0x18
+6b f3 bc 2a bb fc 31 49 a2 43 29 c4 ba 83 34 79  
+  symbols: 591
+  sec __TEXT           __text             va=0x18053b908 size=0xa67c off=0x908 flags=0x80000400 type=0x0 perm=
+  sec __TEXT           __const            va=0x180545f90 size=0x160 off=0xaf90 flags=0x0 type=0x0 perm=
+  sec __TEXT           __cstring          va=0x1805460f0 size=0xdbd off=0xb0f0 flags=0x0 type=0x2 perm=
+  sec __TEXT           __unwind_info      va=0x180546eb0 size=0x338 off=0xbeb0 flags=0x0 type=0x0 perm=
+  sec __TEXT           __auth_stubs       va=0x1805471e8 size=0x0 off=0x0 flags=0x80000400 type=0x8 perm=
+  sec __DATA_CONST     __got              va=0x1e015f2a0 size=0x0 off=0x0 flags=0x0 type=0x6 perm=
+  sec __AUTH_CONST     __auth_got         va=0x1e1f572a8 size=0x228 off=0x10000 flags=0x0 type=0x0 perm=
+  sec __AUTH_CONST     __auth_ptr         va=0x1e1f574d8 size=0x0 off=0x0 flags=0x0 type=0x0 perm=
+  sec __DATA           __data             va=0x1eaf54000 size=0x8 off=0x14000 flags=0x0 type=0x0 perm=
+  sec __DATA           __crash_info       va=0x1eaf54008 size=0x148 off=0x14008 flags=0x0 type=0x0 perm=
+  sec __DATA           __bss              va=0x1eaf58000 size=0xc01c off=0x0 flags=0x0 type=0x1 perm=
+  sec __DATA           __common           va=0x1eaf6401c size=0x2 off=0x0 flags=0x0 type=0x1 perm=
+  sec __DATA_DIRTY     __data             va=0x1ede00000 size=0x40 off=0x18000 flags=0x0 type=0x0 perm=
+  sec __DATA_DIRTY     __common           va=0x1ede00040 size=0x38 off=0x0 flags=0x0 type=0x1 perm=
+  sec __DATA_DIRTY     __bss              va=0x1ede04000 size=0x8030 off=0x0 flags=0x0 type=0x1 perm=
+  hist: b=342 bl=411 blraaz=25 braaz=3 pacibsp=151 paciza=16 ret=150 retab=119
+  text range: 0x18053b908 - 0x180545f84
+  plain blr sites: 0
+  plain br sites: 0
+  DATA __AUTH_CONST   __auth_got             size=0x228   qwords=69     raw_code_ptrs=0    pac_like=0
+  DATA __DATA         __data                 size=0x8     qwords=1      raw_code_ptrs=0    pac_like=0
+  DATA __DATA         __crash_info           size=0x148   qwords=41     raw_code_ptrs=0    pac_like=0
+  DATA __DATA         __bss                  size=0xc01c  qwords=0      raw_code_ptrs=0    pac_like=0
+  DATA __DATA         __common               size=0x2     qwords=0      raw_code_ptrs=0    pac_like=0
+  DATA __DATA_DIRTY   __data                 size=0x40    qwords=8      raw_code_ptrs=0    pac_like=4
+  DATA __DATA_DIRTY   __common               size=0x38    qwords=0      raw_code_ptrs=0    pac_like=0
+  DATA __DATA_DIRTY   __bss                  size=0x8030  qwords=0      raw_code_ptrs=0    pac_like=0
+

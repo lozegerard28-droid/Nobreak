@@ -122,3 +122,12 @@ Tous les rapports sont dans `agents/<nom>/RAPPORT.md` (labo Linux x86_64 + stati
 | [`wal-leak-273/RAPPORT.md`](wal-leak-273/RAPPORT.md) | CVE-2026-119375 dans 27.3 | **Correctif présent** : `readDbPage` 0x19e7ac0a0 → `bzero(queue)` + clamp avant `xRead` → fermé (corrige l'hypothèse « probablement ouvert ») |
 | [`post-root-273/RAPPORT.md`](post-root-273/RAPPORT.md) | Ce que root dans BackupAgent2 permet | Entitlements vérifiés (62 clés ; `com.apple.rootless.install`, 7 classes `storage.*`, `mobileinstall.allowedSPI`) ; bit de credence 0x8 (AMFI) ; SPI = apps signées seulement ; restauration = données ; pas de persistance de code |
 | [`rootless-data/RAPPORT.md`](rootless-data/RAPPORT.md) | Classes rootless modifiables par root | Table statique classe→chemin du kext sandbox (128 chaînes) ; `trustd-private` → `/private/var/protected/trustd/private` (magasin de confiance admin) = piste data-only persistante ; pas de code exec/bypass/persistance |
+
+## Sous-agents du 2026-12-25 (vague 14, IA 1 — 4 dossiers)
+
+| Dossier | Sujet | Résultat clé |
+| --- | --- | --- |
+| [`stage2lab/RAPPORT.md`](stage2lab/RAPPORT.md) | Démo labo étape 2 (`F(arg0,arg1)`) | 1 VACUUM, 20 slots : `xLog` → gadget → `unixClose` (fausse `unixFile`, offsets Apple) → slot `munmap` échangé → `F(arg0,arg1)` → thunk write-8 → **écriture 8 o arbitraire** (12/12 runs, 3 marqueurs) ; contrôles OK ; PAC/`unixBigLock`/`close` non simulés |
+| [`gen-apple-nums/RAPPORT.md`](gen-apple-nums/RAPPORT.md) | Générateur bi-numérotation (vanilla / Apple) | `vdbeop.py`, `gen_stage2.py --nums apple|vanilla`, tables complètes (Apple 192 / vanilla 191), round-trip ; `xlog_gadget` Apple identique à `blueprint-root` (sha256 `8bdc5cac…`) ; vanilla rejoué (2/2) ; `Halt p2=2` → deux appels `fn(arg)` (vs un seul avec `p2=0`) |
+| [`plainptr-scan/RAPPORT.md`](plainptr-scan/RAPPORT.md) | Pointeurs non signés dans les autres dylibs | 15 bibliothèques du dsc 27.3 : **0 `blr`**, 0 pointeur de code brut inscriptible ; seuls des `br x16` bornés → piste fermée ; reste : tables signées des autres dylibs |
+| [`truststore-273/RAPPORT.md`](truststore-273/RAPPORT.md) | Magasin de confiance admin (`trustd-private`) | `TrustStore.sqlite3` schéma v2 `tsettings` ; BackupAgent2 a la classe `trustd-private` + `rootless.install` ; racine auto-signée = ancre TLS persistante (pinning) ; trustd cache `containsSettings` (relance/reboot) ; ni code exec ni bypass |

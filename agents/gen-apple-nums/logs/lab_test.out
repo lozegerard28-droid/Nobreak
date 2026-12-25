@@ -1,0 +1,27 @@
+lab binary addresses: T(&sqlite3Config.xLog)=0x533578 gadget=0x4079ce target=0x407958
+payload: plan=xlog_gadget nums=vanilla opcodes=20 size=901 framing=True valid=True sha256=4335fd5db71d1fb0
+  slot  0 @  0: op=  9 Goto      p1=0 p2=8 p3=0x00000000 p4type=0 p4=0x0 p5=0x0
+  slot  1 @ 40: op=  9 Goto      p1=0 p2=8 p3=0x00000000 p4type=0 p4=0x0 p5=0x0
+  slot  2 @ 80: op=  9 Goto      p1=0 p2=8 p3=0x00000000 p4type=0 p4=0x0 p5=0x0
+  slot  3 @120: op=  9 Goto      p1=0 p2=8 p3=0x00000000 p4type=0 p4=0x0 p5=0x0
+  slot  4 @160: op=  9 Goto      p1=0 p2=8 p3=0x00000000 p4type=0 p4=0x0 p5=0x0
+  slot  5 @200: op=  9 Goto      p1=0 p2=8 p3=0x00000000 p4type=0 p4=0x0 p5=0x0
+  slot  6 @240: op=  9 Goto      p1=0 p2=8 p3=0x00000000 p4type=0 p4=0x0 p5=0x0
+  slot  7 @280: op=  9 Goto      p1=0 p2=8 p3=0x00000000 p4type=0 p4=0x0 p5=0x0
+  slot  8 @320: op=101 SetCookie p1=2 p2=301 p3=0x54355300 p4type=0 p4=0x0 p5=0x0
+  slot  9 @360: op=101 SetCookie p1=2 p2=8 p3=0x88776655 p4type=0 p4=0x0 p5=0x0
+  slot 10 @400: op=101 SetCookie p1=2 p2=9 p3=0x44332211 p4type=0 p4=0x0 p5=0x0
+  slot 11 @440: op=101 SetCookie p1=2 p2=6 p3=0x58794000 p4type=0 p4=0x0 p5=0x0
+  slot 12 @480: op=101 SetCookie p1=2 p2=7 p3=0x00000000 p4type=0 p4=0x0 p5=0x0
+  slot 13 @520: op=101 SetCookie p1=2 p2=4 p3=0x00000000 p4type=0 p4=0x0 p5=0x0
+  slot 14 @560: op=101 SetCookie p1=2 p2=5 p3=0x00000000 p4type=0 p4=0x0 p5=0x0
+  slot 15 @600: op=101 SetCookie p1=2 p2=2 p3=0x78355300 p4type=0 p4=0x0 p5=0x0
+  slot 16 @640: op=101 SetCookie p1=2 p2=3 p3=0x00000000 p4type=0 p4=0x0 p5=0x0
+  slot 17 @680: op=101 SetCookie p1=2 p2=0 p3=0xce794000 p4type=0 p4=0x0 p5=0x0
+  slot 18 @720: op=101 SetCookie p1=2 p2=1 p3=0x00000000 p4type=0 p4=0x0 p5=0x0
+  slot 19 @760: op= 71 Halt      p1=11 p2=2 p3=0x00000000 p4type=0 p4=0x0 p5=0x0
+built /tmp/gen-apple-nums/lab_r00.db (LEAK patch ranges: [])
+lab_r00 exit=139 gadget=NBXLOG_GADGET n=1 p=0x533578 rc=11 fn=0000000000407958 arg=1122334455667788 target_big=NBXLOG_TARGET big x=0x1122334455667788 hits_big=1 gadget_calls=2 summary=NBXLOG_SUMMARY(segv) gadget_hits=2 fn_big=2 fn_small=0 -> PASS
+built /tmp/gen-apple-nums/lab_r01.db (LEAK patch ranges: [])
+lab_r01 exit=139 gadget=NBXLOG_GADGET n=1 p=0x533578 rc=11 fn=0000000000407958 arg=1122334455667788 target_big=NBXLOG_TARGET big x=0x1122334455667788 hits_big=1 gadget_calls=2 summary=NBXLOG_SUMMARY(segv) gadget_hits=2 fn_big=2 fn_small=0 -> PASS
+SUMMARY 2/2 lab runs with fn(arg) called at the first gadget hit (arg=0x1122334455667788, vanilla numbering, 20 opcodes)
