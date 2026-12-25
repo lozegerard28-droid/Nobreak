@@ -1,0 +1,18 @@
+probe aData values (setarch -R): ['0x7ffff7b3d030']
+M=0x7ffff7b3d030 L_M=f7b3d030 H_M=7fff ; T=0x7ffe80001000 (H_T=7ffe, L2=80001000)
+A = L_M+1208 = f7b3d4e8 ; diff L_T-(L_M+1208) = -2008270056 (allowed: [-2^31, 2^31)) -> OK
+p0 = 0x22130ebd (571674301)
+framing ok=True est=1
+
+  SetCookie idx=301          val=e8d4b3f7 aData=0x7ffff7b3d030
+  SetCookie idx=0            val=fe7f0000 aData=0x7ffff7b3d4e8
+  SetCookie idx=571674301    val=d4c3b2a1 aData=0x7ffef7b3d4e8
+  SetCookie idx=571674302    val=1807f6e5 aData=0x7ffef7b3d4e8
+  SetCookie idx=571674303    val=5c4b3a29 aData=0x7ffef7b3d4e8
+  SetCookie idx=571674304    val=908f7e6d aData=0x7ffef7b3d4e8
+canary2 dump (0x00..0x1f):
+000: d4 c3 b2 a1 18 07 f6 e5 5c 4b 3a 29 90 8f 7e 6d
+010: ee ee ee ee ee ee ee ee ee ee ee ee ee ee ee ee
+other changed bytes in canary2 first 0x100: none
+GENERAL PATH (high32 different, 4 dwords = 16 bytes at 0x7ffe80001000): OK
+segv=True

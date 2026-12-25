@@ -1,0 +1,10 @@
+Stub 0x1a00cf240 (cible des `bl #0x1a00cf240`) = bzero(ptr, len) dans le cache partage.
+Preuves : 235 sites d'appel dans __text, tous avec (x0 = pointeur, x1 = longueur), pas de 3e argument.
+Exemples :
+  func 0x19e79099c  at 0x19e790ad8 : mov x0, x21 ; mov w1, #0x350 ; bl 0x1a00cf240
+      (zeroage d'un objet sqlite3 de 0x350 octets - taille Apple de sqlite3, cf. agents/apple-offsets)
+  func 0x19e80f27c  at 0x19e80f2dc : add x0, x8, x9 ; ldrsw x1, [x19] ; bl 0x1a00cf240
+  func 0x19e7ac0a0  at 0x19e7ac10c : add x0, x20, w24, uxtw ; bl 0x1a00cf240   (readDbPage, WAL)
+  func 0x19e7aace4  at 0x19e7aadac : sub x1, x9, x8 ; mov x0, x21 ; bl 0x1a00cf240
+(Un `memset(pOut+sz, 0, nOut-sz)` compile par clang Darwin en `bzero(pOut+sz, nOut-sz)` :
+ x1 recoit deja nOut-sz par `subs w1, w2, w24`.)

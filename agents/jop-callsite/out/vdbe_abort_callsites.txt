@@ -1,0 +1,28 @@
+0x19e7c9788: adrp x1, #0x19e939000                     
+0x19e7c978c: add x1, x1, #0x7ac                        
+0x19e7c9790: mov x0, x28                               
+0x19e7c9794: bl #0x19e8447c8                             ; func 0x19e8447c8
+0x19e7c9798: ldr w1, [x22, #4]                         
+0x19e7c979c: mov x0, x28                               
+0x19e7c97a0: mov x2, x22                               
+0x19e7c97a4: mov x3, x23                               
+0x19e7c97a8: bl #0x19e846e74                             ; func 0x19e846e74
+0x19e7c97ac: mov x0, x28                               
+0x19e7c97b0: bl #0x19e7a6ab4                             ; func 0x19e7a6ab4
+0x19e7c97b4: str w0, [sp, #0x110]                      
+0x19e7c97b8: cmp w0, #5                                
+0x19e7c97bc: b.ne #0x19e7c99bc                         
+0x19e7c9be0: blraaz x9                                 
+0x19e7c9be4: ldr w1, [sp, #0x110]                      
+0x19e7c9be8: str w0, [x20, #0x5c]                      
+0x19e7c9bec: mov x0, x28                               
+0x19e7c9bf0: mov x2, x22                               
+0x19e7c9bf4: mov x3, x23                               
+0x19e7c9bf8: bl #0x19e846e74                             ; func 0x19e846e74
+0x19e7c9bfc: ldrb w8, [x28, #0x10b]                    
+0x19e7c9c00: cmp w8, #2                                
+0x19e7c9c04: b.ne #0x19e7c9c10                         
+0x19e7c9c08: mov x0, x28                               
+0x19e7c9c0c: bl #0x19e7a6ab4                             ; func 0x19e7a6ab4
+0x19e7c9c10: ldr w8, [sp, #0x110]                      
+0x19e7c9c14: cmp w8, #0xc0a                            

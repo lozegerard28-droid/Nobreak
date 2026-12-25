@@ -1,0 +1,4 @@
+P2hi framing ok=True est=1 outlen=901
+  XZ_PIVOT_CANARY=0x7d9440000000 low=40000000
+  XZ_PIVOT_VALUE=55667788 qword=1122334455667788
+  stdout: VACUUM main INTO '/tmp/write80-lab/ohi.db': rc=11 extended=11 err=database disk image is malformed

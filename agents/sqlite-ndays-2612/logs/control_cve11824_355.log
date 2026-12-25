@@ -1,0 +1,1 @@
+VACUUM main INTO 'work/out_cve11824_355.db': rc=11 extended=11 err=fts5: corruption in table "t"

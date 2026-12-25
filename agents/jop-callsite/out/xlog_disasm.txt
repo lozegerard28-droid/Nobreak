@@ -1,0 +1,72 @@
+; function 0x19e7ab014..0x19e7ab130 _sqlite3_log
+0x19e7ab014: pacibsp                                   
+0x19e7ab018: stp x22, x21, [sp, #-0x30]!               
+0x19e7ab01c: stp x20, x19, [sp, #0x10]                 
+0x19e7ab020: stp x29, x30, [sp, #0x20]                 
+0x19e7ab024: add x29, sp, #0x20                        
+0x19e7ab028: mov w9, #0x1430                           
+0x19e7ab02c: adrp x17, #0x1e1f50000                    
+0x19e7ab030: add x17, x17, #0x8c8                      
+0x19e7ab034: ldr x16, [x17]                            
+0x19e7ab038: blraa x16, x17                            
+0x19e7ab03c: sub sp, sp, #1, lsl #12                   
+0x19e7ab040: sub sp, sp, #0x430                        
+0x19e7ab044: mov x19, x0                               
+0x19e7ab048: adrp x8, #0x1e0158000                     
+0x19e7ab04c: ldr x8, [x8, #0x968]                      
+0x19e7ab050: ldr x8, [x8]                              
+0x19e7ab054: stur x8, [x29, #-0x28]                    
+0x19e7ab058: adrp x21, #0x1edec2000                    
+0x19e7ab05c: ldr x8, [x21, #0x378]                     
+0x19e7ab060: adrp x20, #0x1edec2000                    
+0x19e7ab064: cbnz x8, #0x19e7ab070                     
+0x19e7ab068: ldrb w8, [x20, #0x3c4]                    
+0x19e7ab06c: tbz w8, #0, #0x19e7ab0fc                  
+0x19e7ab070: add x8, x29, #0x10                        
+0x19e7ab074: stp x8, xzr, [sp]                         
+0x19e7ab078: str xzr, [sp, #0x20]                      
+0x19e7ab07c: add x8, sp, #0x28                         
+0x19e7ab080: str x8, [sp, #0x10]                       
+0x19e7ab084: mov w8, #0x1400                           
+0x19e7ab088: str w8, [sp, #0x18]                       
+0x19e7ab08c: stur xzr, [sp, #0x1c]                     
+0x19e7ab090: strh wzr, [sp, #0x24]                     
+0x19e7ab094: add x0, sp, #8                            
+0x19e7ab098: add x2, x29, #0x10                        
+0x19e7ab09c: bl #0x19e8079d0                             ; _sqlite3_str_vappendf
+0x19e7ab0a0: ldr x8, [sp, #0x10]                       
+0x19e7ab0a4: cbz x8, #0x19e7ab0cc                      
+0x19e7ab0a8: ldr w9, [sp, #0x20]                       
+0x19e7ab0ac: add x8, x8, x9                            
+0x19e7ab0b0: strb wzr, [x8]                            
+0x19e7ab0b4: ldr w8, [sp, #0x1c]                       
+0x19e7ab0b8: cbz w8, #0x19e7ab0cc                      
+0x19e7ab0bc: ldrb w8, [sp, #0x25]                      
+0x19e7ab0c0: tbnz w8, #2, #0x19e7ab0cc                 
+0x19e7ab0c4: add x0, sp, #8                            
+0x19e7ab0c8: bl #0x19e832508                             ; func 0x19e832508
+0x19e7ab0cc: ldr x8, [x21, #0x378]                     
+0x19e7ab0d0: cbz x8, #0x19e7ab0e8                      
+0x19e7ab0d4: adrp x9, #0x1edec2000                     
+0x19e7ab0d8: ldr x0, [x9, #0x380]                      
+0x19e7ab0dc: add x2, sp, #0x28                         
+0x19e7ab0e0: mov x1, x19                               
+0x19e7ab0e4: blraaz x8                                 
+0x19e7ab0e8: ldrb w8, [x20, #0x3c4]                    
+0x19e7ab0ec: tbz w8, #0, #0x19e7ab0fc                  
+0x19e7ab0f0: add x1, sp, #0x28                         
+0x19e7ab0f4: mov x0, x19                               
+0x19e7ab0f8: bl #0x19e8325d0                             ; func 0x19e8325d0
+0x19e7ab0fc: ldur x8, [x29, #-0x28]                    
+0x19e7ab100: adrp x9, #0x1e0158000                     
+0x19e7ab104: ldr x9, [x9, #0x968]                      
+0x19e7ab108: ldr x9, [x9]                              
+0x19e7ab10c: cmp x9, x8                                
+0x19e7ab110: b.ne #0x19e7ab12c                         
+0x19e7ab114: add sp, sp, #1, lsl #12                   
+0x19e7ab118: add sp, sp, #0x430                        
+0x19e7ab11c: ldp x29, x30, [sp, #0x20]                 
+0x19e7ab120: ldp x20, x19, [sp, #0x10]                 
+0x19e7ab124: ldp x22, x21, [sp], #0x30                 
+0x19e7ab128: retab                                     
+0x19e7ab12c: bl #0x1a00cf0f0                           

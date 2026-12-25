@@ -1,0 +1,106 @@
+dylib /tmp/nb-ios-sqlite/out/libsqlite3.dylib source-id check:
+  string '2026-04-09 12:25:13 8fa8248e303219400c646a885e36dfc52eae33d83f4412e3f369b2be5373' at 0x19e93a372
+  string 'fts5: 2026-04-09 12:25:13 8fa8248e303219400c646a885e36dfc52eae33d83f4412e3f369b2' at 0x19e944405
+== fts5LeafRead: nn>=4 -> reload szLeaf; reject szLeaf<4 || szLeaf>nn (3.53.2/3.54 fix PRESENT) (0x19e8f4630, size 0x11c, 71 insns)
+  0x19e8f4650: bl       #0x19e8f3e64
+  0x19e8f4654: cbz      x0, #0x19e8f4738
+  0x19e8f4658: ldr      w8, [x0, #8]
+  0x19e8f465c: cmp      w8, #3
+  0x19e8f4660: b.le     #0x19e8f4678
+  0x19e8f4664: ldr      x9, [x0]
+  0x19e8f4668: ldrh     w9, [x9, #2]
+  0x19e8f466c: rev16    w9, w9
+  0x19e8f4670: str      w9, [x0, #0xc]
+  0x19e8f4674: b        #0x19e8f467c
+  0x19e8f4678: ldr      w9, [x0, #0xc]
+  0x19e8f467c: cmp      w9, #4
+  0x19e8f4680: ccmp     w9, w8, #0, ge
+  0x19e8f4684: b.le     #0x19e8f4738
+  0x19e8f4688: mov      x20, x0
+
+== fts5ChunkIterate: nChunk=MIN(nPos, szLeaf-iLeafOffset) in x23, then directly to blraaz x20: NO 'nChunk<0' guard (02e598c973 / 3.55 fix ABSENT) (0x19e90181c, size 0x1b8, 110 insns)
+  0x19e90181c: pacibsp  
+  0x19e901820: sub      sp, sp, #0x70
+  0x19e901824: stp      x28, x27, [sp, #0x10]
+  0x19e901828: stp      x26, x25, [sp, #0x20]
+  0x19e90182c: stp      x24, x23, [sp, #0x30]
+  0x19e901830: stp      x22, x21, [sp, #0x40]
+  0x19e901834: stp      x20, x19, [sp, #0x50]
+  0x19e901838: stp      x29, x30, [sp, #0x60]
+  0x19e90183c: add      x29, sp, #0x60
+  0x19e901840: mov      x20, x3
+  0x19e901844: mov      x21, x2
+  0x19e901848: mov      x22, x1
+  0x19e90184c: mov      x19, x0
+  0x19e901850: mov      x24, #0
+  0x19e901854: ldrsw    x25, [x1, #0x78]
+  0x19e901858: ldr      x8, [x1, #0x10]
+  0x19e90185c: ldr      x9, [x8]
+  0x19e901860: ldr      x10, [x1, #0x20]
+  0x19e901864: add      x2, x9, x10
+  0x19e901868: ldrsw    x8, [x8, #0xc]
+  0x19e90186c: sub      x8, x8, x10
+  0x19e901870: cmp      x8, x25
+  0x19e901874: csel     x23, x8, x25, lt
+  0x19e901878: ldrb     w8, [x1, #8]
+  0x19e90187c: tst      w8, #2
+  0x19e901880: ldrsw    x8, [x1, #0xc]
+  0x19e901884: csinv    w9, w8, wzr, eq
+  0x19e901888: sxtw     x9, w9
+  0x19e90188c: sub      x26, x9, x8
+  0x19e901890: add      x27, x8, #1
+  0x19e901894: adrp     x28, #0x1edec2000
+  0x19e901898: add      x28, x28, #0x218
+  0x19e90189c: b        #0x19e9018ac
+  0x19e9018a0: add      x2, x8, #4
+  0x19e9018a4: sub      x26, x26, #1
+  0x19e9018a8: add      x27, x27, #1
+  0x19e9018ac: mov      x0, x19
+  0x19e9018b0: mov      x1, x21
+  0x19e9018b4: mov      x3, x23
+  0x19e9018b8: blraaz   x20
+  0x19e9018bc: cbz      x24, #0x19e901944
+
+== fts5SegIterSeekInit (inlined fts5LeafSeek): szLeaf>=4 && szLeaf<=nn check (May-11 fix PRESENT) (0x19e8fb594, size 0xe5c, 919 insns)
+  0x19e8fbc60: bfi      w10, w8, #7, #7
+  0x19e8fbc64: orr      w24, w10, w9
+  0x19e8fbc68: mov      w0, #3
+  0x19e8fbc6c: b        #0x19e8fbc80
+  0x19e8fbc70: add      x1, sp, #0x48
+  0x19e8fbc74: bl       #0x19e8f41a0
+  0x19e8fbc78: ldr      w8, [sp, #0x48]
+  0x19e8fbc7c: and      w24, w8, #0x7fffffff
+  0x19e8fbc80: cmp      w24, #4
+  0x19e8fbc84: ccmp     w24, w20, #0, hs
+  0x19e8fbc88: b.lt     #0x19e8fbcc8
+  0x19e8fbc8c: mov      w8, #0x10b
+  0x19e8fbc90: ldr      x28, [sp, #0x28]
+  0x19e8fbc94: str      w8, [x28, #0x3c]
+  0x19e8fbc98: ldr      x0, [x28]
+  0x19e8fbc9c: ldr      x8, [x19]
+  0x19e8fbca0: ldr      x9, [x0, #0x18]
+  0x19e8fbca4: ldr      w10, [x19, #0xc]
+  0x19e8fbca8: ldr      w8, [x8]
+  0x19e8fbcac: stp      x8, x9, [sp, #8]
+  0x19e8fbcb0: str      x10, [sp]
+  0x19e8fbcb4: adrp     x1, #0x19e943000
+  0x19e8fbcb8: add      x1, x1, #0xa8d
+  0x19e8fbcbc: bl       #0x19e8eaeb0
+  0x19e8fbcc0: ldr      w24, [sp, #0x1c]
+  0x19e8fbcc4: b        #0x19e8fbd3c
+  0x19e8fbcc8: add      w22, w0, w20
+
+== fts5SegIterSeekInit (inlined fts5LeafSeek): (iOff+nNew)>n -> ITER corrupt (May-11 fix PRESENT) (0x19e8fb594, size 0xe5c, 919 insns)
+  0x19e8fbcd8: mov      w26, #0
+  0x19e8fbcdc: add      w9, w0, w24
+  0x19e8fbce0: ldr      w8, [sp, #0x44]
+  0x19e8fbce4: mov      w21, w9
+  0x19e8fbce8: mov      w20, w8
+  0x19e8fbcec: add      x9, x21, x20
+  0x19e8fbcf0: mov      w10, w27
+  0x19e8fbcf4: cmp      w8, #0
+  0x19e8fbcf8: ccmp     x9, x10, #2, ne
+  0x19e8fbcfc: b.ls     #0x19e8fbf14
+  0x19e8fbd00: mov      w8, #0x10b
+  0x19e8fbd04: ldr      x28, [sp, #0x28]
+

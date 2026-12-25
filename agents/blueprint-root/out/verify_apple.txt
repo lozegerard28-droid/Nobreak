@@ -1,0 +1,288 @@
+libsqlite3: /tmp/nb-ios-sqlite/out/libsqlite3.dylib
+
+=== A. Apple VDBE opcode numbering (azName table at 0x1e0d43d78) ===
+vanilla table: /tmp/nb-sq/sqlite-amalgamation-3540000/sqlite3.c (191 entries)
+name          Apple  vanilla delta
+Goto              9        9 +0
+Once             15       15 +0
+Halt             72       71 +1
+Null             77       76 +1
+Integer          73       72 +1
+Blob             79       78 +1
+Move             81       80 +1
+ResultRow        86       85 +1
+SetCookie       102      101 +1
+Concat          112      112 +0
+OpenRead        114      113 +1
+String8         118      118 +0
+SqlExec         150      149 +1
+first divergent index: 25 (vanilla IfNoHope vs Apple IfNotOpen)
+entries: vanilla 191, Apple 192
+Apple-only names: [(25, 'IfNotOpen')]
+wrote /workspace/chats/1649b7e087be247c5252312a/Nobreak/agents/blueprint-root/out/apple_ops.tsv
+
+=== B. VdbeExec switch table (pc=0x19e7bf2a8, base=0x19e7c9de4, max=186) ===
+  Goto       opcode   9 -> handler 0x19e7c5adc
+  Halt       opcode  72 -> handler 0x19e7c2200
+  SetCookie  opcode 102 -> handler 0x19e7c0a0c
+  -- Goto (op 9, 0x19e7c5adc):
+  0x19e7c5adc: ldrsw      x8, [x22, #8]
+  0x19e7c5ae0: mov        w9, #0x28
+  0x19e7c5ae4: smull      x8, w8, w9
+  0x19e7c5ae8: sub        x8, x8, #0x28
+  0x19e7c5aec: ldr        x23, [sp, #0xf0]
+  0x19e7c5af0: add        x22, x23, x8
+  0x19e7c5af4: ldr        w8, [x20, #0x1a8]
+  0x19e7c5af8: cbnz       w8, #0x19e7bf18c
+  0x19e7c5afc: str        x23, [sp, #0xf0]
+  0x19e7c5b00: cmp        x27, x19
+  0x19e7c5b04: b.lo       #0x19e7bf268
+  0x19e7c5b08: ldr        x8, [x20, #0x220]
+  -- Halt (op 72, 0x19e7c2200):
+  0x19e7c2200: ldr        x0, [x28, #0x160]
+  0x19e7c2204: ldr        w8, [x22, #4]
+  0x19e7c2208: cbz        x0, #0x19e7c9340
+  0x19e7c220c: cbnz       w8, #0x19e7c9358
+  0x19e7c2210: ldr        x8, [x0, #8]
+  0x19e7c2214: str        x8, [x28, #0x160]
+  0x19e7c2218: ldr        w8, [x28, #0x170]
+  0x19e7c221c: sub        w8, w8, #1
+  0x19e7c2220: str        w8, [x28, #0x170]
+  0x19e7c2224: ldr        x8, [x28, #0x38]
+  0x19e7c2228: ldr        x9, [x20, #0x80]
+  0x19e7c222c: add        x9, x9, x8
+  -- SetCookie (op 102, 0x19e7c0a0c):
+  0x19e7c0a0c: ldr        x8, [x20, #0x20]
+  0x19e7c0a10: ldp        w9, w1, [x22, #4]
+  0x19e7c0a14: sxtw       x9, w9
+  0x19e7c0a18: add        x21, x8, x9, lsl #5
+  0x19e7c0a1c: ldr        x0, [x21, #8]
+  0x19e7c0a20: ldr        w2, [x22, #0xc]
+  0x19e7c0a24: bl         #0x19e80d7e0
+  0x19e7c0a28: str        w0, [sp, #0x110]
+  0x19e7c0a2c: ldr        w8, [x22, #8]
+  0x19e7c0a30: cmp        w8, #2
+  0x19e7c0a34: b.eq       #0x19e7c485c
+  0x19e7c0a38: cmp        w8, #1
+
+=== C. OP_Halt (opcode 72) -> sqlite3VdbeLogAbort -> _sqlite3_log ===
+  handler entry 0x19e7c2200 (HaltIfNull 0x19e7c21ec falls through here):
+  0x19e7c2200: ldr        x0, [x28, #0x160]
+  0x19e7c2204: ldr        w8, [x22, #4]
+  0x19e7c2208: cbz        x0, #0x19e7c9340
+  0x19e7c220c: cbnz       w8, #0x19e7c9358
+  0x19e7c2210: ldr        x8, [x0, #8]
+  0x19e7c2214: str        x8, [x28, #0x160]
+  0x19e7c2218: ldr        w8, [x28, #0x170]
+  0x19e7c221c: sub        w8, w8, #1
+  tail 0x19e7c9340 (p->rc=p1, errorAction=p2):
+  0x19e7c9340: str        w8, [x28, #0x34]
+  0x19e7c9344: ldr        w9, [x22, #8]
+  0x19e7c9348: strb       w9, [x28, #0x108]
+  0x19e7c934c: ldp        x23, x10, [sp, #0xf0]
+  0x19e7c9350: cbnz       w8, #0x19e7c9368
+  0x19e7c9354: b          #0x19e7c97ac
+  0x19e7c9358: str        w8, [x28, #0x34]
+  0x19e7c935c: ldr        w8, [x22, #8]
+  error path 0x19e7c9368 (p3 / p5 / p4 branches):
+  0x19e7c9368: ldr        w8, [x22, #0xc]
+  0x19e7c936c: cmp        w8, #1
+  0x19e7c9370: b.lt       #0x19e7c937c
+  0x19e7c9374: ldrb       w9, [x22, #1]
+  0x19e7c9378: cbz        w9, #0x19e7c9778
+  0x19e7c937c: ldrh       w8, [x22, #2]
+  0x19e7c9380: cbz        x8, #0x19e7c9690
+  0x19e7c9384: sub        w8, w8, #1
+  0x19e7c9388: adrp       x9, #0x1e0d44000
+  0x19e7c938c: add        x9, x9, #0x378
+  p5==0 -> 0x19e7c9690 (zErr = p4):
+  0x19e7c9690: ldr        x8, [x22, #0x10]
+  0x19e7c9694: str        x8, [sp]
+  0x19e7c9698: b          #0x19e7c9788
+  0x19e7c969c: mov        w8, #7
+  0x19e7c977c..0x19e7c97ac (sqlite3VdbeError, then LogAbort(p,p1,pOp,aOp)):
+  0x19e7c9778: add        x0, x10, x8, lsl #6
+  0x19e7c977c: mov        w1, #1
+  0x19e7c9780: bl         #0x19e7cacbc
+  0x19e7c9784: str        x0, [sp]
+  0x19e7c9788: adrp       x1, #0x19e939000
+  0x19e7c978c: add        x1, x1, #0x7ac
+  0x19e7c9790: mov        x0, x28
+  0x19e7c9794: bl         #0x19e8447c8
+  0x19e7c9798: ldr        w1, [x22, #4]
+  0x19e7c979c: mov        x0, x28
+  0x19e7c97a0: mov        x2, x22
+  0x19e7c97a4: mov        x3, x23
+  0x19e7c97a8: bl         #0x19e846e74
+  0x19e7c97ac: mov        x0, x28
+  sqlite3VdbeLogAbort 0x19e846e74: call to _sqlite3_log at 0x19e846f28:
+  0x19e846f1c: adrp       x1, #0x19e93c000
+  0x19e846f20: add        x1, x1, #0x172
+  0x19e846f24: mov        x0, x19
+  0x19e846f28: bl         #0x19e7ab014
+  0x19e846f2c: ldur       x8, [x29, #-0x38]
+  0x19e846f30: adrp       x9, #0x1e0158000
+  _sqlite3_log 0x19e7ab014 (xLog [0x1edec2378], pLogArg [0x1edec2380], blraaz):
+  0x19e7ab058: adrp       x21, #0x1edec2000
+  0x19e7ab05c: ldr        x8, [x21, #0x378]
+  0x19e7ab0cc: ldr        x8, [x21, #0x378]
+  0x19e7ab0d0: cbz        x8, #0x19e7ab0e8
+  0x19e7ab0d4: adrp       x9, #0x1edec2000
+  0x19e7ab0d8: ldr        x0, [x9, #0x380]
+  0x19e7ab0dc: add        x2, sp, #0x28
+  0x19e7ab0e0: mov        x1, x19
+  0x19e7ab0e4: blraaz     x8
+  0x19e7ab0e8: ldrb       w8, [x20, #0x3c4]
+  0x19e7ab0ec: tbz        w8, #0, #0x19e7ab0fc
+  0x19e7ab0f0: add        x1, sp, #0x28
+  (check: 0x19e7ab05c = ldr x8,[x21,#0x378] -> ok ; 0x19e7ab0e4 = blraaz x8)
+
+=== D. OP_SetCookie (opcode 102) -> sqlite3BtreeUpdateMeta -> put4byte(&aData[36+4*idx]) ===
+  handler entry 0x19e7c0a0c:
+  0x19e7c0a0c: ldr        x8, [x20, #0x20]
+  0x19e7c0a10: ldp        w9, w1, [x22, #4]
+  0x19e7c0a14: sxtw       x9, w9
+  0x19e7c0a18: add        x21, x8, x9, lsl #5
+  0x19e7c0a1c: ldr        x0, [x21, #8]
+  0x19e7c0a20: ldr        w2, [x22, #0xc]
+  0x19e7c0a24: bl         #0x19e80d7e0
+  0x19e7c0a28: str        w0, [sp, #0x110]
+  0x19e7c0a2c: ldr        w8, [x22, #8]
+  0x19e7c0a30: cmp        w8, #2
+  0x19e7c0a34: b.eq       #0x19e7c485c
+  0x19e7c0a38: cmp        w8, #1
+  sqlite3BtreeUpdateMeta 0x19e80d7e0 (key instructions):
+  0x19e80d89c: lsl        w8, w21, #2
+  0x19e80d8a0: sxtw       x8, w8
+  0x19e80d8a4: add        x8, x8, #0x24
+  0x19e80d8a8: rev        w9, w20
+  0x19e80d8ac: str        w9, [x23, x8]
+  0x19e80d8b0: cmp        w21, #7
+  0x19e80d8b4: b.ne       #0x19e80d8fc
+  0x19e80d8b8: mov        w0, #0
+  (idx = w21 signed: lsl w8,w21,#2; sxtw x8,w8; add x8,#0x24; rev; str -> P2 is a SIGNED 32-bit index)
+
+=== E. sqlite3Config window (file values, __DATA_DIRTY) ===
+  0x1edec2370: 0x0000000000000000
+  0x1edec2378: 0x0000000000000000
+  0x1edec2380: 0x0000000000000000
+  0x1edec2388: 0x0000000000000000
+  0x1edec2390: 0x0000000000000000
+  0x1edec2398: 0x0000000040000000
+  0x1edec23a0: 0x0000000000000000
+  0x1edec23a8: 0x0000000000000000
+  0x1edec23b0: 0x0000000000000000
+  0x1edec23b8: 0x7fffffff7ffffffe
+  0x1edec23c0: 0x0000000000000000
+  0x1edec23c8: 0x0000000000000000
+
+=== F. signed slots (raw 64-bit file word; target = low 36 bits for IA/mod0 slots) ===
+  xLog               0x1edec2378: 0x0000000000000000  low36=0x0
+  pLogArg            0x1edec2380: 0x0000000000000000  low36=0x0
+  cb pair @+0x10     0x1edec2388: 0x0000000000000000  low36=0x0
+  mxMemdbSize        0x1edec2398: 0x0000000040000000  low36=0x40000000
+  xFree slot         0x1edec2218: 0x0000000000000000  low36=0x0
+  aSyscall.munmap    0x1ef3aacd0: 0x80200000bfd8a344  low36=0xbfd8a344
+  aSyscall.close     0x1ef3aaac0: 0x802000001e83334c  low36=0x1e83334c
+  slot G             0x1e4154af8: 0x802000001e913078  low36=0x1e913078
+  slot T (xClose)    0x1e4153eb0: 0x801000001e7eb618  low36=0x1e7eb618
+  slot F8            0x1e4153a68: 0x801000001e803ff8  low36=0x1e803ff8
+  slot wr32          0x1e41547d0: 0x801000001e8c9fe4  low36=0x1e8c9fe4
+  xClose table at 0x1e4153ea8: iVersion=0x3, xClose word=0x801000001e7eb618
+
+=== G1. gadget 0x19e913078 ===
+  0x19e913078: pacibsp    
+  0x19e91307c: sub        sp, sp, #0x30
+  0x19e913080: stp        x29, x30, [sp, #0x20]
+  0x19e913084: add        x29, sp, #0x20
+  0x19e913088: stp        x1, x7, [sp, #8]
+  0x19e91308c: add        x8, x0, #0x28
+  0x19e913090: str        x8, [sp, #0x18]
+  0x19e913094: ldp        x8, x0, [x0, #0x18]
+  0x19e913098: adrp       x16, #0x19e913000
+  0x19e91309c: add        x16, x16, #0x5e8
+  0x19e9130a0: paciza     x16
+  0x19e9130a4: mov        x7, x16
+  0x19e9130a8: add        x1, sp, #8
+  0x19e9130ac: blraaz     x8
+  0x19e9130b0: ldp        x29, x30, [sp, #0x20]
+  0x19e9130b4: add        sp, sp, #0x30
+=== G2. T = unixClose 0x19e7eb618 (fields + munmap call) ===
+  0x19e7eb648: ldr        x20, [x0, #0xa0]
+  0x19e7eb64c: cbz        x20, #0x19e7eb66c
+  0x19e7eb650: str        xzr, [x19, #0xa0]
+  0x19e7eb654: bl         #0x1a00f8460
+  0x19e7eb658: tbnz       w0, #0, #0x19e7eb66c
+  0x19e7eb65c: mov        x0, x20
+  0x19e7eb6dc: ldr        x0, [x19, #0x68]
+  0x19e7eb6e0: cbz        x0, #0x19e7eb6fc
+  0x19e7eb6e4: adrp       x8, #0x1ef3aa000
+  0x19e7eb6e8: ldr        x8, [x8, #0xcd0]
+  0x19e7eb6ec: ldr        x1, [x19, #0x58]
+  0x19e7eb6f0: blraaz     x8
+  0x19e7eb6f4: str        xzr, [x19, #0x68]
+  0x19e7eb6f8: stp        xzr, xzr, [x19, #0x50]
+  0x19e7eb6fc: ldr        w0, [x19, #0x18]
+  0x19e7eb700: tbnz       w0, #0x1f, #0x19e7eb784
+  0x19e7eb704: adrp       x8, #0x1ef3aa000
+  0x19e7eb708: ldr        x8, [x8, #0xac0]
+  0x19e7eb6fc: ldr        w0, [x19, #0x18]
+  0x19e7eb700: tbnz       w0, #0x1f, #0x19e7eb784
+  0x19e7eb704: adrp       x8, #0x1ef3aa000
+  0x19e7eb708: ldr        x8, [x8, #0xac0]
+  0x19e7eb784: ldr        x20, [x19, #0x30]
+  0x19e7eb788: cbz        x20, #0x19e7eb814
+  0x19e7eb78c: adrp       x8, #0x1edec2000
+  0x19e7eb790: ldr        w8, [x8, #0x1e8]
+  0x19e7eb814: movi       v0.2d, #0000000000000000
+  0x19e7eb818: stp        q0, q0, [x19, #0xa0]
+  0x19e7eb81c: stp        q0, q0, [x19, #0x80]
+  0x19e7eb820: stp        q0, q0, [x19, #0x60]
+  0x19e7eb824: stp        q0, q0, [x19, #0x40]
+  0x19e7eb828: stp        q0, q0, [x19, #0x20]
+  0x19e7eb82c: stp        q0, q0, [x19]
+  0x19e7eb830: ldr        x0, [x21, #0xaf8]
+=== G3. F = write-8 thunk 0x19e803ff8 ===
+  0x19e803ff8: ldr        x8, [x0, #8]
+  0x19e803ffc: str        x8, [x1]
+  0x19e804000: mov        w0, #0
+  0x19e804004: ret        
+  0x19e804008: mov        w0, #0
+  0x19e80400c: ret        
+
+=== H. VdbeExec loop (no release bound check) + mutex enter/leave slots ===
+  0x19e7bf260: ldr        w8, [sp, #0x110]
+  0x19e7bf264: cbnz       w8, #0x19e7c91dc
+  0x19e7bf268: add        x22, x22, #0x28
+  0x19e7bf26c: ldr        x8, [sp, #0x100]
+  0x19e7bf270: tbz        w8, #0xa, #0x19e7bf280
+  0x19e7bf274: ldr        x8, [x22, #0x18]
+  0x19e7bf278: add        x8, x8, #1
+  0x19e7bf27c: str        x8, [x22, #0x18]
+  0x19e7bf280: add        x27, x27, #1
+  0x19e7bf284: ldrb       w23, [x22]
+  0x19e7bf288: cmp        w23, #0xba
+  0x19e7bf28c: b.hi       #0x19e7bf268
+  0x19e7bf290: mov        x16, x23
+  0x19e7bf294: cmp        x16, #0xba
+  0x19e7bf298: csel       x16, x16, xzr, ls
+  0x19e7bf29c: adrp       x17, #0x19e7c9000
+  0x19e7bf2a0: add        x17, x17, #0xde4
+  0x19e7bf2a4: ldrsw      x16, [x17, x16, lsl #2]
+  0x19e7bf2a8: adr        x17, #0x19e7bf2a8
+  0x19e7bf2ac: add        x16, x17, x16
+  0x19e7bf2b0: br         x16
+  0x19e7bf2b4: str        w24, [sp, #0xe8]
+  _sqlite3_mutex_enter 0x19e805e54:
+  0x19e805e54: cbz        x0, #0x19e805e64
+  0x19e805e58: adrp       x8, #0x1edec2000
+  0x19e805e5c: ldr        x1, [x8, #0x280]
+  0x19e805e60: braaz      x1
+  0x19e805e64: ret        
+  _sqlite3_mutex_leave 0x19e805e68:
+  0x19e805e68: cbz        x0, #0x19e805e78
+  0x19e805e6c: adrp       x8, #0x1edec2000
+  0x19e805e70: ldr        x1, [x8, #0x290]
+  0x19e805e74: braaz      x1
+  0x19e805e78: ret        
+  T (0x19e7eb618) reads [0x1edec5af8] (file word 0x80000400) and calls [0x1edec2280] (enter) / [0x1edec2290] (leave)

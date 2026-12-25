@@ -1,0 +1,28 @@
+CVE-2026-119375 - correctif upstream (source : commit github sqlite/sqlite e5bf119821f25be1d7f10ef0a2edbe175289166e,
+fossil f9b4ee369557c36c606666bd7e6d8dc4685d87531993d3ce4e7a718aa814a5ac, 2026-08-16, drh)
+Titre : "When reading a frame from a WAL file where the WAL pagesize and the database pagesize
+disagree, be sure to fully initialize the page that is read."
+Versions affectees (CVE) : SQLite < 3.54.0 (CWE-908, divulgation d'information ; credits Winter,
+Abraxas Labs, D. Richard Hipp). Analyse : https://abraxaslabs.tech/research/sqlite-wal-pagesize
+
+--- a/src/wal.c
++++ b/src/wal.c
+@@ -3665,11 +3665,15 @@ int sqlite3WalReadFrame(
+   i64 iOffset;
+   sz = pWal->hdr.szPage;
+   sz = (sz&0xfe00) + ((sz&0x0001)<<16);
++  if( nOut>sz ){
++    memset(pOut+sz, 0, nOut-sz);
++    nOut = sz;
++  }
+   testcase( sz<=32768 );
+   testcase( sz>=65536 );
+   iOffset = walFrameOffset(iRead, sz) + WAL_FRAME_HDRSIZE;
+   /* testcase( IS_BIG_INT(iOffset) ); // requires a 4GiB WAL */
+-  return sqlite3OsRead(pWal->pWalFd, pOut, (nOut>sz ? sz : nOut), iOffset);
++  return sqlite3OsRead(pWal->pWalFd, pOut, nOut, iOffset);
+ }
+
+(3.53.0 : la ligne finale est `sqlite3OsRead(pWal->pWalFd, pOut, (nOut>sz ? sz : nOut), iOffset);`
+ sans le bloc if -> la queue pOut[sz..nOut) reste le contenu recycle du page-cache.
+ 3.54.0 et 3.55.0 : bloc if present, verifie dans les amalgames officiels.)

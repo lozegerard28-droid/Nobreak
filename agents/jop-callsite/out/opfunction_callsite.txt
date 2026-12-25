@@ -1,0 +1,20 @@
+0x19e7c2cf0: str x14, [x10, x11, lsl #3]               
+0x19e7c2cf4: sub x12, x12, #1                          
+0x19e7c2cf8: cmp x12, #1                               
+0x19e7c2cfc: b.hi #0x19e7c2ce4                         
+0x19e7c2d00: ldr w9, [x8, #0x10]                       
+0x19e7c2d04: add w9, w9, #1                            
+0x19e7c2d08: str w9, [x8, #0x10]                       
+0x19e7c2d0c: ldr w8, [x22, #4]                         
+0x19e7c2d10: ldr x9, [x23, #8]                         
+0x19e7c2d14: cmp w8, #0                                
+0x19e7c2d18: mov w8, #0x30                             
+0x19e7c2d1c: mov w10, #0x18                            
+0x19e7c2d20: csel x8, x10, x8, eq                      
+0x19e7c2d24: ldr x8, [x9, x8]                          
+0x19e7c2d28: add x2, x23, #0x30                        
+0x19e7c2d2c: mov x0, x23                               
+0x19e7c2d30: blraaz x8                                 
+0x19e7c2d34: ldr w8, [x23, #0x24]                      
+0x19e7c2d38: cbz w8, #0x19e7bf268                      
+0x19e7c2d3c: cmp w8, #1                                

@@ -1,0 +1,88 @@
+dylib: /tmp/nb-ios-sqlite/out/libsqlite3.dylib (1937408 octets, 2536 fonctions)
+candidats (ldrh [x,#0x56] + decode szPage) : 1
+==============================================================================
+FUNC 0x19e7ac0a0  (81 insns)  callers: 0x19e83ce00@0x19e83d010, 0x19e8456ec@0x19e8457ac
+  ldrh szPage a 0x19e7ac0f4 ; appels au stub 0x1a00cf240 (bzero) : 1
+  19e7ac0a0: pacibsp  
+  19e7ac0a4: sub      sp, sp, #0x50
+  19e7ac0a8: stp      x24, x23, [sp, #0x10]
+  19e7ac0ac: stp      x22, x21, [sp, #0x20]
+  19e7ac0b0: stp      x20, x19, [sp, #0x30]
+  19e7ac0b4: stp      x29, x30, [sp, #0x40]
+  19e7ac0b8: add      x29, sp, #0x40
+  19e7ac0bc: mov      x19, x0
+  19e7ac0c0: ldr      x21, [x0, #0x28]
+  19e7ac0c4: str      wzr, [sp, #8]
+  19e7ac0c8: ldr      x0, [x21, #0x158]
+  19e7ac0cc: cbz      x0, #0x19e7ac13c
+  19e7ac0d0: ldr      w1, [x19, #0x30]
+  19e7ac0d4: add      x2, sp, #8
+  19e7ac0d8: bl       #0x19e83d1b0
+  19e7ac0dc: cbnz     w0, #0x19e7ac1cc
+  19e7ac0e0: ldr      w22, [sp, #8]
+  19e7ac0e4: cbz      w22, #0x19e7ac13c
+  19e7ac0e8: ldr      x23, [x21, #0x158]
+  19e7ac0ec: ldr      w2, [x21, #0xc8]
+  19e7ac0f0: ldr      x20, [x19, #8]
+  19e7ac0f4: ldrh     w8, [x23, #0x56]
+  19e7ac0f8: orr      w8, w8, w8, lsl #16
+  19e7ac0fc: and      w24, w8, #0x1fe00
+  19e7ac100: subs     w1, w2, w24
+  19e7ac104: b.le     #0x19e7ac114
+  19e7ac108: add      x0, x20, w24, uxtw
+  19e7ac10c: bl       #0x1a00cf240
+  19e7ac110: mov      x2, x24
+  19e7ac114: sub      w8, w22, #1
+  19e7ac118: orr      w9, w24, #0x18
+  19e7ac11c: umull    x8, w9, w8
+  19e7ac120: ldr      x0, [x23, #0x10]
+  19e7ac124: ldr      x9, [x0]
+  19e7ac128: ldr      x9, [x9, #0x10]
+  19e7ac12c: add      x3, x8, #0x38
+  19e7ac130: mov      x1, x20
+  19e7ac134: blraaz   x9
+  19e7ac138: b        #0x19e7ac168
+  19e7ac13c: ldr      w8, [x19, #0x30]
+  19e7ac140: sub      w8, w8, #1
+  19e7ac144: ldr      x2, [x21, #0xc8]
+  19e7ac148: mul      x3, x2, x8
+  19e7ac14c: ldr      x0, [x21, #0x48]
+  19e7ac150: ldr      x1, [x19, #8]
+  19e7ac154: ldr      x8, [x0]
+  19e7ac158: ldr      x8, [x8, #0x10]
+  19e7ac15c: blraaz   x8
+  19e7ac160: cmp      w0, #0x20a
+  19e7ac164: csel     w0, wzr, w0, eq
+  19e7ac168: str      w0, [sp, #0xc]
+  19e7ac16c: ldr      w8, [x19, #0x30]
+  19e7ac170: cmp      w8, #1
+  19e7ac174: b.ne     #0x19e7ac188
+  19e7ac178: cbz      w0, #0x19e7ac1b4
+  19e7ac17c: mov      x8, #-1
+  19e7ac180: stp      x8, x8, [x21, #0x88]
+  19e7ac184: b        #0x19e7ac1cc
+  19e7ac188: cbnz     w0, #0x19e7ac1cc
+  19e7ac18c: ldr      x8, [x21, #0x128]
+  19e7ac190: cbz      x8, #0x19e7ac1c8
+  19e7ac194: ldr      x0, [x21, #0x140]
+  19e7ac198: ldr      x1, [x19, #8]
+  19e7ac19c: ldr      w2, [x19, #0x30]
+  19e7ac1a0: add      x4, sp, #0xc
+  19e7ac1a4: mov      w3, #3
+  19e7ac1a8: blraaz   x8
+  19e7ac1ac: ldr      w0, [sp, #0xc]
+  19e7ac1b0: b        #0x19e7ac1cc
+  19e7ac1b4: ldr      x8, [x19, #8]
+  19e7ac1b8: ldur     q0, [x8, #0x18]
+  19e7ac1bc: stur     q0, [x21, #0x88]
+  19e7ac1c0: ldr      x8, [x21, #0x128]
+  19e7ac1c4: cbnz     x8, #0x19e7ac194
+  19e7ac1c8: mov      w0, #0
+  19e7ac1cc: ldp      x29, x30, [sp, #0x40]
+  19e7ac1d0: ldp      x20, x19, [sp, #0x30]
+  19e7ac1d4: ldp      x22, x21, [sp, #0x20]
+  19e7ac1d8: ldp      x24, x23, [sp, #0x10]
+  19e7ac1dc: add      sp, sp, #0x50
+  19e7ac1e0: retab    
+  -> subs(nOut-sz)=True, b.le=True, zeroage queue=True, clamp nOut=True, appel xRead signe=True
+  VERDICT : logique du correctif CVE-2026-119375 PRESENTE (queue zeroee, lecture bornee a sz).

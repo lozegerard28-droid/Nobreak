@@ -1,0 +1,19 @@
+A: 
+A: 13 dwords (52 bytes) goto0 at CAN+0x10: OK ; pivot count=1 ; segv=True
+000: ee ee ee ee ee ee ee ee ee ee ee ee ee ee ee ee
+010: 10 10 10 10 11 11 11 11 12 12 12 12 13 13 13 13
+020: 14 14 14 14 15 15 15 15 16 16 16 16 17 17 17 17
+030: 18 18 18 18 19 19 19 19 1a 1a 1a 1a 1b 1b 1b 1b
+040: 1c 1c 1c 1c ee ee ee ee ee ee ee ee ee ee ee ee
+050: ee ee ee ee ee ee ee ee ee ee ee ee ee ee ee ee
+B: 
+B: 10 dwords (40 bytes) goto8 at CAN+0x10: OK ; pivot count=1 ; segv=True
+C/D N=2: ft=0x70b03577fc70 iSavepoint=47aca83d want=47aca83d -> OK ; dword1(pad)=dead0001 ; segv=True ; ft+0x40..0x5f = 3d a8 ac 47 01 00 ad de 00 00 00 00 00 00 00 00 1c 02 01 ad 7d db 34 12 5a 5a 5a 5a 5a 5a 5a 5a
+    NBSEGV sig=11 addr=0x60 rip=0x41d690
+C/D N=3: ft=0x709f0a221c70 iSavepoint=1c56c83d want=1c56c83d -> OK ; dword1(pad)=dead0001 ; segv=True ; ft+0x40..0x5f = 3d c8 56 1c 01 00 ad de 02 00 ad de 00 00 00 00 1c e2 54 92 52 db 34 12 5a 5a 5a 5a 5a 5a 5a 5a
+    NBSEGV sig=11 addr=0x60 rip=0x41d690
+C/D N=4: ft=0x7379e4e75c70 iSavepoint=f71c083d want=f71c083d -> OK ; dword1(pad)=dead0001 ; segv=True ; ft+0x40..0x5f = 3d 08 1c f7 01 00 ad de 02 00 ad de 03 00 ad de 1c a2 91 7c b4 d8 34 12 5a 5a 5a 5a 5a 5a 5a 5a
+    NBSEGV sig=11 addr=0x60 rip=0x41d690
+C/D N=6: ft=0x705aef7a1c70 iSavepoint=00000000 want=01aec83d -> FAIL ; dword1(pad)=00000000 ; segv=False ; ft+0x40..0x5f = 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 1c e2 0c 77 97 db 34 12 5a 5a 5a 5a 5a 5a 5a 5a
+C/D N=10: ft=0x717bbe314c70 iSavepoint=d065f83d want=d065f83d -> OK ; dword1(pad)=dead0001 ; segv=True ; ft+0x40..0x5f = 3d f8 65 d0 01 00 ad de 02 00 ad de 03 00 ad de 04 00 ad de 05 00 ad de 06 00 ad de 07 00 ad de
+    NBSEGV sig=11 addr=0x60 rip=0x41d690

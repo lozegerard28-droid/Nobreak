@@ -1,0 +1,11 @@
+static: framing=True ops=14
+static: VACUUM main INTO '/tmp/write80-lab/odemo_s.db': rc=11 extended=11 err=database disk image is malform
+static mount: 12 dwords (48 bytes) at CAN+0x00: OK
+000: 07 13 e9 19 00 00 00 00 07 13 e9 19 00 00 00 00
+010: 34 12 00 00 00 00 00 00 44 43 42 41 48 47 46 45
+020: 03 00 00 00 00 00 00 00 44 33 22 11 88 77 66 55
+dynamic mount (goto0): 12 dwords (48 bytes) at CAN+0x00: OK
+000: 07 13 e9 19 00 00 00 00 07 13 e9 19 00 00 00 00
+010: 34 12 00 00 00 00 00 00 44 43 42 41 48 47 46 45
+020: 03 00 00 00 00 00 00 00 44 33 22 11 88 77 66 55
+ALL OK

@@ -117,3 +117,20 @@ Tous les rapports sont dans `agents/<nom>/RAPPORT.md` (labo Linux x86_64 + stati
 | [`iohid-digitizer/RAPPORT.md`](iohid-digitizer/RAPPORT.md) | Audit des diffs IOHID digitizer (27.4b1) | 5 grosses fonctions = nettoyage/features (événement vendorDefined 0x2003, `relativeScanTime`) ; pas de 2ᵉ correctif mémoire ; HID virtuel toujours hors d'atteinte d'une app |
 
 Voir `docs/state-of-play.md` §2.6 (synthèse) et `agents/chain-ios/RAPPORT.md` (plan M0→M9).
+
+## Sous-agents du 2026-12-25 (vagues 12–13, IA 1 — 10 dossiers)
+
+| Agent | Mission | Résultat clé | Rapport |
+|---|---|---|---|
+| jop-firstfree | 1er free contrôlé + appel gadget | 9 opcodes (`OP_Blob 1250` + `Concat` + `Move`) → 1er free = tampon attaquant, `fn(x0)` dès n=1 (12/12) ; lookaside ≤ 1200 o | `agents/jop-firstfree/RAPPORT.md` |
+| jop-callsite | Sites d'appel signés avec args attaquant | `xLog` 0x1edec2378 déclenché par `OP_Halt p1=11` ; 40 o → `fn(arg)` ; collations/xSFunc/vtabs/VFS écartés | `agents/jop-callsite/RAPPORT.md` |
+| xlog-lab | Démo labo route `xLog` | 12 opcodes dynamiques, 12/12 runs, `fn(arg)` exact, contrôle négatif OK | `agents/xlog-lab/RAPPORT.md` |
+| blueprint-root | Plan d'ensemble étape 2 (statique) | Numérotation VDBE Apple (Halt 72, SetCookie 102…) ≠ vanilla ; 3 plans générés ; ≈ 20–29 sauvegardes | `agents/blueprint-root/RAPPORT.md` |
+| jop-step2 | Étape 2 JOP (2 arguments) | `T=0x19e7eb618` + `aSyscall.munmap` ← F → `F(arg0,arg1)` ; write-8 arbitraire, syscalls 2 args ; pas de code exec | `agents/jop-step2/RAPPORT.md` |
+| write80-lab | Écriture multi-mots / éparse (labo) | 72 o contigus statique / 52 o dynamique ; ±8 GiB par P2 signé ; mitigation framing 0x01 | `agents/write80-lab/RAPPORT.md` |
+| sqlite-ndays-2612 | Correctifs SQLite post-avril vs 27.3 | 27.3 contient 3.53.2 ; CVE-2026-11824/11822 fermés ; `fts5ChunkIterate` ouvert (5 o, faible) | `agents/sqlite-ndays-2612/RAPPORT.md` |
+| wal-leak-273 | CVE-2026-119375 dans 27.3 | Correctif présent (`readDbPage` 0x19e7ac0a0 : `bzero` + clamp) → fermé | `agents/wal-leak-273/RAPPORT.md` |
+| post-root-273 | Ce que root dans BackupAgent2 permet | Entitlements, bit 0x8, classes rootless ; pas de persistance de code | `agents/post-root-273/RAPPORT.md` |
+| rootless-data | Classes rootless modifiables par root | Table classe→chemin ; `trustd-private` = piste data-only persistante ; rien vers code exec | `agents/rootless-data/RAPPORT.md` |
+
+Voir `docs/state-of-play.md` §2.7 (synthèse du 25/12).

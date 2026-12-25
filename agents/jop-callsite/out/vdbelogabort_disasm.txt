@@ -1,0 +1,60 @@
+; function 0x19e846e74..0x19e846f60
+0x19e846e74: pacibsp                                   
+0x19e846e78: sub sp, sp, #0xd0                         
+0x19e846e7c: stp x24, x23, [sp, #0x90]                 
+0x19e846e80: stp x22, x21, [sp, #0xa0]                 
+0x19e846e84: stp x20, x19, [sp, #0xb0]                 
+0x19e846e88: stp x29, x30, [sp, #0xc0]                 
+0x19e846e8c: add x29, sp, #0xc0                        
+0x19e846e90: mov x21, x3                               
+0x19e846e94: mov x22, x2                               
+0x19e846e98: mov x19, x1                               
+0x19e846e9c: mov x20, x0                               
+0x19e846ea0: adrp x8, #0x1e0158000                     
+0x19e846ea4: ldr x8, [x8, #0x968]                      
+0x19e846ea8: ldr x8, [x8]                              
+0x19e846eac: stur x8, [x29, #-0x38]                    
+0x19e846eb0: ldr x23, [x0, #0x140]                     
+0x19e846eb4: ldr x8, [x0, #0x160]                      
+0x19e846eb8: cbz x8, #0x19e846ee8                      
+0x19e846ebc: ldr x8, [x21, #0x10]                      
+0x19e846ec0: cbz x8, #0x19e846ef4                      
+0x19e846ec4: add x8, x8, #3                            
+0x19e846ec8: str x8, [sp]                              
+0x19e846ecc: adrp x2, #0x19e93c000                     
+0x19e846ed0: add x2, x2, #0x151                          ; string '/* %s */ '
+0x19e846ed4: add x24, sp, #0x24                        
+0x19e846ed8: add x1, sp, #0x24                         
+0x19e846edc: mov w0, #0x64                             
+0x19e846ee0: bl #0x19e794b24                             ; _sqlite3_snprintf
+0x19e846ee4: b #0x19e846efc                            
+0x19e846ee8: adrp x24, #0x19e939000                    
+0x19e846eec: add x24, x24, #0xd79                      
+0x19e846ef0: b #0x19e846efc                            
+0x19e846ef4: adrp x24, #0x19e93c000                    
+0x19e846ef8: add x24, x24, #0x15b                        ; string '/* unknown trigger */ '
+0x19e846efc: sub x8, x22, x21                          
+0x19e846f00: asr x8, x8, #3                            
+0x19e846f04: mov x9, #-0x3333333333333334              
+0x19e846f08: movk x9, #0xcccd                          
+0x19e846f0c: mul x8, x8, x9                            
+0x19e846f10: ldr x9, [x20, #0xa8]                      
+0x19e846f14: stp x24, x23, [sp, #0x10]                 
+0x19e846f18: stp x8, x9, [sp]                          
+0x19e846f1c: adrp x1, #0x19e93c000                     
+0x19e846f20: add x1, x1, #0x172                          ; string 'statement aborts at %d: %s; [%s%s]'
+0x19e846f24: mov x0, x19                               
+0x19e846f28: bl #0x19e7ab014                             ; _sqlite3_log
+0x19e846f2c: ldur x8, [x29, #-0x38]                    
+0x19e846f30: adrp x9, #0x1e0158000                     
+0x19e846f34: ldr x9, [x9, #0x968]                      
+0x19e846f38: ldr x9, [x9]                              
+0x19e846f3c: cmp x9, x8                                
+0x19e846f40: b.ne #0x19e846f5c                         
+0x19e846f44: ldp x29, x30, [sp, #0xc0]                 
+0x19e846f48: ldp x20, x19, [sp, #0xb0]                 
+0x19e846f4c: ldp x22, x21, [sp, #0xa0]                 
+0x19e846f50: ldp x24, x23, [sp, #0x90]                 
+0x19e846f54: add sp, sp, #0xd0                         
+0x19e846f58: retab                                     
+0x19e846f5c: bl #0x1a00cf0f0                           

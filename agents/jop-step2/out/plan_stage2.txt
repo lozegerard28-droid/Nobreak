@@ -1,0 +1,83 @@
+== A1) write-8 (F=0x19e803ff8) : *(u64*)D = V (zeros ecrits)
+   15 SetCookie + pivot + Halt = 16 opcodes : static (<=20) OK ; trampoline (<=12) too big
+      P2=  9479302  [0x1edec2218] <- 0x1e913078
+      P2=  9479303  [0x1edec221c] <- 0x80200000
+      P2= 14960436  [0x1ef3aacd0] <- 0x1e803ff8
+      P2= 14960437  [0x1ef3aacd4] <- 0x80100000
+      P2=     -508  [0x1eba98810] <- 0x00000000
+      P2=     -500  [0x1eba98830] <- 0x00000000
+      P2=     -472  [0x1eba988a0] <- 0x00000000
+      P2=     -506  [0x1eba98818] <- 0xffffffff
+      P2=     -486  [0x1eba98868] <- 0xeba98900
+      P2=     -485  [0x1eba9886c] <- 0x00000001
+      P2=     -490  [0x1eba98858] <- 0xedec5af8
+      P2=     -489  [0x1eba9885c] <- 0x00000001
+      P2=     -446  [0x1eba98908] <- 0x55667788
+      P2=     -445  [0x1eba9890c] <- 0x11223344
+   framing ok=True
+== A2) write-8 (variante minimale trampoline) (BSS deja a zero, sans -1)
+   11 SetCookie + pivot + Halt = 12 opcodes : static (<=20) OK ; trampoline (<=12) OK
+      P2=  9479302  [0x1edec2218] <- 0x1e913078
+      P2=  9479303  [0x1edec221c] <- 0x80200000
+      P2= 14960436  [0x1ef3aacd0] <- 0x1e803ff8
+      P2= 14960437  [0x1ef3aacd4] <- 0x80100000
+      P2=     -486  [0x1eba98868] <- 0xeba98900
+      P2=     -485  [0x1eba9886c] <- 0x00000001
+      P2=     -490  [0x1eba98858] <- 0xedec5af8
+      P2=     -489  [0x1eba9885c] <- 0x00000001
+      P2=     -446  [0x1eba98908] <- 0x55667788
+      P2=     -445  [0x1eba9890c] <- 0x11223344
+   framing ok=True
+== A3) copie d'un pointeur signe (F=0x19e803ff8, arg0=slot-8)
+   10 SetCookie + pivot + Halt = 11 opcodes : static (<=20) OK ; trampoline (<=12) OK
+      P2=  9479302  [0x1edec2218] <- 0x1e913078
+      P2=  9479303  [0x1edec221c] <- 0x80200000
+      P2= 14960436  [0x1ef3aacd0] <- 0x1e803ff8
+      P2= 14960437  [0x1ef3aacd4] <- 0x80100000
+      P2=     -506  [0x1eba98818] <- 0xffffffff
+      P2=     -486  [0x1eba98868] <- 0xe4154af0
+      P2=     -485  [0x1eba9886c] <- 0x00000001
+      P2=     -490  [0x1eba98858] <- 0xef3aacd0
+      P2=     -489  [0x1eba9885c] <- 0x00000001
+   framing ok=True
+== B) syscall mkdir(path, 0377) (F=aSyscall.mkdir ; zero BSS)
+   14 SetCookie + pivot + Halt = 15 opcodes : static (<=20) OK ; trampoline (<=12) too big
+      P2=  9479302  [0x1edec2218] <- 0x1e913078
+      P2=  9479303  [0x1edec221c] <- 0x80200000
+      P2= 14960436  [0x1ef3aacd0] <- 0xbfd89438
+      P2= 14960437  [0x1ef3aacd4] <- 0x80200000
+      P2=     -506  [0x1eba98818] <- 0xffffffff
+      P2=     -486  [0x1eba98868] <- 0xeba988c0
+      P2=     -485  [0x1eba9886c] <- 0x00000001
+      P2=     -490  [0x1eba98858] <- 0x000000ff
+      P2=     -489  [0x1eba9885c] <- 0x00000000
+      P2=     -464  [0x1eba988c0] <- 0x706d742f
+      P2=     -463  [0x1eba988c4] <- 0x5f626e2f
+      P2=     -462  [0x1eba988c8] <- 0x5f706f6a
+      P2=     -461  [0x1eba988cc] <- 0x00000078
+   framing ok=True
+== B2) mkdir variante minimale trampoline
+   10 SetCookie + pivot + Halt = 11 opcodes : static (<=20) OK ; trampoline (<=12) OK
+      P2=  9479302  [0x1edec2218] <- 0x1e913078
+      P2=  9479303  [0x1edec221c] <- 0x80200000
+      P2= 14960436  [0x1ef3aacd0] <- 0xbfd89438
+      P2= 14960437  [0x1ef3aacd4] <- 0x80200000
+      P2=     -486  [0x1eba98868] <- 0xeba988c0
+      P2=     -485  [0x1eba9886c] <- 0x00000001
+      P2=     -490  [0x1eba98858] <- 0x000000ff
+      P2=     -464  [0x1eba988c0] <- 0x706d742f
+      P2=     -463  [0x1eba988c4] <- 0x00626e2f
+   framing ok=True
+== C) write-32 (F=0x19e8c9fe4) : *(u32*)(arg0+0x1e8) = arg1
+   10 SetCookie + pivot + Halt = 11 opcodes : static (<=20) OK ; trampoline (<=12) OK
+      P2=  9479302  [0x1edec2218] <- 0x1e913078
+      P2=  9479303  [0x1edec221c] <- 0x80200000
+      P2= 14960436  [0x1ef3aacd0] <- 0x1e8c9fe4
+      P2= 14960437  [0x1ef3aacd4] <- 0x80100000
+      P2=     -506  [0x1eba98818] <- 0xffffffff
+      P2=     -486  [0x1eba98868] <- 0xedec5910
+      P2=     -485  [0x1eba9886c] <- 0x00000001
+      P2=     -490  [0x1eba98858] <- 0xdeadbeef
+      P2=     -489  [0x1eba9885c] <- 0x00000000
+   framing ok=True
+ALL FRAMING OK

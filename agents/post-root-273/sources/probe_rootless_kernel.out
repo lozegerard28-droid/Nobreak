@@ -1,0 +1,444 @@
+== 1. AMFI (com.apple.driver.AppleMobileFileIntegrity) : entitles *install* ==
+  0xfffffff0076458d1 -> 'com.apple.private.security.install'
+  0xfffffff0076458f4 -> 'com.apple.rootless.install'
+  0xfffffff00764590f -> 'com.apple.private.security.install.heritable'
+  0xfffffff00764593c -> 'com.apple.rootless.install.heritable'
+  0xfffffff007645961 -> 'com.apple.private.security.restricted-nvram-variables.heritable'
+  0xfffffff0076459a1 -> 'com.apple.rootless.restricted-nvram-variables.heritable'
+  0xfffffff0076459d9 -> 'com.apple.private.security.datavault.controller'
+  0xfffffff007645a09 -> 'com.apple.rootless.datavault.controller'
+  -- fonction (0xfffffff008efdef0..0xfffffff008efe040) --
+  0xfffffff008efdef0: cbz x19, #0xfffffff008efe024
+  0xfffffff008efdef4: adrp x1, #0xfffffff007645000
+  0xfffffff008efdef8: add x1, x1, #0x8d1  ; "com.apple.private.security.install"
+  0xfffffff008efdefc: mov x0, x19
+  0xfffffff008efdf00: bl #0xfffffff008f05f3c
+  0xfffffff008efdf04: mov x20, x0
+  0xfffffff008efdf08: adrp x1, #0xfffffff007645000
+  0xfffffff008efdf0c: add x1, x1, #0x8f4  ; "com.apple.rootless.install"
+  0xfffffff008efdf10: mov x0, x19
+  0xfffffff008efdf14: bl #0xfffffff008f05f3c
+  0xfffffff008efdf18: mov x21, x0
+  0xfffffff008efdf1c: adrp x1, #0xfffffff007645000
+  0xfffffff008efdf20: add x1, x1, #0x90f  ; "com.apple.private.security.install.heritable"
+  0xfffffff008efdf24: mov x0, x19
+  0xfffffff008efdf28: bl #0xfffffff008f05f3c
+  0xfffffff008efdf2c: mov x22, x0
+  0xfffffff008efdf30: adrp x1, #0xfffffff007645000
+  0xfffffff008efdf34: add x1, x1, #0x93c  ; "com.apple.rootless.install.heritable"
+  0xfffffff008efdf38: mov x0, x19
+  0xfffffff008efdf3c: bl #0xfffffff008f05f3c
+  0xfffffff008efdf40: orr w28, w22, w0
+  0xfffffff008efdf44: adrp x1, #0xfffffff007645000
+  0xfffffff008efdf48: add x1, x1, #0x961  ; "com.apple.private.security.restricted-nvram-variables.heritable"
+  0xfffffff008efdf4c: mov x0, x19
+  0xfffffff008efdf50: bl #0xfffffff008f05f3c
+  0xfffffff008efdf54: mov x22, x0
+  0xfffffff008efdf58: adrp x1, #0xfffffff007645000
+  0xfffffff008efdf5c: add x1, x1, #0x9a1  ; "com.apple.rootless.restricted-nvram-variables.heritable"
+  0xfffffff008efdf60: mov x0, x19
+  0xfffffff008efdf64: bl #0xfffffff008f05f3c
+  0xfffffff008efdf68: mov x23, x0
+  0xfffffff008efdf6c: adrp x1, #0xfffffff007645000
+  0xfffffff008efdf70: add x1, x1, #0x9d9  ; "com.apple.private.security.datavault.controller"
+  0xfffffff008efdf74: mov x0, x19
+  0xfffffff008efdf78: bl #0xfffffff008f05f3c
+  0xfffffff008efdf7c: mov x24, x0
+  0xfffffff008efdf80: adrp x1, #0xfffffff007645000
+  0xfffffff008efdf84: add x1, x1, #0xa09  ; "com.apple.rootless.datavault.controller"
+  0xfffffff008efdf88: mov x0, x19
+  0xfffffff008efdf8c: bl #0xfffffff008f05f3c
+  0xfffffff008efdf90: mov x25, x0
+  0xfffffff008efdf94: adrp x1, #0xfffffff007641000
+  0xfffffff008efdf98: add x1, x1, #0xa16  ; "get-task-allow"
+  0xfffffff008efdf9c: mov x0, x19
+  0xfffffff008efdfa0: bl #0xfffffff008f05f3c
+  0xfffffff008efdfa4: tbnz w20, #0, #0xfffffff008efdfac
+  0xfffffff008efdfa8: cbz w21, #0xfffffff008efdfb8
+  0xfffffff008efdfac: ldr w8, [x26]
+  0xfffffff008efdfb0: orr w8, w8, #8
+  0xfffffff008efdfb4: str w8, [x26]
+  0xfffffff008efdfb8: orr w8, w24, w25
+  0xfffffff008efdfbc: cbz w28, #0xfffffff008efdfd4
+  0xfffffff008efdfc0: ldr w9, [x26]
+  0xfffffff008efdfc4: mov w10, #8
+  0xfffffff008efdfc8: movk w10, #0x80, lsl #16
+  0xfffffff008efdfcc: orr w9, w9, w10
+  0xfffffff008efdfd0: str w9, [x26]
+  0xfffffff008efdfd4: orr w9, w22, w23
+  0xfffffff008efdfd8: cbz w8, #0xfffffff008efdfe8
+  0xfffffff008efdfdc: ldr w8, [x26]
+  0xfffffff008efdfe0: orr w8, w8, #0x80000000
+  0xfffffff008efdfe4: str w8, [x26]
+  0xfffffff008efdfe8: cbz w9, #0xfffffff008efe000
+  0xfffffff008efdfec: ldr w8, [x26]
+  0xfffffff008efdff0: mov w9, #0x8000
+  0xfffffff008efdff4: movk w9, #0x80, lsl #16
+  0xfffffff008efdff8: orr w8, w8, w9
+  0xfffffff008efdffc: str w8, [x26]
+  0xfffffff008efe000: ldr x16, [x19]
+  0xfffffff008efe004: mov x17, x19
+  0xfffffff008efe008: movk x17, #0xcda1, lsl #48
+  0xfffffff008efe00c: autda x16, x17
+  0xfffffff008efe010: ldr x8, [x16, #0x28]!
+  0xfffffff008efe014: mov x0, x19
+  0xfffffff008efe018: movk x16, #0x3a87, lsl #48
+  0xfffffff008efe01c: blraa x8, x16
+  0xfffffff008efe020: ldr w8, [x26]
+  0xfffffff008efe024: tst w8, w27
+  0xfffffff008efe028: b.eq #0xfffffff008efe040
+  0xfffffff008efe02c: mov w0, #0
+  0xfffffff008efe030: mov w9, #0x2a00
+  0xfffffff008efe034: orr w8, w8, w9
+  0xfffffff008efe038: str w8, [x26]
+  0xfffffff008efe03c: b #0xfffffff008efde5c
+
+== 2. Sandbox : controle xattr com.apple.rootless (rootless.c) ==
+  off 0x6418f4  com.apple.rootless.install
+  off 0x64193c  com.apple.rootless.install.heritable
+  off 0x6419a1  com.apple.rootless.restricted-nvram-variables.heritable
+  off 0x641a09  com.apple.rootless.datavault.controller
+  off 0x967232  com.apple.rootless.storage.Safari
+  off 0x96731a  com.apple.rootless.storage.ExposureNotification
+  off 0x96744a  com.apple.rootless.storage.Calendar
+  off 0x9674b2  com.apple.rootless.storage.Suggestions
+  off 0x96752a  com.apple.rootless.storage.CoreRoutine
+  off 0x9675fa  com.apple.rootless.storage.CoreFollowUp
+  off 0x967642  com.apple.rootless.storage.MobileDocuments
+  off 0x9677c2  com.apple.rootless.storage.CognitiveHealth
+  off 0x967862  com.apple.rootless.storage.HomeAI
+  off 0x9678ba  com.apple.rootless.storage.StatusKit
+  off 0x9679ba  com.apple.rootless.storage.Spotlight
+  off 0x9679f2  com.apple.rootless.storage.SensorKit
+  off 0x967b02  com.apple.rootless.storage.SpeechPersonalizedLM
+  off 0x967baa  com.apple.rootless.storage.TPM
+  off 0x967be2  com.apple.rootless.storage.Cryptex
+  off 0x967c8a  com.apple.rootless.storage.SymptomFramework
+  off 0x967ce2  com.apple.rootless.storage.SoC
+  off 0x967d72  com.apple.rootless.storage.geod
+  off 0x967e1a  com.apple.rootless.storage.demo_backup
+  off 0x967e5a  com.apple.rootless.storage.familycircled
+  off 0x967f82  com.apple.rootless.storage.chronod
+  off 0x967fba  com.apple.rootless.storage.adprivacyd
+  off 0x968052  com.apple.rootless.storage.Shortcuts
+  off 0x96807a  com.apple.rootless.storage.shortcuts
+  off 0x96835a  com.apple.rootless.storage.CallHistory
+  off 0x9684c2  com.apple.rootless.storage.Health
+  off 0x96852a  com.apple.rootless.storage.HomeKit
+  off 0x9686ca  com.apple.rootless.storage.Voicemail
+  off 0x968742  com.apple.rootless.storage.PhotosLibraries
+  off 0x96877a  com.apple.rootless.storage.Notes
+  off 0x9688aa  com.apple.rootless.storage.MessagesMetaData
+  off 0x968c2a  com.apple.rootless.storage.Messages
+  off 0x968d12  com.apple.rootless.storage.PrivacyAccounting
+  off 0x968d5a  com.apple.rootless.storage.IdentityServices
+  off 0x968e1a  com.apple.rootless.storage.pipelined
+  off 0x968e82  com.apple.rootless.storage.idcredd
+  off 0x968f62  com.apple.rootless.storage.NanoTimeKit.FaceSupport
+  off 0x968fe2  com.apple.rootless.storage.Mail
+  off 0x96908a  com.apple.rootless.storage.AppleMediaServices
+  off 0x9690ca  com.apple.rootless.storage.FaceTime
+  off 0x969132  com.apple.rootless.storage.AppStoreCache
+  off 0x9692ea  com.apple.rootless.storage.AppDataContainers
+  off 0x9693da  com.apple.rootless.storage.sysdiagnose.sysdiagnose
+  off 0x969432  com.apple.rootless.storage.sysdiagnose.springboard
+  off 0x9694d2  com.apple.rootless.storage.sysdiagnose.ScreenshotServicesService
+  off 0x9695b2  com.apple.rootless.storage.managedassets
+  off 0x96963a  com.apple.rootless.storage.BulletinDistributor
+  off 0x9696d2  com.apple.rootless.storage.MobileContainerManager
+  off 0x96976a  com.apple.rootless.storage.Lockdown
+  off 0x9697a2  com.apple.rootless.storage.triald
+  off 0x969822  com.apple.rootless.storage.TCC
+  off 0x969bc2  com.apple.rootless.storage.DoNotDisturb
+  off 0x969c32  com.apple.rootless.storage.Weather
+  off 0x969c72  com.apple.rootless.storage.SoundProfileAsset
+  off 0x969d12  com.apple.rootless.storage.fpsd
+  off 0x969d7a  com.apple.rootless.storage.SiriSELF
+  off 0x969dfa  com.apple.rootless.storage.IntelligencePlatform
+  off 0x969e72  com.apple.rootless.storage.DumpPanic
+  off 0x969eb2  com.apple.rootless.storage.trustd-private
+  off 0x969f2a  com.apple.rootless.storage.clipserviced
+  off 0x969fa2  com.apple.rootless.storage.sessionkitd
+  off 0x96a01a  com.apple.rootless.storage.driverkitd
+  off 0x96a08a  com.apple.rootless.storage.ContactlessReader
+  off 0x96a102  com.apple.rootless.storage.PineBoard
+  off 0x96a192  com.apple.rootless.storage.kbd
+  off 0x96a1f2  com.apple.rootless.storage.Biome
+  off 0x96a23a  com.apple.rootless.storage.SiriReferenceResolution
+  off 0x96a2fa  com.apple.rootless.storage.SiriInference
+  off 0x96a38a  com.apple.rootless.storage.SiriVocabulary
+  off 0x96a40a  com.apple.rootless.storage.SecureElementService
+  off 0x96a9a2  com.apple.rootless.storage.CarrierBundles
+  off 0x96aa2a  com.apple.rootless.storage.WebClips
+  off 0x96aaf2  com.apple.rootless.storage.AppBundles
+  off 0x96abba  com.apple.rootless.storage.mis-profiles
+  off 0x96ac3a  com.apple.rootless.storage.automation-mode
+  off 0x96ac72  com.apple.rootless.storage.amfid
+  off 0x96afea  com.apple.rootless.storage.trustd
+  off 0x96b21a  com.apple.rootless.storage.coreduet_knowledge_store
+  off 0x96b2ca  com.apple.rootless.storage.Wireless
+  off 0x96d5a2  com.apple.rootless.datavault.metadata
+  off 0xa2f901  com.apple.rootless.storage.
+  off 0xb4e922  com.apple.rootless
+  off 0xb4e935  forbidden-rootless-xattr
+  off 0xb4e94e  com.apple.rootless.restricted-block-devices
+  off 0xb4e97a  com.apple.rootless.restricted-block-devices.read
+  off 0xb4e9ab  failed to derive storage class
+  off 0xb4e9ca  path not configured as static storage class
+  off 0xb4e9f6  POSIX permissions prevent removal of xattr
+  off 0xb4ea21  failed to remove xattr
+  off 0xb4ea5c  rootless.c
+  off 0xb7b1fd  com.apple.rootless
+  off 0xb7f7d1  com.apple.rootless.storage.early_boot_mount
+  -- fonction 0xfffffff009ff82d8..0xfffffff009ff836c --
+  0xfffffff009ff82d8: adrp x1, #0xfffffff007b52000
+  0xfffffff009ff82dc: add x1, x1, #0x922  ; "com.apple.rootless"
+  0xfffffff009ff82e0: bl #0xfffffff009ffc1d8
+  0xfffffff009ff82e4: cbnz w0, #0xfffffff009ff8304
+  0xfffffff009ff82e8: bl #0xfffffff009ffb9f8
+  0xfffffff009ff82ec: mov x19, x0
+  0xfffffff009ff82f0: bl #0xfffffff009ffb938
+  0xfffffff009ff82f4: mov w8, #8
+  0xfffffff009ff82f8: movk w8, #0x8000, lsl #16
+  0xfffffff009ff82fc: tst w0, w8
+  0xfffffff009ff8300: b.eq #0xfffffff009ff8318
+  0xfffffff009ff8304: mov w19, #0
+  0xfffffff009ff8308: mov x0, x19
+  0xfffffff009ff830c: ldp x29, x30, [sp, #0x10]
+  0xfffffff009ff8310: ldp x20, x19, [sp], #0x20
+  0xfffffff009ff8314: retab 
+  0xfffffff009ff8318: mov x0, x19
+  0xfffffff009ff831c: bl #0xfffffff009ffb9d8
+  0xfffffff009ff8320: ldr x16, [x0, #0x78]!
+  0xfffffff009ff8324: mov x17, x0
+  0xfffffff009ff8328: movk x17, #0x8b90, lsl #48
+  0xfffffff009ff832c: autda x16, x17
+  0xfffffff009ff8330: mov x17, x16
+  0xfffffff009ff8334: xpacd x17
+  0xfffffff009ff8338: cmp x16, x17
+  0xfffffff009ff833c: b.eq #0xfffffff009ff8344
+  0xfffffff009ff8340: brk #0xc472
+  0xfffffff009ff8344: mov x0, x16
+  0xfffffff009ff8348: bl #0xfffffff009fc4904
+  0xfffffff009ff834c: mov x1, x0
+  0xfffffff009ff8350: adrp x3, #0xfffffff007b52000
+  0xfffffff009ff8354: add x3, x3, #0x935  ; "forbidden-rootless-xattr"
+  0xfffffff009ff8358: mov w19, #1
+  0xfffffff009ff835c: mov w0, #1
+  0xfffffff009ff8360: mov x2, #0
+  0xfffffff009ff8364: mov x4, #0
+  0xfffffff009ff8368: bl #0xfffffff009fc3ac0
+  -- fonction 0xfffffff009ff8520..0xfffffff009ff8560 (lecture xattr) --
+  0xfffffff009ff8520: mov x0, x25
+  0xfffffff009ff8524: bl #0xfffffff009ff86a4
+  0xfffffff009ff8528: mov x22, x0
+  0xfffffff009ff852c: str xzr, [sp, #0x30]
+  0xfffffff009ff8530: sub x2, x29, #0xf0
+  0xfffffff009ff8534: add x4, sp, #0x30
+  0xfffffff009ff8538: mov x0, x20
+  0xfffffff009ff853c: adrp x1, #0xfffffff007b52000
+  0xfffffff009ff8540: add x1, x1, #0x922  ; "com.apple.rootless"
+  0xfffffff009ff8544: mov w3, #0x80
+  0xfffffff009ff8548: bl #0xfffffff009ffbc98
+  0xfffffff009ff854c: mov x23, x0
+  0xfffffff009ff8550: cmp w0, #0x2d
+  0xfffffff009ff8554: b.hi #0xfffffff009ff85fc
+  0xfffffff009ff8558: mov w8, w23
+  0xfffffff009ff855c: lsl x9, x28, x8
+  -- os_log : set rootless flags on %s with flags=0x%lx
+
+== 3. Classes de stockage (noms dans le kernelcache) ==
+legacy (109):
+  com.apple.private.security.storage.AppBundles
+  com.apple.private.security.storage.AppDataContainers
+  com.apple.private.security.storage.AppStoreCache
+  com.apple.private.security.storage.AppleMediaServices
+  com.apple.private.security.storage.Biome
+  com.apple.private.security.storage.BulletinDistributor
+  com.apple.private.security.storage.Calendar
+  com.apple.private.security.storage.CallHistory
+  com.apple.private.security.storage.CarrierBundles
+  com.apple.private.security.storage.CognitiveHealth
+  com.apple.private.security.storage.ContactlessReader
+  com.apple.private.security.storage.CoreFollowUp
+  com.apple.private.security.storage.CoreRoutine
+  com.apple.private.security.storage.Cryptex
+  com.apple.private.security.storage.DiagnosticReports
+  com.apple.private.security.storage.DiagnosticReports.read-only
+  com.apple.private.security.storage.DiagnosticReports.read-write
+  com.apple.private.security.storage.DoNotDisturb
+  com.apple.private.security.storage.DumpPanic
+  com.apple.private.security.storage.ExposureNotification
+  com.apple.private.security.storage.FaceTime
+  com.apple.private.security.storage.FileProvider
+  com.apple.private.security.storage.Health
+  com.apple.private.security.storage.HomeAI
+  com.apple.private.security.storage.HomeKit
+  com.apple.private.security.storage.IdentityServices
+  com.apple.private.security.storage.IntelligencePlatform
+  com.apple.private.security.storage.Lockdown
+  com.apple.private.security.storage.LogdPreferencesCache
+  com.apple.private.security.storage.Mail
+  com.apple.private.security.storage.ManagedConfiguration
+  com.apple.private.security.storage.Messages
+  com.apple.private.security.storage.MessagesEscrow
+  com.apple.private.security.storage.MessagesMetaData
+  com.apple.private.security.storage.MobileAssetGenerativeModels
+  com.apple.private.security.storage.MobileAssetManifestStorage
+  com.apple.private.security.storage.MobileBackup
+  com.apple.private.security.storage.MobileBackupTmp
+  com.apple.private.security.storage.MobileContainerManager
+  com.apple.private.security.storage.MobileDocuments
+  com.apple.private.security.storage.MobileGestaltCache
+  com.apple.private.security.storage.MobileStorageMounter
+  com.apple.private.security.storage.NanoTimeKit.Argon
+  com.apple.private.security.storage.NanoTimeKit.FaceSupport
+  com.apple.private.security.storage.Notes
+  com.apple.private.security.storage.PassKit
+  com.apple.private.security.storage.Photos
+  com.apple.private.security.storage.PhotosLibraries
+  com.apple.private.security.storage.PineBoard
+  com.apple.private.security.storage.PrivacyAccounting
+  com.apple.private.security.storage.ProtectedSystemContainers
+  com.apple.private.security.storage.SFAnalytics
+  com.apple.private.security.storage.Safari
+  com.apple.private.security.storage.Safari.bookmarks
+  com.apple.private.security.storage.SecureElementService
+  com.apple.private.security.storage.SensorKit
+  com.apple.private.security.storage.Shortcuts
+  com.apple.private.security.storage.SiriInference
+  com.apple.private.security.storage.SiriReferenceResolution
+  com.apple.private.security.storage.SiriSELF
+  com.apple.private.security.storage.SiriVocabulary
+  com.apple.private.security.storage.SoC
+  com.apple.private.security.storage.SoundProfileAsset
+  com.apple.private.security.storage.SpeechPersonalizedLM
+  com.apple.private.security.storage.Spotlight
+  com.apple.private.security.storage.StatusKit
+  com.apple.private.security.storage.Suggestions
+  com.apple.private.security.storage.SymptomFramework
+  com.apple.private.security.storage.TCC
+  com.apple.private.security.storage.TPM
+  com.apple.private.security.storage.Voicemail
+  com.apple.private.security.storage.Weather
+  com.apple.private.security.storage.WebClips
+  com.apple.private.security.storage.Wireless
+  com.apple.private.security.storage.adprivacyd
+  com.apple.private.security.storage.amfid
+  com.apple.private.security.storage.automation-mode
+  com.apple.private.security.storage.chronod
+  com.apple.private.security.storage.clipserviced
+  com.apple.private.security.storage.containers
+  com.apple.private.security.storage.containers.heritable
+  com.apple.private.security.storage.coreduet_knowledge_store
+  com.apple.private.security.storage.demo_backup
+  com.apple.private.security.storage.driverkitd
+  com.apple.private.security.storage.erm
+  com.apple.private.security.storage.familycircled
+  com.apple.private.security.storage.fpsd
+  com.apple.private.security.storage.geod
+  com.apple.private.security.storage.idcredd
+  com.apple.private.security.storage.kbd
+  com.apple.private.security.storage.managedassets
+  com.apple.private.security.storage.mis-profiles
+  com.apple.private.security.storage.os_eligibility
+  com.apple.private.security.storage.os_eligibility.readonly
+  com.apple.private.security.storage.os_eligibility.readwrite
+  com.apple.private.security.storage.pipelined
+  com.apple.private.security.storage.pipelined.read-only
+  com.apple.private.security.storage.preferences
+  com.apple.private.security.storage.replicatord
+  com.apple.private.security.storage.secureconfig
+  com.apple.private.security.storage.sessionkitd
+  com.apple.private.security.storage.sysdiagnose
+  com.apple.private.security.storage.sysdiagnose.ScreenshotServicesService
+  com.apple.private.security.storage.sysdiagnose.springboard
+  com.apple.private.security.storage.sysdiagnose.sysdiagnose
+  com.apple.private.security.storage.tmp
+  com.apple.private.security.storage.triald
+  com.apple.private.security.storage.trustd
+  com.apple.private.security.storage.trustd-private
+rootless (80):
+  com.apple.rootless.storage.AppBundles
+  com.apple.rootless.storage.AppDataContainers
+  com.apple.rootless.storage.AppStoreCache
+  com.apple.rootless.storage.AppleMediaServices
+  com.apple.rootless.storage.Biome
+  com.apple.rootless.storage.BulletinDistributor
+  com.apple.rootless.storage.Calendar
+  com.apple.rootless.storage.CallHistory
+  com.apple.rootless.storage.CarrierBundles
+  com.apple.rootless.storage.CognitiveHealth
+  com.apple.rootless.storage.ContactlessReader
+  com.apple.rootless.storage.CoreFollowUp
+  com.apple.rootless.storage.CoreRoutine
+  com.apple.rootless.storage.Cryptex
+  com.apple.rootless.storage.DoNotDisturb
+  com.apple.rootless.storage.DumpPanic
+  com.apple.rootless.storage.ExposureNotification
+  com.apple.rootless.storage.FaceTime
+  com.apple.rootless.storage.Health
+  com.apple.rootless.storage.HomeAI
+  com.apple.rootless.storage.HomeKit
+  com.apple.rootless.storage.IdentityServices
+  com.apple.rootless.storage.IntelligencePlatform
+  com.apple.rootless.storage.Lockdown
+  com.apple.rootless.storage.Mail
+  com.apple.rootless.storage.Messages
+  com.apple.rootless.storage.MessagesMetaData
+  com.apple.rootless.storage.MobileContainerManager
+  com.apple.rootless.storage.MobileDocuments
+  com.apple.rootless.storage.NanoTimeKit.FaceSupport
+  com.apple.rootless.storage.Notes
+  com.apple.rootless.storage.PhotosLibraries
+  com.apple.rootless.storage.PineBoard
+  com.apple.rootless.storage.PrivacyAccounting
+  com.apple.rootless.storage.Safari
+  com.apple.rootless.storage.SecureElementService
+  com.apple.rootless.storage.SensorKit
+  com.apple.rootless.storage.Shortcuts
+  com.apple.rootless.storage.SiriInference
+  com.apple.rootless.storage.SiriReferenceResolution
+  com.apple.rootless.storage.SiriSELF
+  com.apple.rootless.storage.SiriVocabulary
+  com.apple.rootless.storage.SoC
+  com.apple.rootless.storage.SoundProfileAsset
+  com.apple.rootless.storage.SpeechPersonalizedLM
+  com.apple.rootless.storage.Spotlight
+  com.apple.rootless.storage.StatusKit
+  com.apple.rootless.storage.Suggestions
+  com.apple.rootless.storage.SymptomFramework
+  com.apple.rootless.storage.TCC
+  com.apple.rootless.storage.TPM
+  com.apple.rootless.storage.Voicemail
+  com.apple.rootless.storage.Weather
+  com.apple.rootless.storage.WebClips
+  com.apple.rootless.storage.Wireless
+  com.apple.rootless.storage.adprivacyd
+  com.apple.rootless.storage.amfid
+  com.apple.rootless.storage.automation-mode
+  com.apple.rootless.storage.chronod
+  com.apple.rootless.storage.clipserviced
+  com.apple.rootless.storage.coreduet_knowledge_store
+  com.apple.rootless.storage.demo_backup
+  com.apple.rootless.storage.driverkitd
+  com.apple.rootless.storage.early_boot_mount
+  com.apple.rootless.storage.familycircled
+  com.apple.rootless.storage.fpsd
+  com.apple.rootless.storage.geod
+  com.apple.rootless.storage.idcredd
+  com.apple.rootless.storage.kbd
+  com.apple.rootless.storage.managedassets
+  com.apple.rootless.storage.mis-profiles
+  com.apple.rootless.storage.pipelined
+  com.apple.rootless.storage.sessionkitd
+  com.apple.rootless.storage.shortcuts
+  com.apple.rootless.storage.sysdiagnose.ScreenshotServicesService
+  com.apple.rootless.storage.sysdiagnose.springboard
+  com.apple.rootless.storage.sysdiagnose.sysdiagnose
+  com.apple.rootless.storage.triald
+  com.apple.rootless.storage.trustd
+  com.apple.rootless.storage.trustd-private
+
+MobileBackup présent en legacy : True | en rootless : False
+com.apple.rootless.volume.Preboot dans le kernelcache : False

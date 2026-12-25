@@ -1,0 +1,22 @@
+== unit cases (one 4-byte value, plain P2) ==
+  v=11223344 bytesBE=11223344 plain: framing=True   hiP2: framing=True
+  v=01020304 bytesBE=01020304 plain: framing=False bad@52   hiP2: framing=True
+  v=01000000 bytesBE=01000000 plain: framing=True   hiP2: framing=True
+  v=00010203 bytesBE=00010203 plain: framing=False bad@53   hiP2: framing=False
+  v=82010304 bytesBE=82010304 plain: framing=True   hiP2: framing=True
+  v=00000102 bytesBE=00000102 plain: framing=False bad@54   hiP2: framing=False
+  v=02010000 bytesBE=02010000 plain: framing=True   hiP2: framing=True
+== random 18-dword value sets (300 seeds) ==
+  framing pass: plain=271/300  hiP2(all)=285/300  auto(byte0 -> hiP2)=285/300
+  plain failures: 29 (bad at byte0 of a dword only: 14, other positions: 15) ; auto fixed 14, unfixed 15
+== runtime (static mount, 18 dwords at CAN+0x10) ==
+  mode=plain framing=False bad=[(252, '010203040000')]
+    rc-line=(none) segv=True ; dwords correct at +0x10: 5/18
+010: ee ee ee ee ee ee ee ee ee ee ee ee ee ee ee ee
+020: 10 10 10 10 11 11 11 11 12 12 12 12 13 13 13 13
+030: 14 14 14 14 00 00 00 00 ee ee ee ee ee ee ee ee
+040: ee ee ee ee ee ee ee ee ee ee ee ee ee ee ee ee
+050: ee ee ee ee ee ee ee ee ee ee ee ee ee ee ee ee
+  mode=auto  framing=True bad=[]
+    rc-line=VACUUM main INTO '/tmp/write80-lab/ofr_auto.db': rc=11 extended=11 err segv=False ; dwords correct at +0x10: 18/18
+    all 72 bytes OK (P2=0x80000005 on dword 5)

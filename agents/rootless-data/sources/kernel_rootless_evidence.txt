@@ -1,0 +1,95 @@
+== 1. Controle xattr com.apple.rootless (0x9ff82c8..0x9ff8370)
+0xfffffff009ff82c8: pacibsp  
+0xfffffff009ff82cc: stp      x20, x19, [sp, #-0x20]!
+0xfffffff009ff82d0: stp      x29, x30, [sp, #0x10]
+0xfffffff009ff82d4: add      x29, sp, #0x10
+0xfffffff009ff82d8: adrp     x1, #0xfffffff007b52000
+0xfffffff009ff82dc: add      x1, x1, #0x922  ; "com.apple.rootless"
+0xfffffff009ff82e0: bl       #0xfffffff009ffc1d8
+0xfffffff009ff82e4: cbnz     w0, #0xfffffff009ff8304
+0xfffffff009ff82e8: bl       #0xfffffff009ffb9f8
+0xfffffff009ff82ec: mov      x19, x0
+0xfffffff009ff82f0: bl       #0xfffffff009ffb938
+0xfffffff009ff82f4: mov      w8, #8
+0xfffffff009ff82f8: movk     w8, #0x8000, lsl #16
+0xfffffff009ff82fc: tst      w0, w8
+0xfffffff009ff8300: b.eq     #0xfffffff009ff8318
+0xfffffff009ff8304: mov      w19, #0
+0xfffffff009ff8308: mov      x0, x19
+0xfffffff009ff830c: ldp      x29, x30, [sp, #0x10]
+0xfffffff009ff8310: ldp      x20, x19, [sp], #0x20
+0xfffffff009ff8314: retab    
+0xfffffff009ff8318: mov      x0, x19
+0xfffffff009ff831c: bl       #0xfffffff009ffb9d8
+0xfffffff009ff8320: ldr      x16, [x0, #0x78]!
+0xfffffff009ff8324: mov      x17, x0
+0xfffffff009ff8328: movk     x17, #0x8b90, lsl #48
+0xfffffff009ff832c: autda    x16, x17
+0xfffffff009ff8330: mov      x17, x16
+0xfffffff009ff8334: xpacd    x17
+0xfffffff009ff8338: cmp      x16, x17
+0xfffffff009ff833c: b.eq     #0xfffffff009ff8344
+0xfffffff009ff8340: brk      #0xc472
+0xfffffff009ff8344: mov      x0, x16
+0xfffffff009ff8348: bl       #0xfffffff009fc4904
+0xfffffff009ff834c: mov      x1, x0
+0xfffffff009ff8350: adrp     x3, #0xfffffff007b52000
+0xfffffff009ff8354: add      x3, x3, #0x935  ; "forbidden-rootless-xattr"
+0xfffffff009ff8358: mov      w19, #1
+0xfffffff009ff835c: mov      w0, #1
+0xfffffff009ff8360: mov      x2, #0
+0xfffffff009ff8364: mov      x4, #0
+0xfffffff009ff8368: bl       #0xfffffff009fc3ac0
+0xfffffff009ff836c: b        #0xfffffff009ff8308
+
+== 2. Controle de classe par entitlement (0x9ff8954..0x9ff89f0)
+0xfffffff009ff8954: pacibsp  
+0xfffffff009ff8958: stp      x22, x21, [sp, #-0x30]!
+0xfffffff009ff895c: stp      x20, x19, [sp, #0x10]
+0xfffffff009ff8960: stp      x29, x30, [sp, #0x20]
+0xfffffff009ff8964: add      x29, sp, #0x20
+0xfffffff009ff8968: mov      x19, x0
+0xfffffff009ff896c: ldr      x20, [x0, #0x18]
+0xfffffff009ff8970: adrp     x21, #0xfffffff007a33000
+0xfffffff009ff8974: add      x21, x21, #0x901  ; "com.apple.rootless.storage."
+0xfffffff009ff8978: mov      x0, x21
+0xfffffff009ff897c: bl       #0xfffffff009ffc208
+0xfffffff009ff8980: mov      x2, x0
+0xfffffff009ff8984: ldr      x3, [x19, #0x130]
+0xfffffff009ff8988: mov      x0, x20
+0xfffffff009ff898c: mov      x1, x21
+0xfffffff009ff8990: bl       #0xfffffff009ff89f0
+0xfffffff009ff8994: tbz      w0, #0, #0xfffffff009ff89ac
+0xfffffff009ff8998: mov      w0, #1
+0xfffffff009ff899c: ldp      x29, x30, [sp, #0x20]
+0xfffffff009ff89a0: ldp      x20, x19, [sp, #0x10]
+0xfffffff009ff89a4: ldp      x22, x21, [sp], #0x30
+0xfffffff009ff89a8: retab    
+0xfffffff009ff89ac: ldr      x20, [x19, #0x18]
+0xfffffff009ff89b0: adrp     x21, #0xfffffff007a33000
+0xfffffff009ff89b4: add      x21, x21, #0x91d  ; "com.apple.private.security.storage."
+0xfffffff009ff89b8: mov      x0, x21
+0xfffffff009ff89bc: bl       #0xfffffff009ffc208
+0xfffffff009ff89c0: mov      x2, x0
+0xfffffff009ff89c4: ldr      x3, [x19, #0x130]
+0xfffffff009ff89c8: mov      x0, x20
+0xfffffff009ff89cc: mov      x1, x21
+0xfffffff009ff89d0: ldp      x29, x30, [sp, #0x20]
+0xfffffff009ff89d4: ldp      x20, x19, [sp, #0x10]
+0xfffffff009ff89d8: ldp      x22, x21, [sp], #0x30
+0xfffffff009ff89dc: autibsp  
+0xfffffff009ff89e0: eor      x16, x30, x30, lsl #1
+0xfffffff009ff89e4: tbz      x16, #0x3e, #0xfffffff009ff89ec
+0xfffffff009ff89e8: brk      #0xc471
+0xfffffff009ff89ec: b        #0xfffffff009ff89f0
+
+== 3. References de donnees / contexte 0x80000008
+check_class_ent 0xfffffff009ff8954 data refs: []
+ent_lookup 0xfffffff009ff89f0 data refs: []
+xattr_check 0xfffffff009ff82c8 data refs: []
+fn_8374 0xfffffff009ff8374 data refs: []
+fn_94a8 0xfffffff009ff94a8 data refs: []
+convert_dv_path 0xfffffff009ff9108 data refs: []
+fn_8f80 0xfffffff009ff8f80 data refs: []
+0xfffffff009ff5754 cmp w2, #0 | mov w8, #-0x80000000 | mov w9, #2 | movk w9, #0x8000, lsl #16 | csel w20, w9, w8, ne | cbz w3, #0xfffffff009ff577c | mov x0, x19
+0xfffffff009ff82f8 mov x19, x0 | bl #0xfffffff009ffb938 | mov w8, #8 | movk w8, #0x8000, lsl #16 | tst w0, w8 | b.eq #0xfffffff009ff8318 | mov w19, #0

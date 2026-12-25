@@ -105,3 +105,20 @@ Tous les rapports sont dans `agents/<nom>/RAPPORT.md` (labo Linux x86_64 + stati
 | [`iohid-digitizer/RAPPORT.md`](iohid-digitizer/RAPPORT.md) | Audit des diffs IOHID digitizer (27.4b1) | 5 grosses fonctions = nettoyage/features (événement vendorDefined 0x2003, `relativeScanTime`) ; pas de 2ᵉ correctif mémoire ; HID virtuel toujours hors d'atteinte d'une app |
 
 Voir `docs/state-of-play.md` §2.6 (synthèse) et `agents/chain-ios/RAPPORT.md` (plan M0→M9).
+
+## Sous-agents du 2026-12-25 (vagues 12–13, IA 1 — 10 dossiers)
+
+Tous les rapports sont dans `agents/<nom>/RAPPORT.md` (labo Linux x86_64 + statique `libsqlite3.dylib` 27.3 ; aucun test iPhone — directive `d367d03`). Synthèse : `docs/state-of-play.md` §2.7.
+
+| Dossier | Sujet | Résultat clé |
+| --- | --- | --- |
+| [`jop-firstfree/RAPPORT.md`](jop-firstfree/RAPPORT.md) | 1er free contrôlé après swap `xFree` | 9 opcodes : pivot, 4 `SetCookie` `[fn][x0]`, `OP_Blob P1=1250`, `OP_Concat` (2504 o), `OP_Move` (libère → `sqlite3_free`), `Halt` → 1er free = tampon attaquant, `fn(x0)` dès n=1 (12/12 runs) ; lookaside ≤ 1200 o contourne `sqlite3_free` |
+| [`jop-callsite/RAPPORT.md`](jop-callsite/RAPPORT.md) | Sites d'appel signés à arguments attaquant | **`xLog` 0x1edec2378** : `OP_Halt p1=11` → `sqlite3VdbeLogAbort` → `sqlite3_log` → `xLog(pLogArg, rc, zMsg)` ; 40 o écrits → `fn(arg)` ; collations (`vdbeCompareMemString` 0x19e84c9d0, `xCmp` sur tas), `xSFunc`, vtabs, VFS écartés |
+| [`xlog-lab/RAPPORT.md`](xlog-lab/RAPPORT.md) | Démo labo route `xLog` | 12 opcodes dynamiques (1 pivot + 10 `SetCookie` + `Halt p1=11`) : 12/12 runs, `fn(arg)` exact (variant courte + 10 dwords), contrôle négatif `xLog=NULL` ; un seul appel `xLog` |
+| [`blueprint-root/RAPPORT.md`](blueprint-root/RAPPORT.md) | Plan d'ensemble étape 2 (statique) | **Numérotation VDBE Apple ≠ vanilla** (`IfNotOpen` à 25 ; `Halt` 72, `SetCookie` 102, `Blob` 79, `Move` 81…) ; chemin `OP_Halt`→`xLog` et handler `SetCookie` revérifiés ; 3 plans générés (12/19/13 opcodes, framing OK) ; ≈ 20–29 sauvegardes |
+| [`jop-step2/RAPPORT.md`](jop-step2/RAPPORT.md) | Étape 2 JOP : 2 arguments choisis | `P2` signé 32 bits → 20 écritures 4 o dans ±8 GiB (labo) ; `aSyscall.munmap` ← `F` + `T = 0x19e7eb618` (`unixClose`) + fausse `unixFile` → `F(arg0, arg1)` ; `F` = write-8 arbitraire (`0x19e803ff8`…), write-32, copie de pointeur signé, syscalls 2 args ; pas de ≥3 args, pas de `_mmap`, pas de code exec |
+| [`write80-lab/RAPPORT.md`](write80-lab/RAPPORT.md) | Écriture multi-mots / éparse (labo) | 72 o contigus (18 dwords) en statique, 52 o en dynamique ; chemin high32 différent démontré ; mitigation framing `0x01` par `P2=0x80000000+k` (20/20) ; démo 48 o (slot + structure) ; dynamique ~1–2 % d'échecs |
+| [`sqlite-ndays-2612/RAPPORT.md`](sqlite-ndays-2612/RAPPORT.md) | Correctifs SQLite post-avril 2026 vs 27.3 | 27.3 contient déjà les correctifs FTS5 du 11/05 (3.53.2) ; CVE-2026-11824/11822 fermés ; ouvert : `fts5ChunkIterate` `nChunk<0` (forum 29/10, garde absente à 0x19e90181c) → 5 o bornés (faible) ; CVE-2026-119375 reproduit en 3.53.0 |
+| [`wal-leak-273/RAPPORT.md`](wal-leak-273/RAPPORT.md) | CVE-2026-119375 dans 27.3 | **Correctif présent** : `readDbPage` 0x19e7ac0a0 → `bzero(queue)` + clamp avant `xRead` → fermé (corrige l'hypothèse « probablement ouvert ») |
+| [`post-root-273/RAPPORT.md`](post-root-273/RAPPORT.md) | Ce que root dans BackupAgent2 permet | Entitlements vérifiés (62 clés ; `com.apple.rootless.install`, 7 classes `storage.*`, `mobileinstall.allowedSPI`) ; bit de credence 0x8 (AMFI) ; SPI = apps signées seulement ; restauration = données ; pas de persistance de code |
+| [`rootless-data/RAPPORT.md`](rootless-data/RAPPORT.md) | Classes rootless modifiables par root | Table statique classe→chemin du kext sandbox (128 chaînes) ; `trustd-private` → `/private/var/protected/trustd/private` (magasin de confiance admin) = piste data-only persistante ; pas de code exec/bypass/persistance |

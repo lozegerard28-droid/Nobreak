@@ -1,0 +1,27 @@
+framing: (True, 1)
+VACUUM main INTO '/tmp/jop-step2/aw/opfar.db': rc=11 extended=11 err=database disk image is malformed
+NBSETCOOKIE iDb=2 idx=2 val=00000004 pPage1=0x7db762be64b8 aData=0x7db762be6030 aOp=0x7db762c15000 aMem=0x7db762c59a80 rel_aData=1240 P2_aData=301 P2_aDataHi=302
+NBSETCOOKIE iDb=2 idx=5 val=00000001 pPage1=0x7db762be64b8 aData=0x7db762be6030 aOp=0x7db762c15000 aMem=0x7db762c59a80 rel_aData=1240 P2_aData=301 P2_aDataHi=302
+NBSETCOOKIE iDb=2 idx=1 val=00000001 pPage1=0x7db762be64b8 aData=0x7db762be6030 aOp=0x7db762c15000 aMem=0x7db762c59a80 rel_aData=1240 P2_aData=301 P2_aDataHi=302
+NBSETCOOKIE iDb=2 idx=1 val=00000002 pPage1=0x7db762be64b8 aData=0x7db762be6030 aOp=0x7db762c15000 aMem=0x7db762bd1000 rel_aData=1240 P2_aData=301 P2_aDataHi=302
+NBSETCOOKIE iDb=2 idx=1 val=00000003 pPage1=0x7db762be64b8 aData=0x7db762be6030 aOp=0x7db762c15000 aMem=0x7db762c59a80 rel_aData=1240 P2_aData=301 P2_aDataHi=302
+NBSETCOOKIE iDb=2 idx=1 val=00000004 pPage1=0x7db762be64b8 aData=0x7db762be6030 aOp=0x7db762c15000 aMem=0x7db762c59a80 rel_aData=1240 P2_aData=301 P2_aDataHi=302
+NBSETCOOKIE iDb=2 idx=1 val=00000005 pPage1=0x7db762be64b8 aData=0x7db762be6030 aOp=0x7db762c15000 aMem=0x7db762bd1000 rel_aData=1240 P2_aData=301 P2_aDataHi=302
+NBSETCOOKIE iDb=2 idx=1 val=00000006 pPage1=0x7db762be64b8 aData=0x7db762be6030 aOp=0x7db762c15000 aMem=0x7db762c59a80 rel_aData=1240 P2_aData=301 P2_aDataHi=302
+NBSETCOOKIE iDb=2 idx=1 val=00000007 pPage1=0x7db762be64b8 aData=0x7db762be6030 aOp=0x7db762c15000 aMem=0x7db762c59a80 rel_aData=1240 P2_aData=301 P2_aDataHi=302
+NBSETCOOKIE iDb=2 idx=1 val=00000008 pPage1=0x7db762be64b8 aData=0x7db762be6030 aOp=0x7db762c15000 aMem=0x7db762bd1000 rel_aData=1240 P2_aData=301 P2_aDataHi=302
+NBSETCOOKIE iDb=2 idx=1 val=00000009 pPage1=0x7db762be64b8 aData=0x7db762be6030 aOp=0x7db762c15000 aMem=0x7db762c59a80 rel_aData=1240 P2_aData=301 P2_aDataHi=302
+NBSETCOOKIE iDb=2 idx=1 val=0000000a pPage1=0x7db762be64b8 aData=0x7db762be6030 aOp=0x7db762c15000 aMem=0x7db762bd1000 rel_aData=1240 P2_aData=301 P2_aDataHi=302
+NBSETCOOKIE iDb=2 idx=301 val=dcffff3f pPage1=0x7db762be64b8 aData=0x7db762be6030 aOp=0x7db762bc2000 aMem=0x7db762b99380 rel_aData=1240 P2_aData=301 P2_aDataHi=302
+NBSETCOOKIE iDb=2 idx=-1024 val=ddccbbaa pPage1=0x7db762be64b8 aData=0x7db73fffffdc aOp=0x7db762bc2000 aMem=0x7db762b99380 rel_aData=582903084 P2_aData=145725762 P2_aDataHi=145725763
+NBSETCOOKIE iDb=2 idx=0 val=44332211 pPage1=0x7db762be64b8 aData=0x7db73fffffdc aOp=0x7db762bc2000 aMem=0x7db762b99380 rel_aData=582903084 P2_aData=145725762 P2_aDataHi=145725763
+NBSETCOOKIE iDb=2 idx=256 val=68245713 pPage1=0x7db762be64b8 aData=0x7db73fffffdc aOp=0x7db762bc2000 aMem=0x7db762b99380 rel_aData=582903084 P2_aData=145725762 P2_aDataHi=145725763
+NBSETCOOKIE iDb=2 idx=1024 val=88776655 pPage1=0x7db762be64b8 aData=0x7db73fffffdc aOp=0x7db762bc2000 aMem=0x7db762b99380 rel_aData=582903084 P2_aData=145725762 P2_aDataHi=145725763
+NBSETCOOKIE iDb=2 idx=301 val=dcffff3f pPage1=0x7db762be64b8 aData=0x7db73fffffdc aOp=0x7db762bc2000 aMem=0x7db762b99380 rel_aData=582903084 P2_aData=145725762 P2_aDataHi=145725763
+NBSETCOOKIE iDb=2 idx=-1024 val=ddccbbaa pPage1=0x7db762be64b8 aData=0x7db73fffffdc aOp=0x7db762bc2000 aMem=0x7db762b99380 rel_aData=582903084 P2_aData=145725762 P2_aDataHi=145725763
+NBSETCOOKIE iDb=2 idx=0 val=44332211 pPage1=0x7db762be64b8 aData=0x7db73fffffdc aOp=0x7db762bc2000 aMem=0x7db762b99380 rel_aData=582903084 P2_aData=145725762 P2_aDataHi=145725763
+NBSETCOOKIE iDb=2 idx=256 val=68245713 pPage1=0x7db762be64b8 aData=0x7db73fffffdc aOp=0x7db762bc2000 aMem=0x7db762b99380 rel_aData=582903084 P2_aData=145725762 P2_aDataHi=145725763
+NBSETCOOKIE iDb=2 idx=1024 val=88776655 pPage1=0x7db762be64b8 aData=0x7db73fffffdc aOp=0x7db762bc2000 aMem=0x7db762b99380 rel_aData=582903084 P2_aData=145725762 P2_aDataHi=145725763
+XZ_PIVOT_VALUE=11223344 qword=0000000011223344
+NB_FAR_DUMP base-0x1000(P2=-0x400)=aabbccdd base-0x400(P2=-0x100)=00000000 base+0x400(P2=+0x100)=13572468 base+0x1000(P2=+0x400)=55667788
+RESULT: SIGNED-INDEX OK

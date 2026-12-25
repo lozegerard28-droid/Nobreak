@@ -1,0 +1,9 @@
+W80_CANARY2=0x7ffe80001000 low=80001000
+NBSETCOOKIE iDb=2 idx=301 val=e8d4b3f7 pPage1=0x7ffff7b3d4b8 aData=0x7ffff7b3d030 aOp=0x7ffff7b19000 aMem=0x7ffff7af0380 rel_aData=1240 P2_aData=301 P2_aDataHi=302
+NBSETCOOKIE iDb=2 idx=0 val=fe7f0000 pPage1=0x7ffff7b3d4b8 aData=0x7ffff7b3d4e8 aOp=0x7ffff7b19000 aMem=0x7ffff7af0380 rel_aData=32 P2_aData=-1 P2_aDataHi=0
+NBSETCOOKIE iDb=2 idx=571674301 val=d4c3b2a1 pPage1=0x7ffff7b3d4b8 aData=0x7ffef7b3d4e8 aOp=0x7ffff7b19000 aMem=0x7ffff7af0380 rel_aData=4294967328 P2_aData=1073741823 P2_aDataHi
+NBSETCOOKIE iDb=2 idx=571674302 val=1807f6e5 pPage1=0x7ffff7b3d4b8 aData=0x7ffef7b3d4e8 aOp=0x7ffff7b19000 aMem=0x7ffff7af0380 rel_aData=4294967328 P2_aData=1073741823 P2_aDataHi
+NBSETCOOKIE iDb=2 idx=571674303 val=5c4b3a29 pPage1=0x7ffff7b3d4b8 aData=0x7ffef7b3d4e8 aOp=0x7ffff7b19000 aMem=0x7ffff7af0380 rel_aData=4294967328 P2_aData=1073741823 P2_aDataHi
+NBSETCOOKIE iDb=2 idx=571674304 val=908f7e6d pPage1=0x7ffff7b3d4b8 aData=0x7ffef7b3d4e8 aOp=0x7ffff7b19000 aMem=0x7ffff7af0380 rel_aData=4294967328 P2_aData=1073741823 P2_aDataHi
+NBSETCOOKIE iDb=2 idx=301 val=e8d4b3f7 pPage1=0x7ffff7b3d4b8 aData=0x7ffef7b3d4e8 aOp=0x7ffff7b19000 aMem=0x7ffff7af0380 rel_aData=4294967328 P2_aData=1073741823 P2_aDataHi=10737
+W80DUMP canary2 +000: d4 c3 b2 a1 18 07 f6 e5 5c 4b 3a 29 90 8f 7e 6d

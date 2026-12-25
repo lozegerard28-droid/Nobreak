@@ -1,0 +1,14 @@
+; function 0x19e84c9d0..0x19e84ca04
+0x19e84c9d0: ldrb w8, [x0, #0x16]                      
+0x19e84c9d4: ldrb w9, [x2, #8]                         
+0x19e84c9d8: cmp w8, w9                                
+0x19e84c9dc: b.ne #0x19e84ca00                         
+0x19e84c9e0: ldp x8, x5, [x2, #0x10]                   
+0x19e84c9e4: ldr w9, [x0, #0x10]                       
+0x19e84c9e8: ldr x2, [x0, #8]                          
+0x19e84c9ec: ldr w3, [x1, #0x10]                       
+0x19e84c9f0: ldr x4, [x1, #8]                          
+0x19e84c9f4: mov x0, x8                                
+0x19e84c9f8: mov x1, x9                                
+0x19e84c9fc: braaz x5                                  
+0x19e84ca00: b #0x19e84caf0                              ; func 0x19e84caf0

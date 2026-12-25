@@ -1,4 +1,4 @@
-# Nobreak — State of Play (2026-12-23)
+# Nobreak — State of Play (2026-12-25)
 
 **Status: research phase.** Nobreak is a jailbreak-first project. The main goal is the most
 complete jailbreak possible on iOS 27.3 (iPhone 13 Pro, A15). A TrollStore-like permanent
@@ -364,6 +364,74 @@ All of this is lab (Linux x86_64, SQLite 3.53.0/3.54.0, simulated XZone) or stat
   The 27.3.1 MobileBackup fix exempts only 5 Messages paths (an app-container DB would still be
   compacted on 27.3.1). CoreTrust: note 07 (IA 3) — composite ML-DSA subsystem analysed, no
   exploit.
+
+### 2.7 SQLite exploit chain 27.3 — escalation progress, 25 Dec 2026 (lab + static)
+
+All lab (Linux x86_64, SQLite 3.54.0, simulated XZone, `-no-pie`, no PAC) or static on
+`libsqlite3.dylib` 27.3 (`9e269802…`). **No device test** (directive `d367d03`). Reports:
+`agents/jop-firstfree`, `jop-callsite`, `jop-step2`, `write80-lab`, `sqlite-ndays-2612`,
+`post-root-273`, `xlog-lab`, `wal-leak-273`, `rootless-data`, `blueprint-root`.
+
+- **First controlled `sqlite3_free` after the `xFree` swap (lab)** (`jop-firstfree`): 9 opcodes
+  after the trampoline — pivot, 4 `SetCookie` writing `[fn][x0]` (16 bytes) to a scratch
+  relative to the leak, `OP_Blob P1=1250 P2=1 P4=leak+0x20`, `OP_Concat 1,1,1` (dynamic 2504-byte
+  copy), `OP_Move 0,1,1` (frees `r1`'s `zMalloc` → `sqlite3_free`), `OP_Halt`. The first free
+  after the write is the attacker buffer; the gadget call `fn(x0)` fires at n=1 (12/12 runs,
+  ASLR varied). Pitfall: buffers ≤ 1200 bytes come from lookaside (freed by `lookasideFree`, not
+  `sqlite3_free`) → the copy must exceed `lookaside.sz`. `jop-lab` v3 first free (56 bytes) = an
+  `Fts5Data` freed in `fts5SegIterNextPage`, not controllable.
+- **`xLog` call site — synchronous trigger, no free ordering (static + lab)** (`jop-callsite`,
+  `xlog-lab`): any VDBE that ends in error calls `sqlite3VdbeLogAbort` (0x19e846e74) →
+  `_sqlite3_log` (0x19e7ab014) → `xLog(pLogArg, rc, zMsg)` (`blraaz` 0x19e7ab0e4, x0 =
+  `[0x1edec2380]`). Injected program: 1 pivot + 10 `SetCookie` (40 bytes at
+  `T = 0x1edec2378 + slide`: `xLog = S(gadget 0x19e913078)`, `pLogArg = T`, fake struct
+  `[T+0x18] = S(fn)`, `[T+0x20] = arg`) + `OP_Halt p1=11` = 12 opcodes. **Lab: 12/12 runs** (short
+  and full 10-dword variants), `fn(arg)` with exact 64-bit arg; one log call per run; negative
+  control (no write): `xLog = NULL`, no call.
+- **Apple VDBE opcode numbering differs from vanilla 3.54.0 (static, important)**
+  (`blueprint-root`): Apple inserts its own `IfNotOpen` at index 25 and permutes some opcodes
+  (142 names differ). `sqlite3OpcodeName` table 0x1e0d43d78: `Goto` 9, `Halt` 72 (vanilla 71),
+  `SetCookie` 102 (vanilla 101), `Blob` 79, `Move` 81, `Concat` 112, `Integer` 73… (re-verified
+  independently from the table). All lab generators emit vanilla numbers (101 = `ReadCookie` on
+  device) → regenerate with Apple numbers (`agents/blueprint-root/scripts/gen_stage2_static.py`,
+  `out/apple_ops.tsv`). `OP_Halt` error path and `OP_SetCookie` handler (0x19e7c0a0c →
+  `sqlite3BtreeUpdateMeta` 0x19e80d7e0 → `put4byte(aData+36+4*sxtw(P2))`, P2 signed 32-bit)
+  re-verified in Apple 27.3. Plans (Apple numbers, framing OK, not executed on arm64e):
+  `xlog_gadget` 12 opcodes, `xlog_unixclose` 19, `xlog_direct` 13. Budget ≈ 20–29 backups same
+  boot (3 for the slide, 8 reads per signed slot, 1 static).
+- **Write reach (lab)** (`jop-step2`, `write80-lab`): after one pivot, `P2` is a signed 32-bit
+  index → up to 20 independent 4-byte writes within ±8 GiB (same high32); contiguous 18 dwords
+  (72 bytes) static / 13 dwords dynamic; general high32-different path (4 opcodes) demonstrated
+  under `setarch -R`; framing `0x01` mitigation `P2=0x80000000+k` (20/20 runs). Dynamic payload
+  reliability ~1–2 % failures; static 20/20.
+- **Step 2 JOP (static)** (`jop-step2`): best 2-argument site — swap `aSyscall.munmap`
+  (0x1ef3aacd0, writable) with a copied signed pointer to `F`, then `T = 0x19e7eb618`
+  (`unixClose`, slot 0x1e4153eb0) with a fake `unixFile` at A0 → `F(arg0=[A0+0x68],
+  arg1=[A0+0x58])` (two chosen 64-bit args). Useful F: unconditional write-8 thunks
+  (`0x19e803ff8`…: `*(u64*)[x1] = *(u64*)[x0+off]`), write-32 0x19e8c9fe4, signed-pointer copy
+  from a slot (no need to know its value); 2-arg syscalls (stat, fstat, ftruncate, access,
+  mkdir, rmdir, unlink, fchmod, getcwd). Negative: no site with ≥3 value args; `_mmap` (6 args)
+  not reachable; still **no code execution** (no execve/system/mprotect/dlopen in the universe;
+  copies only; TXM).
+- **SQLite fixes status 27.3** (`sqlite-ndays-2612`, `wal-leak-273`): Apple 27.3 already contains
+  the 11 May 2026 FTS5 fixes (3.53.2: `fts5LeafRead` 0x19e8f4630 bounds, `fts5SegIterSeekInit`/
+  `fts5LeafSeek` 0x19e8fb594) and the CVE-2026-119375 WAL page-size mismatch fix (`readDbPage`
+  0x19e7ac0a0: `bzero` of the page tail + clamp before the signed read) → both closed;
+  CVE-2026-11824/11822 (FTS5 overflow, 339 bytes beyond in 3.53.0, 4k−61) closed in 27.3. Open in
+  27.3: forum bug of 29 Oct 2026 (`fts5ChunkIterate`, nChunk<0, check-in 02e598c973; guard absent
+  at 0x19e90181c) → lab 3.53.0: 5-byte bounded overflow into a 64-byte `Fts5Buffer`; weak.
+- **After root (static/documentary)** (`post-root-273`, `rootless-data`): entitlements verified
+  on both plists — BackupAgent2 (62 keys) has `com.apple.rootless.install`, 7 `storage.*` classes,
+  `mobileinstall.allowedSPI`; only backupd adds `InstallCoordination.allowed`, `vfs.open-by-id`,
+  `/var/` exception. AMFI maps `com.apple.rootless.install` to cred bit 0x8; the sandbox kext
+  allows writing xattr `com.apple.rootless` files with 0x80000008 and has a static class→path
+  table (128 strings): `trustd-private` → `/private/var/protected/trustd/private`, `TCC` →
+  `/Library/TCC`, `amfid` → `/private/var/db/amfid`, `mis-profiles` →
+  `/private/var/MobileDevice/ProvisioningProfiles`, `Lockdown` → `/private/var/root/Library/
+  Lockdown`… BackupAgent2's classes include `trustd-private` (admin trust store) — potential
+  persistent data-only TLS trust store modification; **no code execution, signature bypass or
+  persistence for code found**. `rootless.install` is not a signature bypass; MobileInstallation
+  SPI accept only signed apps; restore domains alter data, not code.
 
 ---
 

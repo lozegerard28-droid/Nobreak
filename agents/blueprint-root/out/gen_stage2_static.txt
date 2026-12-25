@@ -1,0 +1,107 @@
+# gen_stage2_static.py - Apple 27.3 opcode numbers (Halt=72, SetCookie=102, Goto=9, ...)
+# NOTE: S(...) defaults are raw file words (placeholders), not runtime PAC values.
+
+== xlog_direct : xLog = S(unixClose) direct; pLogArg = A0 -> F(arg0,arg1)
+   slide=0xa4c0000  T=0x1f8382378  pivot P2=301  A0=0x1f5f58800
+   11 SetCookie + pivot + Halt = 13 opcodes (static mount: slots 0..12, max 20; slot 21+ forbidden: nExec overlaps apCsr) ; trampoline mount (<=12) : static only
+     slot  0: opcode 102 SetCookie p1=2 p2=301 p3=0x542338f8
+     slot  1: opcode 102 SetCookie p1=2 p2=0 p3=0x18b67e1e
+     slot  2: opcode 102 SetCookie p1=2 p2=1 p3=0x00001080
+     slot  3: opcode 102 SetCookie p1=2 p2=2 p3=0x0088f5f5
+     slot  4: opcode 102 SetCookie p1=2 p2=3 p3=0x01000000
+     slot  5: opcode 102 SetCookie p1=2 p2=-9479876 p3=0xc0aa3aef
+     slot  6: opcode 102 SetCookie p1=2 p2=-9479875 p3=0x01000000
+     slot  7: opcode 102 SetCookie p1=2 p2=-9479880 p3=0x88776655
+     slot  8: opcode 102 SetCookie p1=2 p2=-9479879 p3=0x44332211
+     slot  9: opcode 102 SetCookie p1=2 p2=-9479896 p3=0xffffffff
+     slot 10: opcode 102 SetCookie p1=2 p2=5481046 p3=0xf83f801e
+     slot 11: opcode 102 SetCookie p1=2 p2=5481047 p3=0x00001080
+     slot 12: opcode  72 Halt      p1=11 p2=2 p3=0x00000000
+   writes (11 dwords):
+     P2=         +0  [0x1f8382378] <- 0x1e7eb618
+     P2=         +1  [0x1f838237c] <- 0x80100000
+     P2=         +2  [0x1f8382380] <- 0xf5f58800
+     P2=         +3  [0x1f8382384] <- 0x00000001
+     P2=   -9479876  [0x1f5f58868] <- 0xef3aaac0
+     P2=   -9479875  [0x1f5f5886c] <- 0x00000001
+     P2=   -9479880  [0x1f5f58858] <- 0x55667788
+     P2=   -9479879  [0x1f5f5885c] <- 0x11223344
+     P2=   -9479896  [0x1f5f58818] <- 0xffffffff
+     P2=   +5481046  [0x1f986acd0] <- 0x1e803ff8
+     P2=   +5481047  [0x1f986acd4] <- 0x80100000
+   framing ok=True  sha256=0431d03cbac2bbe7
+   wrote out/payload_demo/xlog_direct.bin
+
+== xlog_gadget : xLog -> G(gadget) -> fn(arg)
+   slide=0xa4c0000  T=0x1f8382378  pivot P2=301  A0=0x1f5f58800
+   10 SetCookie + pivot + Halt = 12 opcodes (static mount: slots 0..11, max 20; slot 21+ forbidden: nExec overlaps apCsr) ; trampoline mount (<=12) : OK
+     slot  0: opcode 102 SetCookie p1=2 p2=301 p3=0x542338f8
+     slot  1: opcode 102 SetCookie p1=2 p2=8 p3=0x88776655
+     slot  2: opcode 102 SetCookie p1=2 p2=9 p3=0x44332211
+     slot  3: opcode 102 SetCookie p1=2 p2=6 p3=0x18b67e1e
+     slot  4: opcode 102 SetCookie p1=2 p2=7 p3=0x00001080
+     slot  5: opcode 102 SetCookie p1=2 p2=4 p3=0x00000000
+     slot  6: opcode 102 SetCookie p1=2 p2=5 p3=0x00000000
+     slot  7: opcode 102 SetCookie p1=2 p2=2 p3=0x782338f8
+     slot  8: opcode 102 SetCookie p1=2 p2=3 p3=0x01000000
+     slot  9: opcode 102 SetCookie p1=2 p2=0 p3=0x7830911e
+     slot 10: opcode 102 SetCookie p1=2 p2=1 p3=0x00002080
+     slot 11: opcode  72 Halt      p1=11 p2=2 p3=0x00000000
+   writes (10 dwords):
+     P2=         +8  [0x1f8382398] <- 0x55667788
+     P2=         +9  [0x1f838239c] <- 0x11223344
+     P2=         +6  [0x1f8382390] <- 0x1e7eb618
+     P2=         +7  [0x1f8382394] <- 0x80100000
+     P2=         +4  [0x1f8382388] <- 0x00000000
+     P2=         +5  [0x1f838238c] <- 0x00000000
+     P2=         +2  [0x1f8382380] <- 0xf8382378
+     P2=         +3  [0x1f8382384] <- 0x00000001
+     P2=         +0  [0x1f8382378] <- 0x1e913078
+     P2=         +1  [0x1f838237c] <- 0x80200000
+   framing ok=True  sha256=40cf01ae202b7267
+   wrote out/payload_demo/xlog_gadget.bin
+
+== xlog_unixclose : xLog -> G -> unixClose(A0) -> F(arg0, arg1)
+   slide=0xa4c0000  T=0x1f8382378  pivot P2=301  A0=0x1f5f58800
+   17 SetCookie + pivot + Halt = 19 opcodes (static mount: slots 0..18, max 20; slot 21+ forbidden: nExec overlaps apCsr) ; trampoline mount (<=12) : static only
+     slot  0: opcode 102 SetCookie p1=2 p2=301 p3=0x542338f8
+     slot  1: opcode 102 SetCookie p1=2 p2=8 p3=0x0088f5f5
+     slot  2: opcode 102 SetCookie p1=2 p2=9 p3=0x01000000
+     slot  3: opcode 102 SetCookie p1=2 p2=6 p3=0x18b67e1e
+     slot  4: opcode 102 SetCookie p1=2 p2=7 p3=0x00001080
+     slot  5: opcode 102 SetCookie p1=2 p2=4 p3=0x00000000
+     slot  6: opcode 102 SetCookie p1=2 p2=5 p3=0x00000000
+     slot  7: opcode 102 SetCookie p1=2 p2=2 p3=0x782338f8
+     slot  8: opcode 102 SetCookie p1=2 p2=3 p3=0x01000000
+     slot  9: opcode 102 SetCookie p1=2 p2=0 p3=0x7830911e
+     slot 10: opcode 102 SetCookie p1=2 p2=1 p3=0x00002080
+     slot 11: opcode 102 SetCookie p1=2 p2=-9479876 p3=0xc0aa3aef
+     slot 12: opcode 102 SetCookie p1=2 p2=-9479875 p3=0x01000000
+     slot 13: opcode 102 SetCookie p1=2 p2=-9479880 p3=0x88776655
+     slot 14: opcode 102 SetCookie p1=2 p2=-9479879 p3=0x44332211
+     slot 15: opcode 102 SetCookie p1=2 p2=-9479896 p3=0xffffffff
+     slot 16: opcode 102 SetCookie p1=2 p2=5481046 p3=0xf83f801e
+     slot 17: opcode 102 SetCookie p1=2 p2=5481047 p3=0x00001080
+     slot 18: opcode  72 Halt      p1=11 p2=2 p3=0x00000000
+   writes (17 dwords):
+     P2=         +8  [0x1f8382398] <- 0xf5f58800
+     P2=         +9  [0x1f838239c] <- 0x00000001
+     P2=         +6  [0x1f8382390] <- 0x1e7eb618
+     P2=         +7  [0x1f8382394] <- 0x80100000
+     P2=         +4  [0x1f8382388] <- 0x00000000
+     P2=         +5  [0x1f838238c] <- 0x00000000
+     P2=         +2  [0x1f8382380] <- 0xf8382378
+     P2=         +3  [0x1f8382384] <- 0x00000001
+     P2=         +0  [0x1f8382378] <- 0x1e913078
+     P2=         +1  [0x1f838237c] <- 0x80200000
+     P2=   -9479876  [0x1f5f58868] <- 0xef3aaac0
+     P2=   -9479875  [0x1f5f5886c] <- 0x00000001
+     P2=   -9479880  [0x1f5f58858] <- 0x55667788
+     P2=   -9479879  [0x1f5f5885c] <- 0x11223344
+     P2=   -9479896  [0x1f5f58818] <- 0xffffffff
+     P2=   +5481046  [0x1f986acd0] <- 0x1e803ff8
+     P2=   +5481047  [0x1f986acd4] <- 0x80100000
+   framing ok=True  sha256=c6495f31c4f1da40
+   wrote out/payload_demo/xlog_unixclose.bin
+
+ALL FRAMING OK
