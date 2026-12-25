@@ -1,0 +1,4 @@
+OPEN64 /tmp/rootfilewrite/rw_h0.db flags=0xa0000 mode=0644 -> fd=3
+OPEN64 /tmp/rootfilewrite/orw_h0.db flags=0xa0042 mode=0644 -> fd=5
+UNLINK /tmp/rootfilewrite/orw_h0.db-journal -> 0
+OPEN64 /tmp/rootfilewrite/orw_h0.db-journal flags=0xa0042 mode=0644 -> fd=6

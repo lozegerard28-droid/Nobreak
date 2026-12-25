@@ -1,0 +1,113 @@
+libs scanned: 43
+  CoreFoundation text=0x1d4f6c syms=12743
+  Foundation text=0xc1c554 syms=80967
+  MobileBackup text=0x2e2f0 syms=2494
+  libc++.1.dylib text=0x696cc syms=3894
+  libdispatch.dylib text=0x3e058 syms=1961
+  libobjc.A.dylib text=0x3cb88 syms=1273
+  libsystem_blocks.dylib text=0x1f10 syms=131
+  libsystem_c.dylib text=0x79274 syms=2260
+  libsystem_info.dylib text=0x248b4 syms=1094
+  libsystem_kernel.dylib text=0x35098 syms=1656
+  libsystem_malloc.dylib text=0x43970 syms=1270
+  libsystem_platform.dylib text=0x7298 syms=302
+  libsystem_pthread.dylib text=0xa67c syms=352
+  libsystem_trace.dylib text=0x1bd88 syms=574
+  libxpc.dylib text=0x531ec syms=2228
+  AppSupport text=0x2e038 syms=1956
+  CFNetwork text=0x259214 syms=20287
+  CoreTelephony text=0x1d2228 syms=27560
+  IOKit text=0xa3138 syms=4309
+  ImageIO text=0x50aca0 syms=34503
+  InstallCoordination text=0x70a60 syms=4142
+  MobileDeviceLink text=0xcce8 syms=270
+  MobileInstallation text=0x297e8 syms=1260
+  MobileKeyBag text=0x16764 syms=747
+  Security text=0x185074 syms=13429
+  StreamingZip text=0x12330 syms=396
+  SystemConfiguration text=0x79a70 syms=2152
+  libMobileGestalt.dylib text=0x6c82c syms=1379
+  libSystem.B.dylib text=0x654 syms=30
+  libarchive.2.dylib text=0xe2ccc syms=2411
+  libcompression.dylib text=0x64844 syms=665
+  libcorecrypto.dylib text=0x8c5b8 syms=3111
+  liblockdown.dylib text=0x5d28 syms=266
+  libmis.dylib text=0x3f630 syms=629
+  libswiftCore.dylib text=0x4b11fc syms=35076
+  libsystem_coreservices.dylib text=0x18a0 syms=102
+  libsystem_darwin.dylib text=0x6624 syms=213
+  libsystem_dnssd.dylib text=0x6270 syms=107
+  libsystem_m.dylib text=0x2d0b8 syms=331
+  libsystem_networkextension.dylib text=0x13c9c syms=437
+  libsystem_notify.dylib text=0xa2bc syms=23
+  libsystem_sandbox.dylib text=0x3e94 syms=191
+  libsqlite3.dylib text=0x1a0010 syms=388
+
+auth text histogram (key, addrdiv, div!=0):
+  (0, 0, False) 5440
+  (0, 0, True) 65
+  (0, 1, True) 104
+  (1, 0, True) 11
+  (1, 1, True) 70
+  (2, 0, False) 2341
+  (2, 0, True) 8847
+  (2, 1, True) 10859
+  (3, 0, True) 12096
+  (3, 1, True) 11390
+
+auth words with target not in known text:
+  (0, 0, False) 899
+  (0, 0, True) 2227
+  (0, 1, False) 1
+  (0, 1, True) 193
+  (1, 0, True) 412
+  (1, 1, True) 159
+  (2, 0, False) 34
+  (2, 0, True) 3310
+  (2, 1, True) 89363
+  (3, 0, True) 10132
+  (3, 1, True) 7218
+auth_bind words: 4332
+portable slots: 5440, distinct targets: 4339
+
+unknown targets (top 40):
+  0x1ede44ee0 x70688
+  0x1eddfb140 x4032
+  0x1eddf81f0 x3224
+  0x1cf431248 x2869
+  0x1e47c4258 x1515
+  0x1eddf8218 x1018
+  0x27fffffff x599
+  0x1ede13f98 x596
+  0x1dea964d8 x447
+  0x1ede45890 x410
+  0x1ede35e98 x336
+  0x1ede457c8 x270
+  0x1ede14618 x237
+  0x1dea965d0 x193
+  0x182c00000 x170
+  0x1edfaf1c8 x168
+  0x1edfaf240 x167
+  0x1e21667e0 x149
+  0x1dea96488 x127
+  0x180000000 x124
+  0x1cf47eb5c x120
+  0x1cf4b50dc x120
+  0x1ede30560 x115
+  0x1edfaf268 x115
+  0x1edfaf218 x114
+  0x182c80000 x109
+  0x1e2168178 x100
+  0x1ede145c8 x97
+  0x182211dcf x87
+  0x1edfaf060 x86
+  0x1edfaf088 x85
+  0x1e2155778 x77
+  0x1822120fb x71
+  0x1e2166c58 x50
+  0x181b6a0e9 x49
+  0x1e2168110 x42
+  0x1edfaea70 x41
+  0x1edfaea48 x40
+  0x1cf47eb54 x37
+  0x1cf4b51fc x37

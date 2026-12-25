@@ -1,0 +1,7 @@
+OPEN64 /tmp/rootfilewrite/plain/p_sort.db flags=0xa0000 mode=0644 -> fd=3
+OPEN64 /tmp/rootfilewrite/plain/o_sort.db flags=0xa0042 mode=0644 -> fd=5
+OPEN64 /tmp/rootfilewrite/plain/o_sort.db-journal flags=0xa0042 mode=0644 -> fd=6
+ACCESS /var/tmp mode=3 -> 0
+OPEN64 /var/tmp flags=0x490082 mode=0600 -> fd=7
+OPEN64 /tmp/rootfilewrite/plain flags=0x80000 mode=0644 -> fd=8
+UNLINK /tmp/rootfilewrite/plain/o_sort.db-journal -> 0

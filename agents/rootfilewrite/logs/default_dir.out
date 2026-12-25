@@ -1,0 +1,1 @@
+VACUUM main INTO '/tmp/rootfilewrite/osortdef.db': rc=0 extended=0 err=(none)

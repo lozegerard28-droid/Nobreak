@@ -136,5 +136,7 @@ Voir `docs/state-of-play.md` §2.6 (synthèse) et `agents/chain-ios/RAPPORT.md` 
 | gen-apple-nums | Générateur bi-numérotation | `--nums apple|vanilla`, round-trip, payload identique à `blueprint-root` ; `Halt p2=2` = deux appels | `agents/gen-apple-nums/RAPPORT.md` |
 | plainptr-scan | Pointeurs non signés (autres dylibs) | 15 libs : 0 `blr`, 0 pointeur brut inscriptible → fermé | `agents/plainptr-scan/RAPPORT.md` |
 | truststore-273 | Magasin de confiance admin | `TrustStore.sqlite3` schéma v2 ; classe `trustd-private` OK ; ancre TLS persistante ; ni code exec ni bypass | `agents/truststore-273/RAPPORT.md` |
+| universe2 | Univers signé copiable hors libsqlite3 | 43 images, 5 440 slots portables → 4 339 cibles ; aucun target exec (`system`/`execve`/`mprotect`…) → négatif | `agents/universe2/RAPPORT.md` |
+| rootfilewrite | Écriture de fichier root | `temp_directory` réécrit (3/3) mais fichier temp `unlink` immédiat ; pas de `rename`/`link` ; pas d'écriture de fichier à chemin choisi | `agents/rootfilewrite/RAPPORT.md` |
 
 Voir `docs/state-of-play.md` §2.7 (synthèse du 25/12).

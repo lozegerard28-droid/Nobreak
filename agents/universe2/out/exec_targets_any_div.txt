@@ -1,0 +1,18 @@
+auth=1 bind=0 words with target in known text, by (key, addrDiv, div!=0):
+  (0, 0, False) 5440
+  (0, 0, True) 65
+  (0, 1, True) 104
+  (1, 0, True) 11
+  (1, 1, True) 70
+  (2, 0, False) 2341
+  (2, 0, True) 8847
+  (2, 1, True) 10859
+  (3, 0, True) 12096
+  (3, 1, True) 11390
+
+EXEC-family signed pointers (ANY key/diversity): 5
+  slot=0x1e28a22b0 Security                 __AUTH_CONST.__const           -> 0x1895ec7dc Security               ___SecTrustEvaluateThreadRuntimeCheck_block_invoke key=2 addrDiv=0 div=0x0
+  slot=0x1e28a22d0 Security                 __AUTH_CONST.__const           -> 0x1895ec5f0 Security               ___SecTrustEvaluateThreadRuntimeCheck_block_invoke_2 key=2 addrDiv=0 div=0x0
+  slot=0x1e28a22f0 Security                 __AUTH_CONST.__const           -> 0x1896e87b0 Security               ___SecTrustEvaluateThreadRuntimeCheck_block_invoke_3 key=2 addrDiv=0 div=0x0
+  slot=0x1ede00038 libsystem_pthread.dylib  __DATA_DIRTY.__data            -> 0x23fd961a4 libsystem_kernel.dylib ___exit key=0 addrDiv=0 div=0x0  <== PORTABLE
+  slot=0x2dea39798 libSystem.B.dylib        __AUTH_CONST.__const           -> 0x18954ab6c libsystem_c.dylib      _exit key=0 addrDiv=0 div=0x0  <== PORTABLE

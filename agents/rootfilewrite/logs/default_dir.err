@@ -1,0 +1,10 @@
+NBJOP_SETUP want_arm=0 call=0 trace=1 max=40 target=0x407936
+XZ_FAKE_LEAF_ADDR=0x5373a0
+NBRFW_XOPEN name=/tmp/rootfilewrite/sortdb.db flags=0x101 pid=3134
+NBRFW_XOPEN name=/tmp/rootfilewrite/osortdef.db flags=0x106 pid=3134
+NBRFW_XOPEN name=/tmp/rootfilewrite/osortdef.db-journal flags=0x806 pid=3134
+NBRFW_XOPEN name=(tmp) flags=0x101e pid=3134
+NBRFW_TEMPNAME /var/tmp/etilqs_4f7c72f2d6cfbb42 (dir=/var/tmp)
+NBRFW_TEMPDIR_AFTER value=(nil) ptr=(null)
+NBJOP_SUMMARY armed=0 want=0 frees=0 call=0 target_hits=0 target_x=0x0000000000000000
+NBXLOG_SUMMARY gadget_hits=0 fn_big=0 fn_small=0 arg=0x0000000000000000

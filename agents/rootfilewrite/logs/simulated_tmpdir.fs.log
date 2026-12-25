@@ -1,0 +1,9 @@
+OPEN64 /tmp/rootfilewrite/sortdb.db flags=0xa0000 mode=0644 -> fd=3
+OPEN64 /tmp/rootfilewrite/osort120.db flags=0xa0042 mode=0644 -> fd=5
+OPEN64 /tmp/rootfilewrite/osort120.db-journal flags=0xa0042 mode=0644 -> fd=6
+ACCESS /tmp/rfw_chosen mode=3 -> 0
+ACCESS /tmp/rfw_chosen/etilqs_30e5727293b70e32 mode=0 -> -1
+OPEN64 /tmp/rfw_chosen/etilqs_30e5727293b70e32 flags=0xa00c2 mode=0600 -> fd=7
+UNLINK /tmp/rfw_chosen/etilqs_30e5727293b70e32 -> 0
+OPEN64 /tmp/rootfilewrite flags=0x80000 mode=0644 -> fd=7
+UNLINK /tmp/rootfilewrite/osort120.db-journal -> 0

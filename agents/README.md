@@ -131,3 +131,10 @@ Tous les rapports sont dans `agents/<nom>/RAPPORT.md` (labo Linux x86_64 + stati
 | [`gen-apple-nums/RAPPORT.md`](gen-apple-nums/RAPPORT.md) | Générateur bi-numérotation (vanilla / Apple) | `vdbeop.py`, `gen_stage2.py --nums apple|vanilla`, tables complètes (Apple 192 / vanilla 191), round-trip ; `xlog_gadget` Apple identique à `blueprint-root` (sha256 `8bdc5cac…`) ; vanilla rejoué (2/2) ; `Halt p2=2` → deux appels `fn(arg)` (vs un seul avec `p2=0`) |
 | [`plainptr-scan/RAPPORT.md`](plainptr-scan/RAPPORT.md) | Pointeurs non signés dans les autres dylibs | 15 bibliothèques du dsc 27.3 : **0 `blr`**, 0 pointeur de code brut inscriptible ; seuls des `br x16` bornés → piste fermée ; reste : tables signées des autres dylibs |
 | [`truststore-273/RAPPORT.md`](truststore-273/RAPPORT.md) | Magasin de confiance admin (`trustd-private`) | `TrustStore.sqlite3` schéma v2 `tsettings` ; BackupAgent2 a la classe `trustd-private` + `rootless.install` ; racine auto-signée = ancre TLS persistante (pinning) ; trustd cache `containsSettings` (relance/reboot) ; ni code exec ni bypass |
+
+## Sous-agents du 2026-12-25 (vague 15, IA 1 — 2 dossiers)
+
+| Dossier | Sujet | Résultat clé |
+| --- | --- | --- |
+| [`universe2/RAPPORT.md`](universe2/RAPPORT.md) | Univers des pointeurs signés copiables hors libsqlite3 | 43 images du dsc 27.3 : 5 440 slots portables → 4 339 cibles ; 51 223 mots `auth=1, bind=0` : seulement `_exit`/`___exit` + 3 blocs `SecTrust` (clé DA) ; aucun `system`/`posix_spawn`/`execve`/`mprotect`/`dlopen`/`pthread_create`/`mach_msg`/`setuid`… ; GOT authentifiés non copiables → négatif |
+| [`rootfilewrite/RAPPORT.md`](rootfilewrite/RAPPORT.md) | Écriture de fichier root | `sqlite3_temp_directory` réécrit au labo (3/3) → `etilqs_<hex>` dans le dossier choisi mais `unlink` immédiat (`unixOpen` 0x19e794bdc) ; `zJournal`/`zOut` ouverts avant ; fds + `ftruncate`/`fchmod` ; pas de `rename`/`link` → pas d'écriture de fichier à chemin+contenu choisis ; `TrustStore.sqlite3` non écrivable |

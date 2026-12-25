@@ -1,0 +1,61 @@
+== /System/Library/Frameworks/CFNetwork.framework/CFNetwork
+ok CFNetwork 5672960
+== /System/Library/Frameworks/Security.framework/Security
+ok Security 3227648
+== /usr/lib/libnetwork.dylib
+FAIL libnetwork.dylib:    ⨯ image /usr/lib/libnetwork.dylib not found in cache
+== /usr/lib/liblockdown.dylib
+ok liblockdown.dylib 122880
+== /usr/lib/libmis.dylib
+ok libmis.dylib 565248
+== /usr/lib/libMobileGestalt.dylib
+ok libMobileGestalt.dylib 1060864
+== /System/Library/PrivateFrameworks/MobileDeviceLink.framework/MobileDeviceLink
+ok MobileDeviceLink 172032
+== /System/Library/PrivateFrameworks/MobileKeyBag.framework/MobileKeyBag
+ok MobileKeyBag 274432
+== /System/Library/PrivateFrameworks/StreamingZip.framework/StreamingZip
+ok StreamingZip 217088
+== /usr/lib/swift/libswiftCore.dylib
+ok libswiftCore.dylib 9601024
+== /System/Library/Frameworks/IOKit.framework/Versions/A/IOKit
+ok IOKit 1257472
+== /usr/lib/libcompression.dylib
+ok libcompression.dylib 1015808
+== /usr/lib/system/libsystem_notify.dylib
+ok libsystem_notify.dylib 139264
+== /usr/lib/system/libsystem_darwin.dylib
+ok libsystem_darwin.dylib 131072
+== /usr/lib/system/libsystem_coreservices.dylib
+ok libsystem_coreservices.dylib 90112
+== /usr/lib/system/libsystem_dnssd.dylib
+ok libsystem_dnssd.dylib 126976
+== /usr/lib/system/libsystem_m.dylib
+ok libsystem_m.dylib 315392
+== /usr/lib/system/libsystem_secinit.dylib
+FAIL libsystem_secinit.dylib:    ⨯ image /usr/lib/system/libsystem_secinit.dylib not found in cache
+== /System/Library/Frameworks/ImageIO.framework/ImageIO
+ok ImageIO 10395648
+== /System/Library/Frameworks/CoreTelephony.framework/CoreTelephony
+ok CoreTelephony 4902912
+== /System/Library/PrivateFrameworks/InstallCoordination.framework/InstallCoordination
+ok InstallCoordination 1093632
+== /System/Library/PrivateFrameworks/MobileInstallation.framework/MobileInstallation
+ok MobileInstallation 405504
+== /System/Library/Frameworks/SystemConfiguration.framework/SystemConfiguration
+ok SystemConfiguration 819200
+== /usr/lib/libarchive.2.dylib
+ok libarchive.2.dylib 1191936
+== /usr/lib/libcorecrypto.dylib
+FAIL libcorecrypto.dylib: 	- /usr/lib/system/libcorecrypto.dylib
+== /usr/lib/libSystem.B.dylib
+ok libSystem.B.dylib 90112
+== /usr/lib/system/libsystem_sandbox.dylib
+ok libsystem_sandbox.dylib 114688
+== /usr/lib/system/libsystem_networkextension.dylib
+ok libsystem_networkextension.dylib 217088
+== /usr/lib/system/libsystem_pthread.dylib
+ok libsystem_pthread.dylib 143360
+== /System/Library/PrivateFrameworks/AppSupport.framework/AppSupport
+ok AppSupport 540672
+FETCHDONE

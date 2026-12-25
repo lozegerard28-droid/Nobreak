@@ -1,0 +1,5 @@
+OPEN64 /tmp/rootfilewrite/plain/p_union.db flags=0xa0000 mode=0644 -> fd=3
+OPEN64 /tmp/rootfilewrite/plain/o_union.db flags=0xa0042 mode=0644 -> fd=5
+OPEN64 /tmp/rootfilewrite/plain/o_union.db-journal flags=0xa0042 mode=0644 -> fd=6
+OPEN64 /tmp/rootfilewrite/plain flags=0x80000 mode=0644 -> fd=7
+UNLINK /tmp/rootfilewrite/plain/o_union.db-journal -> 0

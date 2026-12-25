@@ -1,0 +1,148 @@
+dylib /tmp/nb-ios-sqlite/out/libsqlite3.dylib size 1937408
+SEC __TEXT    __const        va=0x19e9309b0 size=0x876c
+SEC __DATA_CONST __const        va=0x1e0d43ae0 size=0x1e70
+SEC __AUTH_CONST __const        va=0x1e41539d8 size=0x1230
+SEC __AUTH_CONST __auth_got     va=0x1e4154c08 size=0x588
+SEC __AUTH_CONST __auth_ptr     va=0x1e41551a0 size=0x0
+SEC __AUTH    __data         va=0x1ef3aaa80 size=0x878
+SEC __DATA    __data         va=0x1eba97e00 size=0x190
+SEC __DATA    __bss          va=0x1eba980d8 size=0x2700
+SEC __DATA    __common       va=0x1eba9a7d8 size=0x10
+SEC __DATA_DIRTY __data         va=0x1edec1b00 size=0x3f50
+SEC __DATA_DIRTY __bss          va=0x1edec5a50 size=0x308
+SYM _sqlite3_data_directory = 0x1eba9a7e0
+SYM _sqlite3_temp_directory = 0x1eba9a7d8
+STR 'etilqs_'            @ 0x19e93aa48
+STR 'SQLITE_TMPDIR'      @ 0x19e93b57e
+STR 'temp_store_directory' @ 0x19e93d0e1
+STR 'TMPDIR'             @ 0x19e93b57e
+STR 'TMPDIR'             @ 0x19e93b58c
+OPT ['TEMP_STORE=1']
+OPT ['STMTJRNL_SPILL=131072']
+OPT ['DEFAULT_LOOKASIDE=1200,40']
+OPT ['MAX_ATTACHED=10']
+XREF sqlite3_temp_directory (0x1eba9a7d8): 4
+   0x19e79e4f4  ldr  x0, [x20, #0x7d8]             in func 0x19e79cd60
+   0x19e79f318  ldr  x1, [x8, #0x7d8]              in func 0x19e79cd60
+   0x19e834b30  ldr  x19, [x8, #0x7d8]             in func 0x19e834af0
+   0x19e834c5c  add  x8, x8, #0x7d8                in func 0x19e834c28
+XREF sqlite3_data_directory (0x1eba9a7e0): 0
+XREF "etilqs_" (0x19e93aa48): 1
+   0x19e834468  add  x22, x22, #0xa48              in func 0x19e8343f0
+XREF "SQLITE_TMPDIR" (0x19e93b57e): 1
+   0x19e80b4f4  add  x0, x0, #0x57e                in func 0x19e80b3a8
+FUNCS unixGetTempname=0x19e8343f0 unixTempFileDir=0x19e834c28 unixOpen=0x19e794bdc sqlite3_os_init=0x19e80b3a8
+==== unixTempFileDir head (sqlite3_temp_directory read at 0x19e834c7c)
+19e834c50: stp      q0, q0, [sp, #0x50]
+19e834c54: stp      q0, q0, [sp, #0x30]
+19e834c58: adrp     x8, #0x1eba9a000
+19e834c5c: add      x8, x8, #0x7d8
+19e834c60: stp      q0, q0, [sp, #0x10]
+19e834c64: mov      w23, #7
+19e834c68: adrp     x24, #0x1edec2000
+19e834c6c: add      x24, x24, #0x1a8
+19e834c70: adrp     x21, #0x1ef3aa000
+19e834c74: adrp     x20, #0x1ef3aa000
+19e834c78: str      q0, [sp]
+19e834c7c: ldr      x19, [x8]
+19e834c80: cbz      x19, #0x19e834cbc
+19e834c84: ldr      x8, [x21, #0xb08]
+19e834c88: mov      x1, sp
+19e834c8c: mov      x0, x19
+==== unixGetTempname: "%s/etilqs_%llx" + xAccess loop
+19e834444: ldr      x8, [x8, #0x280]
+19e834448: blraaz   x8
+19e83444c: bl       #0x19e834c28
+19e834450: cbz      x0, #0x19e8344dc
+19e834454: mov      x21, x0
+19e834458: mov      w25, #0
+19e83445c: sxtw     x8, w20
+19e834460: sub      x26, x8, #2
+19e834464: adrp     x22, #0x19e93a000
+19e834468: add      x22, x22, #0xa48
+19e83446c: adrp     x27, #0x1ef3aa000
+19e834470: str      xzr, [sp, #0x18]
+19e834474: bl       #0x19e7917f0
+19e834478: add      x0, sp, #0x18
+19e83447c: mov      w1, #8
+19e834480: bl       #0x1a00cf210
+19e834484: strb     wzr, [x19, x26]
+19e834488: ldr      x8, [sp, #0x18]
+19e83448c: stp      x8, xzr, [sp, #8]
+19e834490: str      x21, [sp]
+19e834494: mov      x0, x20
+19e834498: mov      x1, x19
+19e83449c: mov      x2, x22
+19e8344a0: bl       #0x19e794b24
+19e8344a4: ldrb     w8, [x19, x26]
+19e8344a8: cmp      w8, #0
+19e8344ac: ccmp     w25, #0xa, #2, eq
+19e8344b0: b.hi     #0x19e8344ec
+19e8344b4: add      w25, w25, #1
+19e8344b8: ldr      x8, [x27, #0xad8]
+19e8344bc: mov      x0, x19
+19e8344c0: mov      w1, #0
+19e8344c4: blraaz   x8
+19e8344c8: cbz      w0, #0x19e834470
+==== unixOpen: unixGetTempname call (zName==0)
+19e794e64: b        #0x19e795900
+19e794e68: ldr      w0, [x25, #8]
+19e794e6c: add      x24, sp, #0x13e
+19e794e70: add      x1, sp, #0x13e
+19e794e74: bl       #0x19e8343f0
+19e794e78: mov      x28, x0
+19e794e7c: cbnz     w0, #0x19e795900
+==== unixOpen: isDelete -> aSyscall[unlink](zName) right after open
+19e795160: ldr      w10, [sp, #0x34]
+19e795164: stp      w10, w9, [x8]
+19e795168: cbnz     w12, #0x19e795178
+19e79516c: ldr      w8, [sp, #0x30]
+19e795170: str      w8, [x19, #0x78]
+19e795174: b        #0x19e79518c
+19e795178: adrp     x8, #0x1ef3aa000
+19e79517c: ldr      x8, [x8, #0xc28]
+19e795180: mov      x0, x24
+19e795184: blraaz   x8
+19e795188: ldr      w12, [sp, #0x44]
+19e79518c: ldr      w8, [sp, #0x588]
+==== PRAGMA temp_store_directory setter (0x19e79e4f4/0x19e79e514)
+19e79e4f0: adrp     x20, #0x1eba9a000
+19e79e4f4: ldr      x0, [x20, #0x7d8]
+19e79e4f8: bl       #0x19e792424
+19e79e4fc: ldrb     w8, [x24]
+19e79e500: cbz      w8, #0x19e79fb10
+19e79e504: str      x24, [sp]
+19e79e508: adrp     x0, #0x19e939000
+19e79e50c: add      x0, x0, #0x7ac
+19e79e510: bl       #0x19e7d4d58
+19e79e514: str      x0, [x20, #0x7d8]
+==== aSyscall table (base 0x1ef3aaaa0 = aSyscall[0] "open")
+aSyscall[ 0] @0x1ef3aaaa0 name='open'         pCurrent=0x802000001e8332ec
+aSyscall[ 1] @0x1ef3aaab8 name='close'        pCurrent=0x802000001e83334c
+aSyscall[ 2] @0x1ef3aaad0 name='access'       pCurrent=0x80200000bfd895c4
+aSyscall[ 3] @0x1ef3aaae8 name='getcwd'       pCurrent=0x802000000953cf94
+aSyscall[ 4] @0x1ef3aab00 name='stat'         pCurrent=0x80200000bfd8983c
+aSyscall[ 5] @0x1ef3aab18 name='fstat'        pCurrent=0x80200000bfd843d4
+aSyscall[ 6] @0x1ef3aab30 name='ftruncate'    pCurrent=0x80200000bfd8b354
+aSyscall[ 7] @0x1ef3aab48 name='fcntl'        pCurrent=0x80200000bfd88bd0
+aSyscall[ 8] @0x1ef3aab60 name='read'         pCurrent=0x80200000bfd88ee0
+aSyscall[ 9] @0x1ef3aab78 name='pread'        pCurrent=0x80200000bfd841d8
+aSyscall[10] @0x1ef3aab90 name='pread64'      pCurrent=0x0
+aSyscall[11] @0x1ef3aaba8 name='write'        pCurrent=0x802000001e833368
+aSyscall[12] @0x1ef3aabc0 name='pwrite'       pCurrent=0x802000001e833394
+aSyscall[13] @0x1ef3aabd8 name='pwrite64'     pCurrent=0x0
+aSyscall[14] @0x1ef3aabf0 name='fchmod'       pCurrent=0x80200000bfd8bbf4
+aSyscall[15] @0x1ef3aac08 name='fallocate'    pCurrent=0x0
+aSyscall[16] @0x1ef3aac20 name='unlink'       pCurrent=0x80200000bfd89490
+aSyscall[17] @0x1ef3aac38 name='openDirectory' pCurrent=0x802000001e7a8370
+aSyscall[18] @0x1ef3aac50 name='mkdir'        pCurrent=0x80200000bfd89438
+aSyscall[19] @0x1ef3aac68 name='rmdir'        pCurrent=0x80200000bfd88b20
+aSyscall[20] @0x1ef3aac80 name='fchown'       pCurrent=0x80200000bfd885c4
+aSyscall[21] @0x1ef3aac98 name='geteuid'      pCurrent=0x80200000bfd89b18
+aSyscall[22] @0x1ef3aacb0 name='mmap'         pCurrent=0x80200000bfd89d8c
+aSyscall[23] @0x1ef3aacc8 name='munmap'       pCurrent=0x80200000bfd8a344
+aSyscall[24] @0x1ef3aace0 name='mremap'       pCurrent=0x0
+aSyscall[25] @0x1ef3aacf8 name='getpagesize'  pCurrent=0x802000001e8333c8
+aSyscall[26] @0x1ef3aad10 name='readlink'     pCurrent=0x80200000bfd88a70
+aSyscall[27] @0x1ef3aad28 name='lstat'        pCurrent=0x80200000bfd8961c
+aSyscall[28] @0x1ef3aad40 name='ioctl'        pCurrent=0x0

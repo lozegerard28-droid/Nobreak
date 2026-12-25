@@ -457,6 +457,23 @@ All lab (Linux x86_64, SQLite 3.54.0, simulated XZone, `-no-pie`, no PAC) or sta
   persistent TLS trust anchor (limited by Apple pinning and `anchorsOnly`); trustd caches
   `containsSettings` at init → needs trustd restart/reboot. **No code exec, no signature
   bypass**, and the SQLite chain still has no root file-write primitive.
+- **Extended signed-pointer universe — negative** (`universe2`): 43 dsc images of 27.3; **5 440
+  portable slots** (`auth=1, key=IA, addrDiv=0` → `__text`) → 4 339 distinct targets (99.9 %
+  function starts); 51 223 `auth=1, bind=0` words scanned across all keys/diversities: only
+  `_exit`/`___exit` (portable, useless) and 3 `SecTrust` blocks in DA key — **no** `system`,
+  `posix_spawn`, `execve`, `popen`, `fork`, `mprotect`, `dlopen`, `pthread_create`, `mach_msg`,
+  `__mac_syscall`, `sandbox_*`, `csops`, `task_for_pid`, `setuid`, `longjmp`, `setcontext`.
+  Auth GOTs: zero in extracted files, or per-site diversity (`blraa`/`braa`, not copyable). → no
+  code-execution target in the signed universe; `fn(arg)`/`F(arg0,arg1)` can reach 4 339
+  functions, none runs new code.
+- **No root file write** (`rootfilewrite`): overwriting `sqlite3_temp_directory`
+  (0x1eba9a7d8) in the dynamic payload works in lab (3/3 runs, scratch string in dsc), but
+  `unixOpen` (0x19e794bdc, static) unlinks the `etilqs_<hex>` temp file right after open
+  (`aSyscall[16]` 0x1ef3aac20); journal/output names are opened before our SQL; fds +
+  `ftruncate`/`fchmod`/`fstat` only truncate/chmod; `PRAGMA temp_store_directory` unreachable
+  from smuggled SQL; no `rename`/`link`/`symlink` in the 2-arg universe. Consequence for
+  `trustd-private`: `TrustStore.sqlite3` cannot be written (at best unlinked) → no TLS anchor.
+  Missing lever: a signed call site with ≥3 value args (`write`/`pwrite`) or `rename`/`link`.
 
 ---
 

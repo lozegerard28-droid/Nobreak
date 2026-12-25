@@ -1,0 +1,1 @@
+VACUUM main INTO '/tmp/rootfilewrite/plain/o_base.db': rc=0 extended=0 err=(none)
