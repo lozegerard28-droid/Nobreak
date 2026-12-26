@@ -401,3 +401,13 @@ Helpers : `0xefd41c(p)` = `checkBool(p["ProvisionsAllDevices"], true)` booléen 
 **Flag UDID `[0x7e8bfb0]` — fausse alerte écartée** : l'octet est dans `__DATA_CONST.__const` (+0x1af0) à 0 dans l'image statique, ce qui laissait craindre une branche morte. **Faux** : scan corrigé de tout `__TEXT_EXEC` (le 1er scan avait un décodage `adrp` fautif — bits [31:28] au lieu de [28:24]) → **1 writer** `strb` @`0x8efcadc` (fn `0xefc774`, chemin `initUDIDEnforcement`, log `AMFI: UDID support enabled: %u`) qui copie l'UDID (buffer 0x30 @`0x7e8bfb8`, longueur stockée `[0x7e8bfe8]`) puis pose le flag à 1 ; **2 lecteurs** (`0xefcf50` ici, getter `0xefd3ec`). L'enforcement est donc **actif au runtime** dès que le provider UDID répond ; seul un échec du provider le désactive (fail-open assumé et journalisé, pas contournable par le profil).
 
 **VERDICT** : l'évaluateur est fail-closed bout à bout. Ses trois raccourcis d'acceptation lisent du **contenu de profil signé** (`ProvisionsAllDevices`, `beta-reports-active`) ou un flag système — inforgeables sans signature valide en amont (`0x55a4`). Aucune surface nouvelle. **Front AMFI intégralement fermé** (wrappers, fn centrale, vtable, parseur, évaluateur).
+
+### 5octdecies. Faiblesse des clés épinglées : testée, aucune (27.3)
+
+Les 40 entrées de la table `+0x1d0` (SPKI complets) ont été parsées et testées cryptographiquement :
+- **22 RSA** (2×2048, 7×3072 composites, 13×4096), tous `e=65537`, `n` impair : **aucun doublon**, **batch-GCD par paires vide** (aucun premier partagé entre les 22 modules), aucun carré parfait, aucun facteur premier < 10000 (trial division).
+- **18 EC** (15×P-384, 2×P-521, 1×P-256) : tous les points **sur la courbe** (`y² ≡ x³−3x+b`), coordonnées dans `[0,p)`, aucun doublon.
+- **7 composites** : layout exact `BITSTRING = pk ML-DSA-87 (2592 B) ‖ RSAPublicKey DER (398 B)` — le segment RSA est un `RSAPublicKey` nu (`SEQ{INTEGER n, INTEGER e}`), pas un SPKI imbriqué ; les 22 modules ci-dessus incluent ces 7 RSA-3072.
+- SKID (SHA-1 du contenu BIT STRING) des 40 SPKI vs les 3 keyids racines `0x9a90` : **aucun match** (les trois ensembles — épinglés `+0x1d0`, `9a90`, `99d4` — restent disjoints, confirmation par la méthode SKID correcte).
+
+**VERDICT** : aucune clé épinglée faible ou défectueuse détectable statiquement (pas de premier partagé façon ROCA/Debian, pas de point invalide, pas de petit exposant). L'angle « faiblesse des clés épinglées » est fermé pour ce build ; l'ancre de confiance reste l'intégrité du kernelcache lui-même.
