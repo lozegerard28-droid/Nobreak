@@ -331,3 +331,25 @@ python3 lab/scripts/coretrust_drift.py extracted/26.0_23A341 extracted/27.3_24C6
 **`0xefcd1c` (géant AMFI, appelé par seul `0xefccb0` dans `0xefcbd4`)** : parseur — log `0x7644f23` via `0x8f1acd8`, `0xf0da98(x19=x1, str 0x7644fad, sp+0xb0)`, `0xf0c984(sp+0xb0, x29-0x30)`, `0xf0d81c([0x7e8bd20], 1, sp+0x20, [x29-0x30])` — chaîne de parsing AMFI de l'entité signée, **aucun contact CoreTrust direct** en tête de fonction. La vérification CoreTrust reste `0xefcbd4→0x55a4` (e30) en amont.
 
 **Bilan AMFI** : `0xeff54c` est l'entonnoir (0 caller direct = entrée vtable) : `0xf0b1b0` (parse lookup `0x56b4`, cb piège) ×2, `0xf039c0` (get-or-create `0x63fc`), `0xf0b378` (consumer `0x5ec4`), `0xf0b5bc` (comparateur `0x612c`+memcmp), `0xf0b4d4` (`0x3884` parse, conditionné). Aucun affaiblissement client : les masques restent `0xd8800013fff8` (e10 via `0x5ec4`) et `0x8000000000` (e30 via `0x55a4`). Angles restants : digest `node+0x10` (hash de la clé ?), split-sig stub25 `0x19928c` dans `0x4668`.
+
+### 5terdecies. Routage verify `0x83bc→0x4668`, stub23/stub25 tranchés, digest `node+0x10` (27.3)
+
+**`0x83bc` — routage exact** : après `0x445c` (gate OID→algo, rc≠0) : `x16=PAC(text+0x4668, 0xb240)` @`0x84a4` ; `tbz w24,#2` → **bit2 set = ML-DSA/composite** (`0x4668`) ; bit0 → `PAC(text+0x4874)` ; bit1 → `PAC(text+0x4b68)` ; les trois convergent `b 0x8518` (`mov x25,x16`) puis préparation args + checks OID via `0x66d8(seg, ptr, len)` :
+- `2b0e03021a` (5 B) = **SHA-1** (1.3.14.3.2.26) ;
+- `608648016503040201/02/03` (9 B) = **SHA-256/384/512** (2.16.840.1.101.3.4.2.1/2/3) ;
+- paires gate @`0x7f753f8` = `2a864886f70d010101` (**rsaEncryption**, 9 B), @`0x7f75408` = `2a8648ce3d0201` (**ecPublicKey**, 7 B) — comparées via `0x66ac` à l'OID de la clé `x29-0x58`.
+Appel final : **`blraa x25,x17` disc `0xb240` @`0x85dc`** (args : `x0/x1=[x29-0x78]`, `x2/x3=[x19]`, `x4=sp+8`) ; rc≠0 → succès (`csel w20,0,w8=w20+0xf,ne`).
+
+**`0x4668` décodé (0x148 B)** : retourne un **booléen** (`cset w0,eq` après le verify final). Séquence :
+1. NULL-checks x0..x4.
+2. `bl 0x47b0(0x7f75448, w1=2, sp)` — ctx hash depuis table `{SHA-512(2b06010505070634→608648016503040203), 11B 6086480186fa6b50 09010f}` ; rc==0 → **retourne 0 (faux)**.
+3. `bl stub1(sp+8, 0xed0)` (cible `0xaac01a0`, alloc externe) ; check `[obj+0x10] == 0x777eded` → si ≠, `bl stub22(sp+8)` (**rc ignoré**) ; `bl stub21(sp+8)` (**rc ignoré**).
+4. `bl stub20(sp+8, x23=arg1, x22=arg0)` @`0x4744` — **rc≠0 → retourne 0** (fail-closed, seul gate intermédiaire).
+5. `ldp x2,x1,[x21+0x58]` (paire signature ML-DSA depuis arg4 struct) ; **`bl stub23` @`0x476c`** `(sp+8, signptr, signlen, x20=arg3, x19=arg2, 0, 0)` ; retourne `rc==0`.
+**Aucun appel stub25 dans `0x4668`** — l'ancien résumé (« stub23 PUIS stub25 inconditionnels ») est **réfuté** pour cette fonction.
+
+**Stub23/Stub25 (auth_got CoreTrust décodé)** : stub23 → **`0xa19fa74`** (corecrypto wrapper : `bl 0xa1b8e98` init, puis vtable dispatch **`[obj+0x48]` via `blraa` disc `0x5262<<48`** avec les 7 args forwardés — le vrai verify ML-DSA, et le **split composite ML-DSA/RSA est DANS corecrypto**, pas dans CoreTrust) ; stub25 → `0xa19928c` mais **0 appelant `bl`/`b` dans tout le texte CoreTrust**, **0 pointeur fichier** (low32 `0x25133cc` absent du fichier aligné 8) → **stub25 = mort / jamais atteint depuis CT**. De même `0x4668` : 0 pointeur fichier (low32 `0x250c9d8` absent), routage **uniquement** par `adrp+add+pacia(0xb240)+blraa` dans `0x83bc` @`0x84a8/0x85dc`.
+
+**Digest `node+0x10`** : aucun **store** dans les fonctions décodées (`0x97dc`, `0x9b48`, `0x18fc`, `0x12bc`, `0x56b4`, `0x8104`) — les `[x,#0x10]` y sont `[ctx+0x10]` (flag consumer) ou copies de header (`0x56b4` copie `[x1+0x10]→[x0+0x10]` w32 + `[x1+0x14]&1`). `0x80f4` = thunk 16 B → `b 0x7fd4(x2=0,x3=0)` ; `0x8104` écrit des paires sur pile seulement. Le hash 20 B @`node+0x10` est donc produit en amont (`0x7fd4`/parseur par `0x59a4`) et **jamais comparé directement** dans les chemins lus : la comparaison de clé passe par les paires `node+0xa8` (entrée) vs `node+0xb8` (épinglé), résolues par `0x66ac` (memcmp). Pas de surface de substitution du digest.
+
+**VERDICT §5terdecies** : la chaîne verify est entièrement fail-closed — `0x83bc` (bits w24/w22 forcés par OID gate) → `0x4668` (retour bool strict, gates `0x47b0`+stub20) → stub23 corecrypto (vtable authentifiée, split composite interne). Stub25 et les pointeurs sont morts. Le pinning reste l'ancre ; aucun angle digest/split-sig exploitable côté CoreTrust dans ce build.
