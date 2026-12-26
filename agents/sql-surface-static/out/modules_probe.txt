@@ -1,0 +1,28 @@
+fts5             str@0x19e943047 data_refs=[] text_refs=['0x19e8bdd3c', '0x19e8bdfc4']
+fts5vocab        str@0x19e9442b8 data_refs=[] text_refs=['0x19e8bdf98']
+fts3             str@0x19e941d70 data_refs=[] text_refs=['0x19e8bdb1c', '0x19e8cadd4', '0x19e8cade0']
+fts4             str@0x19e941d75 data_refs=[] text_refs=['0x19e8bdb58']
+fts3tokenize     str@0x19e943007 data_refs=[] text_refs=['0x19e8bdb94']
+fts4aux          str@0x19e941dce data_refs=[] text_refs=['0x19e8bd678']
+rtree            str@0x19e944480 data_refs=[] text_refs=['0x19e8be218']
+rtree_i32        str@0x19e944486 data_refs=[] text_refs=['0x19e8be29c']
+dbstat           str@0x19e944dca data_refs=[] text_refs=['0x19e8be310']
+bytecode         str@0x19e944ebe data_refs=[] text_refs=['0x19e8be438', '0x19e923b30']
+tables_used      str@0x19e944ec7 data_refs=[] text_refs=['0x19e8be484', '0x19e923b28']
+carray           str@0x19e93cd1c data_refs=[] text_refs=['0x19e7ce1fc', '0x19e7ce240', '0x19e85f05c']
+sqlite_dbpage    NOT IN CSTRING
+dbpage           NOT IN CSTRING
+csv              str@0x19e93a36e data_refs=[] text_refs=['0x19e8301e4']
+zipfile          NOT IN CSTRING
+fsdir            NOT IN CSTRING
+sqlite_stmt      NOT IN CSTRING
+completion       NOT IN CSTRING
+json_each        str@0x19e93d285 data_refs=[] text_refs=['0x19e856cf8']
+json_tree        str@0x19e93d28f data_refs=[] text_refs=['0x19e856d40']
+generate_series  NOT IN CSTRING
+sqlite_dbdata    NOT IN CSTRING
+sqlite_dbptr     NOT IN CSTRING
+sqlar            NOT IN CSTRING
+sqlite_dbephemeral NOT IN CSTRING
+sqlite_btreeinfo NOT IN CSTRING
+sqlite_dbpage    NOT IN CSTRING

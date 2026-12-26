@@ -1,0 +1,1 @@
+HIJACK stat64(/tmp/syscall-hijack-static/lab/z.db) -> unlink = 0 (errno=2)

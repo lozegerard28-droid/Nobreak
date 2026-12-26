@@ -1,0 +1,15 @@
+exports create_module: {'_sqlite3_create_module': '0x19e816a28', '_sqlite3_create_module_v2': '0x19e816ac8', '_sqlite3_drop_modules': '0x19e816b64'}
+call sites to 0x19e797b5c: 13
+  call 0x19e816a74  x1='?'
+  call 0x19e816b10  x1='?'
+  call 0x19e816be0  x1='?'
+  call 0x19e822dc4  x1='?'
+  call 0x19e830208  x1='csv'
+  call 0x19e8bd694  x1='fts4aux'
+  call 0x19e8bdd64  x1='fts5'
+  call 0x19e8bdfb4  x1='fts5vocab'
+  call 0x19e8be234  x1='rtree'
+  call 0x19e8be2d4  x1='rtree_i32'
+  call 0x19e8be334  x1='dbstat'
+  call 0x19e8be454  x1='bytecode'
+  call 0x19e8be49c  x1='tables_used'

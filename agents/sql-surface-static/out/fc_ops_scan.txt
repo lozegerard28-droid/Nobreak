@@ -1,0 +1,7 @@
+op 103 (0x67) set at 0x19e7a86ac, bl 0x19e7a86b0 -> 0x19e81df90  func 0x19e7a84d4 
+op 102 (0x66) set at 0x19e800f44, bl 0x19e800f48 -> 0x19e81df90  func 0x19e800b18 __sqlite3_apple_archive
+op 102 (0x66) set at 0x19e801140, bl 0x19e801144 -> 0x19e81df90  func 0x19e800b18 __sqlite3_apple_archive
+op 102 (0x66) set at 0x19e80259c, bl 0x19e8025a0 -> 0x19e81df90  func 0x19e802500 
+op 103 (0x67) set at 0x19e81fffc, bl 0x19e820000 -> 0x19e81df90  func 0x19e81ff88 __sqlite3_lockstate
+op 102 (0x66) set at 0x19e820ecc, bl 0x19e820ed4 -> 0x19e81df90  func 0x19e820d60 __sqlite3_db_copy
+total hits: 6

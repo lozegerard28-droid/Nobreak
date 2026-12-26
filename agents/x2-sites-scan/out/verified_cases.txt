@@ -1,0 +1,134 @@
+[PASS] _storePointerAt: *(u64*)(x0 + 8*x1) = x2 (STR) @0x180ae4748
+  0x180ae4748  str      x2, [x0, x1, lsl #3]                     OK
+  0x180ae474c  ret                                               OK
+[PASS] _tls_handshake_ready_callback: w1!=0 -> *(u32*)(x0+0x4c)=w2 (low32 STR) @0x1895e4418
+  0x1895e4418  cbz      w1, #0x1895e4424                         OK
+  0x1895e441c  str      w2, [x0, #0x4c]                          OK
+  0x1895e4420  ret                                               OK
+  0x1895e4424  str      w2, [x0, #0x48]                          OK
+  0x1895e4428  cbz      w2, #0x1895e4434                         OK
+  0x1895e442c  mov      w8, #2                                   OK
+  0x1895e4430  b        #0x1895e4438                             OK
+  0x1895e4434  mov      w8, #1                                   OK
+  0x1895e4438  str      w8, [x0, #0x50]                          OK
+  0x1895e443c  ret                                               OK
+[PASS] ___IOUSBDeviceDataRelease: fn2([A0+0x20], [A0+0x30], fn2, 1) @0x18f3b81c8
+  0x18f3b81c8  ldp      x8, x2, [x0, #0x20]                      OK
+  0x18f3b81cc  ldr      x1, [x0, #0x30]                          OK
+  0x18f3b81d0  mov      x0, x8                                   OK
+  0x18f3b81d4  braaz    x2                                       OK
+[PASS] ___IOHIDNotificationExtFinalize: fn([A0+0x38], [A0+0x40], A0, 1) @0x18f39a10c
+  0x18f39a10c  pacibsp                                           OK
+  0x18f39a110  sub      sp, sp, #0x50                            OK
+  0x18f39a114  stp      x20, x19, [sp, #0x30]                    OK
+  0x18f39a118  stp      x29, x30, [sp, #0x40]                    OK
+  0x18f39a11c  add      x29, sp, #0x40                           OK
+  0x18f39a120  mov      x19, x0                                  OK
+  0x18f39a124  ldr      x8, [x0, #0x30]                          OK
+  0x18f39a128  cbz      x8, #0x18f39a138                         OK
+  0x18f39a12c  ldp      x0, x1, [x19, #0x38]                     OK
+  0x18f39a130  mov      x2, x19                                  OK
+  0x18f39a134  blraaz   x8                                       OK
+[PASS] _fileOpen: strb 1,[x2(STR)] then ldr x0,[x3] -> SIGSEGV when x3=1 @0x1806deea0
+  0x1806deea0  pacibsp                                           OK
+  0x1806deea4  stp      x26, x25, [sp, #-0x50]!                  OK
+  0x1806deea8  stp      x24, x23, [sp, #0x10]                    OK
+  0x1806deeac  stp      x22, x21, [sp, #0x20]                    OK
+  0x1806deeb0  stp      x20, x19, [sp, #0x30]                    OK
+  0x1806deeb4  stp      x29, x30, [sp, #0x40]                    OK
+  0x1806deeb8  add      x29, sp, #0x40                           OK
+  0x1806deebc  sub      sp, sp, #0x420                           OK
+  0x1806deec0  mov      x20, x3                                  OK
+  0x1806deec4  mov      x25, x2                                  OK
+  0x1806deec8  mov      x19, x1                                  OK
+  0x1806deecc  mov      x21, x0                                  OK
+  0x1806deed0  adrp     x8, #0x1e0158000                         OK
+  0x1806deed4  ldr      x8, [x8, #0x968]                         OK
+  0x1806deed8  ldr      x8, [x8]                                 OK
+  0x1806deedc  stur     x8, [x29, #-0x48]                        OK
+  0x1806deee0  bl       #0x1806258fc                             OK
+  0x1806deee4  mov      x23, x0                                  OK
+  0x1806deee8  bl       #0x18069f530                             OK
+  0x1806deeec  mov      x24, x0                                  OK
+  0x1806deef0  cmp      x23, x0                                  OK
+  0x1806deef4  cset     w22, eq                                  OK
+  0x1806deef8  mov      w8, #1                                   OK
+  0x1806deefc  strb     w8, [x25]                                OK
+  0x1806def00  ldr      x0, [x20]                                OK
+[PASS] _CFStringEncodingPrecomposeLatinCharacter: x1=count (cmp x1,#1), x0=UniChar* @0x180733b38
+  0x180733b38  pacibsp                                           OK
+  0x180733b3c  stp      x26, x25, [sp, #-0x50]!                  OK
+  0x180733b40  stp      x24, x23, [sp, #0x10]                    OK
+  0x180733b44  stp      x22, x21, [sp, #0x20]                    OK
+  0x180733b48  stp      x20, x19, [sp, #0x30]                    OK
+  0x180733b4c  stp      x29, x30, [sp, #0x40]                    OK
+  0x180733b50  add      x29, sp, #0x40                           OK
+  0x180733b54  cmp      x1, #1                                   OK
+  0x180733b58  b.lt     #0x180733bac                             OK
+  0x180733b5c  mov      x20, x2                                  OK
+  0x180733b60  mov      x22, x0                                  OK
+  0x180733b64  ldrh     w19, [x0]                                OK
+[PASS] __IOHIDStringAppendIndendationAndFormat: x1=count (loop), not a format @0x18f39df34
+  0x18f39df34  pacibsp                                           OK
+  0x18f39df38  sub      sp, sp, #0x40                            OK
+  0x18f39df3c  stp      x22, x21, [sp, #0x10]                    OK
+  0x18f39df40  stp      x20, x19, [sp, #0x20]                    OK
+  0x18f39df44  stp      x29, x30, [sp, #0x30]                    OK
+  0x18f39df48  add      x29, sp, #0x30                           OK
+  0x18f39df4c  mov      x19, x2                                  OK
+  0x18f39df50  mov      x20, x0                                  OK
+  0x18f39df54  add      x8, x29, #0x10                           OK
+  0x18f39df58  str      x8, [sp, #8]                             OK
+  0x18f39df5c  cbz      w1, #0x18f39df80                         OK
+  0x18f39df60  mov      x21, x1                                  OK
+  0x18f39df64  adrp     x22, #0x1e325d000                        OK
+  0x18f39df68  add      x22, x22, #0x628                         OK
+  0x18f39df6c  mov      x0, x20                                  OK
+  0x18f39df70  mov      x1, x22                                  OK
+  0x18f39df74  bl       #0x1900cab30                             OK
+  0x18f39df78  subs     w21, w21, #1                             OK
+  0x18f39df7c  b.ne     #0x18f39df6c                             OK
+[PASS] _SecKeyRSAVerifyAdaptorCopyResult: x1 kept as data pointer, passed to _SecKeyRunAlgorithmAndCopyResult @0x1895c5954
+  0x1895c5954  pacibsp                                           OK
+  0x1895c5958  stp      x22, x21, [sp, #-0x30]!                  OK
+  0x1895c595c  stp      x20, x19, [sp, #0x10]                    OK
+  0x1895c5960  stp      x29, x30, [sp, #0x20]                    OK
+  0x1895c5964  add      x29, sp, #0x20                           OK
+  0x1895c5968  mov      x20, x2                                  OK
+  0x1895c596c  mov      x21, x1                                  OK
+  0x1895c5970  mov      x22, x0                                  OK
+  0x1895c5974  bl       #0x1900cc870                             OK
+  0x1895c5978  mov      x19, x0                                  OK
+  0x1895c597c  mov      w8, #3                                   OK
+  0x1895c5980  str      x8, [x22, #8]                            OK
+  0x1895c5984  ldr      x0, [x22, #0x10]                         OK
+  0x1895c5988  adrp     x1, #0x1e28b1000                         OK
+  0x1895c598c  add      x1, x1, #0x820                           OK
+  0x1895c5990  bl       #0x1900caa10                             OK
+  0x1895c5994  mov      x0, x22                                  OK
+  0x1895c5998  mov      x1, x21                                  OK
+  0x1895c599c  mov      x2, #0                                   OK
+  0x1895c59a0  mov      x3, x20                                  OK
+  0x1895c59a4  bl       #0x1895ba240                             OK
+[PASS] 0x19e832e78: cbz x2; *(u32*)(x0+0x4c) -= 1; return 0 @0x19e832e78
+  0x19e832e78  cbz      x2, #0x19e832e90                         OK
+  0x19e832e7c  ldr      w8, [x0, #0x4c]                          OK
+  0x19e832e80  sub      w8, w8, #1                               OK
+  0x19e832e84  str      w8, [x0, #0x4c]                          OK
+  0x19e832e88  mov      w0, #0                                   OK
+  0x19e832e8c  ret                                               OK
+[PASS] 0x19e83e8bc: stp xzr,xzr,[x2]; str xzr,[x2,#0x10] (24 zero bytes into zExpanded) @0x19e83e8bc
+  0x19e83e8bc  pacibsp                                           OK
+  0x19e83e8c0  sub      sp, sp, #0x70                            OK
+  0x19e83e8c4  stp      x28, x27, [sp, #0x10]                    OK
+  0x19e83e8c8  stp      x26, x25, [sp, #0x20]                    OK
+  0x19e83e8cc  stp      x24, x23, [sp, #0x30]                    OK
+  0x19e83e8d0  stp      x22, x21, [sp, #0x40]                    OK
+  0x19e83e8d4  stp      x20, x19, [sp, #0x50]                    OK
+  0x19e83e8d8  stp      x29, x30, [sp, #0x60]                    OK
+  0x19e83e8dc  add      x29, sp, #0x60                           OK
+  0x19e83e8e0  mov      x20, x4                                  OK
+  0x19e83e8e4  mov      x21, x3                                  OK
+  0x19e83e8e8  mov      x19, x2                                  OK
+  0x19e83e8ec  stp      xzr, xzr, [x2]                           OK
+  0x19e83e8f0  str      xzr, [x2, #0x10]                         OK

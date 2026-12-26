@@ -158,3 +158,14 @@ Statique 27.3 / labo Linux seulement ; aucun test iPhone (directive `d367d03`). 
 | cve156329-check | CVE-2026-156329 (récursion VACUUM) | présente dans `execSql` 0x19e854890 mais schéma rejeté à l'ouverture neuve → inatteignable ; DoS seulement | `agents/cve156329-check/RAPPORT.md` |
 | sqllog-static | Second hook `xSqllog` (4 arguments) | `xSqllog(pSqllogArg, db, zExpanded, 1)` si rc==0 ; ≥ 12 appels/VACUUM ; dispatcheurs 4-args ; pas de fd capturé, pas d'exec | `agents/sqllog-static/RAPPORT.md` |
 | sqllog-lab | Démo labo de `xSqllog` | 4 `SetCookie` + `OP_SqlExec` → hook : x0 exact, x1=db, x2=zExpanded (`"-- "`+SQL), x3=1 ; 1 appel par instruction ; budget 22 slots → SQL ≤ 27 car. ; 12/12 | `agents/sqllog-lab/RAPPORT.md` |
+## Sous-agents du 2026-12-26 (vague 19, IA 1 — 5 dossiers, tous terminés)
+
+Statique 27.3 / labo Linux seulement ; aucun test iPhone (directive `d367d03`). Synthèse : `docs/state-of-play.md` §2.10.
+
+| Nom | Sujet | Résultat clé | Rapport |
+| --- | --- | --- | --- |
+| sqlexec-surface-lab | Surface SQL de `OP_SqlExec` | READONLY (`openFlags=0x1`, `autoCommit=0`) : VACUUM imbriqué refusé, ATTACH existant en lecture OK (`ATTACH(SELECT*FROM n)AS z`, 25 car.), rien d'écrit | `agents/sqlexec-surface-lab/RAPPORT.md` |
+| sql-surface-static | Surface SQL Apple 27.3 | 156 fonctions vanilla, pas de fonction/module fichier, `csv` non enregistré, 74 PRAGMA (68 + 6 SEE), pas de PRAGMA pour AttachWrite/LoadExtension, `OMIT_LOAD_EXTENSION`, ops 102/103 seulement | `agents/sql-surface-static/RAPPORT.md` |
+| xlog-sqllog-chain-lab | Cibles `xSqllog` différentes par VACUUM (labo) | 2 cibles 4-args (X1 22 slots, D1 22 slots, 12/12), `pSqllogArg` réécrit (X2 23 slots), mix xSqllog+xLog (M1 20 slots) ; 3 cibles = 27 slots bloqué | `agents/xlog-sqllog-chain-lab/RAPPORT.md` |
+| syscall-hijack-static | Détournement `aSyscall` | `unlink`/`rmdir`/`mkdir(path,000)` root sur chemin choisi uniquement ; pas d'écriture de contenu ni d'exec ; bac à sable backupd non testable | `agents/syscall-hijack-static/RAPPORT.md` |
+| x2-sites-scan | Usage de `x2` = `zExpanded` par les cibles 4-args | Négatif (aucun appel fichier/exec avec x2) ; `0x19e832e78` décrément 4 o à `[A0+0x4c]` ; 24 zéros à `[x2]` (0x19e83e8bc) | `agents/x2-sites-scan/RAPPORT.md` |

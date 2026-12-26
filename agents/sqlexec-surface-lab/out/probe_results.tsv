@@ -1,0 +1,46 @@
+tag	sql	len	enter_rc	err	hooks	hook_sql	nVdbeActive_before	nVdbeActive_after	openFlags	flags	autoCommit	exit	segv
+p00	SELECT 1	8	0	(none)	1	-- SELECT 1	5	5	0x1	0x708044a6e1	0	139	NBSEGV sig=11 addr=0x60 rip=0x41ddcf
+p01	VACUUM INTO '/tmp/x'	20	1	cannot VACUUM from within a transaction	0		5	5	0x1	0x708044a6e1	0	139	NBSEGV sig=11 addr=0x60 rip=0x41ddcf
+p02	VACUUM	6	1	cannot VACUUM from within a transaction	0		5	5	0x1	0x708044a6e1	0	139	NBSEGV sig=11 addr=0x60 rip=0x41ddcf
+p03	ATTACH '/tmp/sqx2.db' AS z	26	14	unable to open database: /tmp/sqx2.db	0		5	5	0x1	0x708044a6e1	0	139	NBSEGV sig=11 addr=0x60 rip=0x41ddcf
+p04	ATTACH '/tmp/sqx1.db' AS z	26	0	(none)	1	-- ATTACH '/tmp/sqx1.db' AS z	5	5	0x1	0x708044a6e1	0	139	NBSEGV sig=11 addr=0x60 rip=0x41ddcf
+p05	CREATE TABLE q(a)	17	8	attempt to write a readonly database	0		5	5	0x1	0x708044a6e1	0	139	NBSEGV sig=11 addr=0x60 rip=0x41ddcf
+p06	INSERT INTO n VALUES(5)	23	8	attempt to write a readonly database	0		5	5	0x1	0x708044a6e1	0	139	NBSEGV sig=11 addr=0x60 rip=0x41ddcf
+p07	ATTACH(SELECT '/tmp/x')AS z	27	14	unable to open database: /tmp/x	0		5	5	0x1	0x708044a6e1	0	139	NBSEGV sig=11 addr=0x60 rip=0x41ddcf
+p08	ATTACH(SELECT*FROM n)AS z	25	0	(none)	1	-- ATTACH(SELECT*FROM n)AS z	5	5	0x1	0x708044a6e1	0	139	NBSEGV sig=11 addr=0x60 rip=0x41ddcf
+p09	PRAGMA function_list	20	0	(none)	1	-- PRAGMA function_list	5	5	0x1	0x708044a6e1	0	139	NBSEGV sig=11 addr=0x60 rip=0x41ddcf
+p10	PRAGMA module_list	18	0	(none)	1	-- PRAGMA module_list	5	5	0x1	0x708044a6e1	0	139	NBSEGV sig=11 addr=0x60 rip=0x41ddcf
+p11	PRAGMA database_list	20	0	(none)	1	-- PRAGMA database_list	5	5	0x1	0x708044a6e1	0	139	NBSEGV sig=11 addr=0x60 rip=0x41ddcf
+p12	PRAGMA compile_options	22	0	(none)	1	-- PRAGMA compile_options	5	5	0x1	0x708044a6e1	0	139	NBSEGV sig=11 addr=0x60 rip=0x41ddcf
+p13	PRAGMA writable_schema=ON	25	0	(none)	1	-- PRAGMA writable_schema=ON	5	5	0x1	0x708044a6e1	0	139	NBSEGV sig=11 addr=0x60 rip=0x41ddcf
+p14	PRAGMA query_only=ON	20	0	(none)	1	-- PRAGMA query_only=ON	5	5	0x1	0x708044a6e1	0	139	NBSEGV sig=11 addr=0x60 rip=0x41ddcf
+p15	PRAGMA temp_store=2	19	0	(none)	1	-- PRAGMA temp_store=2	5	5	0x1	0x708044a6e1	0	139	NBSEGV sig=11 addr=0x60 rip=0x41ddcf
+p16	PRAGMA hard_heap_limit=10	25	0	(none)	0		5	5	0x1	0x708044a6e1	0	139	NBSEGV sig=11 addr=0x60 rip=0x41ddcf
+p17	PRAGMA soft_heap_limit=10	25	0	(none)	1	-- PRAGMA soft_heap_limit=10	5	5	0x1	0x708044a6e1	0	139	NBSEGV sig=11 addr=0x60 rip=0x41ddcf
+p18	PRAGMA shrink_memory	20	0	(none)	1	-- PRAGMA shrink_memory	5	5	0x1	0x708044a6e1	0	139	NBSEGV sig=11 addr=0x60 rip=0x41ddcf
+p19	PRAGMA optimize	15	8	attempt to write a readonly database	0		5	5	0x1	0x708044a6e1	0	139	NBSEGV sig=11 addr=0x60 rip=0x41ddcf
+p20	PRAGMA wal_checkpoint	21	6	database table is locked	0		5	5	0x1	0x708044a6e1	0	139	NBSEGV sig=11 addr=0x60 rip=0x41ddcf
+p21	PRAGMA integrity_check	22	1	invalid fts5 file format (found 0, expected 4 or 5) - run 'rebuild'	2	-- SELECT k, v FROM 'main'.'ty_config' | -- SELECT k, v FROM 'main'.'tx_config'	5	5	0x1	0x708044a6e1	0	139	NBSEGV sig=11 addr=0x60 rip=0x41ddcf
+p22	PRAGMA user_version=5	21	8	attempt to write a readonly database	0		5	5	0x1	0x708044a6e1	0	139	NBSEGV sig=11 addr=0x60 rip=0x41ddcf
+p23	PRAGMA application_id=5	23	8	attempt to write a readonly database	0		5	5	0x1	0x708044a6e1	0	139	NBSEGV sig=11 addr=0x60 rip=0x41ddcf
+p24	PRAGMA journal_mode=WAL	23	1	cannot change into wal mode from within a transaction	0		5	5	0x1	0x708044a6e1	0	139	NBSEGV sig=11 addr=0x60 rip=0x41ddcf
+p25	PRAGMA cache_size=1	19	0	(none)	1	-- PRAGMA cache_size=1	5	5	0x1	0x708044a6e1	0	139	NBSEGV sig=11 addr=0x60 rip=0x41ddcf
+p26	PRAGMA mmap_size=0	18	0	(none)	1	-- PRAGMA mmap_size=0	5	5	0x1	0x708044a6e1	0	139	NBSEGV sig=11 addr=0x60 rip=0x41ddcf
+p27	PRAGMA trusted_schema=ON	24	0	(none)	1	-- PRAGMA trusted_schema=ON	5	5	0x1	0x708044a6e1	0	139	NBSEGV sig=11 addr=0x60 rip=0x41ddcf
+p28	PRAGMA analysis_limit=10	24	0	(none)	1	-- PRAGMA analysis_limit=10	5	5	0x1	0x708044a6e1	0	139	NBSEGV sig=11 addr=0x60 rip=0x41ddcf
+p29	PRAGMA threads=1	16	0	(none)	1	-- PRAGMA threads=1	5	5	0x1	0x708044a6e1	0	139	NBSEGV sig=11 addr=0x60 rip=0x41ddcf
+p30	PRAGMA secure_delete=ON	23	0	(none)	1	-- PRAGMA secure_delete=ON	5	5	0x1	0x708044a6e1	0	139	NBSEGV sig=11 addr=0x60 rip=0x41ddcf
+p31	PRAGMA cell_size_check=1	24	0	(none)	1	-- PRAGMA cell_size_check=1	5	5	0x1	0x708044a6e1	0	139	NBSEGV sig=11 addr=0x60 rip=0x41ddcf
+p32	PRAGMA count_changes=1	22	0	(none)	1	-- PRAGMA count_changes=1	5	5	0x1	0x708044a6e1	0	139	NBSEGV sig=11 addr=0x60 rip=0x41ddcf
+p33	PRAGMA locking_mode=EXCL	24	0	(none)	1	-- PRAGMA locking_mode=EXCL	5	5	0x1	0x708044a6e1	0	139	NBSEGV sig=11 addr=0x60 rip=0x41ddcf
+p34	PRAGMA page_size=1024	21	0	(none)	1	-- PRAGMA page_size=1024	5	5	0x1	0x708044a6e1	0	139	NBSEGV sig=11 addr=0x60 rip=0x41ddcf
+p35	PRAGMA auto_vacuum=1	20	0	(none)	1	-- PRAGMA auto_vacuum=1	5	5	0x1	0x708044a6e1	0	139	NBSEGV sig=11 addr=0x60 rip=0x41ddcf
+p36	PRAGMA schema_version=5	23	8	attempt to write a readonly database	0		5	5	0x1	0x708044a6e1	0	139	NBSEGV sig=11 addr=0x60 rip=0x41ddcf
+p37	PRAGMA data_version	19	0	(none)	1	-- PRAGMA data_version	5	5	0x1	0x708044a6e1	0	139	NBSEGV sig=11 addr=0x60 rip=0x41ddcf
+p38	PRAGMA freelist_count	21	0	(none)	1	-- PRAGMA freelist_count	5	5	0x1	0x708044a6e1	0	139	NBSEGV sig=11 addr=0x60 rip=0x41ddcf
+p39	PRAGMA page_count	17	0	(none)	1	-- PRAGMA page_count	5	5	0x1	0x708044a6e1	0	139	NBSEGV sig=11 addr=0x60 rip=0x41ddcf
+p40	PRAGMA max_page_count=1	23	0	(none)	1	-- PRAGMA max_page_count=1	5	5	0x1	0x708044a6e1	0	139	NBSEGV sig=11 addr=0x60 rip=0x41ddcf
+p41	PRAGMA main.journal_mode	24	0	(none)	1	-- PRAGMA main.journal_mode	5	5	0x1	0x708044a6e1	0	139	NBSEGV sig=11 addr=0x60 rip=0x41ddcf
+p42	PRAGMA main.page_count	22	0	(none)	1	-- PRAGMA main.page_count	5	5	0x1	0x708044a6e1	0	139	NBSEGV sig=11 addr=0x60 rip=0x41ddcf
+p43	SELECT 1;SELECT 2	17	0	(none)	2	-- SELECT 1; | -- SELECT 2	5	5	0x1	0x708044a6e1	0	139	NBSEGV sig=11 addr=0x60 rip=0x41ddcf
+p44	SELECT 1;SELECT 2;SELECT 3	26	0	(none)	3	-- SELECT 1; | -- SELECT 2; | -- SELECT 3	5	5	0x1	0x708044a6e1	0	139	NBSEGV sig=11 addr=0x60 rip=0x41ddcf

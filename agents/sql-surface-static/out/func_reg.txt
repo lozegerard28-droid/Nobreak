@@ -1,0 +1,4 @@
+callers of sqlite3CreateFunc(0x19e81aa14): 15
+decoded names: 9 undecoded: 6
+distinct names: 8
+fts3_tokenizer, fts5, fts5_source_id, fts5_locale, fts5_insttoken, rtreenode, rtreedepth, rtreecheck

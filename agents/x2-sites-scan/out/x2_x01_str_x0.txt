@@ -1,0 +1,34 @@
+== STR exact at x0 : 104 appels, 32 cibles distinctes ==
+  45  ?                                              ex: T=0x1805b4c04 __xpc_connection_handle_async_reply | site=0x1805b4c2c | args=STR|U|STR|ONE|U|U|U|U
+  10  reg:U                                          ex: T=0x18d12b3f8 __ZN25CoreStreamCFStreamSupportIP15__CFWriteStream15CoreWriteStreamE21_stream_requestEventsES1_mPv | site=0x18d12b414 | args=STR|DB|U|ONE|U|U|U|U
+   5  _CGImageMetadataTagCreate                      ex: T=0x1879f8edc __Z12ReadDateTimeP15CGImageMetadataP19IIOImageReadSessionPK10__CFStringS5_S5_P21CGImageMetadataTagKeyP9tag_entrymb | site=0x1879f8fc0 | args=STR|ONE|U|U|U|U|U|U
+   4  _strcmp (stub, déduit)                         ex: T=0x19e8c9bd4 _sqlite3_rekey_v2 | site=0x19e8c9bf8 | args=STR|U|STR|ONE|U|U|U|U
+   3  _ccn_mulmod_p256                               ex: T=0x1d535c2b4 _ccn_p256_mul_asm_ws | site=0x1d535c2c0 | args=STR|ONE|U|ONE|U|U|U|U
+   3  _ccn_mulmod_p384                               ex: T=0x1d5365948 _ccn_p384_sqr_asm_ws | site=0x1d5365954 | args=STR|ONE|ONE|ONE|U|U|U|U
+   3  _ccn_mulmod_p224                               ex: T=0x1d536e73c _ccn_p224_sqr_asm_ws | site=0x1d536e748 | args=STR|ONE|ONE|ONE|U|U|U|U
+   3  reg:L(STR+0x0)                                 ex: T=0x1d53d0b0c _cckem_xwing_mlkem768x25519_generate_key_with_seed | site=0x1d53d0b34 | args=STR|U|DB|ONE|U|U|U|U
+   2  ___pinIndex                                    ex: T=0x18076c070 ___CFAttributedStringReplace | site=0x18076c134 | args=STR|U|U|U|U|U|U|U
+   2  __ZN14CoreStreamBase26_streamInterface_GetStatusEv ex: T=0x18d12b1b0 __ZN25CoreStreamCFStreamSupportIP15__CFWriteStream15CoreWriteStreamE21_stream_openCompletedES1_P13CFStreamErrorPv | site=0x18d12b1cc | args=STR|DB|STR|ONE|U|U|U|U
+   2  _os_log_fmt_read_scalar                        ex: T=0x18ebadd08 __os_log_fmt_builtin_bool | site=0x18ebadd50 | args=STR|U|U|U|U|U|U|U
+   2  _sqlite3_snprintf                              ex: T=0x19e803de0 __sqlite3_apple_unarchive | site=0x19e803e04 | args=STR|ONE|U|ONE|U|U|U|U
+   1  reg:L(A0+0x0)                                  ex: T=0x18072d678 ___CFAllocatorCustomCalloc | site=0x18072d71c | args=STR|C|U|L(A0+0x0)|U|U|U|U
+   1  _CFNumberGetValue                              ex: T=0x180738fd4 _fileSetProperty | site=0x180739060 | args=STR|U|U|U|U|U|U|U
+   1  __ZL23IIOPackCopyCallbackInfoP20IIOImageProviderInfoPK14__CFDictionary ex: T=0x1879fc45c __ZN23IIOIOSurfaceWrapperBase13CopyIOSurfaceEPvP15CGImageProviderPK14__CFDictionary | site=0x1879fc484 | args=STR|DB|STR|ONE|U|U|U|U
+   1  _getCPForPublicSize                            ex: T=0x1895bb118 _SecECPublicKeyInit | site=0x1895bb1cc | args=STR|U|U|U|U|U|U|U
+   1  __ZL14openNextStreamP16FormStreamFields        ex: T=0x18d06b730 __ZL11formCanReadP14__CFReadStreamPP9__CFErrorPv | site=0x18d06b764 | args=STR|U|U|U|U|U|U|U
+   1  __gai_serv_to_port                             ex: T=0x19e7713a0 _mdns_addrinfo | site=0x19e7714d4 | args=STR|U|U|U|U|U|U|U
+   1  ___bzero                                       ex: T=0x19e7ead08 _sqlite3_randomness | site=0x19e7ead48 | args=STR|DB|STR|ONE|U|U|U|U
+   1  __voucher_create_with_mach_msgv                ex: T=0x1af7205fc __dispatch_mach_merge_msg | site=0x1af72065c | args=STR|U|STR|ONE|U|U|U|U
+   1  __dispatch_mach_msg_sender_is_kernel           ex: T=0x1af72aacc __dispatch_mach_notification_merge_msg | site=0x1af72ab0c | args=STR|DB|STR|ONE|U|U|U|U
+   1  _libdispatch_internal_protocol_server          ex: T=0x1af72aacc __dispatch_mach_notification_merge_msg | site=0x1af72ab1c | args=STR|U|U|U|U|U|U|U
+   1  _ccn_set_bit                                   ex: T=0x1d535bb64 _ccec_projectify_jacobian_ws | site=0x1d535bbd0 | args=STR|U|U|U|U|U|U|U
+   1  _ccn_mulmod_p25519                             ex: T=0x1d5365a70 _ccec25519_mul_asm_ws | site=0x1d5365a7c | args=STR|ONE|U|ONE|U|U|U|U
+   1  _ccn_submod_p25519                             ex: T=0x1d536602c _ccec25519_sub_asm_ws | site=0x1d5366038 | args=STR|ONE|U|ONE|U|U|U|U
+   1  _ccn_addmod_p25519                             ex: T=0x1d53660a0 _ccec25519_add_asm_ws | site=0x1d53660ac | args=STR|ONE|U|ONE|U|U|U|U
+   1  _ccn_sqrmod_p25519                             ex: T=0x1d5366190 _ccec25519_sqr_asm_ws | site=0x1d5366198 | args=STR|ONE|STR|ONE|U|U|U|U
+   1  _ccn_addmod_p448                               ex: T=0x1d53a7550 _ccec448_add_asm | site=0x1d53a755c | args=STR|ONE|U|ONE|U|U|U|U
+   1  _ccn_submod_p448                               ex: T=0x1d53a7560 _ccec448_sub_asm | site=0x1d53a756c | args=STR|ONE|U|ONE|U|U|U|U
+   1  _ccn_mulmod_p448                               ex: T=0x1d53a7570 _ccec448_mul_asm | site=0x1d53a757c | args=STR|ONE|U|ONE|U|U|U|U
+   1  _ccn_sqrmod_p448                               ex: T=0x1d53a7580 _ccec448_sqr_asm | site=0x1d53a7588 | args=STR|ONE|STR|ONE|U|U|U|U
+   1  _cc_cmp_safe_internal                          ex: T=0x1d53b23d4 _ccmode_xts_init | site=0x1d53b240c | args=STR|ONE|U|ONE|U|U|U|U
+

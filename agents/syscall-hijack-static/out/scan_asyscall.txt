@@ -1,0 +1,2894 @@
+==========================================================================================
+1) Table aSyscall de libsqlite3 27.3 (base 0x1ef3aaaa0, 29 entrees, pas 0x18)
+   [zName ptr non signe] [pCurrent signe auth=1 cle IA div=0] [pDefault = 0 dans le fichier]
+  i= 0 slot=0x1ef3aaaa8 name=open          pCurrent=0x19e8332ec  word=0x802000001e8332ec  libsqlite3.dylib         _sqlite3_rekey_v2+6292
+  i= 1 slot=0x1ef3aaac0 name=close         pCurrent=0x19e83334c  word=0x802000001e83334c  libsqlite3.dylib         _sqlite3_rekey_v2+6388
+  i= 2 slot=0x1ef3aaad8 name=access        pCurrent=0x23fd895c4  word=0x80200000bfd895c4  libsystem_kernel.dylib   _access
+  i= 3 slot=0x1ef3aaaf0 name=getcwd        pCurrent=0x18953cf94  word=0x802000000953cf94  libsystem_c.dylib        _getcwd
+  i= 4 slot=0x1ef3aab08 name=stat          pCurrent=0x23fd8983c  word=0x80200000bfd8983c  libsystem_kernel.dylib   _stat64
+  i= 5 slot=0x1ef3aab20 name=fstat         pCurrent=0x23fd843d4  word=0x80200000bfd843d4  libsystem_darwin.dylib   -
+  i= 6 slot=0x1ef3aab38 name=ftruncate     pCurrent=0x23fd8b354  word=0x80200000bfd8b354  libsystem_kernel.dylib   _ftruncate
+  i= 7 slot=0x1ef3aab50 name=fcntl         pCurrent=0x23fd88bd0  word=0x80200000bfd88bd0  libsystem_kernel.dylib   _fcntl
+  i= 8 slot=0x1ef3aab68 name=read          pCurrent=0x23fd88ee0  word=0x80200000bfd88ee0  libsystem_kernel.dylib   _read
+  i= 9 slot=0x1ef3aab80 name=pread         pCurrent=0x23fd841d8  word=0x80200000bfd841d8  libsystem_darwin.dylib   -
+  i=10 slot=0x1ef3aab98 name=pread64       pCurrent=NULL         word=0x0000000000000000  NULL                     NULL
+  i=11 slot=0x1ef3aabb0 name=write         pCurrent=0x19e833368  word=0x802000001e833368  libsqlite3.dylib         _sqlite3_rekey_v2+6416
+  i=12 slot=0x1ef3aabc8 name=pwrite        pCurrent=0x19e833394  word=0x802000001e833394  libsqlite3.dylib         _sqlite3_rekey_v2+6460
+  i=13 slot=0x1ef3aabe0 name=pwrite64      pCurrent=NULL         word=0x0000000000000000  NULL                     NULL
+  i=14 slot=0x1ef3aabf8 name=fchmod        pCurrent=0x23fd8bbf4  word=0x80200000bfd8bbf4  libsystem_kernel.dylib   _fchmod
+  i=15 slot=0x1ef3aac10 name=fallocate     pCurrent=NULL         word=0x0000000000000000  NULL                     NULL
+  i=16 slot=0x1ef3aac28 name=unlink        pCurrent=0x23fd89490  word=0x80200000bfd89490  libsystem_kernel.dylib   _unlink
+  i=17 slot=0x1ef3aac40 name=openDirectory pCurrent=0x19e7a8370  word=0x802000001e7a8370  libsqlite3.dylib         _sqlite3_finalize+6804
+  i=18 slot=0x1ef3aac58 name=mkdir         pCurrent=0x23fd89438  word=0x80200000bfd89438  libsystem_kernel.dylib   _mkdir
+  i=19 slot=0x1ef3aac70 name=rmdir         pCurrent=0x23fd88b20  word=0x80200000bfd88b20  libsystem_kernel.dylib   _rmdir
+  i=20 slot=0x1ef3aac88 name=fchown        pCurrent=0x23fd885c4  word=0x80200000bfd885c4  libsystem_kernel.dylib   _fchown
+  i=21 slot=0x1ef3aaca0 name=geteuid       pCurrent=0x23fd89b18  word=0x80200000bfd89b18  libsystem_kernel.dylib   _geteuid
+  i=22 slot=0x1ef3aacb8 name=mmap          pCurrent=0x23fd89d8c  word=0x80200000bfd89d8c  libsystem_kernel.dylib   _mmap
+  i=23 slot=0x1ef3aacd0 name=munmap        pCurrent=0x23fd8a344  word=0x80200000bfd8a344  libsystem_kernel.dylib   _munmap
+  i=24 slot=0x1ef3aace8 name=mremap        pCurrent=NULL         word=0x0000000000000000  NULL                     NULL
+  i=25 slot=0x1ef3aad00 name=getpagesize   pCurrent=0x19e8333c8  word=0x802000001e8333c8  libsqlite3.dylib         _sqlite3_rekey_v2+6512
+  i=26 slot=0x1ef3aad18 name=readlink      pCurrent=0x23fd88a70  word=0x80200000bfd88a70  libsystem_kernel.dylib   _readlink
+  i=27 slot=0x1ef3aad30 name=lstat         pCurrent=0x23fd8961c  word=0x80200000bfd8961c  libsystem_kernel.dylib   _lstat64
+  i=28 slot=0x1ef3aad48 name=ioctl         pCurrent=NULL         word=0x0000000000000000  NULL                     NULL
+
+==========================================================================================
+2) Sites de lecture des slots pCurrent dans __text de libsqlite3 (et appel blraaz)
+
+--- aSyscall[0] open          slot=0x1ef3aaaa8  pCurrent=0x19e8332ec  : 2 chargement(s)
+  dans func 0x19e8334c0 : ldr a 0x19e83354c (dst x8) -> 0x19e83355c blraaz x
+    -- avant :
+      0x19e833524  adrp     x28, #0x19e93a000
+      0x19e833528  add      x28, x28, #0x83d
+      0x19e83352c  b        #0x19e833564
+      0x19e833530  ldr      x8, [x24, #0x18]
+      0x19e833534  mov      x0, x25
+      0x19e833538  blraaz   x8
+      0x19e83353c  stp      x19, x25, [sp]
+      0x19e833540  mov      w0, #0x1c
+      0x19e833544  mov      x1, x27
+      0x19e833548  bl       #0x19e7ab014
+      0x19e83354c  ldr      x8, [x24]
+    -- apres :
+      0x19e833550  mov      x0, x28
+      0x19e833554  mov      w1, #0
+      0x19e833558  mov      x2, x20
+      0x19e83355c  blraaz   x8
+  dans func 0x19e8334c0 : ldr a 0x19e833564 (dst x8) -> 0x19e833588 blraaz x
+    -- avant :
+      0x19e83353c  stp      x19, x25, [sp]
+      0x19e833540  mov      w0, #0x1c
+      0x19e833544  mov      x1, x27
+      0x19e833548  bl       #0x19e7ab014
+      0x19e83354c  ldr      x8, [x24]
+      0x19e833550  mov      x0, x28
+      0x19e833554  mov      w1, #0
+      0x19e833558  mov      x2, x20
+      0x19e83355c  blraaz   x8
+      0x19e833560  tbnz     w0, #0x1f, #0x19e833740
+      0x19e833564  ldr      x8, [x21, #0xaa8]
+    -- apres :
+      0x19e833568  adrp     x16, #0x19e833000
+      0x19e83356c  add      x16, x16, #0x2ec
+      0x19e833570  paciza   x16
+      0x19e833574  cmp      x8, x16
+      0x19e833578  b.eq     #0x19e833598
+      0x19e83357c  mov      x0, x19
+      0x19e833580  mov      x1, x22
+      0x19e833584  mov      x2, x23
+      0x19e833588  blraaz   x8
+
+--- aSyscall[1] close         slot=0x1ef3aaac0  pCurrent=0x19e83334c  : 38 chargement(s)
+  dans func 0x19e794bdc : ldr a 0x19e7952c8 (dst x8) -> 0x19e7952d0 blraaz x
+    -- avant :
+      0x19e7952a0  mov      w1, #0x11
+      0x19e7952a4  bl       #0x1a00d0670
+      0x19e7952a8  cbz      w0, #0x19e795450
+      0x19e7952ac  mov      x0, x24
+      0x19e7952b0  bl       #0x19e930534
+      0x19e7952b4  b        #0x19e795450
+      0x19e7952b8  bl       #0x1a00cf0d0
+      0x19e7952bc  ldr      w8, [x0]
+      0x19e7952c0  str      w8, [x19, #0x20]
+      0x19e7952c4  adrp     x8, #0x1ef3aa000
+      0x19e7952c8  ldr      x8, [x8, #0xac0]
+    -- apres :
+      0x19e7952cc  mov      x0, x24
+      0x19e7952d0  blraaz   x8
+  dans func 0x19e794bdc : ldr a 0x19e795674 (dst x8) -> 0x19e79567c blraaz x
+    -- avant :
+      0x19e79564c  mov      x28, x0
+      0x19e795650  bl       #0x1a00cf0d0
+      0x19e795654  ldr      w3, [x0]
+      0x19e795658  adrp     x1, #0x19e93a000
+      0x19e79565c  add      x1, x1, #0x740
+      0x19e795660  mov      x0, x28
+      0x19e795664  mov      x2, x24
+      0x19e795668  mov      w4, #0xcf74
+      0x19e79566c  bl       #0x19e8333e4
+      0x19e795670  adrp     x8, #0x1ef3aa000
+      0x19e795674  ldr      x8, [x8, #0xac0]
+    -- apres :
+      0x19e795678  mov      x0, x23
+      0x19e79567c  blraaz   x8
+  dans func 0x19e795940 : ldr a 0x19e795a84 (dst x8) -> 0x19e795a8c blraaz x
+    -- avant :
+      0x19e795a5c  adrp     x8, #0x1edec2000
+      0x19e795a60  ldr      x8, [x8, #0x280]
+      0x19e795a64  blraaz   x8
+      0x19e795a68  add      x1, x19, #0x10
+      0x19e795a6c  mov      x0, x19
+      0x19e795a70  bl       #0x19e796098
+      0x19e795a74  mov      x23, x0
+      0x19e795a78  cbz      w0, #0x19e795b00
+      0x19e795a7c  tbnz     w22, #0x1f, #0x19e795afc
+      0x19e795a80  adrp     x8, #0x1ef3aa000
+      0x19e795a84  ldr      x8, [x8, #0xac0]
+    -- apres :
+      0x19e795a88  mov      x0, x22
+      0x19e795a8c  blraaz   x8
+  dans func 0x19e795940 : ldr a 0x19e795b38 (dst x8) -> 0x19e795b40 blraaz x
+    -- avant :
+      0x19e795b10  blraaz   x8
+      0x19e795b14  str      wzr, [x19, #0x20]
+      0x19e795b18  cbz      x20, #0x19e795b2c
+      0x19e795b1c  add      x1, x19, #0xa0
+      0x19e795b20  mov      x0, x22
+      0x19e795b24  mov      x2, #0
+      0x19e795b28  bl       #0x19e836d10
+      0x19e795b2c  cbz      w23, #0x19e795bb4
+      0x19e795b30  tbnz     w22, #0x1f, #0x19e795bc0
+      0x19e795b34  adrp     x8, #0x1ef3aa000
+      0x19e795b38  ldr      x8, [x8, #0xac0]
+    -- apres :
+      0x19e795b3c  mov      x0, x22
+      0x19e795b40  blraaz   x8
+  dans func 0x19e795940 : ldr a 0x19e795d94 (dst x8) -> 0x19e795d9c blraaz x
+    -- avant :
+      0x19e795d6c  mov      w23, #0
+      0x19e795d70  str      x24, [x19, #0x28]
+      0x19e795d74  str      wzr, [x19, #0x20]
+      0x19e795d78  b        #0x19e795b1c
+      0x19e795d7c  adrp     x8, #0x1edec2000
+      0x19e795d80  ldr      x8, [x8, #0x218]
+      0x19e795d84  mov      x0, x24
+      0x19e795d88  blraaz   x8
+      0x19e795d8c  tbnz     w22, #0x1f, #0x19e795e0c
+      0x19e795d90  adrp     x8, #0x1ef3aa000
+      0x19e795d94  ldr      x8, [x8, #0xac0]
+    -- apres :
+      0x19e795d98  mov      x0, x22
+      0x19e795d9c  blraaz   x8
+  dans func 0x19e7a9bc4 : ldr a 0x19e7aa734 (dst x8) -> 0x19e7aa73c blraaz x
+    -- avant :
+      0x19e7aa70c  str      w25, [sp, #0x48]
+      0x19e7aa710  mov      x0, x25
+      0x19e7aa714  ldr      x2, [sp, #0x40]
+      0x19e7aa718  mov      w4, #0xc45d
+      0x19e7aa71c  bl       #0x19e8333e4
+      0x19e7aa720  b        #0x19e7aa1c8
+      0x19e7aa724  bl       #0x1a00cf0d0
+      0x19e7aa728  ldr      w8, [x0]
+      0x19e7aa72c  str      w8, [x23, #0x20]
+      0x19e7aa730  adrp     x8, #0x1ef3aa000
+      0x19e7aa734  ldr      x8, [x8, #0xac0]
+    -- apres :
+      0x19e7aa738  ldr      w0, [x25, #0x18]
+      0x19e7aa73c  blraaz   x8
+  dans func 0x19e7e12e8 : ldr a 0x19e7e148c (dst x8) -> 0x19e7e1490 blraaz x
+    -- avant :
+      0x19e7e1464  mov      w0, #0
+      0x19e7e1468  ldrh     w8, [x20, #0x1e]
+      0x19e7e146c  and      w8, w8, #0xfffffff7
+      0x19e7e1470  strh     w8, [x20, #0x1e]
+      0x19e7e1474  b        #0x19e7e1334
+      0x19e7e1478  ldr      w0, [sp, #0x2c]
+      0x19e7e147c  bl       #0x1a00d9140
+      0x19e7e1480  ldr      w0, [sp, #0x2c]
+      0x19e7e1484  tbnz     w0, #0x1f, #0x19e7e1464
+      0x19e7e1488  adrp     x8, #0x1ef3aa000
+      0x19e7e148c  ldr      x8, [x8, #0xac0]
+    -- apres :
+      0x19e7e1490  blraaz   x8
+  dans func 0x19e7ead08 : ldr a 0x19e7eadac (dst x8) -> 0x19e7eadb4 blraaz x
+    -- avant :
+      0x19e7ead84  mov      x0, x22
+      0x19e7ead88  mov      x1, x20
+      0x19e7ead8c  mov      x2, x21
+      0x19e7ead90  blraaz   x8
+      0x19e7ead94  tbz      w0, #0x1f, #0x19e7eada8
+      0x19e7ead98  bl       #0x1a00cf0d0
+      0x19e7ead9c  ldr      w8, [x0]
+      0x19e7eada0  cmp      w8, #4
+      0x19e7eada4  b.eq     #0x19e7ead80
+      0x19e7eada8  adrp     x8, #0x1ef3aa000
+      0x19e7eadac  ldr      x8, [x8, #0xac0]
+    -- apres :
+      0x19e7eadb0  mov      x0, x22
+      0x19e7eadb4  blraaz   x8
+  dans func 0x19e7eb618 : ldr a 0x19e7eb708 (dst x8) -> 0x19e7eb70c blraaz x
+    -- avant :
+      0x19e7eb6e0  cbz      x0, #0x19e7eb6fc
+      0x19e7eb6e4  adrp     x8, #0x1ef3aa000
+      0x19e7eb6e8  ldr      x8, [x8, #0xcd0]
+      0x19e7eb6ec  ldr      x1, [x19, #0x58]
+      0x19e7eb6f0  blraaz   x8
+      0x19e7eb6f4  str      xzr, [x19, #0x68]
+      0x19e7eb6f8  stp      xzr, xzr, [x19, #0x50]
+      0x19e7eb6fc  ldr      w0, [x19, #0x18]
+      0x19e7eb700  tbnz     w0, #0x1f, #0x19e7eb784
+      0x19e7eb704  adrp     x8, #0x1ef3aa000
+      0x19e7eb708  ldr      x8, [x8, #0xac0]
+    -- apres :
+      0x19e7eb70c  blraaz   x8
+  dans func 0x19e7eb998 : ldr a 0x19e7ebaac (dst x9) -> 0x19e7ebab4 blraaz x
+    -- avant :
+      0x19e7eba84  str      x8, [sp]
+      0x19e7eba88  adrp     x1, #0x19e93a000
+      0x19e7eba8c  add      x1, x1, #0x874
+      0x19e7eba90  mov      w0, #0x50a
+      0x19e7eba94  bl       #0x19e7ab014
+      0x19e7eba98  mov      w0, #0x50a
+      0x19e7eba9c  ldr      w8, [sp, #0x2c]
+      0x19e7ebaa0  tbnz     w8, #0x1f, #0x19e7ebb80
+      0x19e7ebaa4  mov      x20, x0
+      0x19e7ebaa8  adrp     x9, #0x1ef3aa000
+      0x19e7ebaac  ldr      x9, [x9, #0xac0]
+    -- apres :
+      0x19e7ebab0  mov      x0, x8
+      0x19e7ebab4  blraaz   x9
+  dans func 0x19e7f28b0 : ldr a 0x19e7f29dc (dst x8) -> 0x19e7f29e0 blraaz x
+    -- avant :
+      0x19e7f29b4  cbz      x0, #0x19e7f29d0
+      0x19e7f29b8  adrp     x8, #0x1ef3aa000
+      0x19e7f29bc  ldr      x8, [x8, #0xcd0]
+      0x19e7f29c0  ldr      x1, [x19, #0x58]
+      0x19e7f29c4  blraaz   x8
+      0x19e7f29c8  str      xzr, [x19, #0x68]
+      0x19e7f29cc  stp      xzr, xzr, [x19, #0x50]
+      0x19e7f29d0  ldr      w0, [x19, #0x18]
+      0x19e7f29d4  tbnz     w0, #0x1f, #0x19e7f2a58
+      0x19e7f29d8  adrp     x8, #0x1ef3aa000
+      0x19e7f29dc  ldr      x8, [x8, #0xac0]
+    -- apres :
+      0x19e7f29e0  blraaz   x8
+  dans func 0x19e7f6b4c : ldr a 0x19e7f6f94 (dst x8) -> 0x19e7f6f9c blraaz x
+    -- avant :
+      0x19e7f6f6c  ldr      x8, [x8, #0x18]
+      0x19e7f6f70  str      x8, [sp]
+      0x19e7f6f74  adrp     x0, #0x19e939000
+      0x19e7f6f78  add      x0, x0, #0x7ac
+      0x19e7f6f7c  mov      x19, x2
+      0x19e7f6f80  bl       #0x19e7d4d58
+      0x19e7f6f84  mov      w24, #0
+      0x19e7f6f88  str      x0, [x19]
+      0x19e7f6f8c  b        #0x19e7f7dbc
+      0x19e7f6f90  adrp     x8, #0x1ef3aa000
+      0x19e7f6f94  ldr      x8, [x8, #0xac0]
+    -- apres :
+      0x19e7f6f98  ldr      w0, [x19, #0x18]
+      0x19e7f6f9c  blraaz   x8
+  dans func 0x19e7f6b4c : ldr a 0x19e7f7c74 (dst x8) -> 0x19e7f7c7c blraaz x
+    -- avant :
+      0x19e7f7c4c  bl       #0x1a00cf0d0
+      0x19e7f7c50  orr      w8, w25, w20
+      0x19e7f7c54  cbnz     w8, #0x19e7f7c68
+      0x19e7f7c58  ldr      w8, [x0]
+      0x19e7f7c5c  cbz      w8, #0x19e7f7c68
+      0x19e7f7c60  str      wzr, [x19, #0x20]
+      0x19e7f7c64  mov      w24, #0xa
+      0x19e7f7c68  tbnz     w22, #0x1f, #0x19e7f7c80
+      0x19e7f7c6c  mov      x0, x22
+      0x19e7f7c70  bl       #0x1a00d9140
+      0x19e7f7c74  ldr      x8, [x23, #0xac0]
+    -- apres :
+      0x19e7f7c78  mov      x0, x22
+      0x19e7f7c7c  blraaz   x8
+  dans func 0x19e7f6b4c : ldr a 0x19e7f7c8c (dst x8) -> 0x19e7f7c94 blraaz x
+    -- avant :
+      0x19e7f7c64  mov      w24, #0xa
+      0x19e7f7c68  tbnz     w22, #0x1f, #0x19e7f7c80
+      0x19e7f7c6c  mov      x0, x22
+      0x19e7f7c70  bl       #0x1a00d9140
+      0x19e7f7c74  ldr      x8, [x23, #0xac0]
+      0x19e7f7c78  mov      x0, x22
+      0x19e7f7c7c  blraaz   x8
+      0x19e7f7c80  tbnz     w21, #0x1f, #0x19e7f7c98
+      0x19e7f7c84  mov      x0, x21
+      0x19e7f7c88  bl       #0x1a00d9140
+      0x19e7f7c8c  ldr      x8, [x23, #0xac0]
+    -- apres :
+      0x19e7f7c90  mov      x0, x21
+      0x19e7f7c94  blraaz   x8
+  dans func 0x19e7f6b4c : ldr a 0x19e7f89ac (dst x8) -> 0x19e7f89b4 blraaz x
+    -- avant :
+      0x19e7f8984  mov      w2, #0x405
+      0x19e7f8988  mov      w3, #0x405
+      0x19e7f898c  bl       #0x1a00d2f80
+      0x19e7f8990  ldr      w1, [x19, #0x7c]
+      0x19e7f8994  add      x0, sp, #0x138
+      0x19e7f8998  add      x2, sp, #0x88
+      0x19e7f899c  bl       #0x19e837dfc
+      0x19e7f89a0  cbz      w0, #0x19e7f89c0
+      0x19e7f89a4  mov      x24, x0
+      0x19e7f89a8  adrp     x8, #0x1ef3aa000
+      0x19e7f89ac  ldr      x8, [x8, #0xac0]
+    -- apres :
+      0x19e7f89b0  ldr      w0, [sp, #0x40]
+      0x19e7f89b4  blraaz   x8
+  dans func 0x19e7f6b4c : ldr a 0x19e7f8a5c (dst x8) -> 0x19e7f8a64 blraaz x
+    -- avant :
+      0x19e7f8a34  cmp      w8, #2
+      0x19e7f8a38  b.ne     #0x19e7f8be4
+      0x19e7f8a3c  mov      w8, #-1
+      0x19e7f8a40  str      w8, [sp, #0x40]
+      0x19e7f8a44  b        #0x19e7f8c18
+      0x19e7f8a48  str      w8, [x19, #0x20]
+      0x19e7f8a4c  mov      w24, #0xa
+      0x19e7f8a50  mov      x0, x26
+      0x19e7f8a54  bl       #0x1a00d9140
+      0x19e7f8a58  adrp     x21, #0x1ef3aa000
+      0x19e7f8a5c  ldr      x8, [x21, #0xac0]
+    -- apres :
+      0x19e7f8a60  mov      x0, x26
+      0x19e7f8a64  blraaz   x8
+  dans func 0x19e7f6b4c : ldr a 0x19e7f8a68 (dst x8) -> 0x19e7f8a70 blraaz x
+    -- avant :
+      0x19e7f8a40  str      w8, [sp, #0x40]
+      0x19e7f8a44  b        #0x19e7f8c18
+      0x19e7f8a48  str      w8, [x19, #0x20]
+      0x19e7f8a4c  mov      w24, #0xa
+      0x19e7f8a50  mov      x0, x26
+      0x19e7f8a54  bl       #0x1a00d9140
+      0x19e7f8a58  adrp     x21, #0x1ef3aa000
+      0x19e7f8a5c  ldr      x8, [x21, #0xac0]
+      0x19e7f8a60  mov      x0, x26
+      0x19e7f8a64  blraaz   x8
+      0x19e7f8a68  ldr      x8, [x21, #0xac0]
+    -- apres :
+      0x19e7f8a6c  ldr      w0, [sp, #0x40]
+      0x19e7f8a70  blraaz   x8
+  dans func 0x19e7f6b4c : ldr a 0x19e7f8bd4 (dst x8) -> 0x19e7f8bdc blraaz x
+    -- avant :
+      0x19e7f8bac  ldp      x25, x26, [sp, #0x30]
+      0x19e7f8bb0  ldr      w28, [sp, #0x40]
+      0x19e7f8bb4  ldr      x0, [sp, #0x128]
+      0x19e7f8bb8  cbnz     x0, #0x19e7f8404
+      0x19e7f8bbc  b        #0x19e7f8410
+      0x19e7f8bc0  bl       #0x1a00cf0d0
+      0x19e7f8bc4  ldr      w8, [x0]
+      0x19e7f8bc8  cmp      w8, #2
+      0x19e7f8bcc  b.ne     #0x19e7f8da8
+      0x19e7f8bd0  adrp     x8, #0x1ef3aa000
+      0x19e7f8bd4  ldr      x8, [x8, #0xac0]
+    -- apres :
+      0x19e7f8bd8  mov      x0, x24
+      0x19e7f8bdc  blraaz   x8
+  dans func 0x19e7f6b4c : ldr a 0x19e7f8c08 (dst x8) -> 0x19e7f8c10 blraaz x
+    -- avant :
+      0x19e7f8be0  b        #0x19e7f8c18
+      0x19e7f8be4  bl       #0x1a00cf0d0
+      0x19e7f8be8  b        #0x19e7f8800
+      0x19e7f8bec  mov      w26, #0
+      0x19e7f8bf0  b        #0x19e7f8bfc
+      0x19e7f8bf4  str      w8, [x19, #0x20]
+      0x19e7f8bf8  mov      w26, #0xa
+      0x19e7f8bfc  ldr      w0, [sp, #0x40]
+      0x19e7f8c00  bl       #0x1a00d9140
+      0x19e7f8c04  adrp     x8, #0x1ef3aa000
+      0x19e7f8c08  ldr      x8, [x8, #0xac0]
+    -- apres :
+      0x19e7f8c0c  mov      x0, x24
+      0x19e7f8c10  blraaz   x8
+  dans func 0x19e7f6b4c : ldr a 0x19e7f8db8 (dst x8) -> 0x19e7f8dc0 blraaz x
+    -- avant :
+      0x19e7f8d90  ldr      w9, [sp, #0x54]
+      0x19e7f8d94  cmp      w9, w8
+      0x19e7f8d98  b.ne     #0x19e7f8dcc
+      0x19e7f8d9c  mov      x26, x0
+      0x19e7f8da0  mov      w21, #1
+      0x19e7f8da4  b        #0x19e7f8e04
+      0x19e7f8da8  bl       #0x1a00cf0d0
+      0x19e7f8dac  ldr      w8, [x0]
+      0x19e7f8db0  str      w8, [x19, #0x20]
+      0x19e7f8db4  adrp     x8, #0x1ef3aa000
+      0x19e7f8db8  ldr      x8, [x8, #0xac0]
+    -- apres :
+      0x19e7f8dbc  mov      x0, x24
+      0x19e7f8dc0  blraaz   x8
+  dans func 0x19e7f6b4c : ldr a 0x19e7f8ebc (dst x8) -> 0x19e7f8ec4 blraaz x
+    -- avant :
+      0x19e7f8e94  add      x1, x1, #0x120
+      0x19e7f8e98  mov      x0, x24
+      0x19e7f8e9c  mov      x2, #0
+      0x19e7f8ea0  mov      x3, #0
+      0x19e7f8ea4  mov      x4, #0
+      0x19e7f8ea8  bl       #0x19e797f74
+      0x19e7f8eac  tbnz     w21, #0, #0x19e7f8efc
+      0x19e7f8eb0  ldr      w8, [sp, #0x40]
+      0x19e7f8eb4  tbnz     w8, #0x1f, #0x19e7f8ed0
+      0x19e7f8eb8  adrp     x8, #0x1ef3aa000
+      0x19e7f8ebc  ldr      x8, [x8, #0xac0]
+    -- apres :
+      0x19e7f8ec0  ldr      w0, [sp, #0x40]
+      0x19e7f8ec4  blraaz   x8
+  dans func 0x19e80b6c8 : ldr a 0x19e80b774 (dst x8) -> PAS DE BRANCH TROUVE
+    -- avant :
+      0x19e80b74c  add      x12, x8, x8, lsl #1
+      0x19e80b750  add      x11, x10, x12, lsl #3
+      0x19e80b754  ldr      x12, [x11, #0x10]
+      0x19e80b758  cbz      x12, #0x19e80b740
+      0x19e80b75c  str      x12, [x11, #8]
+      0x19e80b760  b        #0x19e80b740
+      0x19e80b764  mov      w0, #0
+      0x19e80b768  ret      
+      0x19e80b76c  ldr      x8, [x21, #0x10]
+      0x19e80b770  cbnz     x8, #0x19e80b77c
+      0x19e80b774  ldr      x8, [x21, #8]
+  dans func 0x19e80b7a4 : ldr a 0x19e80b800 (dst x0) -> PAS DE BRANCH TROUVE
+    -- avant :
+      0x19e80b7d8  ldr      x1, [x21, x8, lsl #3]
+      0x19e80b7dc  mov      x0, x19
+      0x19e80b7e0  bl       #0x1a00d09b0
+      0x19e80b7e4  cbz      w0, #0x19e80b800
+      0x19e80b7e8  add      x20, x20, #1
+      0x19e80b7ec  add      x23, x23, #0x18
+      0x19e80b7f0  subs     x22, x22, #1
+      0x19e80b7f4  b.ne     #0x19e80b7d4
+      0x19e80b7f8  mov      x0, #0
+      0x19e80b7fc  b        #0x19e80b804
+      0x19e80b800  ldr      x0, [x23, #8]
+  dans func 0x19e833050 : ldr a 0x19e8331a8 (dst x8) -> 0x19e8331ac blraaz x
+    -- avant :
+      0x19e833180  adrp     x8, #0x1edec2000
+      0x19e833184  ldr      x8, [x8, #0x218]
+      0x19e833188  mov      x0, x22
+      0x19e83318c  blraaz   x8
+      0x19e833190  cbz      x26, #0x19e8330d8
+      0x19e833194  mov      x22, x26
+      0x19e833198  ldr      x26, [x26, #8]
+      0x19e83319c  ldr      w0, [x22]
+      0x19e8331a0  tbnz     w0, #0x1f, #0x19e83322c
+      0x19e8331a4  adrp     x8, #0x1ef3aa000
+      0x19e8331a8  ldr      x8, [x8, #0xac0]
+    -- apres :
+      0x19e8331ac  blraaz   x8
+  dans func 0x19e8334c0 : ldr a 0x19e833530 (dst x8) -> 0x19e833538 blraaz x
+    -- avant :
+      0x19e833508  mov      w8, #0xa00
+      0x19e83350c  and      w26, w1, w8
+      0x19e833510  adrp     x21, #0x1ef3aa000
+      0x19e833514  adrp     x24, #0x1ef3aa000
+      0x19e833518  add      x24, x24, #0xaa8
+      0x19e83351c  adrp     x27, #0x19e93a000
+      0x19e833520  add      x27, x27, #0x812
+      0x19e833524  adrp     x28, #0x19e93a000
+      0x19e833528  add      x28, x28, #0x83d
+      0x19e83352c  b        #0x19e833564
+      0x19e833530  ldr      x8, [x24, #0x18]
+    -- apres :
+      0x19e833534  mov      x0, x25
+      0x19e833538  blraaz   x8
+  dans func 0x19e8337b0 : ldr a 0x19e8337e8 (dst x8) -> 0x19e8337f0 blraaz x
+    -- avant :
+      0x19e8337c0  stp      x29, x30, [sp, #0xb0]
+      0x19e8337c4  add      x29, sp, #0xb0
+      0x19e8337c8  adrp     x8, #0x1e0158000
+      0x19e8337cc  ldr      x8, [x8, #0x968]
+      0x19e8337d0  ldr      x8, [x8]
+      0x19e8337d4  stur     x8, [x29, #-0x28]
+      0x19e8337d8  tbnz     w1, #0x1f, #0x19e833868
+      0x19e8337dc  mov      x19, x2
+      0x19e8337e0  mov      x20, x0
+      0x19e8337e4  adrp     x8, #0x1ef3aa000
+      0x19e8337e8  ldr      x8, [x8, #0xac0]
+    -- apres :
+      0x19e8337ec  mov      x0, x1
+      0x19e8337f0  blraaz   x8
+  dans func 0x19e834038 : ldr a 0x19e83429c (dst x8) -> 0x19e8342a0 blraaz x
+    -- avant :
+      0x19e834274  adrp     x8, #0x1edec2000
+      0x19e834278  ldr      x8, [x8, #0x218]
+      0x19e83427c  mov      x0, x22
+      0x19e834280  blraaz   x8
+      0x19e834284  cbz      x27, #0x19e834380
+      0x19e834288  mov      x22, x27
+      0x19e83428c  ldr      x27, [x27, #8]
+      0x19e834290  ldr      w0, [x22]
+      0x19e834294  tbnz     w0, #0x1f, #0x19e834318
+      0x19e834298  adrp     x8, #0x1ef3aa000
+      0x19e83429c  ldr      x8, [x8, #0xac0]
+    -- apres :
+      0x19e8342a0  blraaz   x8
+  dans func 0x19e834db0 : ldr a 0x19e8352fc (dst x8) -> 0x19e835300 blraaz x
+    -- avant :
+      0x19e8352d4  mov      w1, #1
+      0x19e8352d8  blraaz   x8
+      0x19e8352dc  mov      x0, x22
+      0x19e8352e0  mov      w23, #0
+      0x19e8352e4  cbnz     w0, #0x19e835478
+      0x19e8352e8  ldr      w8, [x20, #0x78]
+      0x19e8352ec  cbz      w8, #0x19e835398
+      0x19e8352f0  ldr      w0, [x20, #0x18]
+      0x19e8352f4  tbnz     w0, #0x1f, #0x19e835370
+      0x19e8352f8  adrp     x8, #0x1ef3aa000
+      0x19e8352fc  ldr      x8, [x8, #0xac0]
+    -- apres :
+      0x19e835300  blraaz   x8
+  dans func 0x19e836148 : ldr a 0x19e83642c (dst x8) -> 0x19e836434 blraaz x
+    -- avant :
+      0x19e836404  str      x8, [sp]
+      0x19e836408  add      x1, sp, #0xf0
+      0x19e83640c  mov      w0, #0x40
+      0x19e836410  mov      x2, x25
+      0x19e836414  bl       #0x19e794b24
+      0x19e836418  adrp     x19, #0x1ef3aa000
+      0x19e83641c  add      x19, x19, #0xac0
+      0x19e836420  ldr      x8, [x19, #0x168]
+      0x19e836424  add      x0, sp, #0x550
+      0x19e836428  blraaz   x8
+      0x19e83642c  ldr      x8, [x19]
+    -- apres :
+      0x19e836430  mov      x0, x26
+      0x19e836434  blraaz   x8
+  dans func 0x19e836634 : ldr a 0x19e83671c (dst x8) -> 0x19e836724 blraaz x
+    -- avant :
+      0x19e8366f4  mov      w4, #0
+      0x19e8366f8  bl       #0x19e8334c0
+      0x19e8366fc  mov      x23, x0
+      0x19e836700  bl       #0x1a00cf0d0
+      0x19e836704  tbnz     w23, #0x1f, #0x19e8368cc
+      0x19e836708  mov      w26, #6
+      0x19e83670c  bl       #0x19e7917f0
+      0x19e836710  adrp     x24, #0x1edec2000
+      0x19e836714  cbz      w0, #0x19e836818
+      0x19e836718  adrp     x8, #0x1ef3aa000
+      0x19e83671c  ldr      x8, [x8, #0xac0]
+    -- apres :
+      0x19e836720  mov      x0, x23
+      0x19e836724  blraaz   x8
+  dans func 0x19e836634 : ldr a 0x19e8368b0 (dst x8) -> 0x19e8368b8 blraaz x
+    -- avant :
+      0x19e836888  str      x19, [x0, #0x30]
+      0x19e83688c  add      x0, sp, #0x30
+      0x19e836890  mov      x1, x23
+      0x19e836894  mov      x2, x22
+      0x19e836898  mov      x3, x21
+      0x19e83689c  mov      w4, #0
+      0x19e8368a0  bl       #0x19e795940
+      0x19e8368a4  mov      x21, x0
+      0x19e8368a8  cbz      w0, #0x19e836a8c
+      0x19e8368ac  adrp     x8, #0x1ef3aa000
+      0x19e8368b0  ldr      x8, [x8, #0xac0]
+    -- apres :
+      0x19e8368b4  mov      x0, x23
+      0x19e8368b8  blraaz   x8
+  dans func 0x19e83780c : ldr a 0x19e8378f4 (dst x8) -> 0x19e8378fc blraaz x
+    -- avant :
+      0x19e8378cc  stp      q0, q0, [sp, #0x50]
+      0x19e8378d0  stp      q0, q0, [sp, #0x30]
+      0x19e8378d4  stp      q0, q0, [sp, #0x10]
+      0x19e8378d8  adrp     x8, #0x1ef3aa000
+      0x19e8378dc  ldr      x8, [x8, #0xb20]
+      0x19e8378e0  add      x1, sp, #0x10
+      0x19e8378e4  mov      x0, x24
+      0x19e8378e8  blraaz   x8
+      0x19e8378ec  cbz      w0, #0x19e837a88
+      0x19e8378f0  adrp     x8, #0x1ef3aa000
+      0x19e8378f4  ldr      x8, [x8, #0xac0]
+    -- apres :
+      0x19e8378f8  mov      x0, x24
+      0x19e8378fc  blraaz   x8
+  dans func 0x19e837dfc : ldr a 0x19e837f7c (dst x8) -> 0x19e837f84 blraaz x
+    -- avant :
+      0x19e837f54  b        #0x19e837ff4
+      0x19e837f58  mov      x0, x23
+      0x19e837f5c  mov      x1, x21
+      0x19e837f60  mov      x2, x22
+      0x19e837f64  bl       #0x19e8383ac
+      0x19e837f68  mov      x21, x0
+      0x19e837f6c  cbz      w21, #0x19e837ff4
+      0x19e837f70  mov      w8, #-1
+      0x19e837f74  str      w8, [x19]
+      0x19e837f78  adrp     x8, #0x1ef3aa000
+      0x19e837f7c  ldr      x8, [x8, #0xac0]
+    -- apres :
+      0x19e837f80  mov      x0, x23
+      0x19e837f84  blraaz   x8
+  dans func 0x19e8387d0 : ldr a 0x19e838a54 (dst x8) -> 0x19e838a58 blraaz x
+    -- avant :
+      0x19e838a2c  str      xzr, [x19, #0xa0]
+      0x19e838a30  bl       #0x1a00f8460
+      0x19e838a34  tbnz     w0, #0, #0x19e838a48
+      0x19e838a38  mov      x0, x21
+      0x19e838a3c  bl       #0x1a00f84c0
+      0x19e838a40  mov      x0, x21
+      0x19e838a44  bl       #0x1a00dca80
+      0x19e838a48  ldr      w0, [x19, #0x18]
+      0x19e838a4c  tbnz     w0, #0x1f, #0x19e838ad4
+      0x19e838a50  adrp     x8, #0x1ef3aa000
+      0x19e838a54  ldr      x8, [x8, #0xac0]
+    -- apres :
+      0x19e838a58  blraaz   x8
+  dans func 0x19e838d18 : ldr a 0x19e838ec4 (dst x8) -> 0x19e838ec8 blraaz x
+    -- avant :
+      0x19e838e9c  cbz      x0, #0x19e838eb8
+      0x19e838ea0  adrp     x8, #0x1ef3aa000
+      0x19e838ea4  ldr      x8, [x8, #0xcd0]
+      0x19e838ea8  ldr      x1, [x19, #0x58]
+      0x19e838eac  blraaz   x8
+      0x19e838eb0  str      xzr, [x19, #0x68]
+      0x19e838eb4  stp      xzr, xzr, [x19, #0x50]
+      0x19e838eb8  ldr      w0, [x19, #0x18]
+      0x19e838ebc  tbnz     w0, #0x1f, #0x19e838f40
+      0x19e838ec0  adrp     x8, #0x1ef3aa000
+      0x19e838ec4  ldr      x8, [x8, #0xac0]
+    -- apres :
+      0x19e838ec8  blraaz   x8
+  dans func 0x19e839574 : ldr a 0x19e8399d8 (dst x8) -> 0x19e8399dc blraaz x
+    -- avant :
+      0x19e8399b0  adrp     x8, #0x1edec2000
+      0x19e8399b4  ldr      x8, [x8, #0x218]
+      0x19e8399b8  mov      x0, x22
+      0x19e8399bc  blraaz   x8
+      0x19e8399c0  cbz      x26, #0x19e839aac
+      0x19e8399c4  mov      x22, x26
+      0x19e8399c8  ldr      x26, [x26, #8]
+      0x19e8399cc  ldr      w0, [x22]
+      0x19e8399d0  tbnz     w0, #0x1f, #0x19e839a4c
+      0x19e8399d4  adrp     x8, #0x1ef3aa000
+      0x19e8399d8  ldr      x8, [x8, #0xac0]
+    -- apres :
+      0x19e8399dc  blraaz   x8
+  dans func 0x19e839e80 : ldr a 0x19e839fd0 (dst x8) -> 0x19e839fd4 blraaz x
+    -- avant :
+      0x19e839fa8  cbz      x0, #0x19e839fc4
+      0x19e839fac  adrp     x8, #0x1ef3aa000
+      0x19e839fb0  ldr      x8, [x8, #0xcd0]
+      0x19e839fb4  ldr      x1, [x19, #0x58]
+      0x19e839fb8  blraaz   x8
+      0x19e839fbc  str      xzr, [x19, #0x68]
+      0x19e839fc0  stp      xzr, xzr, [x19, #0x50]
+      0x19e839fc4  ldr      w0, [x19, #0x18]
+      0x19e839fc8  tbnz     w0, #0x1f, #0x19e83a04c
+      0x19e839fcc  adrp     x8, #0x1ef3aa000
+      0x19e839fd0  ldr      x8, [x8, #0xac0]
+    -- apres :
+      0x19e839fd4  blraaz   x8
+  dans func 0x19e83a8f8 : ldr a 0x19e83a9ac (dst x8) -> 0x19e83a9b0 blraaz x
+    -- avant :
+      0x19e83a984  cbz      x0, #0x19e83a9a0
+      0x19e83a988  adrp     x8, #0x1ef3aa000
+      0x19e83a98c  ldr      x8, [x8, #0xcd0]
+      0x19e83a990  ldr      x1, [x19, #0x58]
+      0x19e83a994  blraaz   x8
+      0x19e83a998  str      xzr, [x19, #0x68]
+      0x19e83a99c  stp      xzr, xzr, [x19, #0x50]
+      0x19e83a9a0  ldr      w0, [x19, #0x18]
+      0x19e83a9a4  tbnz     w0, #0x1f, #0x19e83aa28
+      0x19e83a9a8  adrp     x8, #0x1ef3aa000
+      0x19e83a9ac  ldr      x8, [x8, #0xac0]
+    -- apres :
+      0x19e83a9b0  blraaz   x8
+
+--- aSyscall[2] access        slot=0x1ef3aaad8  pCurrent=0x23fd895c4  : 10 chargement(s)
+  dans func 0x19e794bdc : ldr a 0x19e795474 (dst x8) -> 0x19e795480 blraaz x
+    -- avant :
+      0x19e79544c  tbz      w23, #0x1f, #0x19e795598
+      0x19e795450  bl       #0x1a00cf0d0
+      0x19e795454  ldr      w23, [x0]
+      0x19e795458  ldr      w8, [sp, #0x4c]
+      0x19e79545c  cbz      w8, #0x19e795494
+      0x19e795460  bl       #0x1a00cf0d0
+      0x19e795464  ldr      w8, [x0]
+      0x19e795468  cmp      w8, #0xd
+      0x19e79546c  b.ne     #0x19e795494
+      0x19e795470  adrp     x8, #0x1ef3aa000
+      0x19e795474  ldr      x8, [x8, #0xad8]
+    -- apres :
+      0x19e795478  mov      x0, x24
+      0x19e79547c  mov      w1, #0
+      0x19e795480  blraaz   x8
+  dans func 0x19e7a815c : ldr a 0x19e7a8180 (dst x8) -> 0x19e7a8188 blraaz x
+    -- avant :
+      0x19e7a8158  ret      
+      0x19e7a815c  pacibsp  
+      0x19e7a8160  sub      sp, sp, #0xb0
+      0x19e7a8164  stp      x20, x19, [sp, #0x90]
+      0x19e7a8168  stp      x29, x30, [sp, #0xa0]
+      0x19e7a816c  add      x29, sp, #0xa0
+      0x19e7a8170  mov      x19, x3
+      0x19e7a8174  mov      x0, x1
+      0x19e7a8178  cbz      w2, #0x19e7a8198
+      0x19e7a817c  adrp     x8, #0x1ef3aa000
+      0x19e7a8180  ldr      x8, [x8, #0xad8]
+    -- apres :
+      0x19e7a8184  mov      w1, #6
+      0x19e7a8188  blraaz   x8
+  dans func 0x19e7a9bc4 : ldr a 0x19e7aa590 (dst x8) -> 0x19e7aa59c blraaz x
+    -- avant :
+      0x19e7aa568  cbnz     w8, #0x19e7a9e08
+      0x19e7aa56c  ldp      w8, w9, [x23, #0x78]
+      0x19e7aa570  and      w8, w8, #0x3fffff00
+      0x19e7aa574  and      w8, w8, #0xe00001ff
+      0x19e7aa578  str      w8, [sp, #0x48]
+      0x19e7aa57c  ubfx     x8, x9, #0x14, #3
+      0x19e7aa580  adrp     x9, #0x19e939000
+      0x19e7aa584  add      x9, x9, #0xec
+      0x19e7aa588  ldr      w27, [x9, x8, lsl #2]
+      0x19e7aa58c  adrp     x8, #0x1ef3aa000
+      0x19e7aa590  ldr      x8, [x8, #0xad8]
+    -- apres :
+      0x19e7aa594  ldr      x0, [sp, #0x40]
+      0x19e7aa598  mov      w1, #6
+      0x19e7aa59c  blraaz   x8
+  dans func 0x19e8200ec : ldr a 0x19e820518 (dst x8) -> 0x19e820524 blraaz x
+    -- avant :
+      0x19e8204f0  mov      x25, x0
+      0x19e8204f4  stp      x27, x21, [sp]
+      0x19e8204f8  mov      x0, x28
+      0x19e8204fc  adrp     x28, #0x1edec5000
+      0x19e820500  add      x28, x28, #0xa50
+      0x19e820504  bl       #0x19e7d4d58
+      0x19e820508  mov      x8, x27
+      0x19e82050c  mov      x21, x0
+      0x19e820510  cbz      x25, #0x19e820674
+      0x19e820514  cbz      x21, #0x19e820674
+      0x19e820518  ldr      x8, [x24, #0xad8]
+    -- apres :
+      0x19e82051c  mov      x0, x25
+      0x19e820520  mov      w1, #4
+      0x19e820524  blraaz   x8
+  dans func 0x19e8200ec : ldr a 0x19e820544 (dst x8) -> 0x19e820550 blraaz x
+    -- avant :
+      0x19e82051c  mov      x0, x25
+      0x19e820520  mov      w1, #4
+      0x19e820524  blraaz   x8
+      0x19e820528  cbz      w0, #0x19e820544
+      0x19e82052c  bl       #0x1a00cf0d0
+      0x19e820530  ldr      w8, [x0]
+      0x19e820534  cmp      w8, #2
+      0x19e820538  b.ne     #0x19e820544
+      0x19e82053c  cbnz     x23, #0x19e820574
+      0x19e820540  b        #0x19e8206a8
+      0x19e820544  ldr      x8, [x24, #0xad8]
+    -- apres :
+      0x19e820548  mov      x0, x21
+      0x19e82054c  mov      w1, #0
+      0x19e820550  blraaz   x8
+  dans func 0x19e8343f0 : ldr a 0x19e8344b8 (dst x8) -> 0x19e8344c4 blraaz x
+    -- avant :
+      0x19e834490  str      x21, [sp]
+      0x19e834494  mov      x0, x20
+      0x19e834498  mov      x1, x19
+      0x19e83449c  mov      x2, x22
+      0x19e8344a0  bl       #0x19e794b24
+      0x19e8344a4  ldrb     w8, [x19, x26]
+      0x19e8344a8  cmp      w8, #0
+      0x19e8344ac  ccmp     w25, #0xa, #2, eq
+      0x19e8344b0  b.hi     #0x19e8344ec
+      0x19e8344b4  add      w25, w25, #1
+      0x19e8344b8  ldr      x8, [x27, #0xad8]
+    -- apres :
+      0x19e8344bc  mov      x0, x19
+      0x19e8344c0  mov      w1, #0
+      0x19e8344c4  blraaz   x8
+  dans func 0x19e834af0 : ldr a 0x19e834bbc (dst x8) -> 0x19e834bc8 blraaz x
+    -- avant :
+      0x19e834b94  bl       #0x1a00cf0d0
+      0x19e834b98  ldr      w27, [x0]
+      0x19e834b9c  ldrh     w8, [sp, #0x24]
+      0x19e834ba0  and      w8, w8, #0xf000
+      0x19e834ba4  cmp      w8, #4, lsl #12
+      0x19e834ba8  csel     x8, x26, x25, eq
+      0x19e834bac  cmp      w27, #0
+      0x19e834bb0  csel     x28, x8, x26, eq
+      0x19e834bb4  bl       #0x1a00cf0d0
+      0x19e834bb8  str      wzr, [x0]
+      0x19e834bbc  ldr      x8, [x24]
+    -- apres :
+      0x19e834bc0  mov      x0, x19
+      0x19e834bc4  mov      w1, #3
+      0x19e834bc8  blraaz   x8
+  dans func 0x19e834c28 : ldr a 0x19e834ca8 (dst x8) -> 0x19e834cb4 blraaz x
+    -- avant :
+      0x19e834c80  cbz      x19, #0x19e834cbc
+      0x19e834c84  ldr      x8, [x21, #0xb08]
+      0x19e834c88  mov      x1, sp
+      0x19e834c8c  mov      x0, x19
+      0x19e834c90  blraaz   x8
+      0x19e834c94  cbnz     w0, #0x19e834cbc
+      0x19e834c98  ldrh     w8, [sp, #4]
+      0x19e834c9c  and      w8, w8, #0xf000
+      0x19e834ca0  cmp      w8, #4, lsl #12
+      0x19e834ca4  b.ne     #0x19e834cbc
+      0x19e834ca8  ldr      x8, [x20, #0xad8]
+    -- apres :
+      0x19e834cac  mov      x0, x19
+      0x19e834cb0  mov      w1, #3
+      0x19e834cb4  blraaz   x8
+  dans func 0x19e834c28 : ldr a 0x19e834d54 (dst x8) -> 0x19e834d60 blraaz x
+    -- avant :
+      0x19e834d2c  str      q0, [sp, #0x80]
+      0x19e834d30  ldr      x8, [x21, #0xb08]
+      0x19e834d34  mov      x1, sp
+      0x19e834d38  mov      x0, x19
+      0x19e834d3c  blraaz   x8
+      0x19e834d40  cbnz     w0, #0x19e834d8c
+      0x19e834d44  ldrh     w8, [sp, #4]
+      0x19e834d48  and      w8, w8, #0xf000
+      0x19e834d4c  cmp      w8, #4, lsl #12
+      0x19e834d50  b.ne     #0x19e834d8c
+      0x19e834d54  ldr      x8, [x20, #0xad8]
+    -- apres :
+      0x19e834d58  mov      x0, x19
+      0x19e834d5c  mov      w1, #3
+      0x19e834d60  blraaz   x8
+  dans func 0x19e83a280 : ldr a 0x19e83a2a8 (dst x8) -> 0x19e83a2b4 blraaz x
+    -- avant :
+      0x19e83a280  pacibsp  
+      0x19e83a284  stp      x20, x19, [sp, #-0x20]!
+      0x19e83a288  stp      x29, x30, [sp, #0x10]
+      0x19e83a28c  add      x29, sp, #0x10
+      0x19e83a290  mov      x19, x1
+      0x19e83a294  ldrb     w8, [x0, #0x1c]
+      0x19e83a298  cbz      w8, #0x19e83a2a4
+      0x19e83a29c  mov      w8, #0
+      0x19e83a2a0  b        #0x19e83a2c0
+      0x19e83a2a4  adrp     x8, #0x1ef3aa000
+      0x19e83a2a8  ldr      x8, [x8, #0xad8]
+    -- apres :
+      0x19e83a2ac  ldr      x0, [x0, #0x28]
+      0x19e83a2b0  mov      w1, #0
+      0x19e83a2b4  blraaz   x8
+
+--- aSyscall[3] getcwd        slot=0x1ef3aaaf0  pCurrent=0x18953cf94  : 1 chargement(s)
+  dans func 0x19e7949d4 : ldr a 0x19e794a24 (dst x8) -> 0x19e794a30 blraaz x
+    -- avant :
+      0x19e7949fc  ldr      x8, [x8]
+      0x19e794a00  stur     x8, [x29, #-0x38]
+      0x19e794a04  stp      x3, xzr, [sp, #0x38]
+      0x19e794a08  str      w2, [sp, #0x40]
+      0x19e794a0c  str      xzr, [sp, #0x30]
+      0x19e794a10  ldrb     w8, [x1]
+      0x19e794a14  cmp      w8, #0x2f
+      0x19e794a18  b.eq     #0x19e794a48
+      0x19e794a1c  mov      x21, x1
+      0x19e794a20  adrp     x8, #0x1ef3aa000
+      0x19e794a24  ldr      x8, [x8, #0xaf0]
+    -- apres :
+      0x19e794a28  add      x0, sp, #0x4e
+      0x19e794a2c  mov      w1, #0x400
+      0x19e794a30  blraaz   x8
+
+--- aSyscall[4] stat          slot=0x1ef3aab08  pCurrent=0x23fd8983c  : 11 chargement(s)
+  dans func 0x19e7a815c : ldr a 0x19e7a81b4 (dst x8) -> 0x19e7a81bc blraaz x
+    -- avant :
+      0x19e7a818c  cmp      w0, #0
+      0x19e7a8190  cset     w8, eq
+      0x19e7a8194  b        #0x19e7a81e0
+      0x19e7a8198  movi     v0.2d, #0000000000000000
+      0x19e7a819c  stp      q0, q0, [sp, #0x70]
+      0x19e7a81a0  stp      q0, q0, [sp, #0x50]
+      0x19e7a81a4  stp      q0, q0, [sp, #0x30]
+      0x19e7a81a8  stp      q0, q0, [sp, #0x10]
+      0x19e7a81ac  str      q0, [sp]
+      0x19e7a81b0  adrp     x8, #0x1ef3aa000
+      0x19e7a81b4  ldr      x8, [x8, #0xb08]
+    -- apres :
+      0x19e7a81b8  mov      x1, sp
+      0x19e7a81bc  blraaz   x8
+  dans func 0x19e7f6b4c : ldr a 0x19e7f6ec0 (dst x8) -> 0x19e7f6ecc blraaz x
+    -- avant :
+      0x19e7f6e98  str      q0, [x23, #0x530]
+      0x19e7f6e9c  str      q0, [x23, #0x520]
+      0x19e7f6ea0  str      q0, [x23, #0x510]
+      0x19e7f6ea4  str      q0, [x23, #0x500]
+      0x19e7f6ea8  str      q0, [x23, #0x4f0]
+      0x19e7f6eac  str      q0, [x23, #0x4e0]
+      0x19e7f6eb0  str      q0, [x23, #0x4d0]
+      0x19e7f6eb4  str      q0, [x23, #0x4c0]
+      0x19e7f6eb8  str      q0, [x23, #0x4b0]
+      0x19e7f6ebc  adrp     x8, #0x1ef3aa000
+      0x19e7f6ec0  ldr      x8, [x8, #0xb08]
+    -- apres :
+      0x19e7f6ec4  ldr      x0, [x19, #0x38]
+      0x19e7f6ec8  add      x1, sp, #0x540
+      0x19e7f6ecc  blraaz   x8
+  dans func 0x19e832edc : ldr a 0x19e832fa8 (dst x8) -> 0x19e832fb4 blraaz x
+    -- avant :
+      0x19e832f80  b        #0x19e832f3c
+      0x19e832f84  ldr      x8, [x19, #0x10]
+      0x19e832f88  cbz      x8, #0x19e832f44
+      0x19e832f8c  movi     v0.2d, #0000000000000000
+      0x19e832f90  stp      q0, q0, [sp, #0x110]
+      0x19e832f94  stp      q0, q0, [sp, #0xf0]
+      0x19e832f98  stp      q0, q0, [sp, #0xd0]
+      0x19e832f9c  stp      q0, q0, [sp, #0xb0]
+      0x19e832fa0  str      q0, [sp, #0xa0]
+      0x19e832fa4  adrp     x8, #0x1ef3aa000
+      0x19e832fa8  ldr      x8, [x8, #0xb08]
+    -- apres :
+      0x19e832fac  ldr      x0, [x19, #0x38]
+      0x19e832fb0  add      x1, sp, #0xa0
+      0x19e832fb4  blraaz   x8
+  dans func 0x19e834af0 : ldr a 0x19e834b84 (dst x8) -> 0x19e834b90 blraaz x
+    -- avant :
+      0x19e834b5c  add      x24, x24, #0xad8
+      0x19e834b60  adrp     x25, #0x19e93b000
+      0x19e834b64  add      x25, x25, #0x22c
+      0x19e834b68  adrp     x26, #0x19e939000
+      0x19e834b6c  add      x26, x26, #0xd79
+      0x19e834b70  adrp     x20, #0x19e93b000
+      0x19e834b74  add      x20, x20, #0x240
+      0x19e834b78  cbz      x19, #0x19e834be8
+      0x19e834b7c  bl       #0x1a00cf0d0
+      0x19e834b80  str      wzr, [x0]
+      0x19e834b84  ldr      x8, [x24, #0x30]
+    -- apres :
+      0x19e834b88  add      x1, sp, #0x20
+      0x19e834b8c  mov      x0, x19
+      0x19e834b90  blraaz   x8
+  dans func 0x19e834c28 : ldr a 0x19e834c84 (dst x8) -> 0x19e834c90 blraaz x
+    -- avant :
+      0x19e834c5c  add      x8, x8, #0x7d8
+      0x19e834c60  stp      q0, q0, [sp, #0x10]
+      0x19e834c64  mov      w23, #7
+      0x19e834c68  adrp     x24, #0x1edec2000
+      0x19e834c6c  add      x24, x24, #0x1a8
+      0x19e834c70  adrp     x21, #0x1ef3aa000
+      0x19e834c74  adrp     x20, #0x1ef3aa000
+      0x19e834c78  str      q0, [sp]
+      0x19e834c7c  ldr      x19, [x8]
+      0x19e834c80  cbz      x19, #0x19e834cbc
+      0x19e834c84  ldr      x8, [x21, #0xb08]
+    -- apres :
+      0x19e834c88  mov      x1, sp
+      0x19e834c8c  mov      x0, x19
+      0x19e834c90  blraaz   x8
+  dans func 0x19e834c28 : ldr a 0x19e834d30 (dst x8) -> 0x19e834d3c blraaz x
+    -- avant :
+      0x19e834d08  bl       #0x1a00d3130
+      0x19e834d0c  cbz      x0, #0x19e834d84
+      0x19e834d10  cbz      x19, #0x19e834d8c
+      0x19e834d14  str      x19, [x22, #0x1b0]
+      0x19e834d18  movi     v0.2d, #0000000000000000
+      0x19e834d1c  stp      q0, q0, [sp]
+      0x19e834d20  stp      q0, q0, [sp, #0x20]
+      0x19e834d24  stp      q0, q0, [sp, #0x40]
+      0x19e834d28  stp      q0, q0, [sp, #0x60]
+      0x19e834d2c  str      q0, [sp, #0x80]
+      0x19e834d30  ldr      x8, [x21, #0xb08]
+    -- apres :
+      0x19e834d34  mov      x1, sp
+      0x19e834d38  mov      x0, x19
+      0x19e834d3c  blraaz   x8
+  dans func 0x19e8354d0 : ldr a 0x19e835aa4 (dst x8) -> 0x19e835ab0 blraaz x
+    -- avant :
+      0x19e835a7c  stp      q0, q0, [sp, #0xf0]
+      0x19e835a80  stp      q0, q0, [sp, #0xd0]
+      0x19e835a84  stp      q0, q0, [sp, #0xb0]
+      0x19e835a88  stp      q0, q0, [sp, #0x90]
+      0x19e835a8c  stp      q0, q0, [sp, #0x70]
+      0x19e835a90  stp      q0, q0, [sp, #0x50]
+      0x19e835a94  stp      q0, q0, [sp, #0x30]
+      0x19e835a98  stp      q0, q0, [sp, #0x10]
+      0x19e835a9c  str      q0, [sp]
+      0x19e835aa0  adrp     x8, #0x1ef3aa000
+      0x19e835aa4  ldr      x8, [x8, #0xb08]
+    -- apres :
+      0x19e835aa8  ldr      x0, [x19, #8]
+      0x19e835aac  mov      x1, sp
+      0x19e835ab0  blraaz   x8
+  dans func 0x19e836bb4 : ldr a 0x19e836c14 (dst x8) -> 0x19e836c20 blraaz x
+    -- avant :
+      0x19e836bec  movi     v0.2d, #0000000000000000
+      0x19e836bf0  stp      q0, q0, [sp, #0x70]
+      0x19e836bf4  stp      q0, q0, [sp, #0x50]
+      0x19e836bf8  stp      q0, q0, [sp, #0x30]
+      0x19e836bfc  stp      q0, q0, [sp, #0x10]
+      0x19e836c00  str      q0, [sp]
+      0x19e836c04  adrp     x22, #0x1edec5000
+      0x19e836c08  ldr      x8, [x22, #0xc50]
+      0x19e836c0c  cbz      x8, #0x19e836c28
+      0x19e836c10  adrp     x8, #0x1ef3aa000
+      0x19e836c14  ldr      x8, [x8, #0xb08]
+    -- apres :
+      0x19e836c18  mov      x1, sp
+      0x19e836c1c  mov      x0, x20
+      0x19e836c20  blraaz   x8
+  dans func 0x19e837dfc : ldr a 0x19e838038 (dst x8) -> 0x19e838044 blraaz x
+    -- avant :
+      0x19e838010  bl       #0x1a00cf0e0
+      0x19e838014  add      x8, x24, x23
+      0x19e838018  strb     wzr, [x8]
+      0x19e83801c  movi     v0.2d, #0000000000000000
+      0x19e838020  stp      q0, q0, [sp, #0xa0]
+      0x19e838024  stp      q0, q0, [sp, #0x80]
+      0x19e838028  stp      q0, q0, [sp, #0x60]
+      0x19e83802c  stp      q0, q0, [sp, #0x40]
+      0x19e838030  str      q0, [sp, #0x30]
+      0x19e838034  adrp     x8, #0x1ef3aa000
+      0x19e838038  ldr      x8, [x8, #0xb08]
+    -- apres :
+      0x19e83803c  add      x0, sp, #0xc0
+      0x19e838040  add      x1, sp, #0x30
+      0x19e838044  blraaz   x8
+  dans func 0x19e83812c : ldr a 0x19e8381dc (dst x8) -> 0x19e8381e4 blraaz x
+    -- avant :
+      0x19e8381b4  mov      x0, x22
+      0x19e8381b8  bl       #0x19e81f70c
+      0x19e8381bc  cbz      x0, #0x19e8382c0
+      0x19e8381c0  movi     v0.2d, #0000000000000000
+      0x19e8381c4  stp      q0, q0, [sp, #0x100]
+      0x19e8381c8  stp      q0, q0, [sp, #0xe0]
+      0x19e8381cc  stp      q0, q0, [sp, #0xc0]
+      0x19e8381d0  stp      q0, q0, [sp, #0xa0]
+      0x19e8381d4  str      q0, [sp, #0x90]
+      0x19e8381d8  adrp     x8, #0x1ef3aa000
+      0x19e8381dc  ldr      x8, [x8, #0xb08]
+    -- apres :
+      0x19e8381e0  add      x1, sp, #0x90
+      0x19e8381e4  blraaz   x8
+  dans func 0x19e83812c : ldr a 0x19e83828c (dst x8) -> 0x19e838298 blraaz x
+    -- avant :
+      0x19e838264  bl       #0x1a00cf0e0
+      0x19e838268  add      x8, x24, x23
+      0x19e83826c  strb     wzr, [x8]
+      0x19e838270  movi     v0.2d, #0000000000000000
+      0x19e838274  stp      q0, q0, [sp, #0x70]
+      0x19e838278  stp      q0, q0, [sp, #0x50]
+      0x19e83827c  stp      q0, q0, [sp, #0x30]
+      0x19e838280  stp      q0, q0, [sp, #0x10]
+      0x19e838284  str      q0, [sp]
+      0x19e838288  adrp     x8, #0x1ef3aa000
+      0x19e83828c  ldr      x8, [x8, #0xb08]
+    -- apres :
+      0x19e838290  add      x0, sp, #0x90
+      0x19e838294  mov      x1, sp
+      0x19e838298  blraaz   x8
+
+--- aSyscall[5] fstat         slot=0x1ef3aab20  pCurrent=0x23fd843d4  : 19 chargement(s)
+  dans func 0x19e794bdc : ldr a 0x19e79559c (dst x8) -> 0x19e7955a8 blraaz x
+    -- avant :
+      0x19e795574  mov      x1, x23
+      0x19e795578  mov      x2, x28
+      0x19e79557c  ldr      w3, [sp, #0x28]
+      0x19e795580  mov      w4, #0
+      0x19e795584  bl       #0x19e8334c0
+      0x19e795588  tbnz     w0, #0x1f, #0x19e79561c
+      0x19e79558c  mov      x23, x0
+      0x19e795590  mov      w8, #1
+      0x19e795594  str      w8, [sp, #0x48]
+      0x19e795598  adrp     x8, #0x1ef3aa000
+      0x19e79559c  ldr      x8, [x8, #0xb20]
+    -- apres :
+      0x19e7955a0  add      x1, sp, #0xa0
+      0x19e7955a4  mov      x0, x23
+      0x19e7955a8  blraaz   x8
+  dans func 0x19e796098 : ldr a 0x19e7960dc (dst x8) -> 0x19e7960e8 blraaz x
+    -- avant :
+      0x19e7960b4  mov      x19, x1
+      0x19e7960b8  mov      x20, x0
+      0x19e7960bc  movi     v0.2d, #0000000000000000
+      0x19e7960c0  stp      q0, q0, [sp, #0x70]
+      0x19e7960c4  stp      q0, q0, [sp, #0x50]
+      0x19e7960c8  stp      q0, q0, [sp, #0x30]
+      0x19e7960cc  stp      q0, q0, [sp, #0x10]
+      0x19e7960d0  str      q0, [sp]
+      0x19e7960d4  ldr      w21, [x0, #0x18]
+      0x19e7960d8  adrp     x23, #0x1ef3aa000
+      0x19e7960dc  ldr      x8, [x23, #0xb20]
+    -- apres :
+      0x19e7960e0  mov      x1, sp
+      0x19e7960e4  mov      x0, x21
+      0x19e7960e8  blraaz   x8
+  dans func 0x19e796098 : ldr a 0x19e796314 (dst x8) -> 0x19e796320 blraaz x
+    -- avant :
+      0x19e7962ec  ldp      x22, x21, [sp, #0xb0]
+      0x19e7962f0  ldp      x24, x23, [sp, #0xa0]
+      0x19e7962f4  add      sp, sp, #0xe0
+      0x19e7962f8  retab    
+      0x19e7962fc  adrp     x8, #0x1edec2000
+      0x19e796300  ldr      x8, [x8, #0x218]
+      0x19e796304  mov      x0, x20
+      0x19e796308  blraaz   x8
+      0x19e79630c  mov      w0, #7
+      0x19e796310  b        #0x19e7962e4
+      0x19e796314  ldr      x8, [x23, #0xb20]
+    -- apres :
+      0x19e796318  mov      x1, sp
+      0x19e79631c  mov      x0, x21
+      0x19e796320  blraaz   x8
+  dans func 0x19e7a81f8 : ldr a 0x19e7a8274 (dst x8) -> 0x19e7a8284 blraaz x
+    -- avant :
+      0x19e7a824c  stp      q0, q0, [sp, #0x40]
+      0x19e7a8250  stp      q0, q0, [sp, #0x20]
+      0x19e7a8254  str      q0, [sp, #0x10]
+      0x19e7a8258  ldr      x8, [x0, #0x40]
+      0x19e7a825c  cbz      x8, #0x19e7a826c
+      0x19e7a8260  ldr      x8, [x8]
+      0x19e7a8264  ldr      w8, [x8, #0xa8]
+      0x19e7a8268  cbnz     w8, #0x19e7a8214
+      0x19e7a826c  mov      x20, x1
+      0x19e7a8270  adrp     x8, #0x1ef3aa000
+      0x19e7a8274  ldr      x8, [x8, #0xb20]
+    -- apres :
+      0x19e7a8278  mov      x19, x0
+      0x19e7a827c  ldr      w0, [x0, #0x18]
+      0x19e7a8280  add      x1, sp, #0x10
+      0x19e7a8284  blraaz   x8
+  dans func 0x19e7a9bc4 : ldr a 0x19e7a9d2c (dst x8) -> 0x19e7a9d34 blraaz x
+    -- avant :
+      0x19e7a9d04  movi     v0.2d, #0000000000000000
+      0x19e7a9d08  stp      q0, q0, [sp, #0xc0]
+      0x19e7a9d0c  stp      q0, q0, [sp, #0xa0]
+      0x19e7a9d10  stp      q0, q0, [sp, #0x80]
+      0x19e7a9d14  stp      q0, q0, [sp, #0x60]
+      0x19e7a9d18  str      q0, [sp, #0x50]
+      0x19e7a9d1c  str      w21, [x24, #0x1c]
+      0x19e7a9d20  ldr      w0, [x24, #0x18]
+      0x19e7a9d24  tbnz     w0, #0x1f, #0x19e7a9f90
+      0x19e7a9d28  adrp     x8, #0x1ef3aa000
+      0x19e7a9d2c  ldr      x8, [x8, #0xb20]
+    -- apres :
+      0x19e7a9d30  add      x1, sp, #0x50
+      0x19e7a9d34  blraaz   x8
+  dans func 0x19e7a9bc4 : ldr a 0x19e7a9ea4 (dst x8) -> 0x19e7a9eb0 blraaz x
+    -- avant :
+      0x19e7a9e7c  mov      x0, x28
+      0x19e7a9e80  b        #0x19e7aa278
+      0x19e7a9e84  movi     v0.2d, #0000000000000000
+      0x19e7a9e88  stp      q0, q0, [sp, #0xc0]
+      0x19e7a9e8c  stp      q0, q0, [sp, #0xa0]
+      0x19e7a9e90  stp      q0, q0, [sp, #0x80]
+      0x19e7a9e94  stp      q0, q0, [sp, #0x60]
+      0x19e7a9e98  str      q0, [sp, #0x50]
+      0x19e7a9e9c  ldr      x25, [x23, #0x38]
+      0x19e7a9ea0  adrp     x8, #0x1ef3aa000
+      0x19e7a9ea4  ldr      x8, [x8, #0xb20]
+    -- apres :
+      0x19e7a9ea8  ldr      w0, [x23, #0x18]
+      0x19e7a9eac  add      x1, sp, #0x50
+      0x19e7a9eb0  blraaz   x8
+  dans func 0x19e7f6b4c : ldr a 0x19e7f7010 (dst x8) -> 0x19e7f701c blraaz x
+    -- avant :
+      0x19e7f6fe8  str      q0, [x23, #0x530]
+      0x19e7f6fec  str      q0, [x23, #0x520]
+      0x19e7f6ff0  str      q0, [x23, #0x510]
+      0x19e7f6ff4  str      q0, [x23, #0x500]
+      0x19e7f6ff8  str      q0, [x23, #0x4f0]
+      0x19e7f6ffc  str      q0, [x23, #0x4e0]
+      0x19e7f7000  str      q0, [x23, #0x4d0]
+      0x19e7f7004  str      q0, [x23, #0x4c0]
+      0x19e7f7008  str      q0, [x23, #0x4b0]
+      0x19e7f700c  adrp     x8, #0x1ef3aa000
+      0x19e7f7010  ldr      x8, [x8, #0xb20]
+    -- apres :
+      0x19e7f7014  ldr      w0, [x19, #0x18]
+      0x19e7f7018  add      x1, sp, #0x540
+      0x19e7f701c  blraaz   x8
+  dans func 0x19e832edc : ldr a 0x19e832f18 (dst x8) -> 0x19e832f24 blraaz x
+    -- avant :
+      0x19e832ef0  stp      x29, x30, [sp, #0x140]
+      0x19e832ef4  add      x29, sp, #0x140
+      0x19e832ef8  mov      x19, x0
+      0x19e832efc  movi     v0.2d, #0000000000000000
+      0x19e832f00  stp      q0, q0, [sp, #0x80]
+      0x19e832f04  stp      q0, q0, [sp, #0x60]
+      0x19e832f08  stp      q0, q0, [sp, #0x40]
+      0x19e832f0c  stp      q0, q0, [sp, #0x20]
+      0x19e832f10  str      q0, [sp, #0x10]
+      0x19e832f14  adrp     x8, #0x1ef3aa000
+      0x19e832f18  ldr      x8, [x8, #0xb20]
+    -- apres :
+      0x19e832f1c  ldr      w0, [x0, #0x18]
+      0x19e832f20  add      x1, sp, #0x10
+      0x19e832f24  blraaz   x8
+  dans func 0x19e8334c0 : ldr a 0x19e8336ac (dst x8) -> 0x19e8336b8 blraaz x
+    -- avant :
+      0x19e833684  b.eq     #0x19e833564
+      0x19e833688  b        #0x19e833744
+      0x19e83368c  cbz      w20, #0x19e8336f0
+      0x19e833690  movi     v0.2d, #0000000000000000
+      0x19e833694  stp      q0, q0, [sp, #0xa0]
+      0x19e833698  stp      q0, q0, [sp, #0x80]
+      0x19e83369c  stp      q0, q0, [sp, #0x60]
+      0x19e8336a0  stp      q0, q0, [sp, #0x40]
+      0x19e8336a4  str      q0, [sp, #0x30]
+      0x19e8336a8  adrp     x8, #0x1ef3aa000
+      0x19e8336ac  ldr      x8, [x8, #0xb20]
+    -- apres :
+      0x19e8336b0  add      x1, sp, #0x30
+      0x19e8336b4  mov      x0, x25
+      0x19e8336b8  blraaz   x8
+  dans func 0x19e833a00 : ldr a 0x19e833a7c (dst x8) -> 0x19e833a88 blraaz x
+    -- avant :
+      0x19e833a54  ccmp     x20, x8, #4, ne
+      0x19e833a58  b.le     #0x19e833bb4
+      0x19e833a5c  mov      x22, x3
+      0x19e833a60  movi     v0.2d, #0000000000000000
+      0x19e833a64  stp      q0, q0, [sp, #0xa0]
+      0x19e833a68  stp      q0, q0, [sp, #0x80]
+      0x19e833a6c  stp      q0, q0, [sp, #0x60]
+      0x19e833a70  stp      q0, q0, [sp, #0x40]
+      0x19e833a74  str      q0, [sp, #0x30]
+      0x19e833a78  adrp     x8, #0x1ef3aa000
+      0x19e833a7c  ldr      x8, [x8, #0xb20]
+    -- apres :
+      0x19e833a80  ldr      w0, [x19, #0x18]
+      0x19e833a84  add      x1, sp, #0x30
+      0x19e833a88  blraaz   x8
+  dans func 0x19e833a00 : ldr a 0x19e833b20 (dst x8) -> 0x19e833b2c blraaz x
+    -- avant :
+      0x19e833af8  cmp      x20, x8
+      0x19e833afc  b.le     #0x19e833ba4
+      0x19e833b00  mov      x22, x3
+      0x19e833b04  movi     v0.2d, #0000000000000000
+      0x19e833b08  stp      q0, q0, [sp, #0xa0]
+      0x19e833b0c  stp      q0, q0, [sp, #0x80]
+      0x19e833b10  stp      q0, q0, [sp, #0x60]
+      0x19e833b14  stp      q0, q0, [sp, #0x40]
+      0x19e833b18  str      q0, [sp, #0x30]
+      0x19e833b1c  adrp     x8, #0x1ef3aa000
+      0x19e833b20  ldr      x8, [x8, #0xb20]
+    -- apres :
+      0x19e833b24  ldr      w0, [x19, #0x18]
+      0x19e833b28  add      x1, sp, #0x30
+      0x19e833b2c  blraaz   x8
+  dans func 0x19e834538 : ldr a 0x19e834688 (dst x8) -> 0x19e834694 blraaz x
+    -- avant :
+      0x19e834660  blraaz   x8
+      0x19e834664  mov      x24, #0
+      0x19e834668  b        #0x19e8346b0
+      0x19e83466c  movi     v0.2d, #0000000000000000
+      0x19e834670  stp      q0, q0, [sp, #0xa0]
+      0x19e834674  stp      q0, q0, [sp, #0x80]
+      0x19e834678  stp      q0, q0, [sp, #0x60]
+      0x19e83467c  stp      q0, q0, [sp, #0x40]
+      0x19e834680  str      q0, [sp, #0x30]
+      0x19e834684  adrp     x8, #0x1ef3aa000
+      0x19e834688  ldr      x8, [x8, #0xb20]
+    -- apres :
+      0x19e83468c  ldr      w0, [x19, #0x18]
+      0x19e834690  add      x1, sp, #0x30
+      0x19e834694  blraaz   x8
+  dans func 0x19e834db0 : ldr a 0x19e835298 (dst x8) -> 0x19e8352a4 blraaz x
+    -- avant :
+      0x19e835270  eor      w8, w27, #1
+      0x19e835274  csinc    w8, w8, wzr, eq
+      0x19e835278  tbnz     w8, #0, #0x19e8352c8
+      0x19e83527c  movi     v0.2d, #0000000000000000
+      0x19e835280  stp      q0, q0, [sp, #0xa0]
+      0x19e835284  stp      q0, q0, [sp, #0x80]
+      0x19e835288  stp      q0, q0, [sp, #0x60]
+      0x19e83528c  stp      q0, q0, [sp, #0x40]
+      0x19e835290  str      q0, [sp, #0x30]
+      0x19e835294  adrp     x8, #0x1ef3aa000
+      0x19e835298  ldr      x8, [x8, #0xb20]
+    -- apres :
+      0x19e83529c  ldr      w0, [x20, #0x18]
+      0x19e8352a0  add      x1, sp, #0x30
+      0x19e8352a4  blraaz   x8
+  dans func 0x19e836148 : ldr a 0x19e836224 (dst x8) -> 0x19e836230 blraaz x
+    -- avant :
+      0x19e8361fc  b.ne     #0x19e8365f8
+      0x19e836200  ldr      w8, [x23, #0x2c]
+      0x19e836204  add      w8, w8, #1
+      0x19e836208  str      w8, [x23, #0x2c]
+      0x19e83620c  movi     v0.2d, #0000000000000000
+      0x19e836210  stp      q0, q0, [sp, #0xd0]
+      0x19e836214  stp      q0, q0, [sp, #0xb0]
+      0x19e836218  stp      q0, q0, [sp, #0x90]
+      0x19e83621c  stp      q0, q0, [sp, #0x70]
+      0x19e836220  str      q0, [sp, #0x60]
+      0x19e836224  ldr      x8, [x27, #0xb20]
+    -- apres :
+      0x19e836228  ldr      w0, [x21, #0x18]
+      0x19e83622c  add      x1, sp, #0x60
+      0x19e836230  blraaz   x8
+  dans func 0x19e836dcc : ldr a 0x19e836e2c (dst x8) -> 0x19e836e38 blraaz x
+    -- avant :
+      0x19e836e04  bl       #0x1a00f84d0
+      0x19e836e08  mov      x21, x0
+      0x19e836e0c  tbz      w19, #3, #0x19e836e4c
+      0x19e836e10  movi     v0.2d, #0000000000000000
+      0x19e836e14  stp      q0, q0, [sp, #0x80]
+      0x19e836e18  stp      q0, q0, [sp, #0x60]
+      0x19e836e1c  stp      q0, q0, [sp, #0x40]
+      0x19e836e20  stp      q0, q0, [sp, #0x20]
+      0x19e836e24  str      q0, [sp, #0x10]
+      0x19e836e28  adrp     x8, #0x1ef3aa000
+      0x19e836e2c  ldr      x8, [x8, #0xb20]
+    -- apres :
+      0x19e836e30  add      x1, sp, #0x10
+      0x19e836e34  mov      x0, x21
+      0x19e836e38  blraaz   x8
+  dans func 0x19e83780c : ldr a 0x19e8378dc (dst x8) -> 0x19e8378e8 blraaz x
+    -- avant :
+      0x19e8378b4  mov      w28, #2
+      0x19e8378b8  b        #0x19e83790c
+      0x19e8378bc  add      x8, sp, #0x10
+      0x19e8378c0  movi     v0.2d, #0000000000000000
+      0x19e8378c4  str      q0, [x8, #0x80]
+      0x19e8378c8  stp      q0, q0, [sp, #0x70]
+      0x19e8378cc  stp      q0, q0, [sp, #0x50]
+      0x19e8378d0  stp      q0, q0, [sp, #0x30]
+      0x19e8378d4  stp      q0, q0, [sp, #0x10]
+      0x19e8378d8  adrp     x8, #0x1ef3aa000
+      0x19e8378dc  ldr      x8, [x8, #0xb20]
+    -- apres :
+      0x19e8378e0  add      x1, sp, #0x10
+      0x19e8378e4  mov      x0, x24
+      0x19e8378e8  blraaz   x8
+  dans func 0x19e83780c : ldr a 0x19e837a54 (dst x8) -> 0x19e837a5c blraaz x
+    -- avant :
+      0x19e837a2c  stp      q0, q0, [sp, #0x30]
+      0x19e837a30  stp      q0, q0, [sp, #0x10]
+      0x19e837a34  ldr      x0, [x24, #8]
+      0x19e837a38  cbz      x0, #0x19e837a48
+      0x19e837a3c  adrp     x8, #0x1edec2000
+      0x19e837a40  ldr      x8, [x8, #0x280]
+      0x19e837a44  blraaz   x8
+      0x19e837a48  ldr      w0, [x24, #0x18]
+      0x19e837a4c  tbnz     w0, #0x1f, #0x19e837a70
+      0x19e837a50  adrp     x8, #0x1ef3aa000
+      0x19e837a54  ldr      x8, [x8, #0xb20]
+    -- apres :
+      0x19e837a58  add      x1, sp, #0x10
+      0x19e837a5c  blraaz   x8
+  dans func 0x19e837dfc : ldr a 0x19e837f10 (dst x8) -> 0x19e837f1c blraaz x
+    -- avant :
+      0x19e837ee8  mov      x23, x0
+      0x19e837eec  bl       #0x1a00d3300
+      0x19e837ef0  cbnz     w0, #0x19e837f58
+      0x19e837ef4  movi     v0.2d, #0000000000000000
+      0x19e837ef8  stp      q0, q0, [sp, #0x130]
+      0x19e837efc  stp      q0, q0, [sp, #0x110]
+      0x19e837f00  stp      q0, q0, [sp, #0xf0]
+      0x19e837f04  stp      q0, q0, [sp, #0xd0]
+      0x19e837f08  str      q0, [sp, #0xc0]
+      0x19e837f0c  adrp     x8, #0x1ef3aa000
+      0x19e837f10  ldr      x8, [x8, #0xb20]
+    -- apres :
+      0x19e837f14  add      x1, sp, #0xc0
+      0x19e837f18  mov      x0, x23
+      0x19e837f1c  blraaz   x8
+  dans func 0x19e8382f8 : ldr a 0x19e838340 (dst x8) -> 0x19e83834c blraaz x
+    -- avant :
+      0x19e838318  mov      x21, x0
+      0x19e83831c  bl       #0x1a00d3300
+      0x19e838320  cbnz     w0, #0x19e838398
+      0x19e838324  movi     v0.2d, #0000000000000000
+      0x19e838328  stp      q0, q0, [sp, #0x70]
+      0x19e83832c  stp      q0, q0, [sp, #0x50]
+      0x19e838330  stp      q0, q0, [sp, #0x30]
+      0x19e838334  stp      q0, q0, [sp, #0x10]
+      0x19e838338  str      q0, [sp]
+      0x19e83833c  adrp     x8, #0x1ef3aa000
+      0x19e838340  ldr      x8, [x8, #0xb20]
+    -- apres :
+      0x19e838344  mov      x1, sp
+      0x19e838348  mov      x0, x21
+      0x19e83834c  blraaz   x8
+
+--- aSyscall[6] ftruncate     slot=0x1ef3aab38  pCurrent=0x23fd8b354  : 4 chargement(s)
+  dans func 0x19e7f4e18 : ldr a 0x19e7f4ed0 (dst x8) -> 0x19e7f4edc blraaz x
+    -- avant :
+      0x19e7f4ea8  ldr      w8, [x0, #0x48]
+      0x19e7f4eac  cmp      w8, #1
+      0x19e7f4eb0  b.lt     #0x19e7f4ec4
+      0x19e7f4eb4  add      x9, x19, x8
+      0x19e7f4eb8  sub      x9, x9, #1
+      0x19e7f4ebc  sdiv     x9, x9, x8
+      0x19e7f4ec0  mul      x19, x9, x8
+      0x19e7f4ec4  mov      x21, x0
+      0x19e7f4ec8  ldr      w20, [x0, #0x18]
+      0x19e7f4ecc  adrp     x22, #0x1ef3aa000
+      0x19e7f4ed0  ldr      x8, [x22, #0xb38]
+    -- apres :
+      0x19e7f4ed4  mov      x0, x20
+      0x19e7f4ed8  mov      x1, x19
+      0x19e7f4edc  blraaz   x8
+  dans func 0x19e7f6b4c : ldr a 0x19e7f77c4 (dst x8) -> 0x19e7f77d0 blraaz x
+    -- avant :
+      0x19e7f779c  mov      x26, x0
+      0x19e7f77a0  ldr      w27, [sp, #0x80]
+      0x19e7f77a4  mov      x28, x21
+      0x19e7f77a8  b        #0x19e7f7888
+      0x19e7f77ac  add      x0, x19, #0xa0
+      0x19e7f77b0  bl       #0x19e832ff8
+      0x19e7f77b4  mov      w24, #0
+      0x19e7f77b8  b        #0x19e7f7dbc
+      0x19e7f77bc  ldr      w21, [x19, #0x18]
+      0x19e7f77c0  adrp     x22, #0x1ef3aa000
+      0x19e7f77c4  ldr      x8, [x22, #0xb38]
+    -- apres :
+      0x19e7f77c8  mov      x0, x21
+      0x19e7f77cc  mov      x1, x20
+      0x19e7f77d0  blraaz   x8
+  dans func 0x19e834db0 : ldr a 0x19e835228 (dst x8) -> 0x19e835234 blraaz x
+    -- avant :
+      0x19e835200  add      x0, x22, #0x11
+      0x19e835204  mov      w2, #0x400
+      0x19e835208  mov      w3, #0x400
+      0x19e83520c  bl       #0x1a00cf100
+      0x19e835210  add      x0, x22, #0x11
+      0x19e835214  bl       #0x1a00d09e0
+      0x19e835218  add      w8, w0, #0x11
+      0x19e83521c  ldr      w23, [x19, #0x18]
+      0x19e835220  sxtw     x22, w8
+      0x19e835224  adrp     x28, #0x1ef3aa000
+      0x19e835228  ldr      x8, [x28, #0xb38]
+    -- apres :
+      0x19e83522c  mov      x0, x23
+      0x19e835230  mov      x1, x22
+      0x19e835234  blraaz   x8
+  dans func 0x19e838644 : ldr a 0x19e838760 (dst x8) -> 0x19e83876c blraaz x
+    -- avant :
+      0x19e838738  str      wzr, [x20, #0x84]
+      0x19e83873c  mov      x0, x20
+      0x19e838740  mov      w1, #3
+      0x19e838744  mov      w2, #0x80
+      0x19e838748  mov      w3, #1
+      0x19e83874c  bl       #0x19e838b90
+      0x19e838750  str      w21, [x20, #0x84]
+      0x19e838754  cbnz     w0, #0x19e8386ec
+      0x19e838758  ldr      w21, [x19, #0x18]
+      0x19e83875c  adrp     x22, #0x1ef3aa000
+      0x19e838760  ldr      x8, [x22, #0xb38]
+    -- apres :
+      0x19e838764  mov      x0, x21
+      0x19e838768  mov      w1, #3
+      0x19e83876c  blraaz   x8
+
+--- aSyscall[7] fcntl         slot=0x1ef3aab50  pCurrent=0x23fd88bd0  : 29 chargement(s)
+  dans func 0x19e795e20 : ldr a 0x19e795fe4 (dst x8) -> 0x19e795ff8 blraaz x
+    -- avant :
+      0x19e795fbc  movk     w8, #0x76, lsl #16
+      0x19e795fc0  ccmp     w9, w8, #0, eq
+      0x19e795fc4  b.eq     #0x19e796084
+      0x19e795fc8  adrp     x8, #0x19e930000
+      0x19e795fcc  ldr      q0, [x8, #0xd60]
+      0x19e795fd0  str      q0, [sp, #0x10]
+      0x19e795fd4  mov      w8, #1
+      0x19e795fd8  str      w8, [sp, #0x24]
+      0x19e795fdc  ldr      w19, [x19, #0x18]
+      0x19e795fe0  adrp     x20, #0x1ef3aa000
+      0x19e795fe4  ldr      x8, [x20, #0xb50]
+    -- apres :
+      0x19e795fe8  add      x9, sp, #0x10
+      0x19e795fec  str      x9, [sp]
+      0x19e795ff0  mov      x0, x19
+      0x19e795ff4  mov      w1, #0x5c
+      0x19e795ff8  blraaz   x8
+  dans func 0x19e795e20 : ldr a 0x19e796024 (dst x8) -> 0x19e796038 blraaz x
+    -- avant :
+      0x19e795ffc  cmn      w0, #1
+      0x19e796000  b.ne     #0x19e796044
+      0x19e796004  bl       #0x1a00cf0d0
+      0x19e796008  ldr      w8, [x0]
+      0x19e79600c  cmp      w8, #0x2d
+      0x19e796010  b.eq     #0x19e796024
+      0x19e796014  bl       #0x1a00cf0d0
+      0x19e796018  ldr      w8, [x0]
+      0x19e79601c  cmp      w8, #0x19
+      0x19e796020  b.ne     #0x19e796078
+      0x19e796024  ldr      x8, [x20, #0xb50]
+    -- apres :
+      0x19e796028  add      x9, sp, #0x10
+      0x19e79602c  str      x9, [sp]
+      0x19e796030  mov      x0, x19
+      0x19e796034  mov      w1, #7
+      0x19e796038  blraaz   x8
+  dans func 0x19e7a7d9c : ldr a 0x19e7a7fb4 (dst x8) -> 0x19e7a7fc8 blraaz x
+    -- avant :
+      0x19e7a7f8c  ldrh     w9, [x19, #0x1e]
+      0x19e7a7f90  tbnz     w9, #0, #0x19e7a8018
+      0x19e7a7f94  ldr      x8, [x8]
+      0x19e7a7f98  mov      x9, #0x300000000
+      0x19e7a7f9c  str      x9, [sp, #0x30]
+      0x19e7a7fa0  adrp     x9, #0x19e930000
+      0x19e7a7fa4  ldr      q0, [x9, #0xe70]
+      0x19e7a7fa8  str      q0, [sp, #0x20]
+      0x19e7a7fac  ldr      w21, [x8, #0x18]
+      0x19e7a7fb0  adrp     x23, #0x1ef3aa000
+      0x19e7a7fb4  ldr      x8, [x23, #0xb50]
+    -- apres :
+      0x19e7a7fb8  add      x9, sp, #0x20
+      0x19e7a7fbc  str      x9, [sp]
+      0x19e7a7fc0  mov      x0, x21
+      0x19e7a7fc4  mov      w1, #0x5c
+      0x19e7a7fc8  blraaz   x8
+  dans func 0x19e7a7d9c : ldr a 0x19e7a7ff4 (dst x8) -> 0x19e7a8008 blraaz x
+    -- avant :
+      0x19e7a7fcc  cmn      w0, #1
+      0x19e7a7fd0  b.ne     #0x19e7a800c
+      0x19e7a7fd4  bl       #0x1a00cf0d0
+      0x19e7a7fd8  ldr      w8, [x0]
+      0x19e7a7fdc  cmp      w8, #0x2d
+      0x19e7a7fe0  b.eq     #0x19e7a7ff4
+      0x19e7a7fe4  bl       #0x1a00cf0d0
+      0x19e7a7fe8  ldr      w8, [x0]
+      0x19e7a7fec  cmp      w8, #0x19
+      0x19e7a7ff0  b.ne     #0x19e7a800c
+      0x19e7a7ff4  ldr      x8, [x23, #0xb50]
+    -- apres :
+      0x19e7a7ff8  add      x9, sp, #0x20
+      0x19e7a7ffc  str      x9, [sp]
+      0x19e7a8000  mov      x0, x21
+      0x19e7a8004  mov      w1, #7
+      0x19e7a8008  blraaz   x8
+  dans func 0x19e7f6b4c : ldr a 0x19e7f6cfc (dst x8) -> 0x19e7f6d10 blraaz x
+    -- avant :
+      0x19e7f6cd4  adrp     x8, #0x19e930000
+      0x19e7f6cd8  ldr      q0, [x8, #0xe80]
+      0x19e7f6cdc  str      q0, [x28]
+      0x19e7f6ce0  ldr      x0, [x20, #8]
+      0x19e7f6ce4  cbz      x0, #0x19e7f6cf4
+      0x19e7f6ce8  adrp     x8, #0x1edec2000
+      0x19e7f6cec  ldr      x8, [x8, #0x280]
+      0x19e7f6cf0  blraaz   x8
+      0x19e7f6cf4  ldr      w19, [x20, #0x18]
+      0x19e7f6cf8  adrp     x22, #0x1ef3aa000
+      0x19e7f6cfc  ldr      x8, [x22, #0xb50]
+    -- apres :
+      0x19e7f6d00  add      x9, sp, #0x540
+      0x19e7f6d04  str      x9, [sp]
+      0x19e7f6d08  mov      x0, x19
+      0x19e7f6d0c  mov      w1, #0x5c
+      0x19e7f6d10  blraaz   x8
+  dans func 0x19e7f6b4c : ldr a 0x19e7f6d3c (dst x8) -> 0x19e7f6d50 blraaz x
+    -- avant :
+      0x19e7f6d14  cmn      w0, #1
+      0x19e7f6d18  b.ne     #0x19e7f6d54
+      0x19e7f6d1c  bl       #0x1a00cf0d0
+      0x19e7f6d20  ldr      w8, [x0]
+      0x19e7f6d24  cmp      w8, #0x2d
+      0x19e7f6d28  b.eq     #0x19e7f6d3c
+      0x19e7f6d2c  bl       #0x1a00cf0d0
+      0x19e7f6d30  ldr      w8, [x0]
+      0x19e7f6d34  cmp      w8, #0x19
+      0x19e7f6d38  b.ne     #0x19e7f7364
+      0x19e7f6d3c  ldr      x8, [x22, #0xb50]
+    -- apres :
+      0x19e7f6d40  add      x9, sp, #0x540
+      0x19e7f6d44  str      x9, [sp]
+      0x19e7f6d48  mov      x0, x19
+      0x19e7f6d4c  mov      w1, #7
+      0x19e7f6d50  blraaz   x8
+  dans func 0x19e832ab0 : ldr a 0x19e832b74 (dst x8) -> 0x19e832b88 blraaz x
+    -- avant :
+      0x19e832b4c  adrp     x8, #0x1eba97000
+      0x19e832b50  ldrsw    x8, [x8, #0xe20]
+      0x19e832b54  add      x10, x8, #1
+      0x19e832b58  adrp     x8, #0x19e930000
+      0x19e832b5c  ldr      q0, [x8, #0xa20]
+      0x19e832b60  stur     q0, [sp, #0x10]
+      0x19e832b64  mov      w8, #3
+      0x19e832b68  strh     w8, [sp, #0x1c]
+      0x19e832b6c  ldr      w21, [x20, #0x18]
+      0x19e832b70  adrp     x22, #0x1ef3aa000
+      0x19e832b74  ldr      x8, [x22, #0xb50]
+    -- apres :
+      0x19e832b78  add      x9, sp, #8
+      0x19e832b7c  stp      x9, x10, [sp]
+      0x19e832b80  mov      x0, x21
+      0x19e832b84  mov      w1, #0x5c
+      0x19e832b88  blraaz   x8
+  dans func 0x19e832ab0 : ldr a 0x19e832bbc (dst x8) -> 0x19e832bd0 blraaz x
+    -- avant :
+      0x19e832b94  cbnz     w0, #0x19e832bd8
+      0x19e832b98  b        #0x19e832bf0
+      0x19e832b9c  bl       #0x1a00cf0d0
+      0x19e832ba0  ldr      w8, [x0]
+      0x19e832ba4  cmp      w8, #0x2d
+      0x19e832ba8  b.eq     #0x19e832bbc
+      0x19e832bac  bl       #0x1a00cf0d0
+      0x19e832bb0  ldr      w8, [x0]
+      0x19e832bb4  cmp      w8, #0x19
+      0x19e832bb8  b.ne     #0x19e832bd8
+      0x19e832bbc  ldr      x8, [x22, #0xb50]
+    -- apres :
+      0x19e832bc0  add      x9, sp, #8
+      0x19e832bc4  str      x9, [sp]
+      0x19e832bc8  mov      x0, x21
+      0x19e832bcc  mov      w1, #7
+      0x19e832bd0  blraaz   x8
+  dans func 0x19e833cac : ldr a 0x19e833d3c (dst x8) -> 0x19e833d50 blraaz x
+    -- avant :
+      0x19e833d14  adrp     x9, #0x1eba97000
+      0x19e833d18  ldrsw    x9, [x9, #0xe20]
+      0x19e833d1c  add      x9, x9, #2
+      0x19e833d20  cmp      x8, x9
+      0x19e833d24  b.ne     #0x19e833d90
+      0x19e833d28  ldr      x8, [x1, #8]
+      0x19e833d2c  cmp      x8, #0x1fe
+      0x19e833d30  b.ne     #0x19e833d90
+      0x19e833d34  ldr      w19, [x0, #0x18]
+      0x19e833d38  adrp     x21, #0x1ef3aa000
+      0x19e833d3c  ldr      x8, [x21, #0xb50]
+    -- apres :
+      0x19e833d40  mov      x20, x1
+      0x19e833d44  str      x1, [sp]
+      0x19e833d48  mov      x0, x19
+      0x19e833d4c  mov      w1, #0x5b
+      0x19e833d50  blraaz   x8
+  dans func 0x19e833cac : ldr a 0x19e833d7c (dst x8) -> PAS DE BRANCH TROUVE
+    -- avant :
+      0x19e833d54  cmn      w0, #1
+      0x19e833d58  b.ne     #0x19e833fc4
+      0x19e833d5c  bl       #0x1a00cf0d0
+      0x19e833d60  ldr      w8, [x0]
+      0x19e833d64  cmp      w8, #0x2d
+      0x19e833d68  b.eq     #0x19e833d7c
+      0x19e833d6c  bl       #0x1a00cf0d0
+      0x19e833d70  ldr      w8, [x0]
+      0x19e833d74  cmp      w8, #0x19
+      0x19e833d78  b.ne     #0x19e833fc0
+      0x19e833d7c  ldr      x8, [x21, #0xb50]
+  dans func 0x19e833cac : ldr a 0x19e833dd4 (dst x8) -> 0x19e833de8 blraaz x
+    -- avant :
+      0x19e833dac  msub     w8, w9, w10, w8
+      0x19e833db0  mov      w10, #0x4240
+      0x19e833db4  movk     w10, #0xf, lsl #16
+      0x19e833db8  mul      w8, w8, w10
+      0x19e833dbc  stp      x9, x8, [sp, #0x38]
+      0x19e833dc0  ldr      q0, [x1]
+      0x19e833dc4  str      q0, [sp, #0x20]
+      0x19e833dc8  ldr      x8, [x1, #0x10]
+      0x19e833dcc  str      x8, [sp, #0x30]
+      0x19e833dd0  adrp     x20, #0x1ef3aa000
+      0x19e833dd4  ldr      x8, [x20, #0xb50]
+    -- apres :
+      0x19e833dd8  add      x9, sp, #0x20
+      0x19e833ddc  str      x9, [sp]
+      0x19e833de0  mov      x0, x19
+      0x19e833de4  mov      w1, #0x5d
+      0x19e833de8  blraaz   x8
+  dans func 0x19e833cac : ldr a 0x19e833e14 (dst x8) -> PAS DE BRANCH TROUVE
+    -- avant :
+      0x19e833dec  cmn      w0, #1
+      0x19e833df0  b.ne     #0x19e833fc4
+      0x19e833df4  bl       #0x1a00cf0d0
+      0x19e833df8  ldr      w8, [x0]
+      0x19e833dfc  cmp      w8, #0x2d
+      0x19e833e00  b.eq     #0x19e833e14
+      0x19e833e04  bl       #0x1a00cf0d0
+      0x19e833e08  ldr      w8, [x0]
+      0x19e833e0c  cmp      w8, #0x19
+      0x19e833e10  b.ne     #0x19e833fc0
+      0x19e833e14  ldr      x8, [x20, #0xb50]
+  dans func 0x19e833cac : ldr a 0x19e833e94 (dst x8) -> 0x19e833ea8 blraaz x
+    -- avant :
+      0x19e833e6c  msub     w8, w9, w10, w8
+      0x19e833e70  mov      w10, #0x4240
+      0x19e833e74  movk     w10, #0xf, lsl #16
+      0x19e833e78  mul      w8, w8, w10
+      0x19e833e7c  stp      x9, x8, [sp, #0x38]
+      0x19e833e80  ldur     q0, [sp, #8]
+      0x19e833e84  str      q0, [sp, #0x20]
+      0x19e833e88  ldr      x8, [sp, #0x18]
+      0x19e833e8c  str      x8, [sp, #0x30]
+      0x19e833e90  adrp     x21, #0x1ef3aa000
+      0x19e833e94  ldr      x8, [x21, #0xb50]
+    -- apres :
+      0x19e833e98  add      x9, sp, #0x20
+      0x19e833e9c  str      x9, [sp]
+      0x19e833ea0  mov      x0, x19
+      0x19e833ea4  mov      w1, #0x5d
+      0x19e833ea8  blraaz   x8
+  dans func 0x19e833cac : ldr a 0x19e833ed4 (dst x8) -> PAS DE BRANCH TROUVE
+    -- avant :
+      0x19e833eac  cmn      w0, #1
+      0x19e833eb0  b.ne     #0x19e833fa4
+      0x19e833eb4  bl       #0x1a00cf0d0
+      0x19e833eb8  ldr      w8, [x0]
+      0x19e833ebc  cmp      w8, #0x2d
+      0x19e833ec0  b.eq     #0x19e833ed4
+      0x19e833ec4  bl       #0x1a00cf0d0
+      0x19e833ec8  ldr      w8, [x0]
+      0x19e833ecc  cmp      w8, #0x19
+      0x19e833ed0  b.ne     #0x19e833fd8
+      0x19e833ed4  ldr      x8, [x21, #0xb50]
+  dans func 0x19e833cac : ldr a 0x19e833ef0 (dst x8) -> 0x19e833f04 blraaz x
+    -- avant :
+      0x19e833ec8  ldr      w8, [x0]
+      0x19e833ecc  cmp      w8, #0x19
+      0x19e833ed0  b.ne     #0x19e833fd8
+      0x19e833ed4  ldr      x8, [x21, #0xb50]
+      0x19e833ed8  add      x9, sp, #0x20
+      0x19e833edc  str      x9, [sp]
+      0x19e833ee0  mov      x0, x19
+      0x19e833ee4  mov      w1, #0xa
+      0x19e833ee8  b        #0x19e833fa0
+      0x19e833eec  adrp     x21, #0x1ef3aa000
+      0x19e833ef0  ldr      x8, [x21, #0xb50]
+    -- apres :
+      0x19e833ef4  mov      x20, x1
+      0x19e833ef8  str      x1, [sp]
+      0x19e833efc  mov      x0, x19
+      0x19e833f00  mov      w1, #0x5a
+      0x19e833f04  blraaz   x8
+  dans func 0x19e833cac : ldr a 0x19e833f30 (dst x8) -> 0x19e833f40 blraaz x
+    -- avant :
+      0x19e833f08  cmn      w0, #1
+      0x19e833f0c  b.ne     #0x19e833fc4
+      0x19e833f10  bl       #0x1a00cf0d0
+      0x19e833f14  ldr      w8, [x0]
+      0x19e833f18  cmp      w8, #0x2d
+      0x19e833f1c  b.eq     #0x19e833f30
+      0x19e833f20  bl       #0x1a00cf0d0
+      0x19e833f24  ldr      w8, [x0]
+      0x19e833f28  cmp      w8, #0x19
+      0x19e833f2c  b.ne     #0x19e833fc0
+      0x19e833f30  ldr      x8, [x21, #0xb50]
+    -- apres :
+      0x19e833f34  str      x20, [sp]
+      0x19e833f38  mov      x0, x19
+      0x19e833f3c  mov      w1, #8
+      0x19e833f40  blraaz   x8
+  dans func 0x19e833cac : ldr a 0x19e833f4c (dst x8) -> 0x19e833f60 blraaz x
+    -- avant :
+      0x19e833f24  ldr      w8, [x0]
+      0x19e833f28  cmp      w8, #0x19
+      0x19e833f2c  b.ne     #0x19e833fc0
+      0x19e833f30  ldr      x8, [x21, #0xb50]
+      0x19e833f34  str      x20, [sp]
+      0x19e833f38  mov      x0, x19
+      0x19e833f3c  mov      w1, #8
+      0x19e833f40  blraaz   x8
+      0x19e833f44  b        #0x19e833fc4
+      0x19e833f48  adrp     x21, #0x1ef3aa000
+      0x19e833f4c  ldr      x8, [x21, #0xb50]
+    -- apres :
+      0x19e833f50  add      x9, sp, #8
+      0x19e833f54  str      x9, [sp]
+      0x19e833f58  mov      x0, x19
+      0x19e833f5c  mov      w1, #0x5a
+      0x19e833f60  blraaz   x8
+  dans func 0x19e833cac : ldr a 0x19e833f8c (dst x8) -> 0x19e833fa0 blraaz x
+    -- avant :
+      0x19e833f64  cmn      w0, #1
+      0x19e833f68  b.ne     #0x19e833fa4
+      0x19e833f6c  bl       #0x1a00cf0d0
+      0x19e833f70  ldr      w8, [x0]
+      0x19e833f74  cmp      w8, #0x2d
+      0x19e833f78  b.eq     #0x19e833f8c
+      0x19e833f7c  bl       #0x1a00cf0d0
+      0x19e833f80  ldr      w8, [x0]
+      0x19e833f84  cmp      w8, #0x19
+      0x19e833f88  b.ne     #0x19e833fc0
+      0x19e833f8c  ldr      x8, [x21, #0xb50]
+    -- apres :
+      0x19e833f90  add      x9, sp, #8
+      0x19e833f94  str      x9, [sp]
+      0x19e833f98  mov      x0, x19
+      0x19e833f9c  mov      w1, #8
+      0x19e833fa0  blraaz   x8
+  dans func 0x19e8384b8 : ldr a 0x19e8384fc (dst x8) -> 0x19e838510 blraaz x
+    -- avant :
+      0x19e8384d4  mov      x19, x0
+      0x19e8384d8  str      xzr, [sp, #0x28]
+      0x19e8384dc  strh     w2, [sp, #0x2c]
+      0x19e8384e0  mov      w8, w3
+      0x19e8384e4  mov      w9, w4
+      0x19e8384e8  stp      x8, x9, [sp, #0x18]
+      0x19e8384ec  cmn      w0, #1
+      0x19e8384f0  b.eq     #0x19e838524
+      0x19e8384f4  str      w19, [sp, #0x28]
+      0x19e8384f8  adrp     x21, #0x1ef3aa000
+      0x19e8384fc  ldr      x8, [x21, #0xb50]
+    -- apres :
+      0x19e838500  add      x9, sp, #0x18
+      0x19e838504  str      x9, [sp]
+      0x19e838508  mov      x0, x20
+      0x19e83850c  mov      w1, #0x5e
+      0x19e838510  blraaz   x8
+  dans func 0x19e8384b8 : ldr a 0x19e838528 (dst x8) -> PAS DE BRANCH TROUVE
+    -- avant :
+      0x19e838500  add      x9, sp, #0x18
+      0x19e838504  str      x9, [sp]
+      0x19e838508  mov      x0, x20
+      0x19e83850c  mov      w1, #0x5e
+      0x19e838510  blraaz   x8
+      0x19e838514  cmn      w0, #1
+      0x19e838518  b.eq     #0x19e838530
+      0x19e83851c  tbz      w0, #0x1f, #0x19e8385e4
+      0x19e838520  b        #0x19e83856c
+      0x19e838524  adrp     x8, #0x1ef3aa000
+      0x19e838528  ldr      x8, [x8, #0xb50]
+  dans func 0x19e8384b8 : ldr a 0x19e838550 (dst x8) -> 0x19e838564 blraaz x
+    -- avant :
+      0x19e838528  ldr      x8, [x8, #0xb50]
+      0x19e83852c  b        #0x19e838584
+      0x19e838530  bl       #0x1a00cf0d0
+      0x19e838534  ldr      w8, [x0]
+      0x19e838538  cmp      w8, #0x2d
+      0x19e83853c  b.eq     #0x19e838550
+      0x19e838540  bl       #0x1a00cf0d0
+      0x19e838544  ldr      w8, [x0]
+      0x19e838548  cmp      w8, #0x19
+      0x19e83854c  b.ne     #0x19e83856c
+      0x19e838550  ldr      x8, [x21, #0xb50]
+    -- apres :
+      0x19e838554  add      x9, sp, #0x18
+      0x19e838558  str      x9, [sp]
+      0x19e83855c  mov      x0, x20
+      0x19e838560  mov      w1, #0x42
+      0x19e838564  blraaz   x8
+  dans func 0x19e8384b8 : ldr a 0x19e838580 (dst x8) -> 0x19e838594 blraaz x
+    -- avant :
+      0x19e838558  str      x9, [sp]
+      0x19e83855c  mov      x0, x20
+      0x19e838560  mov      w1, #0x42
+      0x19e838564  blraaz   x8
+      0x19e838568  tbz      w0, #0x1f, #0x19e8385e4
+      0x19e83856c  adrp     x1, #0x19e93b000
+      0x19e838570  add      x1, x1, #0x1be
+      0x19e838574  mov      w0, #0x1c
+      0x19e838578  bl       #0x19e7ab014
+      0x19e83857c  str      wzr, [sp, #0x28]
+      0x19e838580  ldr      x8, [x21, #0xb50]
+    -- apres :
+      0x19e838584  add      x9, sp, #0x18
+      0x19e838588  str      x9, [sp]
+      0x19e83858c  mov      x0, x20
+      0x19e838590  mov      w1, #0x5c
+      0x19e838594  blraaz   x8
+  dans func 0x19e8384b8 : ldr a 0x19e8385c4 (dst x8) -> 0x19e8385d8 blraaz x
+    -- avant :
+      0x19e83859c  b.ne     #0x19e8385e4
+      0x19e8385a0  bl       #0x1a00cf0d0
+      0x19e8385a4  ldr      w8, [x0]
+      0x19e8385a8  cmp      w8, #0x2d
+      0x19e8385ac  b.eq     #0x19e8385c0
+      0x19e8385b0  bl       #0x1a00cf0d0
+      0x19e8385b4  ldr      w8, [x0]
+      0x19e8385b8  cmp      w8, #0x19
+      0x19e8385bc  b.ne     #0x19e838620
+      0x19e8385c0  adrp     x8, #0x1ef3aa000
+      0x19e8385c4  ldr      x8, [x8, #0xb50]
+    -- apres :
+      0x19e8385c8  add      x9, sp, #0x18
+      0x19e8385cc  str      x9, [sp]
+      0x19e8385d0  mov      x0, x20
+      0x19e8385d4  mov      w1, #7
+      0x19e8385d8  blraaz   x8
+  dans func 0x19e838644 : ldr a 0x19e838684 (dst x8) -> 0x19e838698 blraaz x
+    -- avant :
+      0x19e83865c  mov      x19, x1
+      0x19e838660  mov      x20, x0
+      0x19e838664  str      xzr, [sp, #0x20]
+      0x19e838668  adrp     x8, #0x19e930000
+      0x19e83866c  ldr      q0, [x8, #0xe70]
+      0x19e838670  str      q0, [sp, #0x10]
+      0x19e838674  mov      w8, #3
+      0x19e838678  strh     w8, [sp, #0x24]
+      0x19e83867c  ldr      w21, [x1, #0x18]
+      0x19e838680  adrp     x22, #0x1ef3aa000
+      0x19e838684  ldr      x8, [x22, #0xb50]
+    -- apres :
+      0x19e838688  add      x9, sp, #0x10
+      0x19e83868c  str      x9, [sp]
+      0x19e838690  mov      x0, x21
+      0x19e838694  mov      w1, #0x5c
+      0x19e838698  blraaz   x8
+  dans func 0x19e838644 : ldr a 0x19e8386cc (dst x8) -> 0x19e8386e0 blraaz x
+    -- avant :
+      0x19e8386a4  cbnz     w0, #0x19e8386e8
+      0x19e8386a8  b        #0x19e838700
+      0x19e8386ac  bl       #0x1a00cf0d0
+      0x19e8386b0  ldr      w8, [x0]
+      0x19e8386b4  cmp      w8, #0x2d
+      0x19e8386b8  b.eq     #0x19e8386cc
+      0x19e8386bc  bl       #0x1a00cf0d0
+      0x19e8386c0  ldr      w8, [x0]
+      0x19e8386c4  cmp      w8, #0x19
+      0x19e8386c8  b.ne     #0x19e8386e8
+      0x19e8386cc  ldr      x8, [x22, #0xb50]
+    -- apres :
+      0x19e8386d0  add      x9, sp, #0x10
+      0x19e8386d4  str      x9, [sp]
+      0x19e8386d8  mov      x0, x21
+      0x19e8386dc  mov      w1, #7
+      0x19e8386e0  blraaz   x8
+  dans func 0x19e838b90 : ldr a 0x19e838c14 (dst x8) -> 0x19e838c28 blraaz x
+    -- avant :
+      0x19e838bec  msub     w8, w9, w10, w8
+      0x19e838bf0  mov      w10, #0x4240
+      0x19e838bf4  movk     w10, #0xf, lsl #16
+      0x19e838bf8  mul      w8, w8, w10
+      0x19e838bfc  stp      x9, x8, [sp, #0x38]
+      0x19e838c00  ldur     q0, [sp, #8]
+      0x19e838c04  str      q0, [sp, #0x20]
+      0x19e838c08  ldr      x8, [sp, #0x18]
+      0x19e838c0c  str      x8, [sp, #0x30]
+      0x19e838c10  adrp     x21, #0x1ef3aa000
+      0x19e838c14  ldr      x8, [x21, #0xb50]
+    -- apres :
+      0x19e838c18  add      x9, sp, #0x20
+      0x19e838c1c  str      x9, [sp]
+      0x19e838c20  mov      x0, x20
+      0x19e838c24  mov      w1, #0x5d
+      0x19e838c28  blraaz   x8
+  dans func 0x19e838b90 : ldr a 0x19e838c44 (dst x8) -> 0x19e838c58 blraaz x
+    -- avant :
+      0x19e838c1c  str      x9, [sp]
+      0x19e838c20  mov      x0, x20
+      0x19e838c24  mov      w1, #0x5d
+      0x19e838c28  blraaz   x8
+      0x19e838c2c  cmn      w0, #1
+      0x19e838c30  b.eq     #0x19e838c9c
+      0x19e838c34  cmn      w0, #1
+      0x19e838c38  b.ne     #0x19e838cdc
+      0x19e838c3c  b        #0x19e838d00
+      0x19e838c40  adrp     x21, #0x1ef3aa000
+      0x19e838c44  ldr      x8, [x21, #0xb50]
+    -- apres :
+      0x19e838c48  add      x9, sp, #8
+      0x19e838c4c  str      x9, [sp]
+      0x19e838c50  mov      x0, x20
+      0x19e838c54  mov      w1, #0x5a
+      0x19e838c58  blraaz   x8
+  dans func 0x19e838b90 : ldr a 0x19e838c84 (dst x8) -> PAS DE BRANCH TROUVE
+    -- avant :
+      0x19e838c5c  cmn      w0, #1
+      0x19e838c60  b.ne     #0x19e838cdc
+      0x19e838c64  bl       #0x1a00cf0d0
+      0x19e838c68  ldr      w8, [x0]
+      0x19e838c6c  cmp      w8, #0x2d
+      0x19e838c70  b.eq     #0x19e838c84
+      0x19e838c74  bl       #0x1a00cf0d0
+      0x19e838c78  ldr      w8, [x0]
+      0x19e838c7c  cmp      w8, #0x19
+      0x19e838c80  b.ne     #0x19e838d00
+      0x19e838c84  ldr      x8, [x21, #0xb50]
+  dans func 0x19e838b90 : ldr a 0x19e838cbc (dst x8) -> 0x19e838cd0 blraaz x
+    -- avant :
+      0x19e838c94  mov      w1, #8
+      0x19e838c98  b        #0x19e838cd0
+      0x19e838c9c  bl       #0x1a00cf0d0
+      0x19e838ca0  ldr      w8, [x0]
+      0x19e838ca4  cmp      w8, #0x2d
+      0x19e838ca8  b.eq     #0x19e838cbc
+      0x19e838cac  bl       #0x1a00cf0d0
+      0x19e838cb0  ldr      w8, [x0]
+      0x19e838cb4  cmp      w8, #0x19
+      0x19e838cb8  b.ne     #0x19e838cf4
+      0x19e838cbc  ldr      x8, [x21, #0xb50]
+    -- apres :
+      0x19e838cc0  add      x9, sp, #0x20
+      0x19e838cc4  str      x9, [sp]
+      0x19e838cc8  mov      x0, x20
+      0x19e838ccc  mov      w1, #0xa
+      0x19e838cd0  blraaz   x8
+
+--- aSyscall[8] read          slot=0x1ef3aab68  pCurrent=0x23fd88ee0  : 3 chargement(s)
+  dans func 0x19e7ead08 : ldr a 0x19e7ead80 (dst x8) -> 0x19e7ead90 blraaz x
+    -- avant :
+      0x19e7ead58  adrp     x0, #0x19e93b000
+      0x19e7ead5c  add      x0, x0, #0x571
+      0x19e7ead60  mov      w1, #0
+      0x19e7ead64  mov      w2, #0
+      0x19e7ead68  mov      w3, #0
+      0x19e7ead6c  mov      w4, #0
+      0x19e7ead70  bl       #0x19e8334c0
+      0x19e7ead74  tbnz     w0, #0x1f, #0x19e7eae1c
+      0x19e7ead78  mov      x22, x0
+      0x19e7ead7c  adrp     x23, #0x1ef3aa000
+      0x19e7ead80  ldr      x8, [x23, #0xb68]
+    -- apres :
+      0x19e7ead84  mov      x0, x22
+      0x19e7ead88  mov      x1, x20
+      0x19e7ead8c  mov      x2, x21
+      0x19e7ead90  blraaz   x8
+  dans func 0x19e837b44 : ldr a 0x19e837c28 (dst x8) -> 0x19e837c38 blraaz x
+    -- avant :
+      0x19e837c00  csel     x9, x23, x8, lo
+      0x19e837c04  cmp      x23, #0
+      0x19e837c08  csel     x22, x8, x9, eq
+      0x19e837c0c  mov      x0, x22
+      0x19e837c10  mov      w1, #0x32a
+      0x19e837c14  movk     w1, #0xf2fb, lsl #16
+      0x19e837c18  bl       #0x1a00cf660
+      0x19e837c1c  cbz      x0, #0x19e837cd4
+      0x19e837c20  mov      x21, x0
+      0x19e837c24  adrp     x26, #0x1ef3aa000
+      0x19e837c28  ldr      x8, [x26, #0xb68]
+    -- apres :
+      0x19e837c2c  mov      x0, x20
+      0x19e837c30  mov      x1, x21
+      0x19e837c34  mov      x2, x22
+      0x19e837c38  blraaz   x8
+  dans func 0x19e837b44 : ldr a 0x19e837ca4 (dst x8) -> 0x19e837cb4 blraaz x
+    -- avant :
+      0x19e837c7c  mov      w28, #0
+      0x19e837c80  sub      x24, x24, x0
+      0x19e837c84  add      x8, x25, x0
+      0x19e837c88  mov      x25, x8
+      0x19e837c8c  b        #0x19e837c9c
+      0x19e837c90  cmp      w28, #4
+      0x19e837c94  b.gt     #0x19e837d08
+      0x19e837c98  add      w28, w28, #1
+      0x19e837c9c  add      x23, x0, x23
+      0x19e837ca0  cbnz     x24, #0x19e837c58
+      0x19e837ca4  ldr      x8, [x26, #0xb68]
+    -- apres :
+      0x19e837ca8  mov      x0, x20
+      0x19e837cac  mov      x1, x21
+      0x19e837cb0  mov      x2, x22
+      0x19e837cb4  blraaz   x8
+
+--- aSyscall[9] pread         slot=0x1ef3aab80  pCurrent=0x23fd841d8  : 5 chargement(s)
+  dans func 0x19e8338f4 : ldr a 0x19e833924 (dst x8) -> 0x19e83393c blraaz x
+    -- avant :
+      0x19e8338fc  stp      x24, x23, [sp, #0x10]
+      0x19e833900  stp      x22, x21, [sp, #0x20]
+      0x19e833904  stp      x20, x19, [sp, #0x30]
+      0x19e833908  stp      x29, x30, [sp, #0x40]
+      0x19e83390c  add      x29, sp, #0x40
+      0x19e833910  mov      x19, x3
+      0x19e833914  mov      x22, x2
+      0x19e833918  mov      x21, x1
+      0x19e83391c  mov      x20, x0
+      0x19e833920  adrp     x23, #0x1ef3aa000
+      0x19e833924  ldr      x8, [x23, #0xb80]
+    -- apres :
+      0x19e833928  ldr      w0, [x0, #0x18]
+      0x19e83392c  mov      x9, x3
+      0x19e833930  sxtw     x2, w9
+      0x19e833934  mov      x1, x22
+      0x19e833938  mov      x3, x21
+      0x19e83393c  blraaz   x8
+  dans func 0x19e8338f4 : ldr a 0x19e83396c (dst x8) -> 0x19e833980 blraaz x
+    -- avant :
+      0x19e833944  b.ne     #0x19e833950
+      0x19e833948  mov      w24, #0
+      0x19e83394c  b        #0x19e8339e4
+      0x19e833950  mov      w24, #0
+      0x19e833954  b        #0x19e83398c
+      0x19e833958  mov      x25, x0
+      0x19e83395c  bl       #0x1a00cf0d0
+      0x19e833960  ldr      w8, [x0]
+      0x19e833964  cmp      w8, #4
+      0x19e833968  b.ne     #0x19e8339b8
+      0x19e83396c  ldr      x8, [x23, #0xb80]
+    -- apres :
+      0x19e833970  ldr      w0, [x20, #0x18]
+      0x19e833974  sxtw     x2, w19
+      0x19e833978  mov      x1, x22
+      0x19e83397c  mov      x3, x21
+      0x19e833980  blraaz   x8
+  dans func 0x19e834784 : ldr a 0x19e8347cc (dst x8) -> 0x19e8347e0 blraaz x
+    -- avant :
+      0x19e8347a4  mov      x19, x2
+      0x19e8347a8  adrp     x8, #0x1e0158000
+      0x19e8347ac  ldr      x8, [x8, #0x968]
+      0x19e8347b0  ldr      x8, [x8]
+      0x19e8347b4  stur     x8, [x29, #-0x48]
+      0x19e8347b8  ldr      w22, [x0, #0x18]
+      0x19e8347bc  tbnz     w22, #0x1f, #0x19e834834
+      0x19e8347c0  mov      x21, x1
+      0x19e8347c4  mov      x23, x0
+      0x19e8347c8  adrp     x8, #0x1ef3aa000
+      0x19e8347cc  ldr      x8, [x8, #0xb80]
+    -- apres :
+      0x19e8347d0  add      x1, sp, #0x14
+      0x19e8347d4  mov      x0, x22
+      0x19e8347d8  mov      w2, #0x64
+      0x19e8347dc  mov      x3, #0
+      0x19e8347e0  blraaz   x8
+  dans func 0x19e836148 : ldr a 0x19e836274 (dst x8) -> 0x19e836288 blraaz x
+    -- avant :
+      0x19e83624c  cmp      x20, x19
+      0x19e836250  b.ne     #0x19e8365f8
+      0x19e836254  ldr      x9, [sp, #0x98]
+      0x19e836258  cmp      x24, x9
+      0x19e83625c  b.ne     #0x19e8365f8
+      0x19e836260  cmp      w8, #3
+      0x19e836264  b.eq     #0x19e8362dc
+      0x19e836268  cmp      w8, #2
+      0x19e83626c  b.ne     #0x19e8361d8
+      0x19e836270  adrp     x8, #0x1ef3aa000
+      0x19e836274  ldr      x8, [x8, #0xb80]
+    -- apres :
+      0x19e836278  ldr      w0, [x21, #0x18]
+      0x19e83627c  add      x1, sp, #0x130
+      0x19e836280  mov      w2, #0x411
+      0x19e836284  mov      x3, #0
+      0x19e836288  blraaz   x8
+  dans func 0x19e836148 : ldr a 0x19e836350 (dst x8) -> 0x19e836364 blraaz x
+    -- avant :
+      0x19e836328  b        #0x19e8364dc
+      0x19e83632c  sub      x8, x0, #5
+      0x19e836330  add      x10, sp, #0x550
+      0x19e836334  add      x9, x10, x8
+      0x19e836338  mov      w8, #0x6b
+      0x19e83633c  strh     w8, [x9, #4]
+      0x19e836340  mov      w8, #0x7262
+      0x19e836344  movk     w8, #0x6165, lsl #16
+      0x19e836348  str      w8, [x9]
+      0x19e83634c  adrp     x8, #0x1ef3aa000
+      0x19e836350  ldr      x8, [x8, #0xb80]
+    -- apres :
+      0x19e836354  ldr      w0, [x19, #0x18]
+      0x19e836358  add      x1, sp, #0x130
+      0x19e83635c  mov      w2, #0x411
+      0x19e836360  mov      x3, #0
+      0x19e836364  blraaz   x8
+
+--- aSyscall[10] pread64       slot=0x1ef3aab98  pCurrent=NULL  : 0 chargement(s)
+
+--- aSyscall[11] write         slot=0x1ef3aabb0  pCurrent=0x19e833368  : 2 chargement(s)
+  dans func 0x19e796098 : ldr a 0x19e79623c (dst x8) -> 0x19e79624c blraaz x
+    -- avant :
+      0x19e796214  mov      x0, x20
+      0x19e796218  blraaz   x8
+      0x19e79621c  ldr      x0, [x19, #0xbf0]
+      0x19e796220  cbz      x0, #0x19e796154
+      0x19e796224  adrp     x8, #0x1edec2000
+      0x19e796228  ldr      x8, [x8, #0x290]
+      0x19e79622c  b        #0x19e796308
+      0x19e796230  adrp     x24, #0x1ef3aa000
+      0x19e796234  adrp     x22, #0x19e93a000
+      0x19e796238  add      x22, x22, #0xc19
+      0x19e79623c  ldr      x8, [x24, #0xbb0]
+    -- apres :
+      0x19e796240  mov      x0, x21
+      0x19e796244  mov      x1, x22
+      0x19e796248  mov      w2, #1
+      0x19e79624c  blraaz   x8
+  dans func 0x19e837b44 : ldr a 0x19e837c58 (dst x8) -> 0x19e837c6c blraaz x
+    -- avant :
+      0x19e837c30  mov      x1, x21
+      0x19e837c34  mov      x2, x22
+      0x19e837c38  blraaz   x8
+      0x19e837c3c  mov      x24, x0
+      0x19e837c40  cmp      x0, #1
+      0x19e837c44  b.lt     #0x19e837cdc
+      0x19e837c48  mov      w28, #0
+      0x19e837c4c  mov      x23, #0
+      0x19e837c50  adrp     x27, #0x1ef3aa000
+      0x19e837c54  mov      x25, x21
+      0x19e837c58  ldr      x8, [x27, #0xbb0]
+    -- apres :
+      0x19e837c5c  cmp      x24, x22
+      0x19e837c60  csel     x2, x24, x22, lo
+      0x19e837c64  mov      x0, x19
+      0x19e837c68  mov      x1, x25
+      0x19e837c6c  blraaz   x8
+
+--- aSyscall[12] pwrite        slot=0x1ef3aabc8  pCurrent=0x19e833394  : 4 chargement(s)
+  dans func 0x19e7a9bc4 : ldr a 0x19e7a9f3c (dst x8) -> 0x19e7a9f54 blraaz x
+    -- avant :
+      0x19e7a9f14  sbfx     x9, x9, #0xc, #0x20
+      0x19e7a9f18  cmp      x9, x8
+      0x19e7a9f1c  b.ge     #0x19e7a9f90
+      0x19e7a9f20  mov      w10, #0xfff
+      0x19e7a9f24  adrp     x22, #0x1ef3aa000
+      0x19e7a9f28  stp      x25, x23, [sp, #0x30]
+      0x19e7a9f2c  str      x8, [sp, #0x28]
+      0x19e7a9f30  ldr      w23, [x24, #0x18]
+      0x19e7a9f34  str      x9, [sp, #0x40]
+      0x19e7a9f38  orr      x25, x10, x9, lsl #12
+      0x19e7a9f3c  ldr      x8, [x22, #0xbc8]
+    -- apres :
+      0x19e7a9f40  mov      x0, x23
+      0x19e7a9f44  adrp     x1, #0x19e939000
+      0x19e7a9f48  add      x1, x1, #0xd79
+      0x19e7a9f4c  mov      w2, #1
+      0x19e7a9f50  mov      x3, x25
+      0x19e7a9f54  blraaz   x8
+  dans func 0x19e7f6b4c : ldr a 0x19e7f8b28 (dst x8) -> 0x19e7f8b3c blraaz x
+    -- avant :
+      0x19e7f8b00  bl       #0x1a00cf0f0
+      0x19e7f8b04  str      w8, [x19, #0x20]
+      0x19e7f8b08  mov      w24, #0xa
+      0x19e7f8b0c  ldr      w8, [sp, #0x138]
+      0x19e7f8b10  ldr      w9, [sp, #0x88]
+      0x19e7f8b14  cmp      w8, w9
+      0x19e7f8b18  b.ne     #0x19e7f8b40
+      0x19e7f8b1c  add      w8, w8, #1
+      0x19e7f8b20  str      w8, [sp, #0x88]
+      0x19e7f8b24  adrp     x8, #0x1ef3aa000
+      0x19e7f8b28  ldr      x8, [x8, #0xbc8]
+    -- apres :
+      0x19e7f8b2c  ldr      w0, [x19, #0x18]
+      0x19e7f8b30  add      x1, sp, #0x88
+      0x19e7f8b34  mov      w2, #4
+      0x19e7f8b38  mov      w3, #0x18
+      0x19e7f8b3c  blraaz   x8
+  dans func 0x19e833a00 : ldr a 0x19e833bc0 (dst x8) -> 0x19e833bd4 blraaz x
+    -- avant :
+      0x19e833b98  b        #0x19e833ad4
+      0x19e833b9c  ldr      x23, [x19, #0x98]
+      0x19e833ba0  mov      x3, x22
+      0x19e833ba4  add      x8, x20, w3, sxtw
+      0x19e833ba8  cmp      x23, x8
+      0x19e833bac  csel     x8, x23, x8, hi
+      0x19e833bb0  str      x8, [x19, #0x98]
+      0x19e833bb4  ldr      w23, [x19, #0x18]
+      0x19e833bb8  and      w24, w3, #0x1ffff
+      0x19e833bbc  adrp     x25, #0x1ef3aa000
+      0x19e833bc0  ldr      x8, [x25, #0xbc8]
+    -- apres :
+      0x19e833bc4  mov      x0, x23
+      0x19e833bc8  mov      x1, x21
+      0x19e833bcc  mov      x2, x24
+      0x19e833bd0  mov      x3, x20
+      0x19e833bd4  blraaz   x8
+  dans func 0x19e836148 : ldr a 0x19e8363c0 (dst x8) -> 0x19e8363d0 blraaz x
+    -- avant :
+      0x19e836398  mov      w1, #0xa02
+      0x19e83639c  movk     w1, #0x2000, lsl #16
+      0x19e8363a0  mov      w2, #0
+      0x19e8363a4  mov      w3, #0
+      0x19e8363a8  mov      w4, #0
+      0x19e8363ac  bl       #0x19e8334c0
+      0x19e8363b0  tbnz     w0, #0x1f, #0x19e8364b4
+      0x19e8363b4  mov      x26, x0
+      0x19e8363b8  str      x25, [sp, #0x30]
+      0x19e8363bc  adrp     x8, #0x1ef3aa000
+      0x19e8363c0  ldr      x8, [x8, #0xbc8]
+    -- apres :
+      0x19e8363c4  add      x1, sp, #0x130
+      0x19e8363c8  mov      x2, x28
+      0x19e8363cc  mov      x3, #0
+      0x19e8363d0  blraaz   x8
+
+--- aSyscall[13] pwrite64      slot=0x1ef3aabe0  pCurrent=NULL  : 0 chargement(s)
+
+--- aSyscall[14] fchmod        slot=0x1ef3aabf8  pCurrent=0x23fd8bbf4  : 2 chargement(s)
+  dans func 0x19e8334c0 : ldr a 0x19e8336e0 (dst x8) -> 0x19e8336ec blraaz x
+    -- avant :
+      0x19e8336b8  blraaz   x8
+      0x19e8336bc  ldr      x8, [sp, #0x90]
+      0x19e8336c0  cmp      w0, #0
+      0x19e8336c4  ccmp     x8, #0, #0, eq
+      0x19e8336c8  b.ne     #0x19e8336f0
+      0x19e8336cc  ldrh     w8, [sp, #0x34]
+      0x19e8336d0  and      w8, w8, #0x1ff
+      0x19e8336d4  cmp      w8, w20
+      0x19e8336d8  b.eq     #0x19e8336f0
+      0x19e8336dc  adrp     x8, #0x1ef3aa000
+      0x19e8336e0  ldr      x8, [x8, #0xbf8]
+    -- apres :
+      0x19e8336e4  mov      x0, x25
+      0x19e8336e8  mov      x1, x20
+      0x19e8336ec  blraaz   x8
+  dans func 0x19e834db0 : ldr a 0x19e8352b4 (dst x9) -> 0x19e8352c4 blraaz x
+    -- avant :
+      0x19e83528c  stp      q0, q0, [sp, #0x40]
+      0x19e835290  str      q0, [sp, #0x30]
+      0x19e835294  adrp     x8, #0x1ef3aa000
+      0x19e835298  ldr      x8, [x8, #0xb20]
+      0x19e83529c  ldr      w0, [x20, #0x18]
+      0x19e8352a0  add      x1, sp, #0x30
+      0x19e8352a4  blraaz   x8
+      0x19e8352a8  cbnz     w0, #0x19e8352c8
+      0x19e8352ac  ldrh     w8, [sp, #0x34]
+      0x19e8352b0  adrp     x9, #0x1ef3aa000
+      0x19e8352b4  ldr      x9, [x9, #0xbf8]
+    -- apres :
+      0x19e8352b8  ldr      w0, [x19, #0x18]
+      0x19e8352bc  mov      w10, #0x1b6
+      0x19e8352c0  and      w1, w8, w10
+      0x19e8352c4  blraaz   x9
+
+--- aSyscall[15] fallocate     slot=0x1ef3aac10  pCurrent=NULL  : 0 chargement(s)
+
+--- aSyscall[16] unlink        slot=0x1ef3aac28  pCurrent=0x23fd89490  : 6 chargement(s)
+  dans func 0x19e794bdc : ldr a 0x19e79517c (dst x8) -> 0x19e795184 blraaz x
+    -- avant :
+      0x19e795154  ldr      x8, [x19, #0x30]
+      0x19e795158  cbz      x8, #0x19e795168
+      0x19e79515c  and      w9, w26, #3
+      0x19e795160  ldr      w10, [sp, #0x34]
+      0x19e795164  stp      w10, w9, [x8]
+      0x19e795168  cbnz     w12, #0x19e795178
+      0x19e79516c  ldr      w8, [sp, #0x30]
+      0x19e795170  str      w8, [x19, #0x78]
+      0x19e795174  b        #0x19e79518c
+      0x19e795178  adrp     x8, #0x1ef3aa000
+      0x19e79517c  ldr      x8, [x8, #0xc28]
+    -- apres :
+      0x19e795180  mov      x0, x24
+      0x19e795184  blraaz   x8
+  dans func 0x19e7eb998 : ldr a 0x19e7eb9cc (dst x8) -> 0x19e7eb9d4 blraaz x
+    -- avant :
+      0x19e7eb9a4  stp      x20, x19, [sp, #0xa0]
+      0x19e7eb9a8  stp      x29, x30, [sp, #0xb0]
+      0x19e7eb9ac  add      x29, sp, #0xb0
+      0x19e7eb9b0  mov      x20, x2
+      0x19e7eb9b4  mov      x19, x1
+      0x19e7eb9b8  adrp     x8, #0x1e0158000
+      0x19e7eb9bc  ldr      x8, [x8, #0x968]
+      0x19e7eb9c0  ldr      x8, [x8]
+      0x19e7eb9c4  stur     x8, [x29, #-0x28]
+      0x19e7eb9c8  adrp     x8, #0x1ef3aa000
+      0x19e7eb9cc  ldr      x8, [x8, #0xc28]
+    -- apres :
+      0x19e7eb9d0  mov      x0, x1
+      0x19e7eb9d4  blraaz   x8
+  dans func 0x19e8200ec : ldr a 0x19e820854 (dst x8) -> 0x19e82085c blraaz x
+    -- avant :
+      0x19e82082c  b.eq     #0x19e82084c
+      0x19e820830  adrp     x9, #0x19e939000
+      0x19e820834  add      x9, x9, #0x6b1
+      0x19e820838  stp      x8, x9, [sp]
+      0x19e82083c  adrp     x0, #0x19e93c000
+      0x19e820840  add      x0, x0, #0xb7d
+      0x19e820844  bl       #0x19e7d4d58
+      0x19e820848  mov      x21, x0
+      0x19e82084c  cbz      x21, #0x19e820874
+      0x19e820850  adrp     x8, #0x1ef3aa000
+      0x19e820854  ldr      x8, [x8, #0xc28]
+    -- apres :
+      0x19e820858  mov      x0, x21
+      0x19e82085c  blraaz   x8
+  dans func 0x19e832c10 : ldr a 0x19e832d48 (dst x8) -> 0x19e832d50 blraaz x
+    -- avant :
+      0x19e832d20  ldr      w8, [x22, #0x30]
+      0x19e832d24  subs     w8, w8, #1
+      0x19e832d28  str      w8, [x22, #0x30]
+      0x19e832d2c  b.ne     #0x19e832d5c
+      0x19e832d30  cbz      w20, #0x19e832d54
+      0x19e832d34  cmp      w20, #1
+      0x19e832d38  b.ne     #0x19e832d54
+      0x19e832d3c  ldr      w8, [x22, #0x18]
+      0x19e832d40  tbnz     w8, #0x1f, #0x19e832d54
+      0x19e832d44  adrp     x8, #0x1ef3aa000
+      0x19e832d48  ldr      x8, [x8, #0xc28]
+    -- apres :
+      0x19e832d4c  ldr      x0, [x22, #0x10]
+      0x19e832d50  blraaz   x8
+  dans func 0x19e8334c0 : ldr a 0x19e833644 (dst x8) -> 0x19e83364c blraaz x
+    -- avant :
+      0x19e83361c  mov      x0, x19
+      0x19e833620  mov      x1, x22
+      0x19e833624  bl       #0x1a00d04f0
+      0x19e833628  mov      x25, x0
+      0x19e83362c  tbnz     w0, #0x1f, #0x19e833678
+      0x19e833630  cmp      w25, #2
+      0x19e833634  b.hi     #0x19e83368c
+      0x19e833638  cmp      w26, #0xa00
+      0x19e83363c  b.ne     #0x19e833530
+      0x19e833640  adrp     x8, #0x1ef3aa000
+      0x19e833644  ldr      x8, [x8, #0xc28]
+    -- apres :
+      0x19e833648  mov      x0, x19
+      0x19e83364c  blraaz   x8
+  dans func 0x19e836148 : ldr a 0x19e836420 (dst x8) -> 0x19e836428 blraaz x
+    -- avant :
+      0x19e8363f8  cbz      w0, #0x19e8364fc
+      0x19e8363fc  bl       #0x1a00cf0d0
+      0x19e836400  ldr      w8, [x0]
+      0x19e836404  str      x8, [sp]
+      0x19e836408  add      x1, sp, #0xf0
+      0x19e83640c  mov      w0, #0x40
+      0x19e836410  mov      x2, x25
+      0x19e836414  bl       #0x19e794b24
+      0x19e836418  adrp     x19, #0x1ef3aa000
+      0x19e83641c  add      x19, x19, #0xac0
+      0x19e836420  ldr      x8, [x19, #0x168]
+    -- apres :
+      0x19e836424  add      x0, sp, #0x550
+      0x19e836428  blraaz   x8
+
+--- aSyscall[17] openDirectory slot=0x1ef3aac40  pCurrent=0x19e7a8370  : 2 chargement(s)
+  dans func 0x19e7e12e8 : ldr a 0x19e7e1450 (dst x9) -> 0x19e7e145c blraaz x
+    -- avant :
+      0x19e7e1428  mov      w0, #0x40a
+      0x19e7e142c  bl       #0x19e7ab014
+      0x19e7e1430  mov      w0, #0x40a
+      0x19e7e1434  b        #0x19e7e1334
+      0x19e7e1438  ldrh     w9, [x20, #0x1e]
+      0x19e7e143c  tbnz     w9, #3, #0x19e7e1448
+      0x19e7e1440  mov      w0, #0
+      0x19e7e1444  b        #0x19e7e1334
+      0x19e7e1448  str      wzr, [sp, #0x2c]
+      0x19e7e144c  adrp     x9, #0x1ef3aa000
+      0x19e7e1450  ldr      x9, [x9, #0xc40]
+    -- apres :
+      0x19e7e1454  ldr      x0, [x20, #0x38]
+      0x19e7e1458  add      x1, sp, #0x2c
+      0x19e7e145c  blraaz   x9
+  dans func 0x19e7eb998 : ldr a 0x19e7eba0c (dst x8) -> 0x19e7eba18 blraaz x
+    -- avant :
+      0x19e7eb9e4  mov      w0, #0
+      0x19e7eb9e8  b        #0x19e7ebb80
+      0x19e7eb9ec  bl       #0x1a00cf0d0
+      0x19e7eb9f0  ldr      w8, [x0]
+      0x19e7eb9f4  cmp      w8, #2
+      0x19e7eb9f8  b.ne     #0x19e7ebb18
+      0x19e7eb9fc  mov      w0, #0x170a
+      0x19e7eba00  b        #0x19e7ebb80
+      0x19e7eba04  str      wzr, [sp, #0x2c]
+      0x19e7eba08  adrp     x8, #0x1ef3aa000
+      0x19e7eba0c  ldr      x8, [x8, #0xc40]
+    -- apres :
+      0x19e7eba10  add      x1, sp, #0x2c
+      0x19e7eba14  mov      x0, x19
+      0x19e7eba18  blraaz   x8
+
+--- aSyscall[18] mkdir         slot=0x1ef3aac58  pCurrent=0x23fd89438  : 2 chargement(s)
+  dans func 0x19e836634 : ldr a 0x19e83694c (dst x8) -> 0x19e836958 blraaz x
+    -- avant :
+      0x19e836924  b.eq     #0x19e836a98
+      0x19e836928  ldrb     w9, [x21, x25]
+      0x19e83692c  cmp      w9, #0x2f
+      0x19e836930  b.ne     #0x19e836918
+      0x19e836934  sub      w9, w25, w8
+      0x19e836938  cmp      w9, #1
+      0x19e83693c  b.lt     #0x19e836914
+      0x19e836940  cmp      w9, #2
+      0x19e836944  b.ls     #0x19e836974
+      0x19e836948  strb     wzr, [x26, x25]
+      0x19e83694c  ldr      x8, [x27, #0xc58]
+    -- apres :
+      0x19e836950  add      x0, sp, #0xe0
+      0x19e836954  mov      w1, #0x1ed
+      0x19e836958  blraaz   x8
+  dans func 0x19e83a12c : ldr a 0x19e83a16c (dst x8) -> 0x19e83a174 blraaz x
+    -- avant :
+      0x19e83a144  ldrb     w9, [x8, #0x1c]
+      0x19e83a148  cbz      w9, #0x19e83a160
+      0x19e83a14c  strb     w1, [x8, #0x1c]
+      0x19e83a150  mov      x1, #0
+      0x19e83a154  bl       #0x1a00f8690
+      0x19e83a158  mov      w0, #0
+      0x19e83a15c  b        #0x19e83a1b8
+      0x19e83a160  mov      x20, x1
+      0x19e83a164  mov      x19, x8
+      0x19e83a168  adrp     x8, #0x1ef3aa000
+      0x19e83a16c  ldr      x8, [x8, #0xc58]
+    -- apres :
+      0x19e83a170  mov      w1, #0x1ff
+      0x19e83a174  blraaz   x8
+
+--- aSyscall[19] rmdir         slot=0x1ef3aac70  pCurrent=0x23fd88b20  : 2 chargement(s)
+  dans func 0x19e839e80 : ldr a 0x19e839ec0 (dst x8) -> 0x19e839ec8 blraaz x
+    -- avant :
+      0x19e839e98  add      x29, sp, #0xc0
+      0x19e839e9c  mov      x19, x0
+      0x19e839ea0  adrp     x8, #0x1e0158000
+      0x19e839ea4  ldr      x8, [x8, #0x968]
+      0x19e839ea8  ldr      x8, [x8]
+      0x19e839eac  stur     x8, [x29, #-0x38]
+      0x19e839eb0  ldr      x20, [x0, #0x28]
+      0x19e839eb4  ldrb     w8, [x0, #0x1c]
+      0x19e839eb8  cbz      w8, #0x19e839ef0
+      0x19e839ebc  adrp     x8, #0x1ef3aa000
+      0x19e839ec0  ldr      x8, [x8, #0xc70]
+    -- apres :
+      0x19e839ec4  mov      x0, x20
+      0x19e839ec8  blraaz   x8
+  dans func 0x19e83a1ec : ldr a 0x19e83a238 (dst x8) -> 0x19e83a23c blraaz x
+    -- avant :
+      0x19e83a210  mov      w9, #1
+      0x19e83a214  strb     w9, [x8, #0x1c]
+      0x19e83a218  ret      
+      0x19e83a21c  pacibsp  
+      0x19e83a220  stp      x20, x19, [sp, #-0x20]!
+      0x19e83a224  stp      x29, x30, [sp, #0x10]
+      0x19e83a228  add      x29, sp, #0x10
+      0x19e83a22c  mov      x19, x0
+      0x19e83a230  ldr      x0, [x0, #0x28]
+      0x19e83a234  adrp     x8, #0x1ef3aa000
+      0x19e83a238  ldr      x8, [x8, #0xc70]
+    -- apres :
+      0x19e83a23c  blraaz   x8
+
+--- aSyscall[20] fchown        slot=0x1ef3aac88  pCurrent=0x23fd885c4  : 2 chargement(s)
+  dans func 0x19e837dfc : ldr a 0x19e838100 (dst x8) -> 0x19e838110 blraaz x
+    -- avant :
+      0x19e8380d8  ldp      x20, x19, [sp, #0x30]
+      0x19e8380dc  ldp      x22, x21, [sp, #0x20]
+      0x19e8380e0  ldp      x24, x23, [sp, #0x10]
+      0x19e8380e4  ldp      x26, x25, [sp], #0x50
+      0x19e8380e8  retab    
+      0x19e8380ec  ldrh     w8, [sp, #0x34]
+      0x19e8380f0  and      w2, w8, #0x1ff
+      0x19e8380f4  ldp      w25, w24, [sp, #0x40]
+      0x19e8380f8  b        #0x19e837eb4
+      0x19e8380fc  adrp     x8, #0x1ef3aa000
+      0x19e838100  ldr      x8, [x8, #0xc88]
+    -- apres :
+      0x19e838104  mov      x0, x23
+      0x19e838108  mov      x1, x25
+      0x19e83810c  mov      x2, x24
+      0x19e838110  blraaz   x8
+  dans func 0x19e8382f8 : ldr a 0x19e838378 (dst x8) -> 0x19e838388 blraaz x
+    -- avant :
+      0x19e838350  ldp      w8, w9, [sp, #0x10]
+      0x19e838354  cmp      w0, #0
+      0x19e838358  ccmp     w20, w8, #0, eq
+      0x19e83835c  ccmp     w19, w9, #0, eq
+      0x19e838360  b.eq     #0x19e838398
+      0x19e838364  adrp     x8, #0x1ef3aa000
+      0x19e838368  ldr      x8, [x8, #0xca0]
+      0x19e83836c  blraaz   x8
+      0x19e838370  cbnz     w0, #0x19e838398
+      0x19e838374  adrp     x8, #0x1ef3aa000
+      0x19e838378  ldr      x8, [x8, #0xc88]
+    -- apres :
+      0x19e83837c  mov      x0, x21
+      0x19e838380  mov      x1, x20
+      0x19e838384  mov      x2, x19
+      0x19e838388  blraaz   x8
+
+--- aSyscall[21] geteuid       slot=0x1ef3aaca0  pCurrent=0x23fd89b18  : 2 chargement(s)
+  dans func 0x19e837dfc : ldr a 0x19e837f3c (dst x8) -> 0x19e837f40 blraaz x
+    -- avant :
+      0x19e837f14  add      x1, sp, #0xc0
+      0x19e837f18  mov      x0, x23
+      0x19e837f1c  blraaz   x8
+      0x19e837f20  ldp      w8, w9, [sp, #0xd0]
+      0x19e837f24  cmp      w0, #0
+      0x19e837f28  ccmp     w25, w8, #0, eq
+      0x19e837f2c  ccmp     w24, w9, #0, eq
+      0x19e837f30  b.eq     #0x19e837f58
+      0x19e837f34  mov      x20, x0
+      0x19e837f38  adrp     x8, #0x1ef3aa000
+      0x19e837f3c  ldr      x8, [x8, #0xca0]
+    -- apres :
+      0x19e837f40  blraaz   x8
+  dans func 0x19e8382f8 : ldr a 0x19e838368 (dst x8) -> 0x19e83836c blraaz x
+    -- avant :
+      0x19e838340  ldr      x8, [x8, #0xb20]
+      0x19e838344  mov      x1, sp
+      0x19e838348  mov      x0, x21
+      0x19e83834c  blraaz   x8
+      0x19e838350  ldp      w8, w9, [sp, #0x10]
+      0x19e838354  cmp      w0, #0
+      0x19e838358  ccmp     w20, w8, #0, eq
+      0x19e83835c  ccmp     w19, w9, #0, eq
+      0x19e838360  b.eq     #0x19e838398
+      0x19e838364  adrp     x8, #0x1ef3aa000
+      0x19e838368  ldr      x8, [x8, #0xca0]
+    -- apres :
+      0x19e83836c  blraaz   x8
+
+--- aSyscall[22] mmap          slot=0x1ef3aacb8  pCurrent=0x23fd89d8c  : 3 chargement(s)
+  dans func 0x19e7a9bc4 : ldr a 0x19e7aa014 (dst x9) -> 0x19e7aa03c blraaz x
+    -- avant :
+      0x19e7a9fec  sxtw     x23, w21
+      0x19e7a9ff0  and      x25, x27, #0xfffe
+      0x19e7a9ff4  b        #0x19e7aa008
+      0x19e7a9ff8  add      w8, w8, w26, lsr #15
+      0x19e7a9ffc  strh     w8, [x24, #0x20]
+      0x19e7aa000  cmp      w28, w8, uxth
+      0x19e7aa004  b.ls     #0x19e7aa0fc
+      0x19e7aa008  ldr      w4, [x24, #0x18]
+      0x19e7aa00c  tbnz     w4, #0x1f, #0x19e7aa04c
+      0x19e7aa010  adrp     x9, #0x1ef3aa000
+      0x19e7aa014  ldr      x9, [x9, #0xcb8]
+    -- apres :
+      0x19e7aa018  ldrb     w10, [x24, #0x22]
+      0x19e7aa01c  cmp      w10, #0
+      0x19e7aa020  mov      w10, #3
+      0x19e7aa024  csinc    w2, w10, wzr, eq
+      0x19e7aa028  and      x8, x8, #0xffff
+      0x19e7aa02c  smull    x5, w8, w23
+      0x19e7aa030  mov      x0, #0
+      0x19e7aa034  mov      x1, x22
+      0x19e7aa038  mov      w3, #1
+      0x19e7aa03c  blraaz   x9
+  dans func 0x19e834538 : ldr a 0x19e834620 (dst x8) -> 0x19e834640 blraaz x
+    -- avant :
+      0x19e8345f8  neg      w9, w0
+      0x19e8345fc  sxtw     x9, w9
+      0x19e834600  and      x23, x8, x9
+      0x19e834604  add      x25, x22, x23
+      0x19e834608  adrp     x28, #0x1ef3aa000
+      0x19e83460c  subs     x1, x24, x23
+      0x19e834610  b.eq     #0x19e834620
+      0x19e834614  ldr      x8, [x28, #0xcd0]
+      0x19e834618  mov      x0, x25
+      0x19e83461c  blraaz   x8
+      0x19e834620  ldr      x8, [x27, #0xcb8]
+    -- apres :
+      0x19e834624  sub      x26, x20, x23
+      0x19e834628  mov      x0, x25
+      0x19e83462c  mov      x1, x26
+      0x19e834630  mov      w2, #1
+      0x19e834634  mov      w3, #1
+      0x19e834638  mov      x4, x21
+      0x19e83463c  mov      x5, x23
+      0x19e834640  blraaz   x8
+  dans func 0x19e834538 : ldr a 0x19e8346d0 (dst x8) -> 0x19e8346ec blraaz x
+    -- avant :
+      0x19e8346a8  b        #0x19e8345bc
+      0x19e8346ac  mov      x24, #-1
+      0x19e8346b0  add      x8, x24, #1
+      0x19e8346b4  cmp      x8, #1
+      0x19e8346b8  b.hi     #0x19e8346f4
+      0x19e8346bc  ldr      x8, [x28, #0xcd0]
+      0x19e8346c0  mov      x0, x22
+      0x19e8346c4  mov      x1, x23
+      0x19e8346c8  blraaz   x8
+      0x19e8346cc  cbnz     x24, #0x19e8346f4
+      0x19e8346d0  ldr      x8, [x27, #0xcb8]
+    -- apres :
+      0x19e8346d4  mov      x0, #0
+      0x19e8346d8  mov      x1, x20
+      0x19e8346dc  mov      w2, #1
+      0x19e8346e0  mov      w3, #1
+      0x19e8346e4  mov      x4, x21
+      0x19e8346e8  mov      x5, #0
+      0x19e8346ec  blraaz   x8
+
+--- aSyscall[23] munmap        slot=0x1ef3aacd0  pCurrent=0x23fd8a344  : 11 chargement(s)
+  dans func 0x19e7eb618 : ldr a 0x19e7eb6e8 (dst x8) -> 0x19e7eb6f0 blraaz x
+    -- avant :
+      0x19e7eb6c0  str      xzr, [x19, #0xa0]
+      0x19e7eb6c4  bl       #0x1a00f8460
+      0x19e7eb6c8  tbnz     w0, #0, #0x19e7eb6dc
+      0x19e7eb6cc  mov      x0, x20
+      0x19e7eb6d0  bl       #0x1a00f84c0
+      0x19e7eb6d4  mov      x0, x20
+      0x19e7eb6d8  bl       #0x1a00dca80
+      0x19e7eb6dc  ldr      x0, [x19, #0x68]
+      0x19e7eb6e0  cbz      x0, #0x19e7eb6fc
+      0x19e7eb6e4  adrp     x8, #0x1ef3aa000
+      0x19e7eb6e8  ldr      x8, [x8, #0xcd0]
+    -- apres :
+      0x19e7eb6ec  ldr      x1, [x19, #0x58]
+      0x19e7eb6f0  blraaz   x8
+  dans func 0x19e7f28b0 : ldr a 0x19e7f29bc (dst x8) -> 0x19e7f29c4 blraaz x
+    -- avant :
+      0x19e7f2994  str      xzr, [x19, #0xa0]
+      0x19e7f2998  bl       #0x1a00f8460
+      0x19e7f299c  tbnz     w0, #0, #0x19e7f29b0
+      0x19e7f29a0  mov      x0, x20
+      0x19e7f29a4  bl       #0x1a00f84c0
+      0x19e7f29a8  mov      x0, x20
+      0x19e7f29ac  bl       #0x1a00dca80
+      0x19e7f29b0  ldr      x0, [x19, #0x68]
+      0x19e7f29b4  cbz      x0, #0x19e7f29d0
+      0x19e7f29b8  adrp     x8, #0x1ef3aa000
+      0x19e7f29bc  ldr      x8, [x8, #0xcd0]
+    -- apres :
+      0x19e7f29c0  ldr      x1, [x19, #0x58]
+      0x19e7f29c4  blraaz   x8
+  dans func 0x19e7f6b4c : ldr a 0x19e7f6dd8 (dst x8) -> 0x19e7f6de0 blraaz x
+    -- avant :
+      0x19e7f6db0  ldr      w9, [x19, #0x4c]
+      0x19e7f6db4  cbnz     w9, #0x19e7f7db8
+      0x19e7f6db8  mov      x20, x19
+      0x19e7f6dbc  ldr      x9, [x20, #0x50]!
+      0x19e7f6dc0  str      x8, [x20, #0x10]
+      0x19e7f6dc4  cmp      x9, #1
+      0x19e7f6dc8  b.lt     #0x19e7f7db8
+      0x19e7f6dcc  ldr      x0, [x19, #0x68]
+      0x19e7f6dd0  cbz      x0, #0x19e7f6dec
+      0x19e7f6dd4  adrp     x8, #0x1ef3aa000
+      0x19e7f6dd8  ldr      x8, [x8, #0xcd0]
+    -- apres :
+      0x19e7f6ddc  ldr      x1, [x19, #0x58]
+      0x19e7f6de0  blraaz   x8
+  dans func 0x19e832e78 : ldr a 0x19e832eac (dst x9) -> 0x19e832ebc blraaz x
+    -- avant :
+      0x19e832e84  str      w8, [x0, #0x4c]
+      0x19e832e88  mov      w0, #0
+      0x19e832e8c  ret      
+      0x19e832e90  ldr      x8, [x0, #0x68]
+      0x19e832e94  cbz      x8, #0x19e832ed4
+      0x19e832e98  pacibsp  
+      0x19e832e9c  stp      x20, x19, [sp, #-0x20]!
+      0x19e832ea0  stp      x29, x30, [sp, #0x10]
+      0x19e832ea4  add      x29, sp, #0x10
+      0x19e832ea8  adrp     x9, #0x1ef3aa000
+      0x19e832eac  ldr      x9, [x9, #0xcd0]
+    -- apres :
+      0x19e832eb0  ldr      x1, [x0, #0x58]
+      0x19e832eb4  mov      x19, x0
+      0x19e832eb8  mov      x0, x8
+      0x19e832ebc  blraaz   x9
+  dans func 0x19e834538 : ldr a 0x19e834614 (dst x8) -> 0x19e83461c blraaz x
+    -- avant :
+      0x19e8345ec  ldr      x8, [x8, #0xd00]
+      0x19e8345f0  blraaz   x8
+      0x19e8345f4  ldr      x8, [x19, #0x50]
+      0x19e8345f8  neg      w9, w0
+      0x19e8345fc  sxtw     x9, w9
+      0x19e834600  and      x23, x8, x9
+      0x19e834604  add      x25, x22, x23
+      0x19e834608  adrp     x28, #0x1ef3aa000
+      0x19e83460c  subs     x1, x24, x23
+      0x19e834610  b.eq     #0x19e834620
+      0x19e834614  ldr      x8, [x28, #0xcd0]
+    -- apres :
+      0x19e834618  mov      x0, x25
+      0x19e83461c  blraaz   x8
+  dans func 0x19e834538 : ldr a 0x19e834658 (dst x8) -> 0x19e834660 blraaz x
+    -- avant :
+      0x19e834630  mov      w2, #1
+      0x19e834634  mov      w3, #1
+      0x19e834638  mov      x4, x21
+      0x19e83463c  mov      x5, x23
+      0x19e834640  blraaz   x8
+      0x19e834644  cmn      x0, #1
+      0x19e834648  b.eq     #0x19e8346ac
+      0x19e83464c  mov      x24, x22
+      0x19e834650  cmp      x0, x25
+      0x19e834654  b.eq     #0x19e8346b0
+      0x19e834658  ldr      x8, [x28, #0xcd0]
+    -- apres :
+      0x19e83465c  mov      x1, x26
+      0x19e834660  blraaz   x8
+  dans func 0x19e834538 : ldr a 0x19e8346bc (dst x8) -> 0x19e8346c8 blraaz x
+    -- avant :
+      0x19e834694  blraaz   x8
+      0x19e834698  cbz      w0, #0x19e8346a4
+      0x19e83469c  mov      w0, #0x70a
+      0x19e8346a0  b        #0x19e83457c
+      0x19e8346a4  ldr      x1, [sp, #0x90]
+      0x19e8346a8  b        #0x19e8345bc
+      0x19e8346ac  mov      x24, #-1
+      0x19e8346b0  add      x8, x24, #1
+      0x19e8346b4  cmp      x8, #1
+      0x19e8346b8  b.hi     #0x19e8346f4
+      0x19e8346bc  ldr      x8, [x28, #0xcd0]
+    -- apres :
+      0x19e8346c0  mov      x0, x22
+      0x19e8346c4  mov      x1, x23
+      0x19e8346c8  blraaz   x8
+  dans func 0x19e8387d0 : ldr a 0x19e8388f8 (dst x8) -> 0x19e838908 blraaz x
+    -- avant :
+      0x19e8388d0  adrp     x24, #0x1edec2000
+      0x19e8388d4  add      x24, x24, #0x218
+      0x19e8388d8  adrp     x23, #0x1edec5000
+      0x19e8388dc  adrp     x25, #0x1edec5000
+      0x19e8388e0  add      x25, x25, #0xa50
+      0x19e8388e4  cbz      w8, #0x19e8389a4
+      0x19e8388e8  mov      x22, #0
+      0x19e8388ec  lsr      w28, w21, #0xf
+      0x19e8388f0  adrp     x26, #0x1ef3aa000
+      0x19e8388f4  b        #0x19e83891c
+      0x19e8388f8  ldr      x8, [x26, #0xcd0]
+    -- apres :
+      0x19e8388fc  ldr      x9, [x19, #0x28]
+      0x19e838900  ldr      x0, [x9, x22, lsl #3]
+      0x19e838904  ldrsw    x1, [x19, #0x1c]
+      0x19e838908  blraaz   x8
+  dans func 0x19e838d18 : ldr a 0x19e838ea4 (dst x8) -> 0x19e838eac blraaz x
+    -- avant :
+      0x19e838e7c  str      xzr, [x19, #0xa0]
+      0x19e838e80  bl       #0x1a00f8460
+      0x19e838e84  tbnz     w0, #0, #0x19e838e98
+      0x19e838e88  mov      x0, x20
+      0x19e838e8c  bl       #0x1a00f84c0
+      0x19e838e90  mov      x0, x20
+      0x19e838e94  bl       #0x1a00dca80
+      0x19e838e98  ldr      x0, [x19, #0x68]
+      0x19e838e9c  cbz      x0, #0x19e838eb8
+      0x19e838ea0  adrp     x8, #0x1ef3aa000
+      0x19e838ea4  ldr      x8, [x8, #0xcd0]
+    -- apres :
+      0x19e838ea8  ldr      x1, [x19, #0x58]
+      0x19e838eac  blraaz   x8
+  dans func 0x19e839e80 : ldr a 0x19e839fb0 (dst x8) -> 0x19e839fb8 blraaz x
+    -- avant :
+      0x19e839f88  str      xzr, [x19, #0xa0]
+      0x19e839f8c  bl       #0x1a00f8460
+      0x19e839f90  tbnz     w0, #0, #0x19e839fa4
+      0x19e839f94  mov      x0, x20
+      0x19e839f98  bl       #0x1a00f84c0
+      0x19e839f9c  mov      x0, x20
+      0x19e839fa0  bl       #0x1a00dca80
+      0x19e839fa4  ldr      x0, [x19, #0x68]
+      0x19e839fa8  cbz      x0, #0x19e839fc4
+      0x19e839fac  adrp     x8, #0x1ef3aa000
+      0x19e839fb0  ldr      x8, [x8, #0xcd0]
+    -- apres :
+      0x19e839fb4  ldr      x1, [x19, #0x58]
+      0x19e839fb8  blraaz   x8
+  dans func 0x19e83a8f8 : ldr a 0x19e83a98c (dst x8) -> 0x19e83a994 blraaz x
+    -- avant :
+      0x19e83a964  str      xzr, [x19, #0xa0]
+      0x19e83a968  bl       #0x1a00f8460
+      0x19e83a96c  tbnz     w0, #0, #0x19e83a980
+      0x19e83a970  mov      x0, x20
+      0x19e83a974  bl       #0x1a00f84c0
+      0x19e83a978  mov      x0, x20
+      0x19e83a97c  bl       #0x1a00dca80
+      0x19e83a980  ldr      x0, [x19, #0x68]
+      0x19e83a984  cbz      x0, #0x19e83a9a0
+      0x19e83a988  adrp     x8, #0x1ef3aa000
+      0x19e83a98c  ldr      x8, [x8, #0xcd0]
+    -- apres :
+      0x19e83a990  ldr      x1, [x19, #0x58]
+      0x19e83a994  blraaz   x8
+
+--- aSyscall[24] mremap        slot=0x1ef3aace8  pCurrent=NULL  : 0 chargement(s)
+
+--- aSyscall[25] getpagesize   slot=0x1ef3aad00  pCurrent=0x19e8333c8  : 3 chargement(s)
+  dans func 0x19e7a9bc4 : ldr a 0x19e7a9c10 (dst x8) -> 0x19e7a9c14 blraaz x
+    -- avant :
+      0x19e7a9be8  mov      x19, x4
+      0x19e7a9bec  mov      x22, x3
+      0x19e7a9bf0  mov      x21, x2
+      0x19e7a9bf4  mov      x20, x1
+      0x19e7a9bf8  mov      x23, x0
+      0x19e7a9bfc  adrp     x8, #0x1e0158000
+      0x19e7a9c00  ldr      x8, [x8, #0x968]
+      0x19e7a9c04  ldr      x8, [x8]
+      0x19e7a9c08  stur     x8, [x29, #-0x60]
+      0x19e7a9c0c  adrp     x8, #0x1ef3aa000
+      0x19e7a9c10  ldr      x8, [x8, #0xd00]
+    -- apres :
+      0x19e7a9c14  blraaz   x8
+  dans func 0x19e834538 : ldr a 0x19e8345ec (dst x8) -> 0x19e8345f0 blraaz x
+    -- avant :
+      0x19e8345c4  csel     x20, x1, x8, lt
+      0x19e8345c8  ldr      x8, [x19, #0x50]
+      0x19e8345cc  cmp      x20, x8
+      0x19e8345d0  b.eq     #0x19e834578
+      0x19e8345d4  ldr      w21, [x19, #0x18]
+      0x19e8345d8  ldr      x22, [x19, #0x68]
+      0x19e8345dc  adrp     x27, #0x1ef3aa000
+      0x19e8345e0  cbz      x22, #0x19e8346d0
+      0x19e8345e4  ldr      x24, [x19, #0x58]
+      0x19e8345e8  adrp     x8, #0x1ef3aa000
+      0x19e8345ec  ldr      x8, [x8, #0xd00]
+    -- apres :
+      0x19e8345f0  blraaz   x8
+  dans func 0x19e8387d0 : ldr a 0x19e838820 (dst x8) -> 0x19e838824 blraaz x
+    -- avant :
+      0x19e8387f8  ldr      x8, [x8, #0x968]
+      0x19e8387fc  ldr      x8, [x8]
+      0x19e838800  stur     x8, [x29, #-0x58]
+      0x19e838804  ldr      x8, [x0, #0x10]
+      0x19e838808  ldr      x19, [x8, #0x38]
+      0x19e83880c  cbz      x19, #0x19e838b54
+      0x19e838810  ldr      w8, [x19, #0x30]
+      0x19e838814  cbnz     w8, #0x19e838b54
+      0x19e838818  mov      x20, x0
+      0x19e83881c  adrp     x8, #0x1ef3aa000
+      0x19e838820  ldr      x8, [x8, #0xd00]
+    -- apres :
+      0x19e838824  blraaz   x8
+
+--- aSyscall[26] readlink      slot=0x1ef3aad18  pCurrent=0x23fd88a70  : 1 chargement(s)
+  dans func 0x19e83a3b8 : ldr a 0x19e83a6e8 (dst x8) -> 0x19e83a6f8 blraaz x
+    -- avant :
+      0x19e83a6c0  ldr      w8, [x20, #4]
+      0x19e83a6c4  add      w9, w8, #1
+      0x19e83a6c8  str      w9, [x20, #4]
+      0x19e83a6cc  cmp      w8, #0xc9
+      0x19e83a6d0  b.lt     #0x19e83a6e4
+      0x19e83a6d4  mov      w0, #0xd135
+      0x19e83a6d8  bl       #0x19e8334ac
+      0x19e83a6dc  str      w0, [x20]
+      0x19e83a6e0  b        #0x19e83a41c
+      0x19e83a6e4  adrp     x8, #0x1ef3aa000
+      0x19e83a6e8  ldr      x8, [x8, #0xd18]
+    -- apres :
+      0x19e83a6ec  add      x1, sp, #0xc0
+      0x19e83a6f0  mov      x0, x24
+      0x19e83a6f4  mov      w2, #0x400
+      0x19e83a6f8  blraaz   x8
+
+--- aSyscall[27] lstat         slot=0x1ef3aad30  pCurrent=0x23fd8961c  : 1 chargement(s)
+  dans func 0x19e83a3b8 : ldr a 0x19e83a614 (dst x8) -> 0x19e83a620 blraaz x
+    -- avant :
+      0x19e83a5ec  mov      w0, #0xe
+      0x19e83a5f0  adrp     x1, #0x19e93a000
+      0x19e83a5f4  add      x1, x1, #0x874
+      0x19e83a5f8  bl       #0x19e7ab014
+      0x19e83a5fc  b        #0x19e83a610
+      0x19e83a600  cmp      w25, #1
+      0x19e83a604  b.ne     #0x19e83a610
+      0x19e83a608  bl       #0x1a00cf0d0
+      0x19e83a60c  b        #0x19e83a41c
+      0x19e83a610  adrp     x8, #0x1ef3aa000
+      0x19e83a614  ldr      x8, [x8, #0xd30]
+    -- apres :
+      0x19e83a618  add      x1, sp, #0x30
+      0x19e83a61c  mov      x0, x24
+      0x19e83a620  blraaz   x8
+
+--- aSyscall[28] ioctl         slot=0x1ef3aad48  pCurrent=NULL  : 0 chargement(s)
+
+TSV ecrit : /workspace/chats/1649b7e087be247c5252312a/Nobreak/agents/syscall-hijack-static/scripts/../out/asyscall_callsites.tsv (166 lignes)

@@ -1,0 +1,53 @@
+_fopen stub 0x1a00cf4c0: 5 call sites in 3 funcs
+    func 0x19e92ec68                                    sites=['0x19e92ed08']
+    func 0x19e92fb90                                    sites=['0x19e92fd10', '0x19e930034']
+    func 0x19e930058                                    sites=['0x19e9300c4', '0x19e9303ac']
+_open stub 0x1a00d04f0: 10 call sites in 7 funcs
+    func 0x19e800730 __sqlite3_apple_archive_type       sites=['0x19e800778']
+    func 0x19e800b18 __sqlite3_apple_archive            sites=['0x19e801a38', '0x19e801f4c', '0x19e802010']
+    func 0x19e8025d8 __sqlite3_apple_unarchive          sites=['0x19e802710', '0x19e802724']
+    func 0x19e803980                                    sites=['0x19e8039b4']
+    func 0x19e8332ec                                    sites=['0x19e83333c']
+    func 0x19e8334c0                                    sites=['0x19e833624']
+    func 0x19e834784                                    sites=['0x19e83494c']
+_unlink stub 0x1a00d1300: 10 call sites in 2 funcs
+    func 0x19e7f6b4c                                    sites=['0x19e7f795c', '0x19e7f8418', '0x19e7f842c', '0x19e7f8440', '0x19e7f8ed8', '0x19e7f8eec']
+    func 0x19e8036c4                                    sites=['0x19e803754', '0x19e803794', '0x19e8037d4', '0x19e8037dc']
+_write stub 0x1a00d1370: 13 call sites in 6 funcs
+    func 0x19e800b18 __sqlite3_apple_archive            sites=['0x19e801b54', '0x19e801c40', '0x19e801ce8', '0x19e80206c', '0x19e8021a0', '0x19e802268']
+    func 0x19e8025d8 __sqlite3_apple_unarchive          sites=['0x19e802f10', '0x19e802fbc']
+    func 0x19e803550                                    sites=['0x19e803590']
+    func 0x19e803594                                    sites=['0x19e803698']
+    func 0x19e803980                                    sites=['0x19e803b14', '0x19e803bc0']
+    func 0x19e833368                                    sites=['0x19e833390']
+_dlsym stub 0x1a00d3240: 3 call sites in 1 funcs
+    func 0x19e8032e4                                    sites=['0x19e803314', '0x19e80332c', '0x19e803344']
+_dlopen stub 0x1a00d5170: 1 call sites in 1 funcs
+    func 0x19e8032e4                                    sites=['0x19e803300']
+_copyfile stub 0x1a00d8f80: 1 call sites in 1 funcs
+    func 0x19e8200ec __sqlite3_db_clone                 sites=['0x19e820568']
+_fprintf stub 0x1a00d90e0: 49 call sites in 8 funcs
+    func 0x19e792200                                    sites=['0x19e792284']
+    func 0x19e800b18 __sqlite3_apple_archive            sites=['0x19e800cbc', '0x19e800d20', '0x19e80106c', '0x19e801314', '0x19e801928', '0x19e801a20']
+    func 0x19e8025d8 __sqlite3_apple_unarchive          sites=['0x19e8026f8', '0x19e8027f0', '0x19e8028b8', '0x19e802920', '0x19e802954', '0x19e8029f0']
+    func 0x19e803980                                    sites=['0x19e803a44', '0x19e803aec', '0x19e803b44', '0x19e803b98', '0x19e803bf0', '0x19e803c68']
+    func 0x19e81c458 __sqlite_auto_profile              sites=['0x19e81c498']
+    func 0x19e81c4a8 __sqlite_auto_trace                sites=['0x19e81c4d4']
+    func 0x19e92fb90                                    sites=['0x19e92ff2c']
+    func 0x19e930058                                    sites=['0x19e9303c8']
+_pwrite stub 0x1a00d9440: 2 call sites in 2 funcs
+    func 0x19e833394                                    sites=['0x19e8333c4']
+    func 0x19e83780c                                    sites=['0x19e837aac']
+_rename stub 0x1a00d9490: 1 call sites in 1 funcs
+    func 0x19e836148                                    sites=['0x19e8363ec']
+_truncate stub 0x1a00d96c0: 1 call sites in 1 funcs
+    func 0x19e8025d8 __sqlite3_apple_unarchive          sites=['0x19e80287c']
+___mac_syscall stub 0x1a00f8430: 1 call sites in 1 funcs
+    func 0x19e794bdc                                    sites=['0x19e795804']
+_csops stub 0x1a00f84a0: 1 call sites in 1 funcs
+    func 0x19e856158                                    sites=['0x19e856194']
+_fcopyfile stub 0x1a00f8500: 1 call sites in 1 funcs
+    func 0x19e7f6b4c                                    sites=['0x19e7f87d8']
+_mkstemp stub 0x1a00f85d0: 4 call sites in 2 funcs
+    func 0x19e7f6b4c                                    sites=['0x19e7f7614', '0x19e7f871c']
+    func 0x19e800b18 __sqlite3_apple_archive            sites=['0x19e800e84', '0x19e8010cc']

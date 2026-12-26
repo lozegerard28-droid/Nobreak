@@ -1,0 +1,3 @@
+targets=4361 rows=3815 calls=2872 derefs=870 stores=73 missing={'libsystem_platform.dylib:nottext': 8}
+elapsed=2.0s
+

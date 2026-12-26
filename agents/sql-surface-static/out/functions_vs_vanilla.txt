@@ -1,0 +1,5 @@
+binary FuncDef table entries: 177 (unique names 156)
+vanilla 3.54.0 table names: 193 (unique 166)
+binary names NOT in vanilla tables (Apple additions?): []
+vanilla names absent from binary (compile-gated): ['datedebug', 'fpdecode', 'json_parse', 'load_extension', 'oom', 'parseuri', 'soundex', 'sqlite_filestat', 'sqlite_offset', 'sqlite_walstat']
+

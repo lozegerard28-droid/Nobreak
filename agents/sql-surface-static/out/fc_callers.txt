@@ -1,0 +1,16 @@
+call 0x19e79d0d4  func 0x19e79cd60                                          op=0xe
+call 0x19e79d5c8  func 0x19e79cd60                                          op=0x12
+call 0x19e7a86b0  func 0x19e7a84d4                                          op=0x67
+call 0x19e7f78d4  func 0x19e7f6b4c                                          op=0xa
+call 0x19e7f79d0  func 0x19e7f6b4c                                          op=0x7
+call 0x19e7f81fc  func 0x19e7f6b4c                                          op=0x7
+call 0x19e7f84b0  func 0x19e7f6b4c                                          op=0x7
+call 0x19e800f48  func 0x19e800b18 __sqlite3_apple_archive                  op=0x66
+call 0x19e801144  func 0x19e800b18 __sqlite3_apple_archive                  op=0x66
+call 0x19e8025a0  func 0x19e802500                                          op=0x66
+call 0x19e80ba18  func 0x19e80b990 _sqlite3_serialize                       op=0x7
+call 0x19e80bed4  func 0x19e80beb4                                          op=0x7
+call 0x19e820000  func 0x19e81ff88 __sqlite3_lockstate                      op=0x67
+call 0x19e820ed4  func 0x19e820d60 __sqlite3_db_copy                        op=0x66
+call 0x19e83728c  func 0x19e8371e8                                          op=0x7
+call 0x19e837660  func 0x19e8371e8                                          op=0x7

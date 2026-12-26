@@ -1,0 +1,3 @@
+tag	sql	len	rc	err	hooks	hook_sql
+ar_a	ATTACH'a'AS z;SELECT*FROM q	27	1	integer overflow	1	-- ATTACH'a'AS z;
+ar_b	ATTACH'b'AS z;SELECT*FROM q	27	0	(none)	2	-- ATTACH'b'AS z; | -- SELECT*FROM q

@@ -1,0 +1,181 @@
+built /tmp/xlog-sqllog-chain-lab/X1.db (LEAK patch ranges: [])
+# X1: slots=22/22 dwords=6 text=5 framing=True est=1 exit=139
+  NBSQL_TRACE v=0x3f1ae920 db=0x3f11d360 xSqllog=0x407e25 pArg=0x539520 zExpanded=0x3f116d10 len=12 zSql=0x7ab81ee08ea0 raw=SELECT 1;
+  NBXSC_UNIXCLOSE T pFile=0x0000000000539520 x1=0x3f11d360
+  NBXSC_CALL slot(munmap)@0x5395e0=0x0000000000407a59 arg0=0x0000000000539450 arg1=0x00000000005345a8
+  NBXSC_WRITE8 F=write8 dst=0x00000000005345a8 old=0x0000000000407e25 new=0x0000000000407bbb hits=1
+  NBXSC_UNIXCLOSE close path fd=0 (lab: aSyscall.close not simulated)
+  NBXSC_UNIXCLOSE zeroised pFile..pFile+0xbf
+  NBSQL_TRACE v=0x3f1ae920 db=0x3f11d360 xSqllog=0x407bbb pArg=0x539520 zExpanded=0x3f116d10 len=11 zSql=0x7ab81ee0b420 raw=SELECT 2
+  NBXSC_TARGET2 X0=0x0000000000539520 db=0x3f11d360 x3=1 len=11 sql=-- SELECT 2
+  NBSEGV sig=11 addr=0x60 rip=0x41e3eb
+  NBXSC_SUMMARY(segv) sqllog=0 target2=1 target2_x0=0x0000000000539520 target2_x3=1 dispa=0 unixclose=1 write8=1 munmap_orig=0 write_target=0xcafebabe12345678 write_target2=0x0badf00dcafe1234 a0_zero=1 a0b_zero=1 dispa_ok=0
+  NBXSC_TARGET2_SQL -- SELECT 2
+X1       calls=2 unixclose=1 write8=1 target2=1 framing=True slots=22/OK PASS
+    NBSQL_TRACE v=0x3f1ae920 db=0x3f11d360 xSqllog=0x407e25 pArg=0x539520 zExpanded=0x3f116d10 len=12 zSql=0x7ab81ee08ea0 raw=SELECT 1;
+    NBSQL_TRACE v=0x3f1ae920 db=0x3f11d360 xSqllog=0x407bbb pArg=0x539520 zExpanded=0x3f116d10 len=11 zSql=0x7ab81ee0b420 raw=SELECT 2
+    NBXSC_UNIXCLOSE T pFile=0x0000000000539520 x1=0x3f11d360
+    NBXSC_WRITE8 F=write8 dst=0x00000000005345a8 old=0x0000000000407e25 new=0x0000000000407bbb hits=1
+    NBXSC_TARGET2 X0=0x0000000000539520 db=0x3f11d360 x3=1 len=11 sql=-- SELECT 2
+    NBXSC_SUMMARY(segv) sqllog=0 target2=1 target2_x0=0x0000000000539520 target2_x3=1 dispa=0 unixclose=1 write8=1 munmap_orig=0 write_target=0xcafebabe12345678 write_target2=0x0badf00dcafe1234 a0_zero=1 a0b_zero=1 dispa_ok=0
+built /tmp/xlog-sqllog-chain-lab/X1f.db (LEAK patch ranges: [])
+# X1f: slots=23/22 dwords=7 text=5 framing=True est=1 exit=139
+  NBSQL_TRACE v=0x3ee5c920 db=0x3edcb360 xSqllog=0x407e25 pArg=0x539520 zExpanded=0x3edc4d10 len=12 zSql=0x776616a08ea0 raw=SELECT 1;
+  NBXSC_UNIXCLOSE T pFile=0x0000000000539520 x1=0x3edcb360
+  NBXSC_CALL slot(munmap)@0x5395e0=0x0000000000407a59 arg0=0x0000000000539450 arg1=0x00000000005345a8
+  NBXSC_WRITE8 F=write8 dst=0x00000000005345a8 old=0x0000000000407e25 new=0x0000000000407bbb hits=1
+  NBXSC_UNIXCLOSE close skipped ([pFile+0x18]=0xffffffff)
+  NBXSC_UNIXCLOSE zeroised pFile..pFile+0xbf
+  NBSQL_TRACE v=0x3ee5c920 db=0x3edcb360 xSqllog=0x407bbb pArg=0x539520 zExpanded=0x3edc4d10 len=11 zSql=0x776616a0b420 raw=SELECT 2
+  NBXSC_TARGET2 X0=0x0000000000539520 db=0x3edcb360 x3=1 len=11 sql=-- SELECT 2
+  NBSEGV sig=11 addr=0xffffe6178757fb70 rip=0x4243e0
+  NBXSC_SUMMARY(segv) sqllog=0 target2=1 target2_x0=0x0000000000539520 target2_x3=1 dispa=0 unixclose=1 write8=1 munmap_orig=0 write_target=0xcafebabe12345678 write_target2=0x0badf00dcafe1234 a0_zero=1 a0b_zero=1 dispa_ok=0
+  NBXSC_TARGET2_SQL -- SELECT 2
+X1f      calls=2 unixclose=1 write8=1 target2=1 framing=True slots=23/OVER PASS
+    NBSQL_TRACE v=0x3ee5c920 db=0x3edcb360 xSqllog=0x407e25 pArg=0x539520 zExpanded=0x3edc4d10 len=12 zSql=0x776616a08ea0 raw=SELECT 1;
+    NBSQL_TRACE v=0x3ee5c920 db=0x3edcb360 xSqllog=0x407bbb pArg=0x539520 zExpanded=0x3edc4d10 len=11 zSql=0x776616a0b420 raw=SELECT 2
+    NBXSC_UNIXCLOSE T pFile=0x0000000000539520 x1=0x3edcb360
+    NBXSC_WRITE8 F=write8 dst=0x00000000005345a8 old=0x0000000000407e25 new=0x0000000000407bbb hits=1
+    NBXSC_TARGET2 X0=0x0000000000539520 db=0x3edcb360 x3=1 len=11 sql=-- SELECT 2
+    NBXSC_SUMMARY(segv) sqllog=0 target2=1 target2_x0=0x0000000000539520 target2_x3=1 dispa=0 unixclose=1 write8=1 munmap_orig=0 write_target=0xcafebabe12345678 write_target2=0x0badf00dcafe1234 a0_zero=1 a0b_zero=1 dispa_ok=0
+built /tmp/xlog-sqllog-chain-lab/X1ctrl.db (LEAK patch ranges: [])
+# X1ctrl: slots=21/22 dwords=5 text=5 framing=True est=1 exit=139
+  NBSQL_TRACE v=0x2472920 db=0x23e1360 xSqllog=0x407e25 pArg=0x539520 zExpanded=0x23dad10 len=12 zSql=0x7b18f0408ea0 raw=SELECT 1;
+  NBXSC_UNIXCLOSE T pFile=0x0000000000539520 x1=0x23e1360
+  NBXSC_CALL slot(munmap)@0x5395e0=0x0000000000407a59 arg0=0x0000000000539450 arg1=0x00000000005345a8
+  NBXSC_WRITE8 F=write8 dst=0x00000000005345a8 old=0x0000000000407e25 new=0x0000000000000000 hits=1
+  NBXSC_UNIXCLOSE close path fd=0 (lab: aSyscall.close not simulated)
+  NBXSC_UNIXCLOSE zeroised pFile..pFile+0xbf
+  NBSEGV sig=11 addr=0x60 rip=0x41e3eb
+  NBXSC_SUMMARY(segv) sqllog=0 target2=0 target2_x0=0x0000000000000000 target2_x3=-1 dispa=0 unixclose=1 write8=1 munmap_orig=0 write_target=0xcafebabe12345678 write_target2=0x0badf00dcafe1234 a0_zero=1 a0b_zero=1 dispa_ok=0
+X1ctrl   calls=1 unixclose=1 write8=1 target2=0 framing=True slots=21/OK PASS
+    NBSQL_TRACE v=0x2472920 db=0x23e1360 xSqllog=0x407e25 pArg=0x539520 zExpanded=0x23dad10 len=12 zSql=0x7b18f0408ea0 raw=SELECT 1;
+    NBXSC_UNIXCLOSE T pFile=0x0000000000539520 x1=0x23e1360
+    NBXSC_WRITE8 F=write8 dst=0x00000000005345a8 old=0x0000000000407e25 new=0x0000000000000000 hits=1
+    NBXSC_SUMMARY(segv) sqllog=0 target2=0 target2_x0=0x0000000000000000 target2_x3=-1 dispa=0 unixclose=1 write8=1 munmap_orig=0 write_target=0xcafebabe12345678 write_target2=0x0badf00dcafe1234 a0_zero=1 a0b_zero=1 dispa_ok=0
+built /tmp/xlog-sqllog-chain-lab/D1.db (LEAK patch ranges: [])
+# D1: slots=22/22 dwords=6 text=5 framing=True est=1 exit=139
+  NBSQL_TRACE v=0x1a8d5920 db=0x1a844360 xSqllog=0x407999 pArg=0x539520 zExpanded=0x1a83dd10 len=12 zSql=0x72616bc08ea0 raw=SELECT 1;
+  NBXSC_DISPA p=0x539520 fn=0x0000000000407a59 a0=0x0000000000539450 a1=0x00000000005345a8
+  NBXSC_WRITE8 F=write8 dst=0x00000000005345a8 old=0x0000000000407999 new=0x0000000000407bbb hits=1
+  NBSQL_TRACE v=0x1a8d5920 db=0x1a844360 xSqllog=0x407bbb pArg=0x539520 zExpanded=0x1a83dd10 len=11 zSql=0x72616bc0b420 raw=SELECT 2
+  NBXSC_TARGET2 X0=0x0000000000539520 db=0x1a844360 x3=1 len=11 sql=-- SELECT 2
+  NBSEGV sig=11 addr=0x60 rip=0x41e3eb
+  NBXSC_SUMMARY(segv) sqllog=0 target2=1 target2_x0=0x0000000000539520 target2_x3=1 dispa=1 unixclose=0 write8=1 munmap_orig=0 write_target=0xcafebabe12345678 write_target2=0x0badf00dcafe1234 a0_zero=0 a0b_zero=1 dispa_ok=1
+  NBXSC_TARGET2_SQL -- SELECT 2
+D1       calls=2 dispa=1 write8=1 target2=1 framing=True slots=22/OK PASS
+    NBSQL_TRACE v=0x1a8d5920 db=0x1a844360 xSqllog=0x407999 pArg=0x539520 zExpanded=0x1a83dd10 len=12 zSql=0x72616bc08ea0 raw=SELECT 1;
+    NBSQL_TRACE v=0x1a8d5920 db=0x1a844360 xSqllog=0x407bbb pArg=0x539520 zExpanded=0x1a83dd10 len=11 zSql=0x72616bc0b420 raw=SELECT 2
+    NBXSC_DISPA p=0x539520 fn=0x0000000000407a59 a0=0x0000000000539450 a1=0x00000000005345a8
+    NBXSC_WRITE8 F=write8 dst=0x00000000005345a8 old=0x0000000000407999 new=0x0000000000407bbb hits=1
+    NBXSC_TARGET2 X0=0x0000000000539520 db=0x1a844360 x3=1 len=11 sql=-- SELECT 2
+    NBXSC_SUMMARY(segv) sqllog=0 target2=1 target2_x0=0x0000000000539520 target2_x3=1 dispa=1 unixclose=0 write8=1 munmap_orig=0 write_target=0xcafebabe12345678 write_target2=0x0badf00dcafe1234 a0_zero=0 a0b_zero=1 dispa_ok=1
+built /tmp/xlog-sqllog-chain-lab/X2.db (LEAK patch ranges: [])
+# X2: slots=23/22 dwords=7 text=5 framing=True est=1 exit=139
+  NBSQL_TRACE v=0x5b52920 db=0x5ac1360 xSqllog=0x407e25 pArg=0x539520 zExpanded=0x5abad10 len=12 zSql=0x7ad745a08ea0 raw=SELECT 1;
+  NBXSC_UNIXCLOSE T pFile=0x0000000000539520 x1=0x5ac1360
+  NBXSC_CALL slot(munmap)@0x5395e0=0x0000000000407a59 arg0=0x0000000000539450 arg1=0x00000000005345b0
+  NBXSC_WRITE8 F=write8 dst=0x00000000005345b0 old=0x0000000000539520 new=0x0000000000534548 hits=1
+  NBXSC_UNIXCLOSE close path fd=0 (lab: aSyscall.close not simulated)
+  NBXSC_UNIXCLOSE zeroised pFile..pFile+0xbf
+  NBSQL_TRACE v=0x5b52920 db=0x5ac1360 xSqllog=0x407e25 pArg=0x534548 zExpanded=0x5abad10 len=11 zSql=0x7ad745a0b420 raw=SELECT 2
+  NBXSC_UNIXCLOSE T pFile=0x0000000000534548 x1=0x5ac1360
+  NBXSC_UNIXCLOSE WARNING pFile != A0/A0b
+  NBXSC_CALL slot(munmap)@0x5395e0=0x0000000000407a59 arg0=0x0000000000534548 arg1=0x0000000000534218
+  NBXSC_WRITE8 F=write8 dst=0x0000000000534218 old=0x0badf00dcafe1234 new=0x000000007fff0000 hits=2
+  NBXSC_UNIXCLOSE close path fd=0 (lab: aSyscall.close not simulated)
+  NBXSC_UNIXCLOSE branch(f): [pFile+0x30]=0x0000000100000000 != 0 (lab: ignored)
+  NBXSC_UNIXCLOSE zeroised pFile..pFile+0xbf
+  NBSEGV sig=11 addr=0xffffe6171f39b18f rip=0x4243e0
+  NBXSC_SUMMARY(segv) sqllog=0 target2=0 target2_x0=0x0000000000000000 target2_x3=-1 dispa=0 unixclose=2 write8=2 munmap_orig=0 write_target=0xcafebabe12345678 write_target2=0x000000007fff0000 a0_zero=1 a0b_zero=1 dispa_ok=0
+X2       calls=2 unixclose=2 write8=2 target2=0 framing=True slots=23/OVER PASS
+    NBSQL_TRACE v=0x5b52920 db=0x5ac1360 xSqllog=0x407e25 pArg=0x539520 zExpanded=0x5abad10 len=12 zSql=0x7ad745a08ea0 raw=SELECT 1;
+    NBSQL_TRACE v=0x5b52920 db=0x5ac1360 xSqllog=0x407e25 pArg=0x534548 zExpanded=0x5abad10 len=11 zSql=0x7ad745a0b420 raw=SELECT 2
+    NBXSC_UNIXCLOSE T pFile=0x0000000000539520 x1=0x5ac1360
+    NBXSC_UNIXCLOSE T pFile=0x0000000000534548 x1=0x5ac1360
+    NBXSC_WRITE8 F=write8 dst=0x00000000005345b0 old=0x0000000000539520 new=0x0000000000534548 hits=1
+    NBXSC_WRITE8 F=write8 dst=0x0000000000534218 old=0x0badf00dcafe1234 new=0x000000007fff0000 hits=2
+    NBXSC_SUMMARY(segv) sqllog=0 target2=0 target2_x0=0x0000000000000000 target2_x3=-1 dispa=0 unixclose=2 write8=2 munmap_orig=0 write_target=0xcafebabe12345678 write_target2=0x000000007fff0000 a0_zero=1 a0b_zero=1 dispa_ok=0
+built /tmp/xlog-sqllog-chain-lab/M1.db (LEAK patch ranges: [])
+# M1: slots=20/22 dwords=6 text=3 framing=True est=1 exit=139
+  NBSQL_TRACE v=0x3984920 db=0x38f3360 xSqllog=0x407c78 pArg=0x55667788 zExpanded=0x38ecd10 len=11 zSql=0x74d1ab408ea0 raw=SELECT 1
+  NBXSC_TARGET2 X0=0x000000000badc0de db=0x7ffead2bf630 x3=0 len=0 sql=(null)
+  NBXSC_TARGET2 X0=0x000000000badc0de db=0x7ffead2bfa90 x3=0 len=0 sql=(null)
+  NBSEGV sig=11 addr=0x60 rip=0x41e3eb
+  NBXSC_SUMMARY(segv) sqllog=1 target2=2 target2_x0=0x000000000badc0de target2_x3=0 dispa=0 unixclose=0 write8=0 munmap_orig=0 write_target=0xcafebabe12345678 write_target2=0x0badf00dcafe1234 a0_zero=1 a0b_zero=1 dispa_ok=0
+M1       sqllog_calls=1 target2=2 framing=True slots=20/OK PASS
+    NBSQL_HOOK n=1 pArg=0x0000000055667788 db=0x38f3360 zSql=0x38ecd10 iStmt=1 len=11 sql=-- SELECT 1
+    NBXSC_TARGET2 X0=0x000000000badc0de db=0x7ffead2bf630 x3=0 len=0 sql=(null)
+    NBXSC_TARGET2 X0=0x000000000badc0de db=0x7ffead2bfa90 x3=0 len=0 sql=(null)
+    NBXSC_SUMMARY(segv) sqllog=1 target2=2 target2_x0=0x000000000badc0de target2_x3=0 dispa=0 unixclose=0 write8=0 munmap_orig=0 write_target=0xcafebabe12345678 write_target2=0x0badf00dcafe1234 a0_zero=1 a0b_zero=1 dispa_ok=0
+built /tmp/xlog-sqllog-chain-lab/c1.db (LEAK patch ranges: [])
+N=1 len= 8 dwords_text=3 slots=16/22 calls=1 PASS
+      NBSQL_HOOK n=1 pArg=0x0000000055667788 db=0x3f063360 zSql=0x3f05cd10 iStmt=1 len=11 sql=-- SELECT 1
+built /tmp/xlog-sqllog-chain-lab/c2.db (LEAK patch ranges: [])
+N=2 len=17 dwords_text=5 slots=18/22 calls=2 PASS
+      NBSQL_HOOK n=1 pArg=0x0000000055667788 db=0x38caa360 zSql=0x38ca3d10 iStmt=1 len=12 sql=-- SELECT 1;
+      NBSQL_HOOK n=2 pArg=0x0000000055667788 db=0x38caa360 zSql=0x38ca3d10 iStmt=1 len=11 sql=-- SELECT 2
+built /tmp/xlog-sqllog-chain-lab/c3.db (LEAK patch ranges: [])
+N=3 len=26 dwords_text=7 slots=20/22 calls=3 PASS
+      NBSQL_HOOK n=1 pArg=0x0000000055667788 db=0x34715360 zSql=0x3470ed10 iStmt=1 len=12 sql=-- SELECT 1;
+      NBSQL_HOOK n=2 pArg=0x0000000055667788 db=0x34715360 zSql=0x3470ed10 iStmt=1 len=12 sql=-- SELECT 2;
+      NBSQL_HOOK n=3 pArg=0x0000000055667788 db=0x34715360 zSql=0x3470ed10 iStmt=1 len=11 sql=-- SELECT 3
+built /tmp/xlog-sqllog-chain-lab/c4.db (LEAK patch ranges: [])
+N=4 len=35 dwords_text=9 slots=22/22 calls=4 PASS
+      NBSQL_HOOK n=1 pArg=0x0000000055667788 db=0x22def360 zSql=0x22de8d10 iStmt=1 len=12 sql=-- SELECT 1;
+      NBSQL_HOOK n=2 pArg=0x0000000055667788 db=0x22def360 zSql=0x22de8d10 iStmt=1 len=12 sql=-- SELECT 2;
+      NBSQL_HOOK n=3 pArg=0x0000000055667788 db=0x22def360 zSql=0x22de8d10 iStmt=1 len=12 sql=-- SELECT 3;
+      NBSQL_HOOK n=4 pArg=0x0000000055667788 db=0x22def360 zSql=0x22de8d10 iStmt=1 len=11 sql=-- SELECT 4
+built /tmp/xlog-sqllog-chain-lab/X1_r00.db (LEAK patch ranges: [])
+built /tmp/xlog-sqllog-chain-lab/X1_r01.db (LEAK patch ranges: [])
+built /tmp/xlog-sqllog-chain-lab/X1_r02.db (LEAK patch ranges: [])
+built /tmp/xlog-sqllog-chain-lab/X1_r03.db (LEAK patch ranges: [])
+built /tmp/xlog-sqllog-chain-lab/X1_r04.db (LEAK patch ranges: [])
+built /tmp/xlog-sqllog-chain-lab/X1_r05.db (LEAK patch ranges: [])
+built /tmp/xlog-sqllog-chain-lab/X1_r06.db (LEAK patch ranges: [])
+built /tmp/xlog-sqllog-chain-lab/X1_r07.db (LEAK patch ranges: [])
+built /tmp/xlog-sqllog-chain-lab/X1_r08.db (LEAK patch ranges: [])
+built /tmp/xlog-sqllog-chain-lab/X1_r09.db (LEAK patch ranges: [])
+built /tmp/xlog-sqllog-chain-lab/X1_r10.db (LEAK patch ranges: [])
+built /tmp/xlog-sqllog-chain-lab/X1_r11.db (LEAK patch ranges: [])
+REPEAT X1: 12/12 PASS
+built /tmp/xlog-sqllog-chain-lab/X1f_r00.db (LEAK patch ranges: [])
+built /tmp/xlog-sqllog-chain-lab/X1f_r01.db (LEAK patch ranges: [])
+built /tmp/xlog-sqllog-chain-lab/X1f_r02.db (LEAK patch ranges: [])
+built /tmp/xlog-sqllog-chain-lab/X1f_r03.db (LEAK patch ranges: [])
+built /tmp/xlog-sqllog-chain-lab/X1f_r04.db (LEAK patch ranges: [])
+built /tmp/xlog-sqllog-chain-lab/X1f_r05.db (LEAK patch ranges: [])
+built /tmp/xlog-sqllog-chain-lab/X1f_r06.db (LEAK patch ranges: [])
+built /tmp/xlog-sqllog-chain-lab/X1f_r07.db (LEAK patch ranges: [])
+built /tmp/xlog-sqllog-chain-lab/X1f_r08.db (LEAK patch ranges: [])
+built /tmp/xlog-sqllog-chain-lab/X1f_r09.db (LEAK patch ranges: [])
+built /tmp/xlog-sqllog-chain-lab/X1f_r10.db (LEAK patch ranges: [])
+built /tmp/xlog-sqllog-chain-lab/X1f_r11.db (LEAK patch ranges: [])
+REPEAT X1f: 12/12 PASS
+built /tmp/xlog-sqllog-chain-lab/D1_r00.db (LEAK patch ranges: [])
+built /tmp/xlog-sqllog-chain-lab/D1_r01.db (LEAK patch ranges: [])
+built /tmp/xlog-sqllog-chain-lab/D1_r02.db (LEAK patch ranges: [])
+built /tmp/xlog-sqllog-chain-lab/D1_r03.db (LEAK patch ranges: [])
+built /tmp/xlog-sqllog-chain-lab/D1_r04.db (LEAK patch ranges: [])
+built /tmp/xlog-sqllog-chain-lab/D1_r05.db (LEAK patch ranges: [])
+built /tmp/xlog-sqllog-chain-lab/D1_r06.db (LEAK patch ranges: [])
+built /tmp/xlog-sqllog-chain-lab/D1_r07.db (LEAK patch ranges: [])
+built /tmp/xlog-sqllog-chain-lab/D1_r08.db (LEAK patch ranges: [])
+built /tmp/xlog-sqllog-chain-lab/D1_r09.db (LEAK patch ranges: [])
+built /tmp/xlog-sqllog-chain-lab/D1_r10.db (LEAK patch ranges: [])
+built /tmp/xlog-sqllog-chain-lab/D1_r11.db (LEAK patch ranges: [])
+REPEAT D1: 12/12 PASS
+built /tmp/xlog-sqllog-chain-lab/X2_r00.db (LEAK patch ranges: [])
+built /tmp/xlog-sqllog-chain-lab/X2_r01.db (LEAK patch ranges: [])
+built /tmp/xlog-sqllog-chain-lab/X2_r02.db (LEAK patch ranges: [])
+built /tmp/xlog-sqllog-chain-lab/X2_r03.db (LEAK patch ranges: [])
+built /tmp/xlog-sqllog-chain-lab/X2_r04.db (LEAK patch ranges: [])
+built /tmp/xlog-sqllog-chain-lab/X2_r05.db (LEAK patch ranges: [])
+built /tmp/xlog-sqllog-chain-lab/X2_r06.db (LEAK patch ranges: [])
+built /tmp/xlog-sqllog-chain-lab/X2_r07.db (LEAK patch ranges: [])
+built /tmp/xlog-sqllog-chain-lab/X2_r08.db (LEAK patch ranges: [])
+built /tmp/xlog-sqllog-chain-lab/X2_r09.db (LEAK patch ranges: [])
+built /tmp/xlog-sqllog-chain-lab/X2_r10.db (LEAK patch ranges: [])
+built /tmp/xlog-sqllog-chain-lab/X2_r11.db (LEAK patch ranges: [])
+REPEAT X2: 12/12 PASS
+ALL PASS
