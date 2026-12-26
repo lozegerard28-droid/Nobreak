@@ -374,3 +374,11 @@ Chaîne complète du verify composite, fermée de bout en bout :
 - **VERDICT** : pas de OU, pas de court-circuit — ML-DSA **ET** RSA requis, longueur totale imposée avant tout accès. Le « split-sig stub25 » n'existe pas côté CoreTrust (stub25 mort, §5terdecies) et le split réel corecrypto est fail-closed.
 
 **État CoreTrust 27.3** : chaîne entièrement cartographiée et fermée — pinning (§5decies), client AMFI (§5undecies/duodecies), routage verify (§5terdecies), digest/parseur (§5quaterdecies), split corecrypto (§5quindecies). Les masques live (e10/e30), les tables épinglées disjointes (40+3+5+40) et le dispatch vtable authentifié ne laissent aucun angle d'affaiblissement côté vérification. Surfaces restantes hors chaîne verify : sous-parseurs ASN.1 de `0x6918` et parseur AMFI `0xefcd1c` (confusion de types), ou autres composants (SQLite/vagues parallèles).
+
+### 5sedecies. Triage des sous-parseurs de `0x6918` (27.3)
+
+Les 8 sous-parseurs appelés par `0x6918` ont été dumpés et triés (script : rc des `bl af14` testé sous ≤3 instructions ? stores hors pile précédés de bornes ?) :
+- `0x7294` (0x104), `0x7398` (0xd4), `0x746c` (0xd0), `0x753c` (0x124), `0x7660` (0xc8), `0x7728` (0x10c), `0x7834` (0x8c) : lectures via `af14` avec **rc systématiquement testé** (`cbz w8` après copie, ou branche directe) ; stores précédés de checks complets — vérifié en détail sur `0x7728` : `af14` → `cbz w8` rc, `cmp x9,x10; b.hi` (longueur ≤ restante), `subs/b.lo`, avance de curseur revalidée (`cmn`/`b.hs`, `cmp x8,x9; b.hi`) avant `str x8,[x19]`. Le seul « unchecked » du script était un faux positif (`mov x8,x0` + `cbz w8` à 2 instructions).
+- **`0x78c0` (0x714)** : dispatcher `x2∈{9,10,11}` → cascade de `memcmp` (stub `0xb0c4`, `w2=0xb`) contre constantes `@0x777eef7…`, chaque branche terminée par `cbz/cbnz w0` ; lecture bornée par la constante, pas de copie non bornée.
+
+**VERDICT** : parseurs ASN.1 de la chaîne bornés de manière uniforme (même discipline `cmn`/`adds`/comparaisons avant chaque store dans `0x6918`, `0x7fd4`, et les 8 sous-parseurs). Aucune confusion de types exploitable visible dans ce triage. Avec §5quindecies, **la chaîne CoreTrust 27.3 (parse → pinning → verify → split composite) est intégralement fermée** ; le parseur AMFI `0xefcd1c` reste le seul bloc non lu en entier (même famille de code, caractéristiques en §5duodecies).
