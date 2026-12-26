@@ -1,0 +1,67 @@
+stub	n_calls	target	symbol	+off	br_insn
+1a00cf0d0	81	23fd8378c	___error	0x0	d61f0200
+1a00cf0f0	35	18955149c	___stack_chk_fail	0x0	d61f0200
+1a00cf210	2	18952af90	_arc4random_buf	0x0	d61f0200
+1a00cf240	39	18c56d8e0	___bzero	0x0	d61f0200
+1a00cf260	1	DECODE_FAIL			
+1a00cf4a0	3	23fd88bd0	_fcntl	0x0	d61f0200
+1a00cf500	3	23fd8915c	___getpid	0x0	d61f0200
+1a00cf530	2	18952a9b4	_gettimeofday	0x0	d61f0200
+1a00cf640	3	18054cbd0	_malloc_size	0x0	d61f0200
+1a00cf650	1	180548d78	_malloc_type_calloc	0x0	d61f0200
+1a00cf680	8	DECODE_FAIL			
+1a00cf690	41	DECODE_FAIL			
+1a00cf6a0	7	DECODE_FAIL			
+1a00cf6b0	2	DECODE_FAIL			
+1a00d04f0	1	DECODE_FAIL			
+1a00d0670	2	18eba2280	_os_log_type_enabled	0x0	d61f0200
+1a00d09b0	22	DECODE_FAIL			
+1a00d09c0	1	DECODE_FAIL			
+1a00d09d0	1	18c56eb24	__platform_strlcpy	0x0	d61f0200
+1a00d09e0	35	DECODE_FAIL			
+1a00d09f0	8	DECODE_FAIL			
+1a00d12b0	1	189533efc	_sysctlbyname	0x0	d61f0200
+1a00d1370	1	DECODE_FAIL			
+1a00d3040	2	DECODE_FAIL			
+1a00d32c0	1	23fd88f38	_fgetattrlist	0x0	d61f0200
+1a00d32d0	3	23fd8b4bc	_flock	0x0	d61f0200
+1a00d32f0	2	18952d6e4	_getenv	0x0	d61f0200
+1a00d3370	1	DECODE_FAIL			
+1a00d65b0	1	18952db8c	_getprogname	0x0	d61f0200
+1a00d90c0	2	DECODE_FAIL			
+1a00d90e0	1	DECODE_FAIL			
+1a00d9110	12	23fd8c358	_fsctl	0x0	d61f0200
+1a00d9120	1	189536d80	_fseek	0x0	d61f0200
+1a00d9140	3	DECODE_FAIL			
+1a00d9200	3	DECODE_FAIL			
+1a00d9440	1	DECODE_FAIL			
+1a00d9580	2	DECODE_FAIL			
+1a00d95b0	21	DECODE_FAIL			
+1a00db260	2	23fd84198	_vm_deallocate	0x0	d61f0200
+1a00dc9e0	14	189545f8c	___maskrune	0x0	d61f0200
+1a00dca80	8	DECODE_FAIL			
+1a00dda40	1	DECODE_FAIL			
+1a00ddb50	2	DECODE_FAIL			
+1a00ddb60	6	DECODE_FAIL			
+1a00ddb80	1	DECODE_FAIL			
+1a00ddb90	2	18054a57c	_malloc_type_zone_malloc	0x0	d61f0200
+1a00ddbc0	2	18054ac3c	_malloc_type_zone_realloc	0x0	d61f0200
+1a00ddbd0	1	18054acb0	_malloc_zone_free	0x0	d61f0200
+1a00ddfe0	1	DECODE_FAIL			
+1a00de030	1	189531704	_sysconf	0x0	d61f0200
+1a00de0f0	1	DECODE_FAIL			
+1a00f6f80	1	18953356c	_nanosleep	0x0	d61f0200
+1a00f8440	1	18953373c	___memmove_chk	0x0	d61f0200
+1a00f8460	8	DECODE_FAIL			
+1a00f84b0	1	189551a78	_dirname_r	0x0	d61f0200
+1a00f84c0	8	DECODE_FAIL			
+1a00f8550	1	23fd8b4e8	_guarded_close_np	0x0	d61f0200
+1a00f8570	1	23fd88280	_guarded_open_np	0x0	d61f0200
+1a00f8580	1	23fd89c54	_guarded_pwrite_np	0x0	d61f0200
+1a00f8590	1	23fd97b54	_guarded_write_np	0x0	d61f0200
+1a00f85d0	1	18953c254	_mkstemp	0x0	d61f0200
+1a00f8610	1	189558fcc	_random	0x0	d61f0200
+1a00f8640	2	18c56eac0	__platform_strlcat	0x0	d61f0200
+1a00f8690	1	189578c04	_utime	0x0	d61f0200
+1a00f86a0	1	23fd8779c	_vm_allocate	0x0	d61f0200
+1a00f86b0	1	23fd83aa4	_vm_purgable_control	0x0	d61f0200

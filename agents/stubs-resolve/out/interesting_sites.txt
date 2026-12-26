@@ -1,0 +1,228 @@
+#### 1a00d9490 _rename
+  enclosing 19e836148 in_closure=True path=['0x19e836148', '0x19e834db0', '0x19e7f6b4c']
+    19e8363ec: mov x2, x28 ; mov x3, #0 ; blraaz x8 ; adrp x25, #0x19e93a000 ; add x25, x25, #0xb96 ; cmp x0, x28 ; b.ne #0x19e8363fc ; add x0, sp, #0x550 ; mov x1, x27 ; bl #0x1a00d9490
+#### 1a00d5170 _dlopen
+  enclosing 19e8032e4 in_closure=False path=[]
+    19e803300: pacibsp  ; stp x20, x19, [sp, #-0x20]! ; stp x29, x30, [sp, #0x10] ; add x29, sp, #0x10 ; adrp x0, #0x19e939000 ; add x0, x0, #0x2f9 ; mov w1, #8 ; bl #0x1a00d5170
+#### 1a00d3240 _dlsym
+  enclosing 19e8032e4 in_closure=False path=[]
+    19e803314: add x29, sp, #0x10 ; adrp x0, #0x19e939000 ; add x0, x0, #0x2f9 ; mov w1, #8 ; bl #0x1a00d5170 ; cbz x0, #0x19e803350 ; adrp x1, #0x19e939000 ; add x1, x1, #0x317 ; mov x19, x0 ; bl #0x1a00d3240
+    19e80332c: adrp x1, #0x19e939000 ; add x1, x1, #0x317 ; mov x19, x0 ; bl #0x1a00d3240 ; adrp x8, #0x1eba98000 ; str x0, [x8, #0xe0] ; adrp x1, #0x19e939000 ; add x1, x1, #0x32f ; mov x0, x19 ; bl #0x1a00d3240
+    19e803344: adrp x1, #0x19e939000 ; add x1, x1, #0x32f ; mov x0, x19 ; bl #0x1a00d3240 ; adrp x8, #0x1eba98000 ; str x0, [x8, #0xe8] ; adrp x1, #0x19e939000 ; add x1, x1, #0x34a ; mov x0, x19 ; bl #0x1a00d3240
+#### 1a00f84a0 _csops
+  enclosing 19e856158 in_closure=False path=[]
+    19e856194: add x0, x0, #0x451 ; bl #0x1a00d3570 ; adrp x20, #0x1edec5000 ; cbz w0, #0x19e8562ac ; str wzr, [sp, #0xc] ; bl #0x1a00cf500 ; add x2, sp, #0xc ; mov w1, #0 ; mov w3, #4 ; bl #0x1a00f84a0
+#### 1a00d08f0 _sandbox_check
+  enclosing 19e83a3b8 in_closure=True path=['0x19e83a3b8', '0x19e7949d4']
+    19e83a568: ldrb w8, [x8, #0xc64] ; cmp w8, #1 ; b.ne #0x19e83a610 ; bl #0x1a00cf500 ; str x24, [sp] ; ldr w8, [sp, #0x2c] ; orr w2, w8, #1 ; adrp x1, #0x19e93b000 ; add x1, x1, #0x550 ; bl #0x1a00d08f0
+#### 1a00f8560 _guarded_open_dprotected_np
+  enclosing 19e8334c0 in_closure=True path=['0x19e8334c0', '0x19e7ead08']
+    19e833608: cbz x8, #0x19e833654 ; str x23, [sp] ; mov w8, #0x9000000 ; orr w3, w22, w8 ; mov x0, x19 ; adrp x1, #0x1eba97000 ; add x1, x1, #0xe98 ; ldr w4, [sp, #0x2c] ; mov w5, #0 ; bl #0x1a00f8560
+#### 1a00f8570 _guarded_open_np
+  enclosing 19e8332ec in_closure=True path=['0x19e8332ec']
+    19e833330: orr x8, x8, x9 ; cbz x8, #0x19e833338 ; mov w9, #0x9000000 ; str x2, [sp] ; adrp x8, #0x1eba97000 ; add x8, x8, #0xe98 ; orr w3, w1, w9 ; mov x1, x8 ; mov w2, #0xf ; bl #0x1a00f8570
+  enclosing 19e8334c0 in_closure=True path=['0x19e8334c0', '0x19e7ead08']
+    19e83366c: mov x0, x19 ; blraaz x8 ; b #0x19e833530 ; str x23, [sp] ; mov w8, #0x9000000 ; orr w3, w22, w8 ; mov x0, x19 ; adrp x1, #0x1eba97000 ; add x1, x1, #0xe98 ; bl #0x1a00f8570
+#### 1a00f86a0 _vm_allocate
+  enclosing 19e7ab330 in_closure=True path=['0x19e7ab330']
+    19e7ab5b4: bl #0x1a00cf240 ; str x27, [x25, #0x10] ; ldr x2, [x20, #8] ; adrp x8, #0x1e0158000 ; ldr x8, [x8, #0xb08] ; ldr w0, [x8] ; add x1, x25, #0x18 ; mov w3, #3 ; movk w3, #0x3e00, lsl #16 ; bl #0x1a00f86a0
+#### 1a00f86b0 _vm_purgable_control
+  enclosing 19e7abb1c in_closure=True path=['0x19e7abb1c', '0x19e7ab330']
+    19e7abb80: cmp w8, #1 ; b.ne #0x19e7abb98 ; str wzr, [sp, #4] ; adrp x8, #0x1e0158000 ; ldr x8, [x8, #0xb08] ; ldr w0, [x8] ; ldr x1, [x19, #0x18] ; add x3, sp, #4 ; mov w2, #0 ; bl #0x1a00f86b0
+  enclosing 19e8bbaec in_closure=True path=['0x19e8bbaec']
+    19e8bbb4c: str x20, [x19, #0xa0] ; strb w21, [x20, #0x20] ; ldr x20, [x19, #0x90] ; cbz x20, #0x19e8bbcc0 ; str w21, [sp, #0xc] ; ldr w0, [x22] ; ldr x1, [x20, #0x18] ; add x3, sp, #0xc ; mov w2, #0 ; bl #0x1a00f86b0
+#### 1a00d1370 _write
+  enclosing 19e800b18 in_closure=False path=[]
+    19e801b54: bl #0x1a00d90e0 ; ldr x8, [sp, #0xf8] ; cmp x8, #0x80, lsl #12 ; b.eq #0x19e801b98 ; mov w9, #0x80000 ; sub x20, x9, x8 ; mov x0, x23 ; mov x1, x24 ; mov x2, x20 ; bl #0x1a00d1370
+    19e801c40: mov x1, x25 ; bl #0x1a00d90e0 ; ldr x8, [sp, #0xf8] ; cmp x8, #0x80, lsl #12 ; b.eq #0x19e801bd8 ; sub x22, x26, x8 ; mov x0, x23 ; mov x1, x24 ; mov x2, x22 ; bl #0x1a00d1370
+    19e801ce8: mov x1, x20 ; bl #0x1a00d90e0 ; ldr x8, [sp, #0xf8] ; cmp x8, #0x80, lsl #12 ; b.eq #0x19e801c94 ; sub x19, x25, x8 ; mov x0, x23 ; mov x1, x24 ; mov x2, x19 ; bl #0x1a00d1370
+    19e80206c: str xzr, [sp, #0x178] ; add x1, sp, #0x150 ; bl #0x19e803594 ; str x28, [sp, #0x18] ; cbz x22, #0x19e80207c ; mov x0, x23 ; ldr x20, [sp, #0x28] ; mov x1, x20 ; mov x2, x22 ; bl #0x1a00d1370
+    19e8021a0: mov x1, x24 ; bl #0x1a00d90e0 ; ldr x8, [sp, #0x368] ; cmp x8, #0x80, lsl #12 ; b.eq #0x19e8021d4 ; sub x21, x26, x8 ; mov x0, x23 ; mov x1, x28 ; mov x2, x21 ; bl #0x1a00d1370
+    19e802268: mov x1, x20 ; bl #0x1a00d90e0 ; ldr x8, [sp, #0x368] ; cmp x8, #0x80, lsl #12 ; b.eq #0x19e80221c ; sub x21, x27, x8 ; mov x0, x23 ; mov x1, x28 ; mov x2, x21 ; bl #0x1a00d1370
+  enclosing 19e8025d8 in_closure=False path=[]
+    19e802f10: mov x1, x27 ; bl #0x1a00d90e0 ; ldur x8, [x29, #-0x88] ; cmp x8, #0x100, lsl #12 ; b.eq #0x19e802eb4 ; sub x20, x25, x8 ; mov x0, x22 ; mov x1, x28 ; mov x2, x20 ; bl #0x1a00d1370
+    19e802fbc: mov x1, x26 ; bl #0x1a00d90e0 ; ldur x8, [x29, #-0x88] ; cmp x8, #0x100, lsl #12 ; b.eq #0x19e802f6c ; sub x20, x23, x8 ; mov x0, x22 ; mov x1, x28 ; mov x2, x20 ; bl #0x1a00d1370
+  enclosing 19e803550 in_closure=False path=[]
+    19e803590: mov x2, x0 ; mov x0, x19 ; mov x1, x20 ; ldp x29, x30, [sp, #0x10] ; ldp x20, x19, [sp], #0x20 ; autibsp  ; eor x16, x30, x30, lsl #1 ; tbz x16, #0x3e, #0x19e803590 ; brk #0xc471 ; b #0x1a00d1370
+  enclosing 19e803594 in_closure=False path=[]
+    19e803698: str x8, [sp] ; mov x20, x0 ; mov w1, #0x400 ; bl #0x1a00d0990 ; mov x0, x20 ; bl #0x1a00d09e0 ; mov x2, x0 ; mov x0, x19 ; mov x1, x20 ; bl #0x1a00d1370
+  enclosing 19e803980 in_closure=False path=[]
+    19e803b14: ldr x8, [sp, #0x38] ; cmp x8, #0x100, lsl #12 ; b.eq #0x19e803ab0 ; sub x28, x21, x8 ; ldr x8, [x19, #0x20] ; ldr x8, [x8, #8] ; ldr w0, [x8, #0x18] ; mov x1, x22 ; mov x2, x28 ; bl #0x1a00d1370
+    19e803bc0: ldr x8, [sp, #0x38] ; cmp x8, #0x100, lsl #12 ; b.eq #0x19e803b68 ; sub x28, x21, x8 ; ldr x8, [x19, #0x20] ; ldr x8, [x8, #8] ; ldr w0, [x8, #0x18] ; mov x1, x22 ; mov x2, x28 ; bl #0x1a00d1370
+  enclosing 19e833368 in_closure=True path=['0x19e833368']
+    19e833390: mov x2, x1 ; adrp x8, #0x1edec5000 ; ldr x8, [x8, #0xb28] ; cbz x8, #0x19e833388 ; adrp x1, #0x1eba97000 ; add x1, x1, #0xe98 ; b #0x1a00f8590 ; mov x1, x2 ; mov x2, x3 ; b #0x1a00d1370
+#### 1a00d9440 _pwrite
+  enclosing 19e833394 in_closure=True path=['0x19e833394']
+    19e8333c4: adrp x8, #0x1edec5000 ; ldr x8, [x8, #0xb20] ; cbz x8, #0x19e8333b8 ; adrp x1, #0x1eba97000 ; add x1, x1, #0xe98 ; b #0x1a00f8580 ; mov x1, x2 ; mov x2, x3 ; mov x3, x4 ; b #0x1a00d9440
+  enclosing 19e83780c in_closure=True path=['0x19e83780c', '0x19e7f6b4c']
+    19e837aac: ldr x8, [sp, #0x70] ; cbz x8, #0x19e8378f0 ; cmp x8, #4 ; mov w9, #4 ; csel x2, x8, x9, lt ; str wzr, [sp, #0xc] ; add x1, sp, #0xc ; mov x0, x24 ; mov x3, #0 ; bl #0x1a00d9440
+#### 1a00d04f0 _open
+  enclosing 19e800730 in_closure=False path=[]
+    19e800778: mov x21, x0 ; adrp x8, #0x1e0158000 ; ldr x8, [x8, #0x968] ; ldr x8, [x8] ; stur x8, [x29, #-0x38] ; mov w8, #-1 ; str w8, [x1] ; str xzr, [sp] ; mov w1, #0 ; bl #0x1a00d04f0
+  enclosing 19e800b18 in_closure=False path=[]
+    19e801a38: adrp x1, #0x19e939000 ; add x1, x1, #0x507 ; mov x0, x19 ; bl #0x1a00d90e0 ; ldrh w8, [sp, #0x154] ; orr w8, w8, #0x80 ; str x8, [sp] ; mov x0, x21 ; mov w1, #0x602 ; bl #0x1a00d04f0
+    19e801f4c: ldr x28, [sp, #0x18] ; ldr w24, [sp, #0x24] ; str x20, [sp, #0x28] ; mov x0, x26 ; bl #0x19e792424 ; ldr x20, [sp, #0x38] ; str xzr, [sp] ; add x0, sp, #0x3e8 ; mov w1, #0 ; bl #0x1a00d04f0
+    19e802010: adrp x1, #0x19e939000 ; add x1, x1, #0x507 ; mov x0, x19 ; bl #0x1a00d90e0 ; ldrh w8, [sp, #0x224] ; orr w8, w8, #0x80 ; str x8, [sp] ; mov x0, x20 ; mov w1, #0x602 ; bl #0x1a00d04f0
+  enclosing 19e8025d8 in_closure=False path=[]
+    19e802710: adrp x1, #0x19e939000 ; add x1, x1, #0x507 ; mov x0, x19 ; bl #0x1a00d90e0 ; ldrh w8, [sp, #0x144] ; orr w8, w8, #0x80 ; str x8, [sp] ; mov x0, x27 ; mov w1, #0x602 ; bl #0x1a00d04f0
+    19e802724: orr w8, w8, #0x80 ; str x8, [sp] ; mov x0, x27 ; mov w1, #0x602 ; bl #0x1a00d04f0 ; mov x22, x0 ; str xzr, [sp] ; mov x0, x24 ; mov w1, #0 ; bl #0x1a00d04f0
+  enclosing 19e803980 in_closure=False path=[]
+    19e8039b4: stp x24, x23, [sp, #0xb0] ; stp x22, x21, [sp, #0xc0] ; stp x20, x19, [sp, #0xd0] ; stp x29, x30, [sp, #0xe0] ; add x29, sp, #0xe0 ; mov x19, x0 ; ldr x0, [x0, #0x28] ; str xzr, [sp] ; mov w1, #0 ; bl #0x1a00d04f0
+  enclosing 19e8332ec in_closure=True path=['0x19e8332ec']
+    19e83333c: str x2, [sp] ; adrp x8, #0x1eba97000 ; add x8, x8, #0xe98 ; orr w3, w1, w9 ; mov x1, x8 ; mov w2, #0xf ; bl #0x1a00f8570 ; b #0x19e833340 ; str x2, [sp] ; bl #0x1a00d04f0
+  enclosing 19e8334c0 in_closure=True path=['0x19e8334c0', '0x19e7ead08']
+    19e833624: ldr w4, [sp, #0x2c] ; mov w5, #0 ; bl #0x1a00f8560 ; mov x25, x0 ; tbz w0, #0x1f, #0x19e833630 ; b #0x19e833678 ; str x23, [sp] ; mov x0, x19 ; mov x1, x22 ; bl #0x1a00d04f0
+  enclosing 19e834784 in_closure=True path=['0x19e834784', '0x19e7f6b4c']
+    19e83494c: bl #0x1a00cf690 ; add x8, x22, x23 ; mov w9, #0x732d ; movk w9, #0x6d68, lsl #16 ; str w9, [x8] ; strb wzr, [x8, #4] ; str xzr, [sp] ; mov x0, x22 ; mov w1, #0 ; bl #0x1a00d04f0
+#### 1a00cf260 _close
+  enclosing 19e7f6b4c in_closure=True path=['0x19e7f6b4c']
+    19e7f7954: bl #0x1a00cf0d0 ; ldr w8, [x0] ; cmp w8, #0xc ; b.ne #0x19e7f7948 ; mov w26, #7 ; b #0x19e7f7950 ; str w8, [x19, #0x20] ; mov w26, #0xa ; mov x0, x24 ; bl #0x1a00cf260
+    19e7f8ba0: mov x1, x26 ; bl #0x19e83780c ; ldr x8, [x19] ; ldr x8, [x8, #0x28] ; mov x0, x19 ; mov w1, #3 ; blraaz x8 ; tbnz w28, #0x1f, #0x19e7f8ba4 ; mov x0, x28 ; bl #0x1a00cf260
+  enclosing 19e800730 in_closure=False path=[]
+    19e8008e8: cbz x20, #0x19e8008e0 ; bl #0x1a00cf0d0 ; ldr w23, [x0] ; stp x21, x23, [sp] ; adrp x0, #0x19e939000 ; add x0, x0, #0x1a0 ; b #0x19e800814 ; mov w23, #-1 ; mov x0, x19 ; bl #0x1a00cf260
+  enclosing 19e800b18 in_closure=False path=[]
+    19e801d80: ldr x19, [x19] ; bl #0x1a00cf0d0 ; ldr w8, [x0] ; stp x22, x8, [sp] ; adrp x1, #0x19e939000 ; add x1, x1, #0x5d9 ; mov x0, x19 ; bl #0x1a00d90e0 ; mov x0, x23 ; bl #0x1a00cf260
+    19e801d88: ldr w8, [x0] ; stp x22, x8, [sp] ; adrp x1, #0x19e939000 ; add x1, x1, #0x5d9 ; mov x0, x19 ; bl #0x1a00d90e0 ; mov x0, x23 ; bl #0x1a00cf260 ; ldr w0, [sp, #0x218] ; bl #0x1a00cf260
+    19e801dd0: ldr x19, [x8] ; bl #0x1a00cf0d0 ; ldr w8, [x0] ; str x8, [sp] ; adrp x1, #0x19e939000 ; add x1, x1, #0x608 ; mov x0, x19 ; bl #0x1a00d90e0 ; ldr w0, [sp, #0x218] ; bl #0x1a00cf260
+    19e801dfc: add x1, x1, #0x9f8 ; mov x0, x24 ; bl #0x1a00cf460 ; mov x0, x24 ; bl #0x1a00dca80 ; ldr x8, [sp, #0x128] ; ldr w0, [x8, #0x18] ; cmn w0, #1 ; b.eq #0x19e801e00 ; bl #0x1a00cf260
+    19e801e30: cbz x25, #0x19e801e18 ; mov x0, x25 ; bl #0x1a00cf4d0 ; ldr x0, [sp, #0x148] ; cbz x0, #0x19e801e24 ; bl #0x19e7f28a8 ; add x0, sp, #0x3e8 ; bl #0x19e8036c4 ; mov x0, x22 ; bl #0x1a00cf260
+    19e8022e8: ldr x19, [x26] ; bl #0x1a00cf0d0 ; ldr w8, [x0] ; stp x22, x8, [sp] ; adrp x1, #0x19e939000 ; add x1, x1, #0x5d9 ; mov x0, x19 ; bl #0x1a00d90e0 ; mov x0, x23 ; bl #0x1a00cf260
+    19e8022f0: ldr w8, [x0] ; stp x22, x8, [sp] ; adrp x1, #0x19e939000 ; add x1, x1, #0x5d9 ; mov x0, x19 ; bl #0x1a00d90e0 ; mov x0, x23 ; bl #0x1a00cf260 ; ldr w0, [sp, #0x44] ; bl #0x1a00cf260
+    19e802334: ldr x19, [x8] ; bl #0x1a00cf0d0 ; ldr w8, [x0] ; str x8, [sp] ; adrp x1, #0x19e939000 ; add x1, x1, #0x608 ; mov x0, x19 ; bl #0x1a00d90e0 ; ldr w0, [sp, #0x44] ; bl #0x1a00cf260
+    19e8023c8: ldr w8, [sp, #0x100] ; cmp x19, x8 ; b.lo #0x19e802394 ; ldr x0, [sp, #0xf8] ; bl #0x1a00cf4d0 ; str xzr, [sp, #0xf8] ; add x0, sp, #0x3e8 ; bl #0x19e8036c4 ; mov x0, x24 ; bl #0x1a00cf260
+  enclosing 19e8025d8 in_closure=False path=[]
+    19e8029f8: ldr x19, [x8] ; bl #0x1a00cf0d0 ; ldr w8, [x0] ; str x8, [sp] ; adrp x1, #0x19e939000 ; add x1, x1, #0x608 ; mov x0, x19 ; bl #0x1a00d90e0 ; mov x0, x22 ; bl #0x1a00cf260
+    19e803008: ldr w22, [sp, #0x58] ; mov x1, x27 ; bl #0x1a00d90e0 ; b #0x19e802f6c ; adrp x8, #0x1eba98000 ; ldr x8, [x8, #0xf0] ; sub x0, x29, #0x90 ; blraaz x8 ; mov x0, x22 ; bl #0x1a00cf260
+    19e803010: bl #0x1a00d90e0 ; b #0x19e802f6c ; adrp x8, #0x1eba98000 ; ldr x8, [x8, #0xf0] ; sub x0, x29, #0x90 ; blraaz x8 ; mov x0, x22 ; bl #0x1a00cf260 ; ldr w0, [sp, #0x50] ; bl #0x1a00cf260
+    19e803144: b #0x19e803134 ; mov x28, x26 ; ldr x26, [sp, #0x38] ; mov x0, x28 ; bl #0x1a00cf4d0 ; ldr x0, [sp, #0x108] ; cbz x0, #0x19e803140 ; bl #0x19e7f28a8 ; ldur w0, [x29, #-0x68] ; bl #0x1a00cf260
+    19e803170: add x1, x1, #0xa18 ; mov x0, x20 ; bl #0x1a00cf460 ; mov x0, x20 ; bl #0x1a00dca80 ; ldur x8, [x29, #-0x88] ; ldr w0, [x8, #0x18] ; cmn w0, #1 ; b.eq #0x19e803174 ; bl #0x1a00cf260
+  enclosing 19e8034e0 in_closure=False path=[]
+    19e803530: adrp x16, #0x19e803000 ; add x16, x16, #0x550 ; paciza x16 ; mov x3, x16 ; mov x2, #0 ; bl #0x19e8040cc ; ldr x8, [x19, #0x20] ; ldr x8, [x8, #8] ; ldr w0, [x8, #0x18] ; bl #0x1a00cf260
+  enclosing 19e803980 in_closure=False path=[]
+    19e803c14: bl #0x1a00d90e0 ; b #0x19e803b68 ; adrp x8, #0x1eba98000 ; ldr x8, [x8, #0xf0] ; add x0, sp, #0x30 ; blraaz x8 ; ldr x8, [x19, #0x20] ; ldr x8, [x8, #8] ; ldr w0, [x8, #0x18] ; bl #0x1a00cf260
+    19e803c2c: ldr x8, [x19, #0x20] ; ldr x8, [x8, #8] ; ldr w0, [x8, #0x18] ; bl #0x1a00cf260 ; ldr x8, [x19, #0x20] ; ldr x8, [x8, #8] ; mov w9, #-1 ; str w9, [x8, #0x18] ; ldr w0, [sp, #0x2c] ; bl #0x1a00cf260
+  enclosing 19e83334c in_closure=True path=['0x19e83334c']
+    19e833364: adrp x8, #0x1edec5000 ; ldr x8, [x8, #0xb18] ; cbz x8, #0x19e833364 ; adrp x1, #0x1eba97000 ; add x1, x1, #0xe98 ; b #0x1a00f8550 ; b #0x1a00cf260
+  enclosing 19e834784 in_closure=True path=['0x19e834784', '0x19e7f6b4c']
+    19e8349b0: cbnz w0, #0x19e8349a8 ; mov x0, x21 ; mov x1, x23 ; mov w2, #1 ; mov w3, #0x78 ; mov w4, #1 ; bl #0x19e8384b8 ; mov x21, x0 ; mov x0, x23 ; bl #0x1a00cf260
+#### 1a00d1300 _unlink
+  enclosing 19e7f6b4c in_closure=True path=['0x19e7f6b4c']
+    19e7f795c: cmp w8, #0xc ; b.ne #0x19e7f7948 ; mov w26, #7 ; b #0x19e7f7950 ; str w8, [x19, #0x20] ; mov w26, #0xa ; mov x0, x24 ; bl #0x1a00cf260 ; mov x0, x23 ; bl #0x1a00d1300
+    19e7f8418: mov w24, #2 ; mov w28, #-1 ; ldr x0, [sp, #0x128] ; cbz x0, #0x19e7f8410 ; mov w1, #0 ; bl #0x19e819e44 ; str xzr, [sp, #0x128] ; cbz x27, #0x19e7f8424 ; mov x0, x27 ; bl #0x1a00d1300
+    19e7f842c: bl #0x19e819e44 ; str xzr, [sp, #0x128] ; cbz x27, #0x19e7f8424 ; mov x0, x27 ; bl #0x1a00d1300 ; mov x0, x27 ; bl #0x1a00cf4d0 ; cbz x26, #0x19e7f8438 ; mov x0, x26 ; bl #0x1a00d1300
+    19e7f8440: mov x0, x27 ; bl #0x1a00cf4d0 ; cbz x26, #0x19e7f8438 ; mov x0, x26 ; bl #0x1a00d1300 ; mov x0, x26 ; bl #0x1a00cf4d0 ; cbz x25, #0x19e7f844c ; mov x0, x25 ; bl #0x1a00d1300
+    19e7f8ed8: tbnz w8, #0x1f, #0x19e7f8ed0 ; adrp x8, #0x1ef3aa000 ; ldr x8, [x8, #0xac0] ; ldr w0, [sp, #0x40] ; blraaz x8 ; mov w8, #-1 ; str w8, [sp, #0x40] ; ldr x24, [sp, #0x38] ; mov x0, x24 ; bl #0x1a00d1300
+    19e7f8eec: mov w8, #-1 ; str w8, [sp, #0x40] ; ldr x24, [sp, #0x38] ; mov x0, x24 ; bl #0x1a00d1300 ; mov x0, x24 ; bl #0x1a00cf4d0 ; ldr x24, [sp, #0x30] ; mov x0, x24 ; bl #0x1a00d1300
+  enclosing 19e8036c4 in_closure=False path=[]
+    19e803754: mov w3, #0x409 ; bl #0x1a00cf100 ; adrp x1, #0x19e939000 ; add x1, x1, #0x6a3 ; mov x0, x20 ; mov w2, #0x409 ; mov w3, #0x409 ; bl #0x1a00d2f80 ; mov x0, x20 ; bl #0x1a00d1300
+    19e803794: mov w3, #0x409 ; bl #0x1a00cf100 ; adrp x1, #0x19e939000 ; add x1, x1, #0x6ac ; mov x0, x20 ; mov w2, #0x409 ; mov w3, #0x409 ; bl #0x1a00d2f80 ; mov x0, x20 ; bl #0x1a00d1300
+    19e8037d4: mov w3, #0x409 ; bl #0x1a00cf100 ; adrp x1, #0x19e939000 ; add x1, x1, #0x6b1 ; mov x0, x20 ; mov w2, #0x409 ; mov w3, #0x409 ; bl #0x1a00d2f80 ; mov x0, x20 ; bl #0x1a00d1300
+    19e8037dc: adrp x1, #0x19e939000 ; add x1, x1, #0x6b1 ; mov x0, x20 ; mov w2, #0x409 ; mov w3, #0x409 ; bl #0x1a00d2f80 ; mov x0, x20 ; bl #0x1a00d1300 ; mov x0, x19 ; bl #0x1a00d1300
+#### 1a00d93c0 _pread
+  enclosing 19e7f6b4c in_closure=True path=['0x19e7f6b4c']
+    19e7f8a98: mov w26, #6 ; cbnz w25, #0x19e7f8b40 ; str wzr, [sp, #0x138] ; str wzr, [sp, #0x88] ; add x1, sp, #0x138 ; ldr w24, [sp, #0x44] ; mov x0, x24 ; mov w2, #4 ; mov w3, #0x18 ; bl #0x1a00d93c0
+    19e7f8aac: ldr w24, [sp, #0x44] ; mov x0, x24 ; mov w2, #4 ; mov w3, #0x18 ; bl #0x1a00d93c0 ; ldr w0, [x19, #0x18] ; add x1, sp, #0x88 ; mov w2, #4 ; mov w3, #0x18 ; bl #0x1a00d93c0
+  enclosing 19e800730 in_closure=False path=[]
+    19e800790: str w8, [x1] ; str xzr, [sp] ; mov w1, #0 ; bl #0x1a00d04f0 ; tbnz w0, #0x1f, #0x19e8007d0 ; mov x19, x0 ; sub x1, x29, #0x4e ; mov w2, #0x16 ; mov x3, #0 ; bl #0x1a00d93c0
+#### 1a00f8430 ___mac_syscall
+  enclosing 19e794bdc in_closure=True path=['0x19e794bdc']
+    19e795804: mov w8, #0x67 ; stp w23, w8, [x29, #-0xc0] ; adrp x8, #0x1eba97000 ; ldr x8, [x8, #0xe98] ; stur x8, [x29, #-0xb8] ; adrp x0, #0x19e93b000 ; add x0, x0, #0x489 ; sub x2, x29, #0xc0 ; mov w1, #1 ; bl #0x1a00f8430
+#### 1a00d8f80 _copyfile
+  enclosing 19e8200ec in_closure=False path=[]
+    19e820568: ldr x8, [x24, #0xad8] ; mov x0, x21 ; mov w1, #0 ; blraaz x8 ; cbz w0, #0x19e820684 ; mov x0, x25 ; mov x1, x21 ; mov x2, #0 ; ldr w3, [sp, #0x14] ; bl #0x1a00d8f80
+#### 1a00f8500 _fcopyfile
+  enclosing 19e7f6b4c in_closure=True path=['0x19e7f6b4c']
+    19e7f87d8: bl #0x1a00ddaa0 ; mov x0, x28 ; mov x1, #0 ; mov w2, #0 ; bl #0x1a00ddaa0 ; mov x0, x24 ; mov x1, x28 ; mov x2, #0 ; mov w3, #8 ; bl #0x1a00f8500
+#### 1a00f85d0 _mkstemp
+  enclosing 19e7f6b4c in_closure=True path=['0x19e7f6b4c']
+    19e7f7614: mov x0, x23 ; mov x2, x24 ; bl #0x1a00f8640 ; adrp x1, #0x19e93a000 ; add x1, x1, #0xebc ; mov x0, x23 ; mov x2, x24 ; bl #0x1a00f8640 ; mov x0, x23 ; bl #0x1a00f85d0
+    19e7f871c: mov x2, x25 ; bl #0x1a00f8640 ; adrp x1, #0x19e93b000 ; add x1, x1, #0x4b ; ldr x26, [sp, #0x48] ; mov x0, x26 ; mov x2, x25 ; bl #0x1a00f8640 ; mov x0, x26 ; bl #0x1a00f85d0
+  enclosing 19e800b18 in_closure=False path=[]
+    19e800e84: mov w1, #0x3ee ; bl #0x19e8192c8 ; ldr x0, [sp, #0x340] ; mov w1, #0xea60 ; bl #0x19e7e22b8 ; ldr x0, [sp, #0x340] ; mov w1, #1 ; bl #0x19e7e21bc ; mov x0, x20 ; bl #0x1a00f85d0
+    19e8010cc: bl #0x19e8192c8 ; ldr x0, [sp, #0x148] ; mov w1, #0xea60 ; bl #0x19e7e22b8 ; ldr x0, [sp, #0x148] ; mov w1, #1 ; bl #0x19e7e21bc ; ldr x21, [sp, #0x38] ; mov x0, x20 ; bl #0x1a00f85d0
+#### 1a00d96c0 _truncate
+  enclosing 19e8025d8 in_closure=False path=[]
+    19e80287c: cmp x8, #1 ; b.lt #0x19e80295c ; str x19, [x26] ; mov w23, #2 ; b #0x19e802968 ; mov x8, #-1 ; stur x8, [x29, #-0x68] ; mov x0, x27 ; mov x1, #0 ; bl #0x1a00d96c0
+#### 1a00cf4c0 _fopen
+  enclosing 19e92ec68 in_closure=True path=['0x19e92ec68', '0x19e92e44c']
+    19e92ed08: mov w0, #0x400 ; mov w1, #0x95cc ; movk w1, #0x68ac, lsl #16 ; bl #0x19e807130 ; str x0, [x19, #0x40] ; cbz x0, #0x19e92ec9c ; adrp x1, #0x19e945000 ; add x1, x1, #0xdbc ; mov x0, x20 ; bl #0x1a00cf4c0
+  enclosing 19e92fb90 in_closure=False path=[]
+    19e92fd10: adrp x9, #0x1eba98000 ; add x9, x9, #0x3c4 ; stp x9, x8, [sp] ; adrp x0, #0x19e945000 ; add x0, x0, #0xf59 ; bl #0x19e7d4d58 ; mov x19, x0 ; adrp x1, #0x19e93f000 ; add x1, x1, #0x820 ; bl #0x1a00cf4c0
+    19e930034: bl #0x1a00d32f0 ; cbz x0, #0x19e930024 ; bl #0x1a00d3040 ; adrp x8, #0x1eba98000 ; str w0, [x8, #0x3c0] ; adrp x0, #0x1eba98000 ; add x0, x0, #0x5c4 ; adrp x1, #0x19e93f000 ; add x1, x1, #0x820 ; bl #0x1a00cf4c0
+  enclosing 19e930058 in_closure=False path=[]
+    19e9300c4: ldrb w8, [sp, #0x20] ; cbz w8, #0x19e9301f4 ; adrp x8, #0x1eba98000 ; ldr w8, [x8, #0x3c0] ; cbz w8, #0x19e930248 ; adrp x0, #0x1eba98000 ; add x0, x0, #0x5c4 ; adrp x1, #0x19e946000 ; add x1, x1, #0x1d ; bl #0x1a00cf4c0
+    19e9303ac: ldp x29, x30, [sp, #0x30] ; ldp x20, x19, [sp, #0x20] ; ldp x22, x21, [sp, #0x10] ; ldp x24, x23, [sp], #0x40 ; retab  ; adrp x0, #0x1eba98000 ; add x0, x0, #0x5c4 ; adrp x1, #0x19e93f000 ; add x1, x1, #0x822 ; bl #0x1a00cf4c0
+#### 1a00d08c0 _read
+  enclosing 19e800968 in_closure=False path=[]
+    19e8009ac: mov w0, #1 ; mov w1, #0x400 ; mov w2, #0x2cc4 ; movk w2, #0x8978, lsl #16 ; bl #0x1a00cf650 ; mov x20, x0 ; mov x0, x21 ; mov x1, x20 ; mov w2, #0x16 ; bl #0x1a00d08c0
+    19e800a00: ldp x29, x30, [sp, #0x30] ; ldp x20, x19, [sp, #0x20] ; ldp x22, x21, [sp, #0x10] ; add sp, sp, #0x40 ; retab  ; strb wzr, [sp, #0xf] ; add x1, sp, #0xf ; mov x0, x21 ; mov w2, #1 ; bl #0x1a00d08c0
+    19e800a2c: b.lt #0x19e800a44 ; mov w22, #0x16 ; ldrb w8, [sp, #0xf] ; cmp w8, #0xa ; b.eq #0x19e800a44 ; strb w8, [x20, x22] ; add x1, sp, #0xf ; mov x0, x21 ; mov w2, #1 ; bl #0x1a00d08c0
+  enclosing 19e800b18 in_closure=False path=[]
+    19e801bac: mov x0, x19 ; adrp x19, #0x1e0158000 ; ldr x19, [x19, #0x970] ; bl #0x1a00d90e0 ; mov x0, x25 ; bl #0x1a00cf4d0 ; ldr w0, [sp, #0x218] ; mov x1, x27 ; mov w2, #0x80000 ; bl #0x1a00d08c0
+    19e801be4: mov w26, #0x80000 ; adrp x20, #0x19e939000 ; add x20, x20, #0x56c ; adrp x25, #0x19e939000 ; add x25, x25, #0x542 ; b #0x19e801bf4 ; ldr w0, [sp, #0x218] ; mov x1, x27 ; mov w2, #0x80000 ; bl #0x1a00d08c0
+    19e8020f8: ldr x8, [x8] ; str x0, [sp] ; adrp x1, #0x19e939000 ; add x1, x1, #0x51b ; mov x0, x8 ; bl #0x1a00d90e0 ; ldr w0, [sp, #0x44] ; mov x1, x21 ; mov w2, #0x80000 ; bl #0x1a00d08c0
+    19e802138: adrp x20, #0x1e0158000 ; ldr x20, [x20, #0x970] ; adrp x24, #0x19e939000 ; add x24, x24, #0x5a9 ; b #0x19e802148 ; ldr w0, [sp, #0x44] ; ldr x21, [sp, #0x30] ; mov x1, x21 ; mov w2, #0x80000 ; bl #0x1a00d08c0
+  enclosing 19e8025d8 in_closure=False path=[]
+    19e8027a8: add x1, x28, #1 ; mov w0, #1 ; mov w2, #0x505f ; movk w2, #0xd748, lsl #16 ; bl #0x1a00cf650 ; mov x27, x0 ; mov x0, x19 ; mov x1, x27 ; mov x2, x28 ; bl #0x1a00d08c0
+    19e802b0c: mov w1, #0x92bd ; movk w1, #0x98d8, lsl #16 ; bl #0x1a00cf660 ; mov x26, x0 ; add x8, x0, #0x80, lsl #12 ; strb wzr, [x8] ; ldur w0, [x29, #-0x68] ; mov x1, x26 ; mov w2, #0x80000 ; bl #0x1a00d08c0
+    19e802b48: add x19, x19, #0x82a ; mov w25, #2 ; mov w24, #5 ; mov x28, x26 ; b #0x19e802b58 ; ldr x22, [sp, #0x58] ; sub x2, x22, x20 ; ldur w0, [x29, #-0x68] ; mov x1, x27 ; bl #0x1a00d08c0
+    19e802e64: str x0, [sp] ; adrp x1, #0x19e939000 ; add x1, x1, #0x51b ; mov x0, x8 ; bl #0x1a00d90e0 ; str x25, [sp, #0x30] ; mov x0, x19 ; mov x1, x20 ; mov w2, #0x100000 ; bl #0x1a00d08c0
+    19e802ea0: adrp x27, #0x19e939000 ; add x27, x27, #0x7e8 ; adrp x26, #0x19e939000 ; add x26, x26, #0x56c ; b #0x19e802eac ; ldr w0, [sp, #0x50] ; ldr x20, [sp, #0x48] ; mov x1, x20 ; mov w2, #0x100000 ; bl #0x1a00d08c0
+  enclosing 19e803980 in_closure=False path=[]
+    19e803a58: str x0, [sp] ; adrp x1, #0x19e939000 ; add x1, x1, #0x51b ; mov x0, x8 ; bl #0x1a00d90e0 ; str w20, [sp, #0x2c] ; mov x0, x20 ; mov x1, x26 ; mov w2, #0x100000 ; bl #0x1a00d08c0
+    19e803a98: adrp x25, #0x1e0158000 ; ldr x25, [x25, #0x970] ; adrp x24, #0x19e939000 ; add x24, x24, #0x7e8 ; b #0x19e803aa8 ; ldr w0, [sp, #0x2c] ; ldr x26, [sp, #0x20] ; mov x1, x26 ; mov w2, #0x100000 ; bl #0x1a00d08c0
+#### 1a00d90c0 _fclose
+  enclosing 19e92d15c in_closure=True path=['0x19e92d15c']
+    19e92dc4c: mov x0, x20 ; blraaz x8 ; str x19, [sp] ; adrp x0, #0x19e939000 ; add x0, x0, #0x7ac ; bl #0x19e7d4d58 ; str x0, [x25] ; ldr x0, [sp, #0x50] ; cbz x0, #0x19e92dcdc ; bl #0x1a00d90c0
+    19e92e064: bl #0x1a00d9150 ; ldr w8, [sp, #0x88] ; ldr w9, [sp, #0x80] ; sub w8, w0, w8 ; add w8, w8, w9 ; sxtw x8, w8 ; str x8, [x20, #0x28] ; ldr x0, [sp, #0x50] ; cbz x0, #0x19e92e10c ; bl #0x1a00d90c0
+  enclosing 19e92e594 in_closure=True path=['0x19e92e594']
+    19e92e68c: mov x0, x20 ; blraaz x8 ; ldr x0, [x25, #0xbf0] ; cbz x0, #0x19e92e604 ; ldr x8, [x27, #0x290] ; b #0x19e92e600 ; mov x22, x19 ; ldr x0, [x22, #8]! ; cbz x0, #0x19e92e71c ; bl #0x1a00d90c0
+  enclosing 19e92ec68 in_closure=True path=['0x19e92ec68', '0x19e92e44c']
+    19e92edb4: adrp x8, #0x1edec2000 ; ldr x8, [x8, #0x290] ; b #0x19e92eda8 ; adrp x8, #0x1edec2000 ; ldr x8, [x8, #0x218] ; mov x0, x21 ; blraaz x8 ; ldr x0, [x19] ; cbz x0, #0x19e92ee44 ; bl #0x1a00d90c0
+  enclosing 19e92fb90 in_closure=False path=[]
+    19e92fdd4: b.ne #0x19e92fe88 ; mov x26, x8 ; mov x0, x19 ; bl #0x19e805e54 ; ldr w8, [x24, #0x3b8] ; cmp w26, w8 ; b.ge #0x19e92fdec ; ldr x0, [x20, #0x18] ; cbz x0, #0x19e92fddc ; bl #0x1a00d90c0
+    19e93003c: bl #0x1a00d3040 ; adrp x8, #0x1eba98000 ; str w0, [x8, #0x3c0] ; adrp x0, #0x1eba98000 ; add x0, x0, #0x5c4 ; adrp x1, #0x19e93f000 ; add x1, x1, #0x820 ; bl #0x1a00cf4c0 ; cbz x0, #0x19e92fce8 ; bl #0x1a00d90c0
+  enclosing 19e930058 in_closure=False path=[]
+    19e93022c: mov x21, #0 ; mov x0, x22 ; bl #0x1a00f8520 ; cbz w0, #0x19e930228 ; adrp x1, #0x19e946000 ; add x1, x1, #0x4b ; mov w0, #0xa ; bl #0x19e7ab014 ; mov x0, x22 ; bl #0x1a00d90c0
+    19e9303d0: bl #0x1a00cf4c0 ; cbz x0, #0x19e930314 ; add x8, sp, #0x20 ; stp x23, x8, [sp] ; adrp x1, #0x19e945000 ; add x1, x1, #0xfb0 ; mov x22, x0 ; bl #0x1a00d90e0 ; mov x0, x22 ; bl #0x1a00d90c0
+#### 1a00d9120 _fseek
+  enclosing 19e92e860 in_closure=True path=['0x19e92e860']
+    19e92e8c8: mov w1, #0 ; bl #0x19e92f3d4 ; cbz w0, #0x19e92e8b8 ; mov w0, #7 ; b #0x19e92e8e4 ; ldur x0, [x19, #8] ; ldr x1, [x20, #0x28] ; cbz x0, #0x19e92e8d4 ; mov w2, #0 ; bl #0x1a00d9120
+#### 1a00d9150 _ftell
+  enclosing 19e92d15c in_closure=True path=['0x19e92d15c']
+    19e92e040: mov x8, #0 ; stp xzr, xzr, [sp, #0x40] ; stp x24, x23, [x20, #0x18] ; cmp w27, #1 ; b.ne #0x19e92e058 ; cbz x23, #0x19e92e03c ; ldrsw x8, [sp, #0x80] ; b #0x19e92e058 ; ldr x0, [sp, #0x50] ; bl #0x1a00d9150
+#### 1a00d9160 _ftruncate
+  enclosing 19e7f6b4c in_closure=True path=['0x19e7f6b4c']
+    19e7f7b60: bl #0x1a00cf100 ; adrp x1, #0x19e939000 ; add x1, x1, #0x6b1 ; add x0, sp, #0x138 ; mov w2, #0x400 ; mov w3, #0x400 ; bl #0x1a00d2f80 ; ldr w0, [x19, #0x18] ; mov x1, #0 ; bl #0x1a00d9160
+    19e7f7bc0: mov w1, #2 ; mov w2, #0 ; mov w3, #0 ; mov w4, #0 ; bl #0x19e8334c0 ; mov x21, x0 ; tbnz w0, #0x1f, #0x19e7f7bf0 ; mov x0, x21 ; mov x1, #0 ; bl #0x1a00d9160
+    19e7f7c30: mov w2, #0 ; mov w3, #0 ; mov w4, #0 ; bl #0x19e8334c0 ; mov x22, x0 ; adrp x23, #0x1ef3aa000 ; tbnz w0, #0x1f, #0x19e7f7c3c ; mov x0, x22 ; mov x1, #0 ; bl #0x1a00d9160
+  enclosing 19e837b44 in_closure=True path=['0x19e837b44', '0x19e7f6b4c']
+    19e837cec: b.ge #0x19e837c58 ; tbz x24, #0x3f, #0x19e837ce4 ; b #0x19e837cfc ; mov w19, #-1 ; b #0x19e837d1c ; mov x23, #0 ; tbnz x24, #0x3f, #0x19e837cfc ; mov x0, x19 ; mov x1, x23 ; bl #0x1a00d9160
+#### 1a00d8f20 _access
+  enclosing 19e84b738 in_closure=True path=['0x19e84b738', '0x19e7bf098', '0x19e7be468', '0x19e8e4840']
+    19e84b99c: adrp x2, #0x19e93c000 ; add x2, x2, #0x8a1 ; add x23, sp, #0x86 ; add x1, sp, #0x86 ; mov w0, #0x2a ; bl #0x19e794b24 ; ldrsw x28, [x19, #0x28] ; mov x0, x22 ; mov w1, #0 ; bl #0x1a00d8f20
+  enclosing 19e92fb90 in_closure=False path=[]
+    19e92ff9c: bl #0x19e7ab014 ; b #0x19e92fd54 ; mov x8, #0x732d ; movk x8, #0x6c71, lsl #16 ; movk x8, #0x6f6c, lsl #32 ; movk x8, #0x67, lsl #48 ; str x8, [x20, w0, sxtw] ; add x0, sp, #0x18 ; mov w1, #0 ; bl #0x1a00d8f20
+#### 1a00cf4a0 _fcntl
+  enclosing 19e794bdc in_closure=True path=['0x19e794bdc']
+    19e794f9c: csel w10, w11, w10, eq ; orr w9, w9, w10 ; str w9, [sp, #0x30] ; str w12, [sp, #0x44] ; tbnz w23, #0x1f, #0x19e794fbc ; str w23, [sp, #0x34] ; tbz w13, #7, #0x19e7950fc ; mov x0, x23 ; mov w1, #0x3f ; bl #0x1a00cf4a0
+    19e7957b8: bl #0x19e7ab014 ; mov w8, #0x7eff ; and w21, w21, w8 ; ldr x24, [sp, #0x38] ; ldr w23, [sp, #0x34] ; b #0x19e7957cc ; ldr w23, [sp, #0x34] ; mov x0, x23 ; mov w1, #0x60 ; bl #0x1a00cf4a0
+  enclosing 19e7e12e8 in_closure=True path=['0x19e7e12e8']
+    19e7e13a8: ldrb w9, [x0, #0x80] ; tst w9, #2 ; mov w9, #0x33 ; csel w1, w8, w9, eq ; mov x20, x0 ; ldr w19, [x0, #0x18] ; cbz w1, #0x19e7e13b0 ; str xzr, [sp] ; mov x0, x19 ; bl #0x1a00cf4a0
+  enclosing 19e800b18 in_closure=False path=[]
+    19e800eb4: bl #0x1a00cf4d0 ; tbnz w24, #0x1f, #0x19e801088 ; add x19, sp, #0x3e8 ; add x0, sp, #0x3e8 ; mov w1, #0x400 ; bl #0x1a00cf240 ; str x19, [sp] ; mov x0, x24 ; mov w1, #0x32 ; bl #0x1a00cf4a0
+    19e801100: tbnz w22, #0x1f, #0x19e80115c ; add x19, sp, #0x360 ; add x20, sp, #0x3e8 ; add x0, sp, #0x3e8 ; mov w1, #0x400 ; bl #0x1a00cf240 ; str x20, [sp] ; mov x0, x22 ; mov w1, #0x32 ; bl #0x1a00cf4a0
+    19e80195c: adrp x8, #0x19e930000 ; ldr d0, [x8, #0x9f8] ; str d0, [sp, #0x130] ; ldr w8, [sp, #0x21c] ; ldr w0, [sp, #0x218] ; str w8, [sp, #0x138] ; mov w20, #1 ; str x20, [sp] ; mov w1, #0x49 ; bl #0x1a00cf4a0
+    19e80196c: ldr w0, [sp, #0x218] ; str w8, [sp, #0x138] ; mov w20, #1 ; str x20, [sp] ; mov w1, #0x49 ; bl #0x1a00cf4a0 ; ldr w0, [sp, #0x21c] ; str x20, [sp] ; mov w1, #0x49 ; bl #0x1a00cf4a0
+  enclosing 19e8025d8 in_closure=False path=[]
+    19e802a2c: adrp x8, #0x19e930000 ; ldr d0, [x8, #0x9f8] ; stur d0, [x29, #-0x80] ; ldp w0, w8, [x29, #-0x68] ; stur w8, [x29, #-0x78] ; str x20, [sp, #0x48] ; mov w20, #1 ; str x20, [sp] ; mov w1, #0x49 ; bl #0x1a00cf4a0
+    19e802a40: str x20, [sp, #0x48] ; mov w20, #1 ; str x20, [sp] ; mov w1, #0x49 ; bl #0x1a00cf4a0 ; ldur w0, [x29, #-0x64] ; str x20, [sp] ; ldr x20, [sp, #0x48] ; mov w1, #0x49 ; bl #0x1a00cf4a0
+  enclosing 19e8334c0 in_closure=True path=['0x19e8334c0', '0x19e7ead08']
+    19e833700: adrp x8, #0x1ef3aa000 ; ldr x8, [x8, #0xbf8] ; mov x0, x25 ; mov x1, x20 ; blraaz x8 ; mov w8, #1 ; str x8, [sp] ; mov x0, x25 ; mov w1, #0x5f ; bl #0x1a00cf4a0
+  enclosing 19e836e8c in_closure=False path=[]
+    19e836ed0: sub sp, sp, #0x430 ; mov x20, x1 ; adrp x8, #0x1e0158000 ; ldr x8, [x8, #0x968] ; ldr x8, [x8] ; stur x8, [x29, #-0x58] ; add x19, sp, #0x28 ; str x19, [sp] ; mov w1, #0x32 ; bl #0x1a00cf4a0
+  enclosing 19e83780c in_closure=True path=['0x19e83780c', '0x19e7f6b4c']
+    19e8379bc: bl #0x19e8334c0 ; cmn w0, #1 ; b.eq #0x19e8379d0 ; mov x24, x0 ; cmp x27, #2 ; b.eq #0x19e8378bc ; str xzr, [sp] ; mov x0, x24 ; mov x1, x22 ; bl #0x1a00cf4a0
+  enclosing 19e8383ac in_closure=True path=['0x19e8383ac', '0x19e7a9bc4']
+    19e838454: mov w9, #5 ; tst w8, w9 ; b.eq #0x19e838444 ; mov w21, #0 ; b #0x19e83844c ; mov w20, #4 ; mov w21, #1 ; mov x19, x0 ; mov w1, #0x3f ; bl #0x1a00cf4a0
+    19e838480: mov w0, #0 ; cmp w8, #1 ; csel w9, wzr, w21, ge ; cmp w20, w8 ; b.eq #0x19e8384a0 ; tbnz w9, #0, #0x19e8384a0 ; str x20, [sp] ; mov x0, x19 ; mov w1, #0x40 ; bl #0x1a00cf4a0

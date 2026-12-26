@@ -1,0 +1,4 @@
+setup rc=0 err=-
+prepare rc=0 err=not an error
+ROW rowid=2
+step end rc=101 extended=101 err=no more rows available rows=1

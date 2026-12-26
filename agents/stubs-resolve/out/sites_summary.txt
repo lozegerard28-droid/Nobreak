@@ -1,0 +1,176 @@
+Stubs sensibles appelés par libsqlite3 27.3 (dsc.08, base 0x1a00c8000)
+closure (BFS bl depuis les 137 T de scan_ext): 1390 / 2536 fonctions
+
+## 1a00cf260 _close (GOT, 21 appels, 8 fonctions)
+  19e800b18  sites=0x19e801d80,0x19e801d88,0x19e801dd0,0x19e801dfc,0x19e801e30,0x19e8022e8,0x19e8022f0,0x19e802334,0x19e8023c8  hors_closure  chemin=-
+  19e8025d8  sites=0x19e8029f8,0x19e803008,0x19e803010,0x19e803144,0x19e803170  hors_closure  chemin=-
+  19e7f6b4c  sites=0x19e7f7954,0x19e7f8ba0  cible_signee(slots=0x1e4153c98,0x1e4153d30,0x1e4153dc8) T_scan_ext closure  chemin=0x19e7f6b4c
+  19e803980  sites=0x19e803c14,0x19e803c2c  hors_closure  chemin=-
+  19e800730  sites=0x19e8008e8  hors_closure  chemin=-
+  19e8034e0  sites=0x19e803530  hors_closure  chemin=-
+  19e83334c  sites=0x19e833364  cible_signee(slots=0x1ef3aaac0) T_scan_ext closure  chemin=0x19e83334c
+  19e834784  sites=0x19e8349b0  closure  chemin=0x19e834784 <- 0x19e7f6b4c
+
+## 1a00cf4a0 _fcntl (DIRECT, 14 appels, 8 fonctions)
+  19e800b18  sites=0x19e800eb4,0x19e801100,0x19e80195c,0x19e80196c  hors_closure  chemin=-
+  19e794bdc  sites=0x19e794f9c,0x19e7957b8  cible_signee(slots=0x1edec1be8,0x1edec1c90,0x1edec1d38) T_scan_ext closure  chemin=0x19e794bdc
+  19e8025d8  sites=0x19e802a2c,0x19e802a40  hors_closure  chemin=-
+  19e8383ac  sites=0x19e838454,0x19e838480  closure  chemin=0x19e8383ac <- 0x19e7a9bc4
+  19e7e12e8  sites=0x19e7e13a8  cible_signee(slots=0x1e4153c70,0x1e4153d08,0x1e4153da0) T_scan_ext closure  chemin=0x19e7e12e8
+  19e8334c0  sites=0x19e833700  closure  chemin=0x19e8334c0 <- 0x19e7ead08
+  19e836e8c  sites=0x19e836ed0  hors_closure  chemin=-
+  19e83780c  sites=0x19e8379bc  closure  chemin=0x19e83780c <- 0x19e7f6b4c
+
+## 1a00cf4c0 _fopen (GOT, 5 appels, 3 fonctions)
+  19e92fb90  sites=0x19e92fd10,0x19e930034  hors_closure  chemin=-
+  19e930058  sites=0x19e9300c4,0x19e9303ac  hors_closure  chemin=-
+  19e92ec68  sites=0x19e92ed08  closure  chemin=0x19e92ec68 <- 0x19e92e44c
+
+## 1a00d04f0 _open (GOT, 10 appels, 7 fonctions)
+  19e800b18  sites=0x19e801a38,0x19e801f4c,0x19e802010  hors_closure  chemin=-
+  19e8025d8  sites=0x19e802710,0x19e802724  hors_closure  chemin=-
+  19e800730  sites=0x19e800778  hors_closure  chemin=-
+  19e803980  sites=0x19e8039b4  hors_closure  chemin=-
+  19e8332ec  sites=0x19e83333c  cible_signee(slots=0x1ef3aaaa8) T_scan_ext closure  chemin=0x19e8332ec
+  19e8334c0  sites=0x19e833624  closure  chemin=0x19e8334c0 <- 0x19e7ead08
+  19e834784  sites=0x19e83494c  closure  chemin=0x19e834784 <- 0x19e7f6b4c
+
+## 1a00d08c0 _read (GOT, 14 appels, 4 fonctions)
+  19e8025d8  sites=0x19e8027a8,0x19e802b0c,0x19e802b48,0x19e802e64,0x19e802ea0  hors_closure  chemin=-
+  19e800b18  sites=0x19e801bac,0x19e801be4,0x19e8020f8,0x19e802138  hors_closure  chemin=-
+  19e800968  sites=0x19e8009ac,0x19e800a00,0x19e800a2c  hors_closure  chemin=-
+  19e803980  sites=0x19e803a58,0x19e803a98  hors_closure  chemin=-
+
+## 1a00d08f0 _sandbox_check (DELAY, 1 appels, 1 fonctions)
+  19e83a3b8  sites=0x19e83a568  closure  chemin=0x19e83a3b8 <- 0x19e7949d4
+
+## 1a00d1300 _unlink (GOT, 10 appels, 2 fonctions)
+  19e7f6b4c  sites=0x19e7f795c,0x19e7f8418,0x19e7f842c,0x19e7f8440,0x19e7f8ed8,0x19e7f8eec  cible_signee(slots=0x1e4153c98,0x1e4153d30,0x1e4153dc8) T_scan_ext closure  chemin=0x19e7f6b4c
+  19e8036c4  sites=0x19e803754,0x19e803794,0x19e8037d4,0x19e8037dc  hors_closure  chemin=-
+
+## 1a00d1370 _write (GOT, 11 appels, 6 fonctions)
+  19e800b18  sites=0x19e801b54,0x19e801c40,0x19e801ce8,0x19e80206c,0x19e8021a0,0x19e802268  hors_closure  chemin=-
+  19e8025d8  sites=0x19e802f10,0x19e802fbc  hors_closure  chemin=-
+  19e803980  sites=0x19e803b14,0x19e803bc0  hors_closure  chemin=-
+  19e803550  sites=0x19e803590  hors_closure  chemin=-
+  19e803594  sites=0x19e803698  hors_closure  chemin=-
+  19e833368  sites=0x19e833390  cible_signee(slots=0x1ef3aabb0) T_scan_ext closure  chemin=0x19e833368
+
+## 1a00d3240 _dlsym (DIRECT, 3 appels, 1 fonctions)
+  19e8032e4  sites=0x19e803314,0x19e80332c,0x19e803344  hors_closure  chemin=-
+
+## 1a00d32d0 _flock (DIRECT, 3 appels, 3 fonctions)
+  19e83a8f8  sites=0x19e83a938  cible_signee(slots=0x1e4154020) T_scan_ext closure  chemin=0x19e83a8f8
+  19e83ab08  sites=0x19e83ab48  cible_signee(slots=0x1e4154050) T_scan_ext closure  chemin=0x19e83ab08
+  19e83abdc  sites=0x19e83ac2c  cible_signee(slots=0x1e4154058) T_scan_ext closure  chemin=0x19e83abdc
+
+## 1a00d32e0 _fstat (GOT, 1 appels, 1 fonctions)
+  19e837b44  sites=0x19e837bb8  closure  chemin=0x19e837b44 <- 0x19e7f6b4c
+
+## 1a00d38d0 _stat (GOT, 10 appels, 3 fonctions)
+  19e800b18  sites=0x19e800d80,0x19e800e20,0x19e8019f0,0x19e801f74,0x19e801fc8  hors_closure  chemin=-
+  19e8025d8  sites=0x19e8026c8,0x19e80284c,0x19e8028f0,0x19e802998  hors_closure  chemin=-
+  19e7f6b4c  sites=0x19e7f7ecc  cible_signee(slots=0x1e4153c98,0x1e4153d30,0x1e4153dc8) T_scan_ext closure  chemin=0x19e7f6b4c
+
+## 1a00d5170 _dlopen (GOT, 1 appels, 1 fonctions)
+  19e8032e4  sites=0x19e803300  hors_closure  chemin=-
+
+## 1a00d8f20 _access (GOT, 2 appels, 2 fonctions)
+  19e84b738  sites=0x19e84b99c  closure  chemin=0x19e84b738 <- 0x19e7bf098 <- 0x19e7be468 <- 0x19e8e4840
+  19e92fb90  sites=0x19e92ff9c  hors_closure  chemin=-
+
+## 1a00d8f80 _copyfile (DELAY, 1 appels, 1 fonctions)
+  19e8200ec  sites=0x19e820568  hors_closure  chemin=-
+
+## 1a00d90c0 _fclose (GOT, 8 appels, 5 fonctions)
+  19e92d15c  sites=0x19e92dc4c,0x19e92e064  cible_signee(slots=0x1ef3ab240) T_scan_ext closure  chemin=0x19e92d15c
+  19e92fb90  sites=0x19e92fdd4,0x19e93003c  hors_closure  chemin=-
+  19e930058  sites=0x19e93022c,0x19e9303d0  hors_closure  chemin=-
+  19e92e594  sites=0x19e92e68c  cible_signee(slots=0x1ef3ab268) T_scan_ext closure  chemin=0x19e92e594
+  19e92ec68  sites=0x19e92edb4  closure  chemin=0x19e92ec68 <- 0x19e92e44c
+
+## 1a00d90e0 _fprintf (GOT, 49 appels, 8 fonctions)
+  19e800b18  sites=0x19e800cbc,0x19e800d20,0x19e80106c,0x19e801314,0x19e801928,0x19e801a20,0x19e801ae8,0x19e801b30,0x19e801b94,0x19e801c20,0x19e801c7c,0x19e801cc8,0x19e801d30,0x19e801d78,0x19e801dc8,0x19e801ee4,0x19e801fa4,0x19e801ff8,0x19e8020e8,0x19e802180,0x19e8021d0,0x19e802248,0x19e802298,0x19e8022e0,0x19e80232c  hors_closure  chemin=-
+  19e8025d8  sites=0x19e8026f8,0x19e8027f0,0x19e8028b8,0x19e802920,0x19e802954,0x19e8029f0,0x19e802cc0,0x19e802d78,0x19e802e50,0x19e802ef0,0x19e802f40,0x19e802f9c,0x19e802fec  hors_closure  chemin=-
+  19e803980  sites=0x19e803a44,0x19e803aec,0x19e803b44,0x19e803b98,0x19e803bf0,0x19e803c68  hors_closure  chemin=-
+  19e792200  sites=0x19e792284  cible_signee(slots=0x1e41544c0) T_scan_ext closure  chemin=0x19e792200
+  19e81c458  sites=0x19e81c498  hors_closure  chemin=-
+  19e81c4a8  sites=0x19e81c4d4  hors_closure  chemin=-
+  19e92fb90  sites=0x19e92ff2c  hors_closure  chemin=-
+  19e930058  sites=0x19e9303c8  hors_closure  chemin=-
+
+## 1a00d90f0 _fputs (DIRECT, 1 appels, 1 fonctions)
+  19e930058  sites=0x19e930358  hors_closure  chemin=-
+
+## 1a00d9100 _fread (DIRECT, 1 appels, 1 fonctions)
+  19e92f384  sites=0x19e92f3a8  closure  chemin=0x19e92f384 <- 0x19e92eef4 <- 0x19e92e8f0
+
+## 1a00d9110 _fsctl (DIRECT, 13 appels, 4 fonctions)
+  19e83902c  sites=0x19e839128,0x19e839198,0x19e8392a8,0x19e8392fc,0x19e839460  cible_signee(slots=0x1e4153db0) T_scan_ext closure  chemin=0x19e83902c
+  19e839574  sites=0x19e839628,0x19e839684,0x19e8396f4,0x19e839830,0x19e839958  cible_signee(slots=0x1e4153db8) T_scan_ext closure  chemin=0x19e839574
+  19e839b98  sites=0x19e839c30,0x19e839c6c  cible_signee(slots=0x1e4153dc0) T_scan_ext closure  chemin=0x19e839b98
+  19e839d94  sites=0x19e839dd8  closure  chemin=0x19e839d94 <- 0x19e83902c
+
+## 1a00d9120 _fseek (DIRECT, 1 appels, 1 fonctions)
+  19e92e860  sites=0x19e92e8c8  cible_signee(slots=0x1ef3ab270) T_scan_ext closure  chemin=0x19e92e860
+
+## 1a00d9140 _fsync (GOT, 12 appels, 6 fonctions)
+  19e7f6b4c  sites=0x19e7f7c70,0x19e7f7c88,0x19e7f881c,0x19e7f88e8,0x19e7f8a54,0x19e7f8c00  cible_signee(slots=0x1e4153c98,0x1e4153d30,0x1e4153dc8) T_scan_ext closure  chemin=0x19e7f6b4c
+  19e7e12e8  sites=0x19e7e13b4,0x19e7e147c  cible_signee(slots=0x1e4153c70,0x1e4153d08,0x1e4153da0) T_scan_ext closure  chemin=0x19e7e12e8
+  19e796098  sites=0x19e796274  closure  chemin=0x19e796098 <- 0x19e795940 <- 0x19e794bdc
+  19e7eb998  sites=0x19e7eba2c  cible_signee(slots=0x1edec1bf0,0x1edec1c98,0x1edec1d40) T_scan_ext closure  chemin=0x19e7eb998
+  19e834db0  sites=0x19e835268  closure  chemin=0x19e834db0 <- 0x19e7f6b4c
+  19e83780c  sites=0x19e8379c8  closure  chemin=0x19e83780c <- 0x19e7f6b4c
+
+## 1a00d9150 _ftell (DIRECT, 1 appels, 1 fonctions)
+  19e92d15c  sites=0x19e92e040  cible_signee(slots=0x1ef3ab240) T_scan_ext closure  chemin=0x19e92d15c
+
+## 1a00d9160 _ftruncate (DIRECT, 4 appels, 2 fonctions)
+  19e7f6b4c  sites=0x19e7f7b60,0x19e7f7bc0,0x19e7f7c30  cible_signee(slots=0x1e4153c98,0x1e4153d30,0x1e4153dc8) T_scan_ext closure  chemin=0x19e7f6b4c
+  19e837b44  sites=0x19e837cec  closure  chemin=0x19e837b44 <- 0x19e7f6b4c
+
+## 1a00d93c0 _pread (GOT, 3 appels, 2 fonctions)
+  19e7f6b4c  sites=0x19e7f8a98,0x19e7f8aac  cible_signee(slots=0x1e4153c98,0x1e4153d30,0x1e4153dc8) T_scan_ext closure  chemin=0x19e7f6b4c
+  19e800730  sites=0x19e800790  hors_closure  chemin=-
+
+## 1a00d9440 _pwrite (GOT, 1 appels, 2 fonctions)
+  19e833394  sites=0x19e8333c4  cible_signee(slots=0x1ef3aabc8) T_scan_ext closure  chemin=0x19e833394
+  19e83780c  sites=0x19e837aac  closure  chemin=0x19e83780c <- 0x19e7f6b4c
+
+## 1a00d9490 _rename (DIRECT, 1 appels, 1 fonctions)
+  19e836148  sites=0x19e8363ec  closure  chemin=0x19e836148 <- 0x19e834db0 <- 0x19e7f6b4c
+
+## 1a00d96c0 _truncate (DIRECT, 1 appels, 1 fonctions)
+  19e8025d8  sites=0x19e80287c  hors_closure  chemin=-
+
+## 1a00db260 _vm_deallocate (DIRECT, 6 appels, 2 fonctions)
+  19e8bbcd8  sites=0x19e8bbf68,0x19e8bc1ec,0x19e8bc480,0x19e8bc714  hors_closure  chemin=-
+  19e7e80e0  sites=0x19e7e8378,0x19e7e861c  cible_signee(slots=0x1e41545a8) T_scan_ext closure  chemin=0x19e7e80e0
+
+## 1a00f8430 ___mac_syscall (DIRECT, 1 appels, 1 fonctions)
+  19e794bdc  sites=0x19e795804  cible_signee(slots=0x1edec1be8,0x1edec1c90,0x1edec1d38) T_scan_ext closure  chemin=0x19e794bdc
+
+## 1a00f84a0 _csops (DIRECT, 1 appels, 1 fonctions)
+  19e856158  sites=0x19e856194  hors_closure  chemin=-
+
+## 1a00f8500 _fcopyfile (DELAY, 1 appels, 1 fonctions)
+  19e7f6b4c  sites=0x19e7f87d8  cible_signee(slots=0x1e4153c98,0x1e4153d30,0x1e4153dc8) T_scan_ext closure  chemin=0x19e7f6b4c
+
+## 1a00f8560 _guarded_open_dprotected_np (DIRECT, 1 appels, 1 fonctions)
+  19e8334c0  sites=0x19e833608  closure  chemin=0x19e8334c0 <- 0x19e7ead08
+
+## 1a00f8570 _guarded_open_np (DIRECT, 2 appels, 2 fonctions)
+  19e8332ec  sites=0x19e833330  cible_signee(slots=0x1ef3aaaa8) T_scan_ext closure  chemin=0x19e8332ec
+  19e8334c0  sites=0x19e83366c  closure  chemin=0x19e8334c0 <- 0x19e7ead08
+
+## 1a00f85d0 _mkstemp (DIRECT, 4 appels, 2 fonctions)
+  19e7f6b4c  sites=0x19e7f7614,0x19e7f871c  cible_signee(slots=0x1e4153c98,0x1e4153d30,0x1e4153dc8) T_scan_ext closure  chemin=0x19e7f6b4c
+  19e800b18  sites=0x19e800e84,0x19e8010cc  hors_closure  chemin=-
+
+## 1a00f86a0 _vm_allocate (DIRECT, 1 appels, 1 fonctions)
+  19e7ab330  sites=0x19e7ab5b4  cible_signee(slots=0x1e4154588) T_scan_ext closure  chemin=0x19e7ab330
+
+## 1a00f86b0 _vm_purgable_control (DIRECT, 2 appels, 2 fonctions)
+  19e7abb1c  sites=0x19e7abb80  closure  chemin=0x19e7abb1c <- 0x19e7ab330
+  19e8bbaec  sites=0x19e8bbb4c  cible_signee(slots=0x1e41545b0) T_scan_ext closure  chemin=0x19e8bbaec
+

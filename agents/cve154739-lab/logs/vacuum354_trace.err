@@ -1,0 +1,6 @@
+NB_READ a=0x5a496089f7f8 n=64 i_after=72 lookahead=6057 pos=6060 after16=ffffffffffffffffffffffffffffffff
+NB_READ a=0x5a496089f7f8 n=64 i_after=72 lookahead=4611686018427387904 pos=6057 after16=ffffffffffffffffffffffffffffffff
+NB_READ a=0x5a49608a3108 n=64 i_after=65 lookahead=6186 pos=6060 after16=00000000000000000000000000000000
+NB_READ a=0x5a49608a3108 n=64 i_after=65 lookahead=4611686018427387904 pos=6186 after16=00000000000000000000000000000000
+NB_OOB pOut=0x5a49608a3108 nSpace=64 n_before=63 n_after=65 over=1 iPos=6186 oob_bytes=00 tail64=00000000000000000000000000000000
+NB_READ a=0x5a496089f7f8 n=64 i_after=72 lookahead=4611686018427387904 pos=4611686018427387904 after16=ffffffffffffffffffffffffffffffff

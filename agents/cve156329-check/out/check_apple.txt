@@ -1,0 +1,120 @@
+== 1. chaines vacuum.c
+  'SELECT sql FROM "%w".sqlite_schema WHERE' -> ['0x19e93c8e3']
+  "SELECT'INSERT INTO %s." -> ['0x19e93c985']
+  'ATTACH %Q AS %s' -> ['0x19e93c8cb']
+  'INSERT INTO %s.sqlite_schema' -> ['0x19e93ca0e']
+  xref 'SELECT sql FROM "%w".sqlite_sche': ['0x19e84bec0']
+  xref "SELECT'INSERT INTO %s.": ['0x19e84bf04']
+  xref 'ATTACH %Q AS %s': ['0x19e84ba04']
+  xref 'INSERT INTO %s.sqlite_schema': ['0x19e84bf30']
+== 2. sqlite3RunVacuum = 0x19e84b738..0x19e84c070 (taille 0x938)
+  RunVacuum appelle [(6954467024, '#0x19e854714')] apres le xref sel_tbl
+== 3. execSqlF = 0x19e854714 (taille 0x17c)
+  appels de execSqlF: [('0x19e854778', '0x19e8079d0'), ('0x19e8547a4', '0x19e832508'), ('0x19e8547e0', '0x19e854890'), ('0x19e8547f0', '0x19e83206c'), ('0x19e854864', '0x19e815464'), ('0x19e85488c', '0x1a00cf0f0')]
+== 4. execSql = 0x19e854890..0x19e854a1c (taille 0x18c)
+  19e854890: pacibsp 
+  19e854894: sub sp, sp, #0x60
+  19e854898: stp x26, x25, [sp, #0x10]
+  19e85489c: stp x24, x23, [sp, #0x20]
+  19e8548a0: stp x22, x21, [sp, #0x30]
+  19e8548a4: stp x20, x19, [sp, #0x40]
+  19e8548a8: stp x29, x30, [sp, #0x50]
+  19e8548ac: add x29, sp, #0x50
+  19e8548b0: mov x19, x1
+  19e8548b4: mov x20, x0
+  19e8548b8: str xzr, [sp, #8]
+  19e8548bc: add x5, sp, #8
+  19e8548c0: mov x1, x2
+  19e8548c4: mov w2, #-1
+  19e8548c8: mov w3, #0x80
+  19e8548cc: mov x4, #0
+  19e8548d0: mov x6, #0
+  19e8548d4: bl #0x19e79847c
+  19e8548d8: cbnz w0, #0x19e854a00
+  19e8548dc: ldr x21, [sp, #8]
+  19e8548e0: b #0x19e8548f4
+  19e8548e4: mov x0, x20
+  19e8548e8: mov x1, x19
+  19e8548ec: bl #0x19e854890
+  19e8548f0: cbnz w0, #0x19e854964
+  19e8548f4: mov x0, x21
+  19e8548f8: bl #0x19e7be468
+  19e8548fc: cmp w0, #0x64
+  19e854900: b.ne #0x19e854964
+  19e854904: mov x0, x21
+  19e854908: mov w1, #0
+  19e85490c: bl #0x19e7e1ddc
+  19e854910: cbz x0, #0x19e8548f4
+  19e854914: mov x2, x0
+  19e854918: ldrb w8, [x0]
+  19e85491c: cmp w8, #0x49
+  19e854920: b.eq #0x19e854948
+  19e854924: cmp w8, #0x43
+  19e854928: b.ne #0x19e8548f4
+  19e85492c: ldrb w8, [x2, #1]
+  19e854930: cmp w8, #0x52
+  19e854934: b.ne #0x19e8548f4
+  19e854938: ldrb w8, [x2, #2]
+  19e85493c: cmp w8, #0x45
+  19e854940: b.ne #0x19e8548f4
+  19e854944: b #0x19e8548e4
+  19e854948: ldrb w8, [x2, #1]
+  19e85494c: cmp w8, #0x4e
+  19e854950: b.ne #0x19e8548f4
+  19e854954: ldrb w8, [x2, #2]
+  19e854958: cmp w8, #0x53
+  19e85495c: b.ne #0x19e8548f4
+  19e854960: b #0x19e8548e4
+  19e854964: cmp w0, #0x65
+  19e854968: csel w8, wzr, w0, eq
+  19e85496c: mov x25, x8
+  19e854970: cbz w8, #0x19e8549f4
+  19e854974: mov x0, x20
+  19e854978: bl #0x19e8164b0
+  19e85497c: cbz x0, #0x19e8549b0
+  19e854980: mov x22, x0
+  19e854984: bl #0x1a00d09e0
+  19e854988: mov x24, x0
+  19e85498c: cbz x20, #0x19e8549b8
+  19e854990: add x1, x24, #1
+  19e854994: mov x0, x20
+  19e854998: mov w2, #0x7f83
+  19e85499c: movk w2, #0x6e98, lsl #16
+  19e8549a0: bl #0x19e83226c
+  19e8549a4: mov x23, x0
+  19e8549a8: cbnz x0, #0x19e8549d0
+  19e8549ac: b #0x19e8549e0
+  19e8549b0: mov x23, #0
+  19e8549b4: b #0x19e8549e0
+  19e8549b8: add x0, x24, #1
+  19e8549bc: mov w1, #0x7f83
+  19e8549c0: movk w1, #0x6e98, lsl #16
+  19e8549c4: bl #0x19e807130
+  19e8549c8: mov x23, x0
+  19e8549cc: cbz x0, #0x19e8549e0
+  19e8549d0: add x2, x24, #1
+  19e8549d4: mov x0, x23
+  19e8549d8: mov x1, x22
+  19e8549dc: bl #0x1a00cf690
+  19e8549e0: ldr x1, [x19]
+  19e8549e4: cbz x1, #0x19e8549f0
+  19e8549e8: mov x0, x20
+  19e8549ec: bl #0x19e83206c
+  19e8549f0: str x23, [x19]
+  19e8549f4: mov x0, x21
+  19e8549f8: bl #0x19e7a68dc
+  19e8549fc: mov x0, x25
+  19e854a00: ldp x29, x30, [sp, #0x50]
+  19e854a04: ldp x20, x19, [sp, #0x40]
+  19e854a08: ldp x22, x21, [sp, #0x30]
+  19e854a0c: ldp x24, x23, [sp, #0x20]
+  19e854a10: ldp x26, x25, [sp, #0x10]
+  19e854a14: add sp, sp, #0x60
+  19e854a18: retab 
+== 5. VERDICT
+  appels bl: [('0x19e8548d4', '#0x19e79847c'), ('0x19e8548ec', '#0x19e854890'), ('0x19e8548f8', '#0x19e7be468'), ('0x19e85490c', '#0x19e7e1ddc'), ('0x19e854978', '#0x19e8164b0'), ('0x19e854984', '#0x1a00d09e0'), ('0x19e8549a0', '#0x19e83226c'), ('0x19e8549c4', '#0x19e807130'), ('0x19e8549dc', '#0x1a00cf690'), ('0x19e8549ec', '#0x19e83206c'), ('0x19e8549f8', '#0x19e7a68dc')]
+  appels dans [prepare_v2+4, boucle[ : [('0x19e8548ec', '#0x19e854890')] (0x19e8548ec = appel recursif execSql lui-meme, cible de la boucle, pas un controle)
+  zSql (x2 a l entree) sauvegarde dans un registre callee-saved : False
+  test octets CRE/INS present : True
+  appel sqlite3_strnicmp/strnicmp (correctif bSelect) : ABSENT
+  => Apple 27.3 execSql (0x19e854890, 0x18c o) = code 3.54.0 SANS bSelect -> VULNERABLE (correctif 3.55.0 absent)

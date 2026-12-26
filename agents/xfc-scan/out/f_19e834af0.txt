@@ -1,0 +1,79 @@
+== func 0x19e834af0..0x19e834c28 (78 insns) func_0x19e834af0
+19e834af0  pacibsp                                            
+19e834af4  sub      sp, sp, #0x120                            
+19e834af8  stp      x28, x27, [sp, #0xc0]                     
+19e834afc  stp      x26, x25, [sp, #0xd0]                     
+19e834b00  stp      x24, x23, [sp, #0xe0]                     
+19e834b04  stp      x22, x21, [sp, #0xf0]                     
+19e834b08  stp      x20, x19, [sp, #0x100]                    
+19e834b0c  stp      x29, x30, [sp, #0x110]                    
+19e834b10  add      x29, sp, #0x110                           
+19e834b14  movi     v0.2d, #0000000000000000                  
+19e834b18  stp      q0, q0, [sp, #0x90]                       
+19e834b1c  stp      q0, q0, [sp, #0x70]                       
+19e834b20  stp      q0, q0, [sp, #0x50]                       
+19e834b24  stp      q0, q0, [sp, #0x30]                       
+19e834b28  str      q0, [sp, #0x20]                           
+19e834b2c  adrp     x8, #0x1eba9a000                          
+19e834b30  ldr      x19, [x8, #0x7d8]                            ; MEM 0x1eba9a7d8
+19e834b34  adrp     x0, #0x1e0158000                          
+19e834b38  ldr      x0, [x0, #0xcc8]                             ; MEM 0x1e0158cc8
+19e834b3c  mov      w1, #0x11                                 
+19e834b40  bl       #0x1a00d0670                                 ; CALL _os_log_type_enabled
+19e834b44  cbnz     w0, #0x19e834c20                          
+19e834b48  mov      x22, #0                                   
+19e834b4c  mov      w21, #7                                   
+19e834b50  adrp     x23, #0x1edec2000                         
+19e834b54  add      x23, x23, #0x1a8                             ; 0x1edec21a8
+19e834b58  adrp     x24, #0x1ef3aa000                         
+19e834b5c  add      x24, x24, #0xad8                             ; 0x1ef3aaad8
+19e834b60  adrp     x25, #0x19e93b000                         
+19e834b64  add      x25, x25, #0x22c                             ; STR ' is not a directory'
+19e834b68  adrp     x26, #0x19e939000                         
+19e834b6c  add      x26, x26, #0xd79                             ; 0x19e939d79
+19e834b70  adrp     x20, #0x19e93b000                         
+19e834b74  add      x20, x20, #0x240                             ; 0x19e93b240
+19e834b78  cbz      x19, #0x19e834be8                         
+19e834b7c  bl       #0x1a00cf0d0                                 ; CALL ___error
+19e834b80  str      wzr, [x0]                                 
+19e834b84  ldr      x8, [x24, #0x30]                             ; MEM 0x1ef3aab08
+19e834b88  add      x1, sp, #0x20                             
+19e834b8c  mov      x0, x19                                   
+19e834b90  blraaz   x8                                        
+19e834b94  bl       #0x1a00cf0d0                                 ; CALL ___error
+19e834b98  ldr      w27, [x0]                                    ; MEM 0x1e0158000
+19e834b9c  ldrh     w8, [sp, #0x24]                           
+19e834ba0  and      w8, w8, #0xf000                           
+19e834ba4  cmp      w8, #4, lsl #12                           
+19e834ba8  csel     x8, x26, x25, eq                          
+19e834bac  cmp      w27, #0                                   
+19e834bb0  csel     x28, x8, x26, eq                          
+19e834bb4  bl       #0x1a00cf0d0                                 ; CALL ___error
+19e834bb8  str      wzr, [x0]                                 
+19e834bbc  ldr      x8, [x24]                                    ; MEM 0x1ef3aaad8
+19e834bc0  mov      x0, x19                                   
+19e834bc4  mov      w1, #3                                    
+19e834bc8  blraaz   x8                                        
+19e834bcc  bl       #0x1a00cf0d0                                 ; CALL ___error
+19e834bd0  ldr      w8, [x0]                                     ; MEM 0x1e0158000
+19e834bd4  stp      x8, x28, [sp, #0x10]                      
+19e834bd8  stp      x19, x27, [sp]                            
+19e834bdc  mov      w0, #1                                    
+19e834be0  mov      x1, x20                                   
+19e834be4  bl       #0x19e7ab014                                 ; CALL _sqlite3_log
+19e834be8  cbz      x21, #0x19e834c00                         
+19e834bec  ldr      x19, [x23, x22, lsl #3]                      ; MEM 0x1edec21a8
+19e834bf0  add      x22, x22, #1                              
+19e834bf4  sub      x21, x21, #1                              
+19e834bf8  cbnz     x19, #0x19e834b7c                         
+19e834bfc  b        #0x19e834be8                              
+19e834c00  ldp      x29, x30, [sp, #0x110]                    
+19e834c04  ldp      x20, x19, [sp, #0x100]                    
+19e834c08  ldp      x22, x21, [sp, #0xf0]                     
+19e834c0c  ldp      x24, x23, [sp, #0xe0]                     
+19e834c10  ldp      x26, x25, [sp, #0xd0]                     
+19e834c14  ldp      x28, x27, [sp, #0xc0]                     
+19e834c18  add      sp, sp, #0x120                            
+19e834c1c  retab                                              
+19e834c20  bl       #0x19e930798                                 ; CALL func_0x19e930798
+19e834c24  b        #0x19e834b48                              

@@ -1,0 +1,73 @@
+== sites avec >=3 arguments-valeur lus depuis A0 (nV>=3) : 47 ==
+
+A. Routines serveur MIG __X* : 37 sites (IOKit 28, AppSupport 5, libdispatch.dylib 2, libsystem_kernel.dylib 2)
+   MIG (demux Mach) : T(A0) deballe un message Mach et appelle l'implementation serveur (in:0x...) avec 3 a 6 valeurs ; ces implementations font du MIG/XPC (reponses, portes, allocations) ; push_reply finit en brk #1 ; IOKit/AppSupport CPDM exigent des droits/ports absents de BackupAgent2 ; pas un appel systeme a 3 arguments.
+   AppSupport             T=0x194f8b4dc __XDeliverNotification                       site=0x194f8b558 nV=5 tgt=in:0x194f71930:AppSupport:__CPDNDeliverNotification
+   AppSupport             T=0x194f8bda0 __XMessage                                   site=0x194f8bec4 nV=6 tgt=in:0x194f74100:AppSupport:__CPDMMessage
+   AppSupport             T=0x194f8bf1c __XTwoWayMessage                             site=0x194f8c0b4 nV=6 tgt=in:0x194f743f4:AppSupport:__CPDMTwoWayMessage
+   AppSupport             T=0x194f8c15c __XTwoWayMessageWithPortPassing              site=0x194f8c308 nV=6 tgt=in:0x194f74444:AppSupport:__CPDMTwoWayMessageWithPortPassing
+   AppSupport             T=0x194f8c3b0 __XNonBlockingMessage                        site=0x194f8c4d4 nV=6 tgt=in:0x194f743c4:AppSupport:__CPDMNonBlockingMessage
+   IOKit                  T=0x18f38c9f8 __Xio_hideventsystem_open                    site=0x18f38cb1c nV=6 tgt=in:0x18f3924f8:IOKit:__io_hideventsystem_open
+   IOKit                  T=0x18f391bc4 __Xio_hideventsystem_queue_create            site=0x18f391c28 nV=3 tgt=in:0x18f391af0:IOKit:__io_hideventsystem_queue_create
+   IOKit                  T=0x18f393f38 __Xio_hideventsystem_copy_matching_services  site=0x18f393fb8 nV=3 tgt=in:0x18f394708:IOKit:__io_hideventsystem_copy_matching_services
+   IOKit                  T=0x18f396b5c __Xio_hideventsystem_copy_property           site=0x18f396bd4 nV=3 tgt=in:0x18f396c44:IOKit:__io_hideventsystem_copy_property
+   IOKit                  T=0x18f398dd8 __Xio_hideventsystem_copy_property_for_servi site=0x18f398e74 nV=5 tgt=in:0x18f398a84:IOKit:__io_hideventsystem_copy_property_for_service
+   IOKit                  T=0x18f39981c __Xiohideventsystem_client_dispatch_service_ site=0x18f399878 nV=3 tgt=in:0x18f39957c:IOKit:__iohideventsystem_client_dispatch_service_removal
+   IOKit                  T=0x18f39b354 __Xio_hideventsystem_release_notification    site=0x18f39b3b0 nV=3 tgt=in:0x18f39b3e8:IOKit:__io_hideventsystem_release_notification
+   IOKit                  T=0x18f39c438 __Xiohideventsystem_client_dispatch_virtual_ site=0x18f39c49c nV=4 tgt=in:0x18f39c4f0:IOKit:__iohideventsystem_client_dispatch_virtual_service_set_property
+   IOKit                  T=0x18f3a3744 __Xio_hideventsystem_set_properties_for_serv site=0x18f3a37c4 nV=5 tgt=in:0x18f3a3558:IOKit:__io_hideventsystem_set_properties_for_service
+   IOKit                  T=0x18f3a509c __Xio_hideventsystem_copy_event_for_service  site=0x18f3a5144 nV=6 tgt=in:0x18f3a4ee0:IOKit:__io_hideventsystem_copy_event_for_service
+   IOKit                  T=0x18f3a9a44 __Xio_hideventsystem_set_properties          site=0x18f3a9aa4 nV=3 tgt=in:0x18f3a9af8:IOKit:__io_hideventsystem_set_properties
+   IOKit                  T=0x18f3acea0 __Xiohideventsystem_client_dispatch_notifica site=0x18f3acf1c nV=5 tgt=in:0x18f3acd88:IOKit:__iohideventsystem_client_dispatch_notification_results
+   IOKit                  T=0x18f3af784 __Xio_hideventsystem_dispatch_event_for_virt site=0x18f3af7e4 nV=4 tgt=in:0x18f3af81c:IOKit:__io_hideventsystem_dispatch_event_for_virtual_service
+   IOKit                  T=0x18f3afec0 __Xiohideventsystem_client_dispatch_virtual_ site=0x18f3aff38 nV=4 tgt=in:0x18f3b01a8:IOKit:__iohideventsystem_client_dispatch_virtual_service_copy_property
+   IOKit                  T=0x18f3b0474 __Xiohideventsystem_client_dispatch_virtual_ site=0x18f3b04d8 nV=5 tgt=in:0x18f3b0328:IOKit:__iohideventsystem_client_dispatch_virtual_service_notification
+   IOKit                  T=0x18f3b3158 __Xio_hideventsystem_create_virtual_service  site=0x18f3b31b8 nV=3 tgt=in:0x18f3b320c:IOKit:__io_hideventsystem_create_virtual_service
+   IOKit                  T=0x18f3b4680 __Xiohideventsystem_client_dispatch_properti site=0x18f3b46dc nV=3 tgt=in:0x18f3b45fc:IOKit:__iohideventsystem_client_dispatch_properties_changed
+   IOKit                  T=0x18f3b4c9c __Xiohideventsystem_copy_event_from_virtual_ site=0x18f3b4d1c nV=6 tgt=in:0x18f3b4d8c:IOKit:__iohideventsystem_copy_event_from_virtual_service
+   IOKit                  T=0x18f408044 __Xio_hideventsystem_dispatch_event          site=0x18f4080a0 nV=3 tgt=in:0x18f41b5d8:IOKit:__io_hideventsystem_dispatch_event
+   IOKit                  T=0x18f4080d8 __Xio_hideventsystem_service_conforms_to     site=0x18f40813c nV=5 tgt=in:0x18f41b838:IOKit:__io_hideventsystem_service_conforms_to
+   IOKit                  T=0x18f408190 __Xio_hideventsystem_copy_matching_event_for site=0x18f408208 nV=4 tgt=in:0x18f41b8fc:IOKit:__io_hideventsystem_copy_matching_event_for_service
+   IOKit                  T=0x18f408278 __Xio_hideventsystem_set_element_value_for_s site=0x18f4082e0 nV=6 tgt=in:0x18f41ba7c:IOKit:__io_hideventsystem_set_element_value_for_service
+   IOKit                  T=0x18f408334 __Xio_hideventsystem_copy_properties_for_ser site=0x18f4083d0 nV=5 tgt=in:0x18f3f9898:IOKit:__io_hideventsystem_copy_properties_for_service
+   IOKit                  T=0x18f408440 __Xio_hideventsystem_register_property_chang site=0x18f40849c nV=3 tgt=in:0x18f41bb58:IOKit:__io_hideventsystem_register_property_changed_notification
+   IOKit                  T=0x18f4084d4 __Xio_hideventsystem_unregister_property_cha site=0x18f408530 nV=3 tgt=in:0x18f41bbd4:IOKit:__io_hideventsystem_unregister_property_changed_notification
+   IOKit                  T=0x18f409084 __Xiohideventsystem_client_dispatch_event_fi site=0x18f409120 nV=5 tgt=in:0x18f416ae0:IOKit:__iohideventsystem_client_dispatch_event_filter
+   IOKit                  T=0x18f409248 __Xiohideventsystem_copy_matching_event_from site=0x18f4092c0 nV=4 tgt=in:0x18f3e01a8:IOKit:__iohideventsystem_copy_matching_event_from_virtual_service
+   IOKit                  T=0x18f409330 __Xiohideventsystem_output_event_to_virtual_ site=0x18f409394 nV=4 tgt=in:0x18f3dffec:IOKit:__iohideventsystem_output_event_to_virtual_service
+   libdispatch.dylib      T=0x1af73bd64 __Xpush_reply                                site=0x1af73bda4 nV=5 tgt=in:0x1af742448:_firehose_client_push_reply
+   libdispatch.dylib      T=0x1af73bdd4 __Xpush_notify_async                         site=0x1af73be0c nV=4 tgt=in:0x1af72faa8:_firehose_client_push_notify_async
+   libsystem_kernel.dylib T=0x23fda4198 __Xexception_raise_state                     site=0x23fda427c nV=3 tgt=in:0x23fd9a248:_internal_catch_exception_raise_state
+   libsystem_kernel.dylib T=0x23fda42b0 __Xexception_raise_state_identity            site=0x23fda43d4 nV=5 tgt=in:0x23fd9a164:_internal_catch_exception_raise_state_identity
+
+B. Autres sites nV>=3 : 10 (relus a la main)
+   ImageIO                T=0x187b5baa4 __ZL21alphaProviderGetBytesPvS_m             site=0x187b5bde0 mn=bl     nV=3 tgt=ext:0x188151c60
+       args: V64(L[A0+0x20]),V64(L[A0+0x10]),V64(L[A0+0x80]),U,U,U
+       verdict: ImageIO __ZL21alphaProviderGetBytesPvS_m : 3 V -> stub ext:0x188151c60 (probable memcpy : encadre par 0x188151c50=alloc et 0x18816a030=free) avec dst=[A0+0x20], src=[A0+0x10], n=[A0+0x80]. Chemin complexe (w8=[A0+0x88] in {2,4,6}, w24=[A0+0xa8], boucle, malloc) ; au mieux un memcpy(dst,src,n) = copie de bloc, pas un appel systeme ; stub non resolu ici.
+   Security               T=0x1895e4174 _SSLRecordReadInternal                       site=0x1895e42c8 mn=bl     nV=3 tgt=ext:0x1900d1940
+       args: V64(L[A0+0x0]),V64(L[A0+0x20]),V64(L[A0+0x18]),U,U,U
+       verdict: Security _SSLRecordReadInternal : faux positif pour le 3e arg (x1 = sxtw d'un appel precedent 0x1900d1910, pas une valeur de A0) ; stub ext:0x1900d1940 = callback I/O BoringSSL.
+   Security               T=0x1896c4964 _SecOTRSessionCopyFormatDescription          site=0x1896c4b20 mn=bl     nV=3 tgt=ext:0x1900cf280
+       args: U,C,U,V64(L[A0+0x290]),V64(L[A0+0x40]),V32(Lw[Lw[A0+0x48]+0x0])
+       verdict: Security _SecOTRSessionCopyFormatDescription : x3,x4,x5 lus de A0 mais x0,x1,x2 inconnus/constante -> pas 3 valeurs utiles ; description CF.
+   IOKit                  T=0x18f3b81c8 ___IOUSBDeviceDataRelease                    site=0x18f3b81d4 mn=braaz  nV=3 tgt=L[A0+0x28]
+       args: V64(L[A0+0x20]),V64(L[A0+0x30]),V64(L[A0+0x28]),A3,A4,A5
+       verdict: IOKit ___IOUSBDeviceDataRelease : T(A0) = F'([A0+0x20], [A0+0x30]) avec F'=[A0+0x28] (pointeur signe copiable) ; 3e arg = le pointeur signe lui-meme (pas une valeur libre). Dispatch 2 args propre (4 insns), pas 3.
+   libsystem_info.dylib   T=0x19e780348 _clntudp_call                                site=0x19e7804ac mn=bl     nV=3 tgt=ext:0x1a00f8080
+       args: V32(Lw[Lw[L[A0+0x10]+0x0]+0x0]),V64(L[L[A0+0x10]+0x88]),U,C,P((L[A0+0x10]+0x8)),V32(Lw[Lw[L[A0+0x10]+0x18]+0x0])
+       verdict: libsystem_info _clntudp_call : stub ext:0x1a00f8080 = sendto (motif fd, buf, len, flags, &addr, &len) ; x0/x1/x2 = 3 V mais appel reseau.
+   libsystem_info.dylib   T=0x19e780348 _clntudp_call                                site=0x19e7806ac mn=bl     nV=3 tgt=ext:0x1a00f8080
+       args: V32(Lw[Lw[L[A0+0x10]+0x0]+0x0]),V64(L[L[A0+0x10]+0x88]),U,C,P((L[A0+0x10]+0x8)),V32(Lw[Lw[L[A0+0x10]+0x18]+0x0])
+       verdict: libsystem_info _clntudp_call : stub ext:0x1a00f8080 = sendto (motif fd, buf, len, flags, &addr, &len) ; x0/x1/x2 = 3 V mais appel reseau.
+   libsystem_info.dylib   T=0x19e786658 _svcudp_recv                                 site=0x19e78669c mn=bl     nV=3 tgt=ext:0x1a00f8050
+       args: V32(Lw[Lw[A0+0x0]+0x0]),V64(L[A0+0x40]),V32(Lw[Lw[L[A0+0x48]+0x0]+0x0]),C,P((A0+0x14)),P((A0+0x10))
+       verdict: libsystem_info _svcudp_recv : stub ext:0x1a00f8050 = recvfrom (x0=fd, x1=buf, x2=len, x3=0, x4=&from, x5=&fromlen) ; appel reseau, pas fichier.
+   libsystem_info.dylib   T=0x19e786804 _svcudp_reply                                site=0x19e78688c mn=bl     nV=3 tgt=ext:0x1a00f8080
+       args: V32(Lw[Lw[A0+0x0]+0x0]),V64(L[A0+0x40]),U,C,P((A0+0x14)),V32(Lw[Lw[A0+0x10]+0x0])
+       verdict: libsystem_info _svcudp_reply : stub ext:0x1a00f8080 = sendto ; appel reseau.
+   libsqlite3.dylib       T=0x19e91b758 -                                            site=0x19e91b780 mn=bl     nV=3 tgt=in:0x19e918868
+       args: V64(L[A0+0x18]),V64(L[A0+0x30]),V64(L[A0+0x38]),A4,A4,A5
+       verdict: libsqlite3 (wrapper _sqlite3_rekey_v2, 0x19e91b758) : bl direct 0x19e918868 avec (db=[A0+0x18], zSql=[A0+0x30], n=[A0+0x38], x3=A4) = prepare SQLite ; prepare du SQL, pas un appel arbitraire.
+   SystemConfiguration    T=0x1abce7170 ___SCNetworkReachabilityCopyDescription      site=0x1abce7464 mn=bl     nV=4 tgt=in:0x1abcafee4:___SCNetworkReachabilityGetFlagsFromPath
+       args: P((A0+0xc1)),U,V64(L[A0+0xf8]),V32(Lw[Lw[A0+0x50]+0x0]),V32(Lw[Lw[A0+0x110]+0x0]),V64(L[A0+0x118])
+       verdict: SystemConfiguration ___SCNetworkReachabilityCopyDescription : 4-6 V vers helper interne 0x1abcafee4 (construction de description CFString/CFDictionary) ; pas d'effet fichier/exec.

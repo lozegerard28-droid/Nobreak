@@ -1,0 +1,54 @@
+== 0. binaire
+  fichier : /tmp/nb-ios-sqlite/out/libsqlite3.dylib
+  sha256  : 9e269802171110a4d554559400ee7df90cd1ad849618186e6a157e88b2d4123e
+  forme   : OK (27.3 / 24C69)
+
+== 1. chaîne SQLITE_SOURCE_ID (version FTS5/Apple)
+  0x19e944405 : 'fts5: 2026-04-09 12:25:13 8fa8248e303219400c646a885e36dfc52eae33d83f4412e3f369b2be53737732'
+  -> SQLite 3.54.0, fork Apple 'aapl' du 09/04/2026
+
+== 2. handler pgsz de sqlite3Fts5ConfigSetValue (0x19e8ecf60)
+  chaîne "pgsz" à 0x19e9437f4 : 'pgsz'
+  0x19e8ed318: mov       w10, #0x5050
+  0x19e8ed31c: movk      w10, #0x5050, lsl #16
+  0x19e8ed320: tst       x9, x10
+  0x19e8ed324: b.eq      #0x19e8ed548
+  0x19e8ed328: mov       w9, #0x24
+  0x19e8ed32c: tst       w8, w9
+  0x19e8ed330: b.eq      #0x19e8ed480
+  0x19e8ed334: ldr       x8, [x2]
+  0x19e8ed338: mov       w9, #-0x10001
+  0x19e8ed33c: add       w9, w8, w9
+  0x19e8ed340: mov       w10, #-0xffe2
+  0x19e8ed344: cmp       w9, w10
+  0x19e8ed348: b.ls      #0x19e8ed548
+  0x19e8ed34c: str       w8, [x0, #0xc4]
+  0x19e8ed350: mov       w0, #0
+  0x19e8ed354: b         #0x19e8ed554
+  accepte 32 <= pgsz <= 65536 (pas de plafond 65515) : True
+  bornes vérifiées : 31 rejeté, 32 accepté, 65536 ACCEPTÉ, 65537 rejeté
+  correctif attendu (2f98790) : pConfig->pgsz = MIN(pgsz, 0xFFFF-20=65515)
+  ici : str w8, [x0, #0xc4] direct, aucun csel/cmp vers 0xffeb -> ABSENT
+
+== 3. recherche du constant 65515 (0xffeb) dans tout __text
+  occurrences : [] total = 0
+
+== 4. sqlite3Fts5Init présent (module FTS5 utilisable par BackupAgent2)
+  0x19e8bdbec: pacibsp   
+  0x19e8bdbf0: sub       sp, sp, #0xe0
+  0x19e8bdbf4: stp       x22, x21, [sp, #0xb0]
+  0x19e8bdbf8: stp       x20, x19, [sp, #0xc0]
+  0x19e8bdbfc: stp       x29, x30, [sp, #0xd0]
+  (enregistrement du module 'fts5' ; cf. agents/apple-offsets/RAPPORT.md)
+
+== 5. verdict
+  DÉFAUT PRINCIPAL PRÉSENT : le plafond pgsz est absent ; pgsz=65536 est
+  accepté et stocké dans Fts5Config.pgsz (+0xc4), donc une page feuille
+  FTS5 peut dépasser 0xFFFF octets et son champ szLeaf (u16) boucle
+  (ex. 65 545 -> 9). VULNÉRABLE (volet plafond pgsz, prouvé).
+  Le volet zéro-padding de fts5ExprNearTest n'est pas localisé dans le
+  binaire ; il n'existe qu'après le 16/12/2026 (3.54.0 : code identique à
+  3.55.0, qui ne contient pas encore ce correctif).
+
+OK: toutes les assertions passent
+run_all: OK

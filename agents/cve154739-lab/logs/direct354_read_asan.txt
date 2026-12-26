@@ -1,0 +1,81 @@
+=================================================================
+==9801==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x5070000028a8 at pc 0x5c3819d97278 bp 0x7fff25cc4800 sp 0x7fff25cc47f0
+READ of size 1 at 0x5070000028a8 thread T0
+    #0 0x5c3819d97277 in sqlite3Fts5GetVarint32 /tmp/cve154739-lab/a354/sqlite3.c:269553
+    #1 0x5c3819d97640 in sqlite3Fts5PoslistNext64 /tmp/cve154739-lab/a354/sqlite3.c:246956
+    #2 0x5c3819d9790b in fts5LookaheadReaderNext /tmp/cve154739-lab/a354/sqlite3.c:249014
+    #3 0x5c3819fdeb8f in fts5ExprNearIsMatch /tmp/cve154739-lab/a354/sqlite3.c:249134
+    #4 0x5c3819fdeb8f in fts5ExprNearTest /tmp/cve154739-lab/a354/sqlite3.c:249252
+    #5 0x5c3819fdeb8f in fts5ExprNodeTest_STRING /tmp/cve154739-lab/a354/sqlite3.c:249463
+    #6 0x5c3819ff171a in fts5ExprNodeTest /tmp/cve154739-lab/a354/sqlite3.c:249769
+    #7 0x5c3819ff171a in fts5ExprNodeFirst /tmp/cve154739-lab/a354/sqlite3.c:249843
+    #8 0x5c3819ff196a in sqlite3Fts5ExprFirst /tmp/cve154739-lab/a354/sqlite3.c:249876
+    #9 0x5c3819ff1bb9 in fts5CursorFirst /tmp/cve154739-lab/a354/sqlite3.c:262920
+    #10 0x5c3819ff590c in fts5FilterMethod /tmp/cve154739-lab/a354/sqlite3.c:263401
+    #11 0x5c3819f4de98 in sqlite3VdbeExec /tmp/cve154739-lab/a354/sqlite3.c:104936
+    #12 0x5c3819f51d2e in sqlite3Step /tmp/cve154739-lab/a354/sqlite3.c:94146
+    #13 0x5c3819f51d2e in sqlite3_step /tmp/cve154739-lab/a354/sqlite3.c:94207
+    #14 0x5c3819d66e01 in main /workspace/chats/1649b7e087be247c5252312a/Nobreak/agents/cve154739-lab/src/poc_run.c:26
+    #15 0x7c05f95751c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #16 0x7c05f957528a in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #17 0x5c3819d66a24 in _start (/tmp/cve154739-lab/bin/poc354_read_asan+0x37a24) (BuildId: b2ed20583c75dfc11a138879b6105b87a1c1b951)
+
+0x5070000028a8 is located 0 bytes after 72-byte region [0x507000002860,0x5070000028a8)
+allocated by thread T0 here:
+    #0 0x7c05f99449c7 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0x5c3819e2a654 in sqlite3MemMalloc /tmp/cve154739-lab/a354/sqlite3.c:28393
+    #2 0x5c3819dc3d13 in mallocWithAlarm /tmp/cve154739-lab/a354/sqlite3.c:32087
+    #3 0x5c3819dc3d13 in sqlite3Malloc /tmp/cve154739-lab/a354/sqlite3.c:32112
+    #4 0x5c3819dcbf21 in sqlite3Realloc /tmp/cve154739-lab/a354/sqlite3.c:32319
+    #5 0x5c3819e6ec45 in sqlite3_realloc64 /tmp/cve154739-lab/a354/sqlite3.c:32383
+    #6 0x5c3819e79376 in sqlite3Fts5BufferSize /tmp/cve154739-lab/a354/sqlite3.c:246799
+    #7 0x5c3819e7948f in sqlite3Fts5BufferAppendBlob /tmp/cve154739-lab/a354/sqlite3.c:246844
+    #8 0x5c3819e79507 in sqlite3Fts5BufferSet /tmp/cve154739-lab/a354/sqlite3.c:246938
+    #9 0x5c3819fdd817 in fts5ExprNearTest /tmp/cve154739-lab/a354/sqlite3.c:249247
+    #10 0x5c3819fdd817 in fts5ExprNodeTest_STRING /tmp/cve154739-lab/a354/sqlite3.c:249463
+    #11 0x5c3819ff171a in fts5ExprNodeTest /tmp/cve154739-lab/a354/sqlite3.c:249769
+    #12 0x5c3819ff171a in fts5ExprNodeFirst /tmp/cve154739-lab/a354/sqlite3.c:249843
+    #13 0x5c3819ff196a in sqlite3Fts5ExprFirst /tmp/cve154739-lab/a354/sqlite3.c:249876
+    #14 0x5c3819ff1bb9 in fts5CursorFirst /tmp/cve154739-lab/a354/sqlite3.c:262920
+    #15 0x5c3819ff590c in fts5FilterMethod /tmp/cve154739-lab/a354/sqlite3.c:263401
+    #16 0x5c3819f4de98 in sqlite3VdbeExec /tmp/cve154739-lab/a354/sqlite3.c:104936
+    #17 0x5c3819f51d2e in sqlite3Step /tmp/cve154739-lab/a354/sqlite3.c:94146
+    #18 0x5c3819f51d2e in sqlite3_step /tmp/cve154739-lab/a354/sqlite3.c:94207
+    #19 0x5c3819d66e01 in main /workspace/chats/1649b7e087be247c5252312a/Nobreak/agents/cve154739-lab/src/poc_run.c:26
+    #20 0x7c05f95751c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #21 0x7c05f957528a in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #22 0x5c3819d66a24 in _start (/tmp/cve154739-lab/bin/poc354_read_asan+0x37a24) (BuildId: b2ed20583c75dfc11a138879b6105b87a1c1b951)
+
+SUMMARY: AddressSanitizer: heap-buffer-overflow /tmp/cve154739-lab/a354/sqlite3.c:269553 in sqlite3Fts5GetVarint32
+Shadow bytes around the buggy address:
+  0x507000002600: fd fa fa fa fa fa 00 00 00 00 00 00 00 00 00 fa
+  0x507000002680: fa fa fa fa 00 00 00 00 00 00 00 00 00 fa fa fa
+  0x507000002700: fa fa 00 00 00 00 00 00 00 00 00 fa fa fa fa fa
+  0x507000002780: fd fd fd fd fd fd fd fd fd fa fa fa fa fa 00 00
+  0x507000002800: 00 00 00 00 00 00 00 fa fa fa fa fa 00 00 00 00
+=>0x507000002880: 00 00 00 00 00[fa]fa fa fa fa 00 00 00 00 00 00
+  0x507000002900: 00 00 00 fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x507000002980: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x507000002a00: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x507000002a80: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x507000002b00: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==9801==ABORTING

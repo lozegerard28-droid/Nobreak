@@ -1,0 +1,16 @@
+Segmentation fault
+=== PoC 3540000 poc exit=139 
+Segmentation fault
+=== PoC 3540000 pocinto exit=139 
+    out.db size=0
+=== base forgee 3540000 vac def=0 exit=1 VACUUM[vac def=0] rc=11 err=database disk image is malformed 
+=== base forgee 3540000 vac def=1 exit=1 VACUUM[vac def=1] rc=11 err=database disk image is malformed 
+=== base forgee 3540000 vacinto def=0 exit=1 VACUUM[vacinto def=0] rc=11 err=database disk image is malformed 
+=== base forgee 3540000 vacinto def=1 exit=1 VACUUM[vacinto def=0] rc=11 err=database disk image is malformed 
+=== PoC 3550000 poc exit=0 VACUUM[poc] rc=0 err=- count(t)=1 
+=== PoC 3550000 pocinto exit=0 VACUUM[pocinto] rc=0 err=- count(t)=1 
+    out.db size=12288
+=== base forgee 3550000 vac def=0 exit=1 VACUUM[vac def=0] rc=11 err=database disk image is malformed 
+=== base forgee 3550000 vac def=1 exit=1 VACUUM[vac def=1] rc=11 err=database disk image is malformed 
+=== base forgee 3550000 vacinto def=0 exit=1 VACUUM[vacinto def=0] rc=11 err=database disk image is malformed 
+=== base forgee 3550000 vacinto def=1 exit=1 VACUUM[vacinto def=0] rc=11 err=database disk image is malformed 

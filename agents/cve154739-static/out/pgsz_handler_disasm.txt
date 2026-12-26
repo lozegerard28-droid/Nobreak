@@ -1,0 +1,16 @@
+0x19e8ed318: mov      w10, #0x5050
+0x19e8ed31c: movk     w10, #0x5050, lsl #16
+0x19e8ed320: tst      x9, x10
+0x19e8ed324: b.eq     #0x19e8ed548
+0x19e8ed328: mov      w9, #0x24
+0x19e8ed32c: tst      w8, w9
+0x19e8ed330: b.eq     #0x19e8ed480
+0x19e8ed334: ldr      x8, [x2]
+0x19e8ed338: mov      w9, #-0x10001
+0x19e8ed33c: add      w9, w8, w9
+0x19e8ed340: mov      w10, #-0xffe2
+0x19e8ed344: cmp      w9, w10
+0x19e8ed348: b.ls     #0x19e8ed548
+0x19e8ed34c: str      w8, [x0, #0xc4]
+0x19e8ed350: mov      w0, #0
+0x19e8ed354: b        #0x19e8ed554

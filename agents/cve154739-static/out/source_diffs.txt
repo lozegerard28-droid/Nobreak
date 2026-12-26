@@ -1,0 +1,39 @@
+== comparaison fonction par fonction 3.54.0 (base Apple) vs 3.55.0 (07/12/2026)
+  fts5ExprNearTest : DIFFERE entre 3.54.0 et 3.55.0 :
+    45a46,52
+    > 
+    >     /* Not a match. Clear the position lists of all phrases, as some may
+    >     ** have been populated before the loop above exited early, and others
+    >     ** may still contain data left over from a previous row.  */
+    >     for(i=0; i<pNear->nPhrase; i++){
+    >       pNear->apPhrase[i]->poslist.n = 0;
+    >     }
+  fts5ExprNearIsMatch : IDENTIQUE entre 3.54.0 et 3.55.0
+  sqlite3Fts5ConfigSetValue : DIFFERE entre 3.54.0 et 3.55.0 :
+    30a31
+    >   int bBadkey = 0;
+    38c39
+    <       *pbBadkey = 1;
+    ---
+    >       bBadkey = 1;
+    50c51
+    <       *pbBadkey = 1;
+    ---
+    >       bBadkey = 1;
+    62c63
+    <       *pbBadkey = 1;
+    ---
+    >       bBadkey = 1;
+    75c76
+    <       *pbBadkey = 1;
+    ---
+    >       bBadkey = 1;
+    87c88
+    <       *pbBadkey = 1;
+  fts5WriteFlushLeaf : IDENTIQUE entre 3.54.0 et 3.55.0
+
+== correctif upstream 2f98790dd224128726c92a5771334d50fbab5f3a (Fossil bbbd431a20, 16/12/2026)
+  (postérieur à 3.55.0 : 'SQLite through 3.55.0' est affecté)
+  ext/fts5/fts5_config.c : pConfig->pgsz = MIN(pgsz, (0xFFFF - FTS5_DATA_PADDING))  [65515]
+  ext/fts5/fts5_expr.c   : fts5BufferGrow(&rc, pBuf, pIter->nData+8) + memset(pad, 0, 8)
+  ext/fts5/fts5_index.c  : assert_nc( pPage->buf.n<=0xFFFF ) avant fts5PutU16 (assert, release : inerte)

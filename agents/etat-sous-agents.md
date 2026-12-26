@@ -140,3 +140,19 @@ Voir `docs/state-of-play.md` §2.6 (synthèse) et `agents/chain-ios/RAPPORT.md` 
 | rootfilewrite | Écriture de fichier root | `temp_directory` réécrit (3/3) mais fichier temp `unlink` immédiat ; pas de `rename`/`link` ; pas d'écriture de fichier à chemin choisi | `agents/rootfilewrite/RAPPORT.md` |
 
 Voir `docs/state-of-play.md` §2.7 (synthèse du 25/12).
+
+## Sous-agents du 2026-12-26 (vagues 16–17, IA 1 — 9 dossiers, tous terminés)
+
+Statique 27.3 / labo Linux seulement ; aucun test iPhone (directive `d367d03`). Synthèse : `docs/state-of-play.md` §2.8.
+
+| Nom | Sujet | Résultat clé | Rapport |
+| --- | --- | --- | --- |
+| step3-scan | Site à ≥3 arguments dans l'univers signé portable | 4 353 cibles, 47 sites ≥3 V relus → aucun nouveau primitif ; 122 sites à 2 V ; `___IOUSBDeviceDataRelease` (IOKit) dispatcheur propre | `agents/step3-scan/RAPPORT.md` |
+| stubs-resolve | Noms des stubs `0x1a00…` | 169/169 nommés ; `_rename` = verrou proxy seulement ; `_dlopen/_dlsym/_write` non atteignables ; 3 sites 2-arg sans nouvel argument | `agents/stubs-resolve/RAPPORT.md` |
+| xlog3 | Forme de l'appel `xLog` et slots voisins | x1=`P1` brut, x2=zMsg 5120 o ; **`xSqllog` 4 args** (0x1edec2388, rc==0, non testé) ; 3 cibles portables d'écriture vérifiées | `agents/xlog3/RAPPORT.md` |
+| xfc-scan | `xFileControl` 0x19e7f6b4c | 204 entrées → 24 cas (16 vanilla + 8 Apple 101–108/204) ; pas de rename/write libre | `agents/xfc-scan/RAPPORT.md` |
+| chain2-lab | 2 appels enchaînés par VACUUM (labo) | max 2 `sqlite3_log` ; routes A et B 12/12 ; route B 32 bits 21 opcodes | `agents/chain2-lab/RAPPORT.md` |
+| fsroot2 | Surface root à 2 args | aSyscall 29 entrées ; pas de rename/link/symlink ; T4/T5 x2=zMsg ; fd non déterminable ; pas d'écriture root | `agents/fsroot2/RAPPORT.md` |
+| cve154739-static | CVE-2026-154739 dans 27.3 | plafond pgsz absent (`sqlite3Fts5ConfigSetValue` 0x19e8ecf60) → présente | `agents/cve154739-static/RAPPORT.md` |
+| cve154739-lab | CVE-2026-154739 au labo | READ 1/401 o, WRITE 1–4 o dans `pPhrase->poslist` 64 o, 10/10, via VACUUM aussi ; plus faible que `fce5` | `agents/cve154739-lab/RAPPORT.md` |
+| cve156329-check | CVE-2026-156329 (récursion VACUUM) | présente dans `execSql` 0x19e854890 mais schéma rejeté à l'ouverture neuve → inatteignable ; DoS seulement | `agents/cve156329-check/RAPPORT.md` |

@@ -1,0 +1,7 @@
+NB_READ a=0x5caac37968a8 n=64 i_after=72 lookahead=1335842408 pos=6060 after16=bebebebebebebebebebebebebebebebe
+NB_READ a=0x5caac384b238 n=64 i_after=72 lookahead=1335842408 pos=6060 after16=bebebebebebebebebebebebebebebebe
+NB_READ a=0x5caac37968a8 n=64 i_after=72 lookahead=4611686018427387904 pos=1335842408 after16=bebebebebebebebebebebebebebebebe
+NB_OOB pOut=0x5caac37968a8 nSpace=64 n_before=63 n_after=68 over=4 iPos=1335842408 oob_bytes=fcfcfd3e tail64=fcfcfd3ebebebebebebebebebebebebe
+NB_READ a=0x5caac384b238 n=64 i_after=72 lookahead=4611686018427387904 pos=1335842408 after16=bebebebebebebebebebebebebebebebe
+NB_OOB pOut=0x5caac384b238 nSpace=64 n_before=63 n_after=68 over=4 iPos=1335842408 oob_bytes=fcfcfd3e tail64=fcfcfd3ebebebebebebebebebebebebe
+NB_READ a=0x5caac37968a8 n=64 i_after=72 lookahead=4611686018427387904 pos=4611686018427387904 after16=fcfcfd3ebebebebebebebebebebebebe

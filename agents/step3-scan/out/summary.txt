@@ -1,0 +1,35 @@
+step3-scan summary  (7.8s)
+images loaded: 29  (AppSupport, CFNetwork, CoreFoundation, CoreTelephony, Foundation, IOKit, ImageIO, MobileInstallation, MobileKeyBag, Security, SystemConfiguration, libMobileGestalt.dylib, libSystem.B.dylib, libcorecrypto.dylib, libdispatch.dylib, libmis.dylib, libobjc.A.dylib, libsqlite3.dylib, libswiftCore.dylib, libsystem_c.dylib, libsystem_coreservices.dylib, libsystem_darwin.dylib, libsystem_info.dylib, libsystem_kernel.dylib, libsystem_malloc.dylib, libsystem_platform.dylib, libsystem_pthread.dylib, libsystem_trace.dylib, libxpc.dylib)
+targets total: 4361 ; scanned in __text: 4353 ; functions: 4353
+missing targets by owner (image absent or target outside __text): {'libsystem_platform.dylib (not __text)': 8}
+calls: 16139 ; calls with nV==2: 122 ; nV>=3: 47 ; stores: 2100
+
+owner                         targets    calls   nV=2  nV>=3
+libMobileGestalt.dylib           1201     3635      0      0
+CoreFoundation                    526     1513      7      0
+libsqlite3.dylib                  521     3158     60      1
+Security                          493     2337      9      2
+libcorecrypto.dylib               349     1327      7      0
+libsystem_info.dylib              216      498      3      4
+ImageIO                           175      753      4      1
+CFNetwork                         156      510      3      0
+Foundation                        142      306      0      0
+IOKit                             142      740      5     29
+libsystem_malloc.dylib             92      102      0      0
+libdispatch.dylib                  56      105      5      2
+SystemConfiguration                50      457      2      1
+CoreTelephony                      39      107      1      0
+libsystem_c.dylib                  35      195      0      0
+libsystem_platform.dylib           34       17      0      0
+libsystem_kernel.dylib             32       37      0      2
+libsystem_trace.dylib              26      108      0      0
+AppSupport                         25       55     15      5
+libxpc.dylib                       14       49      0      0
+libsystem_darwin.dylib             12       25      0      0
+libswiftCore.dylib                  7        4      0      0
+MobileInstallation                  5       70      0      0
+libobjc.A.dylib                     5        6      0      0
+MobileKeyBag                        3        9      1      0
+libmis.dylib                        2        9      0      0
+libsystem_pthread.dylib             2        0      0      0
+libsystem_coreservices.dylib        1        7      0      0

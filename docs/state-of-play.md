@@ -1,4 +1,4 @@
-# Nobreak — State of Play (2026-12-25)
+# Nobreak — State of Play (2026-12-26)
 
 **Status: research phase.** Nobreak is a jailbreak-first project. The main goal is the most
 complete jailbreak possible on iOS 27.3 (iPhone 13 Pro, A15). A TrollStore-like permanent
@@ -475,6 +475,97 @@ All lab (Linux x86_64, SQLite 3.54.0, simulated XZone, `-no-pie`, no PAC) or sta
   `trustd-private`: `TrustStore.sqlite3` cannot be written (at best unlinked) → no TLS anchor.
   Missing lever: a signed call site with ≥3 value args (`write`/`pwrite`) or `rename`/`link`.
 
+### 2.8 SQLite chain 27.3 — waves 16–17: full signed universe, chained calls, `xFileControl`, December FTS5/VACUUM CVEs; 26 Dec 2026 (lab + static)
+
+All lab (Linux x86_64, SQLite 3.54.0, simulated XZone, `-no-pie`, no PAC) or static on
+`libsqlite3.dylib` 27.3 (`9e269802…`; `SQLITE_SOURCE_ID` = 3.54.0 fork of 09 Apr 2026). **No
+device test** (directive `d367d03`). Reports: `agents/step3-scan`, `stubs-resolve`, `xlog3`,
+`xfc-scan`, `chain2-lab`, `fsroot2`, `cve154739-static`, `cve154739-lab`, `cve156329-check`.
+
+- **No ≥3-argument call site in the whole portable signed universe** (`step3-scan`): 29 dsc images,
+  4 353 / 4 361 targets scanned, 16 139 call/store records; 47 sites with ≥3 value args all
+  reviewed — 37 MIG server routines (`__X*`), libsqlite3 SQL-prepare wrapper 0x19e91b758
+  (db/zSql/n), libsystem_info `recvfrom`/`sendto`, SystemConfiguration CF helper, Security false
+  positive, ImageIO `alphaProviderGetBytes` (probable `memcpy`) → none gives a new primitive. 122
+  sites with 2 value args; best annex find: `___IOUSBDeviceDataRelease` (IOKit 0x18f3b81c8) is a
+  clean dispatcher `F'([A0+0x20],[A0+0x30])` with `F'=[A0+0x28]` (signed, copyable) → same 2-arg
+  ceiling without swapping a slot. 81 direct writes, none unconditional.
+- **Stubs 0x1a00… resolved** (`stubs-resolve`): the stub island (base 0x1a00c8000) belongs to
+  `dyld_shared_cache_arm64e.08`; 169/169 stubs named (`_rename` 0x1a00d9490, `_dlopen`, `_dlsym`,
+  `_write`, `_pwrite`, `_open`, `_pread`, `_vm_deallocate`, …). The only `_rename` site
+  (0x19e8363ec) is reachable from a signed target only through `xFileControl` op 2 (lock-proxy
+  break: requires `pMethods == 0x1e4153ce0`, path read in `[[pFile+0x28]+8]`, preconditioning
+  fstat/pread/guarded_open) → **not a free `rename(a,b)`**. `_dlopen`/`_dlsym` (libcompression
+  loader 0x19e8032e4), the archive `_write`/`_read`/`_open` sites, `_csops`, `_copyfile`, SQLLOG
+  have no signed slot and are not in the `bl` closure. The three 2-arg stub sites are
+  `_vm_deallocate`, `__platform_memcmp`, `_fseek` (CSV module) → no new free argument.
+  `___mac_syscall("vnguard",1,&args)` = fixed MAC check in `unixOpen`. Side note: CSV module
+  `sqlite3_csv_init` exported (fopen "rb") — default registration not checked.
+- **Two chained gadget calls in one VACUUM (lab)** (`chain2-lab`): matrix Halt p1∈{1,5,11,19,26} ×
+  p2∈{0..5}: at most 2 `sqlite3_log` per VACUUM (only p2=2 OE_Abort or p2=3 OE_Fail; never 3).
+  Route A (gadget G): call 1 = T(unixClose)(A0) → F(write-8) rewrites `pLogArg := T2`; call 2 →
+  G(T2) → `fn2(arg2)` (different target): 12/12 runs (32- and 64-bit args). Route B (direct
+  `xLog = S(T)`, no gadget): T called `(A0, 11, zMsg)` → 1st call rewrites pLogArg:=A0b → 2nd log
+  → T(A0b) → 2nd 8-byte arbitrary write: 12/12 (32-bit, 21 slots, Halt at slot 21) and 12/12
+  (64-bit, 22 slots). Static budget in Apple numbering: route B 32 bits = 19 dwords → 21 opcodes
+  (fits); route B 64 bits = 20 dwords → 22 (needs slot 21); route A = 21 dwords → 23 (2 too
+  many). Route B = two `F(a,b)` calls to the same F (not two different syscalls).
+- **xLog call shape, registers, second hook** (`xlog3`): `_sqlite3_log` sets only x0=[pLogArg],
+  x1=iErrCode = raw u32 of `OP_Halt P1` (zero-extended, no mask), x2=sp+0x28 (`zMsg` stack buffer,
+  0x1400 = 5120 o; format `"statement aborts at %d: %s; [%s%s]"` 0x19e93c172, SQL cut at 5119 o),
+  x3..x7 residues. Shapes: direct `H(A0 64 bits, P1, zMsg)`; gadget `fn(arg, &stack, zMsg,
+  x7=paciza(0x19e9135e8))`. **Second hook `xSqllog`** (0x1edec2388) + `pSqllogArg` (0x1edec2390),
+  writable and zero in file: `vdbeInvokeSqllog` (0x19e7a6a94) calls **`xSqllog(pSqllogArg, db,
+  zExpanded, 1)` (4 args)** when a VDBE ends with rc==0 — lead not tested yet (lab payload ending
+  `Halt p1=0`). Three portable signed targets verified under the direct form: Foundation
+  `_storePointerAt` 0x180ae4748 (`str x2,[x0,x1,lsl #3]; ret` → writes zMsg at [A0+8×P1]),
+  Security `_SecRemoteKeyInit` 0x1896c3cc0 (`str x1,[x0,#0x18]`), libcorecrypto
+  `_ep_session_set_seqnum` 0x1d539ca0c (`str x1,[x0,#0x40]`) → 64-bit-address write of a small
+  u32 or stack pointer; no code execution, no useful write/open/rename.
+- **`xFileControl` analysed** (`xfc-scan`): 0x19e7f6b4c = `xFileControl` of the 7 unix
+  `sqlite3_io_methods` tables (signed target, 7 slots): jump table 0x19e7f8f38, 204 entries → 24
+  cases = 16 vanilla ops + 8 Apple-private ops (101,102,103,104,106,107,108,204); 180 ops →
+  SQLITE_NOTFOUND. Apple ops: 101/102 "Replacement SPI" (`sqlite3_open_v2`, `sqlite3_key_v3`,
+  `sqlite3_exec`, `mkstemp`, `ftruncate`, `unlink`; strings "Replacement SPI only supports
+  encrypted databases when keys match", "tmpsqlitetruncatedbXXXXXX"), 103 header test + repair,
+  106 `dispatch_source_cancel_and_wait`, 107/108 key length/pointer. Op 18 reaches an
+  `aSyscall.mmap` 6-arg call via 0x19e834538 (PROT_READ|MAP_SHARED hard-coded, fd/size only).
+  With `x2=zMsg` (fixed-prefix text) as pArg: simple ops pass (close, stat, flags), 101/103/102
+  read ASCII as a structure (fail/crash) → no root file write with chosen content, no code exec.
+- **Fs/root surface with 2 args** (`fsroot2`): full aSyscall table = base 0x1ef3aaaa0, stride 0x18,
+  29 entries (24 signed pointers + 5 NULL: pread64, pwrite64, fallocate, mremap, ioctl); no
+  rename/link/symlink/chown/utimes/setxattr. `unixBigLock` non-null (set by `sqlite3_os_init`) →
+  T1=unixClose calls xMutexEnter (0x19e831d64 → `pthread_mutex_lock`), so x2..x7 at F are
+  libsystem_pthread residues; **T4 0x19e839e80 and T5 0x19e83a8f8** reach F without a prior call
+  on the clean path → **x2 = zMsg** (stack). The fd number after `open()` is not statically
+  determinable (0,1,2 + XPC + MobileBackup files + source/output/journal → ≈ 5..15, hypothesis);
+  no T captures w0. Only fd-capturing call: `openDirectory` 0x19e7a8370 writes the fd to [x1] but
+  O_RDONLY is hard-coded; a root read would need 3 chained calls (rewrite pLogArg, capture fd,
+  `read(fd,buf,zMsg)`) and the content could not be exfiltrated without a 4th call to an unknown
+  writable fd. Darwin read/write semantics with n = stack pointer unverified; **no root file write
+  with content**.
+- **CVE-2026-154739 (FTS5 NEAR, pgsz=65536) present in 27.3** (`cve154739-static`,
+  `cve154739-lab`): patch 2f98790 / bbbd431a20 (16 Dec, after 3.55.0) absent;
+  `sqlite3Fts5ConfigSetValue` 0x19e8ecf60 accepts pgsz 32..65536 without the `MIN(pgsz,
+  0xFFFF−20)=65515` clamp. Lab 3.54.0 and 3.55.0, public forum SQL (`pgsz=65536`,
+  `NEAR(aa aa, 2147483600)`, detail=full): ASan READ of 1 / 401 bytes in `sqlite3Fts5GetVarint32`;
+  without ASan WRITE of 1–4 bytes (`sqlite3Fts5PutVarint` ← `sqlite3Fts5PoslistSafeAppend` ←
+  `fts5ExprNearIsMatch`) in a 64-byte `pPhrase->poslist`, value = tail of a varint read in
+  neighbouring heap, ghost rowid; 10/10 runs; also via the BackupAgent2 path (READONLY + VACUUM
+  main INTO, forged DB); control with pgsz clamp 65515: rc=0, no report. Weaker than `fce5`
+  (CVE-2026-154740, `fts5MergePrefixLists`). Correction: the row `fts5PoslistFilterCallback` of
+  `agents/sqlite-ndays-2612` was mislabelled 154739.
+- **CVE-2026-156329 (VACUUM recursion) present in 27.3 but unreachable** (`cve156329-check`):
+  `execSql` 0x19e854890 lacks the 3.55.0 `bSelect` check; lab 3.54.0 SIGSEGV in VACUUM with a
+  `writable_schema=ON` same-connection PoC (3.55.0 rc=0), but a forged DB reopened by a fresh
+  READONLY connection fails before VACUUM (`rc=11 malformed database schema (evil)`;
+  `sqlite3InitCallback` requires sql starting with "cr"). DoS only (stack exhaustion) → no gain.
+- **Web watch (26 Dec)**: no public CVE-2026-145459 write-up found; 27.4 beta 1 revised build
+  24D5036l (22 Dec) carries the 27.3.1 security content per press; beta 2 expected in January
+  (holiday freeze). SQLite 3.55.0 released 7 Dec 2026; CVEs of 17–24 Dec: 154739 (FTS5 NEAR),
+  156329 (VACUUM recursion), 156327 (SHA1 extension NULL deref), 156328, 159504 (FTS5 poslist
+  blob, later).
+
 ---
 
 ## 3. Hypotheses and unverified leads
@@ -513,7 +604,7 @@ All lab (Linux x86_64, SQLite 3.54.0, simulated XZone, `-no-pie`, no PAC) or sta
 | # | Track | Next concrete step | Status |
 | --- | --- | --- | --- |
 | 1 | **Kernel / SPTM / PAC / userland (main goal)** | Check reachability of the IOHIDFamily / AppleSEPManager / network candidates and build PoCs; analyse the shared SPTM routine `0xfffffff0270d4138` and its callers; CoreTrust/AMFI 27.3 ↔ 27.4b1 diff | Kernel diff and SPTM tables located (static); no PoC, no exploit |
-| 2 | **CVE-2026-145459 chain** | **24 Dec evening (lab)**: leak solved (`bytecode()` → `vtab:%p`), dynamic SQL payload → runtime read of `pModule` (dsc slide), arbitrary 4/8-byte write at a runtime address, two-backup generator (`agents/exploit-gen`). **Next**: chain the write to an escalation (JOP: get a controlled buffer as first free or another call target; or another dsc target than `funcFlags`/`nArg`/`szOsFile`); see §2.6 | SQL execution confirmed on device 23 Dec 2026 (`VERDICT: EXECUTED`, `SELECT 42`); Linux lab: 31–32 o overflow → chosen `Fts5Data` header → varint read; 15,994 o amplified FTS5 overflow; **VDBE opcode injection** + **`OP_SetCookie` 4-byte relative write** + lab RIP control via `MemPage.xParseCell` (x86_64 only: `blraaz` on 27.3, 0 `blr`); **lab two-step pivot → 4-byte write at an absolute address in the heap's high32 window**; CVE-2026-119374 194-byte overflow via trigger; R-Tree UAF (DoS only); **Test C1 run on device 24 Dec 2026: hidden SQL executed, pointer leak NEGATIVE (`fts3_tokenizer` → NULL in BackupAgent2)**; C2 agreed, not run; no arm64e exploit |
+| 2 | **CVE-2026-145459 chain** | **24 Dec evening (lab)**: leak solved (`bytecode()` → `vtab:%p`), dynamic SQL payload → runtime read of `pModule` (dsc slide), arbitrary 4/8-byte write at a runtime address, two-backup generator (`agents/exploit-gen`). **Next**: chain the write to an escalation (JOP: get a controlled buffer as first free or another call target; or another dsc target than `funcFlags`/`nArg`/`szOsFile`); see §2.6 | SQL execution confirmed on device 23 Dec 2026 (`VERDICT: EXECUTED`, `SELECT 42`); Linux lab: 31–32 o overflow → chosen `Fts5Data` header → varint read; 15,994 o amplified FTS5 overflow; **VDBE opcode injection** + **`OP_SetCookie` 4-byte relative write** + lab RIP control via `MemPage.xParseCell` (x86_64 only: `blraaz` on 27.3, 0 `blr`); **lab two-step pivot → 4-byte write at an absolute address in the heap's high32 window**; CVE-2026-119374 194-byte overflow via trigger; R-Tree UAF (DoS only); **Test C1 run on device 24 Dec 2026: hidden SQL executed, pointer leak NEGATIVE (`fts3_tokenizer` → NULL in BackupAgent2)**; C2 agreed, not run; no arm64e exploit. **26 Dec (waves 16–17, §2.8)**: no ≥3-arg site in the 4 339-target signed universe; stubs resolved (no free `rename`/`dlopen`/`write`); 2 chained gadget calls per VACUUM demonstrated in lab (route B 21 opcodes, 2× `F(a,b)`); `xSqllog` 4-arg hook found (untested); `xFileControl` = 16 vanilla + 8 Apple ops, no free rename/write; FTS5 NEAR CVE-2026-154739 present (1–4 byte write, weaker than fce5); VACUUM recursion CVE-2026-156329 present but unreachable (schema rejected on fresh open) |
 | 3 | **hotd0g follow-up** | With Target Path `/private/var/mobile/Library`, try the `Library/SMS`, `Library/SMS/Attachments` and `Library/MessagesMetaData` sub-paths (read-only); write test in Library (`fid=` grant then Write test DB to Target Path); audit VoiceShortcuts for more tokens; use the in-app VACUUM oracle (24 Dec) to iterate payloads without a backup | Patched hotd0g runs on device; Test B succeeded (23 Dec 2026); **`fid=` reaches `/private/var/mobile/Library`** with token `read-write`, 209 entries listed (23 Dec; read `AppleMediaServices` failed EPERM; nothing written); Media target still refuses `fid=`; cleanup: Delete of the benign DB done by the owner 23 Dec 2026, PC backup kept by the owner's choice; **in-app VACUUM oracle added 24 Dec 2026** (button `Run VACUUM test (Documents)`, `lab/tests/patch_hotd0g.py` + `agents/test-c/patch_hotd0g_testc.py`, protocole §10): `hd_vacuum_test()` (dlopen of libsqlite3; READONLY + `VACUUM main INTO` + `writable_schema=ON` on the output copy, fixed after commit `7140606` which failed the read-back with `malformed database schema (pwn)`); `hotd0g-write-db.patch` and `hotd0g-testc1/testc2.patch` regenerated; **device log 24 Dec 2026 (old v3 build `7140606` + old test-c script, C1)**: read-back failure confirmed on device (`malformed database schema (pwn)`), in-place VACUUM damaged `Documents/testc_leak.db` (`rc=11 database disk image is malformed` afterwards), no leak conclusion; **Library write test succeeded** (`fid=` grant → `write ok=true … /private/var/mobile/Library/testc_leak.db exists=true size=28672 writable=true`; `errno=1` before the grant), Media `testc_leak.db` write ok (`exists=true`); **`Copy log` button added 24 Dec 2026** next to `Clear` (copies the whole log via `UIPasteboard`; `ensure_copy_button` in `lab/tests/patch_hotd0g.py`, upgrade path replaces the old v3 runner; patches 53 252 / 53 265 / 42 162 o); **fixed oracle + Copy log not compiled or run on device yet**; cleanup pending: `testc_leak.db` in Media and Library, `benign_smuggle.db` in Media |
 | 4 | **Signature bypass (bonus)** | CoreTrust/AMFI 27.3 analysis; watch 27.4 beta 2 / final | No lead yet |
 | 5 | **Monitoring** | Watch 27.4 beta 2 and public research (TrollStore, hotd0g, SQLite) | Pending |

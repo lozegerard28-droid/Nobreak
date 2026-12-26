@@ -138,3 +138,24 @@ Tous les rapports sont dans `agents/<nom>/RAPPORT.md` (labo Linux x86_64 + stati
 | --- | --- | --- |
 | [`universe2/RAPPORT.md`](universe2/RAPPORT.md) | Univers des pointeurs signés copiables hors libsqlite3 | 43 images du dsc 27.3 : 5 440 slots portables → 4 339 cibles ; 51 223 mots `auth=1, bind=0` : seulement `_exit`/`___exit` + 3 blocs `SecTrust` (clé DA) ; aucun `system`/`posix_spawn`/`execve`/`mprotect`/`dlopen`/`pthread_create`/`mach_msg`/`setuid`… ; GOT authentifiés non copiables → négatif |
 | [`rootfilewrite/RAPPORT.md`](rootfilewrite/RAPPORT.md) | Écriture de fichier root | `sqlite3_temp_directory` réécrit au labo (3/3) → `etilqs_<hex>` dans le dossier choisi mais `unlink` immédiat (`unixOpen` 0x19e794bdc) ; `zJournal`/`zOut` ouverts avant ; fds + `ftruncate`/`fchmod` ; pas de `rename`/`link` → pas d'écriture de fichier à chemin+contenu choisis ; `TrustStore.sqlite3` non écrivable |
+
+## Sous-agents du 2026-12-26 (vague 16, IA 1 — 6 dossiers)
+
+Statique 27.3 / labo Linux seulement ; aucun test iPhone (directive `d367d03`). Synthèse : `docs/state-of-play.md` §2.8.
+
+| Dossier | Sujet | Résultat clé |
+| --- | --- | --- |
+| [`step3-scan/RAPPORT.md`](step3-scan/RAPPORT.md) | Site à ≥3 arguments-valeur dans tout l'univers signé portable | 29 images dsc, 4 353 / 4 361 cibles, 16 139 appels/enregistrements : 47 sites ≥3 V (37 routines MIG, wrapper SQL-prepare, recvfrom/sendto, ImageIO memcpy) → **aucun nouveau primitif** ; 122 sites à 2 V ; `___IOUSBDeviceDataRelease` (IOKit 0x18f3b81c8) = dispatcheur 2 args propre ; 81 écritures directes, aucune inconditionnelle |
+| [`stubs-resolve/RAPPORT.md`](stubs-resolve/RAPPORT.md) | Noms des 169 stubs `0x1a00…` de libsqlite3 | Îlot dans `dyld_shared_cache_arm64e.08` (base 0x1a00c8000) ; 169/169 nommés ; `_rename` = 1 seul site, verrou proxy (`xFileControl` op 2, `pMethods == 0x1e4153ce0`) → pas un `rename(a,b)` libre ; `_dlopen`/`_dlsym`/`_write`/`_csops` non atteignables ; 3 sites 2-arg = `_vm_deallocate`, `__platform_memcmp`, `_fseek` |
+| [`xlog3/RAPPORT.md`](xlog3/RAPPORT.md) | Forme exacte de l'appel `xLog` ; second hook | x0=pLogArg, x1=`OP_Halt P1` brut (u32), x2=zMsg pile 5120 o (SQL coupé à 5119 o) ; **`xSqllog` 0x1edec2388** appelé à 4 args (`pSqllogArg, db, zExpanded, 1`) si rc==0 (non testé) ; 3 cibles portables vérifiées (`_storePointerAt` Foundation, `_SecRemoteKeyInit`, `_ep_session_set_seqnum`) |
+| [`xfc-scan/RAPPORT.md`](xfc-scan/RAPPORT.md) | `unixFileControl` 0x19e7f6b4c (cible signée) | Table de saut 204 entrées → 24 cas : 16 ops vanilla + 8 ops Apple (101–108, 204) ; 101/102 « Replacement SPI » (`sqlite3_open_v2`/`key_v3`/`exec`/`mkstemp`/`ftruncate`/`unlink`), 103 en-tête, 106 dispatch, 107/108 clé ; op 2 seul `_rename` (verrou proxy) ; op 18 → `aSyscall.mmap` 6 args (PROT_READ) ; avec pArg=zMsg : rien d'utile |
+| [`chain2-lab/RAPPORT.md`](chain2-lab/RAPPORT.md) | Deux appels enchaînés dans un VACUUM (labo) | Max 2 `sqlite3_log` par VACUUM (Halt p2=2/3) ; route A (G→T→write-8 réécrit pLogArg → G(T2) → `fn2(arg2)`) 12/12 ; route B (`xLog=S(T)` direct, 2 write-8) 12/12 ; budget Apple : B 32 bits 21 opcodes, B 64 bits 22, A 23 |
+| [`fsroot2/RAPPORT.md`](fsroot2/RAPPORT.md) | Surface root à 2 args (résidus, fds) | Table `aSyscall` 0x1ef3aaaa0 (29 entrées, 24 signées + 5 NULL) ; pas de rename/link/symlink ; T4/T5 donnent x2=zMsg, T1 = résidus pthread ; fd après `open()` non déterminable (≈5..15, hypothèse) ; pas d'écriture root à contenu choisi |
+
+## Sous-agents du 2026-12-26 (vague 17, IA 1 — 3 dossiers)
+
+| Dossier | Sujet | Résultat clé |
+| --- | --- | --- |
+| [`cve154739-static/RAPPORT.md`](cve154739-static/RAPPORT.md) | CVE-2026-154739 (FTS5 NEAR, pgsz=65536) dans 27.3 | Correctif `2f98790`/`bbbd431a20` (16/12, après 3.55.0) absent : `sqlite3Fts5ConfigSetValue` 0x19e8ecf60 accepte pgsz 32..65536 sans plafond 65515 ; source 3.54.0 fork du 09/04/2026 → **présente** ; `fts5ExprNearIsMatch`/`PoslistSafeAppend` non localisés dans le binaire (LTO) |
+| [`cve154739-lab/RAPPORT.md`](cve154739-lab/RAPPORT.md) | CVE-2026-154739 au labo | SQL public du forum : ASan READ 1/401 o (`sqlite3Fts5GetVarint32`) ; WRITE 1–4 o (`sqlite3Fts5PoslistSafeAppend` ← `fts5ExprNearIsMatch`) dans `pPhrase->poslist` 64 o, valeur = fin de varint lue dans le tas voisin, rowid fantôme ; 10/10 ; aussi via VACUUM READONLY + DB forgée ; 3.55.0 vulnérable ; témoin pgsz 65515 → rc=0 ; plus faible que `fce5` (CVE-2026-154740) |
+| [`cve156329-check/RAPPORT.md`](cve156329-check/RAPPORT.md) | CVE-2026-156329 (récursion VACUUM) dans 27.3 | `execSql` 0x19e854890 sans contrôle `bSelect` → vulnérable ; labo 3.54.0 SIGSEGV (PoC `writable_schema=ON`, même connexion), 3.55.0 rc=0 ; **inatteignable** par BackupAgent2 (connexion neuve → `rc=11 malformed database schema (evil)` avant VACUUM) ; DoS seulement |

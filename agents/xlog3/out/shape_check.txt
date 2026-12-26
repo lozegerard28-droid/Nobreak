@@ -1,0 +1,80 @@
+== A. site xLog : 3 registres seulement (x0, x1, x2)
+  0x19e7ab0cc: ldr x8, [x21, #0x378]
+  0x19e7ab0d0: cbz x8, #0x19e7ab0e8
+  0x19e7ab0d4: adrp x9, #0x1edec2000
+  0x19e7ab0d8: ldr x0, [x9, #0x380]
+  0x19e7ab0dc: add x2, sp, #0x28
+  0x19e7ab0e0: mov x1, x19
+  0x19e7ab0e4: blraaz x8
+  -> x0 = [0x1edec2380] (pLogArg, inscriptible), x1 = x19 (iErrCode = x0 d'entree),
+     x2 = sp+0x28 (tampon StrAccum sur pile, 0x1400 o) ; aucun x3..x7 pose ici (residus).
+  0x19e7ab044: mov x19, x0
+  iErrCode conserve 64 bits a l'entree, mais le seul appelant VDBE (LogAbort) charge w1 -> 32 bits zero-etendus.
+
+== B. format et contenu de zMsg
+  0x19e93c172 = 'statement aborts at %d: %s; [%s%s]'
+  prefixe trigger (0x19e93c151) = '/* %s */ ' ; (0x19e93c15b) = '/* unknown trigger */ '
+  0x19e846f1c: adrp x1, #0x19e93c000
+  0x19e846f20: add x1, x1, #0x172
+  0x19e846f24: mov x0, x19
+  0x19e846f28: bl #0x19e7ab014
+  StrAccum: 0x19e7ab07c/80/84/88 = 0x19e7ab07c:add x8, sp, #0x28 | 0x19e7ab080:str x8, [sp, #0x10] | 0x19e7ab084:mov w8, #0x1400 | 0x19e7ab088:str w8, [sp, #0x18]
+  -> tampon pile de 0x1400 o (5120) ; message = 'statement aborts at <pc>: <zErrMsg>; [<zPrefix><zSql>]'
+     pc = (pOp-aOp)/sizeof(Op) ; zSql = p->zSql (texte SQL du VDBE, tronque par le tampon) ;
+     zErrMsg = texte de l'erreur (P4.z de OP_Halt via sqlite3VdbeError, vide si P4 non utilise).
+  size VdbeOp deduit de LogAbort 0x19e846f00-0x19e846f0c : 40 o (0x28) ; pc = (pOp-aOp)/0x28
+
+== C. OP_Halt : P1 brut (32 bits), P2 octet (errorAction)
+  0x19e7c2200: ldr x0, [x28, #0x160]
+  0x19e7c2204: ldr w8, [x22, #4]
+  0x19e7c2208: cbz x0, #0x19e7c9340
+  0x19e7c9340: str w8, [x28, #0x34]
+  0x19e7c9344: ldr w9, [x22, #8]
+  0x19e7c9348: strb w9, [x28, #0x108]
+  0x19e7c9350: cbnz w8, #0x19e7c9368
+  0x19e7c9798: ldr w1, [x22, #4]
+  0x19e7c979c: mov x0, x28
+  0x19e7c97a0: mov x2, x22
+  0x19e7c97a4: mov x3, x23
+  0x19e7c97a8: bl #0x19e846e74
+  -> P1 (u32 brut, aucun masque) -> p->rc ([Vdbe+0x34]) ; P2 (u8) -> errorAction ([Vdbe+0x108]) ;
+     si P1 != 0 : sqlite3VdbeLogAbort(p, P1, pOp, aOp) -> sqlite3_log(P1, fmt, ...) -> x1 = zero_extend32(P1).
+  iErrCode = P1 : au choix 1..0xffffffff (0 = pas de log).
+
+== D. cibles signees portables utiles sous la forme G(x0=chose, x1=P1, x2=zMsg)
+  Foundation             _storePointerAt          0x180ae4748 : str x2, [x0, x1, lsl #3] ; ret
+      slot 0x1e20af0b0 : mot=0x8010000000ae4748 auth=1 key=0 div=0 div16=0x0 -> 0x180ae4748
+  Security               _SecRemoteKeyInit        0x1896c3cc0 : str x1, [x0, #0x18] ; mov w0, #0 ; ret
+      slot 0x1e28a20d8 : mot=0x80100000096c3cc0 auth=1 key=0 div=0 div16=0x0 -> 0x1896c3cc0
+  libcorecrypto.dylib    _ep_session_set_seqnum   0x1d539ca0c : str x1, [x0, #0x40] ; ret
+      slot 0x1ef9eaa10 : mot=0x801000005539ca0c auth=1 key=0 div=0 div16=0x0 -> 0x1d539ca0c
+
+== E. drapeaux et slots globaux (etat dans le fichier)
+  xLog (0x1edec2378) = 0x0
+  pLogArg (0x1edec2380) = 0x0
+  octet 0x1edec23c4 (relais os_log 0x19e8325d0 si bit0) = 0x0 (0 dans le fichier)
+  hooks open/close/write/pwrite (0x1edec5b08..b28) : dans __DATA_DIRTY.__bss (0x1edec5a50..0x1edec5d58)
+     -> nuls au chargement (octets du fichier non significatifs) : wrappers aSyscall -> stubs _open/_write/_pwrite
+  0x1edec2398 = 0x40000000 (donnee, pas un slot) ; 0x1edec23a0 = callback de test (w0=0x64/0x48 seul, 1 argument)
+
+== F. second hook de config : xSqllog (0x1edec2388) + pSqllogArg (0x1edec2390)
+  0x1edec2388 = 0x0, 0x1edec2390 = 0x0 (slots inscriptibles __DATA_DIRTY, voisins de xLog/pLogArg)
+  0x19e7a69ec: adrp x8, #0x1edec2000
+  0x19e7a69f0: ldr x8, [x8, #0x388]
+  0x19e7a69f4: cbz x8, #0x19e7a6a00
+  0x19e7a69f8: ldr w8, [x20, #0x34]
+  0x19e7a6a64: ldr x1, [x20, #0x140]
+  0x19e7a6a7c: adrp x8, #0x1edec2000
+  0x19e7a6a80: add x8, x8, #0x388
+  0x19e7a6a84: ldp x9, x0, [x8]
+  0x19e7a6a88: ldr x1, [x20]
+  0x19e7a6a8c: mov x2, x21
+  0x19e7a6a90: mov w3, #1
+  0x19e7a6a94: blraaz x9
+  -> vdbeInvokeSqllog (dans sqlite3VdbeReset) : si xSqllog != 0 ET v->rc == 0 ET v->zSql != 0 ET v->pc >= 0 :
+     xSqllog(pSqllogArg = [0x1edec2390] choisi 64 bits, db = v->db, zExpanded = SQL etendu (tas), 1)
+     2 autres sites (echec sqlite3_open_v2 0x19e790f04 ; close avec 'unfinalized statement' 0x19e81a3a0) :
+  0x19e790f04: blraaz x8
+  0x19e81a3a0: blraaz x8
+
+OK: toutes les assertions passent

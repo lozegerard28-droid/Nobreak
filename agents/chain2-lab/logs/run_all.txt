@@ -1,0 +1,226 @@
+built /tmp/chain2-lab/A.db (LEAK patch ranges: [])
+# A: slots=21/22 writes=11 framing=True est=1 Halt p1=11 p2=2 exit=139
+  NBXLOG_LOG rc=11 xLog=0x407a38 pLogArg=0x533598 fmt=statement aborts at %d: %s; [%s%s]
+  NBXLOG_GADGET n=1 p=0x533598 rc=11 fn=0000000000407beb arg=00000000005384d8 zMsg=statement aborts at 20: ; []
+  NBX2_UNIXCLOSE T pFile=0x00000000005384d8 x1=0x51
+  NBX2_CALL slot(munmap)@0x538598=0x00000000004079e5 arg0=0x00000000005384c8 arg1=0x00000000005335a0
+  NBX2_WRITE8 F=write8 dst=0x00000000005335a0 old=0x0000000000533598 new=0x00000000005383d0 hits=1
+  NBX2_UNIXCLOSE close skipped ([pFile+0x18]=0xffffffff)
+  NBX2_UNIXCLOSE zeroised pFile..pFile+0xbf
+  NBXLOG_LOG rc=11 xLog=0x407a38 pLogArg=0x5383d0 fmt=statement aborts at %d: %s; [%s%s]
+  NBXLOG_GADGET n=2 p=0x5383d0 rc=11 fn=0000000000407999 arg=0000000055667788 zMsg=statement aborts at 192: database disk image is malformed; [/* TRIGGER tr */ INS
+  NBCH2_TARGET2 x=0x0000000055667788 hits=1
+  NBSEGV sig=11 addr=0x60 rip=0x41e042
+  NBXLOG_SUMMARY(segv) gadget_hits=2 fn_big=0 fn_small=0 arg=0x0000000000000000
+  NBCH2_SUMMARY(segv) gadget=2 unixclose=1 write8=1 target2=1 target2_arg=0x0000000055667788 target=0xcafebabe12345678 target2_cell=0x0badf00dcafe1234 a0_zero=1 a0b_zero=1
+A        calls=2 logs=2 framing=True slots=21/OK PASS
+    NBXLOG_GADGET n=1 p=0x533598 rc=11 fn=0000000000407beb arg=00000000005384d8 zMsg=statement aborts at 20: ; []
+    NBXLOG_GADGET n=2 p=0x5383d0 rc=11 fn=0000000000407999 arg=0000000055667788 zMsg=statement aborts at 192: database disk image is malformed; [/* TRIGGER tr */ INS
+    NBCH2_SUMMARY(segv) gadget=2 unixclose=1 write8=1 target2=1 target2_arg=0x0000000055667788 target=0xcafebabe12345678 target2_cell=0x0badf00dcafe1234 a0_zero=1 a0b_zero=1
+built /tmp/chain2-lab/A64.db (LEAK patch ranges: [])
+# A64: slots=22/22 writes=12 framing=True est=1 Halt p1=11 p2=2 exit=139
+  NBXLOG_LOG rc=11 xLog=0x407a38 pLogArg=0x533598 fmt=statement aborts at %d: %s; [%s%s]
+  NBXLOG_GADGET n=1 p=0x533598 rc=11 fn=0000000000407beb arg=00000000005384d8 zMsg=statement aborts at 21: ; []
+  NBX2_UNIXCLOSE T pFile=0x00000000005384d8 x1=0x51
+  NBX2_CALL slot(munmap)@0x538598=0x00000000004079e5 arg0=0x00000000005384c8 arg1=0x00000000005335a0
+  NBX2_WRITE8 F=write8 dst=0x00000000005335a0 old=0x0000000000533598 new=0x00000000005383d0 hits=1
+  NBX2_UNIXCLOSE close skipped ([pFile+0x18]=0xffffffff)
+  NBX2_UNIXCLOSE zeroised pFile..pFile+0xbf
+  NBXLOG_LOG rc=11 xLog=0x407a38 pLogArg=0x5383d0 fmt=statement aborts at %d: %s; [%s%s]
+  NBXLOG_GADGET n=2 p=0x5383d0 rc=11 fn=0000000000407999 arg=1122334455667788 zMsg=statement aborts at 192: database disk image is malformed; [/* TRIGGER tr */ INS
+  NBCH2_TARGET2 x=0x1122334455667788 hits=1
+  NBSEGV sig=11 addr=0x60 rip=0x41e042
+  NBXLOG_SUMMARY(segv) gadget_hits=2 fn_big=0 fn_small=0 arg=0x0000000000000000
+  NBCH2_SUMMARY(segv) gadget=2 unixclose=1 write8=1 target2=1 target2_arg=0x1122334455667788 target=0xcafebabe12345678 target2_cell=0x0badf00dcafe1234 a0_zero=1 a0b_zero=1
+A64      calls=2 logs=2 framing=True slots=22/OK PASS
+    NBXLOG_GADGET n=1 p=0x533598 rc=11 fn=0000000000407beb arg=00000000005384d8 zMsg=statement aborts at 21: ; []
+    NBXLOG_GADGET n=2 p=0x5383d0 rc=11 fn=0000000000407999 arg=1122334455667788 zMsg=statement aborts at 192: database disk image is malformed; [/* TRIGGER tr */ INS
+    NBCH2_SUMMARY(segv) gadget=2 unixclose=1 write8=1 target2=1 target2_arg=0x1122334455667788 target=0xcafebabe12345678 target2_cell=0x0badf00dcafe1234 a0_zero=1 a0b_zero=1
+built /tmp/chain2-lab/Actrl.db (LEAK patch ranges: [])
+# Actrl: slots=21/22 writes=11 framing=True est=1 Halt p1=11 p2=0 exit=139
+  NBXLOG_LOG rc=11 xLog=0x407a38 pLogArg=0x533598 fmt=statement aborts at %d: %s; [%s%s]
+  NBXLOG_GADGET n=1 p=0x533598 rc=11 fn=0000000000407beb arg=00000000005384d8 zMsg=statement aborts at 20: ; []
+  NBX2_UNIXCLOSE T pFile=0x00000000005384d8 x1=0x51
+  NBX2_CALL slot(munmap)@0x538598=0x00000000004079e5 arg0=0x00000000005384c8 arg1=0x00000000005335a0
+  NBX2_WRITE8 F=write8 dst=0x00000000005335a0 old=0x0000000000533598 new=0x00000000005383d0 hits=1
+  NBX2_UNIXCLOSE close skipped ([pFile+0x18]=0xffffffff)
+  NBX2_UNIXCLOSE zeroised pFile..pFile+0xbf
+  NBSEGV sig=11 addr=0x70 rip=0x40bb81
+  NBXLOG_SUMMARY(segv) gadget_hits=1 fn_big=0 fn_small=0 arg=0x0000000000000000
+  NBCH2_SUMMARY(segv) gadget=1 unixclose=1 write8=1 target2=0 target2_arg=0x0000000000000000 target=0xcafebabe12345678 target2_cell=0x0badf00dcafe1234 a0_zero=1 a0b_zero=1
+Actrl    calls=1 logs=1 framing=True slots=21/OK PASS
+    NBXLOG_GADGET n=1 p=0x533598 rc=11 fn=0000000000407beb arg=00000000005384d8 zMsg=statement aborts at 20: ; []
+    NBCH2_SUMMARY(segv) gadget=1 unixclose=1 write8=1 target2=0 target2_arg=0x0000000000000000 target=0xcafebabe12345678 target2_cell=0x0badf00dcafe1234 a0_zero=1 a0b_zero=1
+built /tmp/chain2-lab/B.db (LEAK patch ranges: [])
+# B: slots=21/22 writes=11 framing=True est=1 Halt p1=11 p2=2 exit=139
+  NBXLOG_LOG rc=11 xLog=0x407beb pLogArg=0x5384d8 fmt=statement aborts at %d: %s; [%s%s]
+  NBX2_UNIXCLOSE T pFile=0x00000000005384d8 x1=0xb
+  NBX2_CALL slot(munmap)@0x538598=0x00000000004079e5 arg0=0x00000000005384c8 arg1=0x00000000005335a0
+  NBX2_WRITE8 F=write8 dst=0x00000000005335a0 old=0x00000000005384d8 new=0x0000000000538408 hits=1
+  NBX2_UNIXCLOSE close skipped ([pFile+0x18]=0xffffffff)
+  NBX2_UNIXCLOSE zeroised pFile..pFile+0xbf
+  NBXLOG_LOG rc=11 xLog=0x407beb pLogArg=0x538408 fmt=statement aborts at %d: %s; [%s%s]
+  NBX2_UNIXCLOSE T pFile=0x0000000000538408 x1=0xb
+  NBX2_UNIXCLOSE WARNING pFile != A0 (nb_fake_unixfile)
+  NBX2_CALL slot(munmap)@0x538598=0x00000000004079e5 arg0=0x00000000005383f8 arg1=0x0000000000533218
+  NBX2_WRITE8 F=write8 dst=0x0000000000533218 old=0x0badf00dcafe1234 new=0x0000000011223344 hits=2
+  NBX2_UNIXCLOSE close skipped ([pFile+0x18]=0xffffffff)
+  NBX2_UNIXCLOSE zeroised pFile..pFile+0xbf
+  NBSEGV sig=11 addr=0x60 rip=0x41e042
+  NBXLOG_SUMMARY(segv) gadget_hits=0 fn_big=0 fn_small=0 arg=0x0000000000000000
+  NBCH2_SUMMARY(segv) gadget=0 unixclose=2 write8=2 target2=0 target2_arg=0x0000000000000000 target=0xcafebabe12345678 target2_cell=0x0000000011223344 a0_zero=1 a0b_zero=1
+B        calls=2 write8=2 framing=True slots=21/OK PASS
+    NBX2_WRITE8 F=write8 dst=0x00000000005335a0 old=0x00000000005384d8 new=0x0000000000538408 hits=1
+    NBX2_WRITE8 F=write8 dst=0x0000000000533218 old=0x0badf00dcafe1234 new=0x0000000011223344 hits=2
+    NBCH2_SUMMARY(segv) gadget=0 unixclose=2 write8=2 target2=0 target2_arg=0x0000000000000000 target=0xcafebabe12345678 target2_cell=0x0000000011223344 a0_zero=1 a0b_zero=1
+built /tmp/chain2-lab/Bctrl.db (LEAK patch ranges: [])
+# Bctrl: slots=21/22 writes=11 framing=True est=1 Halt p1=11 p2=0 exit=139
+  NBXLOG_LOG rc=11 xLog=0x407beb pLogArg=0x5384d8 fmt=statement aborts at %d: %s; [%s%s]
+  NBX2_UNIXCLOSE T pFile=0x00000000005384d8 x1=0xb
+  NBX2_CALL slot(munmap)@0x538598=0x00000000004079e5 arg0=0x00000000005384c8 arg1=0x00000000005335a0
+  NBX2_WRITE8 F=write8 dst=0x00000000005335a0 old=0x00000000005384d8 new=0x0000000000538408 hits=1
+  NBX2_UNIXCLOSE close skipped ([pFile+0x18]=0xffffffff)
+  NBX2_UNIXCLOSE zeroised pFile..pFile+0xbf
+  NBSEGV sig=11 addr=0x70 rip=0x40bb81
+  NBXLOG_SUMMARY(segv) gadget_hits=0 fn_big=0 fn_small=0 arg=0x0000000000000000
+  NBCH2_SUMMARY(segv) gadget=0 unixclose=1 write8=1 target2=0 target2_arg=0x0000000000000000 target=0xcafebabe12345678 target2_cell=0x0badf00dcafe1234 a0_zero=1 a0b_zero=0
+Bctrl    calls=1 write8=1 framing=True slots=21/OK PASS
+    NBX2_WRITE8 F=write8 dst=0x00000000005335a0 old=0x00000000005384d8 new=0x0000000000538408 hits=1
+    NBCH2_SUMMARY(segv) gadget=0 unixclose=1 write8=1 target2=0 target2_arg=0x0000000000000000 target=0xcafebabe12345678 target2_cell=0x0badf00dcafe1234 a0_zero=1 a0b_zero=0
+built /tmp/chain2-lab/B64.db (LEAK patch ranges: [])
+# B64: slots=22/22 writes=12 framing=True est=1 Halt p1=11 p2=2 exit=139
+  NBXLOG_LOG rc=11 xLog=0x407beb pLogArg=0x5384d8 fmt=statement aborts at %d: %s; [%s%s]
+  NBX2_UNIXCLOSE T pFile=0x00000000005384d8 x1=0xb
+  NBX2_CALL slot(munmap)@0x538598=0x00000000004079e5 arg0=0x00000000005384c8 arg1=0x00000000005335a0
+  NBX2_WRITE8 F=write8 dst=0x00000000005335a0 old=0x00000000005384d8 new=0x0000000000538408 hits=1
+  NBX2_UNIXCLOSE close skipped ([pFile+0x18]=0xffffffff)
+  NBX2_UNIXCLOSE zeroised pFile..pFile+0xbf
+  NBXLOG_LOG rc=11 xLog=0x407beb pLogArg=0x538408 fmt=statement aborts at %d: %s; [%s%s]
+  NBX2_UNIXCLOSE T pFile=0x0000000000538408 x1=0xb
+  NBX2_UNIXCLOSE WARNING pFile != A0 (nb_fake_unixfile)
+  NBX2_CALL slot(munmap)@0x538598=0x00000000004079e5 arg0=0x00000000005383f8 arg1=0x0000000000533218
+  NBX2_WRITE8 F=write8 dst=0x0000000000533218 old=0x0badf00dcafe1234 new=0xcafebabe12345678 hits=2
+  NBX2_UNIXCLOSE close skipped ([pFile+0x18]=0xffffffff)
+  NBX2_UNIXCLOSE zeroised pFile..pFile+0xbf
+  NBSEGV sig=11 addr=0x60 rip=0x41e042
+  NBXLOG_SUMMARY(segv) gadget_hits=0 fn_big=0 fn_small=0 arg=0x0000000000000000
+  NBCH2_SUMMARY(segv) gadget=0 unixclose=2 write8=2 target2=0 target2_arg=0x0000000000000000 target=0xcafebabe12345678 target2_cell=0xcafebabe12345678 a0_zero=1 a0b_zero=1
+B64      calls=2 write8=2 framing=True slots=22/OK PASS
+    NBX2_WRITE8 F=write8 dst=0x00000000005335a0 old=0x00000000005384d8 new=0x0000000000538408 hits=1
+    NBX2_WRITE8 F=write8 dst=0x0000000000533218 old=0x0badf00dcafe1234 new=0xcafebabe12345678 hits=2
+    NBCH2_SUMMARY(segv) gadget=0 unixclose=2 write8=2 target2=0 target2_arg=0x0000000000000000 target=0xcafebabe12345678 target2_cell=0xcafebabe12345678 a0_zero=1 a0b_zero=1
+built /tmp/chain2-lab/mx_01_0.db (LEAK patch ranges: [])
+Halt p1=1  p2=0 : sqlite3_log=1 gadget=1 exit=139
+built /tmp/chain2-lab/mx_01_1.db (LEAK patch ranges: [])
+Halt p1=1  p2=1 : sqlite3_log=1 gadget=1 exit=139
+built /tmp/chain2-lab/mx_01_2.db (LEAK patch ranges: [])
+Halt p1=1  p2=2 : sqlite3_log=2 gadget=2 exit=139
+built /tmp/chain2-lab/mx_01_3.db (LEAK patch ranges: [])
+Halt p1=1  p2=3 : sqlite3_log=2 gadget=2 exit=139
+built /tmp/chain2-lab/mx_01_4.db (LEAK patch ranges: [])
+Halt p1=1  p2=4 : sqlite3_log=1 gadget=1 exit=139
+built /tmp/chain2-lab/mx_01_5.db (LEAK patch ranges: [])
+Halt p1=1  p2=5 : sqlite3_log=1 gadget=1 exit=139
+built /tmp/chain2-lab/mx_05_0.db (LEAK patch ranges: [])
+Halt p1=5  p2=0 : sqlite3_log=1 gadget=1 exit=139
+built /tmp/chain2-lab/mx_05_1.db (LEAK patch ranges: [])
+Halt p1=5  p2=1 : sqlite3_log=1 gadget=1 exit=139
+built /tmp/chain2-lab/mx_05_2.db (LEAK patch ranges: [])
+Halt p1=5  p2=2 : sqlite3_log=2 gadget=2 exit=139
+built /tmp/chain2-lab/mx_05_3.db (LEAK patch ranges: [])
+Halt p1=5  p2=3 : sqlite3_log=2 gadget=2 exit=139
+built /tmp/chain2-lab/mx_05_4.db (LEAK patch ranges: [])
+Halt p1=5  p2=4 : sqlite3_log=1 gadget=1 exit=139
+built /tmp/chain2-lab/mx_05_5.db (LEAK patch ranges: [])
+Halt p1=5  p2=5 : sqlite3_log=1 gadget=1 exit=139
+built /tmp/chain2-lab/mx_11_0.db (LEAK patch ranges: [])
+Halt p1=11 p2=0 : sqlite3_log=1 gadget=1 exit=139
+built /tmp/chain2-lab/mx_11_1.db (LEAK patch ranges: [])
+Halt p1=11 p2=1 : sqlite3_log=1 gadget=1 exit=139
+built /tmp/chain2-lab/mx_11_2.db (LEAK patch ranges: [])
+Halt p1=11 p2=2 : sqlite3_log=2 gadget=2 exit=139
+built /tmp/chain2-lab/mx_11_3.db (LEAK patch ranges: [])
+Halt p1=11 p2=3 : sqlite3_log=2 gadget=2 exit=139
+built /tmp/chain2-lab/mx_11_4.db (LEAK patch ranges: [])
+Halt p1=11 p2=4 : sqlite3_log=1 gadget=1 exit=139
+built /tmp/chain2-lab/mx_11_5.db (LEAK patch ranges: [])
+Halt p1=11 p2=5 : sqlite3_log=1 gadget=1 exit=139
+built /tmp/chain2-lab/mx_19_0.db (LEAK patch ranges: [])
+Halt p1=19 p2=0 : sqlite3_log=1 gadget=1 exit=139
+built /tmp/chain2-lab/mx_19_1.db (LEAK patch ranges: [])
+Halt p1=19 p2=1 : sqlite3_log=1 gadget=1 exit=139
+built /tmp/chain2-lab/mx_19_2.db (LEAK patch ranges: [])
+Halt p1=19 p2=2 : sqlite3_log=2 gadget=2 exit=139
+built /tmp/chain2-lab/mx_19_3.db (LEAK patch ranges: [])
+Halt p1=19 p2=3 : sqlite3_log=2 gadget=2 exit=139
+built /tmp/chain2-lab/mx_19_4.db (LEAK patch ranges: [])
+Halt p1=19 p2=4 : sqlite3_log=1 gadget=1 exit=139
+built /tmp/chain2-lab/mx_19_5.db (LEAK patch ranges: [])
+Halt p1=19 p2=5 : sqlite3_log=1 gadget=1 exit=139
+built /tmp/chain2-lab/mx_26_0.db (LEAK patch ranges: [])
+Halt p1=26 p2=0 : sqlite3_log=1 gadget=1 exit=139
+built /tmp/chain2-lab/mx_26_1.db (LEAK patch ranges: [])
+Halt p1=26 p2=1 : sqlite3_log=1 gadget=1 exit=139
+built /tmp/chain2-lab/mx_26_2.db (LEAK patch ranges: [])
+Halt p1=26 p2=2 : sqlite3_log=2 gadget=2 exit=139
+built /tmp/chain2-lab/mx_26_3.db (LEAK patch ranges: [])
+Halt p1=26 p2=3 : sqlite3_log=2 gadget=2 exit=139
+built /tmp/chain2-lab/mx_26_4.db (LEAK patch ranges: [])
+Halt p1=26 p2=4 : sqlite3_log=1 gadget=1 exit=139
+built /tmp/chain2-lab/mx_26_5.db (LEAK patch ranges: [])
+Halt p1=26 p2=5 : sqlite3_log=1 gadget=1 exit=139
+MAX sqlite3_log calls in one VACUUM over the matrix: 2
+built /tmp/chain2-lab/A_r00.db (LEAK patch ranges: [])
+built /tmp/chain2-lab/A_r01.db (LEAK patch ranges: [])
+built /tmp/chain2-lab/A_r02.db (LEAK patch ranges: [])
+built /tmp/chain2-lab/A_r03.db (LEAK patch ranges: [])
+built /tmp/chain2-lab/A_r04.db (LEAK patch ranges: [])
+built /tmp/chain2-lab/A_r05.db (LEAK patch ranges: [])
+built /tmp/chain2-lab/A_r06.db (LEAK patch ranges: [])
+built /tmp/chain2-lab/A_r07.db (LEAK patch ranges: [])
+built /tmp/chain2-lab/A_r08.db (LEAK patch ranges: [])
+built /tmp/chain2-lab/A_r09.db (LEAK patch ranges: [])
+built /tmp/chain2-lab/A_r10.db (LEAK patch ranges: [])
+built /tmp/chain2-lab/A_r11.db (LEAK patch ranges: [])
+REPEAT A: 12/12 PASS
+built /tmp/chain2-lab/A64_r00.db (LEAK patch ranges: [])
+built /tmp/chain2-lab/A64_r01.db (LEAK patch ranges: [])
+built /tmp/chain2-lab/A64_r02.db (LEAK patch ranges: [])
+built /tmp/chain2-lab/A64_r03.db (LEAK patch ranges: [])
+built /tmp/chain2-lab/A64_r04.db (LEAK patch ranges: [])
+built /tmp/chain2-lab/A64_r05.db (LEAK patch ranges: [])
+built /tmp/chain2-lab/A64_r06.db (LEAK patch ranges: [])
+built /tmp/chain2-lab/A64_r07.db (LEAK patch ranges: [])
+built /tmp/chain2-lab/A64_r08.db (LEAK patch ranges: [])
+built /tmp/chain2-lab/A64_r09.db (LEAK patch ranges: [])
+built /tmp/chain2-lab/A64_r10.db (LEAK patch ranges: [])
+built /tmp/chain2-lab/A64_r11.db (LEAK patch ranges: [])
+REPEAT A64: 12/12 PASS
+built /tmp/chain2-lab/B_r00.db (LEAK patch ranges: [])
+built /tmp/chain2-lab/B_r01.db (LEAK patch ranges: [])
+built /tmp/chain2-lab/B_r02.db (LEAK patch ranges: [])
+built /tmp/chain2-lab/B_r03.db (LEAK patch ranges: [])
+built /tmp/chain2-lab/B_r04.db (LEAK patch ranges: [])
+built /tmp/chain2-lab/B_r05.db (LEAK patch ranges: [])
+built /tmp/chain2-lab/B_r06.db (LEAK patch ranges: [])
+built /tmp/chain2-lab/B_r07.db (LEAK patch ranges: [])
+built /tmp/chain2-lab/B_r08.db (LEAK patch ranges: [])
+built /tmp/chain2-lab/B_r09.db (LEAK patch ranges: [])
+built /tmp/chain2-lab/B_r10.db (LEAK patch ranges: [])
+built /tmp/chain2-lab/B_r11.db (LEAK patch ranges: [])
+REPEAT B: 12/12 PASS
+built /tmp/chain2-lab/B64_r00.db (LEAK patch ranges: [])
+built /tmp/chain2-lab/B64_r01.db (LEAK patch ranges: [])
+built /tmp/chain2-lab/B64_r02.db (LEAK patch ranges: [])
+built /tmp/chain2-lab/B64_r03.db (LEAK patch ranges: [])
+built /tmp/chain2-lab/B64_r04.db (LEAK patch ranges: [])
+built /tmp/chain2-lab/B64_r05.db (LEAK patch ranges: [])
+built /tmp/chain2-lab/B64_r06.db (LEAK patch ranges: [])
+built /tmp/chain2-lab/B64_r07.db (LEAK patch ranges: [])
+built /tmp/chain2-lab/B64_r08.db (LEAK patch ranges: [])
+built /tmp/chain2-lab/B64_r09.db (LEAK patch ranges: [])
+built /tmp/chain2-lab/B64_r10.db (LEAK patch ranges: [])
+built /tmp/chain2-lab/B64_r11.db (LEAK patch ranges: [])
+REPEAT B64: 12/12 PASS
+ALL PASS
+run_all: done

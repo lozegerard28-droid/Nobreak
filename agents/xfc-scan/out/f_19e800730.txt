@@ -1,0 +1,143 @@
+== func 0x19e800730..0x19e800968 (142 insns) __sqlite3_apple_archive_type
+19e800730  pacibsp                                            
+19e800734  sub      sp, sp, #0xb0                             
+19e800738  stp      x24, x23, [sp, #0x70]                     
+19e80073c  stp      x22, x21, [sp, #0x80]                     
+19e800740  stp      x20, x19, [sp, #0x90]                     
+19e800744  stp      x29, x30, [sp, #0xa0]                     
+19e800748  add      x29, sp, #0xa0                            
+19e80074c  mov      x20, x2                                   
+19e800750  mov      x22, x1                                   
+19e800754  mov      x21, x0                                   
+19e800758  adrp     x8, #0x1e0158000                          
+19e80075c  ldr      x8, [x8, #0x968]                             ; MEM 0x1e0158968
+19e800760  ldr      x8, [x8]                                     ; MEM 0x1e0158000
+19e800764  stur     x8, [x29, #-0x38]                         
+19e800768  mov      w8, #-1                                   
+19e80076c  str      w8, [x1]                                  
+19e800770  str      xzr, [sp]                                 
+19e800774  mov      w1, #0                                    
+19e800778  bl       #0x1a00d04f0                                 ; CALL _open
+19e80077c  tbnz     w0, #0x1f, #0x19e8007d0                   
+19e800780  mov      x19, x0                                   
+19e800784  sub      x1, x29, #0x4e                            
+19e800788  mov      w2, #0x16                                 
+19e80078c  mov      x3, #0                                    
+19e800790  bl       #0x1a00d93c0                                 ; CALL _pread
+19e800794  cmp      x0, #0x16                                 
+19e800798  b.ne     #0x19e8007f4                              
+19e80079c  ldur     w8, [x29, #-0x4e]                         
+19e8007a0  ldur     w9, [x29, #-0x4b]                         
+19e8007a4  mov      w10, #0x5153                              
+19e8007a8  movk     w10, #0x694c, lsl #16                     
+19e8007ac  cmp      w8, w10                                   
+19e8007b0  mov      w8, #0x7469                               
+19e8007b4  movk     w8, #0x2065, lsl #16                      
+19e8007b8  ccmp     w9, w8, #0, eq                            
+19e8007bc  b.eq     #0x19e800828                              
+19e8007c0  mov      w23, #0                                   
+19e8007c4  mov      w8, #1                                    
+19e8007c8  str      w8, [x22]                                 
+19e8007cc  b        #0x19e8008e4                              
+19e8007d0  cbz      x20, #0x19e800820                         
+19e8007d4  bl       #0x1a00cf0d0                                 ; CALL ___error
+19e8007d8  ldr      w23, [x0]                                 
+19e8007dc  stp      x21, x23, [sp]                            
+19e8007e0  adrp     x0, #0x19e939000                          
+19e8007e4  add      x0, x0, #0x11c                               ; STR "open('%s') failed with errno %d"
+19e8007e8  bl       #0x19e7d4d58                                 ; CALL _sqlite3_mprintf
+19e8007ec  str      x0, [x20]                                 
+19e8007f0  b        #0x19e8008ec                              
+19e8007f4  cbz      x20, #0x19e8008e0                         
+19e8007f8  mov      x22, x0                                   
+19e8007fc  bl       #0x1a00cf0d0                                 ; CALL ___error
+19e800800  ldr      w23, [x0]                                    ; MEM 0x19e93911c
+19e800804  stp      x22, x23, [sp, #8]                        
+19e800808  str      x21, [sp]                                 
+19e80080c  adrp     x0, #0x19e939000                          
+19e800810  add      x0, x0, #0x13c                               ; STR "pread('%s') failed returning %ld bytes with errno %d"
+19e800814  bl       #0x19e7d4d58                                 ; CALL _sqlite3_mprintf
+19e800818  str      x0, [x20]                                 
+19e80081c  b        #0x19e8008e4                              
+19e800820  mov      w23, #-1                                  
+19e800824  b        #0x19e8008ec                              
+19e800828  ldur     x8, [x29, #-0x4e]                         
+19e80082c  ldur     x9, [x29, #-0x47]                         
+19e800830  mov      x10, #0x5153                              
+19e800834  movk     x10, #0x694c, lsl #16                     
+19e800838  movk     x10, #0x6574, lsl #32                     
+19e80083c  movk     x10, #0x6620, lsl #48                     
+19e800840  cmp      x8, x10                                   
+19e800844  mov      x8, #0x6f66                               
+19e800848  movk     x8, #0x6d72, lsl #16                      
+19e80084c  movk     x8, #0x7461, lsl #32                      
+19e800850  movk     x8, #0x3320, lsl #48                      
+19e800854  ccmp     x9, x8, #0, eq                            
+19e800858  b.eq     #0x19e800920                              
+19e80085c  ldur     x8, [x29, #-0x4e]                         
+19e800860  ldur     x9, [x29, #-0x46]                         
+19e800864  ldur     x10, [x29, #-0x40]                        
+19e800868  mov      x11, #0x5153                              
+19e80086c  movk     x11, #0x694c, lsl #16                     
+19e800870  movk     x11, #0x6574, lsl #32                     
+19e800874  movk     x11, #0x4120, lsl #48                     
+19e800878  cmp      x8, x11                                   
+19e80087c  mov      x8, #0x4352                               
+19e800880  movk     x8, #0x4948, lsl #16                      
+19e800884  movk     x8, #0x4556, lsl #32                      
+19e800888  movk     x8, #0x415f, lsl #48                      
+19e80088c  ccmp     x9, x8, #0, eq                            
+19e800890  mov      x8, #0x415f                               
+19e800894  movk     x8, #0x5050, lsl #16                      
+19e800898  movk     x8, #0x454c, lsl #32                      
+19e80089c  movk     x8, #0x315f, lsl #48                      
+19e8008a0  ccmp     x10, x8, #0, eq                           
+19e8008a4  b.ne     #0x19e8007c0                              
+19e8008a8  movi     v0.2d, #0000000000000000                  
+19e8008ac  stp      q0, q0, [sp, #0x30]                       
+19e8008b0  str      q0, [sp, #0x20]                           
+19e8008b4  add      x1, sp, #0x20                             
+19e8008b8  mov      x0, x19                                   
+19e8008bc  bl       #0x19e800968                                 ; CALL func_0x19e800968
+19e8008c0  cbz      w0, #0x19e80092c                          
+19e8008c4  cbz      x20, #0x19e8008e0                         
+19e8008c8  bl       #0x1a00cf0d0                                 ; CALL ___error
+19e8008cc  ldr      w23, [x0]                                    ; MEM 0x19e93913c
+19e8008d0  stp      x21, x23, [sp]                            
+19e8008d4  adrp     x0, #0x19e939000                          
+19e8008d8  add      x0, x0, #0x1a0                               ; STR "sql_read_archive_header('%s') failed with errno %d"
+19e8008dc  b        #0x19e800814                              
+19e8008e0  mov      w23, #-1                                  
+19e8008e4  mov      x0, x19                                   
+19e8008e8  bl       #0x1a00cf260                                 ; CALL _close
+19e8008ec  ldur     x8, [x29, #-0x38]                         
+19e8008f0  adrp     x9, #0x1e0158000                          
+19e8008f4  ldr      x9, [x9, #0x968]                             ; MEM 0x1e0158968
+19e8008f8  ldr      x9, [x9]                                     ; MEM 0x1e0158000
+19e8008fc  cmp      x9, x8                                    
+19e800900  b.ne     #0x19e800964                              
+19e800904  mov      x0, x23                                   
+19e800908  ldp      x29, x30, [sp, #0xa0]                     
+19e80090c  ldp      x20, x19, [sp, #0x90]                     
+19e800910  ldp      x22, x21, [sp, #0x80]                     
+19e800914  ldp      x24, x23, [sp, #0x70]                     
+19e800918  add      sp, sp, #0xb0                             
+19e80091c  retab                                              
+19e800920  mov      w23, #0                                   
+19e800924  mov      w8, #3                                    
+19e800928  b        #0x19e8007c8                              
+19e80092c  ldr      x8, [sp, #0x28]                           
+19e800930  cmp      x8, #2                                    
+19e800934  b.eq     #0x19e80094c                              
+19e800938  cmp      x8, #1                                    
+19e80093c  b.ne     #0x19e800958                              
+19e800940  mov      w23, #0                                   
+19e800944  mov      w8, #4                                    
+19e800948  b        #0x19e8007c8                              
+19e80094c  mov      w23, #0                                   
+19e800950  mov      w8, #5                                    
+19e800954  b        #0x19e8007c8                              
+19e800958  mov      w23, #0                                   
+19e80095c  str      wzr, [x22]                                
+19e800960  b        #0x19e8008e4                              
+19e800964  bl       #0x1a00cf0f0                                 ; CALL ___stack_chk_fail

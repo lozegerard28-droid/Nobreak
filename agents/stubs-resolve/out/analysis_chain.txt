@@ -1,0 +1,86 @@
+A. Tables sqlite3_io_methods (__AUTH_CONST.__const) qui partagent xFileControl 0x19e7f6b4c
+  table 0x1e4153c48  iVersion=3  xClose=0x19e7f28b0  xFileControl=0x19e7f6b4c
+  table 0x1e4153ce0  iVersion=2  xClose=0x19e835bb4  xFileControl=0x19e7f6b4c
+  table 0x1e4153d78  iVersion=1  xClose=0x19e838d18  xFileControl=0x19e7f6b4c
+  table 0x1e4153e10  iVersion=1  xClose=0x19e7f28b0  xFileControl=0x19e7f6b4c
+  table 0x1e4153ea8  iVersion=3  xClose=0x19e7eb618  xFileControl=0x19e7f6b4c
+  table 0x1e4153f40  iVersion=1  xClose=0x19e839e80  xFileControl=0x19e7f6b4c
+  table 0x1e4154018  iVersion=1  xClose=0x19e83a8f8  xFileControl=0x19e7f6b4c
+  -> 7 tables ; toutes ont xFileControl = 0x19e7f6b4c (une seule fonction, copiable : 7 slots signes)
+
+B. xFileControl (0x19e7f6b4c) : table de saut a 0x19e7f8f38 (204 entrees, ops 1..203) -> 23 cibles uniques
+  ops 1                        -> 0x19e7f6edc  LOCKSTATE
+  ops 2,3                      -> 0x19e7f6be0  GET_LOCKPROXYFILE/SET_LOCKPROXYFILE
+  ops 4                        -> 0x19e7f6fc0  LAST_ERRNO
+  ops 5                        -> 0x19e7f6fd0  SIZE_HINT
+  ops 6                        -> 0x19e7f6e78  CHUNK_SIZE
+  ops 7,8,9,11,14,15,17,19,21,22,23,24,25,26,27,28,29,30,31,32,33,35,36,37,38,39,41,42,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,105,109,110,111,112,113,114,115,116,117,118,119,120,121,122,123,124,125,126,127,128,129,130,131,132,133,134,135,136,137,138,139,140,141,142,143,144,145,146,147,148,149,150,151,152,153,154,155,156,157,158,159,160,161,162,163,164,165,166,167,168,169,170,171,172,173,174,175,176,177,178,179,180,181,182,183,184,185,186,187,188,189,190,191,192,193,194,195,196,197,198,199,200,201,202,203 -> 0x19e7f7dbc  Apple(7)/Apple(8)/Apple(9)/Apple(11)/Apple(14)/Apple(15)/Apple(17)/Apple(19)/Apple(21)/Apple(22)/Apple(23)/Apple(24)/Apple(25)/Apple(26)/Apple(27)/Apple(28)/Apple(29)/Apple(30)/Apple(31)/Apple(32)/Apple(33)/Apple(35)/Apple(36)/Apple(37)/Apple(38)/Apple(39)/Apple(41)/Apple(42)/Apple(45)/Apple(46)/Apple(47)/Apple(48)/Apple(49)/Apple(50)/Apple(51)/Apple(52)/Apple(53)/Apple(54)/Apple(55)/Apple(56)/Apple(57)/Apple(58)/Apple(59)/Apple(60)/Apple(61)/Apple(62)/Apple(63)/Apple(64)/Apple(65)/Apple(66)/Apple(67)/Apple(68)/Apple(69)/Apple(70)/Apple(71)/Apple(72)/Apple(73)/Apple(74)/Apple(75)/Apple(76)/Apple(77)/Apple(78)/Apple(79)/Apple(80)/Apple(81)/Apple(82)/Apple(83)/Apple(84)/Apple(85)/Apple(86)/Apple(87)/Apple(88)/Apple(89)/Apple(90)/Apple(91)/Apple(92)/Apple(93)/Apple(94)/Apple(95)/Apple(96)/Apple(97)/Apple(98)/Apple(99)/Apple(100)/Apple(105)/Apple(109)/Apple(110)/Apple(111)/Apple(112)/Apple(113)/Apple(114)/Apple(115)/Apple(116)/Apple(117)/Apple(118)/Apple(119)/Apple(120)/Apple(121)/Apple(122)/Apple(123)/Apple(124)/Apple(125)/Apple(126)/Apple(127)/Apple(128)/Apple(129)/Apple(130)/Apple(131)/Apple(132)/Apple(133)/Apple(134)/Apple(135)/Apple(136)/Apple(137)/Apple(138)/Apple(139)/Apple(140)/Apple(141)/Apple(142)/Apple(143)/Apple(144)/Apple(145)/Apple(146)/Apple(147)/Apple(148)/Apple(149)/Apple(150)/Apple(151)/Apple(152)/Apple(153)/Apple(154)/Apple(155)/Apple(156)/Apple(157)/Apple(158)/Apple(159)/Apple(160)/Apple(161)/Apple(162)/Apple(163)/Apple(164)/Apple(165)/Apple(166)/Apple(167)/Apple(168)/Apple(169)/Apple(170)/Apple(171)/Apple(172)/Apple(173)/Apple(174)/Apple(175)/Apple(176)/Apple(177)/Apple(178)/Apple(179)/Apple(180)/Apple(181)/Apple(182)/Apple(183)/Apple(184)/Apple(185)/Apple(186)/Apple(187)/Apple(188)/Apple(189)/Apple(190)/Apple(191)/Apple(192)/Apple(193)/Apple(194)/Apple(195)/Apple(196)/Apple(197)/Apple(198)/Apple(199)/Apple(200)/Apple(201)/Apple(202)/Apple(203)
+  ops 10                       -> 0x19e7f6f48  PERSIST_WAL
+  ops 12                       -> 0x19e7f6f68  VFSNAME
+  ops 13                       -> 0x19e7f7080  POWERSAFE_OVERWRITE
+  ops 16                       -> 0x19e7f7038  TEMPFILENAME
+  ops 18                       -> 0x19e7f6d84  MMAP_SIZE
+  ops 20                       -> 0x19e7f6e88  HAS_MOVED
+  ops 34                       -> 0x19e7f6e48  LOCK_TIMEOUT
+  ops 40                       -> 0x19e7f6cb8  EXTERNAL_READER
+  ops 43                       -> 0x19e7f6f90  NULL_IO
+  ops 44                       -> 0x19e7f6fb0  BLOCK_ON_CONNECT
+  ops 101                      -> 0x19e7f70e0  Apple(101)
+  ops 102                      -> 0x19e7f70a0  Apple(102)
+  ops 103                      -> 0x19e7f6c54  Apple(103)
+  ops 104                      -> 0x19e7f6e6c  Apple(104)
+  ops 106                      -> 0x19e7f70f0  Apple(106)
+  ops 107                      -> 0x19e7f6ca8  Apple(107)
+  ops 108                      -> 0x19e7f6e3c  Apple(108)
+  (toutes les autres ops 1..203 -> 0x19e7f7dbc, retour SQLITE_NOTFOUND)
+  7 ops Apple : 101 -> 0x19e7f70e0 ; 102 -> 0x19e7f70a0 ; 103 -> 0x19e7f6c54 ; 104 -> 0x19e7f6e6c ;
+                106 -> 0x19e7f70f0 ; 107 -> 0x19e7f6ca8 ; 108 -> 0x19e7f6e3c
+
+C. Chaine _rename : xFileControl -> 0x19e834db0 -> 0x19e836148 -> bl 0x1a00d9490 (_rename)
+  site d'appel de 0x19e834db0 : 0x19e7f7154 (cas op=2/3 a 0x19e7f6be0, pMethods == table 0x1e4153ce0)
+  0x19e834db0 (1824 o) : helper de "lock proxy" (chaines "sqliteplocks", ":auto:") ;
+     ldr x24,[x0,#0x28] ; ldr w8,[x24,#0x28] ; cbz w8 ; ... bl 0x19e836148(x0, &tag16_zero, 1)
+  0x19e836148 (0x4ec o) : "break stale lock" :
+     - x21 = [[x0+0x28]] (sqlite3_file interne) ; xLock (blraaz [x21]+0x38) en boucle (w0==5 SQLITE_BUSY)
+     - aSyscall.fstat(fd=[x21+0x18], buf=sp+0x60) : compare st_ctimespec (buf+0x30/+0x38) entre iterations
+     - aSyscall.pread(fd=[x21+0x18], buf=sp+0x130, 0x411, 0) : exige octet 0 == 2 et 16 octets a +1 == tag (x26)
+     - chemin = [[x0+0x28]+8] (pointeur de chaine interne) ; strlcpy 0x400 (refus si len hors [6,0x400] : "path error") ; 5 derniers octets remplaces par "break"
+     - guarded open (0x2000a02 = O_RDWR|O_CREAT|O_EXCL|O_CLOEXEC) ; aSyscall.pwrite(fd, buf, 0x411, 0) ; close
+     - bl 0x1a00d9490 (_rename) a 0x19e8363ec : rename(<chemin...break>, <chemin>)
+     - echecs journalises : "path error (len %d)", "read error (len %d)", "create failed (%d)", "write failed (%d)",
+       "rename failed (%d)", "broke stale lock on %s", "failed to break stale lock on %s, %s"
+  -> rename(ancien, nouveau) est reserve a "<chemin>-lock" -> "<chemin>-break" (inversion du suffixe) ;
+     les 2 chemins viennent du champ interne [[pFile+0x28]+8], PAS de pArg (x2) ;
+     conditions : op=2, pMethods == 0x1e4153ce0, xLock OK, fstat/pre read coherents, open O_CREAT|O_EXCL OK.
+
+D. Sites a 2 arguments-valeur derives de A0 dans l'univers signe (scan_ext, jop-step2)
+  T=0x19e7e80e0 site=0x19e7e8378 bl 0x1a00db260 V=2 args=[U, V64(L[L[A0+0x88]+0x18]), V64(L[A0+0x8]), U, U, U]
+  T=0x19e7e80e0 site=0x19e7e861c bl 0x1a00db260 V=2 args=[U, V64(L[L[A0+0x98]+0x18]), V64(L[A0+0x8]), U, U, U]
+  T=0x19e8c0834 site=0x19e8c08e0 bl 0x1a00cf680 V=2 args=[V64(L[A0+0x78]), V64(L[A0+0x40]), U, U, U, U]
+  T=0x19e92e860 site=0x19e92e8c8 bl 0x1a00d9120 V=2 args=[V64(L[A0+0x8]), V64(L[L[A0+0x0]+0x28]), C, U, U, U]
+  (les 3 seuls sites V=2 ; 0 site V>=3 ; 428 sites bl 0x1a00... dont 3 seulement V=2)
+
+E. Autres stubs sensibles
+  dlopen/dlsym 0x1a00d5170/0x1a00d3240 : unique fonction 0x19e8032e4 (120 o, NON cible signee, hors closure) ;
+    dlopen("/usr/lib/libcompression.dylib", 8=RTLD_GLOBAL) puis dlsym compression_stream_init/process/destroy.
+  archive : __sqlite3_apple_archive 0x19e800b18 (6632 o), __sqlite3_apple_unarchive 0x19e8025d8 (3340 o),
+    __sqlite3_apple_archive_type 0x19e800730 (568 o) : exportes, AUCUN slot signe ne les vise, hors closure bl.
+  _write 0x1a00d1370 : 11 sites ; dans la closure : uniquement le wrapper aSyscall.write 0x19e833368 (cible signee).
+    Les autres (0x19e800b18, 0x19e8025d8, 0x19e803550/594/980) sont dans les fonctions archive (hors closure).
+  _pwrite 0x1a00d9440 : 2 sites : wrapper 0x19e833394 (cible signee) et 0x19e83780c (closure, pwrite de 4 o interne).
+  _open 0x1a00d04f0 : 7 fonctions ; closure/targets : wrapper 0x19e8332ec, 0x19e8334c0, 0x19e834784 ;
+    non closure : archive 0x19e800b18/0x19e8025d8/0x19e800730/0x19e803980.
+  ___mac_syscall 0x1a00f8430 : site 0x19e795804 dans unixOpen 0x19e794bdc (cible signee) :
+    __mac_syscall("vnguard", 1, &args) = controle MAC du noyau (vnode guard), argv fixe.
+  _sandbox_check 0x1a00d08f0 : site 0x19e83a568 dans 0x19e83a3b8 (closure via 0x19e7949d4) : sandbox_check(...,"file-read-metadata").
+  _csops 0x1a00f84a0 : 0x19e856194 dans 0x19e856158 (hors closure) : verification de signature interne (os_variant).
+  _vm_deallocate 0x1a00db260 : sites 0x19e7e8378 et 0x19e7e861c dans 0x19e7e80e0 (cible signee, slot 0x1e41545a8) :
+    vm_deallocate(*mach_task_self, [x20+0x18], [x19+8]) = liberateur memoire interne (tas VDBE).
+  _vm_allocate 0x1a00f86a0 : 0x19e7ab5b4 dans 0x19e7ab330 (cible signee, slot 0x1e4154588) : allocateur interne.
+  _fseek 0x1a00d9120 : site 0x19e92e8c8 dans 0x19e92e860 (cible signee, slot 0x1ef3ab270, table CSV) :
+    fseek(FILE*=[x19+8], off=[x20+0x28], 0) ; module CSV (0x19e92d15c, 0x19e92e44c...) : fopen("rb") en 0x19e92ed08.
+  _fopen 0x1a00cf4c0 : 3 fonctions (CSV 0x19e92ec68 [closure] ; sqllog 0x19e92fb90/0x19e930058 [hors closure]).
+  _copyfile 0x1a00d8f80 : 0x19e820568 (hors closure). _fcopyfile 0x1a00f8500 : 0x19e7f87d8 (xFileControl, op 101 "replace database").
+  _mkstemp 0x1a00f85d0 : xFileControl 0x19e7f7614/0x19e7f871c (truncate/replace database) + archive 0x19e800b18.
+
+F. Comptes : 521 cibles signees libsqlite3 (auth_div0.tsv, owner libsqlite3) ; 137 T avec appels de stubs (scan_ext).

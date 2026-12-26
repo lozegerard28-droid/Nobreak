@@ -1,0 +1,1 @@
+VACUUM main INTO '/tmp/cve154739-lab/out_t.db': rc=0 extended=0 err=(none)

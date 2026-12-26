@@ -1,0 +1,347 @@
+== func 0x19e8371e8..0x19e837750 (346 insns) func_0x19e8371e8
+19e8371e8  pacibsp                                            
+19e8371ec  sub      sp, sp, #0x70                             
+19e8371f0  stp      x24, x23, [sp, #0x30]                     
+19e8371f4  stp      x22, x21, [sp, #0x40]                     
+19e8371f8  stp      x20, x19, [sp, #0x50]                     
+19e8371fc  stp      x29, x30, [sp, #0x60]                     
+19e837200  add      x29, sp, #0x60                            
+19e837204  mov      x19, x2                                   
+19e837208  mov      x22, x1                                   
+19e83720c  mov      x21, x0                                   
+19e837210  stp      xzr, xzr, [sp, #8]                        
+19e837214  str      xzr, [sp, #0x18]                          
+19e837218  bl       #0x19e7917f0                                 ; CALL _sqlite3_initialize
+19e83721c  cbz      w0, #0x19e837228                          
+19e837220  mov      w0, #7                                    
+19e837224  b        #0x19e8373c8                              
+19e837228  mov      x1, #0x3213                               
+19e83722c  movk     x1, #0x3a5d, lsl #16                      
+19e837230  movk     x1, #0x40, lsl #32                        
+19e837234  movk     x1, #0x102, lsl #48                       
+19e837238  mov      w0, #0x10                                 
+19e83723c  bl       #0x19e807130                                 ; CALL func_0x19e807130
+19e837240  cbz      x0, #0x19e837220                          
+19e837244  mov      x20, x0                                   
+19e837248  stp      xzr, xzr, [x0]                            
+19e83724c  ldr      x0, [x21, #0x38]                          
+19e837250  ldr      x8, [x21, #8]                             
+19e837254  ldr      x3, [x8, #0x18]                           
+19e837258  orr      w2, w22, #6                               
+19e83725c  mov      x1, x20                                   
+19e837260  bl       #0x19e79099c                                 ; CALL func_0x19e79099c
+19e837264  cbz      w0, #0x19e837350                          
+19e837268  mov      x21, x0                                   
+19e83726c  ldr      w8, [x20, #8]                             
+19e837270  cbz      w8, #0x19e8372cc                          
+19e837274  str      xzr, [sp, #0x28]                          
+19e837278  ldr      x0, [x20]                                 
+19e83727c  adrp     x1, #0x19e939000                          
+19e837280  add      x1, x1, #0x502                               ; STR 'main'
+19e837284  add      x3, sp, #0x28                             
+19e837288  mov      w2, #7                                    
+19e83728c  bl       #0x19e81df90                                 ; CALL _sqlite3_file_control
+19e837290  cbnz     w0, #0x19e8372cc                          
+19e837294  ldr      x0, [sp, #0x28]                           
+19e837298  ldr      x8, [x0]                                  
+19e83729c  ldr      x8, [x8, #0x70]                           
+19e8372a0  mov      w1, #2                                    
+19e8372a4  mov      w2, #1                                    
+19e8372a8  mov      w3, #9                                    
+19e8372ac  blraaz   x8                                        
+19e8372b0  ldr      x0, [sp, #0x28]                           
+19e8372b4  ldr      x8, [x0]                                  
+19e8372b8  ldr      x8, [x8, #0x70]                           
+19e8372bc  mov      w1, #3                                    
+19e8372c0  mov      w2, #5                                    
+19e8372c4  mov      w3, #9                                    
+19e8372c8  blraaz   x8                                        
+19e8372cc  ldr      x0, [x20]                                 
+19e8372d0  mov      w1, #0                                    
+19e8372d4  bl       #0x19e819e44                                 ; CALL func_0x19e819e44
+19e8372d8  adrp     x8, #0x1edec2000                          
+19e8372dc  ldr      w8, [x8, #0x1e8]                             ; MEM 0x1edec21e8
+19e8372e0  cbz      w8, #0x19e8373ac                          
+19e8372e4  adrp     x22, #0x1edec5000                         
+19e8372e8  ldr      x0, [x22, #0xbf0]                            ; MEM 0x1edec5bf0
+19e8372ec  cbz      x0, #0x19e8372fc                          
+19e8372f0  adrp     x8, #0x1edec2000                          
+19e8372f4  ldr      x8, [x8, #0x280]                             ; MEM 0x1edec2280
+19e8372f8  blraaz   x8                                        
+19e8372fc  adrp     x23, #0x1edec2000                         
+19e837300  add      x23, x23, #0x218                             ; 0x1edec2218
+19e837304  ldr      x8, [x23, #0x10]                             ; MEM 0x1edec2228
+19e837308  mov      x0, x20                                   
+19e83730c  blraaz   x8                                        
+19e837310  adrp     x8, #0x1edec5000                          
+19e837314  add      x8, x8, #0xa50                               ; 0x1edec5a50
+19e837318  ldr      x9, [x8]                                     ; MEM 0x1edec5a50
+19e83731c  sub      x9, x9, w0, sxtw                          
+19e837320  str      x9, [x8]                                  
+19e837324  ldr      x9, [x8, #0x48]                              ; MEM 0x1edec5a98
+19e837328  sub      x9, x9, #1                                
+19e83732c  str      x9, [x8, #0x48]                           
+19e837330  ldr      x8, [x23]                                    ; MEM 0x1edec2218
+19e837334  mov      x0, x20                                   
+19e837338  blraaz   x8                                        
+19e83733c  ldr      x0, [x22, #0xbf0]                            ; MEM 0x1edec5bf0
+19e837340  cbz      x0, #0x19e8373bc                          
+19e837344  adrp     x8, #0x1edec2000                          
+19e837348  ldr      x8, [x8, #0x290]                             ; MEM 0x1edec2290
+19e83734c  b        #0x19e8373b8                              
+19e837350  ldr      w3, [x21, #0xb0]                          
+19e837354  cmp      w3, #1                                    
+19e837358  b.lt     #0x19e837374                              
+19e83735c  ldr      x0, [x20]                                 
+19e837360  ldr      x2, [x21, #0xb8]                          
+19e837364  mov      x1, #0                                    
+19e837368  mov      x4, #0                                    
+19e83736c  bl       #0x19e83100c                                 ; CALL _sqlite3_key_v3
+19e837370  cbnz     w0, #0x19e837268                          
+19e837374  mov      w21, #0x925                               
+19e837378  movk     w21, #3, lsl #16                          
+19e83737c  ldr      x22, [x20]                                
+19e837380  cbz      x22, #0x19e8373e0                         
+19e837384  ldrb     w8, [x22, #0x71]                             ; MEM 0x1edec5071
+19e837388  cmp      w8, #0xba                                 
+19e83738c  b.eq     #0x19e8373a0                              
+19e837390  cmp      w8, #0x76                                 
+19e837394  b.eq     #0x19e8373ec                              
+19e837398  cmp      w8, #0x6d                                 
+19e83739c  b.ne     #0x19e837420                              
+19e8373a0  adrp     x8, #0x19e93a000                          
+19e8373a4  add      x8, x8, #0x67a                               ; STR 'unopened'
+19e8373a8  b        #0x19e837428                              
+19e8373ac  adrp     x8, #0x1edec2000                          
+19e8373b0  ldr      x8, [x8, #0x218]                             ; MEM 0x1edec2218
+19e8373b4  mov      x0, x20                                   
+19e8373b8  blraaz   x8                                        
+19e8373bc  mov      x20, #0                                   
+19e8373c0  mov      x0, x21                                   
+19e8373c4  str      x20, [x19]                                
+19e8373c8  ldp      x29, x30, [sp, #0x60]                     
+19e8373cc  ldp      x20, x19, [sp, #0x50]                     
+19e8373d0  ldp      x22, x21, [sp, #0x40]                     
+19e8373d4  ldp      x24, x23, [sp, #0x30]                     
+19e8373d8  add      sp, sp, #0x70                             
+19e8373dc  retab                                              
+19e8373e0  adrp     x8, #0x19e939000                          
+19e8373e4  add      x8, x8, #0xc7d                               ; STR 'NULL'
+19e8373e8  b        #0x19e837428                              
+19e8373ec  ldr      x0, [x22, #0x18]                             ; MEM 0x1edec5018
+19e8373f0  cbz      x0, #0x19e8375b8                          
+19e8373f4  adrp     x8, #0x1edec2000                          
+19e8373f8  ldr      x8, [x8, #0x280]                             ; MEM 0x1edec2280
+19e8373fc  blraaz   x8                                        
+19e837400  ldr      x0, [x22, #0x18]                             ; MEM 0x1edec5018
+19e837404  mov      w8, #-1                                   
+19e837408  str      w8, [x22, #0x58]                          
+19e83740c  cbz      x0, #0x19e837444                          
+19e837410  adrp     x8, #0x1edec2000                          
+19e837414  ldr      x8, [x8, #0x290]                             ; MEM 0x1edec2290
+19e837418  blraaz   x8                                        
+19e83741c  b        #0x19e837444                              
+19e837420  adrp     x8, #0x19e941000                          
+19e837424  add      x8, x8, #0xb6e                               ; STR 'invalid'
+19e837428  str      x8, [sp]                                  
+19e83742c  adrp     x1, #0x19e93a000                          
+19e837430  add      x1, x1, #0x683                               ; STR 'API call with %s database connection pointer'
+19e837434  mov      w0, #0x15                                 
+19e837438  bl       #0x19e7ab014                                 ; CALL _sqlite3_log
+19e83743c  add      w0, w21, #0xa4b                           
+19e837440  bl       #0x19e805e40                                 ; CALL func_0x19e805e40
+19e837444  stp      xzr, xzr, [sp, #8]                        
+19e837448  ldr      x21, [x20]                                
+19e83744c  cbz      x21, #0x19e837478                         
+19e837450  ldrb     w8, [x21, #0x71]                          
+19e837454  cmp      w8, #0xba                                 
+19e837458  b.eq     #0x19e83746c                              
+19e83745c  cmp      w8, #0x76                                 
+19e837460  b.eq     #0x19e837484                              
+19e837464  cmp      w8, #0x6d                                 
+19e837468  b.ne     #0x19e8374d4                              
+19e83746c  adrp     x8, #0x19e93a000                          
+19e837470  add      x8, x8, #0x67a                               ; STR 'unopened'
+19e837474  b        #0x19e8374dc                              
+19e837478  adrp     x8, #0x19e939000                          
+19e83747c  add      x8, x8, #0xc7d                               ; STR 'NULL'
+19e837480  b        #0x19e8374dc                              
+19e837484  ldr      x0, [x21, #0x18]                          
+19e837488  cbz      x0, #0x19e8375c4                          
+19e83748c  adrp     x8, #0x1edec2000                          
+19e837490  ldr      x8, [x8, #0x280]                             ; MEM 0x1edec2280
+19e837494  blraaz   x8                                        
+19e837498  ldr      x0, [x21, #0x18]                          
+19e83749c  adrp     x16, #0x19e837000                         
+19e8374a0  add      x16, x16, #0xdd4                             ; 0x19e837dd4
+19e8374a4  paciza   x16                                       
+19e8374a8  str      x16, [x21, #0x298]                        
+19e8374ac  add      x8, sp, #8                                
+19e8374b0  str      x8, [x21, #0x2a0]                         
+19e8374b4  str      x21, [x21, #0x2a8]                        
+19e8374b8  str      wzr, [x21, #0x2b0]                        
+19e8374bc  str      wzr, [x21, #0x314]                        
+19e8374c0  cbz      x0, #0x19e8374fc                          
+19e8374c4  adrp     x8, #0x1edec2000                          
+19e8374c8  ldr      x8, [x8, #0x290]                             ; MEM 0x1edec2290
+19e8374cc  blraaz   x8                                        
+19e8374d0  b        #0x19e8374fc                              
+19e8374d4  adrp     x8, #0x19e941000                          
+19e8374d8  add      x8, x8, #0xb6e                               ; STR 'invalid'
+19e8374dc  str      x8, [sp]                                  
+19e8374e0  adrp     x1, #0x19e93a000                          
+19e8374e4  add      x1, x1, #0x683                               ; STR 'API call with %s database connection pointer'
+19e8374e8  mov      w0, #0x15                                 
+19e8374ec  bl       #0x19e7ab014                                 ; CALL _sqlite3_log
+19e8374f0  mov      w0, #0x925                                
+19e8374f4  movk     w0, #3, lsl #16                           
+19e8374f8  bl       #0x19e805e40                                 ; CALL func_0x19e805e40
+19e8374fc  ldr      x0, [x20]                                 
+19e837500  adrp     x1, #0x19e939000                          
+19e837504  add      x1, x1, #0x704                               ; STR 'BEGIN EXCLUSIVE'
+19e837508  mov      x2, #0                                    
+19e83750c  mov      x3, #0                                    
+19e837510  mov      x4, #0                                    
+19e837514  bl       #0x19e797f74                                 ; CALL _sqlite3_exec
+19e837518  cbnz     w0, #0x19e837268                          
+19e83751c  str      xzr, [sp, #0x28]                          
+19e837520  ldr      x0, [x20]                                 
+19e837524  adrp     x1, #0x19e93a000                          
+19e837528  add      x1, x1, #0xfcf                               ; STR 'PRAGMA main.journal_mode'
+19e83752c  add      x5, sp, #0x28                             
+19e837530  mov      w2, #-1                                   
+19e837534  mov      w3, #0                                    
+19e837538  mov      x4, #0                                    
+19e83753c  mov      x6, #0                                    
+19e837540  bl       #0x19e79847c                                 ; CALL func_0x19e79847c
+19e837544  cbnz     w0, #0x19e837268                          
+19e837548  str      wzr, [x20, #8]                            
+19e83754c  ldr      x21, [sp, #0x28]                          
+19e837550  mov      x0, x21                                   
+19e837554  bl       #0x19e7be468                                 ; CALL _sqlite3_step
+19e837558  cmp      w0, #0x64                                 
+19e83755c  b.ne     #0x19e837614                              
+19e837560  mov      x0, x21                                   
+19e837564  mov      w1, #0                                    
+19e837568  bl       #0x19e7e1ddc                                 ; CALL _sqlite3_column_text
+19e83756c  cbz      x0, #0x19e837614                          
+19e837570  mov      x22, x0                                   
+19e837574  bl       #0x1a00d09e0                                 ; CALL __platform_strlen
+19e837578  cmp      x0, #3                                    
+19e83757c  b.ne     #0x19e837614                              
+19e837580  ldrb     w8, [x22]                                    ; MEM 0x1edec5000
+19e837584  and      w9, w8, #0xffffffdf                       
+19e837588  cmp      w9, #0x57                                 
+19e83758c  b.ne     #0x19e8375ec                              
+19e837590  ldrb     w8, [x22, #1]                                ; MEM 0x1edec5001
+19e837594  and      w9, w8, #0xffffffdf                       
+19e837598  cmp      w9, #0x41                                 
+19e83759c  b.ne     #0x19e8375f4                              
+19e8375a0  ldrb     w8, [x22, #2]                                ; MEM 0x1edec5002
+19e8375a4  and      w9, w8, #0xffffffdf                       
+19e8375a8  cmp      w9, #0x4c                                 
+19e8375ac  b.eq     #0x19e83760c                              
+19e8375b0  mov      w9, #0x6c                                 
+19e8375b4  b        #0x19e8375f8                              
+19e8375b8  mov      w8, #-1                                   
+19e8375bc  str      w8, [x22, #0x58]                          
+19e8375c0  b        #0x19e837444                              
+19e8375c4  adrp     x16, #0x19e837000                         
+19e8375c8  add      x16, x16, #0xdd4                             ; 0x19e837dd4
+19e8375cc  paciza   x16                                       
+19e8375d0  str      x16, [x21, #0x298]                        
+19e8375d4  add      x8, sp, #8                                
+19e8375d8  str      x8, [x21, #0x2a0]                         
+19e8375dc  str      x21, [x21, #0x2a8]                        
+19e8375e0  str      wzr, [x21, #0x2b0]                        
+19e8375e4  str      wzr, [x21, #0x314]                        
+19e8375e8  b        #0x19e8374fc                              
+19e8375ec  mov      w9, #0x77                                 
+19e8375f0  b        #0x19e8375f8                              
+19e8375f4  mov      w9, #0x61                                 
+19e8375f8  adrp     x10, #0x19e931000                         
+19e8375fc  add      x10, x10, #0x28f                             ; 0x19e93128f
+19e837600  ldrb     w8, [x10, w8, uxtw]                          ; MEM 0x19e93128f
+19e837604  cmp      w9, w8                                    
+19e837608  b.ne     #0x19e837614                              
+19e83760c  mov      w8, #1                                    
+19e837610  str      w8, [x20, #8]                             
+19e837614  mov      x0, x21                                   
+19e837618  bl       #0x19e7a68dc                                 ; CALL _sqlite3_finalize
+19e83761c  cbnz     w0, #0x19e837268                          
+19e837620  ldr      w8, [x20, #8]                             
+19e837624  cbz      w8, #0x19e8376b8                          
+19e837628  ldr      x0, [x20]                                 
+19e83762c  adrp     x1, #0x19e939000                          
+19e837630  add      x1, x1, #0x77d                               ; STR 'COMMIT'
+19e837634  mov      x2, #0                                    
+19e837638  mov      x3, #0                                    
+19e83763c  mov      x4, #0                                    
+19e837640  bl       #0x19e797f74                                 ; CALL _sqlite3_exec
+19e837644  cbnz     w0, #0x19e837268                          
+19e837648  ldr      x0, [x20]                                 
+19e83764c  stp      xzr, xzr, [sp, #0x20]                     
+19e837650  adrp     x1, #0x19e939000                          
+19e837654  add      x1, x1, #0x502                               ; STR 'main'
+19e837658  add      x3, sp, #0x28                             
+19e83765c  mov      w2, #7                                    
+19e837660  bl       #0x19e81df90                                 ; CALL _sqlite3_file_control
+19e837664  cbnz     w0, #0x19e837268                          
+19e837668  ldr      x21, [sp, #0x28]                          
+19e83766c  ldr      x8, [x21]                                 
+19e837670  ldr      x22, [x8, #0x70]                             ; MEM 0x19e941bde
+19e837674  mov      x0, x21                                   
+19e837678  mov      w1, #2                                    
+19e83767c  mov      w2, #1                                    
+19e837680  mov      w3, #0xa                                  
+19e837684  blraaz   x22                                       
+19e837688  cmp      w0, #5                                    
+19e83768c  b.ne     #0x19e8376c0                              
+19e837690  ldr      x8, [sp, #8]                              
+19e837694  cbz      x8, #0x19e8376b0                          
+19e837698  ldr      x0, [sp, #0x10]                           
+19e83769c  ldr      w1, [sp, #0x18]                           
+19e8376a0  add      w9, w1, #1                                
+19e8376a4  str      w9, [sp, #0x18]                           
+19e8376a8  blraaz   x8                                        
+19e8376ac  cbnz     w0, #0x19e837674                          
+19e8376b0  mov      w21, #5                                   
+19e8376b4  b        #0x19e83726c                              
+19e8376b8  mov      w0, #0                                    
+19e8376bc  b        #0x19e8373c4                              
+19e8376c0  cbnz     w0, #0x19e837268                          
+19e8376c4  ldr      x0, [sp, #0x28]                           
+19e8376c8  ldr      x8, [x0]                                  
+19e8376cc  ldr      x8, [x8, #0x68]                              ; MEM 0x19e941bd6
+19e8376d0  add      x4, sp, #0x20                             
+19e8376d4  mov      w1, #0                                    
+19e8376d8  mov      w2, #0x8000                               
+19e8376dc  mov      w3, #1                                    
+19e8376e0  blraaz   x8                                        
+19e8376e4  cbnz     w0, #0x19e837268                          
+19e8376e8  ldp      x8, x21, [sp, #0x20]                      
+19e8376ec  movi     v0.2d, #0000000000000000                  
+19e8376f0  stp      q0, q0, [x8]                              
+19e8376f4  ldr      x8, [x21]                                 
+19e8376f8  ldr      x22, [x8, #0x70]                             ; MEM 0x19e941bde
+19e8376fc  mov      x0, x21                                   
+19e837700  mov      w1, #3                                    
+19e837704  mov      w2, #5                                    
+19e837708  mov      w3, #0xa                                  
+19e83770c  blraaz   x22                                       
+19e837710  cmp      w0, #5                                    
+19e837714  b.ne     #0x19e837744                              
+19e837718  ldr      x8, [sp, #8]                              
+19e83771c  cbz      x8, #0x19e8376b0                          
+19e837720  ldr      x0, [sp, #0x10]                           
+19e837724  ldr      w1, [sp, #0x18]                           
+19e837728  add      w9, w1, #1                                
+19e83772c  str      w9, [sp, #0x18]                           
+19e837730  blraaz   x8                                        
+19e837734  mov      x8, x0                                    
+19e837738  mov      w0, #5                                    
+19e83773c  cbnz     w8, #0x19e8376fc                          
+19e837740  b        #0x19e837268                              
+19e837744  mov      x21, x0                                   
+19e837748  cbnz     w0, #0x19e83726c                          
+19e83774c  b        #0x19e8373c4                              

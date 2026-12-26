@@ -1,0 +1,508 @@
+==============================================================================
+1) Table aSyscall de libsqlite3 27.3 (base 0x1ef3aaaa0, pas 0x18, 29 entrées comme l'amalgame 3.54.0)
+   [name_ptr (non signé)] [pCurrent (signé auth=1, clé IA, div=0)] [pDefault (0 dans le fichier)]
+  i= 0 slot=0x1ef3aaaa8 name='open'           pCurrent=0x19e8332ec  (libsqlite3) word=0x802000001e8332ec
+  i= 1 slot=0x1ef3aaac0 name='close'          pCurrent=0x19e83334c  (libsqlite3) word=0x802000001e83334c
+  i= 2 slot=0x1ef3aaad8 name='access'         pCurrent=0x23fd895c4  (libsystem/cache) word=0x80200000bfd895c4
+  i= 3 slot=0x1ef3aaaf0 name='getcwd'         pCurrent=0x18953cf94  (libsystem/cache) word=0x802000000953cf94
+  i= 4 slot=0x1ef3aab08 name='stat'           pCurrent=0x23fd8983c  (libsystem/cache) word=0x80200000bfd8983c
+  i= 5 slot=0x1ef3aab20 name='fstat'          pCurrent=0x23fd843d4  (libsystem/cache) word=0x80200000bfd843d4
+  i= 6 slot=0x1ef3aab38 name='ftruncate'      pCurrent=0x23fd8b354  (libsystem/cache) word=0x80200000bfd8b354
+  i= 7 slot=0x1ef3aab50 name='fcntl'          pCurrent=0x23fd88bd0  (libsystem/cache) word=0x80200000bfd88bd0
+  i= 8 slot=0x1ef3aab68 name='read'           pCurrent=0x23fd88ee0  (libsystem/cache) word=0x80200000bfd88ee0
+  i= 9 slot=0x1ef3aab80 name='pread'          pCurrent=0x23fd841d8  (libsystem/cache) word=0x80200000bfd841d8
+  i=10 slot=0x1ef3aab98 name='pread64'        pCurrent=NULL         (NULL) word=0x0000000000000000
+  i=11 slot=0x1ef3aabb0 name='write'          pCurrent=0x19e833368  (libsqlite3) word=0x802000001e833368
+  i=12 slot=0x1ef3aabc8 name='pwrite'         pCurrent=0x19e833394  (libsqlite3) word=0x802000001e833394
+  i=13 slot=0x1ef3aabe0 name='pwrite64'       pCurrent=NULL         (NULL) word=0x0000000000000000
+  i=14 slot=0x1ef3aabf8 name='fchmod'         pCurrent=0x23fd8bbf4  (libsystem/cache) word=0x80200000bfd8bbf4
+  i=15 slot=0x1ef3aac10 name='fallocate'      pCurrent=NULL         (NULL) word=0x0000000000000000
+  i=16 slot=0x1ef3aac28 name='unlink'         pCurrent=0x23fd89490  (libsystem/cache) word=0x80200000bfd89490
+  i=17 slot=0x1ef3aac40 name='openDirectory'  pCurrent=0x19e7a8370  (libsqlite3) word=0x802000001e7a8370
+  i=18 slot=0x1ef3aac58 name='mkdir'          pCurrent=0x23fd89438  (libsystem/cache) word=0x80200000bfd89438
+  i=19 slot=0x1ef3aac70 name='rmdir'          pCurrent=0x23fd88b20  (libsystem/cache) word=0x80200000bfd88b20
+  i=20 slot=0x1ef3aac88 name='fchown'         pCurrent=0x23fd885c4  (libsystem/cache) word=0x80200000bfd885c4
+  i=21 slot=0x1ef3aaca0 name='geteuid'        pCurrent=0x23fd89b18  (libsystem/cache) word=0x80200000bfd89b18
+  i=22 slot=0x1ef3aacb8 name='mmap'           pCurrent=0x23fd89d8c  (libsystem/cache) word=0x80200000bfd89d8c
+  i=23 slot=0x1ef3aacd0 name='munmap'         pCurrent=0x23fd8a344  (libsystem/cache) word=0x80200000bfd8a344
+  i=24 slot=0x1ef3aace8 name='mremap'         pCurrent=NULL         (NULL) word=0x0000000000000000
+  i=25 slot=0x1ef3aad00 name='getpagesize'    pCurrent=0x19e8333c8  (libsqlite3) word=0x802000001e8333c8
+  i=26 slot=0x1ef3aad18 name='readlink'       pCurrent=0x23fd88a70  (libsystem/cache) word=0x80200000bfd88a70
+  i=27 slot=0x1ef3aad30 name='lstat'          pCurrent=0x23fd8961c  (libsystem/cache) word=0x80200000bfd8961c
+  i=28 slot=0x1ef3aad48 name='ioctl'          pCurrent=NULL         (NULL) word=0x0000000000000000
+  pread64 / pwrite64 / fallocate / mremap / ioctl : pCurrent = 0 (inutilisés)
+  -> pas de rename, link, symlink, chown, utimes, setxattr dans la table (29 entrées).
+==============================================================================
+2) Enveloppes embarquées dans libsqlite3 (cibles potentielles de F)
+-- open 0x19e8332ec : branche normale = open(path=x0, flags=w1, mode=x2) via stub
+   0x1a00d04f0 ; la branche trace (si [0x1edec5b08]|[0x1edec5b10] != 0) n'est pas
+   prise par défaut (flags sqlite3_os_trace à 0). x2 = mode (unitairement utilisé
+   seulement si flags & O_CREAT). Retour w0 = fd.
+  0x19e8332ec  pacibsp  
+  0x19e8332f0  sub      sp, sp, #0x20
+  0x19e8332f4  stp      x29, x30, [sp, #0x10]
+  0x19e8332f8  add      x29, sp, #0x10
+  0x19e8332fc  adrp     x8, #0x1edec5000
+  0x19e833300  ldr      x8, [x8, #0xb10]
+  0x19e833304  adrp     x9, #0x1edec5000
+  0x19e833308  ldr      x9, [x9, #0xb08]
+  0x19e83330c  orr      x8, x8, x9
+  0x19e833310  cbz      x8, #0x19e833338
+  0x19e833314  mov      w9, #0x9000000
+  0x19e833318  str      x2, [sp]
+  0x19e83331c  adrp     x8, #0x1eba97000
+  0x19e833320  add      x8, x8, #0xe98
+  0x19e833324  orr      w3, w1, w9
+  0x19e833328  mov      x1, x8
+  0x19e83332c  mov      w2, #0xf
+  0x19e833330  bl       #0x1a00f8570
+  0x19e833334  b        #0x19e833340
+  0x19e833338  str      x2, [sp]
+  0x19e83333c  bl       #0x1a00d04f0
+  0x19e833340  ldp      x29, x30, [sp, #0x10]
+  0x19e833344  add      sp, sp, #0x20
+-- write 0x19e833368 : conserve (x0, x1, x2) et branche sur le stub 0x1a00d1370
+  0x19e833368  mov      x3, x2
+  0x19e83336c  mov      x2, x1
+  0x19e833370  adrp     x8, #0x1edec5000
+  0x19e833374  ldr      x8, [x8, #0xb28]
+  0x19e833378  cbz      x8, #0x19e833388
+  0x19e83337c  adrp     x1, #0x1eba97000
+  0x19e833380  add      x1, x1, #0xe98
+  0x19e833384  b        #0x1a00f8590
+  0x19e833388  mov      x1, x2
+  0x19e83338c  mov      x2, x3
+  0x19e833390  b        #0x1a00d1370
+  0x19e833394  mov      x4, x3
+-- pwrite 0x19e833394 : conserve (x0, x1, x2, x3) -> stub 0x1a00d9440
+  0x19e833394  mov      x4, x3
+  0x19e833398  mov      x3, x2
+  0x19e83339c  mov      x2, x1
+  0x19e8333a0  adrp     x8, #0x1edec5000
+  0x19e8333a4  ldr      x8, [x8, #0xb20]
+  0x19e8333a8  cbz      x8, #0x19e8333b8
+  0x19e8333ac  adrp     x1, #0x1eba97000
+  0x19e8333b0  add      x1, x1, #0xe98
+  0x19e8333b4  b        #0x1a00f8580
+  0x19e8333b8  mov      x1, x2
+  0x19e8333bc  mov      x2, x3
+  0x19e8333c0  mov      x3, x4
+  0x19e8333c4  b        #0x1a00d9440
+-- robust_open 0x19e8334c0(path=x0, flags=w1, mode=w2, w3, w4) : choisit
+   mode 0644 si w2==0, appelle aSyscall.open (x0, x1, x2) au site 0x19e833588
+   (ou en trace), boucle sur EINTR, renvoie le fd dans w0.
+  0x19e8334c0  pacibsp  
+  0x19e8334c4  sub      sp, sp, #0x130
+  0x19e8334c8  stp      x28, x27, [sp, #0xd0]
+  0x19e8334cc  stp      x26, x25, [sp, #0xe0]
+  0x19e8334d0  stp      x24, x23, [sp, #0xf0]
+  0x19e8334d4  stp      x22, x21, [sp, #0x100]
+  0x19e8334d8  stp      x20, x19, [sp, #0x110]
+  0x19e8334dc  stp      x29, x30, [sp, #0x120]
+  0x19e8334e0  add      x29, sp, #0x120
+  0x19e8334e4  mov      x20, x2
+  0x19e8334e8  mov      x22, x1
+  0x19e8334ec  mov      x19, x0
+  0x19e8334f0  cmp      w2, #0
+  0x19e8334f4  mov      w8, #0x1a4
+  0x19e8334f8  csel     w23, w8, w2, eq
+  0x19e8334fc  lsl      w8, w1, #0x16
+  0x19e833500  and      w8, w3, w8, asr #31
+  0x19e833504  stp      w4, w8, [sp, #0x28]
+  0x19e833508  mov      w8, #0xa00
+  0x19e83350c  and      w26, w1, w8
+  0x19e833510  adrp     x21, #0x1ef3aa000
+  0x19e833514  adrp     x24, #0x1ef3aa000
+  0x19e833518  add      x24, x24, #0xaa8
+  0x19e83351c  adrp     x27, #0x19e93a000
+  0x19e833520  add      x27, x27, #0x812
+  0x19e833524  adrp     x28, #0x19e93a000
+  0x19e833528  add      x28, x28, #0x83d
+  0x19e83352c  b        #0x19e833564
+  0x19e833530  ldr      x8, [x24, #0x18]
+  0x19e833534  mov      x0, x25
+  0x19e833538  blraaz   x8
+  0x19e83353c  stp      x19, x25, [sp]
+-- openDirectory 0x19e7a8370 : aSyscall[17], signé copiable (slot 0x1ef3aac40,
+   mot 0x802000001e7a8370). 2 arguements : (const char *chemin = x0, int *pFd = x1).
+   Copie le chemin (%s), retire les '/' finaux, robust_open(x0, 0, 0, 0, 0) =
+   O_RDONLY (flags 0 en dur), puis `str w8,[x19]` = ÉCRIT LE FD (w0 de
+   robust_open) À L'ADRESSE [x1] CHOISIE. Si fd < 0 : message sqlite3_log
+   (donc un appel xLog/gadget imbriqué) puis retourne un pointeur non nul.
+  0x19e7a8374  stp      x24, x23, [sp, #-0x40]!
+  0x19e7a8378  stp      x22, x21, [sp, #0x10]
+  0x19e7a837c  stp      x20, x19, [sp, #0x20]
+  0x19e7a8380  stp      x29, x30, [sp, #0x30]
+  0x19e7a8384  add      x29, sp, #0x30
+  0x19e7a8388  sub      sp, sp, #0x490
+  0x19e7a838c  mov      x19, x1
+  0x19e7a8390  adrp     x8, #0x1e0158000
+  0x19e7a8394  ldr      x8, [x8, #0x968]
+  0x19e7a8398  ldr      x8, [x8]
+  0x19e7a839c  stur     x8, [x29, #-0x38]
+  0x19e7a83a0  str      x0, [sp]
+  0x19e7a83a4  adrp     x2, #0x19e939000
+  0x19e7a83a8  add      x2, x2, #0x7ac
+  0x19e7a83ac  add      x20, sp, #0x2f
+  0x19e7a83b0  add      x1, sp, #0x2f
+  0x19e7a83b4  mov      w0, #0x400
+  0x19e7a83b8  bl       #0x19e794b24
+  0x19e7a83bc  add      x0, sp, #0x2f
+  0x19e7a83c0  bl       #0x1a00d09e0
+  0x19e7a83c4  cmp      w0, #1
+  0x19e7a83c8  b.lt     #0x19e7a83ec
+  0x19e7a83cc  mov      w8, w0
+  0x19e7a83d0  add      x9, x20, x8
+  0x19e7a83d4  ldrb     w9, [x9]
+  0x19e7a83d8  cmp      w9, #0x2f
+  0x19e7a83dc  b.eq     #0x19e7a8408
+  0x19e7a83e0  sub      w0, w8, #1
+  0x19e7a83e4  cmp      w8, #2
+  0x19e7a83e8  b.ge     #0x19e7a83cc
+  0x19e7a83ec  ldrb     w8, [sp, #0x2f]
+  0x19e7a83f0  cmp      w8, #0x2f
+  0x19e7a83f4  b.eq     #0x19e7a8400
+  0x19e7a83f8  mov      w8, #0x2e
+  0x19e7a83fc  strb     w8, [sp, #0x2f]
+  0x19e7a8400  strb     wzr, [sp, #0x30]
+  0x19e7a8404  b        #0x19e7a8410
+  0x19e7a8408  add      x9, sp, #0x2f
+  0x19e7a840c  strb     wzr, [x9, x8]
+  0x19e7a8410  add      x21, sp, #0x2f
+  0x19e7a8414  add      x0, sp, #0x2f
+  0x19e7a8418  mov      w1, #0
+  0x19e7a841c  mov      w2, #0
+  0x19e7a8420  mov      w3, #0
+  0x19e7a8424  mov      w4, #0
+  0x19e7a8428  bl       #0x19e8334c0
+  0x19e7a842c  mov      x8, x0
+  0x19e7a8430  mov      w0, #0
+  0x19e7a8434  str      w8, [x19]
+  0x19e7a8438  tbz      w8, #0x1f, #0x19e7a84a0
+  0x19e7a843c  sub      x22, x29, #0x90
+  0x19e7a8440  mov      w23, #0xbb58
+   ... épilogue après 0x19e7a849c : retourne w0=0 si fd>=0, sinon x0=pointeur.
+-- close 0x19e83334c : w0=fd(x0) -> stub 0x1a00cf260 (ou trace). w1 = résidu.
+-- getpagesize 0x19e8333c8 : `mov w0,#0x1d ; bl 0x1a00de030` (non étudié).
+==============================================================================
+3) Méthodes mutex par défaut (sqlite3GlobalConfig.mutex, 0x1edec2240..0x1edec22a0)
+   Recopiées par sqlite3MutexInit inliné dans sqlite3_initialize (0x19e79184c..0x19e7919xx) :
+   - config.mutex : xMutexInit 0x2260, xMutexEnd 0x2268, xMutexAlloc 0x2270,
+     xMutexFree 0x2278, xMutexEnter 0x2280, xMutexTry 0x2288, xMutexLeave 0x2290,
+     Held/Notheld 0x2298/0x22a0 = 0 (offset = 0x1edec21ec + 0x74..0xb4).
+   - si bCoreMutex ([0x1edec21ec]) != 0 (défaut) : pthreadMutex* :
+       xMutexInit 0x19e831a60, xMutexEnd 0x19e831a68, xMutexAlloc 0x19e831a70,
+       xMutexFree 0x19e831bb4, xMutexEnter 0x19e831d64, xMutexTry 0x19e831e08,
+       xMutexLeave 0x19e831e44 (paciza calculés à l'init ; table non en données).
+   - sinon (bCoreMutex == 0) : noopMutex* 0x19e832040/48/50/58/5c/60/68.
+   pthreadMutexEnter 0x19e831d64 : ldr w8,[x0] ; cmn w8,#-1 ; ... ldr x0,[x0,#8] ;
+     ldr w8,[x0,#8] ; cmp #1 ; (bl 0x1a00f85f0 ou bl 0x1a00d0770) ; puis b 0x1a00f85e0
+     (w1=0) ou b 0x1a00dcb20 (w1=0x10000) : queue d'appel vers le stub pthread_mutex_lock.
+     -> x1..x7 au retour = résidus internes de libsystem_pthread (non contrôlés).
+  0x19e831d64  pacibsp  
+  0x19e831d68  stp      x20, x19, [sp, #-0x20]!
+  0x19e831d6c  stp      x29, x30, [sp, #0x10]
+  0x19e831d70  add      x29, sp, #0x10
+  0x19e831d74  ldr      w8, [x0]
+  0x19e831d78  cmn      w8, #1
+  0x19e831d7c  b.ne     #0x19e831da4
+  0x19e831d80  mov      x19, x0
+  0x19e831d84  ldr      x0, [x0, #8]
+  0x19e831d88  ldr      w8, [x0, #8]
+  0x19e831d8c  cmp      w8, #1
+  0x19e831d90  b.ne     #0x19e831df4
+  0x19e831d94  bl       #0x1a00f85f0
+  0x19e831d98  tbnz     w0, #0, #0x19e831dfc
+  0x19e831d9c  bl       #0x19e831f10
+  0x19e831da0  mov      x0, x19
+  0x19e831da4  ldr      x0, [x0, #8]
+  0x19e831da8  ldr      w8, [x0, #8]
+  0x19e831dac  cmp      w8, #1
+  0x19e831db0  b.ne     #0x19e831dd4
+  0x19e831db4  mov      w1, #0
+  0x19e831db8  ldp      x29, x30, [sp, #0x10]
+  0x19e831dbc  ldp      x20, x19, [sp], #0x20
+  0x19e831dc0  autibsp  
+  0x19e831dc4  eor      x16, x30, x30, lsl #1
+  0x19e831dc8  tbz      x16, #0x3e, #0x19e831dd0
+  0x19e831dcc  brk      #0xc471
+  0x19e831dd0  b        #0x1a00f85e0
+  0x19e831dd4  mov      w1, #0x10000
+  0x19e831dd8  ldp      x29, x30, [sp, #0x10]
+  0x19e831ddc  ldp      x20, x19, [sp], #0x20
+  0x19e831de0  autibsp  
+  0x19e831de4  eor      x16, x30, x30, lsl #1
+  0x19e831de8  tbz      x16, #0x3e, #0x19e831df0
+  0x19e831dec  brk      #0xc471
+  0x19e831df0  b        #0x1a00dcb20
+  0x19e831df4  bl       #0x1a00d0770
+  0x19e831df8  tbz      w0, #0, #0x19e831d9c
+  0x19e831dfc  ldp      x29, x30, [sp, #0x10]
+  0x19e831e00  ldp      x20, x19, [sp], #0x20
+   pthreadMutexTry 0x19e831e08 : renvoie 0/5 (csel) ; pthreadMutexLeave 0x19e831e44 :
+     ldr x0,[x0,#8] ; ... queue d'appel vers stub de unlock.
+  0x19e831e44  ldr      x0, [x0, #8]
+  0x19e831e48  ldr      w8, [x0, #8]
+  0x19e831e4c  cmp      w8, #1
+  0x19e831e50  b.ne     #0x19e831e58
+  0x19e831e54  b        #0x1a00d92e0
+  0x19e831e58  b        #0x1a00d0780
+  0x19e831e5c  pacibsp  
+   unixBigLock [0x1edec5af8] : posé dans sqlite3_os_init (0x19e80b4d8 :
+     x0 = bCoreMutex ? xMutexAlloc(0xb = STATIC_VFS1) : 0 ; str x0,[x21,#0xaf8]).
+     -> non nul (pthreadMutexAlloc renvoie un mutex statique) dans BackupAgent2.
+  0x19e80b4bc  ldrb     w8, [x20, #0x1ec]
+  0x19e80b4c0  cbz      w8, #0x19e80b4d4
+  0x19e80b4c4  ldr      x8, [x21, #0x270]
+  0x19e80b4c8  mov      w0, #0xb
+  0x19e80b4cc  blraaz   x8
+  0x19e80b4d0  b        #0x19e80b4d8
+  0x19e80b4d4  mov      x0, #0
+  0x19e80b4d8  adrp     x22, #0x1edec5000
+  0x19e80b4dc  str      x0, [x22, #0xaf8]
+  0x19e80b4e0  mov      x0, #0
+   Conséquence : dans unixClose T1 (0x19e7eb618), le site 0x19e7eb6f0 est précédé de
+     ldr x0,[unixBigLock] ; ldr x8,[0x1edec2280] ; blraaz x8  (0x19e7eb680) :
+     x2..x7 au moment de F = résidus du retour de pthread_mutex_lock inside
+     pthreadMutexEnter. Non contrôlés, non connus statiquement.
+==============================================================================
+4) Les 5 T (appel F(arg0=[A0+0x68], arg1=[A0+0x58]) via le slot aSyscall.munmap
+   échangé 0x1ef3aacd0) : ce qui reste dans x2..x7 au site du blraaz x8
+-- T1 unixClose 0x19e7eb618 site 0x19e7eb6f0
+   avant F : 0x1edec2280 (xMutexEnter) puis 0x19e833050 si +0x10!=0
+   x2 au blraaz : x2 = résidu de pthread_mutex_lock (pthreadMutexEnter 0x19e831d64) si unixBigLock != 0 ; sinon zMsg
+-- T2 0x19e7f28b0 site 0x19e7f29c4
+   avant F : bl 0x19e832edc ; bl 0x19e834038 ; mutex ; bl 0x19e833050(A0)
+   x2 au blraaz : x2 = résidu du retour de 0x19e833050 (routine complexe, non modélisée)
+-- T3 0x19e838d18 site 0x19e838eac
+   avant F : bl 0x19e839574(A0,0) ; mutex ; bl 0x19e833050(A0)
+   x2 au blraaz : x2 = résidu du retour de 0x19e833050
+-- T4 0x19e839e80 site 0x19e839fb8
+   avant F : aucun appel si [A0+0x1c]=0, [A0+0x28]=0, [A0+0xa0]=0
+   x2 au blraaz : x2 = x2 d'entrée = zMsg (aucune instruction n'écrit x2 sur ce chemin)
+-- T5 0x19e83a8f8 site 0x19e83a994
+   avant F : aucun appel si [A0+0x1c]=0, [A0+0xa0]=0
+   x2 au blraaz : x2 = x2 d'entrée = zMsg (aucune instruction n'écrit x2 sur ce chemin)
+-- Champs de A0 pour T4 (0x19e839e80), chemin propre :
+   +0x1c (octet)=0 (saute 0x19e839eb8..0x19e839eec), +0x28=0 (saute le bloc 0x19e839ef4..),
+   +0xa0=0 (saute le bloc) ; +0x68=arg0 (≠0) ; +0x58=arg1 ; après F :
+   +0x18=0xffffffff (tbnz w0,#31 -> saute close(fd) à 0x19e839fd4) ; +0x30=0 (saute
+   le bloc 0x19e83a050..) ; puis T zéroise A0..A0+0xc0 (6 stp q0) et retourne w0=0.
+  0x19e839e80  pacibsp  
+  0x19e839e84  sub      sp, sp, #0xd0
+  0x19e839e88  stp      x24, x23, [sp, #0x90]
+  0x19e839e8c  stp      x22, x21, [sp, #0xa0]
+  0x19e839e90  stp      x20, x19, [sp, #0xb0]
+  0x19e839e94  stp      x29, x30, [sp, #0xc0]
+  0x19e839e98  add      x29, sp, #0xc0
+  0x19e839e9c  mov      x19, x0
+  0x19e839ea0  adrp     x8, #0x1e0158000
+  0x19e839ea4  ldr      x8, [x8, #0x968]
+  0x19e839ea8  ldr      x8, [x8]
+  0x19e839eac  stur     x8, [x29, #-0x38]
+  0x19e839eb0  ldr      x20, [x0, #0x28]
+  0x19e839eb4  ldrb     w8, [x0, #0x1c]
+  0x19e839eb8  cbz      w8, #0x19e839ef0
+  0x19e839ebc  adrp     x8, #0x1ef3aa000
+  0x19e839ec0  ldr      x8, [x8, #0xc70]
+  0x19e839ec4  mov      x0, x20
+  0x19e839ec8  blraaz   x8
+  0x19e839ecc  tbnz     w0, #0x1f, #0x19e839ed8
+  0x19e839ed0  strb     wzr, [x19, #0x1c]
+  0x19e839ed4  b        #0x19e839eec
+  0x19e839ed8  bl       #0x1a00cf0d0
+  0x19e839edc  ldr      w8, [x0]
+  0x19e839ee0  cmp      w8, #2
+  0x19e839ee4  b.eq     #0x19e839eec
+  0x19e839ee8  str      w8, [x19, #0x20]
+  0x19e839eec  ldr      x20, [x19, #0x28]
+  0x19e839ef0  adrp     x21, #0x1edec2000
+  0x19e839ef4  cbz      x20, #0x19e839f80
+  0x19e839ef8  ldr      w8, [x21, #0x1e8]
+  0x19e839efc  cbz      w8, #0x19e839f70
+  0x19e839f00  adrp     x22, #0x1edec5000
+  0x19e839f04  ldr      x8, [x22, #0xbf0]
+  0x19e839f08  cbz      x8, #0x19e839f1c
+  0x19e839f0c  adrp     x9, #0x1edec2000
+  0x19e839f10  ldr      x9, [x9, #0x280]
+  0x19e839f14  mov      x0, x8
+  0x19e839f18  blraaz   x9
+  0x19e839f1c  adrp     x23, #0x1edec2000
+  0x19e839f20  add      x23, x23, #0x218
+  0x19e839f24  ldr      x8, [x23, #0x10]
+  0x19e839f28  mov      x0, x20
+  0x19e839f2c  blraaz   x8
+  0x19e839f30  adrp     x8, #0x1edec5000
+  0x19e839f34  add      x8, x8, #0xa50
+  0x19e839f38  ldr      x9, [x8]
+  0x19e839f3c  sub      x9, x9, w0, sxtw
+  0x19e839f40  str      x9, [x8]
+  0x19e839f44  ldr      x9, [x8, #0x48]
+  0x19e839f48  sub      x9, x9, #1
+  0x19e839f4c  str      x9, [x8, #0x48]
+  0x19e839f50  ldr      x8, [x23]
+  0x19e839f54  mov      x0, x20
+  0x19e839f58  blraaz   x8
+  0x19e839f5c  ldr      x0, [x22, #0xbf0]
+  0x19e839f60  cbz      x0, #0x19e839f80
+  0x19e839f64  adrp     x8, #0x1edec2000
+  0x19e839f68  ldr      x8, [x8, #0x290]
+  0x19e839f6c  b        #0x19e839f7c
+  0x19e839f70  adrp     x8, #0x1edec2000
+  0x19e839f74  ldr      x8, [x8, #0x218]
+  0x19e839f78  mov      x0, x20
+  0x19e839f7c  blraaz   x8
+  0x19e839f80  ldr      x20, [x19, #0xa0]
+  0x19e839f84  cbz      x20, #0x19e839fa4
+  0x19e839f88  str      xzr, [x19, #0xa0]
+  0x19e839f8c  bl       #0x1a00f8460
+  0x19e839f90  tbnz     w0, #0, #0x19e839fa4
+  0x19e839f94  mov      x0, x20
+  0x19e839f98  bl       #0x1a00f84c0
+  0x19e839f9c  mov      x0, x20
+  0x19e839fa0  bl       #0x1a00dca80
+  0x19e839fa4  ldr      x0, [x19, #0x68]
+  0x19e839fa8  cbz      x0, #0x19e839fc4
+  0x19e839fac  adrp     x8, #0x1ef3aa000
+  0x19e839fb0  ldr      x8, [x8, #0xcd0]
+  0x19e839fb4  ldr      x1, [x19, #0x58]
+  0x19e839fb8  blraaz   x8
+  0x19e839fbc  str      xzr, [x19, #0x68]
+-- Champs de A0 pour T5 (0x19e83a8f8), chemin propre : +0x1c=0, +0xa0=0, +0x68=arg0,
+   +0x58=arg1, +0x18=0xffffffff, +0x30=0 ; zéroise A0..A0+0xc0 ; retourne w0=0.
+  0x19e83a8f8  pacibsp  
+  0x19e83a8fc  sub      sp, sp, #0xc0
+  0x19e83a900  stp      x22, x21, [sp, #0x90]
+  0x19e83a904  stp      x20, x19, [sp, #0xa0]
+  0x19e83a908  stp      x29, x30, [sp, #0xb0]
+  0x19e83a90c  add      x29, sp, #0xb0
+  0x19e83a910  mov      x19, x0
+  0x19e83a914  adrp     x8, #0x1e0158000
+  0x19e83a918  ldr      x8, [x8, #0x968]
+  0x19e83a91c  ldr      x8, [x8]
+  0x19e83a920  stur     x8, [x29, #-0x28]
+  0x19e83a924  ldrb     w8, [x0, #0x1c]
+  0x19e83a928  cbz      w8, #0x19e83a95c
+  0x19e83a92c  ldr      w20, [x19, #0x18]
+  0x19e83a930  mov      x0, x20
+  0x19e83a934  mov      w1, #8
+  0x19e83a938  bl       #0x1a00d32d0
+  0x19e83a93c  tbz      w0, #0x1f, #0x19e83a954
+  0x19e83a940  bl       #0x1a00cf0d0
+  0x19e83a944  ldr      w8, [x0]
+  0x19e83a948  cmp      w8, #4
+  0x19e83a94c  b.eq     #0x19e83a930
+  0x19e83a950  b        #0x19e83a95c
+  0x19e83a954  cbnz     w0, #0x19e83a95c
+  0x19e83a958  strb     wzr, [x19, #0x1c]
+  0x19e83a95c  ldr      x20, [x19, #0xa0]
+  0x19e83a960  cbz      x20, #0x19e83a980
+  0x19e83a964  str      xzr, [x19, #0xa0]
+  0x19e83a968  bl       #0x1a00f8460
+  0x19e83a96c  tbnz     w0, #0, #0x19e83a980
+  0x19e83a970  mov      x0, x20
+  0x19e83a974  bl       #0x1a00f84c0
+  0x19e83a978  mov      x0, x20
+  0x19e83a97c  bl       #0x1a00dca80
+  0x19e83a980  ldr      x0, [x19, #0x68]
+  0x19e83a984  cbz      x0, #0x19e83a9a0
+  0x19e83a988  adrp     x8, #0x1ef3aa000
+  0x19e83a98c  ldr      x8, [x8, #0xcd0]
+  0x19e83a990  ldr      x1, [x19, #0x58]
+  0x19e83a994  blraaz   x8
+  0x19e83a998  str      xzr, [x19, #0x68]
+  0x19e83a99c  stp      xzr, xzr, [x19, #0x50]
+  0x19e83a9a0  ldr      w0, [x19, #0x18]
+  0x19e83a9a4  tbnz     w0, #0x1f, #0x19e83aa28
+  0x19e83a9a8  adrp     x8, #0x1ef3aa000
+  0x19e83a9ac  ldr      x8, [x8, #0xac0]
+  0x19e83a9b0  blraaz   x8
+  0x19e83a9b4  cbz      w0, #0x19e83aa20
+  0x19e83a9b8  ldr      x21, [x19, #0x38]
+  0x19e83a9bc  bl       #0x1a00cf0d0
+  0x19e83a9c0  ldr      w20, [x0]
+  0x19e83a9c4  movi     v0.2d, #0000000000000000
+  0x19e83a9c8  stp      q0, q0, [sp, #0x60]
+  0x19e83a9cc  stp      q0, q0, [sp, #0x40]
+  0x19e83a9d0  str      q0, [sp, #0x30]
+  0x19e83a9d4  add      x22, sp, #0x30
+  0x19e83a9d8  add      x1, sp, #0x30
+  0x19e83a9dc  mov      x0, x20
+  0x19e83a9e0  mov      w2, #0x4f
+  0x19e83a9e4  bl       #0x1a00d95b0
+  0x19e83a9e8  adrp     x8, #0x19e939000
+  0x19e83a9ec  add      x8, x8, #0xd79
+  0x19e83a9f0  cmp      x21, #0
+  0x19e83a9f4  csel     x8, x8, x21, eq
+  0x19e83a9f8  stp      x8, x22, [sp, #0x18]
+  0x19e83a9fc  adrp     x9, #0x19e93a000
+  0x19e83aa00  add      x9, x9, #0x745
+  0x19e83aa04  stp      x20, x9, [sp, #8]
+  0x19e83aa08  mov      w8, #0xb495
+  0x19e83aa0c  str      x8, [sp]
+  0x19e83aa10  adrp     x1, #0x19e93a000
+  0x19e83aa14  add      x1, x1, #0x874
+  0x19e83aa18  mov      w0, #0x100a
+  0x19e83aa1c  bl       #0x19e7ab014
+  0x19e83aa20  mov      w8, #-1
+  0x19e83aa24  str      w8, [x19, #0x18]
+  0x19e83aa28  ldr      x20, [x19, #0x30]
+  0x19e83aa2c  cbz      x20, #0x19e83aab8
+  0x19e83aa30  adrp     x8, #0x1edec2000
+  0x19e83aa34  ldr      w8, [x8, #0x1e8]
+-- Les 5 T sont des pointeurs signés copiables (auth=1, clé IA, div=0) :
+   T1 0x19e7eb618 : mots signés trouvés à 0x1e4153eb0, 0x1e4153f48, 0x1e4154020
+   T4 0x19e839e80 : mots signés trouvés à 0x1e4153eb0, 0x1e4153f48, 0x1e4154020
+   T5 0x19e83a8f8 : mots signés trouvés à 0x1e4153eb0, 0x1e4153f48, 0x1e4154020
+==============================================================================
+5) État des registres à l'appel xLog = gadget 0x19e913078 (site 0x19e7ab0e4)
+   _sqlite3_log 0x19e7ab014 (renderLogMsg inliné) :
+   - x0 = [0x1edec2380] (pLogArg), x1 = x19 = iErrCode (rc), x2 = sp+0x28 = zMsg.
+   - zMsg : tampon pile de 0x1400 o (SQLITE_MAX_LOG_MESSAGE = 5120), rempli par
+     sqlite3VXPrintf (bl 0x19e8079d0), terminé NUL (0x19e7ab0b0).
+   - message de sqlite3VdbeLogAbort : "statement aborts at %d: %s; [%s%s]"
+     (pc, p->zErrMsg, préfixe trigger, zSql) ; 5120 o max.
+   - x3..x6 = résidus laissés par bl 0x19e8079d0 (non contrôlés).
+  0x19e7ab0cc  ldr      x8, [x21, #0x378]
+  0x19e7ab0d0  cbz      x8, #0x19e7ab0e8
+  0x19e7ab0d4  adrp     x9, #0x1edec2000
+  0x19e7ab0d8  ldr      x0, [x9, #0x380]
+  0x19e7ab0dc  add      x2, sp, #0x28
+  0x19e7ab0e0  mov      x1, x19
+  0x19e7ab0e4  blraaz   x8
+  0x19e7ab0e8  ldrb     w8, [x20, #0x3c4]
+  0x19e7ab0ec  tbz      w8, #0, #0x19e7ab0fc
+  0x19e7ab0f0  add      x1, sp, #0x28
+   gadget 0x19e913078 (signé, copiable, slot 0x1e4154af8, mot 0x802000001e913078) :
+   - reçoit (x0=pLogArg=T, x1=rc, x2=zMsg, x7=résidu) ;
+   - stp x1,x7,[sp,#8] ; ldp x8,x0,[x0,#0x18] (x8=fn=[T+0x18], x0=arg=[T+0x20]) ;
+   - mov x7, paciza(0x19e9135e8) ; add x1,sp,#8 ; blraaz x8.
+   => fn(x0=arg 64 bits choisi, x1=&frame_gadget, x2=zMsg, x3..x6=résidus, x7=paciza).
+  0x19e913078  pacibsp  
+  0x19e91307c  sub      sp, sp, #0x30
+  0x19e913080  stp      x29, x30, [sp, #0x20]
+  0x19e913084  add      x29, sp, #0x20
+  0x19e913088  stp      x1, x7, [sp, #8]
+  0x19e91308c  add      x8, x0, #0x28
+  0x19e913090  str      x8, [sp, #0x18]
+  0x19e913094  ldp      x8, x0, [x0, #0x18]
+  0x19e913098  adrp     x16, #0x19e913000
+  0x19e91309c  add      x16, x16, #0x5e8
+  0x19e9130a0  paciza   x16
+  0x19e9130a4  mov      x7, x16
+  0x19e9130a8  add      x1, sp, #8
+  0x19e9130ac  blraaz   x8
+  0x19e9130b0  ldp      x29, x30, [sp, #0x20]
+  0x19e9130b4  add      sp, sp, #0x30
+   => avec fn = T4 ou T5 : F(x0=[A0+0x68], x1=[A0+0x58], x2=zMsg, ...).
+      zMsg = pointeur PILE (~0x16f..., plusieurs milliards) -> n énorme pour write/read.
+==============================================================================
+6) Fds et écriture : rappel des mesures labo (agents/rootfilewrite) et bornes
+   Trace labo (plain_base.fs.log) : source fd=3, sortie fd=5, journal fd=6, dossier fd=7
+   (l'outil de test garde fd=4). Dans BackupAgent2 : 0,1,2 + XPC/libxpc + éventuels
+   fichiers MobileBackup ; ouvertures SQLite (source, sortie, journal, temp) avant notre SQL.
+   -> le fd rendu par open() n'est pas déterminable statiquement (plage ~5..15).
+   - open(path, flags) : wrapper 0x19e8332ec ; mode = x2 (résidu). w0=fd perdu par T.
+   - openDirectory(path, pFd) : écrit le fd (O_RDONLY) à [pFd] -> seul moyen de
+     capturer un fd dans une case mémoire choisie (mais lecture seule).
+   - write(fd, buf, n) : n = x2 = zMsg (adresse pile) ; sémantique Darwin non vérifiable ici.

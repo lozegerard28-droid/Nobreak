@@ -1,0 +1,148 @@
+== func 0x19e834538..0x19e834784 (147 insns) func_0x19e834538
+19e834538  pacibsp                                            
+19e83453c  sub      sp, sp, #0x130                            
+19e834540  stp      x28, x27, [sp, #0xd0]                     
+19e834544  stp      x26, x25, [sp, #0xe0]                     
+19e834548  stp      x24, x23, [sp, #0xf0]                     
+19e83454c  stp      x22, x21, [sp, #0x100]                    
+19e834550  stp      x20, x19, [sp, #0x110]                    
+19e834554  stp      x29, x30, [sp, #0x120]                    
+19e834558  add      x29, sp, #0x120                           
+19e83455c  adrp     x8, #0x1e0158000                          
+19e834560  ldr      x8, [x8, #0x968]                             ; MEM 0x1e0158968
+19e834564  ldr      x8, [x8]                                     ; MEM 0x1e0158000
+19e834568  stur     x8, [x29, #-0x60]                         
+19e83456c  ldr      w8, [x0, #0x4c]                           
+19e834570  cmp      w8, #0                                    
+19e834574  b.le     #0x19e8345b4                              
+19e834578  mov      w0, #0                                    
+19e83457c  ldur     x8, [x29, #-0x60]                         
+19e834580  adrp     x9, #0x1e0158000                          
+19e834584  ldr      x9, [x9, #0x968]                             ; MEM 0x1e0158968
+19e834588  ldr      x9, [x9]                                     ; MEM 0x1e0158000
+19e83458c  cmp      x9, x8                                    
+19e834590  b.ne     #0x19e834780                              
+19e834594  ldp      x29, x30, [sp, #0x120]                    
+19e834598  ldp      x20, x19, [sp, #0x110]                    
+19e83459c  ldp      x22, x21, [sp, #0x100]                    
+19e8345a0  ldp      x24, x23, [sp, #0xf0]                     
+19e8345a4  ldp      x26, x25, [sp, #0xe0]                     
+19e8345a8  ldp      x28, x27, [sp, #0xd0]                     
+19e8345ac  add      sp, sp, #0x130                            
+19e8345b0  retab                                              
+19e8345b4  mov      x19, x0                                   
+19e8345b8  tbnz     x1, #0x3f, #0x19e83466c                   
+19e8345bc  ldr      x8, [x19, #0x60]                          
+19e8345c0  cmp      x1, x8                                    
+19e8345c4  csel     x20, x1, x8, lt                           
+19e8345c8  ldr      x8, [x19, #0x50]                          
+19e8345cc  cmp      x20, x8                                   
+19e8345d0  b.eq     #0x19e834578                              
+19e8345d4  ldr      w21, [x19, #0x18]                         
+19e8345d8  ldr      x22, [x19, #0x68]                         
+19e8345dc  adrp     x27, #0x1ef3aa000                         
+19e8345e0  cbz      x22, #0x19e8346d0                         
+19e8345e4  ldr      x24, [x19, #0x58]                         
+19e8345e8  adrp     x8, #0x1ef3aa000                          
+19e8345ec  ldr      x8, [x8, #0xd00]                             ; MEM 0x1ef3aad00
+19e8345f0  blraaz   x8                                        
+19e8345f4  ldr      x8, [x19, #0x50]                          
+19e8345f8  neg      w9, w0                                    
+19e8345fc  sxtw     x9, w9                                    
+19e834600  and      x23, x8, x9                               
+19e834604  add      x25, x22, x23                             
+19e834608  adrp     x28, #0x1ef3aa000                         
+19e83460c  subs     x1, x24, x23                              
+19e834610  b.eq     #0x19e834620                              
+19e834614  ldr      x8, [x28, #0xcd0]                            ; MEM 0x1ef3aacd0
+19e834618  mov      x0, x25                                   
+19e83461c  blraaz   x8                                        
+19e834620  ldr      x8, [x27, #0xcb8]                            ; MEM 0x1ef3aacb8
+19e834624  sub      x26, x20, x23                             
+19e834628  mov      x0, x25                                   
+19e83462c  mov      x1, x26                                   
+19e834630  mov      w2, #1                                    
+19e834634  mov      w3, #1                                    
+19e834638  mov      x4, x21                                   
+19e83463c  mov      x5, x23                                   
+19e834640  blraaz   x8                                        
+19e834644  cmn      x0, #1                                    
+19e834648  b.eq     #0x19e8346ac                              
+19e83464c  mov      x24, x22                                  
+19e834650  cmp      x0, x25                                   
+19e834654  b.eq     #0x19e8346b0                              
+19e834658  ldr      x8, [x28, #0xcd0]                            ; MEM 0x1ef3aacd0
+19e83465c  mov      x1, x26                                   
+19e834660  blraaz   x8                                        
+19e834664  mov      x24, #0                                   
+19e834668  b        #0x19e8346b0                              
+19e83466c  movi     v0.2d, #0000000000000000                  
+19e834670  stp      q0, q0, [sp, #0xa0]                       
+19e834674  stp      q0, q0, [sp, #0x80]                       
+19e834678  stp      q0, q0, [sp, #0x60]                       
+19e83467c  stp      q0, q0, [sp, #0x40]                       
+19e834680  str      q0, [sp, #0x30]                           
+19e834684  adrp     x8, #0x1ef3aa000                          
+19e834688  ldr      x8, [x8, #0xb20]                             ; MEM 0x1ef3aab20
+19e83468c  ldr      w0, [x19, #0x18]                          
+19e834690  add      x1, sp, #0x30                             
+19e834694  blraaz   x8                                        
+19e834698  cbz      w0, #0x19e8346a4                          
+19e83469c  mov      w0, #0x70a                                
+19e8346a0  b        #0x19e83457c                              
+19e8346a4  ldr      x1, [sp, #0x90]                           
+19e8346a8  b        #0x19e8345bc                              
+19e8346ac  mov      x24, #-1                                  
+19e8346b0  add      x8, x24, #1                               
+19e8346b4  cmp      x8, #1                                    
+19e8346b8  b.hi     #0x19e8346f4                              
+19e8346bc  ldr      x8, [x28, #0xcd0]                            ; MEM 0x1ef3aacd0
+19e8346c0  mov      x0, x22                                   
+19e8346c4  mov      x1, x23                                   
+19e8346c8  blraaz   x8                                        
+19e8346cc  cbnz     x24, #0x19e8346f4                         
+19e8346d0  ldr      x8, [x27, #0xcb8]                            ; MEM 0x1ef3aacb8
+19e8346d4  mov      x0, #0                                    
+19e8346d8  mov      x1, x20                                   
+19e8346dc  mov      w2, #1                                    
+19e8346e0  mov      w3, #1                                    
+19e8346e4  mov      x4, x21                                   
+19e8346e8  mov      x5, #0                                    
+19e8346ec  blraaz   x8                                        
+19e8346f0  mov      x24, x0                                   
+19e8346f4  cmn      x24, #1                                   
+19e8346f8  b.ne     #0x19e834770                              
+19e8346fc  ldr      x21, [x19, #0x38]                         
+19e834700  bl       #0x1a00cf0d0                                 ; CALL ___error
+19e834704  ldr      w20, [x0]                                 
+19e834708  movi     v0.2d, #0000000000000000                  
+19e83470c  stp      q0, q0, [sp, #0x60]                       
+19e834710  stp      q0, q0, [sp, #0x40]                       
+19e834714  str      q0, [sp, #0x30]                           
+19e834718  add      x22, sp, #0x30                            
+19e83471c  add      x1, sp, #0x30                             
+19e834720  mov      x0, x20                                   
+19e834724  mov      w2, #0x4f                                 
+19e834728  bl       #0x1a00d95b0                                 ; CALL _strerror_r
+19e83472c  adrp     x8, #0x19e939000                          
+19e834730  add      x8, x8, #0xd79                               ; 0x19e939d79
+19e834734  cmp      x21, #0                                   
+19e834738  csel     x8, x8, x21, eq                           
+19e83473c  stp      x8, x22, [sp, #0x18]                      
+19e834740  adrp     x9, #0x19e93a000                          
+19e834744  add      x9, x9, #0x7de                               ; STR 'mmap'
+19e834748  stp      x20, x9, [sp, #8]                         
+19e83474c  mov      w8, #0xc8ea                               
+19e834750  str      x8, [sp]                                  
+19e834754  adrp     x1, #0x19e93a000                          
+19e834758  add      x1, x1, #0x874                               ; STR 'os_unix.c:%d: (%d) %s(%s) - %s'
+19e83475c  mov      w0, #0                                    
+19e834760  bl       #0x19e7ab014                                 ; CALL _sqlite3_log
+19e834764  mov      x24, #0                                   
+19e834768  mov      x20, #0                                   
+19e83476c  str      xzr, [x19, #0x60]                         
+19e834770  mov      w0, #0                                    
+19e834774  str      x24, [x19, #0x68]                         
+19e834778  stp      x20, x20, [x19, #0x50]                    
+19e83477c  b        #0x19e83457c                              
+19e834780  bl       #0x1a00cf0f0                                 ; CALL ___stack_chk_fail

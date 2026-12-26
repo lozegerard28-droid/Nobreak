@@ -297,3 +297,14 @@ LIBSQLITE=/tmp/nb-ios-sqlite/out/libsqlite3.dylib /tmp/nb-ios-venv/bin/python to
 3. L'escalade reste entière : aucun de ces correctifs ne donne d'écriture ou de contrôle de flot
    nouveau ; le débordement `nChunk<0` (5 o) est trop faible pour remplacer les primitives
    existantes.
+
+---
+
+## Correction (IA 1, 2026-12-26)
+
+La ligne du tableau qui étiquette `fts5PoslistFilterCallback` (`MATCH 'c0 : a'`, check-in
+`fce5d43893`) **CVE-2026-154739** porte une erreur d'étiquette : d'après l'avis VulnCheck du
+17/12/2026 et le correctif `2f98790`/`bbbd431a20`, **CVE-2026-154739** est la faille FTS5 `NEAR`
+avec `pgsz=65536` dans `fts5ExprNearIsMatch()` (`agents/cve154739-static`, `agents/cve154739-lab`).
+`fce5d43893` = `fts5MergePrefixLists`, étiqueté CVE-2026-154740 dans la ligne voisine. Le reste du
+rapport n'est pas modifié.

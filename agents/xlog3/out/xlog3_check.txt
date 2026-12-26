@@ -1,0 +1,99 @@
+== 0. dylib 9e269802171110a4d554559400ee7df90cd1ad849618186e6a157e88b2d4123e
+
+== 1. site xLog et _sqlite3_log
+  0x19e7ab05c: ldr x8, [x21, #0x378]
+  0x19e7ab0d8: ldr x0, [x9, #0x380]
+  0x19e7ab0dc: add x2, sp, #0x28
+  0x19e7ab0e0: mov x1, x19
+  0x19e7ab0e4: blraaz x8
+  0x19e7ab0bc: ldrb w8, [sp, #0x25]
+  0x19e7ab0b4: ldr w8, [sp, #0x1c]
+  xLog=0x1edec2378 pLogArg=0x1edec2380 (0 dans le fichier)
+  StrAccum: zText=[sp+0x10]=sp+0x28, mxAlloc=[sp+0x18]=0x1400 (5120 o) ; 0x19e7ab07c:add x8, sp, #0x28 | 0x19e7ab084:mov w8, #0x1400 | 0x19e7ab088:str w8, [sp, #0x18]
+
+== 2. OP_Halt (VdbeExec) : P1 brut 32 bits
+  0x19e7c2200: ldr x0, [x28, #0x160]
+  0x19e7c2204: ldr w8, [x22, #4]
+  0x19e7c9340: str w8, [x28, #0x34]
+  0x19e7c9358: str w8, [x28, #0x34]
+  0x19e7c9368: ldr w8, [x22, #0xc]
+  0x19e7c9798: ldr w1, [x22, #4]
+  0x19e7c97a8: bl #0x19e846e74
+
+== 3. sqlite3VdbeLogAbort 0x19e846e74
+  0x19e846e98: mov x19, x1
+  0x19e846f1c: adrp x1, #0x19e93c000
+  0x19e846f24: mov x0, x19
+  0x19e846f28: bl #0x19e7ab014
+  format: 6955450738
+
+== 4. gadget 0x19e913078
+  0x19e913094: ldp x8, x0, [x0, #0x18]
+  0x19e9130a0: paciza x16
+  0x19e9130a4: mov x7, x16
+  0x19e9130a8: add x1, sp, #8
+  0x19e9130ac: blraaz x8
+  0x19e913088: stp x1, x7, [sp, #8]
+  0x19e91308c: add x8, x0, #0x28
+  0x19e913090: str x8, [sp, #0x18]
+  slot 0x1e4154af8 = 0x802000001e913078 -> S(0x19e913078) auth=1 key=IA div=0
+
+== 5. aSyscall (slots signes __AUTH.__data)
+  0x1ef3aaaa8 open     -> 0x19e8332ec
+  0x1ef3aaac0 close    -> 0x19e83334c
+  0x1ef3aaad8 access   -> 0x23fd895c4
+  0x1ef3aaaf0 getcwd   -> 0x18953cf94
+  0x1ef3aab08 stat     -> 0x23fd8983c
+  0x1ef3aab20 fstat    -> 0x23fd843d4
+  0x1ef3aab38 ftruncate -> 0x23fd8b354
+  0x1ef3aab50 fcntl    -> 0x23fd88bd0
+  0x1ef3aab68 read     -> 0x23fd88ee0
+  0x1ef3aab80 pread    -> 0x23fd841d8
+  0x1ef3aabb0 write    -> 0x19e833368
+  0x1ef3aabc8 pwrite   -> 0x19e833394
+  0x1ef3aabf8 fchmod   -> 0x23fd8bbf4
+  0x1ef3aac28 unlink   -> 0x23fd89490
+  0x1ef3aac40 ?c40     -> 0x19e7a8370
+  0x1ef3aac58 mkdir    -> 0x23fd89438
+  0x1ef3aac70 rmdir    -> 0x23fd88b20
+  0x1ef3aac88 fchown   -> 0x23fd885c4
+  0x1ef3aaca0 ?ca0     -> 0x23fd89b18
+  0x1ef3aacb8 mmap     -> 0x23fd89d8c
+  0x1ef3aacd0 munmap   -> 0x23fd8a344
+  0x1ef3aad00 ?d00     -> 0x19e8333c8
+  0x1ef3aad18 ?d18     -> 0x23fd88a70
+  0x1ef3aad30 ?d30     -> 0x23fd8961c
+  wrappers:
+    0x19e833368: mov x3, x2
+    0x19e833390: b #0x1a00d1370
+    0x19e833394: mov x4, x3
+    0x19e8333c4: b #0x1a00d9440
+    0x19e833338: str x2, [sp]
+    0x19e83333c: bl #0x1a00d04f0
+    0x19e833364: b #0x1a00cf260
+    open wrapper hooks globals: 0x1edec5b08
+       0x19e8332fc:adrp x8, #0x1edec5000 | 0x19e833300:ldr x8, [x8, #0xb10] | 0x19e833308:ldr x9, [x9, #0xb08] | 0x19e83330c:orr x8, x8, x9
+
+== 6. sites d'appel aSyscall write/pwrite/read/pread
+  write: 2 sites: 0x19e79623c 0x19e837c58
+  pwrite: 3 sites: 0x19e7f8b28 0x19e833bc0 0x19e8363c0
+  read: 2 sites: 0x19e7ead80 0x19e837c28
+  pread: 4 sites: 0x19e833924 0x19e8347cc 0x19e836274 0x19e836350
+  pwrite 4e site (base x22) : 0x19e7a9f3c -> ldr x8, [x22, #0xbc8]
+
+== 7. Foundation _storePointerAt 0x180ae4748: 0x180ae4748:str x2, [x0, x1, lsl #3] ; 0x180ae474c:ret 
+
+== 8. tables VFS en __DATA_DIRTY (exemple 0x1edec1be8..0x1edec1c60)
+  0x1edec1be8: word=0x801000001e794bdc auth=1 key=0 div=0x0 -> 0x19e794bdc
+  0x1edec1bf0: word=0x801000001e7eb998 auth=1 key=0 div=0x0 -> 0x19e7eb998
+  0x1edec1bf8: word=0x801000001e7a815c auth=1 key=0 div=0x0 -> 0x19e7a815c
+  0x1edec1c00: word=0x805000001e7949d4 auth=1 key=0 div=0x0 -> 0x19e7949d4
+  0x1edec1c28: word=0x801000001e7ead08 auth=1 key=0 div=0x0 -> 0x19e7ead08
+  0x1edec1c30: word=0x801000001e80b5b4 auth=1 key=0 div=0x0 -> 0x19e80b5b4
+  0x1edec1c38: word=0x801000001e80b620 auth=1 key=0 div=0x0 -> 0x19e80b620
+  0x1edec1c40: word=0x801000001e80b6ac auth=1 key=0 div=0x0 -> 0x19e80b6ac
+  0x1edec1c50: word=0x801000001e80b6c8 auth=1 key=0 div=0x0 -> 0x19e80b6c8
+  0x1edec1c58: word=0x801000001e80b7a4 auth=1 key=0 div=0x0 -> 0x19e80b7a4
+  0x1edec1c60: word=0x804000001e80b818 auth=1 key=0 div=0x0 -> 0x19e80b818
+
+OK: toutes les assertions passent
