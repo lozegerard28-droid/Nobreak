@@ -1,0 +1,153 @@
+== 0. dylib 9e269802171110a4d554559400ee7df90cd1ad849618186e6a157e88b2d4123e
+
+== 1. sqlite3VdbeReset (0x19e7a69b4) : condition + appel xSqllog
+  OK  0x19e7a69ec: adrp     x8, #0x1edec2000   page xSqllog
+  OK  0x19e7a69f0: ldr      x8, [x8, #0x388]   xSqllog != 0 ?
+  OK  0x19e7a69f4: cbz      x8, #0x19e7a6a00   sinon saute
+  OK  0x19e7a69f8: ldr      w8, [x20, #0x34]   v->rc
+  OK  0x19e7a69fc: cbz      w8, #0x19e7a6a64   rc==0 -> sqllog
+  OK  0x19e7a6a64: ldr      x1, [x20, #0x140]   v->zSql
+  OK  0x19e7a6a68: cbz      x1, #0x19e7a6a00   zSql!=0
+  OK  0x19e7a6a70: bl       #0x19e812018   sqlite3VdbeExpandSql
+  OK  0x19e7a6a74: cbz      x0, #0x19e7a6a00   zExpanded!=0
+  OK  0x19e7a6a78: mov      x21, x0   x21 = zExpanded
+  OK  0x19e7a6a84: ldp      x9, x0, [x8]   x9=xSqllog, x0=pSqllogArg
+  OK  0x19e7a6a88: ldr      x1, [x20]   x1 = db
+  OK  0x19e7a6a8c: mov      x2, x21   x2 = zExpanded
+  OK  0x19e7a6a90: mov      w3, #1   x3 = 1
+  OK  0x19e7a6a94: blraaz   x9   xSqllog(pSqllogArg, db, zExpanded, 1)
+  OK  0x19e7a6a98: ldr      x0, [x20]   db
+  OK  0x19e7a6a9c: mov      x1, x21   zExpanded
+  OK  0x19e7a6aa0: bl       #0x19e83206c   sqlite3DbFree(db, zExpanded)
+  OK  0x19e7a69e4: ldr      w8, [x20, #0x30]   v->pc
+  OK  0x19e7a69e8: tbnz     w8, #0x1f, #0x19e7a6a18   pc<0 -> pas de sqllog
+
+== 2. les 3 sites qui chargent 0x1edec2388 (xSqllog)
+  OK  0x19e790ee8: ldr      x8, [x8, #0x388]   sqlite3_open_v2
+  OK  0x19e790ef4: ldr      x0, [x9, #0x390]   pSqllogArg
+  OK  0x19e790f00: mov      w3, #0   iStmt=0 (open)
+  OK  0x19e790f04: blraaz   x8   xSqllog(pArg, db, zFilename, 0)
+  OK  0x19e81a384: ldr      x8, [x8, #0x388]   sqlite3_close
+  OK  0x19e81a390: ldr      x0, [x9, #0x390]   pSqllogArg
+  OK  0x19e81a398: mov      x2, #0   zSql=NULL
+  OK  0x19e81a39c: mov      w3, #2   iStmt=2 (close)
+  OK  0x19e81a3a0: blraaz   x8   xSqllog(pArg, db, 0, 2)
+
+== 3. mots de sqlite3Config (fichier)
+  0x1edec2370 = 0x0
+  0x1edec2378 = 0x0
+  0x1edec2380 = 0x0
+  0x1edec2388 = 0x0
+  0x1edec2390 = 0x0
+  0x1edec2398 = 0x40000000
+  0x1edec23a0 = 0x0
+  OK xLog/pLogArg/xSqllog/pSqllogArg = 0 dans le fichier
+  section de 0x1edec2388: __DATA_DIRTY (inscriptible) :  0x1edec2388
+
+== 4. OP_Halt : P1=0 ne loggue pas -> rc=0 (pas de sqlite3_log)
+  OK  0x19e7c9340: str      w8, [x28, #0x34]   p->rc = P1
+  OK  0x19e7c9344: ldr      w9, [x22, #8]   P2
+  OK  0x19e7c9348: strb     w9, [x28, #0x108]   errorAction
+  OK  0x19e7c9350: cbnz     w8, #0x19e7c9368   P1!=0 -> log abort
+  OK  0x19e7c9354: b        #0x19e7c97ac   P1==0 : saute LogAbort
+  OK  0x19e7c9368: ldr      w8, [x22, #0xc]   chemin erreur (P3/P5/P4)
+  OK  0x19e7c9798: ldr      w1, [x22, #4]   P1 -> w1 (LogAbort)
+  OK  0x19e7c97a8: bl       #0x19e846e74   sqlite3VdbeLogAbort
+
+== 5. appelants de sqlite3VdbeReset (bl 0x19e7a69b4) : 17 sites
+  n = 17
+   0x19e798258  _sqlite3_exec+740
+   0x19e7982c8  _sqlite3_exec+852
+   0x19e7982ec  _sqlite3_exec+888
+   0x19e798afc  _sqlite3_exec+2952
+   0x19e7a6924  _sqlite3_finalize+72
+   0x19e7be530  _sqlite3_step+200
+   0x19e7bec00  _sqlite3_step+1944
+   0x19e7e2058  _sqlite3_reset+64
+   0x19e810968  _sqlite3_result_error_nomem+884
+   0x19e8153b0  _sqlite3_blob_open+2228
+   0x19e815f90  _sqlite3_blob_read+288
+   0x19e8167f8  _sqlite3_exec_b+428
+   0x19e81683c  _sqlite3_exec_b+496
+   0x19e8168c0  _sqlite3_exec_b+628
+   0x19e81708c  _sqlite3_declare_vtab+1028
+   0x19e8b1390  _sqlite3_rekey_v2+522552
+   0x19e8f8054  _sqlite3_rekey_v2+812540
+
+== 6. expansion du SQL : sqlite3VdbeExpandSql 0x19e812018 (lit db->nVdbeExec>1)
+  OK  0x19e812018: pacibsp     entree
+  OK  0x19e81203c: mov      x19, x1   x19 = zRawSql
+  (source 3.54.0 : sqlite3VdbeExpandSql, lignes 96030+ ; branche 'db->nVdbeExec>1' -> prefixe '-- ' par ligne)
+
+== 7. cibles portables (auth=1, key=IA, div=0) : extraits de auth_div0.tsv
+  0x180ae4748 _storePointerAt                      slots=0x1e20af0b0
+  0x1896c3cc0 _SecRemoteKeyInit                    slots=0x1e28a20d8
+  0x1895e4418 _tls_handshake_ready_callback        slots=0x1ef1bb798
+  0x1d539ca0c _ep_session_set_seqnum               slots=0x1ef9eaa10
+  0x187e00ca8 _Launch                              slots=0x1ef19cac0
+  0x187e00cf4 _Execute                             slots=0x1ef19cac8
+  0x180745814 ___CFFileDescriptorCopyDescription   slots=0x1e1f5f400
+  0x180748a50 ___CFMachPortCopyDescription         slots=0x1e1f5f280
+  0x1807491d8 ___CFMessagePortCopyDescription      slots=0x1e1f5f220
+  0x19e912f98 libsqlite3 0x19e912f98               slots=0x1e4154af0
+  0x18f3b81c8 ___IOUSBDeviceDataRelease            slots=0x1e3257150
+  0x1d53505e8 _ccrng_schedule_timer_read           slots=0x1e8656950
+  0x19e8c9fe4 libsqlite3 0x19e8c9fe4               slots=0x1e41547d0
+  0x19e8332ec open wrapper                         slots=0x1ef3aaaa8
+  0x19e833368 write wrapper                        slots=0x1ef3aabb0
+  0x19e833394 pwrite wrapper                       slots=0x1ef3aabc8
+  0x19e83334c close wrapper                        slots=0x1ef3aaac0
+
+== 8. code verifie (desassemblage) des cibles utiles
+  -- stockage du pointeur db (x1) ou de zExpanded (x2) ou de 1 (x3) a [A0+off]
+  OK  0x1896c3cc0: str      x1, [x0, #0x18]   _SecRemoteKeyInit : *(u64*)(A0+0x18) = DB
+  OK  0x1896c3cc4: mov      w0, #0   
+  OK  0x1896c3cc8: ret         
+  OK  0x1d539ca0c: str      x1, [x0, #0x40]   _ep_session_set_seqnum : *(u64*)(A0+0x40) = DB
+  OK  0x1895e4418: cbz      w1, #0x1895e4424   _tls_handshake_ready_callback : w1=low32(DB) ; si !=0
+  OK  0x1895e441c: str      w2, [x0, #0x4c]   *(u32*)(A0+0x4c) = low32(STR)
+  OK  0x1895e4420: ret         
+  OK  0x19e8c9fe4: str      w1, [x0, #0x1e8]   *(u32*)(A0+0x1e8) = low32(DB)
+  OK  0x19e8c9fe8: mov      w0, #0   
+  OK  0x19e8c9fec: ret         
+
+  -- dispatcheurs (fn2 = [A0+off] signe copiable ; x1..x3 de l'appelant conserves)
+  OK  0x187e00ca8: ldr      x8, [x0, #0x10]   _Launch : fn2 = [A0+0x10]
+  OK  0x187e00cc0: mov      x19, x0   
+  OK  0x187e00cc4: ldr      x0, [x0, #0x18]   x0 = [A0+0x18]
+  OK  0x187e00cc8: ldr      x1, [x19, #0x20]   x1 = [A0+0x20]
+  OK  0x187e00ccc: blraaz   x8   fn2(X0, X1, STR, 1)
+  OK  0x187e00ce0: str      w8, [x19, #0x28]   bit succes -> [A0+0x28]
+  OK  0x187e00cf4: ldr      x8, [x0, #0x10]   _Execute : idem
+  OK  0x187e00d10: ldr      x0, [x0, #0x18]   
+  OK  0x187e00d14: ldr      x1, [x19, #0x20]   
+  OK  0x187e00d18: blraaz   x8   fn2(X0, X1, STR, 1)
+  OK  0x19e912f98: pacibsp     libsqlite3 dispatcher
+  OK  0x19e912fbc: ldr      x8, [x19, #0x10]   fn2 = [A0+0x10]
+  OK  0x19e912fc0: blraaz   x8   fn2(X0, DB, STR, 1)
+  OK  0x180745844: ldr      x0, [x0, #0x50]   _CFFileDescriptorCopyDescription
+  OK  0x180745854: ldr      x8, [x19, #0x68]   fn2 = [A0+0x68]
+  OK  0x18074585c: blraaz   x8   fn2([A0+0x50], DB, STR, 1)
+  OK  0x180748a80: ldr      x0, [x0, #0x40]   _CFMachPortCopyDescription
+  OK  0x180748a90: ldr      x8, [x19, #0x58]   
+  OK  0x180748a98: blraaz   x8   fn2([A0+0x40], DB, STR, 1)
+  OK  0x180749214: ldr      x0, [x19, #0x80]   _CFMessagePortCopyDescription
+  OK  0x18074921c: ldr      x8, [x19, #0x98]   
+  OK  0x180749224: blraaz   x8   fn2([A0+0x80], DB, STR, 1)
+  OK  0x18f3b81c8: ldp      x8, x2, [x0, #0x20]   ___IOUSBDeviceDataRelease
+  OK  0x18f3b81cc: ldr      x1, [x0, #0x30]   
+  OK  0x18f3b81d0: mov      x0, x8   x0 = [A0+0x20]
+  OK  0x18f3b81d4: braaz    x2   fn2(X0, X1, fn2, 1)
+  OK  0x1d53505e8: pacibsp     _ccrng_schedule_timer_read
+  OK  0x1d53505f8: mov      x19, x0   
+  OK  0x1d53505fc: ldr      x8, [x0, #0x10]   fn2 = [A0+0x10]
+  OK  0x1d5350600: blraaz   x8   fn2(A0, DB, STR, 1)
+  OK  0x19e833368: mov      x3, x2   write wrapper : x3=x2..
+  OK  0x19e83336c: mov      x2, x1   x2=x1 (count) ; x1=x2 (buf)
+  OK  0x19e833390: b        #0x1a00d1370   saute au stub _write
+  OK  0x19e833394: mov      x4, x3   pwrite wrapper
+  OK  0x19e8333c4: b        #0x1a00d9440   saute au stub _pwrite
+  OK  0x19e83333c: bl       #0x1a00d04f0   open wrapper -> stub _open
+
+== 9. resume
+OK: toutes les assertions passent

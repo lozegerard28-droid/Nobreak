@@ -1,0 +1,13 @@
+images=39 functions_scanned=4353 targets=4361 rows=33359
+missing={'libsystem_platform.dylib:nottext': 8}
+CALL_WITH_STR_OR_ONE: 4073
+CALL_X0_SPECIAL: 2793
+DISPATCH_FROM_A0: 145
+STORE_A0LOAD: 71
+STORE_DB_at_A0: 23
+STORE_ONE_at_A0: 5
+STORE_STR_at_A0: 2
+STORE_TO_DB_FIELD: 468
+STORE_TO_GLOBAL: 64
+elapsed=5.6s
+

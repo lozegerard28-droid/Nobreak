@@ -566,6 +566,45 @@ device test** (directive `d367d03`). Reports: `agents/step3-scan`, `stubs-resolv
   156329 (VACUUM recursion), 156327 (SHA1 extension NULL deref), 156328, 159504 (FTS5 poslist
   blob, later).
 
+### 2.9 Second hook `xSqllog`: chained 4-argument signed calls (wave 18, 26 Dec 2026; static + lab)
+
+Reports: `agents/sqllog-static`, `agents/sqllog-lab`. Lab (Linux x86_64, SQLite 3.54.0, no PAC) or
+static on 27.3. No device test (`d367d03`).
+
+- **Hook** (`sqllog-static`): `xSqllog` at 0x1edec2388 and `pSqllogArg` at 0x1edec2390
+  (`__DATA_DIRTY`, zero in file). `sqlite3VdbeReset` (0x19e7a69b4) calls
+  `xSqllog(pSqllogArg, db, zExpanded, 1)` at 0x19e7a6a94 when `xSqllog != 0 && v->rc == 0 &&
+  v->pc >= 0 && v->zSql != 0`. Two other sites: `sqlite3_open_v2` (iStmt=0), `sqlite3_close`
+  (iStmt=2). 17 callers of `VdbeReset` (finalize, reset, step, exec, blob_*, …). In our VACUUM:
+  one call per statement finished with rc=0 (at least a dozen: `sqlite3RunVacuum`/`execSql`
+  statements, our sub-SQL run recursively, `ty_idx` via `sqlite3_reset` in `fts5SegIterSeekInit`)
+  — same fn/x0 at each call, x2 differs. `zExpanded` = output of `sqlite3VdbeExpandSql` (heap,
+  freed right after): when `nVdbeExec > 1` (nested statement) each line gets a `"-- "` prefix
+  without expansion; otherwise raw copy of `zSql` (our forged SQL text for the sub-SQL).
+- **Shapes reachable as signed calls**: direct `fn2(X0 64 bits, db, zExpanded, 1)`; via portable
+  dispatchers `fn2(X0, X1, zExpanded, 1)` (ImageIO `_Launch` 0x187e00ca8 / `_Execute` 0x187e00cf4),
+  `fn2(X0, db, zExpanded, 1)` (CF `___CFFileDescriptorCopyDescription` + 2 twins, libsqlite3
+  0x19e912f98), `fn2(X0, X1, fn2, 1)` (IOKit `___IOUSBDeviceDataRelease` 0x18f3b81c8).
+- **Verified targets / limits** (`sqllog-static`): `_SecRemoteKeyInit` 0x1896c3cc0 (+7 twins)
+  stores the **db** pointer at `[X0+0x18]`; `_ep_session_set_seqnum` 0x1d539ca0c `+0x40 <- db`;
+  `_tls_handshake_ready_callback` 0x1895e4418 stores `low32(zExpanded)` at `[X0+0x4c]`;
+  `_storePointerAt` in shape A stores zExpanded at `[(X0+8×X1)]`; aSyscall wrappers
+  (open/write/pwrite/ftruncate/…) reachable as `(X0, X1, zExpanded, 1)`. Negative: no capture of
+  the fd returned by `open`; `write` gets `count=zExpanded` (≈6 GiB); no portable
+  `dprintf`/`fprintf`/`rename`/`link`; no code execution.
+- **Lab demonstration** (`sqllog-lab`, 17 checks, 12/12 runs): payload (901 o in the `aOp` of an
+  8-opcode Vdbe) writes `xSqllog`/`pSqllogArg` by 4 `SetCookie` in the same window `T=&xLog`
+  (+0x10/+0x18 Apple offsets), then runs **`OP_SqlExec`** (150 in Apple numbering; P4 = SQL text
+  in a static buffer written by SetCookie) → `sqlite3_exec(db, text)`: every OK statement →
+  `xSqllog(pArg, db, zExpanded, 1)`. Trace e1: `pArg=0x1122334455667788`, `db`=sqlite3* of the
+  VACUUM, `zSql`=heap, `iStmt=1`, `sql="-- SELECT 1"`. x0 exact 64 bits (3 values tested);
+  1 call per successful statement (2 → 2, 3 → 3); `CREATE TABLE` → 0 calls (read-only main).
+  Budget: 22 useful slots → SQL text ≤ 27 chars (beyond: truncated text → 0 call). `OP_Halt p1=0`
+  alone never reaches the reset: crash in `VdbeHalt` (savepoint vtab, rc=267, rollback on orphan
+  BtCursor because payload zeroed `apCsr[0]`); `OP_SqlExec` fires the hook before the crash.
+  Negative controls: `xSqllog=NULL` → 0 call; `Halt(0)` without `SqlExec` → 0 call. Limits: no
+  PAC, Apple binary not executed, fixed target for all calls, no real signed target tested in lab.
+
 ---
 
 ## 3. Hypotheses and unverified leads

@@ -156,3 +156,5 @@ Statique 27.3 / labo Linux seulement ; aucun test iPhone (directive `d367d03`). 
 | cve154739-static | CVE-2026-154739 dans 27.3 | plafond pgsz absent (`sqlite3Fts5ConfigSetValue` 0x19e8ecf60) → présente | `agents/cve154739-static/RAPPORT.md` |
 | cve154739-lab | CVE-2026-154739 au labo | READ 1/401 o, WRITE 1–4 o dans `pPhrase->poslist` 64 o, 10/10, via VACUUM aussi ; plus faible que `fce5` | `agents/cve154739-lab/RAPPORT.md` |
 | cve156329-check | CVE-2026-156329 (récursion VACUUM) | présente dans `execSql` 0x19e854890 mais schéma rejeté à l'ouverture neuve → inatteignable ; DoS seulement | `agents/cve156329-check/RAPPORT.md` |
+| sqllog-static | Second hook `xSqllog` (4 arguments) | `xSqllog(pSqllogArg, db, zExpanded, 1)` si rc==0 ; ≥ 12 appels/VACUUM ; dispatcheurs 4-args ; pas de fd capturé, pas d'exec | `agents/sqllog-static/RAPPORT.md` |
+| sqllog-lab | Démo labo de `xSqllog` | 4 `SetCookie` + `OP_SqlExec` → hook : x0 exact, x1=db, x2=zExpanded (`"-- "`+SQL), x3=1 ; 1 appel par instruction ; budget 22 slots → SQL ≤ 27 car. ; 12/12 | `agents/sqllog-lab/RAPPORT.md` |
