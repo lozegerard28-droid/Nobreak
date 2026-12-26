@@ -1,0 +1,2 @@
+TPROBE rc=0 err=(none)
+TPROBE _exit(139) without sqlite3_close

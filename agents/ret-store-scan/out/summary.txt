@@ -1,0 +1,3 @@
+targets_traced=4353 (universe=4361, formc_extra=0) ind_calls=972 store_rows=480 err=0 no_img=8 elapsed=2.4s
+kinds={'STORE_AFTER_DIR_CALL': 443, 'STORE_AFTER_IND_CALL': 37}
+callee_tag_hist={'L(STATIC': 502, 'L(L': 161, 'L(A0': 114, 'U': 102, 'RET': 24, 'L(RET': 16, 'DB': 14, 'L(DB': 11, 'L(SP': 10, 'STR': 8, 'P(P': 6, 'L(STR': 3}

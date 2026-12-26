@@ -1,0 +1,2 @@
+open64(/tmp/temp-hijack-lab/tmpdb/a1000.db, 0xa0000, 0) = 3
+close(3) = 0

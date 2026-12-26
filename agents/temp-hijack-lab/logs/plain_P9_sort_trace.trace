@@ -1,0 +1,8 @@
+open64(/tmp/temp-hijack-lab/tmpdb/big2.db, 0xa0000, 0) = 3
+access(/tmp/temp-hijack-lab/tmp, 3) = 0
+open64(/dev/urandom, 0x80000, 0) = 5
+close(5) = 0
+access(/tmp/temp-hijack-lab/tmp/etilqs_c06f644bed60d1db, 0) = -1
+open64(/tmp/temp-hijack-lab/tmp/etilqs_c06f644bed60d1db, 0xa00c2, 0600) = 5
+unlink(/tmp/temp-hijack-lab/tmp/etilqs_c06f644bed60d1db) = 0
+close(5) = 0

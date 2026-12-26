@@ -1,0 +1,3 @@
+open64(/tmp/temp-hijack-lab/tmpdb/src.db, 0xa0000, 0) = 3
+open64(/dev/urandom, 0x80000, 0) = 5
+close(5) = 0

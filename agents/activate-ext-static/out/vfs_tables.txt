@@ -1,0 +1,75 @@
+=== memvfs @ 0x1edec1b00
++00 0000000000000002 rebase      0x180000002 ?
++08 0000000000000400 rebase      0x180000400 ?
++10 0000000000000000 zero         
++18 002000001e939868 rebase      0x19e939868 _sqlite3_version+34440
++20 0000000000000000 zero         
++28 801000001e803cfc auth_rebase 0x19e803cfc __sqlite3_apple_unarchive+5924
++30 801000001e803dcc auth_rebase 0x19e803dcc __sqlite3_apple_unarchive+6132
++38 801000001e803dd4 auth_rebase 0x19e803dd4 __sqlite3_apple_unarchive+6140
++40 801000001e803de0 auth_rebase 0x19e803de0 __sqlite3_apple_unarchive+6152
++48 801000001e803e18 auth_rebase 0x19e803e18 __sqlite3_apple_unarchive+6208
++50 801000001e803e24 auth_rebase 0x19e803e24 __sqlite3_apple_unarchive+6220
++58 801000001e803e30 auth_rebase 0x19e803e30 __sqlite3_apple_unarchive+6232
++60 801000001e803e3c auth_rebase 0x19e803e3c __sqlite3_apple_unarchive+6244
++68 801000001e803e48 auth_rebase 0x19e803e48 __sqlite3_apple_unarchive+6256
++70 801000001e803e54 auth_rebase 0x19e803e54 __sqlite3_apple_unarchive+6268
++78 801000001e803e60 auth_rebase 0x19e803e60 __sqlite3_apple_unarchive+6280
++80 801000001e803e6c auth_rebase 0x19e803e6c __sqlite3_apple_unarchive+6292
++88 80a000001e803e78 auth_rebase 0x19e803e78 __sqlite3_apple_unarchive+6304
++90 0000000000000000 zero         
+zName = 'memvfs'
+
+=== memdb @ 0x1edec27e0
++00 0000000000000002 rebase      0x180000002 ?
++08 0000000000000400 rebase      0x180000400 ?
++10 0000000000000000 zero         
++18 002000001e93b631 rebase      0x19e93b631 _sqlite3_version+42065
++20 0000000000000000 zero         
++28 802000001e83e8bc auth_rebase 0x19e83e8bc _sqlite3_rekey_v2+52836
++30 0000000000000000 zero         
++38 801000001e83ec08 auth_rebase 0x19e83ec08 _sqlite3_rekey_v2+53680
++40 801000001e83ec14 auth_rebase 0x19e83ec14 _sqlite3_rekey_v2+53692
++48 801000001e83ec4c auth_rebase 0x19e83ec4c _sqlite3_rekey_v2+53748
++50 801000001e83ec58 auth_rebase 0x19e83ec58 _sqlite3_rekey_v2+53760
++58 801000001e83ec64 auth_rebase 0x19e83ec64 _sqlite3_rekey_v2+53772
++60 801000001e83ec70 auth_rebase 0x19e83ec70 _sqlite3_rekey_v2+53784
++68 801000001e83ec7c auth_rebase 0x19e83ec7c _sqlite3_rekey_v2+53796
++70 802000001e83ec88 auth_rebase 0x19e83ec88 _sqlite3_rekey_v2+53808
++78 0000000000000000 zero         
++80 801000001e83ec94 auth_rebase 0x19e83ec94 _sqlite3_rekey_v2+53820
++88 807000001e83eca0 auth_rebase 0x19e83eca0 _sqlite3_rekey_v2+53832
++90 0000000000000000 zero         
+zName = 'memdb'
+
+=== 9 VFS unix @ 0x1edec1bc0 (pas 0xa8)
+0 0x1edec1bc0 ver=3 szOsFile=192 mxPath=1024 zName='unix'
+1 0x1edec1c68 ver=3 szOsFile=192 mxPath=1024 zName='unix-none'
+2 0x1edec1d10 ver=3 szOsFile=192 mxPath=1024 zName='unix-dotfile'
+3 0x1edec1db8 ver=3 szOsFile=192 mxPath=1024 zName='unix-excl'
+4 0x1edec1e60 ver=3 szOsFile=192 mxPath=1024 zName='unix-posix'
+5 0x1edec1f08 ver=3 szOsFile=192 mxPath=1024 zName='unix-flock'
+6 0x1edec1fb0 ver=3 szOsFile=192 mxPath=1024 zName='unix-afp'
+7 0x1edec2058 ver=3 szOsFile=192 mxPath=1024 zName='unix-nfs'
+8 0x1edec2100 ver=3 szOsFile=192 mxPath=1024 zName='unix-proxy'
+
+=== memvfs io_methods @ 0x1e4153a38
++00 0000000000000003 rebase      0x180000003 ?
++08 801000001e803e84 auth_rebase 0x19e803e84 __sqlite3_apple_unarchive+6316
++10 801000001e803eb0 auth_rebase 0x19e803eb0 __sqlite3_apple_unarchive+6360
++18 801000001e803ee0 auth_rebase 0x19e803ee0 __sqlite3_apple_unarchive+6408
++20 801000001e803f84 auth_rebase 0x19e803f84 __sqlite3_apple_unarchive+6572
++28 801000001e803ff0 auth_rebase 0x19e803ff0 __sqlite3_apple_unarchive+6680
++30 801000001e803ff8 auth_rebase 0x19e803ff8 __sqlite3_apple_unarchive+6688
++38 801000001e804008 auth_rebase 0x19e804008 __sqlite3_apple_unarchive+6704
++40 801000001e804010 auth_rebase 0x19e804010 __sqlite3_apple_unarchive+6712
++48 801000001e804018 auth_rebase 0x19e804018 __sqlite3_apple_unarchive+6720
++50 801000001e804024 auth_rebase 0x19e804024 __sqlite3_apple_unarchive+6732
++58 801000001e804084 auth_rebase 0x19e804084 __sqlite3_apple_unarchive+6828
++60 801000001e80408c auth_rebase 0x19e80408c __sqlite3_apple_unarchive+6836
++68 801000001e804094 auth_rebase 0x19e804094 __sqlite3_apple_unarchive+6844
++70 801000001e80409c auth_rebase 0x19e80409c __sqlite3_apple_unarchive+6852
++78 801000001e8040a4 auth_rebase 0x19e8040a4 __sqlite3_apple_unarchive+6860
++80 801000001e8040a8 auth_rebase 0x19e8040a8 __sqlite3_apple_unarchive+6864
++88 801000001e8040b0 auth_rebase 0x19e8040b0 __sqlite3_apple_unarchive+6872
++90 801000001e8040c4 auth_rebase 0x19e8040c4 __sqlite3_apple_unarchive+6892

@@ -1,0 +1,55 @@
+; function 0x10001d5e4..0x10001d6bc  methods: {'_fileHandleWithPath:flags:mode:error:'}
+0x10001d5e4: pacibsp                                     
+0x10001d5e8: stp x24, x23, [sp, #-0x40]!                 
+0x10001d5ec: stp x22, x21, [sp, #0x10]                   
+0x10001d5f0: stp x20, x19, [sp, #0x20]                   
+0x10001d5f4: stp x29, x30, [sp, #0x30]                   
+0x10001d5f8: add x29, sp, #0x30                          
+0x10001d5fc: mov x20, x5                                 
+0x10001d600: mov x21, x4                                 
+0x10001d604: mov x22, x3                                 
+0x10001d608: mov x23, x0                                 
+0x10001d60c: bl #0x10009438c                               ; _objc_retain_x2
+0x10001d610: mov x19, x0                                 
+0x10001d614: mov x0, x23                                 
+0x10001d618: bl #0x100099260                               ; objc:encrypted
+0x10001d61c: cbz w0, #0x10001d66c                        
+0x10001d620: adrp x8, #0x100103000                       
+0x10001d624: add x21, x8, #0x220                           ; str 'H2\x10'
+0x10001d628: mov x0, x23                                 
+0x10001d62c: bl #0x10009f7e0                               ; objc:settingsContext
+0x10001d630: bl #0x10009412c                               ; _objc_claimAutoreleasedReturnValue
+0x10001d634: mov x22, x0                                 
+0x10001d638: bl #0x10009bc80                               ; objc:keybag
+0x10001d63c: bl #0x10009412c                               ; _objc_claimAutoreleasedReturnValue
+0x10001d640: mov x23, x0                                 
+0x10001d644: mov x0, x21                                 
+0x10001d648: mov x2, x19                                 
+0x10001d64c: mov x3, x23                                 
+0x10001d650: mov x4, x20                                 
+0x10001d654: bl #0x1000992a0                               ; objc:encryptedFileHandleForBackupWithPath:keybag:error:
+0x10001d658: bl #0x10009412c                               ; _objc_claimAutoreleasedReturnValue
+0x10001d65c: mov x20, x0                                 
+0x10001d660: bl #0x10009429c                               ; _objc_release_x23
+0x10001d664: bl #0x10009428c                               ; _objc_release_x22
+0x10001d668: b #0x10001d690                              
+0x10001d66c: adrp x8, #0x100103000                       
+0x10001d670: add x0, x8, #0x4a0                            ; str '�4\x10'
+0x10001d674: mov x2, x19                                 
+0x10001d678: mov x3, x22                                 
+0x10001d67c: mov x4, x21                                 
+0x10001d680: mov x5, x20                                 
+0x10001d684: bl #0x100097720                               ; objc:basicFileHandleWithPath:flags:mode:error:
+0x10001d688: bl #0x10009412c                               ; _objc_claimAutoreleasedReturnValue
+0x10001d68c: mov x20, x0                                 
+0x10001d690: bl #0x10009424c                               ; _objc_release_x19
+0x10001d694: mov x0, x20                                 
+0x10001d698: ldp x29, x30, [sp, #0x30]                   
+0x10001d69c: ldp x20, x19, [sp, #0x20]                   
+0x10001d6a0: ldp x22, x21, [sp, #0x10]                   
+0x10001d6a4: ldp x24, x23, [sp], #0x40                   
+0x10001d6a8: autibsp                                     
+0x10001d6ac: eor x16, x30, x30, lsl #1                   
+0x10001d6b0: tbz x16, #0x3e, #0x10001d6b8                
+0x10001d6b4: brk #0xc471                                 
+0x10001d6b8: b #0x10009410c                                ; _objc_autoreleaseReturnValue

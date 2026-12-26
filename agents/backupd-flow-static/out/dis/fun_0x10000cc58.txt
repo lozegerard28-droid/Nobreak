@@ -1,0 +1,93 @@
+; function 0x10000cc58..0x10000cdc8  methods: {'openWithPath:flags:mode:'}
+0x10000cc58: pacibsp                                     
+0x10000cc5c: sub sp, sp, #0x70                           
+0x10000cc60: stp x22, x21, [sp, #0x40]                   
+0x10000cc64: stp x20, x19, [sp, #0x50]                   
+0x10000cc68: stp x29, x30, [sp, #0x60]                   
+0x10000cc6c: add x29, sp, #0x60                          
+0x10000cc70: mov x19, x2                                 
+0x10000cc74: mov x20, x0                                 
+0x10000cc78: stur xzr, [x29, #-0x28]                     
+0x10000cc7c: ldr x0, [x0, #8]                            
+0x10000cc80: sub x5, x29, #0x28                          
+0x10000cc84: bl #0x100099c80                               ; objc:fileHandleWithPath:flags:mode:error:
+0x10000cc88: cbz x0, #0x10000cc9c                        
+0x10000cc8c: mov x2, x0                                  
+0x10000cc90: mov x0, x20                                 
+0x10000cc94: bl #0x100094aa0                               ; objc:_addFile:
+0x10000cc98: b #0x10000cdb4                              
+0x10000cc9c: adrp x22, #0x1000f0000                      
+0x10000cca0: ldr x0, [x22, #0x158]                         ; &_OBJC_CLASS_$_MBError
+0x10000cca4: ldur x2, [x29, #-0x28]                      
+0x10000cca8: mov w8, #9                                  
+0x10000ccac: mov w9, #7                                  
+0x10000ccb0: stp x8, xzr, [sp, #8]                       
+0x10000ccb4: str x9, [sp]                                
+0x10000ccb8: mov w3, #4                                  
+0x10000ccbc: bl #0x10009b560                               ; objc:isError:withCodes:
+0x10000ccc0: mov x21, x0                                 
+0x10000ccc4: bl #0x10009343c                               ; _MBGetDefaultLog
+0x10000ccc8: mov x20, x0                                 
+0x10000cccc: cbz w21, #0x10000cd2c                       
+0x10000ccd0: mov w1, #1                                  
+0x10000ccd4: bl #0x10009454c                               ; _os_log_type_enabled
+0x10000ccd8: cbz w0, #0x10000cd98                        
+0x10000ccdc: ldur x8, [x29, #-0x28]                      
+0x10000cce0: adrp x9, #0x1000a7000                       
+0x10000cce4: ldr d0, [x9, #0x340]                        
+0x10000cce8: str s0, [sp, #0x20]                         
+0x10000ccec: stur x19, [sp, #0x24]                       
+0x10000ccf0: mov w9, #0x840                              
+0x10000ccf4: strh w9, [sp, #0x2c]                        
+0x10000ccf8: stur x8, [sp, #0x2e]                        
+0x10000ccfc: adrp x0, #0x100000000                       
+0x10000cd00: add x0, x0, #0                              
+0x10000cd04: adrp x3, #0x1000c2000                       
+0x10000cd08: add x3, x3, #0x70                             ; str 'Failed to open %@: %@'
+0x10000cd0c: add x4, sp, #0x20                           
+0x10000cd10: mov x1, x20                                 
+0x10000cd14: mov w2, #1                                  
+0x10000cd18: mov w5, #0x16                               
+0x10000cd1c: bl #0x100093a1c                               ; __os_log_impl
+0x10000cd20: adrp x0, #0x1000e5000                       
+0x10000cd24: add x0, x0, #0xc60                            ; &___CFConstantStringClassReference
+0x10000cd28: b #0x10000cd84                              
+0x10000cd2c: mov w1, #0x10                               
+0x10000cd30: bl #0x10009454c                               ; _os_log_type_enabled
+0x10000cd34: cbz w0, #0x10000cd98                        
+0x10000cd38: ldur x8, [x29, #-0x28]                      
+0x10000cd3c: adrp x9, #0x1000a7000                       
+0x10000cd40: ldr d0, [x9, #0x340]                        
+0x10000cd44: str s0, [sp, #0x20]                         
+0x10000cd48: stur x19, [sp, #0x24]                       
+0x10000cd4c: mov w9, #0x840                              
+0x10000cd50: strh w9, [sp, #0x2c]                        
+0x10000cd54: stur x8, [sp, #0x2e]                        
+0x10000cd58: adrp x0, #0x100000000                       
+0x10000cd5c: add x0, x0, #0                              
+0x10000cd60: adrp x3, #0x1000c2000                       
+0x10000cd64: add x3, x3, #0x70                             ; str 'Failed to open %@: %@'
+0x10000cd68: add x4, sp, #0x20                           
+0x10000cd6c: mov x1, x20                                 
+0x10000cd70: mov w2, #0x10                               
+0x10000cd74: mov w5, #0x16                               
+0x10000cd78: bl #0x100093a1c                               ; __os_log_impl
+0x10000cd7c: adrp x0, #0x1000e5000                       
+0x10000cd80: add x0, x0, #0xb60                            ; &___CFConstantStringClassReference
+0x10000cd84: ldur x8, [x29, #-0x28]                      
+0x10000cd88: stp x19, x8, [sp]                           
+0x10000cd8c: adrp x1, #0x1000a9000                       
+0x10000cd90: add x1, x1, #0xb7e                            ; str 'Failed to open %@: %@'
+0x10000cd94: bl #0x10009396c                               ; __MBLog
+0x10000cd98: ldr x0, [x22, #0x158]                         ; &_OBJC_CLASS_$_MBError
+0x10000cd9c: ldur x2, [x29, #-0x28]                      
+0x10000cda0: bl #0x1000995c0                               ; objc:errnoForError:
+0x10000cda4: mov x19, x0                                 
+0x10000cda8: bl #0x1000939dc                               ; ___error
+0x10000cdac: str w19, [x0]                               
+0x10000cdb0: mov w0, #-1                                 
+0x10000cdb4: ldp x29, x30, [sp, #0x60]                   
+0x10000cdb8: ldp x20, x19, [sp, #0x50]                   
+0x10000cdbc: ldp x22, x21, [sp, #0x40]                   
+0x10000cdc0: add sp, sp, #0x70                           
+0x10000cdc4: retab                                       

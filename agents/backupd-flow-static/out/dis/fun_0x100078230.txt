@@ -1,0 +1,34 @@
+; function 0x100078230..0x1000782b4  methods: {'initWithOriginalFileHandle:copiedFileHandle:'}
+0x100078230: pacibsp                                     
+0x100078234: sub sp, sp, #0x40                           
+0x100078238: stp x22, x21, [sp, #0x10]                   
+0x10007823c: stp x20, x19, [sp, #0x20]                   
+0x100078240: stp x29, x30, [sp, #0x30]                   
+0x100078244: add x29, sp, #0x30                          
+0x100078248: mov x21, x3                                 
+0x10007824c: mov x19, x2                                 
+0x100078250: mov x22, x0                                 
+0x100078254: bl #0x10009437c                               ; _objc_retain_x19
+0x100078258: mov x20, x0                                 
+0x10007825c: adrp x8, #0x1000ee000                       
+0x100078260: ldr x8, [x8, #0xfb0]                          ; sel '�7\x10'
+0x100078264: stp x22, x8, [sp]                           
+0x100078268: adrp x8, #0x1000fd000                       
+0x10007826c: ldr x1, [x8, #0xa38]                          ; sel 'initWithFileHandle:'
+0x100078270: mov x0, sp                                  
+0x100078274: mov x2, x21                                 
+0x100078278: bl #0x1000941cc                               ; _objc_msgSendSuper2
+0x10007827c: mov x21, x0                                 
+0x100078280: cbz x0, #0x100078298                        
+0x100078284: adrp x8, #0x100101000                       
+0x100078288: ldrsw x8, [x8, #0xac0]                      
+0x10007828c: add x0, x21, x8                             
+0x100078290: mov x1, x19                                 
+0x100078294: bl #0x10009449c                               ; _objc_storeStrong
+0x100078298: bl #0x10009426c                               ; _objc_release_x20
+0x10007829c: mov x0, x21                                 
+0x1000782a0: ldp x29, x30, [sp, #0x30]                   
+0x1000782a4: ldp x20, x19, [sp, #0x20]                   
+0x1000782a8: ldp x22, x21, [sp, #0x10]                   
+0x1000782ac: add sp, sp, #0x40                           
+0x1000782b0: retab                                       

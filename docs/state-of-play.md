@@ -672,6 +672,75 @@ static on 27.3. No device test (`d367d03`).
 
 ---
 
+### 2.11 Wave 20: return-storing signed dispatcher (`fd` capture), fd reuse via `xSqllog`+`xLog`, temp-file unlink hijack, BackupAgent2 flow, `memvfs`/`memdb` VFS; 26 Dec 2026 (static + lab)
+
+Reports: `agents/fdcap-lab`, `agents/ret-store-scan`, `agents/vtabwrappers-static`,
+`agents/temp-hijack-lab`, `agents/backupd-flow-static`, `agents/activate-ext-static`. Lab (Linux
+x86_64, SQLite 3.54.0, simulated XZone, "Darwin parity" build where noted) or static on 27.3. No
+device test (`d367d03`).
+
+- **Return-storing dispatcher found** (`ret-store-scan`, 4 353 targets traced): exactly one signed
+  target calls `fn = [A0+0x10]` and stores the full 64-bit result at `[A0+0x20]`:
+  `_ccrng_schedule_timer_notify_reseed` **0x1d5351ecc** (libcorecrypto, slot 0x1e8656958, word
+  0x8010000055351ecc, `P2 = −0x161ae88`). With ImageIO `_Launch` or IOKit C: `f(X0, X1, zExpanded,
+  1)` with capture of f's 64-bit return at `[A0+0x20]`. `_Launch`/`_Execute` also return the callee's
+  x0 intact (they store only the bit w0==0). The 6 other non-stack return stores are irrelevant.
+- **`fd` capture + reuse in one VACUUM** (`fdcap-lab`, 22 slots = 11 dwords, 5 variants × 12 runs =
+  60/60, 3 negative controls, exit 0): with a lab `R` doublure (stores w0 at `[p+0x28]`) — call 1
+  during `OP_SqlExec` = `R(open(path, flags))` → fd stored; then `OP_Halt p1=11 p2=2` → 2
+  `sqlite3_log` → 2nd hook: `xLog = T(unixClose)` with `pLogArg = A0−0x40` → `slot(fd, pathptr,
+  zMsg)` (`close`, `ftruncate`, `fchmod`, `write`), or `xLog = R` with `pLogArg = A0+0x10` →
+  `fn2(fd, arg2, zMsg, 11)` with two chosen arguments (`MA_*`/`MB_*`). The all-`xSqllog` route (2
+  calls, same `pSqllogArg`) does not reuse: open twice (fds 6, 7). `write(fd, buf, count≈zMsg)`:
+  **partial write on Linux** = valid bytes up to the first unmapped page (`r=17 055 047` in harness;
+  microbenchmark: 4096 → r=4096, 96 → 96, 1 → 1; `buf+count` beyond the address space → EFAULT, 0
+  bytes; Darwin untested). `ftruncate(fd, 7)` → size 7; `fchmod(fd, 0o200)` → mode 0o200. Without fd
+  capture, D1's 2 chosen args give `mkdir(path, mode)` and `unlink(path)` (19 slots), or a guessed fd
+  (`fchmod(4, 0200)` on the lab VACUUM output fd 4; 18 slots). Lab fds during `OP_SqlExec`: 3=source
+  RO, 4=output RW, 5=journal RW, 6=our file; iOS fds unknown. Caveat: the real `R` stores x0 at
+  `[A0+0x20]` (not `[p+0x28]`); the chain with the real `R` + `_Launch` is deduced, not yet measured.
+- **Apple VFS `memvfs`/`memdb`** (`vtabwrappers-static`, `activate-ext-static`): the "12 vtab
+  wrappers" are 17 12-byte method stubs of two Apple **VFS** registered by default (`memvfs`
+  0x1edec1b00 via `_sqlite3_os_init` 0x19e80b4ec; `memdb` 0x1edec27e0 via `sqlite3_initialize`
+  0x19e791ba4); each stub does `fn([A0+0x20], db, fn, 1)` (1 chosen arg, two-level indirection),
+  none stronger than ImageIO `_Launch`. Reachable by SQL via URI (USE_URI enabled): `ATTACH
+  'file:…?vfs=memdb'`; `memvfs` accepts `ptr=`, `sz=`, `max=`, `freeonclose=` (memory at `ptr` read
+  as a DB image, `xRead` = memcpy); lab on READONLY conn: ATTACH rc=0, write rc=8. No SQL activation
+  of anything: `PRAGMA activate_extensions` only calls `sqlite3_activate_see` (SEE gate, entitlement
+  `com.apple.private.sqlite.sqlite-encryption`); `sqlite3_auto_extension` returns SQLITE_MISUSE
+  (0x15); `_sqlite3_csv_init` still 0 caller; `__sqlite3_apple_archive` is a C API (no SQL module).
+- **Temp file left on disk with chosen content** (`temp-hijack-lab`, 34 checks): `CREATE TEMP TABLE
+  t(a)` (22 chars) works in `OP_SqlExec`; no file for a small table (spill only; threshold ~2 MiB lab,
+  512 KiB with Apple `DEFAULT_CACHE_SIZE=128`). `SELECT*FROM b,c ORDER BY 1` (26 chars, forged tables
+  b,c) spills: SQLite creates `<tmp>/etilqs_<hex>`; hijacking `aSyscall[16]` (UNLINK, P2=0x53a22c) to
+  a target returning nonzero (lab doublure 4096) makes the unlink fail: file 9 253 515 o (sort PMA,
+  not a DB) remains after the SIGSEGV, 5/5 runs, distinct names; `/var/tmp` if TMPDIR absent. In
+  plain C (unlink blocked), a temp DB leaves a valid 3 010 560 o SQLite file (table t, 1 row) after
+  crash and after `sqlite3_close`. `PRAGMA temp_store_directory` write needs ≥ 30 chars (`=''`),
+  `='/tmp'` = 34 → not reachable in 27-char SQL; default dir `sqlite3_temp_directory` →
+  `$SQLITE_TMPDIR` → `$TMPDIR` → `/var/tmp`. Verdict: no chosen name/dir, no valid DB in 27-char budget.
+- **BackupAgent2 flow** (`backupd-flow-static`): `toPath` = `MBTemporaryPath()` 0x10001eafc →
+  `mkdtemp("/private/var/tmp/backupd-XXXXXXXXXXXXXXX")` + `mktemp("/private/var/tmp/backupd-XXXX/
+  XXXXXXXXXXXXXXX")`; no host input, no `../`. After `VACUUM INTO`: `lstat`, `lchown`/`lchmod` with
+  the source uid/gid/mode, protection-class copy, `sqlite3_close`,
+  `removeJournalsForSQLiteFileAtPath:toPath`; then caller reopens `toPath` read-only and wraps it.
+  **One conditional SQLite reopen**: `-[MBiTunesStorePlugin backingUpSQLiteFileCopyAtPath:
+  temporaryPath:]` 0x1000839e4, only if source path ==
+  `/var/mobile/Library/com.apple.itunesstored/kvs.sqlitedb`: `sqlite3_open_v2(toPath, READWRITE)` +
+  `sqlite3_exec("delete from kvs_value where domain not in ('com.apple.itunesstored',
+  'com.apple.mobile.iTunes.store'); vacuum;")` + close (second SQL execution point if a payload
+  returned cleanly; not lab-tested). On compaction error: `toPath` + journals deleted, new temp path,
+  fallback `copySQLiteFileAtPath:toPath:error:`, then failure marker `kMBNotUploadedDatabaseIndexFlag`
+  and MBError 9; the script retry mechanism allows at most one retry and the final retry **skips
+  SQLite compaction** (`isFinalRetry`); after a crash no retry (one-shot process). Output deleted at
+  `closeWithError:`; `backupd-*` dirs under `/private/var/tmp` cleaned by `-[MBPersona(Helpers)
+  _removeTemporaryDirectories]` (no direct caller in BackupAgent2). A crash leaves the partial output
+  in `/private/var/tmp/backupd-<rand>/<rand>` (0700 root).
+- **Not changed**: no root file write with chosen content, no code execution, no signature bypass, no
+  persistence. Device untested (`d367d03`).
+
+---
+
 ## 3. Hypotheses and unverified leads
 
 | Lead | Why it is plausible | What is missing |
@@ -708,7 +777,7 @@ static on 27.3. No device test (`d367d03`).
 | # | Track | Next concrete step | Status |
 | --- | --- | --- | --- |
 | 1 | **Kernel / SPTM / PAC / userland (main goal)** | Check reachability of the IOHIDFamily / AppleSEPManager / network candidates and build PoCs; analyse the shared SPTM routine `0xfffffff0270d4138` and its callers; CoreTrust/AMFI 27.3 ↔ 27.4b1 diff | Kernel diff and SPTM tables located (static); no PoC, no exploit |
-| 2 | **CVE-2026-145459 chain** | **24 Dec evening (lab)**: leak solved (`bytecode()` → `vtab:%p`), dynamic SQL payload → runtime read of `pModule` (dsc slide), arbitrary 4/8-byte write at a runtime address, two-backup generator (`agents/exploit-gen`). **Next**: chain the write to an escalation (JOP: get a controlled buffer as first free or another call target; or another dsc target than `funcFlags`/`nArg`/`szOsFile`); see §2.6 | SQL execution confirmed on device 23 Dec 2026 (`VERDICT: EXECUTED`, `SELECT 42`); Linux lab: 31–32 o overflow → chosen `Fts5Data` header → varint read; 15,994 o amplified FTS5 overflow; **VDBE opcode injection** + **`OP_SetCookie` 4-byte relative write** + lab RIP control via `MemPage.xParseCell` (x86_64 only: `blraaz` on 27.3, 0 `blr`); **lab two-step pivot → 4-byte write at an absolute address in the heap's high32 window**; CVE-2026-119374 194-byte overflow via trigger; R-Tree UAF (DoS only); **Test C1 run on device 24 Dec 2026: hidden SQL executed, pointer leak NEGATIVE (`fts3_tokenizer` → NULL in BackupAgent2)**; C2 agreed, not run; no arm64e exploit. **26 Dec (waves 16–17, §2.8)**: no ≥3-arg site in the 4 339-target signed universe; stubs resolved (no free `rename`/`dlopen`/`write`); 2 chained gadget calls per VACUUM demonstrated in lab (route B 21 opcodes, 2× `F(a,b)`); `xSqllog` 4-arg hook found (untested); `xFileControl` = 16 vanilla + 8 Apple ops, no free rename/write; FTS5 NEAR CVE-2026-154739 present (1–4 byte write, weaker than fce5); VACUUM recursion CVE-2026-156329 present but unreachable (schema rejected on fresh open); **26 Dec (wave 19, §2.10)**: `OP_SqlExec` = read-only SQL (SELECT/PRAGMA/ATTACH existing DB), Apple SQL surface has no file/exec function or module and no flag pragma; 2 different 4-arg `xSqllog` targets in one VACUUM (22 slots, lab); `aSyscall` hijack = `unlink`/`rmdir`/`mkdir` on chosen path only; `x2` scan negative |
+| 2 | **CVE-2026-145459 chain** | **24 Dec evening (lab)**: leak solved (`bytecode()` → `vtab:%p`), dynamic SQL payload → runtime read of `pModule` (dsc slide), arbitrary 4/8-byte write at a runtime address, two-backup generator (`agents/exploit-gen`). **Next**: chain the write to an escalation (JOP: get a controlled buffer as first free or another call target; or another dsc target than `funcFlags`/`nArg`/`szOsFile`); see §2.6 | SQL execution confirmed on device 23 Dec 2026 (`VERDICT: EXECUTED`, `SELECT 42`); Linux lab: 31–32 o overflow → chosen `Fts5Data` header → varint read; 15,994 o amplified FTS5 overflow; **VDBE opcode injection** + **`OP_SetCookie` 4-byte relative write** + lab RIP control via `MemPage.xParseCell` (x86_64 only: `blraaz` on 27.3, 0 `blr`); **lab two-step pivot → 4-byte write at an absolute address in the heap's high32 window**; CVE-2026-119374 194-byte overflow via trigger; R-Tree UAF (DoS only); **Test C1 run on device 24 Dec 2026: hidden SQL executed, pointer leak NEGATIVE (`fts3_tokenizer` → NULL in BackupAgent2)**; C2 agreed, not run; no arm64e exploit. **26 Dec (waves 16–17, §2.8)**: no ≥3-arg site in the 4 339-target signed universe; stubs resolved (no free `rename`/`dlopen`/`write`); 2 chained gadget calls per VACUUM demonstrated in lab (route B 21 opcodes, 2× `F(a,b)`); `xSqllog` 4-arg hook found (untested); `xFileControl` = 16 vanilla + 8 Apple ops, no free rename/write; FTS5 NEAR CVE-2026-154739 present (1–4 byte write, weaker than fce5); VACUUM recursion CVE-2026-156329 present but unreachable (schema rejected on fresh open); **26 Dec (wave 19, §2.10)**: `OP_SqlExec` = read-only SQL (SELECT/PRAGMA/ATTACH existing DB), Apple SQL surface has no file/exec function or module and no flag pragma; 2 different 4-arg `xSqllog` targets in one VACUUM (22 slots, lab); `aSyscall` hijack = `unlink`/`rmdir`/`mkdir` on chosen path only; `x2` scan negative; **26 Dec (wave 20, §2.11)**: signed return-store dispatcher `_ccrng_schedule_timer_notify_reseed` 0x1d5351ecc (`str x0,[A0+0x20]`), fd capture/reuse chain via `xSqllog`+`xLog` in 22 slots (lab, lab doublures for `R`), `unlink` hijack leaves temp files (random name), BackupAgent2 `toPath` = `/private/var/tmp/backupd-<rand>/<rand>`, one conditional RW reopen for kvs.sqlitedb, `memvfs`/`memdb` VFS reachable via ATTACH URI (read-only), no extension activation |
 | 3 | **hotd0g follow-up** | With Target Path `/private/var/mobile/Library`, try the `Library/SMS`, `Library/SMS/Attachments` and `Library/MessagesMetaData` sub-paths (read-only); write test in Library (`fid=` grant then Write test DB to Target Path); audit VoiceShortcuts for more tokens; use the in-app VACUUM oracle (24 Dec) to iterate payloads without a backup | Patched hotd0g runs on device; Test B succeeded (23 Dec 2026); **`fid=` reaches `/private/var/mobile/Library`** with token `read-write`, 209 entries listed (23 Dec; read `AppleMediaServices` failed EPERM; nothing written); Media target still refuses `fid=`; cleanup: Delete of the benign DB done by the owner 23 Dec 2026, PC backup kept by the owner's choice; **in-app VACUUM oracle added 24 Dec 2026** (button `Run VACUUM test (Documents)`, `lab/tests/patch_hotd0g.py` + `agents/test-c/patch_hotd0g_testc.py`, protocole §10): `hd_vacuum_test()` (dlopen of libsqlite3; READONLY + `VACUUM main INTO` + `writable_schema=ON` on the output copy, fixed after commit `7140606` which failed the read-back with `malformed database schema (pwn)`); `hotd0g-write-db.patch` and `hotd0g-testc1/testc2.patch` regenerated; **device log 24 Dec 2026 (old v3 build `7140606` + old test-c script, C1)**: read-back failure confirmed on device (`malformed database schema (pwn)`), in-place VACUUM damaged `Documents/testc_leak.db` (`rc=11 database disk image is malformed` afterwards), no leak conclusion; **Library write test succeeded** (`fid=` grant → `write ok=true … /private/var/mobile/Library/testc_leak.db exists=true size=28672 writable=true`; `errno=1` before the grant), Media `testc_leak.db` write ok (`exists=true`); **`Copy log` button added 24 Dec 2026** next to `Clear` (copies the whole log via `UIPasteboard`; `ensure_copy_button` in `lab/tests/patch_hotd0g.py`, upgrade path replaces the old v3 runner; patches 53 252 / 53 265 / 42 162 o); **fixed oracle + Copy log not compiled or run on device yet**; cleanup pending: `testc_leak.db` in Media and Library, `benign_smuggle.db` in Media |
 | 4 | **Signature bypass (bonus)** | CoreTrust/AMFI 27.3 analysis; watch 27.4 beta 2 / final | No lead yet |
 | 5 | **Monitoring** | Watch 27.4 beta 2 and public research (TrollStore, hotd0g, SQLite) | Pending |

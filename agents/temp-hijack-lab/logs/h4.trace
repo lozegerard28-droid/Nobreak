@@ -1,0 +1,6 @@
+open64(/tmp/temp-hijack-lab/h4.db, 0xa0000, 0) = 3
+open64(/dev/urandom, 0x80000, 0) = 5
+close(5) = 0
+open64(/tmp/temp-hijack-lab/oh4.db, 0xa0042, 0644) = 5
+unlink(/tmp/temp-hijack-lab/oh4.db-journal) = 0
+open64(/tmp/temp-hijack-lab/oh4.db-journal, 0xa0042, 0644) = 6

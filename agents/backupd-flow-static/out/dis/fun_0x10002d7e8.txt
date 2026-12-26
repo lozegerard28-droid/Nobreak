@@ -1,0 +1,29 @@
+; function 0x10002d7e8..0x10002d858  methods: 
+0x10002d7e8: pacibsp                                     
+0x10002d7ec: sub sp, sp, #0x50                           
+0x10002d7f0: stp x29, x30, [sp, #0x40]                   
+0x10002d7f4: add x29, sp, #0x40                          
+0x10002d7f8: add x8, sp, #8                              
+0x10002d7fc: adrp x16, #0x1000f0000                      
+0x10002d800: ldr x16, [x16, #0x3b8]                        ; &__NSConcreteStackBlock
+0x10002d804: mov x17, x8                                 
+0x10002d808: movk x17, #0x6ae1, lsl #48                  
+0x10002d80c: pacda x16, x17                              
+0x10002d810: str x16, [sp, #8]                           
+0x10002d814: adrp x9, #0x1000a7000                       
+0x10002d818: ldr d0, [x9, #0x370]                        
+0x10002d81c: str d0, [sp, #0x10]                         
+0x10002d820: add x8, x8, #0x10                           
+0x10002d824: adrp x16, #0x10002d000                      
+0x10002d828: add x16, x16, #0x858                          ; str '\x04�B�\x03\x10@��\x03\x01�7�\x01\x14\x7f#\x03��O���{\x01��C'
+0x10002d82c: pacia x16, x8                               
+0x10002d830: adrp x8, #0x1000e4000                       
+0x10002d834: add x8, x8, #0x3f0                          
+0x10002d838: stp x16, x8, [sp, #0x18]                    
+0x10002d83c: stp x4, x2, [sp, #0x30]                     
+0x10002d840: str x3, [sp, #0x28]                         
+0x10002d844: add x3, sp, #8                              
+0x10002d848: bl #0x10002d2c8                             
+0x10002d84c: ldp x29, x30, [sp, #0x40]                   
+0x10002d850: add sp, sp, #0x50                           
+0x10002d854: retab                                       

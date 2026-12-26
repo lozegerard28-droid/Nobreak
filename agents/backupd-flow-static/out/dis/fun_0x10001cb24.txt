@@ -1,0 +1,603 @@
+; function 0x10001cb24..0x10001d48c  methods: {'_retry'}
+0x10001cb24: pacibsp                                     
+0x10001cb28: sub sp, sp, #0x120                          
+0x10001cb2c: stp x28, x27, [sp, #0xc0]                   
+0x10001cb30: stp x26, x25, [sp, #0xd0]                   
+0x10001cb34: stp x24, x23, [sp, #0xe0]                   
+0x10001cb38: stp x22, x21, [sp, #0xf0]                   
+0x10001cb3c: stp x20, x19, [sp, #0x100]                  
+0x10001cb40: stp x29, x30, [sp, #0x110]                  
+0x10001cb44: add x29, sp, #0x110                         
+0x10001cb48: mov x20, x0                                 
+0x10001cb4c: bl #0x1000940fc                               ; _objc_autoreleasePoolPush
+0x10001cb50: mov x25, x0                                 
+0x10001cb54: adrp x8, #0x100101000                       
+0x10001cb58: ldrsw x26, [x8, #0x780]                     
+0x10001cb5c: add x8, x20, x26                            
+0x10001cb60: ldr x9, [x8]                                  ; sel 'uploadSizeExcludingHardlinksAndClones'
+0x10001cb64: add x2, x9, #1                              
+0x10001cb68: str x2, [x8]                                
+0x10001cb6c: adrp x8, #0x100101000                       
+0x10001cb70: add x8, x8, #0xb80                            ; str '\x10'
+0x10001cb74: ldrsw x8, [x8]                              
+0x10001cb78: str x8, [sp, #0x50]                         
+0x10001cb7c: add x8, x20, x8                             
+0x10001cb80: ldr x0, [x8]                                  ; sel 'uploadSizeExcludingHardlinksAndClones'
+0x10001cb84: adrp x3, #0x1000e6000                       
+0x10001cb88: add x3, x3, #0x5a0                            ; &___CFConstantStringClassReference
+0x10001cb8c: bl #0x10009eb20                               ; objc:setInt:forName:
+0x10001cb90: bl #0x10009343c                               ; _MBGetDefaultLog
+0x10001cb94: bl #0x10009412c                               ; _objc_claimAutoreleasedReturnValue
+0x10001cb98: mov x19, x0                                 
+0x10001cb9c: mov w1, #0                                  
+0x10001cba0: bl #0x10009454c                               ; _os_log_type_enabled
+0x10001cba4: adrp x24, #0x100101000                      
+0x10001cba8: cbz w0, #0x10001cc94                        
+0x10001cbac: ldr x24, [x20, x26]                         
+0x10001cbb0: adrp x8, #0x100101000                       
+0x10001cbb4: ldrsw x8, [x8, #0x734]                      
+0x10001cbb8: add x8, x20, x8                             
+0x10001cbbc: ldr x0, [x8]                                  ; sel 'uploadSizeExcludingHardlinksAndClones'
+0x10001cbc0: bl #0x100096f20                               ; objc:allObjects
+0x10001cbc4: bl #0x10009412c                               ; _objc_claimAutoreleasedReturnValue
+0x10001cbc8: mov x21, x0                                 
+0x10001cbcc: adrp x22, #0x1000e5000                      
+0x10001cbd0: add x22, x22, #0xc40                          ; &___CFConstantStringClassReference
+0x10001cbd4: mov x2, x22                                 
+0x10001cbd8: bl #0x100097d20                               ; objc:componentsJoinedByString:
+0x10001cbdc: bl #0x10009412c                               ; _objc_claimAutoreleasedReturnValue
+0x10001cbe0: mov x23, x0                                 
+0x10001cbe4: adrp x8, #0x1000a7000                       
+0x10001cbe8: ldr d0, [x8, #0x500]                        
+0x10001cbec: stur s0, [x29, #-0x80]                      
+0x10001cbf0: stur x24, [x29, #-0x7c]                     
+0x10001cbf4: mov w8, #0x400                              
+0x10001cbf8: sturh w8, [x29, #-0x74]                     
+0x10001cbfc: mov w24, #1                                 
+0x10001cc00: stur w24, [x29, #-0x72]                     
+0x10001cc04: mov w8, #0x840                              
+0x10001cc08: sturh w8, [x29, #-0x6e]                     
+0x10001cc0c: stur x0, [x29, #-0x6c]                      
+0x10001cc10: adrp x0, #0x100000000                       
+0x10001cc14: add x0, x0, #0                              
+0x10001cc18: adrp x3, #0x1000c3000                       
+0x10001cc1c: add x3, x3, #0x804                            ; str 'Retrying backup (attempt %lu of %d, modified domains: {%@})'
+0x10001cc20: sub x4, x29, #0x80                          
+0x10001cc24: mov x1, x19                                 
+0x10001cc28: mov w2, #0                                  
+0x10001cc2c: mov w5, #0x1c                               
+0x10001cc30: bl #0x100093a1c                               ; __os_log_impl
+0x10001cc34: bl #0x10009427c                               ; _objc_release_x21
+0x10001cc38: bl #0x10009429c                               ; _objc_release_x23
+0x10001cc3c: ldr x23, [x20, x26]                         
+0x10001cc40: adrp x8, #0x100101000                       
+0x10001cc44: ldrsw x8, [x8, #0x734]                      
+0x10001cc48: add x8, x20, x8                             
+0x10001cc4c: ldr x0, [x8]                                  ; sel 'uploadSizeExcludingHardlinksAndClones'
+0x10001cc50: bl #0x100096f20                               ; objc:allObjects
+0x10001cc54: bl #0x10009412c                               ; _objc_claimAutoreleasedReturnValue
+0x10001cc58: mov x21, x0                                 
+0x10001cc5c: mov x2, x22                                 
+0x10001cc60: bl #0x100097d20                               ; objc:componentsJoinedByString:
+0x10001cc64: bl #0x10009412c                               ; _objc_claimAutoreleasedReturnValue
+0x10001cc68: mov x22, x0                                 
+0x10001cc6c: stp x24, x0, [sp, #8]                       
+0x10001cc70: adrp x24, #0x100101000                      
+0x10001cc74: str x23, [sp]                               
+0x10001cc78: adrp x0, #0x1000e5000                       
+0x10001cc7c: add x0, x0, #0x480                            ; &___CFConstantStringClassReference
+0x10001cc80: adrp x1, #0x1000ac000                       
+0x10001cc84: add x1, x1, #0x6f8                            ; str 'Retrying backup (attempt %lu of %d, modified domains: {%@})'
+0x10001cc88: bl #0x10009396c                               ; __MBLog
+0x10001cc8c: bl #0x10009428c                               ; _objc_release_x22
+0x10001cc90: bl #0x10009427c                               ; _objc_release_x21
+0x10001cc94: bl #0x10009424c                               ; _objc_release_x19
+0x10001cc98: adrp x8, #0x100101000                       
+0x10001cc9c: ldrsw x8, [x8, #0x724]                      
+0x10001cca0: add x19, x20, x8                            
+0x10001cca4: ldr x0, [x19]                               
+0x10001cca8: bl #0x1000982e0                               ; objc:current
+0x10001ccac: ldr x0, [x19]                               
+0x10001ccb0: bl #0x10009f460                               ; objc:setTotal:
+0x10001ccb4: adrp x8, #0x100102000                       
+0x10001ccb8: add x0, x8, #0xd70                            ; str '�-\x10'
+0x10001ccbc: bl #0x1000940bc                               ; _objc_alloc
+0x10001ccc0: ldr x2, [x19]                               
+0x10001ccc4: bl #0x10009acc0                               ; objc:initWithProgress:
+0x10001ccc8: adrp x8, #0x100101000                       
+0x10001cccc: ldrsw x8, [x8, #0x728]                      
+0x10001ccd0: add x21, x20, x8                            
+0x10001ccd4: ldr x8, [x21]                               
+0x10001ccd8: str x0, [x21]                               
+0x10001ccdc: bl #0x1000942fc                               ; _objc_release_x8
+0x10001cce0: adrp x8, #0x100102000                       
+0x10001cce4: add x0, x8, #0xe10                            ; str '8.\x10'
+0x10001cce8: bl #0x1000940bc                               ; _objc_alloc
+0x10001ccec: mov x19, x0                                 
+0x10001ccf0: ldr x21, [x21]                              
+0x10001ccf4: mov x0, x20                                 
+0x10001ccf8: bl #0x10009f7e0                               ; objc:settingsContext
+0x10001ccfc: bl #0x10009412c                               ; _objc_claimAutoreleasedReturnValue
+0x10001cd00: mov x22, x0                                 
+0x10001cd04: bl #0x100098e60                               ; objc:drive
+0x10001cd08: bl #0x10009412c                               ; _objc_claimAutoreleasedReturnValue
+0x10001cd0c: mov x23, x0                                 
+0x10001cd10: mov x0, x19                                 
+0x10001cd14: mov x2, x21                                 
+0x10001cd18: mov x3, x23                                 
+0x10001cd1c: bl #0x10009ad80                               ; objc:initWithScript:delegate:
+0x10001cd20: adrp x8, #0x100101000                       
+0x10001cd24: ldrsw x8, [x8, #0x72c]                      
+0x10001cd28: add x8, x20, x8                             
+0x10001cd2c: ldr x9, [x8]                                  ; sel 'uploadSizeExcludingHardlinksAndClones'
+0x10001cd30: str x0, [x8]                                
+0x10001cd34: bl #0x10009430c                               ; _objc_release_x9
+0x10001cd38: bl #0x10009429c                               ; _objc_release_x23
+0x10001cd3c: bl #0x10009428c                               ; _objc_release_x22
+0x10001cd40: adrp x8, #0x100101000                       
+0x10001cd44: ldrsw x27, [x8, #0x76c]                     
+0x10001cd48: add x8, x20, x27                            
+0x10001cd4c: ldr x0, [x8]                                  ; sel 'uploadSizeExcludingHardlinksAndClones'
+0x10001cd50: cbz x0, #0x10001d0d4                        
+0x10001cd54: str x26, [sp, #0x38]                        
+0x10001cd58: str x25, [sp, #0x58]                        
+0x10001cd5c: mov x22, #0                                 
+0x10001cd60: bl #0x10009d5e0                               ; objc:properties
+0x10001cd64: bl #0x10009412c                               ; _objc_claimAutoreleasedReturnValue
+0x10001cd68: mov x19, x0                                 
+0x10001cd6c: bl #0x10009dce0                               ; objc:removeAllContainers
+0x10001cd70: bl #0x10009424c                               ; _objc_release_x19
+0x10001cd74: ldr x0, [x20, x27]                          
+0x10001cd78: bl #0x10009d5e0                               ; objc:properties
+0x10001cd7c: bl #0x10009412c                               ; _objc_claimAutoreleasedReturnValue
+0x10001cd80: mov x19, x0                                 
+0x10001cd84: adrp x8, #0x100101000                       
+0x10001cd88: add x8, x8, #0xb90                            ; str '0'
+0x10001cd8c: ldrsw x8, [x8]                              
+0x10001cd90: str x8, [sp, #0x48]                         
+0x10001cd94: add x8, x20, x8                             
+0x10001cd98: ldr x0, [x8]                                  ; sel 'uploadSizeExcludingHardlinksAndClones'
+0x10001cd9c: bl #0x100096ea0                               ; objc:allContainers
+0x10001cda0: bl #0x10009412c                               ; _objc_claimAutoreleasedReturnValue
+0x10001cda4: mov x21, x0                                 
+0x10001cda8: mov x0, x19                                 
+0x10001cdac: mov x2, x21                                 
+0x10001cdb0: bl #0x100096c40                               ; objc:addContainersFromArray:
+0x10001cdb4: bl #0x10009427c                               ; _objc_release_x21
+0x10001cdb8: bl #0x10009424c                               ; _objc_release_x19
+0x10001cdbc: adrp x8, #0x100103000                       
+0x10001cdc0: add x0, x8, #0x900                            ; str 'P9\x10'
+0x10001cdc4: adrp x8, #0x100101000                       
+0x10001cdc8: ldrsw x8, [x8, #0x748]                      
+0x10001cdcc: add x8, x20, x8                             
+0x10001cdd0: ldr x2, [x8]                                  ; sel 'uploadSizeExcludingHardlinksAndClones'
+0x10001cdd4: bl #0x1000975e0                               ; objc:backupOperationJournalWithBatchSize:
+0x10001cdd8: bl #0x10009412c                               ; _objc_claimAutoreleasedReturnValue
+0x10001cddc: str x0, [sp, #0x60]                         
+0x10001cde0: adrp x8, #0x100101000                       
+0x10001cde4: ldrsw x8, [x8, #0x768]                      
+0x10001cde8: add x8, x20, x8                             
+0x10001cdec: str x8, [sp, #0x40]                         
+0x10001cdf0: ldr x0, [x8]                                  ; sel 'uploadSizeExcludingHardlinksAndClones'
+0x10001cdf4: adrp x8, #0x100101000                       
+0x10001cdf8: add x8, x8, #0xb8c                            ; str '('
+0x10001cdfc: ldrsw x8, [x8]                              
+0x10001ce00: add x8, x20, x8                             
+0x10001ce04: ldr x2, [x8]                                  ; sel 'uploadSizeExcludingHardlinksAndClones'
+0x10001ce08: bl #0x10009cd20                               ; objc:operationEnumeratorWithDomainManager:
+0x10001ce0c: bl #0x10009412c                               ; _objc_claimAutoreleasedReturnValue
+0x10001ce10: mov x23, x0                                 
+0x10001ce14: bl #0x1000940fc                               ; _objc_autoreleasePoolPush
+0x10001ce18: mov x25, x0                                 
+0x10001ce1c: mov x0, x23                                 
+0x10001ce20: bl #0x10009c8a0                               ; objc:nextObject
+0x10001ce24: bl #0x10009412c                               ; _objc_claimAutoreleasedReturnValue
+0x10001ce28: cbz x0, #0x10001cfd4                        
+0x10001ce2c: mov x26, x0                                 
+0x10001ce30: mov x21, x27                                
+0x10001ce34: adrp x8, #0x1000a7000                       
+0x10001ce38: ldr d0, [x8, #0x340]                        
+0x10001ce3c: str q0, [sp, #0x20]                         
+0x10001ce40: mov x0, x26                                 
+0x10001ce44: bl #0x100099ca0                               ; objc:fileID
+0x10001ce48: bl #0x10009412c                               ; _objc_claimAutoreleasedReturnValue
+0x10001ce4c: mov x28, x0                                 
+0x10001ce50: mov x0, x26                                 
+0x10001ce54: bl #0x100098ca0                               ; objc:domain
+0x10001ce58: bl #0x10009412c                               ; _objc_claimAutoreleasedReturnValue
+0x10001ce5c: mov x19, x0                                 
+0x10001ce60: cbz x0, #0x10001cec4                        
+0x10001ce64: ldrsw x8, [x24, #0x734]                     
+0x10001ce68: add x8, x20, x8                             
+0x10001ce6c: ldr x0, [x8]                                
+0x10001ce70: mov x2, x19                                 
+0x10001ce74: bl #0x100097f20                               ; objc:containsObject:
+0x10001ce78: cbz w0, #0x10001cec4                        
+0x10001ce7c: ldr x0, [x20, x21]                          
+0x10001ce80: str x22, [sp, #0x70]                        
+0x10001ce84: add x3, sp, #0x70                           
+0x10001ce88: mov x2, x28                                 
+0x10001ce8c: bl #0x10009a040                               ; objc:flagsForFileID:error:
+0x10001ce90: mov x27, x0                                 
+0x10001ce94: ldr x8, [sp, #0x70]                         
+0x10001ce98: bl #0x10009445c                               ; _objc_retain_x8
+0x10001ce9c: mov x24, x0                                 
+0x10001cea0: bl #0x10009428c                               ; _objc_release_x22
+0x10001cea4: cbnz x24, #0x10001d2e0                      
+0x10001cea8: mov x0, x26                                 
+0x10001ceac: bl #0x1000a0900                               ; objc:type
+0x10001ceb0: cmp w0, #2                                  
+0x10001ceb4: b.ne #0x10001cee4                           
+0x10001ceb8: adrp x24, #0x100101000                      
+0x10001cebc: cbnz x28, #0x10001cf00                      
+0x10001cec0: b #0x10001cfa0                              
+0x10001cec4: mov x0, x26                                 
+0x10001cec8: bl #0x1000a0900                               ; objc:type
+0x10001cecc: cmp w0, #2                                  
+0x10001ced0: b.eq #0x10001cfa4                           
+0x10001ced4: ldr x0, [sp, #0x60]                         
+0x10001ced8: mov x2, x26                                 
+0x10001cedc: bl #0x100096d80                               ; objc:addOperation:
+0x10001cee0: b #0x10001cfa4                              
+0x10001cee4: mov x0, x26                                 
+0x10001cee8: bl #0x1000a0900                               ; objc:type
+0x10001ceec: mov x22, #0                                 
+0x10001cef0: cmp w0, #3                                  
+0x10001cef4: adrp x24, #0x100101000                      
+0x10001cef8: b.ne #0x10001cfa4                           
+0x10001cefc: cbz x28, #0x10001cfa4                       
+0x10001cf00: tbnz w27, #4, #0x10001cfa0                  
+0x10001cf04: bl #0x10009343c                               ; _MBGetDefaultLog
+0x10001cf08: bl #0x10009412c                               ; _objc_claimAutoreleasedReturnValue
+0x10001cf0c: mov x22, x0                                 
+0x10001cf10: mov w1, #2                                  
+0x10001cf14: bl #0x10009454c                               ; _os_log_type_enabled
+0x10001cf18: cbz w0, #0x10001cf80                        
+0x10001cf1c: mov x0, x26                                 
+0x10001cf20: bl #0x1000a0900                               ; objc:type
+0x10001cf24: ldr q0, [sp, #0x20]                         
+0x10001cf28: stur s0, [x29, #-0x80]                      
+0x10001cf2c: stur x28, [x29, #-0x7c]                     
+0x10001cf30: mov w8, #0x400                              
+0x10001cf34: sturh w8, [x29, #-0x74]                     
+0x10001cf38: stur w0, [x29, #-0x72]                      
+0x10001cf3c: sub x4, x29, #0x80                          
+0x10001cf40: adrp x0, #0x100000000                       
+0x10001cf44: add x0, x0, #0                              
+0x10001cf48: mov x1, x22                                 
+0x10001cf4c: mov w2, #2                                  
+0x10001cf50: adrp x3, #0x1000c3000                       
+0x10001cf54: add x3, x3, #0x840                            ; str 'Already uploaded: %@ (operation: %d)'
+0x10001cf58: mov w5, #0x12                               
+0x10001cf5c: bl #0x100093a1c                               ; __os_log_impl
+0x10001cf60: mov x0, x26                                 
+0x10001cf64: bl #0x1000a0900                               ; objc:type
+0x10001cf68: stp x28, x0, [sp]                           
+0x10001cf6c: adrp x0, #0x1000e5000                       
+0x10001cf70: add x0, x0, #0xb40                            ; &___CFConstantStringClassReference
+0x10001cf74: adrp x1, #0x1000ac000                       
+0x10001cf78: add x1, x1, #0x734                            ; str 'Already uploaded: %@ (operation: %d)'
+0x10001cf7c: bl #0x10009396c                               ; __MBLog
+0x10001cf80: bl #0x10009428c                               ; _objc_release_x22
+0x10001cf84: ldr x0, [x20, x21]                          
+0x10001cf88: mov w2, #0xc8                               
+0x10001cf8c: mov x3, #-0x11                              
+0x10001cf90: mov x4, x28                                 
+0x10001cf94: bl #0x10009eaa0                               ; objc:setFlags:mask:forFileID:
+0x10001cf98: mov x29, x29                                
+0x10001cf9c: bl #0x1000944ec                               ; _objc_unsafeClaimAutoreleasedReturnValue
+0x10001cfa0: mov x22, #0                                 
+0x10001cfa4: bl #0x10009424c                               ; _objc_release_x19
+0x10001cfa8: bl #0x1000942ec                               ; _objc_release_x28
+0x10001cfac: bl #0x1000942cc                               ; _objc_release_x26
+0x10001cfb0: mov x0, x25                                 
+0x10001cfb4: bl #0x1000940ec                               ; _objc_autoreleasePoolPop
+0x10001cfb8: bl #0x1000940fc                               ; _objc_autoreleasePoolPush
+0x10001cfbc: mov x25, x0                                 
+0x10001cfc0: mov x0, x23                                 
+0x10001cfc4: bl #0x10009c8a0                               ; objc:nextObject
+0x10001cfc8: bl #0x10009412c                               ; _objc_claimAutoreleasedReturnValue
+0x10001cfcc: mov x26, x0                                 
+0x10001cfd0: cbnz x0, #0x10001ce40                       
+0x10001cfd4: mov x0, x25                                 
+0x10001cfd8: bl #0x1000940ec                               ; _objc_autoreleasePoolPop
+0x10001cfdc: ldr x19, [sp, #0x40]                        
+0x10001cfe0: ldr x0, [x19]                               
+0x10001cfe4: bl #0x100097b40                               ; objc:close
+0x10001cfe8: mov x0, x19                                 
+0x10001cfec: ldr x1, [sp, #0x60]                         
+0x10001cff0: bl #0x10009449c                               ; _objc_storeStrong
+0x10001cff4: ldrsw x8, [x24, #0x734]                     
+0x10001cff8: add x19, x20, x8                            
+0x10001cffc: ldr x1, [x19]                               
+0x10001d000: adrp x8, #0x100101000                       
+0x10001d004: ldrsw x8, [x8, #0x764]                      
+0x10001d008: add x0, x20, x8                             
+0x10001d00c: bl #0x10009449c                               ; _objc_storeStrong
+0x10001d010: adrp x8, #0x1000f0000                       
+0x10001d014: ldr x0, [x8, #0x448]                          ; &_OBJC_CLASS_$_NSMutableSet
+0x10001d018: bl #0x1000940cc                               ; _objc_alloc_init
+0x10001d01c: ldr x8, [x19]                               
+0x10001d020: str x0, [x19]                               
+0x10001d024: bl #0x1000942fc                               ; _objc_release_x8
+0x10001d028: bl #0x10009343c                               ; _MBGetDefaultLog
+0x10001d02c: bl #0x10009412c                               ; _objc_claimAutoreleasedReturnValue
+0x10001d030: mov x19, x0                                 
+0x10001d034: mov w1, #1                                  
+0x10001d038: bl #0x10009454c                               ; _os_log_type_enabled
+0x10001d03c: cbz w0, #0x10001d07c                        
+0x10001d040: sturh wzr, [x29, #-0x80]                    
+0x10001d044: adrp x0, #0x100000000                       
+0x10001d048: add x0, x0, #0                              
+0x10001d04c: adrp x3, #0x1000c3000                       
+0x10001d050: add x3, x3, #0x865                            ; str 'Refreshing installed apps'
+0x10001d054: sub x4, x29, #0x80                          
+0x10001d058: mov x1, x19                                 
+0x10001d05c: mov w2, #1                                  
+0x10001d060: mov w5, #2                                  
+0x10001d064: bl #0x100093a1c                               ; __os_log_impl
+0x10001d068: adrp x0, #0x1000e5000                       
+0x10001d06c: add x0, x0, #0xc60                            ; &___CFConstantStringClassReference
+0x10001d070: adrp x1, #0x1000ac000                       
+0x10001d074: add x1, x1, #0x759                            ; str 'Refreshing installed apps'
+0x10001d078: bl #0x10009396c                               ; __MBLog
+0x10001d07c: bl #0x10009424c                               ; _objc_release_x19
+0x10001d080: ldr x8, [sp, #0x48]                         
+0x10001d084: ldr x19, [x20, x8]                          
+0x10001d088: mov x0, x20                                 
+0x10001d08c: bl #0x10009d1e0                               ; objc:persona
+0x10001d090: bl #0x10009412c                               ; _objc_claimAutoreleasedReturnValue
+0x10001d094: mov x25, x0                                 
+0x10001d098: str x22, [sp, #0x68]                        
+0x10001d09c: mov w26, #1                                 
+0x10001d0a0: add x4, sp, #0x68                           
+0x10001d0a4: mov x0, x19                                 
+0x10001d0a8: mov x2, x25                                 
+0x10001d0ac: mov w3, #1                                  
+0x10001d0b0: bl #0x10009bf60                               ; objc:loadAppsWithPersona:safeHarbors:error:
+0x10001d0b4: mov x19, x0                                 
+0x10001d0b8: ldr x8, [sp, #0x68]                         
+0x10001d0bc: bl #0x10009445c                               ; _objc_retain_x8
+0x10001d0c0: mov x24, x0                                 
+0x10001d0c4: bl #0x10009428c                               ; _objc_release_x22
+0x10001d0c8: bl #0x1000942bc                               ; _objc_release_x25
+0x10001d0cc: tbz w19, #0, #0x10001d1f8                   
+0x10001d0d0: b #0x10001d304                              
+0x10001d0d4: adrp x8, #0x100101000                       
+0x10001d0d8: add x19, x8, #0xc40                           ; str 'h\x1c\x10'
+0x10001d0dc: mov x0, x20                                 
+0x10001d0e0: bl #0x100095060                               ; objc:_deviceSnapshotPropertiesPath
+0x10001d0e4: bl #0x10009412c                               ; _objc_claimAutoreleasedReturnValue
+0x10001d0e8: mov x22, x0                                 
+0x10001d0ec: str xzr, [sp, #0x88]                        
+0x10001d0f0: add x3, sp, #0x88                           
+0x10001d0f4: mov x0, x19                                 
+0x10001d0f8: mov x2, x22                                 
+0x10001d0fc: bl #0x10009d640                               ; objc:propertiesWithFile:error:
+0x10001d100: bl #0x10009412c                               ; _objc_claimAutoreleasedReturnValue
+0x10001d104: mov x21, x0                                 
+0x10001d108: ldr x8, [sp, #0x88]                         
+0x10001d10c: bl #0x10009445c                               ; _objc_retain_x8
+0x10001d110: mov x19, x0                                 
+0x10001d114: bl #0x10009428c                               ; _objc_release_x22
+0x10001d118: cbz x21, #0x10001d224                       
+0x10001d11c: adrp x8, #0x100102000                       
+0x10001d120: add x0, x8, #0x690                            ; str '�&\x10'
+0x10001d124: bl #0x1000940bc                               ; _objc_alloc
+0x10001d128: mov x22, x0                                 
+0x10001d12c: mov x0, x20                                 
+0x10001d130: bl #0x100095040                               ; objc:_deviceSnapshotManifestDatabasePath
+0x10001d134: bl #0x10009412c                               ; _objc_claimAutoreleasedReturnValue
+0x10001d138: mov x23, x0                                 
+0x10001d13c: adrp x8, #0x100101000                       
+0x10001d140: add x8, x8, #0xb8c                            ; str '('
+0x10001d144: ldrsw x8, [x8]                              
+0x10001d148: add x8, x20, x8                             
+0x10001d14c: ldr x4, [x8]                                  ; sel 'uploadSizeExcludingHardlinksAndClones'
+0x10001d150: mov x0, x22                                 
+0x10001d154: mov x2, x23                                 
+0x10001d158: mov x3, x21                                 
+0x10001d15c: bl #0x10009ac00                               ; objc:initWithPath:properties:domainManager:
+0x10001d160: ldr x8, [x20, x27]                          
+0x10001d164: str x0, [x20, x27]                          
+0x10001d168: bl #0x1000942fc                               ; _objc_release_x8
+0x10001d16c: bl #0x10009429c                               ; _objc_release_x23
+0x10001d170: ldr x0, [x20, x27]                          
+0x10001d174: str x19, [sp, #0x80]                        
+0x10001d178: add x2, sp, #0x80                           
+0x10001d17c: bl #0x10009cca0                               ; objc:openWithError:
+0x10001d180: mov x23, x0                                 
+0x10001d184: ldr x8, [sp, #0x80]                         
+0x10001d188: bl #0x10009445c                               ; _objc_retain_x8
+0x10001d18c: mov x22, x0                                 
+0x10001d190: bl #0x10009424c                               ; _objc_release_x19
+0x10001d194: tbz w23, #0, #0x10001d2b4                   
+0x10001d198: mov x0, x20                                 
+0x10001d19c: bl #0x100099260                               ; objc:encrypted
+0x10001d1a0: cbz w0, #0x10001d358                        
+0x10001d1a4: ldr x19, [x20, x27]                         
+0x10001d1a8: mov x0, x20                                 
+0x10001d1ac: bl #0x10009cf60                               ; objc:password
+0x10001d1b0: bl #0x10009412c                               ; _objc_claimAutoreleasedReturnValue
+0x10001d1b4: mov x23, x0                                 
+0x10001d1b8: str x22, [sp, #0x78]                        
+0x10001d1bc: add x3, sp, #0x78                           
+0x10001d1c0: mov x0, x19                                 
+0x10001d1c4: mov x2, x23                                 
+0x10001d1c8: bl #0x10009f800                               ; objc:setupEncryptionWithPassword:withError:
+0x10001d1cc: mov x24, x0                                 
+0x10001d1d0: ldr x8, [sp, #0x78]                         
+0x10001d1d4: bl #0x10009445c                               ; _objc_retain_x8
+0x10001d1d8: mov x19, x0                                 
+0x10001d1dc: bl #0x10009428c                               ; _objc_release_x22
+0x10001d1e0: bl #0x10009429c                               ; _objc_release_x23
+0x10001d1e4: tbz w24, #0, #0x10001d3d0                   
+0x10001d1e8: str x25, [sp, #0x58]                        
+0x10001d1ec: mov x22, x19                                
+0x10001d1f0: adrp x24, #0x100101000                      
+0x10001d1f4: b #0x10001d35c                              
+0x10001d1f8: adrp x8, #0x1000f0000                       
+0x10001d1fc: ldr x0, [x8, #0x158]                          ; &_OBJC_CLASS_$_MBError
+0x10001d200: adrp x4, #0x1000e7000                       
+0x10001d204: add x4, x4, #0x3a0                            ; &___CFConstantStringClassReference
+0x10001d208: mov w2, #1                                  
+0x10001d20c: mov x3, x24                                 
+0x10001d210: bl #0x1000996c0                               ; objc:errorWithCode:error:format:
+0x10001d214: bl #0x10009412c                               ; _objc_claimAutoreleasedReturnValue
+0x10001d218: mov x19, x0                                 
+0x10001d21c: mov w26, #0                                 
+0x10001d220: b #0x10001d304                              
+0x10001d224: adrp x20, #0x1000f0000                      
+0x10001d228: ldr x0, [x20, #0x158]                         ; &_OBJC_CLASS_$_MBError
+0x10001d22c: mov x2, x19                                 
+0x10001d230: mov w3, #4                                  
+0x10001d234: bl #0x10009b540                               ; objc:isError:withCode:
+0x10001d238: tbnz w0, #0, #0x10001d250                   
+0x10001d23c: ldr x0, [x20, #0x158]                         ; &_OBJC_CLASS_$_MBError
+0x10001d240: mov x2, x19                                 
+0x10001d244: bl #0x100097c20                               ; objc:codeForNSError:
+0x10001d248: cmp w0, #4                                  
+0x10001d24c: b.ne #0x10001d36c                           
+0x10001d250: bl #0x10009343c                               ; _MBGetDefaultLog
+0x10001d254: bl #0x10009412c                               ; _objc_claimAutoreleasedReturnValue
+0x10001d258: mov x20, x0                                 
+0x10001d25c: mov w1, #1                                  
+0x10001d260: bl #0x10009454c                               ; _os_log_type_enabled
+0x10001d264: cbz w0, #0x10001d2a4                        
+0x10001d268: sturh wzr, [x29, #-0x80]                    
+0x10001d26c: adrp x0, #0x100000000                       
+0x10001d270: add x0, x0, #0                              
+0x10001d274: adrp x3, #0x1000c2000                       
+0x10001d278: add x3, x3, #0x76d                            ; str 'Snapshot properties not found'
+0x10001d27c: sub x4, x29, #0x80                          
+0x10001d280: mov x1, x20                                 
+0x10001d284: mov w2, #1                                  
+0x10001d288: mov w5, #2                                  
+0x10001d28c: bl #0x100093a1c                               ; __os_log_impl
+0x10001d290: adrp x0, #0x1000e5000                       
+0x10001d294: add x0, x0, #0xc60                            ; &___CFConstantStringClassReference
+0x10001d298: adrp x1, #0x1000aa000                       
+0x10001d29c: add x1, x1, #0x9af                            ; str 'Snapshot properties not found'
+0x10001d2a0: bl #0x10009396c                               ; __MBLog
+0x10001d2a4: bl #0x10009426c                               ; _objc_release_x20
+0x10001d2a8: mov x20, x19                                
+0x10001d2ac: mov x19, #0                                 
+0x10001d2b0: b #0x10001d434                              
+0x10001d2b4: ldr x8, [x20, x27]                          
+0x10001d2b8: str xzr, [x20, x27]                         
+0x10001d2bc: bl #0x1000942fc                               ; _objc_release_x8
+0x10001d2c0: adrp x8, #0x1000f0000                       
+0x10001d2c4: ldr x0, [x8, #0x158]                          ; &_OBJC_CLASS_$_MBError
+0x10001d2c8: adrp x3, #0x1000e6000                       
+0x10001d2cc: add x3, x3, #0xee0                            ; &___CFConstantStringClassReference
+0x10001d2d0: mov w2, #0x65                               
+0x10001d2d4: bl #0x100099700                               ; objc:errorWithCode:format:
+0x10001d2d8: bl #0x10009412c                               ; _objc_claimAutoreleasedReturnValue
+0x10001d2dc: b #0x10001d440                              
+0x10001d2e0: bl #0x1000943dc                               ; _objc_retain_x24
+0x10001d2e4: mov x24, x0                                 
+0x10001d2e8: bl #0x10009424c                               ; _objc_release_x19
+0x10001d2ec: bl #0x1000942ec                               ; _objc_release_x28
+0x10001d2f0: bl #0x1000942cc                               ; _objc_release_x26
+0x10001d2f4: mov x0, x25                                 
+0x10001d2f8: bl #0x1000940ec                               ; _objc_autoreleasePoolPop
+0x10001d2fc: mov w26, #0                                 
+0x10001d300: mov x19, x24                                
+0x10001d304: ldr x22, [sp, #0x58]                        
+0x10001d308: bl #0x10009429c                               ; _objc_release_x23
+0x10001d30c: ldr x8, [sp, #0x60]                         
+0x10001d310: bl #0x1000942fc                               ; _objc_release_x8
+0x10001d314: bl #0x1000942ac                               ; _objc_release_x24
+0x10001d318: mov x0, x22                                 
+0x10001d31c: bl #0x1000940ec                               ; _objc_autoreleasePoolPop
+0x10001d320: cbz w26, #0x10001d454                       
+0x10001d324: ldr x8, [sp, #0x50]                         
+0x10001d328: ldr x0, [x20, x8]                           
+0x10001d32c: adrp x2, #0x1000e7000                       
+0x10001d330: add x2, x2, #0x3c0                            ; &___CFConstantStringClassReference
+0x10001d334: bl #0x10009b020                               ; objc:intForName:
+0x10001d338: cmp w0, #1                                  
+0x10001d33c: b.lt #0x10001d350                           
+0x10001d340: ldr x8, [sp, #0x38]                         
+0x10001d344: ldr x8, [x20, x8]                           
+0x10001d348: cmp x8, w0, uxtw                            
+0x10001d34c: b.hs #0x10001d488                           
+0x10001d350: mov x19, #0                                 
+0x10001d354: b #0x10001d454                              
+0x10001d358: str x25, [sp, #0x58]                        
+0x10001d35c: str x26, [sp, #0x38]                        
+0x10001d360: bl #0x10009427c                               ; _objc_release_x21
+0x10001d364: ldr x0, [x20, x27]                          
+0x10001d368: b #0x10001cd60                              
+0x10001d36c: bl #0x10009343c                               ; _MBGetDefaultLog
+0x10001d370: bl #0x10009412c                               ; _objc_claimAutoreleasedReturnValue
+0x10001d374: mov x20, x0                                 
+0x10001d378: mov w1, #0                                  
+0x10001d37c: bl #0x10009454c                               ; _os_log_type_enabled
+0x10001d380: cbz w0, #0x10001d434                        
+0x10001d384: adrp x8, #0x1000a7000                       
+0x10001d388: ldr d0, [x8, #0x358]                        
+0x10001d38c: stur s0, [x29, #-0x80]                      
+0x10001d390: stur x19, [x29, #-0x7c]                     
+0x10001d394: adrp x0, #0x100000000                       
+0x10001d398: add x0, x0, #0                              
+0x10001d39c: adrp x3, #0x1000c2000                       
+0x10001d3a0: add x3, x3, #0x78b                            ; str 'Error reading snapshot properties from device: %@'
+0x10001d3a4: sub x4, x29, #0x80                          
+0x10001d3a8: mov x1, x20                                 
+0x10001d3ac: mov w2, #0                                  
+0x10001d3b0: mov w5, #0xc                                
+0x10001d3b4: bl #0x100093a1c                               ; __os_log_impl
+0x10001d3b8: str x19, [sp]                               
+0x10001d3bc: adrp x0, #0x1000e5000                       
+0x10001d3c0: add x0, x0, #0x480                            ; &___CFConstantStringClassReference
+0x10001d3c4: adrp x1, #0x1000aa000                       
+0x10001d3c8: add x1, x1, #0x9cd                            ; str 'Error reading snapshot properties from device: %@'
+0x10001d3cc: b #0x10001d430                              
+0x10001d3d0: bl #0x10009343c                               ; _MBGetDefaultLog
+0x10001d3d4: bl #0x10009412c                               ; _objc_claimAutoreleasedReturnValue
+0x10001d3d8: mov x20, x0                                 
+0x10001d3dc: mov w1, #0x10                               
+0x10001d3e0: bl #0x10009454c                               ; _os_log_type_enabled
+0x10001d3e4: cbz w0, #0x10001d434                        
+0x10001d3e8: adrp x8, #0x1000a7000                       
+0x10001d3ec: ldr d0, [x8, #0x358]                        
+0x10001d3f0: stur s0, [x29, #-0x80]                      
+0x10001d3f4: stur x19, [x29, #-0x7c]                     
+0x10001d3f8: adrp x0, #0x100000000                       
+0x10001d3fc: add x0, x0, #0                              
+0x10001d400: adrp x3, #0x1000c2000                       
+0x10001d404: add x3, x3, #0x679                            ; str 'Failed to setup manifest encryption: %@'
+0x10001d408: sub x4, x29, #0x80                          
+0x10001d40c: mov x1, x20                                 
+0x10001d410: mov w2, #0x10                               
+0x10001d414: mov w5, #0xc                                
+0x10001d418: bl #0x100093a1c                               ; __os_log_impl
+0x10001d41c: str x19, [sp]                               
+0x10001d420: adrp x0, #0x1000e5000                       
+0x10001d424: add x0, x0, #0xb60                            ; &___CFConstantStringClassReference
+0x10001d428: adrp x1, #0x1000aa000                       
+0x10001d42c: add x1, x1, #0x8bb                            ; str 'Failed to setup manifest encryption: %@'
+0x10001d430: bl #0x10009396c                               ; __MBLog
+0x10001d434: bl #0x10009426c                               ; _objc_release_x20
+0x10001d438: bl #0x10009437c                               ; _objc_retain_x19
+0x10001d43c: mov x22, x0                                 
+0x10001d440: mov x19, x0                                 
+0x10001d444: bl #0x10009427c                               ; _objc_release_x21
+0x10001d448: bl #0x10009428c                               ; _objc_release_x22
+0x10001d44c: mov x0, x25                                 
+0x10001d450: bl #0x1000940ec                               ; _objc_autoreleasePoolPop
+0x10001d454: mov x0, x19                                 
+0x10001d458: ldp x29, x30, [sp, #0x110]                  
+0x10001d45c: ldp x20, x19, [sp, #0x100]                  
+0x10001d460: ldp x22, x21, [sp, #0xf0]                   
+0x10001d464: ldp x24, x23, [sp, #0xe0]                   
+0x10001d468: ldp x26, x25, [sp, #0xd0]                   
+0x10001d46c: ldp x28, x27, [sp, #0xc0]                   
+0x10001d470: add sp, sp, #0x120                          
+0x10001d474: autibsp                                     
+0x10001d478: eor x16, x30, x30, lsl #1                   
+0x10001d47c: tbz x16, #0x3e, #0x10001d484                
+0x10001d480: brk #0xc471                                 
+0x10001d484: b #0x10009410c                                ; _objc_autoreleaseReturnValue
+0x10001d488: bl #0x100093a3c                               ; _abort

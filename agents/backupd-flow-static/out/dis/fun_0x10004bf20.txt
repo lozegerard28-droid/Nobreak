@@ -1,0 +1,3 @@
+; function 0x10004bf20..0x10004bf28  methods: {'relativePath'}
+0x10004bf20: ldr x0, [x0, #0x98]                         
+0x10004bf24: ret                                         

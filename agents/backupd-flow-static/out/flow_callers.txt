@@ -1,0 +1,141 @@
+== 0x10001d6bc _compactSQLiteDatabaseAtPath:file:error:
+== 0x10001d898 fileHandleWithPath:flags:mode:error:
+== 0x100075e4c compactSQLiteDatabaseAtPath:toPath:error:
+== 0x10001d5e4 _fileHandleWithPath:flags:mode:error:
+== 0x10001eafc MBTemporaryPath (sub_10001eafc)
+   caller 0x10001260c (_resumeAfterFailureUploading) at 0x100012850
+   caller 0x10001d6bc (_compactSQLiteDatabaseAtPath:file:error:) at 0x10001d78c
+   caller 0x10001d6bc (_compactSQLiteDatabaseAtPath:file:error:) at 0x10001d7d8
+   caller 0x1000390b4 (manifestDBWithDrive:sourcePath:properties:domainManager:keybag:error:) at 0x100039124
+   caller 0x10005c164 (_extractWithManifest:file:keybag:toDrivePath:error:) at 0x10005c238
+   caller 0x10007a1e8 (initWithBatchSize:) at 0x10007a210
+== 0x10001ec8c sub_10001ec8c (mkdtemp /private/var/tmp/backupd-XXX)
+== 0x10002e020 makeTemporaryFilePath
+== 0x10002538c _temporaryPathForFile:
+== 0x100011488 _markDatabaseWithSQLiteCompactionFailure:error:
+== 0x10002d7e8 sub_10002d7e8 (appelle backingUpSQLiteFileCopyAtPath)
+   caller 0x100010fd4 (endWithError:) at 0x10001103c
+   caller 0x10001d898 (fileHandleWithPath:flags:mode:error:) at 0x10001dc3c
+== 0x10006f1f8 sub_10006f1f8 (test avant isSQLiteFileHandle)
+   caller 0x10001d898 (fileHandleWithPath:flags:mode:error:) at 0x10001da90
+   caller 0x1000754e4 (isSQLiteFileAtPath:result:error:) at 0x1000755c4
+== 0x1000754e4 isSQLiteFileAtPath:result:error:
+== 0x100075650 isSQLiteFileHandle:result:error:
+== 0x100169d74 SQLiteFileHandleWithOriginalFileHandle:copiedFileHandle:
+
+== stub 0x100094940 objc:SQLiteFileHandleWithOriginalFileHandle:copiedFileHandle:
+   caller 0x10001d898 (fileHandleWithPath:flags:mode:error:) at 0x10001debc
+== stub 0x100094de0 objc:_compactSQLiteDatabaseAtPath:file:error:
+   caller 0x10001d898 (fileHandleWithPath:flags:mode:error:) at 0x10001dbc4
+== stub 0x100094de0 objc:_compactSQLiteDatabaseAtPath:file:error:
+   caller 0x10001d898 (fileHandleWithPath:flags:mode:error:) at 0x10001dbc4
+== stub 0x100095240 objc:_fileHandleWithPath:flags:mode:error:
+   caller 0x10001d898 (fileHandleWithPath:flags:mode:error:) at 0x10001da64
+   caller 0x10001d898 (fileHandleWithPath:flags:mode:error:) at 0x10001de78
+== stub 0x100097ca0 objc:compactSQLiteDatabaseAtPath:toPath:error:
+   caller 0x10001d6bc (_compactSQLiteDatabaseAtPath:file:error:) at 0x10001d7bc
+== stub 0x100097ca0 objc:compactSQLiteDatabaseAtPath:toPath:error:
+   caller 0x10001d6bc (_compactSQLiteDatabaseAtPath:file:error:) at 0x10001d7bc
+== stub 0x1000980a0 objc:copySQLiteFileAtPath:toPath:error:
+   caller 0x10001d6bc (_compactSQLiteDatabaseAtPath:file:error:) at 0x10001d80c
+   caller 0x100044f04 (_removeCorruptDatabaseWithError:) at 0x10004505c
+== stub 0x100099c80 objc:fileHandleWithPath:flags:mode:error:
+   caller 0x10000cc58 (openWithPath:flags:mode:) at 0x10000cc84
+== stub 0x10009a980 objc:initWithEngine:fileHandle:file:
+   caller 0x10001d898 (fileHandleWithPath:flags:mode:error:) at 0x10001db14
+   caller 0x10002be90 (fileHandleWithPath:flags:mode:error:) at 0x10002c078
+   caller 0x100038f60 (fileHandleWithPath:flags:mode:error:) at 0x100038fe4
+== stub 0x10009b9e0 objc:isSQLiteFileHandle:result:error:
+   caller 0x10001d898 (fileHandleWithPath:flags:mode:error:) at 0x10001db90
+   caller 0x1000754e4 (isSQLiteFileAtPath:result:error:) at 0x100075610
+== stub 0x10009c160 objc:makeTemporaryFilePath
+   caller 0x100004a24 (_moveItemAtPath:toTempDir:) at 0x100004a54
+   caller 0x10000de84 (uploadData:toPath:options:error:) at 0x10000df14
+   caller 0x10000e178 (dataAtPath:options:error:) at 0x10000e1f8
+   caller 0x1000887c8 (_removeRestorePrefetchCacheAtPath:earliestDate:) at 0x100088b94
+   caller 0x10008d6f8 (_makeEmptyAnnotationFileWithPath:value:) at 0x10008d8cc
+== stub 0x10009de20 objc:removeItemAtPath:error:
+   caller 0x100004668 (_tryMovingThenRemovingItemAtPath:error:) at 0x100004974
+   caller 0x1000059f8 () at 0x100005a30
+   caller 0x1000112d8 (_cleanupDeviceSnapshotDir) at 0x100011398
+   caller 0x10001260c (_resumeAfterFailureUploading) at 0x10001292c
+   caller 0x10001c128 (_removeDeviceSnapshot) at 0x10001c214
+   caller 0x10001d898 (fileHandleWithPath:flags:mode:error:) at 0x10001dc7c
+   caller 0x10001d898 (fileHandleWithPath:flags:mode:error:) at 0x10001df18
+   caller 0x10001ef3c () at 0x10001eff8
+   caller 0x10002a5f0 (_restoreRegularFiles:size:) at 0x10002b260
+   caller 0x10003498c (_exportKeychainForCKBackupEngine:error:) at 0x1000350b4
+   caller 0x1000351ec (removeServiceKeychainBackup) at 0x100035290
+   caller 0x1000353c8 (endingBackupWithEngine:) at 0x10003542c
+   caller 0x1000354dc (_endingRestoreWithDriveEngine:) at 0x100035614
+   caller 0x100035e4c (_endingRestoreWithServicePolicy:engine:) at 0x1000360c0
+   caller 0x100035e4c (_endingRestoreWithServicePolicy:engine:) at 0x100036244
+   caller 0x100039a08 (closeWithError:) at 0x100039b3c
+   caller 0x100039d6c (closeAndRemoveFileWithError:) at 0x100039dc4
+   caller 0x10004659c (_removeDatabaseAtPath:error:) at 0x100046688
+   caller 0x10004659c (_removeDatabaseAtPath:error:) at 0x100046810
+   caller 0x1000546e0 (_removeTemporaryDirectories) at 0x100054870
+   caller 0x10005ac90 (removeStaleStateForUninstalledAppsForPersona:) at 0x10005b174
+   caller 0x10005c164 (_extractWithManifest:file:keybag:toDrivePath:error:) at 0x10005c3ec
+   caller 0x10005fcec (startingBackupWithEngine:) at 0x10005fdb0
+   caller 0x10005fcec (startingBackupWithEngine:) at 0x10006045c
+   caller 0x100060d80 (endedBackupWithEngine:error:) at 0x100060dc8
+   caller 0x100066ae8 (preparingBackupWithEngine:) at 0x100066bf0
+   caller 0x100067488 (_updateMobileBackupPreferencesWithEngine:) at 0x100067664
+   caller 0x100067488 (_updateMobileBackupPreferencesWithEngine:) at 0x100067b90
+   caller 0x100067488 (_updateMobileBackupPreferencesWithEngine:) at 0x100067e88
+   caller 0x100077e5c (removeSQLiteFileAtPath:error:) at 0x100077ea4
+   caller 0x100077f10 (removeJournalsForSQLiteFileAtPath:error:) at 0x100078004
+   caller 0x10007a5c4 (close) at 0x10007a5f8
+   caller 0x100083fc0 (_mkdir:) at 0x100084054
+   caller 0x1000887c8 (_removeRestorePrefetchCacheAtPath:earliestDate:) at 0x10008896c
+   caller 0x1000887c8 (_removeRestorePrefetchCacheAtPath:earliestDate:) at 0x100088eb0
+   caller 0x100089008 (finalizeRestoreDirectoriesWithError:) at 0x10008940c
+== stub 0x10009ea40 objc:setFlag:
+   caller 0x1000119d8 (_resume) at 0x100011b84
+   caller 0x1000119d8 (_resume) at 0x100011eb4
+   caller 0x1000119d8 (_resume) at 0x10001209c
+   caller 0x100017688 (_prepareProgress) at 0x100017ccc
+   caller 0x10001d898 (fileHandleWithPath:flags:mode:error:) at 0x10001dea8
+   caller 0x100025c60 (_resume) at 0x100025e44
+   caller 0x100025c60 (_resume) at 0x100025ef8
+   caller 0x10002be3c (digestDidNotMatchForFile:) at 0x10002be6c
+   caller 0x10004f860 (restoreBehaviorForFile:withValidation:debugContext:error:) at 0x100050658
+   caller 0x100050f60 (deprecated_validateFile:debugContext:) at 0x100051450
+
+== methods (selectors contenant SQLite / compact / temporary / temporaryPath / engine)
+0x10000329c  hasCorruptSQLiteDBs
+0x100011488  _markDatabaseWithSQLiteCompactionFailure:error:
+0x10001cab8  _shouldRetry
+0x10001cb08  isFinalRetry
+0x10001cb24  _retry
+0x10001d6bc  _compactSQLiteDatabaseAtPath:file:error:
+0x10001e6bc  retryCount
+0x10002538c  _temporaryPathForFile:
+0x10002bd54  fileForTemporaryPath:
+0x10002d868  sharedTemporaryDirectoryForTest:error:
+0x10002daa8  userTemporaryDirectoryForTest:error:
+0x10002db44  sharedTemporaryDirectoryIdentifiedBy:error:
+0x10002dbe0  userTemporaryDirectoryForPersona:identifiedBy:error:
+0x10002ddbc  temporaryDirectoryOnSameVolumeAsPath:identifiedBy:error:
+0x10002e020  makeTemporaryFilePath
+0x1000517d0  shouldRemoveAndRetryPlacingAssetsForRestorable:
+0x1000546e0  _removeTemporaryDirectories
+0x10005495c  removeTemporaryDirectoriesForAllPersonae
+0x100069ec0  _unmountWithRetry:startTime:timeout:error:cancelationHandler:
+0x10006eeb0  _isSQLiteCannotOpenError
+0x10006f32c  isSQLiteFile
+0x10006f670  isSQLiteFile
+0x1000754e4  isSQLiteFileAtPath:result:error:
+0x100075650  isSQLiteFileHandle:result:error:
+0x100075e4c  compactSQLiteDatabaseAtPath:toPath:error:
+0x100076884  copySQLiteFileAtPath:toPath:error:
+0x10007688c  copySQLiteFileAtPath:toPath:timeout:error:
+0x1000774f8  lastModifiedForSQLiteFileAtPath:time:error:
+0x100077a24  setAttributes:ofSQLiteFileAtPath:error:
+0x100077e5c  removeSQLiteFileAtPath:error:
+0x100077f10  removeJournalsForSQLiteFileAtPath:error:
+0x100078154  removeAllSQLiteFilesAtPath:
+0x1000781bc  SQLiteFileHandleWithOriginalFileHandle:copiedFileHandle:
+0x1000782b4  isSQLiteFile
+0x1000839e4  backingUpSQLiteFileCopyAtPath:temporaryPath:

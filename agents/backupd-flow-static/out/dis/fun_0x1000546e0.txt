@@ -1,0 +1,160 @@
+; function 0x1000546e0..0x10005495c  methods: {'_removeTemporaryDirectories'}
+0x1000546e0: pacibsp                                     
+0x1000546e4: sub sp, sp, #0xc0                           
+0x1000546e8: stp x28, x27, [sp, #0x60]                   
+0x1000546ec: stp x26, x25, [sp, #0x70]                   
+0x1000546f0: stp x24, x23, [sp, #0x80]                   
+0x1000546f4: stp x22, x21, [sp, #0x90]                   
+0x1000546f8: stp x20, x19, [sp, #0xa0]                   
+0x1000546fc: stp x29, x30, [sp, #0xb0]                   
+0x100054700: add x29, sp, #0xb0                          
+0x100054704: mov x19, x0                                 
+0x100054708: bl #0x10009b820                               ; objc:isPersonalPersona
+0x10005470c: cbz w0, #0x100054740                        
+0x100054710: ldp x29, x30, [sp, #0xb0]                   
+0x100054714: ldp x20, x19, [sp, #0xa0]                   
+0x100054718: ldp x22, x21, [sp, #0x90]                   
+0x10005471c: ldp x24, x23, [sp, #0x80]                   
+0x100054720: ldp x26, x25, [sp, #0x70]                   
+0x100054724: ldp x28, x27, [sp, #0x60]                   
+0x100054728: add sp, sp, #0xc0                           
+0x10005472c: autibsp                                     
+0x100054730: eor x16, x30, x30, lsl #1                   
+0x100054734: tbz x16, #0x3e, #0x10005473c                
+0x100054738: brk #0xc471                                 
+0x10005473c: b #0x10001eef4                              
+0x100054740: mov x0, x19                                 
+0x100054744: bl #0x1000a1100                               ; objc:volumeMountPoint
+0x100054748: bl #0x10009412c                               ; _objc_claimAutoreleasedReturnValue
+0x10005474c: cbz x0, #0x100054958                        
+0x100054750: adrp x2, #0x1000e8000                       
+0x100054754: add x2, x2, #0x640                            ; &___CFConstantStringClassReference
+0x100054758: str x0, [sp, #0x18]                         
+0x10005475c: bl #0x1000a0120                               ; objc:stringByAppendingPathComponent:
+0x100054760: bl #0x10009412c                               ; _objc_claimAutoreleasedReturnValue
+0x100054764: mov x20, x0                                 
+0x100054768: adrp x24, #0x1000f0000                      
+0x10005476c: ldr x0, [x24, #0x2b8]                         ; &_OBJC_CLASS_$_NSFileManager
+0x100054770: bl #0x100098820                               ; objc:defaultManager
+0x100054774: bl #0x10009412c                               ; _objc_claimAutoreleasedReturnValue
+0x100054778: mov x22, x0                                 
+0x10005477c: mov x2, x20                                 
+0x100054780: bl #0x100099560                               ; objc:enumeratorAtPath:
+0x100054784: bl #0x10009412c                               ; _objc_claimAutoreleasedReturnValue
+0x100054788: mov x21, x0                                 
+0x10005478c: bl #0x10009428c                               ; _objc_release_x22
+0x100054790: mov x0, x21                                 
+0x100054794: bl #0x10009c8a0                               ; objc:nextObject
+0x100054798: bl #0x10009412c                               ; _objc_claimAutoreleasedReturnValue
+0x10005479c: cbz x0, #0x100054928                        
+0x1000547a0: mov x22, x0                                 
+0x1000547a4: adrp x23, #0x1000ea000                      
+0x1000547a8: add x23, x23, #0xd40                          ; &___CFConstantStringClassReference
+0x1000547ac: adrp x8, #0x1000a7000                       
+0x1000547b0: ldr d0, [x8, #0x350]                        
+0x1000547b4: str q0, [sp, #0x30]                         
+0x1000547b8: adrp x8, #0x1000a7000                       
+0x1000547bc: ldr d0, [x8, #0x368]                        
+0x1000547c0: str q0, [sp, #0x20]                         
+0x1000547c4: bl #0x1000940fc                               ; _objc_autoreleasePoolPush
+0x1000547c8: mov x28, x0                                 
+0x1000547cc: mov x0, x22                                 
+0x1000547d0: mov x2, x23                                 
+0x1000547d4: bl #0x10009a3c0                               ; objc:hasPrefix:
+0x1000547d8: cbz w0, #0x100054904                        
+0x1000547dc: mov x0, x20                                 
+0x1000547e0: mov x2, x22                                 
+0x1000547e4: bl #0x1000a0120                               ; objc:stringByAppendingPathComponent:
+0x1000547e8: bl #0x10009412c                               ; _objc_claimAutoreleasedReturnValue
+0x1000547ec: mov x25, x0                                 
+0x1000547f0: bl #0x10009343c                               ; _MBGetDefaultLog
+0x1000547f4: bl #0x10009412c                               ; _objc_claimAutoreleasedReturnValue
+0x1000547f8: mov x26, x0                                 
+0x1000547fc: mov w1, #0                                  
+0x100054800: bl #0x10009454c                               ; _os_log_type_enabled
+0x100054804: cbz w0, #0x100054850                        
+0x100054808: ldr q0, [sp, #0x30]                         
+0x10005480c: str s0, [sp, #0x40]                         
+0x100054810: stur x25, [sp, #0x44]                       
+0x100054814: add x4, sp, #0x40                           
+0x100054818: adrp x0, #0x100000000                       
+0x10005481c: add x0, x0, #0                              
+0x100054820: mov x1, x26                                 
+0x100054824: mov w2, #0                                  
+0x100054828: adrp x3, #0x1000c3000                       
+0x10005482c: add x3, x3, #0x91e                            ; str 'Removing temporary directory at %{public}@'
+0x100054830: mov w5, #0xc                                
+0x100054834: bl #0x100093a1c                               ; __os_log_impl
+0x100054838: str x25, [sp]                               
+0x10005483c: adrp x0, #0x1000e5000                       
+0x100054840: add x0, x0, #0x480                            ; &___CFConstantStringClassReference
+0x100054844: adrp x1, #0x1000ac000                       
+0x100054848: add x1, x1, #0xaf5                            ; str 'Removing temporary directory at %{public}@'
+0x10005484c: bl #0x10009396c                               ; __MBLog
+0x100054850: bl #0x1000942cc                               ; _objc_release_x26
+0x100054854: ldr x0, [x24, #0x2b8]                         ; &_OBJC_CLASS_$_NSFileManager
+0x100054858: bl #0x100098820                               ; objc:defaultManager
+0x10005485c: bl #0x10009412c                               ; _objc_claimAutoreleasedReturnValue
+0x100054860: mov x27, x0                                 
+0x100054864: str xzr, [sp, #0x58]                        
+0x100054868: add x3, sp, #0x58                           
+0x10005486c: mov x2, x25                                 
+0x100054870: bl #0x10009de20                               ; objc:removeItemAtPath:error:
+0x100054874: mov x19, x0                                 
+0x100054878: ldr x8, [sp, #0x58]                         
+0x10005487c: bl #0x10009445c                               ; _objc_retain_x8
+0x100054880: mov x26, x0                                 
+0x100054884: bl #0x1000942dc                               ; _objc_release_x27
+0x100054888: tbnz w19, #0, #0x1000548fc                  
+0x10005488c: bl #0x10009343c                               ; _MBGetDefaultLog
+0x100054890: bl #0x10009412c                               ; _objc_claimAutoreleasedReturnValue
+0x100054894: mov x27, x0                                 
+0x100054898: mov w1, #0x10                               
+0x10005489c: bl #0x10009454c                               ; _os_log_type_enabled
+0x1000548a0: cbz w0, #0x1000548f8                        
+0x1000548a4: ldr q0, [sp, #0x20]                         
+0x1000548a8: str s0, [sp, #0x40]                         
+0x1000548ac: stur x25, [sp, #0x44]                       
+0x1000548b0: mov w8, #0x842                              
+0x1000548b4: strh w8, [sp, #0x4c]                        
+0x1000548b8: stur x26, [sp, #0x4e]                       
+0x1000548bc: add x4, sp, #0x40                           
+0x1000548c0: adrp x0, #0x100000000                       
+0x1000548c4: add x0, x0, #0                              
+0x1000548c8: mov x1, x27                                 
+0x1000548cc: mov w2, #0x10                               
+0x1000548d0: adrp x3, #0x1000c8000                       
+0x1000548d4: add x3, x3, #0x9ee                            ; str 'Failed to remove the temporary directory at %{public}@: %{pu'
+0x1000548d8: mov w5, #0x16                               
+0x1000548dc: bl #0x100093a1c                               ; __os_log_impl
+0x1000548e0: stp x25, x26, [sp]                          
+0x1000548e4: adrp x0, #0x1000e5000                       
+0x1000548e8: add x0, x0, #0xb60                            ; &___CFConstantStringClassReference
+0x1000548ec: adrp x1, #0x1000b6000                       
+0x1000548f0: add x1, x1, #0x20d                            ; str 'Failed to remove the temporary directory at %{public}@: %{pu'
+0x1000548f4: bl #0x10009396c                               ; __MBLog
+0x1000548f8: bl #0x1000942dc                               ; _objc_release_x27
+0x1000548fc: bl #0x1000942cc                               ; _objc_release_x26
+0x100054900: bl #0x1000942bc                               ; _objc_release_x25
+0x100054904: mov x0, x28                                 
+0x100054908: bl #0x1000940ec                               ; _objc_autoreleasePoolPop
+0x10005490c: mov x0, x21                                 
+0x100054910: bl #0x10009c8a0                               ; objc:nextObject
+0x100054914: bl #0x10009412c                               ; _objc_claimAutoreleasedReturnValue
+0x100054918: mov x19, x0                                 
+0x10005491c: bl #0x10009428c                               ; _objc_release_x22
+0x100054920: mov x22, x19                                
+0x100054924: cbnz x19, #0x1000547c4                      
+0x100054928: bl #0x10009427c                               ; _objc_release_x21
+0x10005492c: bl #0x10009426c                               ; _objc_release_x20
+0x100054930: ldr x8, [sp, #0x18]                         
+0x100054934: bl #0x1000942fc                               ; _objc_release_x8
+0x100054938: ldp x29, x30, [sp, #0xb0]                   
+0x10005493c: ldp x20, x19, [sp, #0xa0]                   
+0x100054940: ldp x22, x21, [sp, #0x90]                   
+0x100054944: ldp x24, x23, [sp, #0x80]                   
+0x100054948: ldp x26, x25, [sp, #0x70]                   
+0x10005494c: ldp x28, x27, [sp, #0x60]                   
+0x100054950: add sp, sp, #0xc0                           
+0x100054954: retab                                       
+0x100054958: bl #0x100090f28                             

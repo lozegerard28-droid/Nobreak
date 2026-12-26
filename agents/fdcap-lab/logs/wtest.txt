@@ -1,0 +1,11 @@
+huge (1<<40)                 valid=4096 count=0x10000000000 -> write r=4096 errno=0 file_size=4096
+huge (0x7ffd00000000)        valid=4096 count=0x7ffd00000000 -> write r=-1 errno=14 file_size=0
+valid=96 huge                valid=  96 count=0x10000000000 -> write r=96 errno=0 file_size=96
+valid=1 huge                 valid=   1 count=0x10000000000 -> write r=1 errno=0 file_size=1
+count=4097 valid=4096        valid=4096 count=0x1001 -> write r=4096 errno=0 file_size=4096
+count=4096 valid=4096        valid=4096 count=0x1000 -> write r=4096 errno=0 file_size=4096
+low 0x60000000 valid=64 count=0x7ffd00000000 -> write r=64 errno=0 file_size=64 first=c0
+ftruncate(7) -> r=0 errno=0
+  size=7
+fchmod(0200) -> r=0 errno=0
+  mode=0200

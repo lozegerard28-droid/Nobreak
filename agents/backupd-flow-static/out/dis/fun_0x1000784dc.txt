@@ -1,0 +1,32 @@
+; function 0x1000784dc..0x100078558  methods: {'initWithFileHandle:'}
+0x1000784dc: pacibsp                                     
+0x1000784e0: sub sp, sp, #0x40                           
+0x1000784e4: stp x22, x21, [sp, #0x10]                   
+0x1000784e8: stp x20, x19, [sp, #0x20]                   
+0x1000784ec: stp x29, x30, [sp, #0x30]                   
+0x1000784f0: add x29, sp, #0x30                          
+0x1000784f4: mov x19, x2                                 
+0x1000784f8: mov x21, x0                                 
+0x1000784fc: bl #0x10009437c                               ; _objc_retain_x19
+0x100078500: mov x20, x0                                 
+0x100078504: adrp x8, #0x1000ee000                       
+0x100078508: ldr x8, [x8, #0xfb8]                          ; sel '�7\x10'
+0x10007850c: stp x21, x8, [sp]                           
+0x100078510: adrp x8, #0x1000ff000                       
+0x100078514: ldr x1, [x8, #0x158]                          ; sel 'init'
+0x100078518: mov x0, sp                                  
+0x10007851c: bl #0x1000941cc                               ; _objc_msgSendSuper2
+0x100078520: mov x21, x0                                 
+0x100078524: cbz x0, #0x10007853c                        
+0x100078528: adrp x8, #0x100101000                       
+0x10007852c: ldrsw x8, [x8, #0xac4]                      
+0x100078530: add x0, x21, x8                             
+0x100078534: mov x1, x19                                 
+0x100078538: bl #0x10009449c                               ; _objc_storeStrong
+0x10007853c: bl #0x10009426c                               ; _objc_release_x20
+0x100078540: mov x0, x21                                 
+0x100078544: ldp x29, x30, [sp, #0x30]                   
+0x100078548: ldp x20, x19, [sp, #0x20]                   
+0x10007854c: ldp x22, x21, [sp, #0x10]                   
+0x100078550: add sp, sp, #0x40                           
+0x100078554: retab                                       

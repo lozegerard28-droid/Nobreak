@@ -1,0 +1,11 @@
+ATTACH file:/m1?vfs=memdb -> rc=0 ext=0 
+   create/insert -> rc=8 ext=8 attempt to write a readonly database
+   prep err=no such table: z0.k
+ATTACH file:m2?vfs=memdb -> rc=0 ext=0 
+   create/insert -> rc=8 ext=8 attempt to write a readonly database
+   prep err=no such table: z1.k
+ATTACH file:/m3?vfs=unix-none -> rc=14 ext=14 unable to open database: file:/m3?vfs=unix-none
+ATTACH file:/m4?vfs=memdb&mode=ro -> rc=0 ext=0 
+   create/insert -> rc=8 ext=8 attempt to write a readonly database
+   prep err=no such table: z3.k
+ATTACH file:/m5?vfs=memvfs -> rc=1 ext=1 no such vfs: memvfs

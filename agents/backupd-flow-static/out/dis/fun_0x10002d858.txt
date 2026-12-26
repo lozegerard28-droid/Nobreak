@@ -1,0 +1,5 @@
+; function 0x10002d858..0x10002d868  methods: 
+0x10002d858: ldp x4, x2, [x0, #0x28]                     
+0x10002d85c: ldr x3, [x0, #0x20]                         
+0x10002d860: mov x0, x1                                  
+0x10002d864: b #0x10009d140                                ; objc:performSelector:withObject:withObject:

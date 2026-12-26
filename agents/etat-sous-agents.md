@@ -169,3 +169,15 @@ Statique 27.3 / labo Linux seulement ; aucun test iPhone (directive `d367d03`). 
 | xlog-sqllog-chain-lab | Cibles `xSqllog` différentes par VACUUM (labo) | 2 cibles 4-args (X1 22 slots, D1 22 slots, 12/12), `pSqllogArg` réécrit (X2 23 slots), mix xSqllog+xLog (M1 20 slots) ; 3 cibles = 27 slots bloqué | `agents/xlog-sqllog-chain-lab/RAPPORT.md` |
 | syscall-hijack-static | Détournement `aSyscall` | `unlink`/`rmdir`/`mkdir(path,000)` root sur chemin choisi uniquement ; pas d'écriture de contenu ni d'exec ; bac à sable backupd non testable | `agents/syscall-hijack-static/RAPPORT.md` |
 | x2-sites-scan | Usage de `x2` = `zExpanded` par les cibles 4-args | Négatif (aucun appel fichier/exec avec x2) ; `0x19e832e78` décrément 4 o à `[A0+0x4c]` ; 24 zéros à `[x2]` (0x19e83e8bc) | `agents/x2-sites-scan/RAPPORT.md` |
+## Sous-agents du 2026-12-26 (vague 20, IA 1 — 6 dossiers, tous terminés)
+
+Statique 27.3 / labo Linux seulement ; aucun test iPhone (directive `d367d03`). Synthèse : `docs/state-of-play.md` §2.11.
+
+| Nom | Sujet | Résultat clé | Rapport |
+| --- | --- | --- | --- |
+| ret-store-scan | Cible signée qui stocke le retour d'un appel | `_ccrng_schedule_timer_notify_reseed` 0x1d5351ecc (`str x0,[A0+0x20]`) : capture 64 bits du retour de `fn=[A0+0x10]` ; une seule dans l'univers | `agents/ret-store-scan/RAPPORT.md` |
+| fdcap-lab | Capture du fd + réutilisation (labo) | 22 slots, 60/60 : `R(open)` → fd stocké, puis `xLog` → `ftruncate`/`fchmod`/`write` (écriture partielle Linux 17 055 047 o) ; `R` doublure | `agents/fdcap-lab/RAPPORT.md` |
+| temp-hijack-lab | `aSyscall[UNLINK]` + fichier temporaire | tri `ORDER BY` → `etilqs_<hex>` laissé (9 253 515 o, 5/5) ; base temp valide en C simple ; `temp_store_directory` ≥ 30 car. | `agents/temp-hijack-lab/RAPPORT.md` |
+| backupd-flow-static | Flux BackupAgent2 (chemins, sortie, retry) | `toPath` `/private/var/tmp/backupd-<aléa>/<aléa>` ; réouverture RW conditionnelle kvs.sqlitedb ; repli copie + MBError 9 ; 1 retry max sans compaction | `agents/backupd-flow-static/RAPPORT.md` |
+| vtabwrappers-static | Stubs `memvfs`/`memdb` (ex-« wrappers vtab ») | 17 stubs `fn([A0+0x20], db, fn, 1)` ; aucun plus fort que `_Launch` ; tous dans l'univers | `agents/vtabwrappers-static/RAPPORT.md` |
+| activate-ext-static | `activate_extensions`, VFS `memdb`/`memvfs` | VFS enregistrés par défaut, `ATTACH …?vfs=memdb` (lecture seule) ; `memvfs` `ptr=`/`sz=` ; aucune activation d'extension ; auto-extensions MISUSE | `agents/activate-ext-static/RAPPORT.md` |

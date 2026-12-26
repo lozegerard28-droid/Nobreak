@@ -1,0 +1,130 @@
+19e830e04 pacibsp 
+19e830e08 sub sp, sp, #0x50
+19e830e0c stp x20, x19, [sp, #0x30]
+19e830e10 stp x29, x30, [sp, #0x40]
+19e830e14 add x29, sp, #0x40
+19e830e18 mov x19, x0
+19e830e1c bl #0x19e7917f0 ; _sqlite3_initialize+0
+19e830e20 cbnz w0, #0x19e830e7c
+19e830e24 add x8, sp, #8
+19e830e28 adrp x16, #0x1e0158000
+19e830e2c ldr x16, [x16, #0x950]
+19e830e30 mov x17, x8
+19e830e34 movk x17, #0x6ae1, lsl #48
+19e830e38 pacda x16, x17
+19e830e3c str x16, [sp, #8]
+19e830e40 adrp x9, #0x19e930000
+19e830e44 ldr d0, [x9, #0xa00]
+19e830e48 str d0, [sp, #0x10]
+19e830e4c add x8, x8, #0x10
+19e830e50 adrp x16, #0x19e830000
+19e830e54 add x16, x16, #0xea0
+19e830e58 pacia x16, x8
+19e830e5c adrp x8, #0x1e0d43000
+19e830e60 add x8, x8, #0xc18
+19e830e64 stp x16, x8, [sp, #0x18]
+19e830e68 str x19, [sp, #0x28]
+19e830e6c adrp x8, #0x1eba98000
+19e830e70 ldr x8, [x8, #0x108]
+19e830e74 cmn x8, #1
+19e830e78 b.ne #0x19e830e8c
+19e830e7c ldp x29, x30, [sp, #0x40]
+19e830e80 ldp x20, x19, [sp, #0x30]
+19e830e84 add sp, sp, #0x50
+19e830e88 retab 
+19e830e8c adrp x0, #0x1eba98000
+19e830e90 add x0, x0, #0x108
+19e830e94 add x1, sp, #8
+19e830e98 bl #0x1a00cf370 ; _sqlite3_version+24764816
+19e830e9c b #0x19e830e7c ; _sqlite3_activate_see+120
+19e830ea0 pacibsp 
+19e830ea4 sub sp, sp, #0x40
+19e830ea8 stp x22, x21, [sp, #0x10]
+19e830eac stp x20, x19, [sp, #0x20]
+19e830eb0 stp x29, x30, [sp, #0x30]
+19e830eb4 add x29, sp, #0x30
+19e830eb8 mov x19, x0
+19e830ebc adrp x21, #0x1eba98000
+19e830ec0 ldr w8, [x21, #0x110]
+19e830ec4 cbz w8, #0x19e830f00
+19e830ec8 ldr x8, [x19, #0x20]
+19e830ecc cbz x8, #0x19e830f54
+19e830ed0 adrp x1, #0x19e93a000
+19e830ed4 add x1, x1, #0x3fe
+19e830ed8 mov w0, #0x1c
+19e830edc ldp x29, x30, [sp, #0x30]
+19e830ee0 ldp x20, x19, [sp, #0x20]
+19e830ee4 ldp x22, x21, [sp, #0x10]
+19e830ee8 add sp, sp, #0x40
+19e830eec autibsp 
+19e830ef0 eor x16, x30, x30, lsl #1
+19e830ef4 tbz x16, #0x3e, #0x19e830efc
+19e830ef8 brk #0xc471
+19e830efc b #0x19e7ab014 ; _sqlite3_log+0
+19e830f00 adrp x0, #0x19e93a000
+19e830f04 add x0, x0, #0x3d3
+19e830f08 bl #0x1a00d6630 ; _sqlite3_version+24794192
+19e830f0c cbz x0, #0x19e830f44
+19e830f10 mov x20, x0
+19e830f14 bl #0x1a00d1510 ; _sqlite3_version+24773424
+19e830f18 adrp x8, #0x1e0158000
+19e830f1c ldr x8, [x8, #0xee0]
+19e830f20 cmp x0, x8
+19e830f24 b.ne #0x19e830f44
+19e830f28 mov x0, x20
+19e830f2c bl #0x1a00d3ac0 ; _sqlite3_version+24783072
+19e830f30 cbz w0, #0x19e830f44
+19e830f34 mov x0, x20
+19e830f38 bl #0x1a00f86d0 ; _sqlite3_version+24933616
+19e830f3c mov w8, #1
+19e830f40 b #0x19e830f48 ; _sqlite3_activate_see+324
+19e830f44 mov w8, #0
+19e830f48 str w8, [x21, #0x110]
+19e830f4c ldr x8, [x19, #0x20]
+19e830f50 cbnz x8, #0x19e830ed0
+19e830f54 adrp x0, #0x19e93a000
+19e830f58 add x0, x0, #0x451
+19e830f5c bl #0x1a00d0790 ; _sqlite3_version+24769968
+19e830f60 cbz w0, #0x19e830f90
+19e830f64 adrp x0, #0x19e93a000
+19e830f68 add x0, x0, #0x462
+19e830f6c bl #0x1a00d32f0 ; _sqlite3_version+24781072
+19e830f70 cbz x0, #0x19e830fb8
+19e830f74 ldrb w8, [x0]
+19e830f78 cmp w8, #0x30
+19e830f7c b.ne #0x19e830ff0
+19e830f80 ldrb w8, [x0, #1]
+19e830f84 cmp w8, #0
+19e830f88 cset w8, ne
+19e830f8c b #0x19e830ff4 ; _sqlite3_activate_see+496
+19e830f90 ldr w8, [x21, #0x110]
+19e830f94 cbnz w8, #0x19e830ff8
+19e830f98 adrp x8, #0x19e93a000
+19e830f9c add x8, x8, #0x3d3
+19e830fa0 str x8, [sp]
+19e830fa4 adrp x1, #0x19e93a000
+19e830fa8 add x1, x1, #0x4d5
+19e830fac mov w0, #1
+19e830fb0 bl #0x19e7ab014 ; _sqlite3_log+0
+19e830fb4 b #0x19e830ff8 ; _sqlite3_activate_see+500
+19e830fb8 ldr w8, [x21, #0x110]
+19e830fbc cbnz w8, #0x19e830ff8
+19e830fc0 bl #0x1a00d65b0 ; _sqlite3_version+24794064
+19e830fc4 mov x1, x0
+19e830fc8 adrp x0, #0x19e93a000
+19e830fcc add x0, x0, #0x476
+19e830fd0 bl #0x1a00d09b0 ; _sqlite3_version+24770512
+19e830fd4 cbz w0, #0x19e830ff0
+19e830fd8 adrp x8, #0x19e93a000
+19e830fdc add x8, x8, #0x3d3
+19e830fe0 str x8, [sp]
+19e830fe4 adrp x1, #0x19e93a000
+19e830fe8 add x1, x1, #0x47d
+19e830fec b #0x19e830fac ; _sqlite3_activate_see+424
+19e830ff0 mov w8, #1
+19e830ff4 str w8, [x21, #0x110]
+19e830ff8 ldp x29, x30, [sp, #0x30]
+19e830ffc ldp x20, x19, [sp, #0x20]
+19e831000 ldp x22, x21, [sp, #0x10]
+19e831004 add sp, sp, #0x40
+19e831008 retab 

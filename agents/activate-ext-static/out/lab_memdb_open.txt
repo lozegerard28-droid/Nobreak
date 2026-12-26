@@ -1,0 +1,9 @@
+memdb=0x589214f8a280 memvfs=(nil)
+open_v2(file:/m1?vfs=memdb, flags=6, vfs=NULL) -> rc=0 ext=0 msg=not an error
+   sql rc=0 
+open_v2(file:m2?vfs=memdb, flags=6, vfs=NULL) -> rc=0 ext=0 msg=not an error
+   sql rc=0 
+open_v2(file:/m3?vfs=memdb, flags=1, vfs=NULL) -> rc=0 ext=0 msg=not an error
+   sql rc=8 attempt to write a readonly database
+open_v2(file:/m4?vfs=memdb, flags=6, vfs=memdb) -> rc=0 ext=0 msg=not an error
+   sql rc=0 

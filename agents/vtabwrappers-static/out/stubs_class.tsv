@@ -1,0 +1,18 @@
+groupe	slot	target	reg	champ	offset	appel	x2	x4	stub_octets
+A	0x1edec1b48	0x19e803e18	x2	[p+0x48]	0x48	fn(p, db, fn, 1)	fn	1	12
+A	0x1edec1b50	0x19e803e24	x3	[p+0x50]	0x50	fn(p, db, zExpanded, fn)	zExpanded	fn	12
+A	0x1edec1b58	0x19e803e30	x3	[p+0x58]	0x58	fn(p, db, zExpanded, fn)	zExpanded	fn	12
+A	0x1edec1b60	0x19e803e3c	x2	[p+0x60]	0x60	fn(p, db, fn, 1)	fn	1	12
+A	0x1edec1b68	0x19e803e48	x3	[p+0x68]	0x68	fn(p, db, zExpanded, fn)	zExpanded	fn	12
+A	0x1edec1b70	0x19e803e54	x2	[p+0x70]	0x70	fn(p, db, fn, 1)	fn	1	12
+A	0x1edec1b78	0x19e803e60	x2	[p+0x78]	0x78	fn(p, db, fn, 1)	fn	1	12
+A	0x1edec1b80	0x19e803e6c	x3	[p+0x80]	0x80	fn(p, db, zExpanded, fn)	zExpanded	fn	12
+A	0x1edec1b88	0x19e803e78	x2	[p+0x88]	0x88	fn(p, db, fn, 1)	fn	1	12
+B	0x1edec2828	0x19e83ec4c	x2	[p+0x48]	0x48	fn(p, db, fn, 1)	fn	1	12
+B	0x1edec2830	0x19e83ec58	x3	[p+0x50]	0x50	fn(p, db, zExpanded, fn)	zExpanded	fn	12
+B	0x1edec2838	0x19e83ec64	x3	[p+0x58]	0x58	fn(p, db, zExpanded, fn)	zExpanded	fn	12
+B	0x1edec2840	0x19e83ec70	x2	[p+0x60]	0x60	fn(p, db, fn, 1)	fn	1	12
+B	0x1edec2848	0x19e83ec7c	x3	[p+0x68]	0x68	fn(p, db, zExpanded, fn)	zExpanded	fn	12
+B	0x1edec2850	0x19e83ec88	x2	[p+0x70]	0x70	fn(p, db, fn, 1)	fn	1	12
+B	0x1edec2860	0x19e83ec94	x3	[p+0x80]	0x80	fn(p, db, zExpanded, fn)	zExpanded	fn	12
+B	0x1edec2868	0x19e83eca0	x2	[p+0x88]	0x88	fn(p, db, fn, 1)	fn	1	12

@@ -1,0 +1,90 @@
+19e83103c adrp x24, #0x1eba98000
+19e831040 ldr w8, [x24, #0x110]
+19e831044 cbnz w8, #0x19e8310b0
+19e831048 bl #0x19e7917f0 ; _sqlite3_initialize+0
+19e83104c cbnz w0, #0x19e8310a8
+19e831050 add x8, sp, #8
+19e831054 adrp x16, #0x1e0158000
+19e831058 ldr x16, [x16, #0x950]
+19e83105c mov x17, x8
+19e831060 movk x17, #0x6ae1, lsl #48
+19e831064 pacda x16, x17
+19e831068 str x16, [sp, #8]
+19e83106c adrp x9, #0x19e930000
+19e831070 ldr d0, [x9, #0xa00]
+19e831074 str d0, [sp, #0x10]
+19e831078 add x8, x8, #0x10
+19e83107c adrp x16, #0x19e830000
+19e831080 add x16, x16, #0xea0
+19e831084 pacia x16, x8
+19e831088 adrp x8, #0x1e0d43000
+19e83108c add x8, x8, #0xc18
+19e831090 stp x16, x8, [sp, #0x18]
+19e831094 str xzr, [sp, #0x28]
+19e831098 adrp x8, #0x1eba98000
+19e83109c ldr x8, [x8, #0x108]
+19e8310a0 cmn x8, #1
+19e8310a4 b.ne #0x19e8311a4
+19e8310a8 ldr w8, [x24, #0x110]
+19e8310ac cbz w8, #0x19e8311bc
+19e8310b0 ldr x0, [x19, #0x18]
+19e8310b4 cbz x0, #0x19e8310c4
+19e8310b8 adrp x8, #0x1edec2000
+19e8310bc ldr x8, [x8, #0x280]
+19e8310c0 blraaz x8
+19e8310c4 ldrb w8, [x19, #0x6f]
+19e8310c8 cbz w8, #0x19e831144
+19e8310cc cbz x23, #0x19e831150
+19e8310d0 ldr w8, [x19, #0x28]
+19e8310d4 cmp w8, #1
+19e8310d8 b.lt #0x19e831194
+19e8310dc mov x1, #0
+19e8310e0 ldr x9, [x19, #0x20]
+19e8310e4 adrp x10, #0x19e931000
+19e8310e8 add x10, x10, #0x28f
+19e8310ec b #0x19e8310fc ; _sqlite3_key_v3+240
+19e8310f0 add x1, x1, #1
+19e8310f4 cmp x1, x8
+19e8310f8 b.eq #0x19e831194
+19e8310fc add x11, x9, x1, lsl #5
+19e831100 ldr x12, [x11, #8]
+19e831104 cbz x12, #0x19e8310f0
+19e831108 ldr x11, [x11]
+19e83110c mov x12, x23
+19e831110 b #0x19e83112c ; _sqlite3_key_v3+288
+19e831114 ldrb w13, [x10, w13, uxtw]
+19e831118 ldrb w14, [x10, w14, uxtw]
+19e83111c cmp w13, w14
+19e831120 b.ne #0x19e8310f0
+19e831124 add x12, x12, #1
+19e831128 add x11, x11, #1
+19e83112c ldrb w13, [x12]
+19e831130 ldrb w14, [x11]
+19e831134 cmp w13, w14
+19e831138 b.ne #0x19e831114
+19e83113c cbnz w13, #0x19e831124
+19e831140 b #0x19e831154 ; _sqlite3_key_v3+328
+19e831144 mov x0, x19
+19e831148 bl #0x19e83b794 ; _sqlite3_rekey_v2+40252
+19e83114c cbnz x23, #0x19e8310d0
+19e831150 mov w1, #0
+19e831154 mov x0, x19
+19e831158 mov x2, x22
+19e83115c mov x3, x21
+19e831160 mov x4, x20
+19e831164 bl #0x19e830274 ; _sqlite3_sourceid+24
+19e831168 mov x20, x0
+19e83116c ldrb w8, [x19, #0x6f]
+19e831170 cbnz w8, #0x19e83117c
+19e831174 mov x0, x19
+19e831178 bl #0x19e83b820 ; _sqlite3_rekey_v2+40392
+19e83117c ldr x0, [x19, #0x18]
+19e831180 cbz x0, #0x19e8311c0
+19e831184 adrp x8, #0x1edec2000
+19e831188 ldr x8, [x8, #0x290]
+19e83118c blraaz x8
+19e831190 b #0x19e8311c0 ; _sqlite3_key_v3+436
+19e831194 mov w20, #1
+19e831198 ldrb w8, [x19, #0x6f]
+19e83119c cbnz w8, #0x19e83117c
+19e8311a0 b #0x19e831174 ; _sqlite3_key_v3+360

@@ -1,0 +1,74 @@
+; function 0x10004b210..0x10004b334  methods: {'absolutePath'}
+0x10004b210: pacibsp                                     
+0x10004b214: sub sp, sp, #0x40                           
+0x10004b218: stp x22, x21, [sp, #0x10]                   
+0x10004b21c: stp x20, x19, [sp, #0x20]                   
+0x10004b220: stp x29, x30, [sp, #0x30]                   
+0x10004b224: add x29, sp, #0x30                          
+0x10004b228: mov x19, x0                                 
+0x10004b22c: ldr x8, [x0, #0x68]                         
+0x10004b230: cbnz x8, #0x10004b2dc                       
+0x10004b234: mov x20, x1                                 
+0x10004b238: mov x21, x19                                
+0x10004b23c: ldr x0, [x21, #0x88]!                       
+0x10004b240: cbz x0, #0x10004b304                        
+0x10004b244: bl #0x10009bb80                               ; objc:isUninstalledAppDomain
+0x10004b248: cbnz w0, #0x10004b320                       
+0x10004b24c: ldr x21, [x19, #0xa0]                       
+0x10004b250: ldr x0, [x19, #0x88]                        
+0x10004b254: bl #0x10009e3a0                               ; objc:rootPath
+0x10004b258: bl #0x10009412c                               ; _objc_claimAutoreleasedReturnValue
+0x10004b25c: mov x20, x0                                 
+0x10004b260: cbz x21, #0x10004b2bc                       
+0x10004b264: ldr x21, [x19, #0xa0]                       
+0x10004b268: ldr x0, [x19, #0x88]                        
+0x10004b26c: bl #0x1000a1100                               ; objc:volumeMountPoint
+0x10004b270: bl #0x10009412c                               ; _objc_claimAutoreleasedReturnValue
+0x10004b274: mov x22, x0                                 
+0x10004b278: mov x0, x20                                 
+0x10004b27c: mov x1, x21                                 
+0x10004b280: mov x2, x22                                 
+0x10004b284: bl #0x10006d0f8                             
+0x10004b288: bl #0x10009412c                               ; _objc_claimAutoreleasedReturnValue
+0x10004b28c: ldr x8, [x19, #0x68]                        
+0x10004b290: str x0, [x19, #0x68]                        
+0x10004b294: bl #0x1000942fc                               ; _objc_release_x8
+0x10004b298: bl #0x10009428c                               ; _objc_release_x22
+0x10004b29c: bl #0x10009426c                               ; _objc_release_x20
+0x10004b2a0: ldr x0, [x19, #0x68]                        
+0x10004b2a4: ldr x2, [x19, #0x98]                        
+0x10004b2a8: bl #0x1000a0120                               ; objc:stringByAppendingPathComponent:
+0x10004b2ac: bl #0x10009412c                               ; _objc_claimAutoreleasedReturnValue
+0x10004b2b0: ldr x20, [x19, #0x68]                       
+0x10004b2b4: str x0, [x19, #0x68]                        
+0x10004b2b8: b #0x10004b2d8                              
+0x10004b2bc: ldr x2, [x19, #0x98]                        
+0x10004b2c0: mov x0, x20                                 
+0x10004b2c4: bl #0x1000a0120                               ; objc:stringByAppendingPathComponent:
+0x10004b2c8: bl #0x10009412c                               ; _objc_claimAutoreleasedReturnValue
+0x10004b2cc: ldr x8, [x19, #0x68]                        
+0x10004b2d0: str x0, [x19, #0x68]                        
+0x10004b2d4: bl #0x1000942fc                               ; _objc_release_x8
+0x10004b2d8: bl #0x10009426c                               ; _objc_release_x20
+0x10004b2dc: ldr x0, [x19, #0x68]                        
+0x10004b2e0: ldp x29, x30, [sp, #0x30]                   
+0x10004b2e4: ldp x20, x19, [sp, #0x20]                   
+0x10004b2e8: ldp x22, x21, [sp, #0x10]                   
+0x10004b2ec: add sp, sp, #0x40                           
+0x10004b2f0: autibsp                                     
+0x10004b2f4: eor x16, x30, x30, lsl #1                   
+0x10004b2f8: tbz x16, #0x3e, #0x10004b300                
+0x10004b2fc: brk #0xc471                                 
+0x10004b300: b #0x10009433c                                ; _objc_retainAutoreleaseReturnValue
+0x10004b304: add x3, sp, #8                              
+0x10004b308: mov x0, x20                                 
+0x10004b30c: mov x1, x19                                 
+0x10004b310: mov x2, x21                                 
+0x10004b314: bl #0x100090938                             
+0x10004b318: ldr x0, [sp, #8]                            
+0x10004b31c: b #0x10004b244                              
+0x10004b320: mov x0, x21                                 
+0x10004b324: mov x1, x19                                 
+0x10004b328: mov x2, x20                                 
+0x10004b32c: bl #0x100090988                             
+0x10004b330: b #0x10004b24c                              

@@ -1,0 +1,48 @@
+; function 0x10007840c..0x1000784c8  methods: {'closeWithError:'}
+0x10007840c: pacibsp                                     
+0x100078410: sub sp, sp, #0x50                           
+0x100078414: stp x24, x23, [sp, #0x10]                   
+0x100078418: stp x22, x21, [sp, #0x20]                   
+0x10007841c: stp x20, x19, [sp, #0x30]                   
+0x100078420: stp x29, x30, [sp, #0x40]                   
+0x100078424: add x29, sp, #0x40                          
+0x100078428: mov x19, x2                                 
+0x10007842c: mov x20, x0                                 
+0x100078430: adrp x8, #0x100101000                       
+0x100078434: ldrsw x8, [x8, #0xac0]                      
+0x100078438: add x8, x0, x8                              
+0x10007843c: ldr x0, [x8]                                  ; sel 'uploadSizeExcludingHardlinksAndClones'
+0x100078440: bl #0x100097ba0                               ; objc:closeWithError:
+0x100078444: mov x21, x0                                 
+0x100078448: adrp x8, #0x1000ee000                       
+0x10007844c: ldr x8, [x8, #0xfb0]                          ; sel '�7\x10'
+0x100078450: stp x20, x8, [sp]                           
+0x100078454: adrp x8, #0x1000fe000                       
+0x100078458: ldr x1, [x8, #0x6e8]                          ; sel 'closeWithError:'
+0x10007845c: mov x0, sp                                  
+0x100078460: mov x2, x19                                 
+0x100078464: bl #0x1000941cc                               ; _objc_msgSendSuper2
+0x100078468: mov x22, x0                                 
+0x10007846c: adrp x8, #0x1000f0000                       
+0x100078470: ldr x23, [x8, #0x30]                          ; sel '�7\x10'
+0x100078474: mov x0, x20                                 
+0x100078478: bl #0x100099c20                               ; objc:fileHandle
+0x10007847c: bl #0x10009412c                               ; _objc_claimAutoreleasedReturnValue
+0x100078480: mov x20, x0                                 
+0x100078484: bl #0x10009cfe0                               ; objc:path
+0x100078488: bl #0x10009412c                               ; _objc_claimAutoreleasedReturnValue
+0x10007848c: mov x24, x0                                 
+0x100078490: mov x0, x23                                 
+0x100078494: mov x2, x24                                 
+0x100078498: mov x3, x19                                 
+0x10007849c: bl #0x10009e000                             
+0x1000784a0: and w19, w0, w22                            
+0x1000784a4: bl #0x1000942ac                               ; _objc_release_x24
+0x1000784a8: bl #0x10009426c                               ; _objc_release_x20
+0x1000784ac: and w0, w19, w21                            
+0x1000784b0: ldp x29, x30, [sp, #0x40]                   
+0x1000784b4: ldp x20, x19, [sp, #0x30]                   
+0x1000784b8: ldp x22, x21, [sp, #0x20]                   
+0x1000784bc: ldp x24, x23, [sp, #0x10]                   
+0x1000784c0: add sp, sp, #0x50                           
+0x1000784c4: retab                                       

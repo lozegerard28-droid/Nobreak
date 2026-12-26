@@ -1,0 +1,3 @@
+; function 0x1000782b4..0x1000782bc  methods: {'isSQLiteFile'}
+0x1000782b4: mov w0, #1                                  
+0x1000782b8: ret                                         

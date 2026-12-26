@@ -1,0 +1,101 @@
+; function 0x10001eafc..0x10001ec8c  methods: 
+0x10001eafc: pacibsp                                     
+0x10001eb00: sub sp, sp, #0x80                           
+0x10001eb04: stp x20, x19, [sp, #0x60]                   
+0x10001eb08: stp x29, x30, [sp, #0x70]                   
+0x10001eb0c: add x29, sp, #0x70                          
+0x10001eb10: adrp x8, #0x100104000                       
+0x10001eb14: ldr x8, [x8, #0x768]                        
+0x10001eb18: cmn x8, #1                                  
+0x10001eb1c: b.ne #0x10001ec08                           
+0x10001eb20: add x20, sp, #0x30                          
+0x10001eb24: stp xzr, x20, [sp, #0x30]                   
+0x10001eb28: adrp x8, #0x1000a7000                       
+0x10001eb2c: ldr d0, [x8, #0x4b8]                        
+0x10001eb30: str d0, [sp, #0x40]                         
+0x10001eb34: add x8, x20, #0x18                          
+0x10001eb38: adrp x16, #0x10001e000                      
+0x10001eb3c: add x16, x16, #0xd50                          ; str '(\x14@�\x08\x14'
+0x10001eb40: pacia x16, x8                               
+0x10001eb44: str x16, [sp, #0x48]                        
+0x10001eb48: add x8, x20, #0x20                          
+0x10001eb4c: adrp x16, #0x10001e000                      
+0x10001eb50: add x16, x16, #0xd60                        
+0x10001eb54: pacia x16, x8                               
+0x10001eb58: stp x16, xzr, [sp, #0x50]                   
+0x10001eb5c: bl #0x10001ed68                             
+0x10001eb60: bl #0x10009412c                               ; _objc_claimAutoreleasedReturnValue
+0x10001eb64: mov x19, x0                                 
+0x10001eb68: add x8, sp, #8                              
+0x10001eb6c: adrp x16, #0x1000f0000                      
+0x10001eb70: ldr x16, [x16, #0x3b8]                        ; &__NSConcreteStackBlock
+0x10001eb74: mov x17, x8                                 
+0x10001eb78: movk x17, #0x6ae1, lsl #48                  
+0x10001eb7c: pacda x16, x17                              
+0x10001eb80: str x16, [sp, #8]                           
+0x10001eb84: adrp x9, #0x1000a7000                       
+0x10001eb88: ldr d0, [x9, #0x370]                        
+0x10001eb8c: str d0, [sp, #0x10]                         
+0x10001eb90: add x8, x8, #0x10                             ; str '\x0c'
+0x10001eb94: adrp x16, #0x10001e000                      
+0x10001eb98: add x16, x16, #0xdac                          ; str '\x7f#\x03��O���{\x01��C'
+0x10001eb9c: pacia x16, x8                               
+0x10001eba0: adrp x8, #0x1000e4000                       
+0x10001eba4: add x8, x8, #0x290                          
+0x10001eba8: stp x16, x8, [sp, #0x18]                    
+0x10001ebac: str x20, [sp, #0x28]                        
+0x10001ebb0: add x1, sp, #8                              
+0x10001ebb4: bl #0x100093c9c                               ; _dispatch_sync
+0x10001ebb8: bl #0x10009424c                               ; _objc_release_x19
+0x10001ebbc: ldr x8, [sp, #0x38]                         
+0x10001ebc0: ldr x8, [x8, #0x28]                           ; sel '\x01'
+0x10001ebc4: cbz x8, #0x10001ec10                        
+0x10001ebc8: bl #0x10009445c                               ; _objc_retain_x8
+0x10001ebcc: mov x19, x0                                 
+0x10001ebd0: add x0, sp, #0x30                           
+0x10001ebd4: mov w1, #8                                  
+0x10001ebd8: bl #0x10009394c                               ; __Block_object_dispose
+0x10001ebdc: ldr x8, [sp, #0x58]                         
+0x10001ebe0: bl #0x1000942fc                               ; _objc_release_x8
+0x10001ebe4: mov x0, x19                                 
+0x10001ebe8: ldp x29, x30, [sp, #0x70]                   
+0x10001ebec: ldp x20, x19, [sp, #0x60]                   
+0x10001ebf0: add sp, sp, #0x80                           
+0x10001ebf4: autibsp                                     
+0x10001ebf8: eor x16, x30, x30, lsl #1                   
+0x10001ebfc: tbz x16, #0x3e, #0x10001ec04                
+0x10001ec00: brk #0xc471                                 
+0x10001ec04: b #0x10009410c                                ; _objc_autoreleaseReturnValue
+0x10001ec08: bl #0x10008ec14                             
+0x10001ec0c: b #0x10001eb20                              
+0x10001ec10: adrp x8, #0x1000f0000                       
+0x10001ec14: ldr x0, [x8, #0x278]                          ; &_OBJC_CLASS_$_NSAssertionHandler
+0x10001ec18: bl #0x100098300                               ; objc:currentHandler
+0x10001ec1c: bl #0x10009412c                               ; _objc_claimAutoreleasedReturnValue
+0x10001ec20: mov x19, x0                                 
+0x10001ec24: adrp x8, #0x1000f0000                       
+0x10001ec28: ldr x0, [x8, #0x2f8]                          ; &_OBJC_CLASS_$_NSString
+0x10001ec2c: adrp x2, #0x1000ac000                       
+0x10001ec30: add x2, x2, #0xaa0                            ; str 'NSString *MBTemporaryPath(void)'
+0x10001ec34: bl #0x1000a0420                               ; objc:stringWithUTF8String:
+0x10001ec38: bl #0x10009412c                               ; _objc_claimAutoreleasedReturnValue
+0x10001ec3c: mov x20, x0                                 
+0x10001ec40: adrp x3, #0x1000e7000                       
+0x10001ec44: add x3, x3, #0x540                            ; &___CFConstantStringClassReference
+0x10001ec48: adrp x5, #0x1000e7000                       
+0x10001ec4c: add x5, x5, #0x560                            ; &___CFConstantStringClassReference
+0x10001ec50: mov x0, x19                                 
+0x10001ec54: mov x2, x20                                 
+0x10001ec58: mov w4, #0x4c                               
+0x10001ec5c: bl #0x10009a2e0                               ; objc:handleFailureInFunction:file:lineNumber:description:
+0x10001ec60: bl #0x10009426c                               ; _objc_release_x20
+0x10001ec64: bl #0x10009424c                               ; _objc_release_x19
+0x10001ec68: ldr x8, [sp, #0x38]                         
+0x10001ec6c: ldr x8, [x8, #0x28]                           ; sel '�2\x10'
+0x10001ec70: b #0x10001ebc8                              
+0x10001ec74: mov x19, x0                                 
+0x10001ec78: add x0, sp, #0x30                           
+0x10001ec7c: mov w1, #8                                  
+0x10001ec80: bl #0x10009394c                               ; __Block_object_dispose
+0x10001ec84: mov x0, x19                                 
+0x10001ec88: bl #0x1000939bc                               ; __Unwind_Resume

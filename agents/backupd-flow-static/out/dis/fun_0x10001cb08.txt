@@ -1,0 +1,8 @@
+; function 0x10001cb08..0x10001cb24  methods: {'isFinalRetry'}
+0x10001cb08: adrp x8, #0x100101000                       
+0x10001cb0c: ldrsw x8, [x8, #0x780]                      
+0x10001cb10: add x8, x0, x8                              
+0x10001cb14: ldr x8, [x8]                                  ; sel 'uploadSizeExcludingHardlinksAndClones'
+0x10001cb18: cmp x8, #1                                  
+0x10001cb1c: cset w0, eq                                 
+0x10001cb20: ret                                         

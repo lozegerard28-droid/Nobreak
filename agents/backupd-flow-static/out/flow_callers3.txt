@@ -1,0 +1,241 @@
+== selector openWithPath:flags:mode:
+   stubs: ['0x10009ccc0']   imps: ['0x10000cc58']
+   caller 0x10000b9e4 () at 0x10000ba3c  via stub 0x10009ccc0
+== selector fileHandleWithPath:flags:mode:error:
+   stubs: ['0x100099c80']   imps: ['0x10001d898', '0x10002be90', '0x100038f60', '0x10003908c', '0x1000752b8', '0x10005e34c']
+   caller 0x10000cc58 (openWithPath:flags:mode:) at 0x10000cc84  via stub 0x100099c80
+== selector _fileHandleWithPath:flags:mode:error:
+   stubs: ['0x100095240']   imps: ['0x10001d5e4']
+   caller 0x10001d898 (fileHandleWithPath:flags:mode:error:) at 0x10001da64  via stub 0x100095240
+   caller 0x10001d898 (fileHandleWithPath:flags:mode:error:) at 0x10001de78  via stub 0x100095240
+== selector _compactSQLiteDatabaseAtPath:file:error:
+   stubs: ['0x100094de0']   imps: ['0x10001d6bc']
+   caller 0x10001d898 (fileHandleWithPath:flags:mode:error:) at 0x10001dbc4  via stub 0x100094de0
+== selector compactSQLiteDatabaseAtPath:toPath:error:
+   stubs: ['0x100097ca0']   imps: ['0x100075e4c']
+   caller 0x10001d6bc (_compactSQLiteDatabaseAtPath:file:error:) at 0x10001d7bc  via stub 0x100097ca0
+== selector copySQLiteFileAtPath:toPath:error:
+   stubs: ['0x1000980a0']   imps: ['0x100076884']
+   caller 0x10001d6bc (_compactSQLiteDatabaseAtPath:file:error:) at 0x10001d80c  via stub 0x1000980a0
+   caller 0x100044f04 (_removeCorruptDatabaseWithError:) at 0x10004505c  via stub 0x1000980a0
+== selector removeSQLiteFileAtPath:error:
+   stubs: ['0x10009e000']   imps: ['0x100077e5c']
+   caller 0x100075e4c (compactSQLiteDatabaseAtPath:toPath:error:) at 0x100076164  via stub 0x10009e000
+   caller 0x10007688c (copySQLiteFileAtPath:toPath:timeout:error:) at 0x100076bb8  via stub 0x10009e000
+   caller 0x100078154 (removeAllSQLiteFilesAtPath:) at 0x100078194  via stub 0x10009e000
+   caller 0x10007840c (closeWithError:) at 0x10007849c  via stub 0x10009e000
+== selector removeJournalsForSQLiteFileAtPath:error:
+   stubs: ['0x10009dea0']   imps: ['0x100077f10']
+   caller 0x100075e4c (compactSQLiteDatabaseAtPath:toPath:error:) at 0x1000760b8  via stub 0x10009dea0
+   caller 0x10007688c (copySQLiteFileAtPath:toPath:timeout:error:) at 0x100076b08  via stub 0x10009dea0
+   caller 0x100078154 (removeAllSQLiteFilesAtPath:) at 0x100078184  via stub 0x10009dea0
+== selector isSQLiteFileHandle:result:error:
+   stubs: ['0x10009b9e0']   imps: ['0x100075650']
+   caller 0x10001d898 (fileHandleWithPath:flags:mode:error:) at 0x10001db90  via stub 0x10009b9e0
+   caller 0x1000754e4 (isSQLiteFileAtPath:result:error:) at 0x100075610  via stub 0x10009b9e0
+== selector isSQLiteFileAtPath:result:error:
+   stubs: ['0x10009b9c0']   imps: ['0x1000754e4']
+   caller 0x10007f848 (_foundFile:snapshotPath:context:stats:) at 0x10007fb20  via stub 0x10009b9c0
+== selector closeWithError:
+   stubs: ['0x100097ba0']   imps: ['0x10006d7c8', '0x10006504c', '0x10006f3dc', '0x1000785e4', '0x100049280', '0x100049714', '0x100039a08', '0x100074c9c', '0x10007840c']
+   caller 0x10000d164 (closeWithFD:) at 0x10000d198  via stub 0x100097ba0
+   caller 0x10001123c (_cleanup) at 0x100011284  via stub 0x100097ba0
+   caller 0x1000123a8 (_openBackupManifestForResume) at 0x1000125c0  via stub 0x100097ba0
+   caller 0x10001260c (_resumeAfterFailureUploading) at 0x100012788  via stub 0x100097ba0
+   caller 0x10001260c (_resumeAfterFailureUploading) at 0x1000129f4  via stub 0x100097ba0
+   caller 0x10001260c (_resumeAfterFailureUploading) at 0x100012b18  via stub 0x100097ba0
+   caller 0x100018c40 (_upload) at 0x100019004  via stub 0x100097ba0
+   caller 0x10001c3d0 (_verifyBackupReloadingManifest:) at 0x10001c518  via stub 0x100097ba0
+   caller 0x10001d898 (fileHandleWithPath:flags:mode:error:) at 0x10001dc5c  via stub 0x100097ba0
+   caller 0x10001d898 (fileHandleWithPath:flags:mode:error:) at 0x10001dce8  via stub 0x100097ba0
+   caller 0x10001d898 (fileHandleWithPath:flags:mode:error:) at 0x10001dd18  via stub 0x100097ba0
+   caller 0x10001d898 (fileHandleWithPath:flags:mode:error:) at 0x10001dd34  via stub 0x100097ba0
+   caller 0x10001d898 (fileHandleWithPath:flags:mode:error:) at 0x10001def8  via stub 0x100097ba0
+   caller 0x100025258 (_cleanup) at 0x10002528c  via stub 0x100097ba0
+   caller 0x10002567c (_preconditions) at 0x10002595c  via stub 0x100097ba0
+   caller 0x10002be90 (fileHandleWithPath:flags:mode:error:) at 0x10002c094  via stub 0x100097ba0
+   caller 0x100039d6c (closeAndRemoveFileWithError:) at 0x100039d8c  via stub 0x100097ba0
+   caller 0x100074c9c (closeWithError:) at 0x100075138  via stub 0x100097ba0
+   caller 0x1000752b8 (fileHandleWithPath:flags:mode:error:) at 0x10007540c  via stub 0x100097ba0
+   caller 0x1000754e4 (isSQLiteFileAtPath:result:error:) at 0x100075620  via stub 0x100097ba0
+   caller 0x10007840c (closeWithError:) at 0x100078440  via stub 0x100097ba0
+== selector closeAndRemoveFileWithError:
+   stubs: ['0x100097b80']   imps: ['0x100039d6c']
+   caller 0x10001123c (_cleanup) at 0x1000112a8  via stub 0x100097b80
+   caller 0x10001c128 (_removeDeviceSnapshot) at 0x10001c1b8  via stub 0x100097b80
+== selector makeTemporaryFilePath
+   stubs: ['0x10009c160']   imps: ['0x10002e020']
+   caller 0x100004a24 (_moveItemAtPath:toTempDir:) at 0x100004a54  via stub 0x10009c160
+   caller 0x10000de84 (uploadData:toPath:options:error:) at 0x10000df14  via stub 0x10009c160
+   caller 0x10000e178 (dataAtPath:options:error:) at 0x10000e1f8  via stub 0x10009c160
+   caller 0x1000887c8 (_removeRestorePrefetchCacheAtPath:earliestDate:) at 0x100088b94  via stub 0x10009c160
+   caller 0x10008d6f8 (_makeEmptyAnnotationFileWithPath:value:) at 0x10008d8cc  via stub 0x10009c160
+== selector backingUpSQLiteFileCopyAtPath:temporaryPath:
+   stubs: []   imps: ['0x1000839e4']
+== selector _shouldRetry
+   stubs: ['0x100096640']   imps: ['0x10001cab8']
+   caller 0x100010820 (_backupAfterPreflight) at 0x100010868  via stub 0x100096640
+   caller 0x100018c40 (_upload) at 0x100018dac  via stub 0x100096640
+== selector _retry
+   stubs: ['0x100096200']   imps: ['0x10001cb24']
+   caller 0x100010820 (_backupAfterPreflight) at 0x100010874  via stub 0x100096200
+== selector isFinalRetry
+   stubs: ['0x10009b5c0']   imps: ['0x10001cb08']
+   caller 0x1000158d4 (_scanAllDomains) at 0x100015968  via stub 0x10009b5c0
+   caller 0x10001d898 (fileHandleWithPath:flags:mode:error:) at 0x10001da78  via stub 0x10009b5c0
+== selector removeItemAtPath:error:
+   stubs: ['0x10009de20']   imps: []
+   caller 0x100004668 (_tryMovingThenRemovingItemAtPath:error:) at 0x100004974  via stub 0x10009de20
+   caller 0x1000059f8 () at 0x100005a30  via stub 0x10009de20
+   caller 0x1000112d8 (_cleanupDeviceSnapshotDir) at 0x100011398  via stub 0x10009de20
+   caller 0x10001260c (_resumeAfterFailureUploading) at 0x10001292c  via stub 0x10009de20
+   caller 0x10001c128 (_removeDeviceSnapshot) at 0x10001c214  via stub 0x10009de20
+   caller 0x10001d898 (fileHandleWithPath:flags:mode:error:) at 0x10001dc7c  via stub 0x10009de20
+   caller 0x10001d898 (fileHandleWithPath:flags:mode:error:) at 0x10001df18  via stub 0x10009de20
+   caller 0x10001ef3c () at 0x10001eff8  via stub 0x10009de20
+   caller 0x10002a5f0 (_restoreRegularFiles:size:) at 0x10002b260  via stub 0x10009de20
+   caller 0x10003498c (_exportKeychainForCKBackupEngine:error:) at 0x1000350b4  via stub 0x10009de20
+   caller 0x1000351ec (removeServiceKeychainBackup) at 0x100035290  via stub 0x10009de20
+   caller 0x1000353c8 (endingBackupWithEngine:) at 0x10003542c  via stub 0x10009de20
+   caller 0x1000354dc (_endingRestoreWithDriveEngine:) at 0x100035614  via stub 0x10009de20
+   caller 0x100035e4c (_endingRestoreWithServicePolicy:engine:) at 0x1000360c0  via stub 0x10009de20
+   caller 0x100035e4c (_endingRestoreWithServicePolicy:engine:) at 0x100036244  via stub 0x10009de20
+   caller 0x100039a08 (closeWithError:) at 0x100039b3c  via stub 0x10009de20
+   caller 0x100039d6c (closeAndRemoveFileWithError:) at 0x100039dc4  via stub 0x10009de20
+   caller 0x10004659c (_removeDatabaseAtPath:error:) at 0x100046688  via stub 0x10009de20
+   caller 0x10004659c (_removeDatabaseAtPath:error:) at 0x100046810  via stub 0x10009de20
+   caller 0x1000546e0 (_removeTemporaryDirectories) at 0x100054870  via stub 0x10009de20
+   caller 0x10005ac90 (removeStaleStateForUninstalledAppsForPersona:) at 0x10005b174  via stub 0x10009de20
+   caller 0x10005c164 (_extractWithManifest:file:keybag:toDrivePath:error:) at 0x10005c3ec  via stub 0x10009de20
+   caller 0x10005fcec (startingBackupWithEngine:) at 0x10005fdb0  via stub 0x10009de20
+   caller 0x10005fcec (startingBackupWithEngine:) at 0x10006045c  via stub 0x10009de20
+   caller 0x100060d80 (endedBackupWithEngine:error:) at 0x100060dc8  via stub 0x10009de20
+   caller 0x100066ae8 (preparingBackupWithEngine:) at 0x100066bf0  via stub 0x10009de20
+   caller 0x100067488 (_updateMobileBackupPreferencesWithEngine:) at 0x100067664  via stub 0x10009de20
+   caller 0x100067488 (_updateMobileBackupPreferencesWithEngine:) at 0x100067b90  via stub 0x10009de20
+   caller 0x100067488 (_updateMobileBackupPreferencesWithEngine:) at 0x100067e88  via stub 0x10009de20
+   caller 0x100077e5c (removeSQLiteFileAtPath:error:) at 0x100077ea4  via stub 0x10009de20
+   caller 0x100077f10 (removeJournalsForSQLiteFileAtPath:error:) at 0x100078004  via stub 0x10009de20
+   caller 0x10007a5c4 (close) at 0x10007a5f8  via stub 0x10009de20
+   caller 0x100083fc0 (_mkdir:) at 0x100084054  via stub 0x10009de20
+   caller 0x1000887c8 (_removeRestorePrefetchCacheAtPath:earliestDate:) at 0x10008896c  via stub 0x10009de20
+   caller 0x1000887c8 (_removeRestorePrefetchCacheAtPath:earliestDate:) at 0x100088eb0  via stub 0x10009de20
+   caller 0x100089008 (finalizeRestoreDirectoriesWithError:) at 0x10008940c  via stub 0x10009de20
+== selector SQLiteFileHandleWithOriginalFileHandle:copiedFileHandle:
+   stubs: ['0x100094940']   imps: ['0x1000781bc']
+   caller 0x10001d898 (fileHandleWithPath:flags:mode:error:) at 0x10001debc  via stub 0x100094940
+== selector initWithOriginalFileHandle:copiedFileHandle:
+   stubs: ['0x10009ab60']   imps: ['0x100078230']
+   caller 0x1000781bc (SQLiteFileHandleWithOriginalFileHandle:copiedFileHandle:) at 0x1000781fc  via stub 0x10009ab60
+== selector _markDatabaseWithSQLiteCompactionFailure:error:
+   stubs: ['0x100095780']   imps: ['0x100011488']
+   caller 0x10001d898 (fileHandleWithPath:flags:mode:error:) at 0x10001de20  via stub 0x100095780
+== selector hasCorruptSQLiteDBs
+   stubs: ['0x10009a340']   imps: ['0x10000329c']
+   caller 0x1000119d8 (_resume) at 0x1000121e0  via stub 0x10009a340
+   caller 0x1000119d8 (_resume) at 0x100012208  via stub 0x10009a340
+   caller 0x100029a04 (_shouldRestoreContentWithFile:quiet:) at 0x100029bc8  via stub 0x10009a340
+== selector fileForTemporaryPath:
+   stubs: ['0x100099c00']   imps: ['0x10002bd54']
+   caller 0x10002be90 (fileHandleWithPath:flags:mode:error:) at 0x10002bed0  via stub 0x100099c00
+== selector _removeTemporaryDirectories
+   stubs: []   imps: ['0x1000546e0']
+== selector removeTemporaryDirectoriesForAllPersonae
+   stubs: []   imps: ['0x10005495c']
+== selector calculateFreeListRatioForDatabase:outRatio:error:
+   stubs: []   imps: ['0x100075a1c']
+== selector setAttributes:ofSQLiteFileAtPath:error:
+   stubs: []   imps: ['0x100077a24']
+== selector lastModifiedForSQLiteFileAtPath:time:error:
+   stubs: ['0x10009be40']   imps: ['0x1000774f8']
+   caller 0x1000782bc (statWithBuffer:error:) at 0x100078328  via stub 0x10009be40
+   caller 0x100078364 (nodeWithBuffer:error:) at 0x1000783d0  via stub 0x10009be40
+   caller 0x10007f848 (_foundFile:snapshotPath:context:stats:) at 0x10007fff4  via stub 0x10009be40
+== selector allSQLiteFilesAtPath:
+   stubs: []   imps: []
+== selector removeAllSQLiteFilesAtPath:
+   stubs: ['0x10009dd20']   imps: ['0x100078154']
+   caller 0x100075e4c (compactSQLiteDatabaseAtPath:toPath:error:) at 0x100076358  via stub 0x10009dd20
+   caller 0x100075e4c (compactSQLiteDatabaseAtPath:toPath:error:) at 0x1000764c8  via stub 0x10009dd20
+== selector fileHandle
+   stubs: ['0x100099c20']   imps: ['0x1000785f8', '0x100039094']
+   caller 0x10006f670 (isSQLiteFile) at 0x10006f680  via stub 0x100099c20
+   caller 0x10006f6a8 (recordMetadataWithSHA256Data:error:) at 0x10006f6f0  via stub 0x100099c20
+   caller 0x10006f6a8 (recordMetadataWithSHA256Data:error:) at 0x10006f7a0  via stub 0x100099c20
+   caller 0x10006fae4 (readWithBytes:length:error:) at 0x10006fb1c  via stub 0x100099c20
+   caller 0x10006fae4 (readWithBytes:length:error:) at 0x10006fb40  via stub 0x100099c20
+   caller 0x100074c14 (writeWithBytes:length:error:) at 0x100074c3c  via stub 0x100099c20
+   caller 0x100074c9c (closeWithError:) at 0x100075128  via stub 0x100099c20
+   caller 0x10007840c (closeWithError:) at 0x100078478  via stub 0x100099c20
+== selector path
+   stubs: ['0x10009cfe0']   imps: ['0x10007a02c', '0x10006d5c8', '0x100064f44', '0x10006f2ec', '0x100078558', '0x10003e76c', '0x100047534', '0x1000020f4', '0x10002e018']
+   caller 0x100004668 (_tryMovingThenRemovingItemAtPath:error:) at 0x10000475c  via stub 0x10009cfe0
+   caller 0x100004668 (_tryMovingThenRemovingItemAtPath:error:) at 0x1000047a4  via stub 0x10009cfe0
+   caller 0x100004668 (_tryMovingThenRemovingItemAtPath:error:) at 0x100004844  via stub 0x10009cfe0
+   caller 0x100004668 (_tryMovingThenRemovingItemAtPath:error:) at 0x1000048a8  via stub 0x10009cfe0
+   caller 0x100004a24 (_moveItemAtPath:toTempDir:) at 0x100004ab8  via stub 0x10009cfe0
+   caller 0x100004a24 (_moveItemAtPath:toTempDir:) at 0x100004b30  via stub 0x10009cfe0
+   caller 0x100004a24 (_moveItemAtPath:toTempDir:) at 0x100004b8c  via stub 0x10009cfe0
+   caller 0x10000cdc8 (statWithFD:buf:) at 0x10000ce30  via stub 0x10009cfe0
+   caller 0x10000cdc8 (statWithFD:buf:) at 0x10000ce7c  via stub 0x10009cfe0
+   caller 0x10000cecc (readWithFD:bytes:length:) at 0x10000cf44  via stub 0x10009cfe0
+   caller 0x10000cecc (readWithFD:bytes:length:) at 0x10000cfb8  via stub 0x10009cfe0
+   caller 0x10000cecc (readWithFD:bytes:length:) at 0x10000d00c  via stub 0x10009cfe0
+   caller 0x10000d058 (writeWithFD:bytes:length:) at 0x10000d0b4  via stub 0x10009cfe0
+   caller 0x10000d058 (writeWithFD:bytes:length:) at 0x10000d100  via stub 0x10009cfe0
+   caller 0x10000d164 (closeWithFD:) at 0x10000d1dc  via stub 0x10009cfe0
+   caller 0x10000d164 (closeWithFD:) at 0x10000d228  via stub 0x10009cfe0
+   caller 0x100019478 (_uploadInBatches) at 0x1000197e4  via stub 0x10009cfe0
+   caller 0x100019478 (_uploadInBatches) at 0x100019840  via stub 0x10009cfe0
+   caller 0x10001bb90 (_removeInBatchesWithOperationType:) at 0x10001bd48  via stub 0x10009cfe0
+   caller 0x10001d898 (fileHandleWithPath:flags:mode:error:) at 0x10001da84  via stub 0x10009cfe0
+   caller 0x10002538c (_temporaryPathForFile:) at 0x1000253f0  via stub 0x10009cfe0
+   caller 0x10002e0d8 (purgeContentsWithError:) at 0x10002e104  via stub 0x10009cfe0
+   caller 0x10002e0d8 (purgeContentsWithError:) at 0x10002e150  via stub 0x10009cfe0
+   caller 0x10002e0d8 (purgeContentsWithError:) at 0x10002e190  via stub 0x10009cfe0
+   caller 0x10002e5e0 (disposeWithError:) at 0x10002e624  via stub 0x10009cfe0
+   caller 0x10003972c (openWithError:) at 0x100039780  via stub 0x10009cfe0
+   caller 0x10003972c (openWithError:) at 0x1000397c8  via stub 0x10009cfe0
+   caller 0x100039a08 (closeWithError:) at 0x100039afc  via stub 0x10009cfe0
+   caller 0x100039a08 (closeWithError:) at 0x100039b84  via stub 0x10009cfe0
+   caller 0x100039a08 (closeWithError:) at 0x100039bd0  via stub 0x10009cfe0
+   caller 0x100039d6c (closeAndRemoveFileWithError:) at 0x100039dac  via stub 0x10009cfe0
+   caller 0x100039d6c (closeAndRemoveFileWithError:) at 0x100039e00  via stub 0x10009cfe0
+   caller 0x100039d6c (closeAndRemoveFileWithError:) at 0x100039e48  via stub 0x10009cfe0
+   caller 0x100044f04 (_removeCorruptDatabaseWithError:) at 0x100044f40  via stub 0x10009cfe0
+   caller 0x100045a2c (_makePQLConnectionWithFlags:usePQLBatching:error:) at 0x100045b30  via stub 0x10009cfe0
+   caller 0x100053fb8 (allPersonae) at 0x10005404c  via stub 0x10009cfe0
+   caller 0x10006b4f4 (removeAbandonedDriveBackupDirectoriesWithLatestCreationDate:persona:) at 0x10006b84c  via stub 0x10009cfe0
+   caller 0x10006da88 (mb_openAtURL:withFlags:error:) at 0x10006daf0  via stub 0x10009cfe0
+   caller 0x10006f6a8 (recordMetadataWithSHA256Data:error:) at 0x10006f970  via stub 0x10009cfe0
+   caller 0x10006f6a8 (recordMetadataWithSHA256Data:error:) at 0x10006fa38  via stub 0x10009cfe0
+   caller 0x1000739b4 () at 0x100074424  via stub 0x10009cfe0
+   caller 0x1000739b4 () at 0x1000744a0  via stub 0x10009cfe0
+   caller 0x1000739b4 () at 0x100074804  via stub 0x10009cfe0
+   caller 0x1000739b4 () at 0x10007484c  via stub 0x10009cfe0
+   caller 0x1000739b4 () at 0x100074880  via stub 0x10009cfe0
+   caller 0x1000739b4 () at 0x1000748d4  via stub 0x10009cfe0
+   caller 0x100075650 (isSQLiteFileHandle:result:error:) at 0x1000756d4  via stub 0x10009cfe0
+   caller 0x100075650 (isSQLiteFileHandle:result:error:) at 0x10007571c  via stub 0x10009cfe0
+   caller 0x100075650 (isSQLiteFileHandle:result:error:) at 0x100075770  via stub 0x10009cfe0
+   caller 0x100075650 (isSQLiteFileHandle:result:error:) at 0x10007584c  via stub 0x10009cfe0
+   caller 0x100075650 (isSQLiteFileHandle:result:error:) at 0x1000758a4  via stub 0x10009cfe0
+   caller 0x100075650 (isSQLiteFileHandle:result:error:) at 0x1000758e4  via stub 0x10009cfe0
+   caller 0x1000782bc (statWithBuffer:error:) at 0x10007830c  via stub 0x10009cfe0
+   caller 0x100078364 (nodeWithBuffer:error:) at 0x1000783b4  via stub 0x10009cfe0
+   caller 0x10007840c (closeWithError:) at 0x100078484  via stub 0x10009cfe0
+   caller 0x100087328 (stashAsset:forDomain:error:) at 0x100087390  via stub 0x10009cfe0
+   caller 0x1000873d0 (_stashFileAtURL:prefetchDirectory:error:) at 0x10008749c  via stub 0x10009cfe0
+   caller 0x1000898a0 (copyPlaceholderIPAsForAppInstallationExcluding:error:) at 0x100089bd8  via stub 0x10009cfe0
+
+== fn 0x10001eafc
+   caller 0x10001260c (_resumeAfterFailureUploading) at 0x100012850
+   caller 0x10001d6bc (_compactSQLiteDatabaseAtPath:file:error:) at 0x10001d78c
+   caller 0x10001d6bc (_compactSQLiteDatabaseAtPath:file:error:) at 0x10001d7d8
+   caller 0x1000390b4 (manifestDBWithDrive:sourcePath:properties:domainManager:keybag:error:) at 0x100039124
+   caller 0x10005c164 (_extractWithManifest:file:keybag:toDrivePath:error:) at 0x10005c238
+   caller 0x10007a1e8 (initWithBatchSize:) at 0x10007a210
+== fn 0x10001ec8c
+== fn 0x1000546e0
+== fn 0x10005495c
+== fn 0x10000cc58

@@ -1,0 +1,60 @@
+19e818b88 ldr x21, [x8, #0xaf0]
+19e818b8c cbz x21, #0x19e818b20
+19e818b90 ldr w8, [x21, #4]
+19e818b94 adrp x9, #0x1edec2000
+19e818b98 add x9, x9, #0x7e4
+19e818b9c stur x21, [x9, #0x1c]
+19e818ba0 cmp w8, #0x18
+19e818ba4 mov w10, #0x18
+19e818ba8 csel w8, w8, w10, hi
+19e818bac str w8, [x9]
+19e818bb0 bl #0x19e7917f0 ; _sqlite3_initialize+0
+19e818bb4 cbnz w0, #0x19e818b24
+19e818bb8 ldrb w8, [x20, #0x1ec]
+19e818bbc cbz w8, #0x19e818bf0
+19e818bc0 adrp x8, #0x1edec2000
+19e818bc4 ldr x8, [x8, #0x270]
+19e818bc8 mov w0, #2
+19e818bcc blraaz x8
+19e818bd0 cbz x0, #0x19e818bf4
+19e818bd4 adrp x8, #0x1edec2000
+19e818bd8 ldr x8, [x8, #0x280]
+19e818bdc mov x19, x0
+19e818be0 blraaz x8
+19e818be4 mov x0, x19
+19e818be8 mov w8, #0
+19e818bec b #0x19e818bf8 ; _sqlite3_threadsafe+2080
+19e818bf0 mov x0, #0
+19e818bf4 mov w8, #1
+19e818bf8 adrp x11, #0x1edec5000
+19e818bfc ldr x10, [x11, #0xaf0]
+19e818c00 adrp x9, #0x1edec2000
+19e818c04 add x9, x9, #0x7e0
+19e818c08 cmp x10, x9
+19e818c0c b.eq #0x19e818c44
+19e818c10 cbz x10, #0x19e818c78
+19e818c14 mov x12, x10
+19e818c18 mov x11, x12
+19e818c1c ldr x12, [x12, #0x10]
+19e818c20 cmp x12, #0
+19e818c24 ccmp x12, x9, #4, ne
+19e818c28 b.ne #0x19e818c18
+19e818c2c cmp x12, x9
+19e818c30 b.ne #0x19e818c54
+19e818c34 adrp x12, #0x1edec2000
+19e818c38 ldr x12, [x12, #0x7f0]
+19e818c3c str x12, [x11, #0x10]
+19e818c40 b #0x19e818c54 ; _sqlite3_threadsafe+2172
+19e818c44 adrp x10, #0x1edec2000
+19e818c48 ldr x10, [x10, #0x7f0]
+19e818c4c str x10, [x11, #0xaf0]
+19e818c50 cbz x10, #0x19e818c78
+19e818c54 ldr x11, [x10, #0x10]
+19e818c58 str x11, [x9, #0x10]
+19e818c5c str x9, [x10, #0x10]
+19e818c60 tbnz w8, #0, #0x19e818c70
+19e818c64 adrp x8, #0x1edec2000
+19e818c68 ldr x8, [x8, #0x290]
+19e818c6c blraaz x8
+19e818c70 mov w0, #0
+19e818c74 b #0x19e818b24 ; _sqlite3_threadsafe+1868

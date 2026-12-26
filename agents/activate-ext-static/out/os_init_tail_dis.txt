@@ -1,0 +1,30 @@
+19e80b4b8 b #0x19e80b3f0 ; _sqlite3_os_init+72
+19e80b4bc ldrb w8, [x20, #0x1ec]
+19e80b4c0 cbz w8, #0x19e80b4d4
+19e80b4c4 ldr x8, [x21, #0x270]
+19e80b4c8 mov w0, #0xb
+19e80b4cc blraaz x8
+19e80b4d0 b #0x19e80b4d8 ; _sqlite3_os_init+304
+19e80b4d4 mov x0, #0
+19e80b4d8 adrp x22, #0x1edec5000
+19e80b4dc str x0, [x22, #0xaf8]
+19e80b4e0 mov x0, #0
+19e80b4e4 mov x1, #0
+19e80b4e8 mov x2, #0
+19e80b4ec bl #0x19e803ca4 ; __sqlite3_apple_unarchive+5836
+19e80b4f0 adrp x0, #0x19e93b000
+19e80b4f4 add x0, x0, #0x57e
+19e80b4f8 bl #0x1a00d32f0 ; _sqlite3_version+24781072
+19e80b4fc adrp x8, #0x1edec2000
+19e80b500 str x0, [x8, #0x1a8]
+19e80b504 mov w0, #1
+19e80b508 mov w1, #0x400
+19e80b50c mov w2, #0xb4be
+19e80b510 movk w2, #0xcb89, lsl #16
+19e80b514 bl #0x1a00cf650 ; _sqlite3_version+24765552
+19e80b518 mov x19, x0
+19e80b51c mov w0, #0x10001
+19e80b520 mov x1, x19
+19e80b524 mov w2, #0x400
+19e80b528 bl #0x1a00d3130 ; _sqlite3_version+24780624
+19e80b52c cbnz x0, #0x19e80b53c

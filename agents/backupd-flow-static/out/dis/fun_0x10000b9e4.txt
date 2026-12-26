@@ -1,0 +1,33 @@
+; function 0x10000b9e4..0x10000ba64  methods: 
+0x10000b9e4: pacibsp                                     
+0x10000b9e8: stp x24, x23, [sp, #-0x40]!                 
+0x10000b9ec: stp x22, x21, [sp, #0x10]                   
+0x10000b9f0: stp x20, x19, [sp, #0x20]                   
+0x10000b9f4: stp x29, x30, [sp, #0x30]                   
+0x10000b9f8: add x29, sp, #0x30                          
+0x10000b9fc: mov x19, x3                                 
+0x10000ba00: mov x20, x2                                 
+0x10000ba04: mov x21, x1                                 
+0x10000ba08: mov x22, x0                                 
+0x10000ba0c: adrp x8, #0x1000f0000                       
+0x10000ba10: ldr x0, [x8, #0x280]                          ; &_OBJC_CLASS_$_NSAutoreleasePool
+0x10000ba14: bl #0x1000940cc                               ; _objc_alloc_init
+0x10000ba18: mov x23, x0                                 
+0x10000ba1c: adrp x8, #0x1000f0000                       
+0x10000ba20: ldr x0, [x8, #0x2f8]                          ; &_OBJC_CLASS_$_NSString
+0x10000ba24: mov x2, x21                                 
+0x10000ba28: bl #0x10009c5c0                               ; objc:mb_stringWithFileSystemRepresentation:
+0x10000ba2c: mov x2, x0                                  
+0x10000ba30: mov x0, x22                                 
+0x10000ba34: mov x3, x20                                 
+0x10000ba38: mov x4, x19                                 
+0x10000ba3c: bl #0x10009ccc0                               ; objc:openWithPath:flags:mode:
+0x10000ba40: mov x19, x0                                 
+0x10000ba44: mov x0, x23                                 
+0x10000ba48: bl #0x100098e40                               ; objc:drain
+0x10000ba4c: mov x0, x19                                 
+0x10000ba50: ldp x29, x30, [sp, #0x30]                   
+0x10000ba54: ldp x20, x19, [sp, #0x20]                   
+0x10000ba58: ldp x22, x21, [sp, #0x10]                   
+0x10000ba5c: ldp x24, x23, [sp], #0x40                   
+0x10000ba60: retab                                       

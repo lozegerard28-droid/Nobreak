@@ -1,0 +1,123 @@
+; function 0x10000b7fc..0x10000b9e4  methods: {'mapOptions:'}
+0x10000b7fc: pacibsp                                     
+0x10000b800: sub sp, sp, #0x160                          
+0x10000b804: stp x28, x27, [sp, #0x100]                  
+0x10000b808: stp x26, x25, [sp, #0x110]                  
+0x10000b80c: stp x24, x23, [sp, #0x120]                  
+0x10000b810: stp x22, x21, [sp, #0x130]                  
+0x10000b814: stp x20, x19, [sp, #0x140]                  
+0x10000b818: stp x29, x30, [sp, #0x150]                  
+0x10000b81c: add x29, sp, #0x150                         
+0x10000b820: mov x19, x2                                 
+0x10000b824: adrp x8, #0x1000f0000                       
+0x10000b828: ldr x8, [x8, #0x3c0]                          ; &___stack_chk_guard
+0x10000b82c: ldr x8, [x8]                                  ; sel '0\x1d\x10'
+0x10000b830: stur x8, [x29, #-0x60]                      
+0x10000b834: adrp x8, #0x1000f0000                       
+0x10000b838: ldr x20, [x8, #0x440]                         ; &_OBJC_CLASS_$_NSMutableDictionary
+0x10000b83c: mov x0, x2                                  
+0x10000b840: bl #0x100098100                               ; objc:count
+0x10000b844: mov x2, x0                                  
+0x10000b848: mov x0, x20                                 
+0x10000b84c: bl #0x100098a80                               ; objc:dictionaryWithCapacity:
+0x10000b850: mov x20, x0                                 
+0x10000b854: movi v0.2d, #0000000000000000               
+0x10000b858: stp q0, q0, [sp, #0x30]                     
+0x10000b85c: stp q0, q0, [sp, #0x50]                     
+0x10000b860: add x2, sp, #0x30                           
+0x10000b864: add x3, sp, #0x70                           
+0x10000b868: mov x0, x19                                 
+0x10000b86c: mov w4, #0x10                               
+0x10000b870: bl #0x100098120                               ; objc:countByEnumeratingWithState:objects:count:
+0x10000b874: cbz x0, #0x10000b9a4                        
+0x10000b878: mov x22, x0                                 
+0x10000b87c: ldr x8, [sp, #0x40]                         
+0x10000b880: adrp x21, #0x1000e5000                      
+0x10000b884: add x21, x21, #0xfa0                          ; &___CFConstantStringClassReference
+0x10000b888: ldr x26, [x8]                                 ; sel '0\x1d\x10'
+0x10000b88c: adrp x27, #0x1000f0000                      
+0x10000b890: adrp x23, #0x1000e5000                      
+0x10000b894: add x23, x23, #0xfc0                          ; &___CFConstantStringClassReference
+0x10000b898: mov x28, #0                                 
+0x10000b89c: ldr x8, [sp, #0x40]                         
+0x10000b8a0: ldr x8, [x8]                                  ; sel '0\x1d\x10'
+0x10000b8a4: cmp x8, x26                                 
+0x10000b8a8: b.eq #0x10000b8b4                           
+0x10000b8ac: mov x0, x19                                 
+0x10000b8b0: bl #0x10009416c                               ; _objc_enumerationMutation
+0x10000b8b4: ldr x8, [sp, #0x38]                         
+0x10000b8b8: ldr x25, [x8, x28, lsl #3]                  
+0x10000b8bc: mov x0, x19                                 
+0x10000b8c0: mov x2, x25                                 
+0x10000b8c4: bl #0x10009cbc0                               ; objc:objectForKeyedSubscript:
+0x10000b8c8: mov x24, x0                                 
+0x10000b8cc: mov x0, x25                                 
+0x10000b8d0: mov x2, x21                                 
+0x10000b8d4: bl #0x10009b520                               ; objc:isEqualToString:
+0x10000b8d8: cbz w0, #0x10000b97c                        
+0x10000b8dc: adrp x8, #0x100101000                       
+0x10000b8e0: add x0, x8, #0xdd0                            ; str 'H\x1e\x10'
+0x10000b8e4: bl #0x1000940bc                               ; _objc_alloc
+0x10000b8e8: mov x2, x24                                 
+0x10000b8ec: bl #0x10009aa20                               ; objc:initWithFileHandleFactory:
+0x10000b8f0: bl #0x1000940dc                               ; _objc_autorelease
+0x10000b8f4: adrp x16, #0x10000b000                      
+0x10000b8f8: add x16, x16, #0x9e4                          ; str '\x7f#\x03��_���W\x01��O\x02��{\x03���'
+0x10000b8fc: paciza x16                                  
+0x10000b900: str x16, [sp]                               
+0x10000b904: adrp x16, #0x10000b000                      
+0x10000b908: add x16, x16, #0xa64                          ; str '\x7f#\x03��W���O\x01��{\x02���'
+0x10000b90c: paciza x16                                  
+0x10000b910: str x16, [sp, #8]                           
+0x10000b914: adrp x16, #0x10000b000                      
+0x10000b918: add x16, x16, #0xabc                          ; str '\x7f#\x03��W���O\x01��{\x02���'
+0x10000b91c: paciza x16                                  
+0x10000b920: str x16, [sp, #0x10]                        
+0x10000b924: adrp x16, #0x10000b000                      
+0x10000b928: add x16, x16, #0xb1c                          ; str '\x7f#\x03��_���W\x01��O\x02��{\x03���'
+0x10000b92c: paciza x16                                  
+0x10000b930: str x16, [sp, #0x18]                        
+0x10000b934: adrp x16, #0x10000b000                      
+0x10000b938: add x16, x16, #0xb8c                          ; str '\x7f#\x03��_���W\x01��O\x02��{\x03���'
+0x10000b93c: paciza x16                                  
+0x10000b940: stp x16, x0, [sp, #0x20]                    
+0x10000b944: adrp x8, #0x1000f0000                       
+0x10000b948: ldr x0, [x8, #0x410]                          ; &_OBJC_CLASS_$_NSData
+0x10000b94c: mov x2, sp                                  
+0x10000b950: mov w3, #0x30                               
+0x10000b954: bl #0x100098400                               ; objc:dataWithBytes:length:
+0x10000b958: ldr x24, [x27, #0x2d0]                        ; &_OBJC_CLASS_$_NSNumber
+0x10000b95c: bl #0x1000978c0                               ; objc:bytes
+0x10000b960: mov x2, x0                                  
+0x10000b964: mov x0, x24                                 
+0x10000b968: bl #0x10009caa0                               ; objc:numberWithLong:
+0x10000b96c: mov x2, x0                                  
+0x10000b970: mov x0, x20                                 
+0x10000b974: mov x3, x23                                 
+0x10000b978: bl #0x10009ee20                               ; objc:setObject:forKeyedSubscript:
+0x10000b97c: add x28, x28, #1                            
+0x10000b980: subs x22, x22, #1                           
+0x10000b984: b.ne #0x10000b89c                           
+0x10000b988: add x2, sp, #0x30                           
+0x10000b98c: add x3, sp, #0x70                           
+0x10000b990: mov x0, x19                                 
+0x10000b994: mov w4, #0x10                               
+0x10000b998: bl #0x100098120                               ; objc:countByEnumeratingWithState:objects:count:
+0x10000b99c: mov x22, x0                                 
+0x10000b9a0: cbnz x0, #0x10000b898                       
+0x10000b9a4: ldur x8, [x29, #-0x60]                      
+0x10000b9a8: adrp x9, #0x1000f0000                       
+0x10000b9ac: ldr x9, [x9, #0x3c0]                          ; &___stack_chk_guard
+0x10000b9b0: ldr x9, [x9]                                  ; sel '0\x1d\x10'
+0x10000b9b4: cmp x9, x8                                  
+0x10000b9b8: b.ne #0x10000b9e0                           
+0x10000b9bc: mov x0, x20                                 
+0x10000b9c0: ldp x29, x30, [sp, #0x150]                  
+0x10000b9c4: ldp x20, x19, [sp, #0x140]                  
+0x10000b9c8: ldp x22, x21, [sp, #0x130]                  
+0x10000b9cc: ldp x24, x23, [sp, #0x120]                  
+0x10000b9d0: ldp x26, x25, [sp, #0x110]                  
+0x10000b9d4: ldp x28, x27, [sp, #0x100]                  
+0x10000b9d8: add sp, sp, #0x160                          
+0x10000b9dc: retab                                       
+0x10000b9e0: bl #0x1000939fc                               ; ___stack_chk_fail

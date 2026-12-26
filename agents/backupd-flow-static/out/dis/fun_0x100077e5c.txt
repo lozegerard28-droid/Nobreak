@@ -1,0 +1,46 @@
+; function 0x100077e5c..0x100077f10  methods: {'removeSQLiteFileAtPath:error:'}
+0x100077e5c: pacibsp                                     
+0x100077e60: sub sp, sp, #0x50                           
+0x100077e64: stp x24, x23, [sp, #0x10]                   
+0x100077e68: stp x22, x21, [sp, #0x20]                   
+0x100077e6c: stp x20, x19, [sp, #0x30]                   
+0x100077e70: stp x29, x30, [sp, #0x40]                   
+0x100077e74: add x29, sp, #0x40                          
+0x100077e78: mov x20, x3                                 
+0x100077e7c: bl #0x10009438c                               ; _objc_retain_x2
+0x100077e80: mov x19, x0                                 
+0x100077e84: adrp x8, #0x1000f0000                       
+0x100077e88: ldr x0, [x8, #0x2b8]                          ; &_OBJC_CLASS_$_NSFileManager
+0x100077e8c: bl #0x100098820                               ; objc:defaultManager
+0x100077e90: bl #0x10009412c                               ; _objc_claimAutoreleasedReturnValue
+0x100077e94: mov x23, x0                                 
+0x100077e98: str xzr, [sp, #8]                           
+0x100077e9c: add x3, sp, #8                              
+0x100077ea0: mov x2, x19                                 
+0x100077ea4: bl #0x10009de20                               ; objc:removeItemAtPath:error:
+0x100077ea8: mov x21, x0                                 
+0x100077eac: ldr x8, [sp, #8]                            
+0x100077eb0: bl #0x10009445c                               ; _objc_retain_x8
+0x100077eb4: mov x22, x0                                 
+0x100077eb8: bl #0x10009429c                               ; _objc_release_x23
+0x100077ebc: cbz x20, #0x100077eec                       
+0x100077ec0: tbnz w21, #0, #0x100077eec                  
+0x100077ec4: adrp x8, #0x1000f0000                       
+0x100077ec8: ldr x0, [x8, #0x158]                          ; &_OBJC_CLASS_$_MBError
+0x100077ecc: adrp x4, #0x1000ed000                       
+0x100077ed0: add x4, x4, #0x440                            ; &___CFConstantStringClassReference
+0x100077ed4: mov x2, x22                                 
+0x100077ed8: mov x3, x19                                 
+0x100077edc: bl #0x100099640                               ; objc:errorForNSError:path:format:
+0x100077ee0: bl #0x10009412c                               ; _objc_claimAutoreleasedReturnValue
+0x100077ee4: bl #0x1000940dc                               ; _objc_autorelease
+0x100077ee8: str x0, [x20]                               
+0x100077eec: bl #0x10009428c                               ; _objc_release_x22
+0x100077ef0: bl #0x10009424c                               ; _objc_release_x19
+0x100077ef4: mov x0, x21                                 
+0x100077ef8: ldp x29, x30, [sp, #0x40]                   
+0x100077efc: ldp x20, x19, [sp, #0x30]                   
+0x100077f00: ldp x22, x21, [sp, #0x20]                   
+0x100077f04: ldp x24, x23, [sp, #0x10]                   
+0x100077f08: add sp, sp, #0x50                           
+0x100077f0c: retab                                       

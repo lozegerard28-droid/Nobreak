@@ -1,0 +1,404 @@
+built /tmp/fdcap-lab/MA_close.db (LEAK patch ranges: [])
+# MA_close: slots=22/22 dwords=8 text=3 framing=True est=1 exit=139
+  NBFC_FD before_vacuum fd=0 -> pipe:[174118]
+  NBFC_FD before_vacuum fd=1 -> pipe:[172360]
+  NBFC_FD before_vacuum fd=2 -> pipe:[172361]
+  NBFC_FD before_vacuum fd=3 -> /tmp/fdcap-lab/MA_close.db
+  NBFC_FD before_vacuum fd=4 -> /proc/5532/fd
+  NBSQL_TRACE v=0x1bcc0920 db=0x1bc2f360 xSqllog=0x407bb9 pArg=0x53b1e0 zExpanded=0x1bc28d10 len=11 zSql=0x7f2ed3208ea0 raw=SELECT 1
+  NBFC_DISPR n=1 p=0x53b1e0 fn=0x000000000040805f a0=0x000000000053b2b9 a1=0x0000000000000242 x3=1
+  NBFC_OPEN n=1 path="c2" flags=0x242 -> fd=6 errno=0
+  NBFC_DISPR_RET stored [p+0x28]=0x0000000000000006
+  NBXSC_UNIXCLOSE T pFile=0x000000000053b1a0 x1=0xb
+  NBXSC_UNIXCLOSE WARNING pFile != A0/A0b
+  NBFC_CLOSE n=1 fd=6 -> r=0 errno=0
+  NBXSC_UNIXCLOSE close path fd=0 (lab: aSyscall.close not simulated)
+  NBXSC_UNIXCLOSE zeroised pFile..pFile+0xbf
+  NBXSC_UNIXCLOSE T pFile=0x000000000053b1a0 x1=0xb
+  NBXSC_UNIXCLOSE WARNING pFile != A0/A0b
+  NBXSC_UNIXCLOSE [pFile+0x68]==0 -> call skipped
+  NBXSC_UNIXCLOSE close path fd=0 (lab: aSyscall.close not simulated)
+  NBXSC_UNIXCLOSE zeroised pFile..pFile+0xbf
+  NBSEGV sig=11 addr=0x60 rip=0x41ee83
+  NBFC_SUMMARY(segv) dispR=1 open=1 open1=0 creat=0 write=0 ftrunc=0 fchmod=0 close=1 mkdir=0 unlink=0 last_fd=6 open_flags=0x242 path="c2" w_rc=-777 t_rc=-777 c_rc=-777 cl_rc=0 mk_rc=-777 un_rc=-777
+  NBFC_FD segv fd=0 -> pipe:[174118]
+  NBFC_FD segv fd=1 -> pipe:[172360]
+  NBFC_FD segv fd=2 -> pipe:[172361]
+  NBFC_FD segv fd=3 -> /tmp/fdcap-lab/MA_close.db
+  NBFC_FD segv fd=4 -> /tmp/fdcap-lab/oMA_close.db
+  NBFC_FD segv fd=5 -> /tmp/fdcap-lab/oMA_close.db-journal
+  NBFC_FD segv fd=6 -> /proc/5532/fd
+MA_close     slots=22/22 open=1 dispR=1 summary=['NBFC_SUMMARY(segv) dispR=1 open=1 open1=0 creat=0 write=0 ftrunc=0 fchmod=0 close=1 mkdir=0 unlink=0']
+   file c2: exists=True size=0 mode=0o600 head=b''
+built /tmp/fdcap-lab/MA_ftrunc.db (LEAK patch ranges: [])
+# MA_ftrunc: slots=22/22 dwords=8 text=3 framing=True est=1 exit=139
+  NBFC_FD before_vacuum fd=0 -> pipe:[174118]
+  NBFC_FD before_vacuum fd=1 -> pipe:[173321]
+  NBFC_FD before_vacuum fd=2 -> pipe:[173322]
+  NBFC_FD before_vacuum fd=3 -> /tmp/fdcap-lab/MA_ftrunc.db
+  NBFC_FD before_vacuum fd=4 -> /proc/5535/fd
+  NBSQL_TRACE v=0x30775920 db=0x306e4360 xSqllog=0x407bb9 pArg=0x53b1e0 zExpanded=0x306ddd10 len=11 zSql=0x740c86c08ea0 raw=SELECT 1
+  NBFC_DISPR n=1 p=0x53b1e0 fn=0x000000000040805f a0=0x000000000053b2b9 a1=0x0000000000000242 x3=1
+  NBFC_OPEN n=1 path="c2" flags=0x242 -> fd=6 errno=0
+  NBFC_DISPR_RET stored [p+0x28]=0x0000000000000006
+  NBXSC_UNIXCLOSE T pFile=0x000000000053b1a0 x1=0xb
+  NBXSC_UNIXCLOSE WARNING pFile != A0/A0b
+  NBFC_FTRUNC n=1 fd=6 len=5485241 -> r=0 errno=0
+  NBXSC_UNIXCLOSE close path fd=0 (lab: aSyscall.close not simulated)
+  NBXSC_UNIXCLOSE zeroised pFile..pFile+0xbf
+  NBXSC_UNIXCLOSE T pFile=0x000000000053b1a0 x1=0xb
+  NBXSC_UNIXCLOSE WARNING pFile != A0/A0b
+  NBXSC_UNIXCLOSE [pFile+0x68]==0 -> call skipped
+  NBXSC_UNIXCLOSE close path fd=0 (lab: aSyscall.close not simulated)
+  NBXSC_UNIXCLOSE zeroised pFile..pFile+0xbf
+  NBSEGV sig=11 addr=0x60 rip=0x41ee83
+  NBFC_SUMMARY(segv) dispR=1 open=1 open1=0 creat=0 write=0 ftrunc=1 fchmod=0 close=0 mkdir=0 unlink=0 last_fd=6 open_flags=0x242 path="c2" w_rc=-777 t_rc=0 c_rc=-777 cl_rc=-777 mk_rc=-777 un_rc=-777
+  NBFC_FD segv fd=0 -> pipe:[174118]
+  NBFC_FD segv fd=1 -> pipe:[173321]
+  NBFC_FD segv fd=2 -> pipe:[173322]
+  NBFC_FD segv fd=3 -> /tmp/fdcap-lab/MA_ftrunc.db
+  NBFC_FD segv fd=4 -> /tmp/fdcap-lab/oMA_ftrunc.db
+  NBFC_FD segv fd=5 -> /tmp/fdcap-lab/oMA_ftrunc.db-journal
+  NBFC_FD segv fd=6 -> /tmp/fdcap-lab/c2
+  NBFC_FD segv fd=7 -> /proc/5535/fd
+MA_ftrunc    slots=22/22 open=1 dispR=1 summary=['NBFC_SUMMARY(segv) dispR=1 open=1 open1=0 creat=0 write=0 ftrunc=1 fchmod=0 close=0 mkdir=0 unlink=0']
+   file c2: exists=True size=5485241 mode=0o600 head=b''
+built /tmp/fdcap-lab/MA_fchmod.db (LEAK patch ranges: [])
+# MA_fchmod: slots=22/22 dwords=8 text=3 framing=True est=1 exit=139
+  NBFC_FD before_vacuum fd=0 -> pipe:[174118]
+  NBFC_FD before_vacuum fd=1 -> pipe:[174144]
+  NBFC_FD before_vacuum fd=2 -> pipe:[174145]
+  NBFC_FD before_vacuum fd=3 -> /tmp/fdcap-lab/MA_fchmod.db
+  NBFC_FD before_vacuum fd=4 -> /proc/5538/fd
+  NBSQL_TRACE v=0x23f9f920 db=0x23f0e360 xSqllog=0x407bb9 pArg=0x53b1e0 zExpanded=0x23f07d10 len=11 zSql=0x7a9e54808ea0 raw=SELECT 1
+  NBFC_DISPR n=1 p=0x53b1e0 fn=0x000000000040805f a0=0x000000000053b2b9 a1=0x0000000000000242 x3=1
+  NBFC_OPEN n=1 path="c2" flags=0x242 -> fd=6 errno=0
+  NBFC_DISPR_RET stored [p+0x28]=0x0000000000000006
+  NBXSC_UNIXCLOSE T pFile=0x000000000053b1a0 x1=0xb
+  NBXSC_UNIXCLOSE WARNING pFile != A0/A0b
+  NBFC_FCHMOD n=1 fd=6 mode=01271 -> r=0 errno=0
+  NBXSC_UNIXCLOSE close path fd=0 (lab: aSyscall.close not simulated)
+  NBXSC_UNIXCLOSE zeroised pFile..pFile+0xbf
+  NBXSC_UNIXCLOSE T pFile=0x000000000053b1a0 x1=0xb
+  NBXSC_UNIXCLOSE WARNING pFile != A0/A0b
+  NBXSC_UNIXCLOSE [pFile+0x68]==0 -> call skipped
+  NBXSC_UNIXCLOSE close path fd=0 (lab: aSyscall.close not simulated)
+  NBXSC_UNIXCLOSE zeroised pFile..pFile+0xbf
+  NBSEGV sig=11 addr=0x60 rip=0x41ee83
+  NBFC_SUMMARY(segv) dispR=1 open=1 open1=0 creat=0 write=0 ftrunc=0 fchmod=1 close=0 mkdir=0 unlink=0 last_fd=6 open_flags=0x242 path="c2" w_rc=-777 t_rc=-777 c_rc=0 cl_rc=-777 mk_rc=-777 un_rc=-777
+  NBFC_FD segv fd=0 -> pipe:[174118]
+  NBFC_FD segv fd=1 -> pipe:[174144]
+  NBFC_FD segv fd=2 -> pipe:[174145]
+  NBFC_FD segv fd=3 -> /tmp/fdcap-lab/MA_fchmod.db
+  NBFC_FD segv fd=4 -> /tmp/fdcap-lab/oMA_fchmod.db
+  NBFC_FD segv fd=5 -> /tmp/fdcap-lab/oMA_fchmod.db-journal
+  NBFC_FD segv fd=6 -> /tmp/fdcap-lab/c2
+  NBFC_FD segv fd=7 -> /proc/5538/fd
+MA_fchmod    slots=22/22 open=1 dispR=1 summary=['NBFC_SUMMARY(segv) dispR=1 open=1 open1=0 creat=0 write=0 ftrunc=0 fchmod=1 close=0 mkdir=0 unlink=0']
+   file c2: exists=True size=0 mode=0o1271 head=b''
+built /tmp/fdcap-lab/MA_write.db (LEAK patch ranges: [])
+# MA_write: slots=22/22 dwords=8 text=3 framing=True est=1 exit=139
+  NBFC_FD before_vacuum fd=0 -> pipe:[174118]
+  NBFC_FD before_vacuum fd=1 -> pipe:[172376]
+  NBFC_FD before_vacuum fd=2 -> pipe:[172377]
+  NBFC_FD before_vacuum fd=3 -> /tmp/fdcap-lab/MA_write.db
+  NBFC_FD before_vacuum fd=4 -> /proc/5541/fd
+  NBSQL_TRACE v=0x39cc2920 db=0x39c31360 xSqllog=0x407bb9 pArg=0x53b1e0 zExpanded=0x39c2ad10 len=11 zSql=0x70adb8e08ea0 raw=SELECT 1
+  NBFC_DISPR n=1 p=0x53b1e0 fn=0x000000000040805f a0=0x000000000053b2b9 a1=0x0000000000000242 x3=1
+  NBFC_OPEN n=1 path="c2" flags=0x242 -> fd=6 errno=0
+  NBFC_DISPR_RET stored [p+0x28]=0x0000000000000006
+  NBXSC_UNIXCLOSE T pFile=0x000000000053b1a0 x1=0xb
+  NBXSC_UNIXCLOSE WARNING pFile != A0/A0b
+  NBFC_WRITE n=1 fd=6 buf=0x000000000053b2b9 count=0x00007fffbf5627b0 -> r=17055047 errno=0
+  NBXSC_UNIXCLOSE close path fd=0 (lab: aSyscall.close not simulated)
+  NBXSC_UNIXCLOSE zeroised pFile..pFile+0xbf
+  NBXSC_UNIXCLOSE T pFile=0x000000000053b1a0 x1=0xb
+  NBXSC_UNIXCLOSE WARNING pFile != A0/A0b
+  NBXSC_UNIXCLOSE [pFile+0x68]==0 -> call skipped
+  NBXSC_UNIXCLOSE close path fd=0 (lab: aSyscall.close not simulated)
+  NBXSC_UNIXCLOSE zeroised pFile..pFile+0xbf
+  NBSEGV sig=11 addr=0x60 rip=0x41ee83
+  NBFC_SUMMARY(segv) dispR=1 open=1 open1=0 creat=0 write=1 ftrunc=0 fchmod=0 close=0 mkdir=0 unlink=0 last_fd=6 open_flags=0x242 path="c2" w_rc=17055047 t_rc=-777 c_rc=-777 cl_rc=-777 mk_rc=-777 un_rc=-777
+  NBFC_FD segv fd=0 -> pipe:[174118]
+  NBFC_FD segv fd=1 -> pipe:[172376]
+  NBFC_FD segv fd=2 -> pipe:[172377]
+  NBFC_FD segv fd=3 -> /tmp/fdcap-lab/MA_write.db
+  NBFC_FD segv fd=4 -> /tmp/fdcap-lab/oMA_write.db
+  NBFC_FD segv fd=5 -> /tmp/fdcap-lab/oMA_write.db-journal
+  NBFC_FD segv fd=6 -> /tmp/fdcap-lab/c2
+  NBFC_FD segv fd=7 -> /proc/5541/fd
+MA_write     slots=22/22 open=1 dispR=1 summary=['NBFC_SUMMARY(segv) dispR=1 open=1 open1=0 creat=0 write=1 ftrunc=0 fchmod=0 close=0 mkdir=0 unlink=0']
+   file c2: exists=True size=17055047 mode=0o600 head=b''
+built /tmp/fdcap-lab/MB_ftrunc.db (LEAK patch ranges: [])
+# MB_ftrunc: slots=22/22 dwords=8 text=3 framing=True est=1 exit=139
+  NBFC_FD before_vacuum fd=0 -> pipe:[174118]
+  NBFC_FD before_vacuum fd=1 -> pipe:[174153]
+  NBFC_FD before_vacuum fd=2 -> pipe:[174154]
+  NBFC_FD before_vacuum fd=3 -> /tmp/fdcap-lab/MB_ftrunc.db
+  NBFC_FD before_vacuum fd=4 -> /proc/5544/fd
+  NBSQL_TRACE v=0x1ac7b920 db=0x1abea360 xSqllog=0x407bb9 pArg=0x53b1e0 zExpanded=0x1abe3d10 len=11 zSql=0x75bac3a08ea0 raw=SELECT 1
+  NBFC_DISPR n=1 p=0x53b1e0 fn=0x0000000000408221 a0=0x000000000053b2b9 a1=0x000000000040837d x3=1
+  NBFC_OPEN1 n=1 path="c2" (a1..a3 ignored) -> fd=6 errno=0
+  NBFC_DISPR_RET stored [p+0x28]=0x0000000000000006
+  NBFC_DISPR n=2 p=0x53b1f0 fn=0x000000000040837d a0=0x0000000000000006 a1=0x0000000000000007 x3=93
+  NBFC_FTRUNC n=1 fd=6 len=7 -> r=0 errno=0
+  NBFC_DISPR_RET stored [p+0x28]=0x0000000000000000
+  NBFC_DISPR n=3 p=0x53b1f0 fn=0x000000000040837d a0=0x0000000000000006 a1=0x0000000000000007 x3=93
+  NBFC_FTRUNC n=2 fd=6 len=7 -> r=0 errno=0
+  NBFC_DISPR_RET stored [p+0x28]=0x0000000000000000
+  NBSEGV sig=11 addr=0x60 rip=0x41ee83
+  NBFC_SUMMARY(segv) dispR=3 open=0 open1=1 creat=0 write=0 ftrunc=2 fchmod=0 close=0 mkdir=0 unlink=0 last_fd=6 open_flags=0x0 path="c2" w_rc=-777 t_rc=0 c_rc=-777 cl_rc=-777 mk_rc=-777 un_rc=-777
+  NBFC_FD segv fd=0 -> pipe:[174118]
+  NBFC_FD segv fd=1 -> pipe:[174153]
+  NBFC_FD segv fd=2 -> pipe:[174154]
+  NBFC_FD segv fd=3 -> /tmp/fdcap-lab/MB_ftrunc.db
+  NBFC_FD segv fd=4 -> /tmp/fdcap-lab/oMB_ftrunc.db
+  NBFC_FD segv fd=5 -> /tmp/fdcap-lab/oMB_ftrunc.db-journal
+  NBFC_FD segv fd=6 -> /tmp/fdcap-lab/c2
+  NBFC_FD segv fd=7 -> /proc/5544/fd
+MB_ftrunc    slots=22/22 open1=1 creat=0 dispR=3 summary=['NBFC_SUMMARY(segv) dispR=3 open=0 open1=1 creat=0 write=0 ftrunc=2 fchmod=0 close=0 mkdir=0 unlink=0']
+   file c2: exists=True size=7 mode=0o600
+built /tmp/fdcap-lab/MB_fchmod.db (LEAK patch ranges: [])
+# MB_fchmod: slots=22/22 dwords=8 text=3 framing=True est=1 exit=139
+  NBFC_FD before_vacuum fd=0 -> pipe:[174118]
+  NBFC_FD before_vacuum fd=1 -> pipe:[171861]
+  NBFC_FD before_vacuum fd=2 -> pipe:[171862]
+  NBFC_FD before_vacuum fd=3 -> /tmp/fdcap-lab/MB_fchmod.db
+  NBFC_FD before_vacuum fd=4 -> /proc/5547/fd
+  NBSQL_TRACE v=0x21a72920 db=0x219e1360 xSqllog=0x407bb9 pArg=0x53b1e0 zExpanded=0x219dad10 len=11 zSql=0x795142808ea0 raw=SELECT 1
+  NBFC_DISPR n=1 p=0x53b1e0 fn=0x0000000000408221 a0=0x000000000053b2b9 a1=0x00000000004083ff x3=1
+  NBFC_OPEN1 n=1 path="c2" (a1..a3 ignored) -> fd=6 errno=0
+  NBFC_DISPR_RET stored [p+0x28]=0x0000000000000006
+  NBFC_DISPR n=2 p=0x53b1f0 fn=0x00000000004083ff a0=0x0000000000000006 a1=0x0000000000000080 x3=93
+  NBFC_FCHMOD n=1 fd=6 mode=0200 -> r=0 errno=0
+  NBFC_DISPR_RET stored [p+0x28]=0x0000000000000000
+  NBFC_DISPR n=3 p=0x53b1f0 fn=0x00000000004083ff a0=0x0000000000000006 a1=0x0000000000000080 x3=93
+  NBFC_FCHMOD n=2 fd=6 mode=0200 -> r=0 errno=0
+  NBFC_DISPR_RET stored [p+0x28]=0x0000000000000000
+  NBSEGV sig=11 addr=0x60 rip=0x41ee83
+  NBFC_SUMMARY(segv) dispR=3 open=0 open1=1 creat=0 write=0 ftrunc=0 fchmod=2 close=0 mkdir=0 unlink=0 last_fd=6 open_flags=0x0 path="c2" w_rc=-777 t_rc=-777 c_rc=0 cl_rc=-777 mk_rc=-777 un_rc=-777
+  NBFC_FD segv fd=0 -> pipe:[174118]
+  NBFC_FD segv fd=1 -> pipe:[171861]
+  NBFC_FD segv fd=2 -> pipe:[171862]
+  NBFC_FD segv fd=3 -> /tmp/fdcap-lab/MB_fchmod.db
+  NBFC_FD segv fd=4 -> /tmp/fdcap-lab/oMB_fchmod.db
+  NBFC_FD segv fd=5 -> /tmp/fdcap-lab/oMB_fchmod.db-journal
+  NBFC_FD segv fd=6 -> /tmp/fdcap-lab/c2
+  NBFC_FD segv fd=7 -> /proc/5547/fd
+MB_fchmod    slots=22/22 open1=1 creat=0 dispR=3 summary=['NBFC_SUMMARY(segv) dispR=3 open=0 open1=1 creat=0 write=0 ftrunc=0 fchmod=2 close=0 mkdir=0 unlink=0']
+   file c2: exists=True size=0 mode=0o200
+built /tmp/fdcap-lab/MB_close.db (LEAK patch ranges: [])
+# MB_close: slots=22/22 dwords=8 text=3 framing=True est=1 exit=139
+  NBFC_FD before_vacuum fd=0 -> pipe:[174118]
+  NBFC_FD before_vacuum fd=1 -> pipe:[173347]
+  NBFC_FD before_vacuum fd=2 -> pipe:[173348]
+  NBFC_FD before_vacuum fd=3 -> /tmp/fdcap-lab/MB_close.db
+  NBFC_FD before_vacuum fd=4 -> /proc/5550/fd
+  NBSQL_TRACE v=0x3bb00920 db=0x3ba6f360 xSqllog=0x407bb9 pArg=0x53b1e0 zExpanded=0x3ba68d10 len=11 zSql=0x77d04aa08ea0 raw=SELECT 1
+  NBFC_DISPR n=1 p=0x53b1e0 fn=0x0000000000408221 a0=0x000000000053b2b9 a1=0x000000000040848b x3=1
+  NBFC_OPEN1 n=1 path="c2" (a1..a3 ignored) -> fd=6 errno=0
+  NBFC_DISPR_RET stored [p+0x28]=0x0000000000000006
+  NBFC_DISPR n=2 p=0x53b1f0 fn=0x000000000040848b a0=0x0000000000000006 a1=0x0000000000000000 x3=93
+  NBFC_CLOSE n=1 fd=6 -> r=0 errno=0
+  NBFC_DISPR_RET stored [p+0x28]=0x0000000000000000
+  NBFC_DISPR n=3 p=0x53b1f0 fn=0x000000000040848b a0=0x0000000000000006 a1=0x0000000000000000 x3=93
+  NBFC_CLOSE n=2 fd=6 -> r=-1 errno=9
+  NBFC_DISPR_RET stored [p+0x28]=0xffffffffffffffff
+  NBSEGV sig=11 addr=0x60 rip=0x41ee83
+  NBFC_SUMMARY(segv) dispR=3 open=0 open1=1 creat=0 write=0 ftrunc=0 fchmod=0 close=2 mkdir=0 unlink=0 last_fd=6 open_flags=0x0 path="c2" w_rc=-777 t_rc=-777 c_rc=-777 cl_rc=-1 mk_rc=-777 un_rc=-777
+  NBFC_FD segv fd=0 -> pipe:[174118]
+  NBFC_FD segv fd=1 -> pipe:[173347]
+  NBFC_FD segv fd=2 -> pipe:[173348]
+  NBFC_FD segv fd=3 -> /tmp/fdcap-lab/MB_close.db
+  NBFC_FD segv fd=4 -> /tmp/fdcap-lab/oMB_close.db
+  NBFC_FD segv fd=5 -> /tmp/fdcap-lab/oMB_close.db-journal
+  NBFC_FD segv fd=6 -> /proc/5550/fd
+MB_close     slots=22/22 open1=1 creat=0 dispR=3 summary=['NBFC_SUMMARY(segv) dispR=3 open=0 open1=1 creat=0 write=0 ftrunc=0 fchmod=0 close=2 mkdir=0 unlink=0']
+   file c2: exists=True size=0 mode=0o600
+built /tmp/fdcap-lab/MB_write.db (LEAK patch ranges: [])
+# MB_write: slots=22/22 dwords=8 text=3 framing=True est=1 exit=139
+  NBFC_FD before_vacuum fd=0 -> pipe:[174118]
+  NBFC_FD before_vacuum fd=1 -> pipe:[171867]
+  NBFC_FD before_vacuum fd=2 -> pipe:[171868]
+  NBFC_FD before_vacuum fd=3 -> /tmp/fdcap-lab/MB_write.db
+  NBFC_FD before_vacuum fd=4 -> /proc/5554/fd
+  NBSQL_TRACE v=0x2350f920 db=0x2347e360 xSqllog=0x407bb9 pArg=0x53b1e0 zExpanded=0x23477d10 len=11 zSql=0x74ba3c808ea0 raw=SELECT 1
+  NBFC_DISPR n=1 p=0x53b1e0 fn=0x0000000000408221 a0=0x000000000053b2b9 a1=0x00000000004082f3 x3=1
+  NBFC_OPEN1 n=1 path="c2" (a1..a3 ignored) -> fd=6 errno=0
+  NBFC_DISPR_RET stored [p+0x28]=0x0000000000000006
+  NBFC_DISPR n=2 p=0x53b1f0 fn=0x00000000004082f3 a0=0x0000000000000006 a1=0x000000000053b2b0 x3=93
+  NBFC_WRITE n=1 fd=6 buf=0x000000000053b2b0 count=0x00007fffc969efe0 -> r=17055056 errno=0
+  NBFC_DISPR_RET stored [p+0x28]=0x0000000001043d50
+  NBFC_DISPR n=3 p=0x53b1f0 fn=0x00000000004082f3 a0=0x0000000000000006 a1=0x000000000053b2b0 x3=93
+  NBFC_WRITE n=2 fd=6 buf=0x000000000053b2b0 count=0x00007fffc969f440 -> r=17055056 errno=0
+  NBFC_DISPR_RET stored [p+0x28]=0x0000000001043d50
+  NBSEGV sig=11 addr=0x60 rip=0x41ee83
+  NBFC_SUMMARY(segv) dispR=3 open=0 open1=1 creat=0 write=2 ftrunc=0 fchmod=0 close=0 mkdir=0 unlink=0 last_fd=6 open_flags=0x0 path="c2" w_rc=17055056 t_rc=-777 c_rc=-777 cl_rc=-777 mk_rc=-777 un_rc=-777
+  NBFC_FD segv fd=0 -> pipe:[174118]
+  NBFC_FD segv fd=1 -> pipe:[171867]
+  NBFC_FD segv fd=2 -> pipe:[171868]
+  NBFC_FD segv fd=3 -> /tmp/fdcap-lab/MB_write.db
+  NBFC_FD segv fd=4 -> /tmp/fdcap-lab/oMB_write.db
+  NBFC_FD segv fd=5 -> /tmp/fdcap-lab/oMB_write.db-journal
+  NBFC_FD segv fd=6 -> /tmp/fdcap-lab/c2
+  NBFC_FD segv fd=7 -> /proc/5554/fd
+MB_write     slots=22/22 open1=1 creat=0 dispR=3 summary=['NBFC_SUMMARY(segv) dispR=3 open=0 open1=1 creat=0 write=2 ftrunc=0 fchmod=0 close=0 mkdir=0 unlink=0']
+   file c2: exists=True size=34110112 mode=0o600
+built /tmp/fdcap-lab/D1mkdir.db (LEAK patch ranges: [])
+# D1mkdir: slots=19/22 dwords=5 text=3 framing=True est=1 exit=139
+  NBFC_FD before_vacuum fd=0 -> pipe:[174118]
+  NBFC_FD before_vacuum fd=1 -> pipe:[173363]
+  NBFC_FD before_vacuum fd=2 -> pipe:[173364]
+  NBFC_FD before_vacuum fd=3 -> /tmp/fdcap-lab/D1mkdir.db
+  NBFC_FD before_vacuum fd=4 -> /proc/5557/fd
+  NBSQL_TRACE v=0x3765f920 db=0x375ce360 xSqllog=0x407af9 pArg=0x53b1e0 zExpanded=0x375c7d10 len=11 zSql=0x70e5b5208ea0 raw=SELECT 1
+  NBFC_MKDIR n=1 path="d3" mode=0300 -> r=0 errno=0
+  NBSEGV sig=11 addr=0x60 rip=0x41ee83
+  NBFC_SUMMARY(segv) dispR=0 open=0 open1=0 creat=0 write=0 ftrunc=0 fchmod=0 close=0 mkdir=1 unlink=0 last_fd=-1 open_flags=0x0 path="" w_rc=-777 t_rc=-777 c_rc=-777 cl_rc=-777 mk_rc=0 un_rc=-777
+  NBFC_FD segv fd=0 -> pipe:[174118]
+  NBFC_FD segv fd=1 -> pipe:[173363]
+  NBFC_FD segv fd=2 -> pipe:[173364]
+  NBFC_FD segv fd=3 -> /tmp/fdcap-lab/D1mkdir.db
+  NBFC_FD segv fd=4 -> /tmp/fdcap-lab/oD1mkdir.db
+  NBFC_FD segv fd=5 -> /tmp/fdcap-lab/oD1mkdir.db-journal
+  NBFC_FD segv fd=6 -> /proc/5557/fd
+D1mkdir      slots=19/22 mkdir=1 dir=True mode=0o300 summary=['NBFC_SUMMARY(segv) dispR=0 open=0 open1=0 creat=0 write=0 ftrunc=0 fchmod=0 close=0 mkdir=1 unlink=0']
+built /tmp/fdcap-lab/D1unlink.db (LEAK patch ranges: [])
+# D1unlink: slots=19/22 dwords=5 text=3 framing=True est=1 exit=139
+  NBFC_FD before_vacuum fd=0 -> pipe:[174118]
+  NBFC_FD before_vacuum fd=1 -> pipe:[172400]
+  NBFC_FD before_vacuum fd=2 -> pipe:[172401]
+  NBFC_FD before_vacuum fd=3 -> /tmp/fdcap-lab/D1unlink.db
+  NBFC_FD before_vacuum fd=4 -> /proc/5560/fd
+  NBSQL_TRACE v=0x2f78c920 db=0x2f6fb360 xSqllog=0x407af9 pArg=0x53b1e0 zExpanded=0x2f6f4d10 len=11 zSql=0x7b9775a08ea0 raw=SELECT 1
+  NBFC_UNLINK n=1 path="d3" -> r=0 errno=0
+  NBSEGV sig=11 addr=0x60 rip=0x41ee83
+  NBFC_SUMMARY(segv) dispR=0 open=0 open1=0 creat=0 write=0 ftrunc=0 fchmod=0 close=0 mkdir=0 unlink=1 last_fd=-1 open_flags=0x0 path="" w_rc=-777 t_rc=-777 c_rc=-777 cl_rc=-777 mk_rc=-777 un_rc=0
+  NBFC_FD segv fd=0 -> pipe:[174118]
+  NBFC_FD segv fd=1 -> pipe:[172400]
+  NBFC_FD segv fd=2 -> pipe:[172401]
+  NBFC_FD segv fd=3 -> /tmp/fdcap-lab/D1unlink.db
+  NBFC_FD segv fd=4 -> /tmp/fdcap-lab/oD1unlink.db
+  NBFC_FD segv fd=5 -> /tmp/fdcap-lab/oD1unlink.db-journal
+  NBFC_FD segv fd=6 -> /proc/5560/fd
+D1unlink     slots=19/22 unlink=1 exists_after=False
+built /tmp/fdcap-lab/D1fdguess.db (LEAK patch ranges: [])
+# D1fdguess: slots=18/22 dwords=5 text=2 framing=True est=1 exit=139
+  NBFC_FD before_vacuum fd=0 -> pipe:[174118]
+  NBFC_FD before_vacuum fd=1 -> pipe:[172406]
+  NBFC_FD before_vacuum fd=2 -> pipe:[172407]
+  NBFC_FD before_vacuum fd=3 -> /tmp/fdcap-lab/D1fdguess.db
+  NBFC_FD before_vacuum fd=4 -> /proc/5563/fd
+  NBSQL_TRACE v=0x2958920 db=0x28c7360 xSqllog=0x407af9 pArg=0x53b1e0 zExpanded=0x28c0d10 len=11 zSql=0x70987ee08ea0 raw=SELECT 1
+  NBFC_FCHMOD n=1 fd=4 mode=0200 -> r=0 errno=0
+  NBSEGV sig=11 addr=0x60 rip=0x41ee83
+  NBFC_SUMMARY(segv) dispR=0 open=0 open1=0 creat=0 write=0 ftrunc=0 fchmod=1 close=0 mkdir=0 unlink=0 last_fd=-1 open_flags=0x0 path="" w_rc=-777 t_rc=-777 c_rc=0 cl_rc=-777 mk_rc=-777 un_rc=-777
+  NBFC_FD segv fd=0 -> pipe:[174118]
+  NBFC_FD segv fd=1 -> pipe:[172406]
+  NBFC_FD segv fd=2 -> pipe:[172407]
+  NBFC_FD segv fd=3 -> /tmp/fdcap-lab/D1fdguess.db
+  NBFC_FD segv fd=4 -> /tmp/fdcap-lab/oD1fdguess.db
+  NBFC_FD segv fd=5 -> /tmp/fdcap-lab/oD1fdguess.db-journal
+  NBFC_FD segv fd=6 -> /proc/5563/fd
+D1fdguess    slots=18/22 fchmod=1 NBFC_FCHMOD n=1 fd=4 mode=0200 -> r=0 errno=0 outdb_mode=0o200
+built /tmp/fdcap-lab/P2.db (LEAK patch ranges: [])
+# P2: slots=22/22 dwords=5 text=6 framing=True est=1 exit=139
+  NBFC_FD before_vacuum fd=0 -> pipe:[174118]
+  NBFC_FD before_vacuum fd=1 -> pipe:[174177]
+  NBFC_FD before_vacuum fd=2 -> pipe:[174178]
+  NBFC_FD before_vacuum fd=3 -> /tmp/fdcap-lab/P2.db
+  NBFC_FD before_vacuum fd=4 -> /proc/5566/fd
+  NBSQL_TRACE v=0x2adb8920 db=0x2ad27360 xSqllog=0x407bb9 pArg=0x53b1e0 zExpanded=0x2ad20d10 len=12 zSql=0x7d979f608ea0 raw=SELECT 1;
+  NBFC_DISPR n=1 p=0x53b1e0 fn=0x000000000040805f a0=0x000000000053b2c4 a1=0x0000000000000242 x3=1
+  NBFC_OPEN n=1 path="c2" flags=0x242 -> fd=6 errno=0
+  NBFC_DISPR_RET stored [p+0x28]=0x0000000000000006
+  NBSQL_TRACE v=0x2adb8920 db=0x2ad27360 xSqllog=0x407bb9 pArg=0x53b1e0 zExpanded=0x2ad20d10 len=11 zSql=0x7d979f60b420 raw=SELECT 2
+  NBFC_DISPR n=2 p=0x53b1e0 fn=0x000000000040805f a0=0x000000000053b2c4 a1=0x0000000000000242 x3=1
+  NBFC_OPEN n=2 path="c2" flags=0x242 -> fd=7 errno=0
+  NBFC_DISPR_RET stored [p+0x28]=0x0000000000000007
+  NBSEGV sig=11 addr=0x60 rip=0x41ee83
+  NBFC_SUMMARY(segv) dispR=2 open=2 open1=0 creat=0 write=0 ftrunc=0 fchmod=0 close=0 mkdir=0 unlink=0 last_fd=7 open_flags=0x242 path="c2" w_rc=-777 t_rc=-777 c_rc=-777 cl_rc=-777 mk_rc=-777 un_rc=-777
+  NBFC_FD segv fd=0 -> pipe:[174118]
+  NBFC_FD segv fd=1 -> pipe:[174177]
+  NBFC_FD segv fd=2 -> pipe:[174178]
+  NBFC_FD segv fd=3 -> /tmp/fdcap-lab/P2.db
+  NBFC_FD segv fd=4 -> /tmp/fdcap-lab/oP2.db
+  NBFC_FD segv fd=5 -> /tmp/fdcap-lab/oP2.db-journal
+  NBFC_FD segv fd=6 -> /tmp/fdcap-lab/c2
+  NBFC_FD segv fd=7 -> /tmp/fdcap-lab/c2
+  NBFC_FD segv fd=8 -> /proc/5566/fd
+P2           slots=22/22 open=2 dispR=2 summary=['NBFC_SUMMARY(segv) dispR=2 open=2 open1=0 creat=0 write=0 ftrunc=0 fchmod=0 close=0 mkdir=0 unlink=0'] PASS
+built /tmp/fdcap-lab/MA_ctrl.db (LEAK patch ranges: [])
+MA_ctrl      slots=21/22 open=1 close=0 size=0 (expected 1, 0, 0) PASS
+built /tmp/fdcap-lab/MB_ctrl.db (LEAK patch ranges: [])
+MB_ctrl      slots=21/22 open1=1 dispR=1 ftrunc=0 size=0 (expected 1, 1, 0, 0) PASS
+built /tmp/fdcap-lab/MBc_ftrunc.db (LEAK patch ranges: [])
+MBc_ftrunc   slots=22/22 open1=0 creat=1 dispR=3 summary=['NBFC_SUMMARY(segv) dispR=3 open=0 open1=0 creat=1 write=0 ftrunc=2 fchmod=0 close=0 mkdir=0 unlink=0']
+   file c2: exists=True size=7 mode=0o555
+MBc_ftrunc   slots=22/22 creat=1 dispR=3 ftrunc=2 size=7 mode=0o555 PASS
+built /tmp/fdcap-lab/MA_close_r00.db (LEAK patch ranges: [])
+built /tmp/fdcap-lab/MA_close_r01.db (LEAK patch ranges: [])
+built /tmp/fdcap-lab/MA_close_r02.db (LEAK patch ranges: [])
+built /tmp/fdcap-lab/MA_close_r03.db (LEAK patch ranges: [])
+built /tmp/fdcap-lab/MA_close_r04.db (LEAK patch ranges: [])
+built /tmp/fdcap-lab/MA_close_r05.db (LEAK patch ranges: [])
+built /tmp/fdcap-lab/MA_close_r06.db (LEAK patch ranges: [])
+built /tmp/fdcap-lab/MA_close_r07.db (LEAK patch ranges: [])
+built /tmp/fdcap-lab/MA_close_r08.db (LEAK patch ranges: [])
+built /tmp/fdcap-lab/MA_close_r09.db (LEAK patch ranges: [])
+built /tmp/fdcap-lab/MA_close_r10.db (LEAK patch ranges: [])
+built /tmp/fdcap-lab/MA_close_r11.db (LEAK patch ranges: [])
+REPEAT MA_close: 12/12 PASS
+built /tmp/fdcap-lab/MA_write_r00.db (LEAK patch ranges: [])
+built /tmp/fdcap-lab/MA_write_r01.db (LEAK patch ranges: [])
+built /tmp/fdcap-lab/MA_write_r02.db (LEAK patch ranges: [])
+built /tmp/fdcap-lab/MA_write_r03.db (LEAK patch ranges: [])
+built /tmp/fdcap-lab/MA_write_r04.db (LEAK patch ranges: [])
+built /tmp/fdcap-lab/MA_write_r05.db (LEAK patch ranges: [])
+built /tmp/fdcap-lab/MA_write_r06.db (LEAK patch ranges: [])
+built /tmp/fdcap-lab/MA_write_r07.db (LEAK patch ranges: [])
+built /tmp/fdcap-lab/MA_write_r08.db (LEAK patch ranges: [])
+built /tmp/fdcap-lab/MA_write_r09.db (LEAK patch ranges: [])
+built /tmp/fdcap-lab/MA_write_r10.db (LEAK patch ranges: [])
+built /tmp/fdcap-lab/MA_write_r11.db (LEAK patch ranges: [])
+REPEAT MA_write: 12/12 PASS
+built /tmp/fdcap-lab/MB_ftrunc_r00.db (LEAK patch ranges: [])
+built /tmp/fdcap-lab/MB_ftrunc_r01.db (LEAK patch ranges: [])
+built /tmp/fdcap-lab/MB_ftrunc_r02.db (LEAK patch ranges: [])
+built /tmp/fdcap-lab/MB_ftrunc_r03.db (LEAK patch ranges: [])
+built /tmp/fdcap-lab/MB_ftrunc_r04.db (LEAK patch ranges: [])
+built /tmp/fdcap-lab/MB_ftrunc_r05.db (LEAK patch ranges: [])
+built /tmp/fdcap-lab/MB_ftrunc_r06.db (LEAK patch ranges: [])
+built /tmp/fdcap-lab/MB_ftrunc_r07.db (LEAK patch ranges: [])
+built /tmp/fdcap-lab/MB_ftrunc_r08.db (LEAK patch ranges: [])
+built /tmp/fdcap-lab/MB_ftrunc_r09.db (LEAK patch ranges: [])
+built /tmp/fdcap-lab/MB_ftrunc_r10.db (LEAK patch ranges: [])
+built /tmp/fdcap-lab/MB_ftrunc_r11.db (LEAK patch ranges: [])
+REPEAT MB_ftrunc: 12/12 PASS
+built /tmp/fdcap-lab/MB_fchmod_r00.db (LEAK patch ranges: [])
+built /tmp/fdcap-lab/MB_fchmod_r01.db (LEAK patch ranges: [])
+built /tmp/fdcap-lab/MB_fchmod_r02.db (LEAK patch ranges: [])
+built /tmp/fdcap-lab/MB_fchmod_r03.db (LEAK patch ranges: [])
+built /tmp/fdcap-lab/MB_fchmod_r04.db (LEAK patch ranges: [])
+built /tmp/fdcap-lab/MB_fchmod_r05.db (LEAK patch ranges: [])
+built /tmp/fdcap-lab/MB_fchmod_r06.db (LEAK patch ranges: [])
+built /tmp/fdcap-lab/MB_fchmod_r07.db (LEAK patch ranges: [])
+built /tmp/fdcap-lab/MB_fchmod_r08.db (LEAK patch ranges: [])
+built /tmp/fdcap-lab/MB_fchmod_r09.db (LEAK patch ranges: [])
+built /tmp/fdcap-lab/MB_fchmod_r10.db (LEAK patch ranges: [])
+built /tmp/fdcap-lab/MB_fchmod_r11.db (LEAK patch ranges: [])
+REPEAT MB_fchmod: 12/12 PASS
+built /tmp/fdcap-lab/MB_close_r00.db (LEAK patch ranges: [])
+built /tmp/fdcap-lab/MB_close_r01.db (LEAK patch ranges: [])
+built /tmp/fdcap-lab/MB_close_r02.db (LEAK patch ranges: [])
+built /tmp/fdcap-lab/MB_close_r03.db (LEAK patch ranges: [])
+built /tmp/fdcap-lab/MB_close_r04.db (LEAK patch ranges: [])
+built /tmp/fdcap-lab/MB_close_r05.db (LEAK patch ranges: [])
+built /tmp/fdcap-lab/MB_close_r06.db (LEAK patch ranges: [])
+built /tmp/fdcap-lab/MB_close_r07.db (LEAK patch ranges: [])
+built /tmp/fdcap-lab/MB_close_r08.db (LEAK patch ranges: [])
+built /tmp/fdcap-lab/MB_close_r09.db (LEAK patch ranges: [])
+built /tmp/fdcap-lab/MB_close_r10.db (LEAK patch ranges: [])
+built /tmp/fdcap-lab/MB_close_r11.db (LEAK patch ranges: [])
+REPEAT MB_close: 12/12 PASS
+ALL PASS

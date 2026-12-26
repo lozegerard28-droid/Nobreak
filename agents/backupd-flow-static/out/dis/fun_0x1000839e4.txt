@@ -1,0 +1,83 @@
+; function 0x1000839e4..0x100083b2c  methods: {'backingUpSQLiteFileCopyAtPath:temporaryPath:'}
+0x1000839e4: pacibsp                                     
+0x1000839e8: sub sp, sp, #0x50                           
+0x1000839ec: stp x22, x21, [sp, #0x20]                   
+0x1000839f0: stp x20, x19, [sp, #0x30]                   
+0x1000839f4: stp x29, x30, [sp, #0x40]                   
+0x1000839f8: add x29, sp, #0x40                          
+0x1000839fc: mov x20, x3                                 
+0x100083a00: bl #0x10009438c                               ; _objc_retain_x2
+0x100083a04: mov x19, x0                                 
+0x100083a08: bl #0x10009439c                               ; _objc_retain_x20
+0x100083a0c: mov x20, x0                                 
+0x100083a10: adrp x2, #0x1000ee000                       
+0x100083a14: add x2, x2, #0x20                             ; &___CFConstantStringClassReference
+0x100083a18: mov x0, x19                                 
+0x100083a1c: bl #0x10009b520                               ; objc:isEqualToString:
+0x100083a20: cbz w0, #0x100083b0c                        
+0x100083a24: bl #0x10009343c                               ; _MBGetDefaultLog
+0x100083a28: bl #0x10009412c                               ; _objc_claimAutoreleasedReturnValue
+0x100083a2c: mov x21, x0                                 
+0x100083a30: mov w1, #1                                  
+0x100083a34: bl #0x10009454c                               ; _os_log_type_enabled
+0x100083a38: cbz w0, #0x100083a88                        
+0x100083a3c: adrp x8, #0x1000a7000                       
+0x100083a40: ldr d0, [x8, #0x358]                        
+0x100083a44: str s0, [sp, #0x10]                         
+0x100083a48: stur x19, [sp, #0x14]                       
+0x100083a4c: adrp x0, #0x100000000                       
+0x100083a50: add x0, x0, #0                              
+0x100083a54: adrp x3, #0x1000cd000                       
+0x100083a58: add x3, x3, #0xb70                            ; str 'Deleting unneeded domains from %@'
+0x100083a5c: add x4, sp, #0x10                           
+0x100083a60: mov x1, x21                                 
+0x100083a64: mov w2, #1                                  
+0x100083a68: mov w5, #0xc                                
+0x100083a6c: bl #0x100093a1c                               ; __os_log_impl
+0x100083a70: str x19, [sp]                               
+0x100083a74: adrp x0, #0x1000e5000                       
+0x100083a78: add x0, x0, #0xc60                            ; &___CFConstantStringClassReference
+0x100083a7c: adrp x1, #0x1000be000                       
+0x100083a80: add x1, x1, #0xe20                            ; str 'Deleting unneeded domains from %@'
+0x100083a84: bl #0x10009396c                               ; __MBLog
+0x100083a88: bl #0x10009427c                               ; _objc_release_x21
+0x100083a8c: str xzr, [sp, #0x10]                        
+0x100083a90: mov x0, x20                                 
+0x100083a94: bl #0x10009432c                               ; _objc_retainAutorelease
+0x100083a98: bl #0x100099e00                               ; objc:fileSystemRepresentation
+0x100083a9c: add x1, sp, #0x10                           
+0x100083aa0: mov w2, #2                                  
+0x100083aa4: mov x3, #0                                  
+0x100083aa8: bl #0x1000947bc                               ; _sqlite3_open_v2
+0x100083aac: adrp x8, #0x1000f0000                       
+0x100083ab0: ldr x0, [x8, #0x2f8]                          ; &_OBJC_CLASS_$_NSString
+0x100083ab4: adrp x8, #0x1000ed000                       
+0x100083ab8: add x8, x8, #0xe20                            ; &___CFConstantStringClassReference
+0x100083abc: adrp x9, #0x1000ee000                       
+0x100083ac0: add x9, x9, #0x60                             ; &___CFConstantStringClassReference
+0x100083ac4: stp x9, x8, [sp]                            
+0x100083ac8: adrp x2, #0x1000ee000                       
+0x100083acc: add x2, x2, #0x40                             ; &___CFConstantStringClassReference
+0x100083ad0: bl #0x1000a03c0                               ; objc:stringWithFormat:
+0x100083ad4: bl #0x10009412c                               ; _objc_claimAutoreleasedReturnValue
+0x100083ad8: mov x21, x0                                 
+0x100083adc: ldr x22, [sp, #0x10]                        
+0x100083ae0: bl #0x10009432c                               ; _objc_retainAutorelease
+0x100083ae4: bl #0x1000949c0                               ; objc:UTF8String
+0x100083ae8: mov x1, x0                                  
+0x100083aec: mov x0, x22                                 
+0x100083af0: mov x2, #0                                  
+0x100083af4: mov x3, #0                                  
+0x100083af8: mov x4, #0                                  
+0x100083afc: bl #0x10009476c                               ; _sqlite3_exec
+0x100083b00: ldr x0, [sp, #0x10]                         
+0x100083b04: bl #0x10009472c                               ; _sqlite3_close
+0x100083b08: bl #0x10009427c                               ; _objc_release_x21
+0x100083b0c: bl #0x10009426c                               ; _objc_release_x20
+0x100083b10: bl #0x10009424c                               ; _objc_release_x19
+0x100083b14: mov x0, #0                                  
+0x100083b18: ldp x29, x30, [sp, #0x40]                   
+0x100083b1c: ldp x20, x19, [sp, #0x30]                   
+0x100083b20: ldp x22, x21, [sp, #0x20]                   
+0x100083b24: add sp, sp, #0x50                           
+0x100083b28: retab                                       

@@ -1,0 +1,80 @@
+19e83e8bc pacibsp 
+19e83e8c0 sub sp, sp, #0x70
+19e83e8c4 stp x28, x27, [sp, #0x10]
+19e83e8c8 stp x26, x25, [sp, #0x20]
+19e83e8cc stp x24, x23, [sp, #0x30]
+19e83e8d0 stp x22, x21, [sp, #0x40]
+19e83e8d4 stp x20, x19, [sp, #0x50]
+19e83e8d8 stp x29, x30, [sp, #0x60]
+19e83e8dc add x29, sp, #0x60
+19e83e8e0 mov x20, x4
+19e83e8e4 mov x21, x3
+19e83e8e8 mov x19, x2
+19e83e8ec stp xzr, xzr, [x2]
+19e83e8f0 str xzr, [x2, #0x10]
+19e83e8f4 cbz x1, #0x19e83e95c
+19e83e8f8 mov x23, x1
+19e83e8fc mov x0, x1
+19e83e900 bl #0x1a00d09e0 ; _sqlite3_version+24770560
+19e83e904 and w26, w0, #0x3fffffff
+19e83e908 cmp w26, #2
+19e83e90c b.lo #0x19e83e95c
+19e83e910 ldrb w8, [x23]
+19e83e914 cmp w8, #0x5c
+19e83e918 b.eq #0x19e83e924
+19e83e91c cmp w8, #0x2f
+19e83e920 b.ne #0x19e83e95c
+19e83e924 adrp x8, #0x1edec2000
+19e83e928 ldrb w8, [x8, #0x1ec]
+19e83e92c cbz w8, #0x19e83ea00
+19e83e930 adrp x8, #0x1edec2000
+19e83e934 ldr x8, [x8, #0x270]
+19e83e938 mov w0, #0xb
+19e83e93c blraaz x8
+19e83e940 cbz x0, #0x19e83ea00
+19e83e944 adrp x8, #0x1edec2000
+19e83e948 ldr x8, [x8, #0x280]
+19e83e94c str x0, [sp, #8]
+19e83e950 blraaz x8
+19e83e954 str wzr, [sp, #4]
+19e83e958 b #0x19e83ea0c ; _sqlite3_rekey_v2+53172
+19e83e95c mov x1, #0xe0ad
+19e83e960 movk x1, #0x56c, lsl #16
+19e83e964 movk x1, #0x40, lsl #32
+19e83e968 movk x1, #0x103, lsl #48
+19e83e96c mov w0, #0x48
+19e83e970 bl #0x19e807130 ; _sqlite3_memory_highwater+120
+19e83e974 cbz x0, #0x19e83e9d8
+19e83e978 mov x22, x0
+19e83e97c movi v0.2d, #0000000000000000
+19e83e980 str xzr, [x0, #0x40]
+19e83e984 stp q0, q0, [x0, #0x20]
+19e83e988 stp q0, q0, [x0]
+19e83e98c mov w8, #3
+19e83e990 str w8, [x0, #0x2c]
+19e83e994 adrp x8, #0x1edec2000
+19e83e998 ldr x8, [x8, #0x398]
+19e83e99c str x8, [x0, #0x10]
+19e83e9a0 str x22, [x19, #8]
+19e83e9a4 cbz x20, #0x19e83e9b0
+19e83e9a8 orr w8, w21, #0x80
+19e83e9ac str w8, [x20]
+19e83e9b0 mov w20, #0
+19e83e9b4 adrp x8, #0x1e4154000
+19e83e9b8 add x8, x8, #0xb0
+19e83e9bc str x8, [x19]
+19e83e9c0 ldr x0, [x22, #0x20]
+19e83e9c4 cbz x0, #0x19e83e9dc
+19e83e9c8 adrp x8, #0x1edec2000
+19e83e9cc ldr x8, [x8, #0x290]
+19e83e9d0 blraaz x8
+19e83e9d4 b #0x19e83e9dc ; _sqlite3_rekey_v2+53124
+19e83e9d8 mov w20, #7
+19e83e9dc mov x0, x20
+19e83e9e0 ldp x29, x30, [sp, #0x60]
+19e83e9e4 ldp x20, x19, [sp, #0x50]
+19e83e9e8 ldp x22, x21, [sp, #0x40]
+19e83e9ec ldp x24, x23, [sp, #0x30]
+19e83e9f0 ldp x26, x25, [sp, #0x20]
+19e83e9f4 ldp x28, x27, [sp, #0x10]
+19e83e9f8 add sp, sp, #0x70

@@ -1,0 +1,10 @@
+open64(/tmp/temp-hijack-lab/h9.db, 0xa0000, 0) = 3
+open64(/dev/urandom, 0x80000, 0) = 5
+close(5) = 0
+open64(/tmp/temp-hijack-lab/oh9.db, 0xa0042, 0644) = 5
+unlink(/tmp/temp-hijack-lab/oh9.db-journal) = 0
+open64(/tmp/temp-hijack-lab/oh9.db-journal, 0xa0042, 0644) = 6
+access(/var/tmp, 3) = 0
+access(/var/tmp/etilqs_3b560b0187d1e968, 0) = -1
+open64(/var/tmp/etilqs_3b560b0187d1e968, 0xa00c2, 0600) = 7
+close(7) = 0

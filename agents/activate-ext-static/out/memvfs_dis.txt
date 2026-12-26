@@ -1,0 +1,180 @@
+19e803cfc str xzr, [x2, #0x20]
+19e803d00 movi v0.2d, #0000000000000000
+19e803d04 stp q0, q0, [x2]
+19e803d08 tbnz w3, #8, #0x19e803d14
+19e803d0c mov w0, #0xe
+19e803d10 ret 
+19e803d14 pacibsp 
+19e803d18 stp x20, x19, [sp, #-0x20]!
+19e803d1c stp x29, x30, [sp, #0x10]
+19e803d20 add x29, sp, #0x10
+19e803d24 mov x19, x2
+19e803d28 mov x20, x1
+19e803d2c adrp x1, #0x19e939000
+19e803d30 add x1, x1, #0x86f
+19e803d34 mov x0, x20
+19e803d38 mov x2, #0
+19e803d3c bl #0x19e81f8dc ; _sqlite3_uri_int64+0
+19e803d40 str x0, [x19, #0x18]
+19e803d44 cbz x0, #0x19e803d88
+19e803d48 adrp x1, #0x19e939000
+19e803d4c add x1, x1, #0x873
+19e803d50 mov x0, x20
+19e803d54 mov x2, #0
+19e803d58 bl #0x19e81f8dc ; _sqlite3_uri_int64+0
+19e803d5c str x0, [x19, #8]
+19e803d60 tbnz x0, #0x3f, #0x19e803d88
+19e803d64 mov x2, x0
+19e803d68 adrp x1, #0x19e939000
+19e803d6c add x1, x1, #0x876
+19e803d70 mov x0, x20
+19e803d74 bl #0x19e81f8dc ; _sqlite3_uri_int64+0
+19e803d78 str x0, [x19, #0x10]
+19e803d7c ldr x8, [x19, #8]
+19e803d80 cmp x0, x8
+19e803d84 b.ge #0x19e803d9c
+19e803d88 mov w0, #0xe
+19e803d8c ldp x29, x30, [sp, #0x10]
+19e803d90 ldp x20, x19, [sp], #0x20
+19e803d94 autibsp 
+19e803d98 ret 
+19e803d9c adrp x1, #0x19e939000
+19e803da0 add x1, x1, #0x87a
+19e803da4 mov x0, x20
+19e803da8 mov w2, #0
+19e803dac bl #0x19e81f890 ; _sqlite3_uri_boolean+0
+19e803db0 mov x8, x0
+19e803db4 mov w0, #0
+19e803db8 str w8, [x19, #0x20]
+19e803dbc adrp x8, #0x1e4153000
+19e803dc0 add x8, x8, #0xa38
+19e803dc4 str x8, [x19]
+19e803dc8 b #0x19e803d8c ; __sqlite3_apple_unarchive+6068
+19e803dcc mov w0, #0xa0a
+19e803dd0 ret 
+19e803dd4 str wzr, [x3]
+19e803dd8 mov w0, #0
+19e803ddc ret 
+19e803de0 pacibsp 
+19e803de4 sub sp, sp, #0x20
+19e803de8 stp x29, x30, [sp, #0x10]
+19e803dec add x29, sp, #0x10
+19e803df0 mov x0, x2
+19e803df4 str x1, [sp]
+19e803df8 adrp x2, #0x19e939000
+19e803dfc add x2, x2, #0x7ac
+19e803e00 mov x1, x3
+19e803e04 bl #0x19e794b24 ; _sqlite3_snprintf+0
+19e803e08 mov w0, #0
+19e803e0c ldp x29, x30, [sp, #0x10]
+19e803e10 add sp, sp, #0x20
+19e803e14 retab 
+19e803e18 ldr x0, [x0, #0x20]
+19e803e1c ldr x2, [x0, #0x48]
+19e803e20 braaz x2
+19e803e24 ldr x0, [x0, #0x20]
+19e803e28 ldr x3, [x0, #0x50]
+19e803e2c braaz x3
+19e803e30 ldr x0, [x0, #0x20]
+19e803e34 ldr x3, [x0, #0x58]
+19e803e38 braaz x3
+19e803e3c ldr x0, [x0, #0x20]
+19e803e40 ldr x2, [x0, #0x60]
+19e803e44 braaz x2
+19e803e48 ldr x0, [x0, #0x20]
+19e803e4c ldr x3, [x0, #0x68]
+19e803e50 braaz x3
+19e803e54 ldr x0, [x0, #0x20]
+19e803e58 ldr x2, [x0, #0x70]
+19e803e5c braaz x2
+19e803e60 ldr x0, [x0, #0x20]
+19e803e64 ldr x2, [x0, #0x78]
+19e803e68 braaz x2
+19e803e6c ldr x0, [x0, #0x20]
+19e803e70 ldr x3, [x0, #0x80]
+19e803e74 braaz x3
+19e803e78 ldr x0, [x0, #0x20]
+19e803e7c ldr x2, [x0, #0x88]
+19e803e80 braaz x2
+19e803e84 ldr w8, [x0, #0x20]
+19e803e88 cbz w8, #0x19e803ea8
+19e803e8c pacibsp 
+19e803e90 stp x29, x30, [sp, #-0x10]!
+19e803e94 mov x29, sp
+19e803e98 ldr x0, [x0, #0x18]
+19e803e9c bl #0x19e792424 ; _sqlite3_free+0
+19e803ea0 ldp x29, x30, [sp], #0x10
+19e803ea4 autibsp 
+19e803ea8 mov w0, #0
+19e803eac ret 
+19e803eb0 pacibsp 
+19e803eb4 stp x29, x30, [sp, #-0x10]!
+19e803eb8 mov x29, sp
+19e803ebc mov x8, x1
+19e803ec0 ldr x9, [x0, #0x18]
+19e803ec4 add x1, x9, x3
+19e803ec8 sxtw x2, w2
+19e803ecc mov x0, x8
+19e803ed0 bl #0x1a00cf690 ; _sqlite3_version+24765616
+19e803ed4 mov w0, #0
+19e803ed8 ldp x29, x30, [sp], #0x10
+19e803edc retab 
+19e803ee0 pacibsp 
+19e803ee4 stp x24, x23, [sp, #-0x40]!
+19e803ee8 stp x22, x21, [sp, #0x10]
+19e803eec stp x20, x19, [sp, #0x20]
+19e803ef0 stp x29, x30, [sp, #0x30]
+19e803ef4 add x29, sp, #0x30
+19e803ef8 sxtw x2, w2
+19e803efc add x19, x3, x2
+19e803f00 ldr x10, [x0, #8]
+19e803f04 cmp x19, x10
+19e803f08 b.le #0x19e803f60
+19e803f0c ldr x8, [x0, #0x10]
+19e803f10 cmp x19, x8
+19e803f14 b.le #0x19e803f20
+19e803f18 mov w0, #0xd
+19e803f1c b #0x19e803f70 ; __sqlite3_apple_unarchive+6552
+19e803f20 subs x8, x3, x10
+19e803f24 b.le #0x19e803f5c
+19e803f28 ldr x11, [x0, #0x18]
+19e803f2c add x9, x11, x10
+19e803f30 mov x20, x0
+19e803f34 mov x0, x9
+19e803f38 mov x21, x1
+19e803f3c mov x1, x8
+19e803f40 mov x22, x3
+19e803f44 mov x23, x2
+19e803f48 bl #0x1a00cf240 ; _sqlite3_version+24764512
+19e803f4c mov x0, x20
+19e803f50 mov x2, x23
+19e803f54 mov x3, x22
+19e803f58 mov x1, x21
+19e803f5c str x19, [x0, #8]
+19e803f60 ldr x8, [x0, #0x18]
+19e803f64 add x0, x8, x3
+19e803f68 bl #0x1a00cf690 ; _sqlite3_version+24765616
+19e803f6c mov w0, #0
+19e803f70 ldp x29, x30, [sp, #0x30]
+19e803f74 ldp x20, x19, [sp, #0x20]
+19e803f78 ldp x22, x21, [sp, #0x10]
+19e803f7c ldp x24, x23, [sp], #0x40
+19e803f80 retab 
+19e803f84 ldr x10, [x0, #8]
+19e803f88 subs x8, x1, x10
+19e803f8c b.le #0x19e803fe4
+19e803f90 ldr x9, [x0, #0x10]
+19e803f94 cmp x1, x9
+19e803f98 b.le #0x19e803fa4
+19e803f9c mov w0, #0xd
+19e803fa0 ret 
+19e803fa4 pacibsp 
+19e803fa8 stp x20, x19, [sp, #-0x20]!
+19e803fac stp x29, x30, [sp, #0x10]
+19e803fb0 add x29, sp, #0x10
+19e803fb4 ldr x11, [x0, #0x18]
+19e803fb8 add x9, x11, x10
+19e803fbc mov x19, x0
+19e803fc0 mov x0, x9
+19e803fc4 mov x20, x1
+19e803fc8 mov x1, x8

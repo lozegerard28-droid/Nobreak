@@ -1,0 +1,57 @@
+== 0x10000329c hasCorruptSQLiteDBs
+== 0x10000cc58 openWithPath:flags:mode:
+== 0x100011488 _markDatabaseWithSQLiteCompactionFailure:error:
+== 0x1000119d8 _resume
+== 0x10001260c _resumeAfterFailureUploading
+== 0x10001cab8 _shouldRetry
+== 0x10001cb08 isFinalRetry
+== 0x10001cb24 _retry
+== 0x10001eafc MBTemporaryPath
+   caller 0x10001260c (_resumeAfterFailureUploading) at 0x100012850
+   caller 0x10001d6bc (_compactSQLiteDatabaseAtPath:file:error:) at 0x10001d78c
+   caller 0x10001d6bc (_compactSQLiteDatabaseAtPath:file:error:) at 0x10001d7d8
+   caller 0x1000390b4 (manifestDBWithDrive:sourcePath:properties:domainManager:keybag:error:) at 0x100039124
+   caller 0x10005c164 (_extractWithManifest:file:keybag:toDrivePath:error:) at 0x10005c238
+   caller 0x10007a1e8 (initWithBatchSize:) at 0x10007a210
+== 0x10001ec8c mkdtemp_tempdir
+== 0x10001f484 open
+== 0x10001f8dc run
+== 0x10001f968 close
+== 0x1000546e0 _removeTemporaryDirectories
+== 0x10005495c removeTemporaryDirectoriesForAllPersonae
+== 0x1000752b8 MBSQLiteFileHandle fileHandleWithPath:flags:mode:error:
+== 0x100077e5c removeSQLiteFileAtPath:error:
+== 0x100077f10 removeJournalsForSQLiteFileAtPath:error:
+== 0x1000781bc SQLiteFileHandleWithOriginalFileHandle:copiedFileHandle:
+== 0x1000782b4 isSQLiteFile
+== 0x10007840c closeWithError:
+
+== stubs
+0x10009e000 -> objc:removeSQLiteFileAtPath:error:
+0x100094de0 -> objc:_compactSQLiteDatabaseAtPath:file:error:
+0x100097ca0 -> objc:compactSQLiteDatabaseAtPath:toPath:error:
+0x100099c80 -> objc:fileHandleWithPath:flags:mode:error:
+0x100095240 -> objc:_fileHandleWithPath:flags:mode:error:
+
+== binds/GOT utiles
+0x1000f0030 -> None
+0x1000f002b8 -> None
+0x1000f002f8 -> None
+0x1000f0158 -> _OBJC_CLASS_$_MBError
+0x1000f00278 -> None
+0x100104770 -> None
+0x100104768 -> None
+0x100104778 -> None
+0x100104780 -> None
+
+== objc stubs dont le selector contient Temp/backing/close/remove/compact
+0x100094de0 -> _compactSQLiteDatabaseAtPath:file:error:
+0x100095780 -> _markDatabaseWithSQLiteCompactionFailure:error:
+0x100095860 -> _moveItemAtPath:toTempDir:
+0x100097640 -> backupPathsToFailSQLiteCompactionRegex
+0x100097b80 -> closeAndRemoveFileWithError:
+0x100097ca0 -> compactSQLiteDatabaseAtPath:toPath:error:
+0x100099c00 -> fileForTemporaryPath:
+0x10009c160 -> makeTemporaryFilePath
+0x10009f9a0 -> sharedTemporaryDirectoryIdentifiedBy:error:
+0x1000a0f60 -> userTemporaryDirectoryForPersona:identifiedBy:error:

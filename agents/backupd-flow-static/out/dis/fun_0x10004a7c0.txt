@@ -1,0 +1,35 @@
+; function 0x10004a7c0..0x10004a848  methods: {'fileWithDomain:snapshotPath:relativePath:'}
+0x10004a7c0: pacibsp                                     
+0x10004a7c4: stp x22, x21, [sp, #-0x30]!                 
+0x10004a7c8: stp x20, x19, [sp, #0x10]                   
+0x10004a7cc: stp x29, x30, [sp, #0x20]                   
+0x10004a7d0: add x29, sp, #0x20                          
+0x10004a7d4: mov x19, x3                                 
+0x10004a7d8: mov x20, x2                                 
+0x10004a7dc: adrp x8, #0x1000ef000                       
+0x10004a7e0: ldr x21, [x8, #0xfe0]                         ; sel '\x08,\x10'
+0x10004a7e4: bl #0x10009443c                               ; _objc_retain_x4
+0x10004a7e8: mov x22, x0                                 
+0x10004a7ec: bl #0x10009437c                               ; _objc_retain_x19
+0x10004a7f0: mov x19, x0                                 
+0x10004a7f4: bl #0x10009439c                               ; _objc_retain_x20
+0x10004a7f8: mov x20, x0                                 
+0x10004a7fc: mov x0, x21                                 
+0x10004a800: bl #0x1000940bc                               ; _objc_alloc
+0x10004a804: mov x2, x20                                 
+0x10004a808: mov x3, x19                                 
+0x10004a80c: mov x4, x22                                 
+0x10004a810: bl #0x10009a8e0                               ; objc:initWithDomain:snapshotPath:relativePath:
+0x10004a814: mov x21, x0                                 
+0x10004a818: bl #0x10009428c                               ; _objc_release_x22
+0x10004a81c: bl #0x10009424c                               ; _objc_release_x19
+0x10004a820: bl #0x10009426c                               ; _objc_release_x20
+0x10004a824: mov x0, x21                                 
+0x10004a828: ldp x29, x30, [sp, #0x20]                   
+0x10004a82c: ldp x20, x19, [sp, #0x10]                   
+0x10004a830: ldp x22, x21, [sp], #0x30                   
+0x10004a834: autibsp                                     
+0x10004a838: eor x16, x30, x30, lsl #1                   
+0x10004a83c: tbz x16, #0x3e, #0x10004a844                
+0x10004a840: brk #0xc471                                 
+0x10004a844: b #0x10009410c                                ; _objc_autoreleaseReturnValue

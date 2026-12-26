@@ -1,0 +1,107 @@
+; function 0x100010820..0x1000109c8  methods: {'_backupAfterPreflight'}
+0x100010820: pacibsp                                     
+0x100010824: stp x24, x23, [sp, #-0x40]!                 
+0x100010828: stp x22, x21, [sp, #0x10]                   
+0x10001082c: stp x20, x19, [sp, #0x20]                   
+0x100010830: stp x29, x30, [sp, #0x30]                   
+0x100010834: add x29, sp, #0x30                          
+0x100010838: mov x19, x0                                 
+0x10001083c: bl #0x1000940fc                               ; _objc_autoreleasePoolPush
+0x100010840: mov x20, x0                                 
+0x100010844: mov x0, x19                                 
+0x100010848: bl #0x100095ca0                               ; objc:_prepareForUpload
+0x10001084c: bl #0x10009412c                               ; _objc_claimAutoreleasedReturnValue
+0x100010850: cbnz x0, #0x1000108ac                       
+0x100010854: mov x0, x19                                 
+0x100010858: bl #0x1000968a0                               ; objc:_upload
+0x10001085c: bl #0x10009412c                               ; _objc_claimAutoreleasedReturnValue
+0x100010860: cbnz x0, #0x1000108ac                       
+0x100010864: mov x0, x19                                 
+0x100010868: bl #0x100096640                               ; objc:_shouldRetry
+0x10001086c: cbz w0, #0x1000108e8                        
+0x100010870: mov x0, x19                                 
+0x100010874: bl #0x100096200                               ; objc:_retry
+0x100010878: bl #0x10009412c                               ; _objc_claimAutoreleasedReturnValue
+0x10001087c: cbnz x0, #0x1000108ac                       
+0x100010880: mov x0, x19                                 
+0x100010884: bl #0x100096240                               ; objc:_scan
+0x100010888: bl #0x10009412c                               ; _objc_claimAutoreleasedReturnValue
+0x10001088c: cbnz x0, #0x1000108ac                       
+0x100010890: mov x0, x19                                 
+0x100010894: bl #0x100095c80                               ; objc:_prepareForPreflight
+0x100010898: bl #0x10009412c                               ; _objc_claimAutoreleasedReturnValue
+0x10001089c: cbnz x0, #0x1000108ac                       
+0x1000108a0: mov x0, x20                                 
+0x1000108a4: bl #0x1000940ec                               ; _objc_autoreleasePoolPop
+0x1000108a8: b #0x10001083c                              
+0x1000108ac: bl #0x10009431c                               ; _objc_retain
+0x1000108b0: mov x21, x0                                 
+0x1000108b4: mov x0, x20                                 
+0x1000108b8: bl #0x1000940ec                               ; _objc_autoreleasePoolPop
+0x1000108bc: bl #0x10009427c                               ; _objc_release_x21
+0x1000108c0: mov x0, x21                                 
+0x1000108c4: ldp x29, x30, [sp, #0x30]                   
+0x1000108c8: ldp x20, x19, [sp, #0x20]                   
+0x1000108cc: ldp x22, x21, [sp, #0x10]                   
+0x1000108d0: ldp x24, x23, [sp], #0x40                   
+0x1000108d4: autibsp                                     
+0x1000108d8: eor x16, x30, x30, lsl #1                   
+0x1000108dc: tbz x16, #0x3e, #0x1000108e4                
+0x1000108e0: brk #0xc471                                 
+0x1000108e4: b #0x10009410c                                ; _objc_autoreleaseReturnValue
+0x1000108e8: mov x0, x20                                 
+0x1000108ec: bl #0x1000940ec                               ; _objc_autoreleasePoolPop
+0x1000108f0: mov x0, x19                                 
+0x1000108f4: mov w2, #3                                  
+0x1000108f8: bl #0x1000958c0                               ; objc:_moveWithOperationType:
+0x1000108fc: bl #0x10009412c                               ; _objc_claimAutoreleasedReturnValue
+0x100010900: cbnz x0, #0x100010938                       
+0x100010904: mov x0, x19                                 
+0x100010908: mov w2, #4                                  
+0x10001090c: bl #0x100096040                               ; objc:_removeWithOperationType:
+0x100010910: bl #0x10009412c                               ; _objc_claimAutoreleasedReturnValue
+0x100010914: cbnz x0, #0x100010938                       
+0x100010918: mov x0, x19                                 
+0x10001091c: bl #0x100095f00                               ; objc:_removeDeviceSnapshot
+0x100010920: bl #0x10009412c                               ; _objc_claimAutoreleasedReturnValue
+0x100010924: cbnz x0, #0x100010938                       
+0x100010928: mov x0, x19                                 
+0x10001092c: bl #0x100095fa0                               ; objc:_removeOldBackup
+0x100010930: bl #0x10009412c                               ; _objc_claimAutoreleasedReturnValue
+0x100010934: cbz x0, #0x100010940                        
+0x100010938: mov x21, x0                                 
+0x10001093c: b #0x1000108c0                              
+0x100010940: mov x0, x19                                 
+0x100010944: bl #0x10009b380                               ; objc:isDeviceTransferEngine
+0x100010948: tbnz w0, #0, #0x100010960                   
+0x10001094c: mov x0, x19                                 
+0x100010950: mov w2, #1                                  
+0x100010954: bl #0x100096940                               ; objc:_verifyBackupReloadingManifest:
+0x100010958: bl #0x10009412c                               ; _objc_claimAutoreleasedReturnValue
+0x10001095c: cbnz x0, #0x100010938                       
+0x100010960: mov x0, x19                                 
+0x100010964: bl #0x10009f7e0                               ; objc:settingsContext
+0x100010968: bl #0x10009412c                               ; _objc_claimAutoreleasedReturnValue
+0x10001096c: mov x20, x0                                 
+0x100010970: bl #0x10009d340                               ; objc:plugins
+0x100010974: bl #0x10009412c                               ; _objc_claimAutoreleasedReturnValue
+0x100010978: mov x22, x0                                 
+0x10001097c: bl #0x10009e380                               ; objc:reverseObjectEnumerator
+0x100010980: bl #0x10009412c                               ; _objc_claimAutoreleasedReturnValue
+0x100010984: mov x23, x0                                 
+0x100010988: adrp x8, #0x1000fd000                       
+0x10001098c: ldr x2, [x8, #0xa08]                          ; sel 'endingBackupWithEngine:'
+0x100010990: mov x0, x19                                 
+0x100010994: mov x1, x23                                 
+0x100010998: mov x3, x19                                 
+0x10001099c: bl #0x10002d770                             
+0x1000109a0: bl #0x10009412c                               ; _objc_claimAutoreleasedReturnValue
+0x1000109a4: mov x21, x0                                 
+0x1000109a8: bl #0x10009429c                               ; _objc_release_x23
+0x1000109ac: bl #0x10009428c                               ; _objc_release_x22
+0x1000109b0: bl #0x10009426c                               ; _objc_release_x20
+0x1000109b4: cbnz x21, #0x1000108c0                      
+0x1000109b8: mov x0, x19                                 
+0x1000109bc: bl #0x100095bc0                               ; objc:_postconditions
+0x1000109c0: bl #0x10009412c                               ; _objc_claimAutoreleasedReturnValue
+0x1000109c4: b #0x100010938                              

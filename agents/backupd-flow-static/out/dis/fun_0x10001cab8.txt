@@ -1,0 +1,21 @@
+; function 0x10001cab8..0x10001cb08  methods: {'_shouldRetry'}
+0x10001cab8: pacibsp                                     
+0x10001cabc: stp x20, x19, [sp, #-0x20]!                 
+0x10001cac0: stp x29, x30, [sp, #0x10]                   
+0x10001cac4: add x29, sp, #0x10                          
+0x10001cac8: mov x19, x0                                 
+0x10001cacc: adrp x8, #0x100101000                       
+0x10001cad0: ldrsw x8, [x8, #0x734]                      
+0x10001cad4: add x8, x0, x8                              
+0x10001cad8: ldr x0, [x8]                                  ; sel 'uploadSizeExcludingHardlinksAndClones'
+0x10001cadc: bl #0x100098100                               ; objc:count
+0x10001cae0: cbz x0, #0x10001cafc                        
+0x10001cae4: adrp x8, #0x100101000                       
+0x10001cae8: ldrsw x8, [x8, #0x780]                      
+0x10001caec: add x8, x19, x8                             
+0x10001caf0: ldr x8, [x8]                                  ; sel 'uploadSizeExcludingHardlinksAndClones'
+0x10001caf4: cmp x8, #0                                  
+0x10001caf8: cset w0, eq                                 
+0x10001cafc: ldp x29, x30, [sp, #0x10]                   
+0x10001cb00: ldp x20, x19, [sp], #0x20                   
+0x10001cb04: retab                                       

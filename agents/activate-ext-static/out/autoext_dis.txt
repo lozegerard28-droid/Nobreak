@@ -1,0 +1,12 @@
+19e8168e8 mov w0, #0x15
+19e8168ec ret 
+19e8168f0 adrp x8, #0x1edec2000
+19e8168f4 ldrb w8, [x8, #0x1ec]
+19e8168f8 cbz w8, #0x19e816954
+19e8168fc pacibsp 
+19e816900 stp x20, x19, [sp, #-0x20]!
+19e816904 stp x29, x30, [sp, #0x10]
+19e816908 add x29, sp, #0x10
+19e81690c mov x19, x0
+19e816910 adrp x8, #0x1edec2000
+19e816914 ldr x8, [x8, #0x270]

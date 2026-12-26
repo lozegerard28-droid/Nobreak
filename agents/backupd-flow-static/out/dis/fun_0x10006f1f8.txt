@@ -1,0 +1,62 @@
+; function 0x10006f1f8..0x10006f2ec  methods: 
+0x10006f1f8: pacibsp                                     
+0x10006f1fc: sub sp, sp, #0xe0                           
+0x10006f200: stp x20, x19, [sp, #0xc0]                   
+0x10006f204: stp x29, x30, [sp, #0xd0]                   
+0x10006f208: add x29, sp, #0xd0                          
+0x10006f20c: bl #0x10009431c                               ; _objc_retain
+0x10006f210: mov x19, x0                                 
+0x10006f214: movi v0.2d, #0000000000000000               
+0x10006f218: stp q0, q0, [sp, #0xa0]                     
+0x10006f21c: stp q0, q0, [sp, #0x80]                     
+0x10006f220: stp q0, q0, [sp, #0x60]                     
+0x10006f224: stp q0, q0, [sp, #0x40]                     
+0x10006f228: str q0, [sp, #0x30]                         
+0x10006f22c: bl #0x10009432c                               ; _objc_retainAutorelease
+0x10006f230: bl #0x100099e00                               ; objc:fileSystemRepresentation
+0x10006f234: add x1, sp, #0x30                           
+0x10006f238: bl #0x100093fcc                               ; _lstat
+0x10006f23c: cbz w0, #0x10006f2cc                        
+0x10006f240: bl #0x10009343c                               ; _MBGetDefaultLog
+0x10006f244: bl #0x10009412c                               ; _objc_claimAutoreleasedReturnValue
+0x10006f248: mov x20, x0                                 
+0x10006f24c: mov w1, #0x10                               
+0x10006f250: bl #0x10009454c                               ; _os_log_type_enabled
+0x10006f254: cbz w0, #0x10006f2c0                        
+0x10006f258: bl #0x1000939dc                               ; ___error
+0x10006f25c: ldr w8, [x0]                                
+0x10006f260: adrp x9, #0x1000a7000                       
+0x10006f264: ldr d0, [x9, #0x340]                        
+0x10006f268: str s0, [sp, #0x10]                         
+0x10006f26c: stur x19, [sp, #0x14]                       
+0x10006f270: mov w9, #0x400                              
+0x10006f274: strh w9, [sp, #0x1c]                        
+0x10006f278: stur w8, [sp, #0x1e]                        
+0x10006f27c: adrp x0, #0x100000000                       
+0x10006f280: add x0, x0, #0                              
+0x10006f284: adrp x3, #0x1000cb000                       
+0x10006f288: add x3, x3, #0xa1                             ; str 'stat failed at %@: %{errno}d'
+0x10006f28c: add x4, sp, #0x10                           
+0x10006f290: mov x1, x20                                 
+0x10006f294: mov w2, #0x10                               
+0x10006f298: mov w5, #0x12                               
+0x10006f29c: bl #0x100093a1c                               ; __os_log_impl
+0x10006f2a0: bl #0x1000939dc                               ; ___error
+0x10006f2a4: ldr w8, [x0]                                
+0x10006f2a8: stp x19, x8, [sp]                           
+0x10006f2ac: adrp x0, #0x1000e5000                       
+0x10006f2b0: add x0, x0, #0xb60                            ; &___CFConstantStringClassReference
+0x10006f2b4: adrp x1, #0x1000ba000                       
+0x10006f2b8: add x1, x1, #0xedf                            ; str 'stat failed at %@: %{errno}d'
+0x10006f2bc: bl #0x10009396c                               ; __MBLog
+0x10006f2c0: bl #0x10009426c                               ; _objc_release_x20
+0x10006f2c4: mov w20, #0                                 
+0x10006f2c8: b #0x10006f2d4                              
+0x10006f2cc: ldrb w8, [sp, #0xa7]                        
+0x10006f2d0: ubfx w20, w8, #6, #1                        
+0x10006f2d4: bl #0x10009424c                               ; _objc_release_x19
+0x10006f2d8: mov x0, x20                                 
+0x10006f2dc: ldp x29, x30, [sp, #0xd0]                   
+0x10006f2e0: ldp x20, x19, [sp, #0xc0]                   
+0x10006f2e4: add sp, sp, #0xe0                           
+0x10006f2e8: retab                                       
