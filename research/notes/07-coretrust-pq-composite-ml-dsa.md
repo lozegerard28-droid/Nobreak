@@ -382,3 +382,22 @@ Les 8 sous-parseurs appelés par `0x6918` ont été dumpés et triés (script : 
 - **`0x78c0` (0x714)** : dispatcher `x2∈{9,10,11}` → cascade de `memcmp` (stub `0xb0c4`, `w2=0xb`) contre constantes `@0x777eef7…`, chaque branche terminée par `cbz/cbnz w0` ; lecture bornée par la constante, pas de copie non bornée.
 
 **VERDICT** : parseurs ASN.1 de la chaîne bornés de manière uniforme (même discipline `cmn`/`adds`/comparaisons avant chaque store dans `0x6918`, `0x7fd4`, et les 8 sous-parseurs). Aucune confusion de types exploitable visible dans ce triage. Avec §5quindecies, **la chaîne CoreTrust 27.3 (parse → pinning → verify → split composite) est intégralement fermée** ; le parseur AMFI `0xefcd1c` reste le seul bloc non lu en entier (même famille de code, caractéristiques en §5duodecies).
+
+### 5septdecies. Évaluateur de profil `0xefcd1c` décodé en entier (27.3)
+
+`0xefcd1c` (0x36c B — pas « géante », l'ancien dump tronqué induisait en erreur) = **évaluateur de profil de provisioning AMFI** (log d'ouverture : `AMFI: evaluating provisioning profile: %.*s`). Appelé uniquement par `0xefcbd4` (`bl` @`0xefccb0`), **après** le verify CoreTrust `0x55a4` — la signature du profil est donc déjà authentifiée quand l'évaluation tourne. Retourne un **booléen** (`w19` : 1 = accepté, 0 = rejeté ; tous les chemins d'échec convergent sur `mov w19,#0` @`0xefcf10`, seuls les succès explicites posent `w19=1` avant `b 0xefcf14`).
+
+Arbre de décision complet (chaînes décodées) :
+1. Parse `Entitlements` (`0xf0da98`) → buffer (`0xf0c984`) → validation (`0xf0d81c`) ; tout échec → rejet (codes log `0xa2/0xa6/0xad`).
+2. Si `[x20+0x30] != NULL` (entitlements revendiqués par le binaire) :
+   - si l'objet ne contient **pas** `com.apple.developer.cs.allow-jit` (`0xf05804`) **et** profil sans `ProvisionsAllDevices` (`0xefd41c`) → rejet (« not allowed with universal profile ») ;
+   - si profil sans `AppleInternalProfile` (booléen du profil) **et** entitlements revendiqués non provisionnés (`0xf0e890`) → rejet. `AppleInternalProfile` ne saute **que** cette vérification — ni certificats, ni UDID, ni gate final.
+3. `DeveloperCertificates` doit être présent/non vide (`0xf0ce7c` sur la paire `[x20+0x20/28]`) → sinon rejet (« does not provision any developer certificates »).
+4. Si enforcement UDID actif (`[0x7e8bfb0]&1`) : sans `ProvisionsAllDevices`, `ProvisionedDevices` doit contenir l'UDID courant (`0xf0cf58` → `0xf0c8c0`, type `0xc`) → sinon rejet. Avec `ProvisionsAllDevices` → log « using universal provisioning profile », contrôle UDID sauté.
+5. **Gate final** — accepté si l'une des trois conditions : `ProvisionsAllDevices==true` (`0xefd41c`) ; **ou** `beta-reports-active==true` dans le dict d'entitlements validé (`0xf0da98` sur `sp+0xb0` + `0xf0caf8`) ; **ou** flag externe `0xa7bcba4()` bit0 (getter `([0x7c294b8] ? *[ptr] : 0) & 1`, kext tiers). Sinon rejet (« profile disallowed due to developer mode »).
+
+Helpers : `0xefd41c(p)` = `checkBool(p["ProvisionsAllDevices"], true)` booléen ; `0xf0caf8(o, expected)` = lit le booléen via `0xf0c9b4`, retourne 0 ssi égal sinon err 8 — fail-closed.
+
+**Flag UDID `[0x7e8bfb0]` — fausse alerte écartée** : l'octet est dans `__DATA_CONST.__const` (+0x1af0) à 0 dans l'image statique, ce qui laissait craindre une branche morte. **Faux** : scan corrigé de tout `__TEXT_EXEC` (le 1er scan avait un décodage `adrp` fautif — bits [31:28] au lieu de [28:24]) → **1 writer** `strb` @`0x8efcadc` (fn `0xefc774`, chemin `initUDIDEnforcement`, log `AMFI: UDID support enabled: %u`) qui copie l'UDID (buffer 0x30 @`0x7e8bfb8`, longueur stockée `[0x7e8bfe8]`) puis pose le flag à 1 ; **2 lecteurs** (`0xefcf50` ici, getter `0xefd3ec`). L'enforcement est donc **actif au runtime** dès que le provider UDID répond ; seul un échec du provider le désactive (fail-open assumé et journalisé, pas contournable par le profil).
+
+**VERDICT** : l'évaluateur est fail-closed bout à bout. Ses trois raccourcis d'acceptation lisent du **contenu de profil signé** (`ProvisionsAllDevices`, `beta-reports-active`) ou un flag système — inforgeables sans signature valide en amont (`0x55a4`). Aucune surface nouvelle. **Front AMFI intégralement fermé** (wrappers, fn centrale, vtable, parseur, évaluateur).
