@@ -1,0 +1,65 @@
+; fn_start=0xfffffff0270f3710 next=0xfffffff0270f3810 size=0x100 dump 0xfffffff0270f3710..0xfffffff0270f3810
+0xfffffff0270f3710  pacibsp  
+0xfffffff0270f3714  sub      sp, sp, #0x90
+0xfffffff0270f3718  stp      x22, x21, [sp, #0x60]
+0xfffffff0270f371c  stp      x20, x19, [sp, #0x70]
+0xfffffff0270f3720  stp      x29, x30, [sp, #0x80]
+0xfffffff0270f3724  add      x29, sp, #0x80
+0xfffffff0270f3728  mov      x20, x2
+0xfffffff0270f372c  mov      x21, x1
+0xfffffff0270f3730  mov      x19, x0
+0xfffffff0270f3734  tst      w21, #0xfffffffd
+0xfffffff0270f3738  b.ne     #0xfffffff0270f37b0
+0xfffffff0270f373c  mrs      x22, daif
+0xfffffff0270f3740  mvn      w8, w22
+0xfffffff0270f3744  tst      x8, #0x1c0
+0xfffffff0270f3748  b.eq     #0xfffffff0270f3750
+0xfffffff0270f374c  msr      daifset, #7
+0xfffffff0270f3750  bl       #0xfffffff0270f3810
+0xfffffff0270f3754  orr      x0, x0, #2
+0xfffffff0270f3758  bl       #0xfffffff0270f381c
+0xfffffff0270f375c  isb      
+0xfffffff0270f3760  mov      x17, x19
+0xfffffff0270f3764  mov      x16, x20
+0xfffffff0270f3768  cbz      w21, #0xfffffff0270f3774
+0xfffffff0270f376c  pacda    x17, x16
+0xfffffff0270f3770  b        #0xfffffff0270f3778
+0xfffffff0270f3774  pacia1716 
+0xfffffff0270f3778  mov      x19, x17
+0xfffffff0270f377c  bl       #0xfffffff0270f3810
+0xfffffff0270f3780  and      x0, x0, #0xfffffffffffffffd
+0xfffffff0270f3784  bl       #0xfffffff0270f381c
+0xfffffff0270f3788  isb      
+0xfffffff0270f378c  cmp      x22, #0x1c0
+0xfffffff0270f3790  b.eq     #0xfffffff0270f3798
+0xfffffff0270f3794  msr      daif, x22
+0xfffffff0270f3798  mov      x0, x19
+0xfffffff0270f379c  ldp      x29, x30, [sp, #0x80]
+0xfffffff0270f37a0  ldp      x20, x19, [sp, #0x70]
+0xfffffff0270f37a4  ldp      x22, x21, [sp, #0x60]
+0xfffffff0270f37a8  add      sp, sp, #0x90
+0xfffffff0270f37ac  retab    
+0xfffffff0270f37b0  sxtw     x8, w21
+0xfffffff0270f37b4  adrp     x9, #0xfffffff027018000
+0xfffffff0270f37b8  add      x9, x9, #0xc85 ; 'jop_key'
+0xfffffff0270f37bc  stp      x9, x3, [sp, #0x48]
+0xfffffff0270f37c0  adrp     x9, #0xfffffff027019000
+0xfffffff0270f37c4  add      x9, x9, #0x899 ; 'discriminator'
+0xfffffff0270f37c8  adrp     x10, #0xfffffff027019000
+0xfffffff0270f37cc  add      x10, x10, #0x895 ; 'key'
+0xfffffff0270f37d0  stp      x19, x10, [sp, #0x20]
+0xfffffff0270f37d4  adrp     x10, #0xfffffff027019000
+0xfffffff0270f37d8  add      x10, x10, #0x88f ; 'value'
+0xfffffff0270f37dc  mov      w11, #0x615
+0xfffffff0270f37e0  stp      x11, x10, [sp, #0x10]
+0xfffffff0270f37e4  adrp     x10, #0xfffffff027018000
+0xfffffff0270f37e8  add      x10, x10, #0xe01 ; 'sptm_validation.h'
+0xfffffff0270f37ec  adrp     x11, #0xfffffff027019000
+0xfffffff0270f37f0  add      x11, x11, #0x870 ; 'validate_sptm_ptrauth_user_key'
+0xfffffff0270f37f4  stp      x11, x10, [sp]
+0xfffffff0270f37f8  adrp     x2, #0xfffffff027018000
+0xfffffff0270f37fc  add      x2, x2, #0xb8 ; '%s(%s:%d) - %s(%#llx), %s(%#llx), %s(%#llx), %s(%#llx)\n'
+0xfffffff0270f3800  stp      x9, x20, [sp, #0x38]
+0xfffffff0270f3804  str      x8, [sp, #0x30]
+0xfffffff0270f3808  mov      w0, #0x34
+0xfffffff0270f380c  bl       #0xfffffff0270f4b38

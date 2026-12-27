@@ -1,0 +1,58 @@
+; fn_start=0xfffffff01703a88c next=0xfffffff01703a970 dump 0xfffffff01703a88c..0xfffffff01703a970
+0xfffffff01703a88c  pacibsp  
+0xfffffff01703a890  sub      sp, sp, #0x40
+0xfffffff01703a894  stp      x20, x19, [sp, #0x20]
+0xfffffff01703a898  stp      x29, x30, [sp, #0x30]
+0xfffffff01703a89c  add      x29, sp, #0x30
+0xfffffff01703a8a0  adrp     x19, #0xfffffff017020000
+0xfffffff01703a8a4  add      x19, x19, #0x390
+0xfffffff01703a8a8  ldrb     w8, [x19, #0x60]
+0xfffffff01703a8ac  tbz      w8, #0, #0xfffffff01703a964
+0xfffffff01703a8b0  stp      xzr, xzr, [sp, #0x10]
+0xfffffff01703a8b4  str      wzr, [sp, #0xc]
+0xfffffff01703a8b8  adrp     x2, #0xfffffff017006000
+0xfffffff01703a8bc  add      x2, x2, #0x2f7 ; '/chosen/manifest-properties'
+0xfffffff01703a8c0  add      x0, x19, #0x50
+0xfffffff01703a8c4  add      x3, sp, #0x18
+0xfffffff01703a8c8  mov      x1, #0
+0xfffffff01703a8cc  bl       #0xfffffff017065b28
+0xfffffff01703a8d0  cmp      w0, #1
+0xfffffff01703a8d4  b.ne     #0xfffffff01703a928
+0xfffffff01703a8d8  ldr      x1, [sp, #0x18]
+0xfffffff01703a8dc  adrp     x2, #0xfffffff017006000
+0xfffffff01703a8e0  add      x2, x2, #0x34d ; 'enqa'
+0xfffffff01703a8e4  add      x0, x19, #0x50
+0xfffffff01703a8e8  add      x3, sp, #0x10
+0xfffffff01703a8ec  add      x4, sp, #0xc
+0xfffffff01703a8f0  bl       #0xfffffff017065d8c
+0xfffffff01703a8f4  cmp      w0, #1
+0xfffffff01703a8f8  b.ne     #0xfffffff01703a934
+0xfffffff01703a8fc  ldr      w8, [sp, #0xc]
+0xfffffff01703a900  cmp      w8, #4
+0xfffffff01703a904  b.ne     #0xfffffff01703a940
+0xfffffff01703a908  ldr      x8, [sp, #0x10]
+0xfffffff01703a90c  ldr      w8, [x8]
+0xfffffff01703a910  cbz      w8, #0xfffffff01703a950
+0xfffffff01703a914  adrp     x0, #0xfffffff017006000
+0xfffffff01703a918  add      x0, x0, #0x3c5 ; 'system manifest is configured with QA automation'
+0xfffffff01703a91c  bl       #0xfffffff017035ca0
+0xfffffff01703a920  mov      w0, #1
+0xfffffff01703a924  b        #0xfffffff01703a954
+0xfffffff01703a928  adrp     x0, #0xfffffff017006000
+0xfffffff01703a92c  add      x0, x0, #0x313 ; 'unable to find /chosen/manifest-properties in device tree'
+0xfffffff01703a930  b        #0xfffffff01703a94c
+0xfffffff01703a934  adrp     x0, #0xfffffff017006000
+0xfffffff01703a938  add      x0, x0, #0x352 ; 'unable to find QA automation property in /chosen/manifest-properties'
+0xfffffff01703a93c  b        #0xfffffff01703a94c
+0xfffffff01703a940  str      x8, [sp]
+0xfffffff01703a944  adrp     x0, #0xfffffff017006000
+0xfffffff01703a948  add      x0, x0, #0x397 ; 'invalid length for QA automation property: %u'
+0xfffffff01703a94c  bl       #0xfffffff017035ca0
+0xfffffff01703a950  mov      w0, #0
+0xfffffff01703a954  ldp      x29, x30, [sp, #0x30]
+0xfffffff01703a958  ldp      x20, x19, [sp, #0x20]
+0xfffffff01703a95c  add      sp, sp, #0x40
+0xfffffff01703a960  retab    
+0xfffffff01703a964  mov      w0, #0x11
+0xfffffff01703a968  mov      w1, #0
+0xfffffff01703a96c  bl       #0xfffffff017039990

@@ -1,0 +1,81 @@
+; fn_start=0xfffffff017033a6c next=0xfffffff017033bac dump 0xfffffff017033a6c..0xfffffff017033bac
+0xfffffff017033a6c  pacibsp  
+0xfffffff017033a70  stp      x20, x19, [sp, #-0x20]!
+0xfffffff017033a74  stp      x29, x30, [sp, #0x10]
+0xfffffff017033a78  add      x29, sp, #0x10
+0xfffffff017033a7c  adrp     x8, #0xfffffff017020000
+0xfffffff017033a80  add      x8, x8, #0x390
+0xfffffff017033a84  ldrb     w9, [x8, #0x2ce]
+0xfffffff017033a88  adrp     x19, #0xfffffff017088000
+0xfffffff017033a8c  add      x19, x19, #0xdb0
+0xfffffff017033a90  tbz      w9, #0, #0xfffffff017033a9c
+0xfffffff017033a94  mov      w20, #1
+0xfffffff017033a98  b        #0xfffffff017033b68
+0xfffffff017033a9c  ldr      x9, [x8, #0x158]
+0xfffffff017033aa0  ldrb     w9, [x9, #0x4d]
+0xfffffff017033aa4  tbnz     w9, #0, #0xfffffff017033ab8
+0xfffffff017033aa8  mov      w20, #1
+0xfffffff017033aac  adrp     x0, #0xfffffff017005000
+0xfffffff017033ab0  add      x0, x0, #5 ; 'developer mode enabled due to system policy configuration'
+0xfffffff017033ab4  b        #0xfffffff017033b64
+0xfffffff017033ab8  ldrb     w9, [x19, #3]
+0xfffffff017033abc  tbz      w9, #0, #0xfffffff017033ad0
+0xfffffff017033ac0  mov      w20, #1
+0xfffffff017033ac4  adrp     x0, #0xfffffff017005000
+0xfffffff017033ac8  add      x0, x0, #0x3f ; 'developer mode enabled due to QA automation'
+0xfffffff017033acc  b        #0xfffffff017033b64
+0xfffffff017033ad0  ldrb     w9, [x8, #0xa]
+0xfffffff017033ad4  cmp      w9, #8
+0xfffffff017033ad8  b.eq     #0xfffffff017033b04
+0xfffffff017033adc  cmp      w9, #7
+0xfffffff017033ae0  b.ne     #0xfffffff017033b14
+0xfffffff017033ae4  ldrb     w20, [x8, #5]
+0xfffffff017033ae8  adrp     x8, #0xfffffff017005000
+0xfffffff017033aec  add      x8, x8, #0x9c ; 'developer mode disabled due to PCC release build'
+0xfffffff017033af0  adrp     x9, #0xfffffff017005000
+0xfffffff017033af4  add      x9, x9, #0x6b ; 'developer mode enabled due to PCC research build'
+0xfffffff017033af8  tst      w20, #1
+0xfffffff017033afc  csel     x0, x9, x8, ne
+0xfffffff017033b00  b        #0xfffffff017033b64
+0xfffffff017033b04  mov      w20, #0
+0xfffffff017033b08  adrp     x0, #0xfffffff017005000
+0xfffffff017033b0c  add      x0, x0, #0xcd ; 'developer mode disabled due to platform code strict policy'
+0xfffffff017033b10  b        #0xfffffff017033b64
+0xfffffff017033b14  ldr      w9, [x19, #0xc]
+0xfffffff017033b18  and      w8, w9, #0xffff
+0xfffffff017033b1c  and      w9, w9, #0x10000
+0xfffffff017033b20  cmp      w8, #0
+0xfffffff017033b24  ccmp     w9, #0, #0, ne
+0xfffffff017033b28  b.eq     #0xfffffff017033b58
+0xfffffff017033b2c  mov      w20, #0
+0xfffffff017033b30  cbz      x0, #0xfffffff017033b68
+0xfffffff017033b34  cbz      w8, #0xfffffff017033b68
+0xfffffff017033b38  ldrb     w8, [x0, #0xc]
+0xfffffff017033b3c  tbnz     w8, #0, #0xfffffff017033b90
+0xfffffff017033b40  mov      w20, #0
+0xfffffff017033b44  ldrb     w8, [x19, #4]
+0xfffffff017033b48  tbnz     w8, #0, #0xfffffff017033b68
+0xfffffff017033b4c  adrp     x0, #0xfffffff017005000
+0xfffffff017033b50  add      x0, x0, #0x172 ; 'developer mode disabled based on user configuration'
+0xfffffff017033b54  b        #0xfffffff017033b64
+0xfffffff017033b58  mov      w20, #1
+0xfffffff017033b5c  adrp     x0, #0xfffffff017005000
+0xfffffff017033b60  add      x0, x0, #0x108 ; 'developer mode enabled due to non-availability of xART'
+0xfffffff017033b64  bl       #0xfffffff017035ca0
+0xfffffff017033b68  ldrb     w8, [x19]
+0xfffffff017033b6c  tbz      w8, #0, #0xfffffff017033b7c
+0xfffffff017033b70  and      w0, w20, #1
+0xfffffff017033b74  bl       #0xfffffff0170416b0
+0xfffffff017033b78  cbnz     w0, #0xfffffff017033ba0
+0xfffffff017033b7c  and      w8, w20, #1
+0xfffffff017033b80  strb     w8, [x19, #5]
+0xfffffff017033b84  ldp      x29, x30, [sp, #0x10]
+0xfffffff017033b88  ldp      x20, x19, [sp], #0x20
+0xfffffff017033b8c  retab    
+0xfffffff017033b90  mov      w20, #1
+0xfffffff017033b94  adrp     x0, #0xfffffff017005000
+0xfffffff017033b98  add      x0, x0, #0x13f ; 'developer mode enabled based on user configuration'
+0xfffffff017033b9c  b        #0xfffffff017033b64
+0xfffffff017033ba0  mov      x1, x0
+0xfffffff017033ba4  mov      w0, #0xf3
+0xfffffff017033ba8  bl       #0xfffffff017039990

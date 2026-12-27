@@ -1,0 +1,71 @@
+; fn_start=0xfffffff0270b2bb0 next=0xfffffff0270b2cc8 size=0x118 dump 0xfffffff0270b2bb0..0xfffffff0270b2cc8
+0xfffffff0270b2bb0  pacibsp  
+0xfffffff0270b2bb4  sub      sp, sp, #0x50
+0xfffffff0270b2bb8  stp      x29, x30, [sp, #0x40]
+0xfffffff0270b2bbc  add      x29, sp, #0x40
+0xfffffff0270b2bc0  adrp     x8, #0xfffffff027100000
+0xfffffff0270b2bc4  ldrh     w9, [x8, #0x728]
+0xfffffff0270b2bc8  mov      w8, w0
+0xfffffff0270b2bcc  cmp      w0, w9
+0xfffffff0270b2bd0  b.hs     #0xfffffff0270b2c14
+0xfffffff0270b2bd4  mov      w9, #0x1680
+0xfffffff0270b2bd8  umull    x10, w8, w9
+0xfffffff0270b2bdc  adrp     x11, #0xfffffff027106000
+0xfffffff0270b2be0  add      x11, x11, #0x80
+0xfffffff0270b2be4  add      x9, x11, x10
+0xfffffff0270b2be8  ldrh     w10, [x9, #0x14a8]
+0xfffffff0270b2bec  cmp      w10, w8
+0xfffffff0270b2bf0  b.ne     #0xfffffff0270b2c4c
+0xfffffff0270b2bf4  ldrb     w10, [x9, #1]
+0xfffffff0270b2bf8  tbz      w10, #0, #0xfffffff0270b2c68
+0xfffffff0270b2bfc  ldr      x8, [x9, #0x1620]
+0xfffffff0270b2c00  cbz      x8, #0xfffffff0270b2cac
+0xfffffff0270b2c04  mov      x0, x8
+0xfffffff0270b2c08  ldp      x29, x30, [sp, #0x40]
+0xfffffff0270b2c0c  add      sp, sp, #0x50
+0xfffffff0270b2c10  retab    
+0xfffffff0270b2c14  str      x8, [sp, #0x20]
+0xfffffff0270b2c18  adrp     x8, #0xfffffff027006000
+0xfffffff0270b2c1c  add      x8, x8, #0x9e6 ; 'sptm_cpu_id'
+0xfffffff0270b2c20  mov      w9, #0x726
+0xfffffff0270b2c24  stp      x9, x8, [sp, #0x10]
+0xfffffff0270b2c28  adrp     x8, #0xfffffff027006000
+0xfffffff0270b2c2c  add      x8, x8, #0x8af ; 'sptm_init.c'
+0xfffffff0270b2c30  adrp     x9, #0xfffffff027006000
+0xfffffff0270b2c34  add      x9, x9, #0x9f2 ; 'sptm_output_area'
+0xfffffff0270b2c38  stp      x9, x8, [sp]
+0xfffffff0270b2c3c  adrp     x2, #0xfffffff027017000
+0xfffffff0270b2c40  add      x2, x2, #0xc25 ; '%s(%s:%d) - %s(%#llx)\n'
+0xfffffff0270b2c44  mov      w0, #0x12
+0xfffffff0270b2c48  bl       #0xfffffff0270f4b38
+0xfffffff0270b2c4c  adrp     x8, #0xfffffff027006000
+0xfffffff0270b2c50  add      x8, x8, #0x9f2 ; 'sptm_output_area'
+0xfffffff0270b2c54  stp      x10, x0, [sp, #0x10]
+0xfffffff0270b2c58  stp      x8, x9, [sp]
+0xfffffff0270b2c5c  adrp     x0, #0xfffffff027006000
+0xfffffff0270b2c60  add      x0, x0, #0xa03 ; '%s: Logical ID for cpu %p (%d) does not match array index %d'
+0xfffffff0270b2c64  bl       #0xfffffff0270f4af8
+0xfffffff0270b2c68  adrp     x10, #0xfffffff027006000
+0xfffffff0270b2c6c  add      x10, x10, #0xa40 ; 'cpu'
+0xfffffff0270b2c70  stp      x10, x9, [sp, #0x28]
+0xfffffff0270b2c74  str      x8, [sp, #0x20]
+0xfffffff0270b2c78  adrp     x8, #0xfffffff027006000
+0xfffffff0270b2c7c  add      x8, x8, #0x9e6 ; 'sptm_cpu_id'
+0xfffffff0270b2c80  mov      w9, #0x72d
+0xfffffff0270b2c84  stp      x9, x8, [sp, #0x10]
+0xfffffff0270b2c88  adrp     x8, #0xfffffff027006000
+0xfffffff0270b2c8c  add      x8, x8, #0x8af ; 'sptm_init.c'
+0xfffffff0270b2c90  adrp     x9, #0xfffffff027006000
+0xfffffff0270b2c94  add      x9, x9, #0x9f2 ; 'sptm_output_area'
+0xfffffff0270b2c98  adrp     x2, #0xfffffff027018000
+0xfffffff0270b2c9c  add      x2, x2, #0x29f ; '%s(%s:%d) - %s(%#llx), %s(%#llx)\n'
+0xfffffff0270b2ca0  stp      x9, x8, [sp]
+0xfffffff0270b2ca4  mov      w0, #0x13
+0xfffffff0270b2ca8  bl       #0xfffffff0270f4b38
+0xfffffff0270b2cac  adrp     x8, #0xfffffff027006000
+0xfffffff0270b2cb0  add      x8, x8, #0x9f2 ; 'sptm_output_area'
+0xfffffff0270b2cb4  stp      x9, x0, [sp, #8]
+0xfffffff0270b2cb8  str      x8, [sp]
+0xfffffff0270b2cbc  adrp     x0, #0xfffffff027006000
+0xfffffff0270b2cc0  add      x0, x0, #0xa44 ; '%s: Scratch page not configured for cpu %p (ID %d)'
+0xfffffff0270b2cc4  bl       #0xfffffff0270f4af8

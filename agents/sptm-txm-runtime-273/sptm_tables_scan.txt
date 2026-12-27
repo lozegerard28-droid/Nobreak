@@ -1,0 +1,52 @@
+text 0xfffffff027098000 0x5cdac starts 632
+TABLE A 0xfffffff027022260
+ 0 SPTM_FUNCTIONID_LOCKDOWN                         handler=0xfffffff0270b1d08 size_from_start=0x434 start_match=True
+ 1 SPTM_FUNCTIONID_RETYPE                           handler=0xfffffff0270ea0fc size_from_start=0xc24 start_match=True
+ 2 SPTM_FUNCTIONID_MAP_PAGE                         handler=0xfffffff0270eadb8 size_from_start=0xb08 start_match=True
+ 3 SPTM_FUNCTIONID_MAP_TABLE                        handler=0xfffffff0270ec40c size_from_start=0xb78 start_match=True
+ 4 SPTM_FUNCTIONID_UNMAP_TABLE                      handler=0xfffffff0270ed004 size_from_start=0x738 start_match=True
+ 5 SPTM_FUNCTIONID_UPDATE_REGION                    handler=0xfffffff0270ef874 size_from_start=0x110 start_match=True
+ 6 SPTM_FUNCTIONID_UPDATE_DISJOINT                  handler=0xfffffff0270f0074 size_from_start=0x38 start_match=True
+ 7 SPTM_FUNCTIONID_UNMAP_REGION                     handler=0xfffffff0270ef24c size_from_start=0x38 start_match=True
+ 8 SPTM_FUNCTIONID_UNMAP_DISJOINT                   handler=0xfffffff0270f0110 size_from_start=0x34 start_match=True
+ 9 SPTM_FUNCTIONID_CONFIGURE_SHAREDREGION           handler=0xfffffff0270f0674 size_from_start=0x244 start_match=True
+10 SPTM_FUNCTIONID_NEST_REGION                      handler=0xfffffff0270f0d78 size_from_start=0x7d0 start_match=True
+11 SPTM_FUNCTIONID_UNNEST_REGION                    handler=0xfffffff0270f16f0 size_from_start=0x74c start_match=True
+12 SPTM_FUNCTIONID_CONFIGURE_ROOT                   handler=0xfffffff0270f1e3c size_from_start=0x20c start_match=True
+13 SPTM_FUNCTIONID_SWITCH_ROOT                      handler=0xfffffff0270f2048 size_from_start=0x778 start_match=True
+14 SPTM_FUNCTIONID_REGISTER_CPU                     handler=0xfffffff0270b213c size_from_start=0x404 start_match=True
+15 SPTM_FUNCTIONID_FIXUPS_COMPLETE                  handler=0xfffffff0270b5810 size_from_start=0x334 start_match=True
+16 SPTM_FUNCTIONID_SIGN_USER_POINTER                handler=0xfffffff0270f3710 size_from_start=0x100 start_match=True
+17 SPTM_FUNCTIONID_AUTH_USER_POINTER                handler=0xfffffff0270f3a9c size_from_start=0x11c start_match=True
+18 SPTM_FUNCTIONID_REGISTER_EXC_RETURN              handler=0xfffffff0270e2d88 size_from_start=0x19c start_match=True
+19 SPTM_FUNCTIONID_CPU_ID                           handler=0xfffffff0270b2abc size_from_start=0xac start_match=True
+20 SPTM_FUNCTIONID_SLIDE_REGION                     handler=0xfffffff0270b2540 size_from_start=0x248 start_match=True
+21 SPTM_FUNCTIONID_UPDATE_DISJOINT_MULTIPAGE        handler=0xfffffff0270f0144 size_from_start=0x530 start_match=True
+24 SPTM_FUNCTIONID_GUEST_VA_TO_IPA                  handler=0xfffffff0270f3f7c size_from_start=0xb0 start_match=True
+25 SPTM_FUNCTIONID_GUEST_STAGE1_TLBOP               handler=0xfffffff0270f2820 size_from_start=0x2a0 start_match=True
+26 SPTM_FUNCTIONID_GUEST_STAGE2_TLBOP               handler=0xfffffff0270f34a8 size_from_start=0x268 start_match=True
+27 SPTM_FUNCTIONID_GUEST_DISPATCH                   handler=0xfffffff0270f3bdc size_from_start=0x3a0 start_match=True
+28 SPTM_FUNCTIONID_GUEST_EXIT                       handler=0xfffffff0270f2f3c size_from_start=0x500 start_match=True
+30 SPTM_FUNCTIONID_HIB_BEGIN                        handler=0xfffffff0270b9dcc size_from_start=0xc8c start_match=True
+31 SPTM_FUNCTIONID_HIB_VERIFY_HASH_NON_WIRED        handler=0xfffffff0270bbbc4 size_from_start=0x18c start_match=True
+32 SPTM_FUNCTIONID_HIB_FINALIZE_NON_WIRED           handler=0xfffffff0270bbd50 size_from_start=0x18c start_match=True
+33 SPTM_FUNCTIONID_IOFILTER_PROTECTED_WRITE         handler=0xfffffff0270d1904 size_from_start=0x3bc start_match=True
+39 SPTM_FUNCTIONID_SET_SHARED_REGION                handler=0xfffffff0270f08b8 size_from_start=0x4c0 start_match=True
+40 SPTM_FUNCTIONID_BATCH_SIGN_USER_POINTER          handler=0xfffffff0270f3828 size_from_start=0x274 start_match=True
+41 SPTM_FUNCTIONID_SURT_ALLOC                       handler=0xfffffff0270edc84 size_from_start=0x510 start_match=True
+42 SPTM_FUNCTIONID_SURT_FREE                        handler=0xfffffff0270ee33c size_from_start=0x2b0 start_match=True
+43 SPTM_FUNCTIONID_CONDEMN_LEAF_TABLE               handler=0xfffffff0270ed73c size_from_start=0xc start_match=True
+44 SPTM_FUNCTIONID_UNCONDEMN_LEAF_TABLE             handler=0xfffffff0270edc78 size_from_start=0xc start_match=True
+45 SPTM_FUNCTIONID_SPTM_SERIAL_PUTC                 handler=0xfffffff0270bbfa8 size_from_start=0x48 start_match=True
+46 SPTM_FUNCTIONID_SPTM_SERIAL_DISABLE              handler=0xfffffff0270bc130 size_from_start=0xa4 start_match=True
+50 SPTM_FUNCTIONID_OUTPUT_AREA                      handler=0xfffffff0270b2bb0 size_from_start=0x118 start_match=True
+51 SPTM_FUNCTIONID_REMAP_REGION_RNX                 handler=0xfffffff0270b29ec size_from_start=0xd0 start_match=True
+TABLE B 0xfffffff027022860
+ 1 TXM_TO_SPTM_ENDPOINTID_FIXUPS_COMPLETE           handler=0xfffffff0270b5b5c size_from_start=0x98 start_match=True
+ 2 TXM_TO_SPTM_ENDPOINTID_REGISTER_DISPATCH_TABLE   handler=0xfffffff0270e2a44 size_from_start=0x30c start_match=True
+ 3 TXM_TO_SPTM_ENDPOINTID_RETYPE                    handler=0xfffffff0270ea0fc size_from_start=0xc24 start_match=True
+ 4 TXM_TO_SPTM_ENDPOINTID_USER_ASID                 handler=0xfffffff0270f3bb8 size_from_start=0x24 start_match=True
+TABLE C 0xfffffff027022e60
+ 0 SK_TO_SPTM_ENDPOINTID_REGISTER_DISPATCH_TABLE    handler=0xfffffff0270e2a44 size_from_start=0x30c start_match=True
+ 1 SK_TO_SPTM_ENDPOINTID_RETYPE                     handler=0xfffffff0270ead20 size_from_start=0x98 start_match=True
+ 2 SK_TO_SPTM_ENDPOINTID_PHYS_TO_TYPE               handler=0xfffffff0270de908 size_from_start=0x5c start_match=True

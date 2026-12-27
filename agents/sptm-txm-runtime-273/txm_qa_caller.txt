@@ -1,0 +1,89 @@
+; fn_start=0xfffffff01703370c next=0xfffffff01703386c dump 0xfffffff01703370c..0xfffffff01703386c
+0xfffffff01703370c  pacibsp  
+0xfffffff017033710  sub      sp, sp, #0x40
+0xfffffff017033714  stp      x20, x19, [sp, #0x20]
+0xfffffff017033718  stp      x29, x30, [sp, #0x30]
+0xfffffff01703371c  add      x29, sp, #0x30
+0xfffffff017033720  adrp     x20, #0xfffffff017020000
+0xfffffff017033724  add      x20, x20, #0x390
+0xfffffff017033728  ldr      x8, [x20, #0x38]
+0xfffffff01703372c  cbnz     x8, #0xfffffff017033830
+0xfffffff017033730  bl       #0xfffffff01703a6cc
+0xfffffff017033734  adrp     x19, #0xfffffff017088000
+0xfffffff017033738  add      x19, x19, #0xdb0
+0xfffffff01703373c  strb     w0, [x19, #1]
+0xfffffff017033740  bl       #0xfffffff01703a7ac
+0xfffffff017033744  strb     w0, [x19, #2]
+0xfffffff017033748  cbz      w0, #0xfffffff017033754
+0xfffffff01703374c  ldrb     w8, [x20, #8]
+0xfffffff017033750  tbz      w8, #0, #0xfffffff01703383c
+0xfffffff017033754  ldrb     w8, [x19, #1]
+0xfffffff017033758  and      w8, w0, w8
+0xfffffff01703375c  cmp      w8, #1
+0xfffffff017033760  b.eq     #0xfffffff017033844
+0xfffffff017033764  bl       #0xfffffff01703a2a0
+0xfffffff017033768  ldrb     w8, [x19, #1]
+0xfffffff01703376c  tbnz     w8, #0, #0xfffffff017033774
+0xfffffff017033770  cbnz     w0, #0xfffffff017033850
+0xfffffff017033774  str      w0, [x19, #8]
+0xfffffff017033778  bl       #0xfffffff01703a88c
+0xfffffff01703377c  strb     w0, [x19, #3]
+0xfffffff017033780  ldrb     w9, [x20, #0xa]
+0xfffffff017033784  cmp      w9, #8
+0xfffffff017033788  mov      w8, #1
+0xfffffff01703378c  lsl      w9, w8, w9
+0xfffffff017033790  mov      w10, #0x1be
+0xfffffff017033794  and      w9, w9, w10
+0xfffffff017033798  ccmp     w9, #0, #4, ls
+0xfffffff01703379c  b.eq     #0xfffffff017033808
+0xfffffff0170337a0  strb     w8, [x19]
+0xfffffff0170337a4  add      x8, sp, #8
+0xfffffff0170337a8  mov      w0, #0x4000
+0xfffffff0170337ac  mov      w1, #0x3e
+0xfffffff0170337b0  bl       #0xfffffff0170368d0
+0xfffffff0170337b4  ldur     q0, [sp, #8]
+0xfffffff0170337b8  stur     q0, [x20, #0x38]
+0xfffffff0170337bc  ldr      x8, [sp, #0x18]
+0xfffffff0170337c0  str      x8, [x20, #0x48]
+0xfffffff0170337c4  bl       #0xfffffff01704191c
+0xfffffff0170337c8  cbnz     w0, #0xfffffff017033860
+0xfffffff0170337cc  adrp     x0, #0xfffffff017004000
+0xfffffff0170337d0  add      x0, x0, #0xf7a ; 'setup the shared page for the secure channel'
+0xfffffff0170337d4  bl       #0xfffffff017035ca0
+0xfffffff0170337d8  ldr      w0, [x19, #8]
+0xfffffff0170337dc  sub      w8, w0, #1
+0xfffffff0170337e0  cmp      w8, #7
+0xfffffff0170337e4  cset     w19, lo
+0xfffffff0170337e8  bl       #0xfffffff01703386c
+0xfffffff0170337ec  mov      x0, x19
+0xfffffff0170337f0  bl       #0xfffffff0170338a4
+0xfffffff0170337f4  bl       #0xfffffff017033918
+0xfffffff0170337f8  ldp      x29, x30, [sp, #0x30]
+0xfffffff0170337fc  ldp      x20, x19, [sp, #0x20]
+0xfffffff017033800  add      sp, sp, #0x40
+0xfffffff017033804  retab    
+0xfffffff017033808  adrp     x0, #0xfffffff017004000
+0xfffffff01703380c  add      x0, x0, #0xf4c ; 'secure channel not supported on this platform'
+0xfffffff017033810  ldp      x29, x30, [sp, #0x30]
+0xfffffff017033814  ldp      x20, x19, [sp, #0x20]
+0xfffffff017033818  add      sp, sp, #0x40
+0xfffffff01703381c  autibsp  
+0xfffffff017033820  eor      x16, x30, x30, lsl #1
+0xfffffff017033824  tbz      x16, #0x3e, #0xfffffff01703382c
+0xfffffff017033828  brk      #0xc471
+0xfffffff01703382c  b        #0xfffffff017035ca0
+0xfffffff017033830  adrp     x0, #0xfffffff017004000
+0xfffffff017033834  add      x0, x0, #0xf1f ; 'attempted to initialize secure channel again'
+0xfffffff017033838  bl       #0xfffffff017039784
+0xfffffff01703383c  mov      w0, #0xd2
+0xfffffff017033840  b        #0xfffffff017033848
+0xfffffff017033844  mov      w0, #0xd3
+0xfffffff017033848  mov      w1, #0
+0xfffffff01703384c  bl       #0xfffffff017039990
+0xfffffff017033850  str      x0, [sp]
+0xfffffff017033854  adrp     x0, #0xfffffff017005000
+0xfffffff017033858  add      x0, x0, #0x267 ; 'security boot mode without SEP load: %u'
+0xfffffff01703385c  bl       #0xfffffff017039784
+0xfffffff017033860  mov      x1, x0
+0xfffffff017033864  mov      w0, #0xf3
+0xfffffff017033868  bl       #0xfffffff017039990

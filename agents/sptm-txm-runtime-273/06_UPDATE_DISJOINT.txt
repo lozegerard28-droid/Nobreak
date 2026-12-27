@@ -1,0 +1,15 @@
+; fn_start=0xfffffff0270f0074 next=0xfffffff0270f00ac size=0x38 dump 0xfffffff0270f0074..0xfffffff0270f00ac
+0xfffffff0270f0074  bti      c
+0xfffffff0270f0078  tst      w3, #0x3f
+0xfffffff0270f007c  b.eq     #0xfffffff0270f00ac
+0xfffffff0270f0080  adrp     x16, #0xfffffff0270ef000
+0xfffffff0270f0084  add      x16, x16, #0x284 ; "b'\\x7f#\\x03\\xd5\\xff\\x03\\x03\\xd1\\xf6W\\t\\xa9\\xf4O\\n\\xa9\\xfd{\\x0b\\xa9\\xfd\\xc3\\x02\\x91\\xe8\\x03!*\\x81'"
+0xfffffff0270f0088  mov      x17, #0x96d6
+0xfffffff0270f008c  pacia    x16, x17
+0xfffffff0270f0090  mov      x4, x16
+0xfffffff0270f0094  adrp     x16, #0xfffffff0270ef000
+0xfffffff0270f0098  add      x16, x16, #0x7f4 ; "b'\\x7f#\\x03\\xd5\\xff\\x83'"
+0xfffffff0270f009c  mov      x17, #0xf2e8
+0xfffffff0270f00a0  pacia    x16, x17
+0xfffffff0270f00a4  mov      x5, x16
+0xfffffff0270f00a8  b        #0xfffffff0270ef984

@@ -1,4 +1,4 @@
-# Nobreak — State of Play (2026-12-26)
+# Nobreak — State of Play (2026-12-27)
 
 **Status: research phase.** Nobreak is a jailbreak-first project. The main goal is the most
 complete jailbreak possible on iOS 27.3 (iPhone 13 Pro, A15). A TrollStore-like permanent
@@ -749,7 +749,7 @@ device test (`d367d03`).
 | Apple's SQLite 3.53.0-era fork gives a memory-corruption chain in backupd | Bugs fixed upstream May–Dec 2026 are present in Apple's April fork: FTS5 2,056-byte write (`fce5d43893`), XZone-adjacent `Fts5Data` overwrite with a read primitive (CVE-2026-154740), R-Tree UAF, trigger DML during VACUUM, schema-load UAF | An arm64e write/flow-control primitive, PAC work, a full chain and an on-device validation; no proof that CVE-2026-145459 used this path |
 | Kernel fixes in 27.4b1 apply to 27.3 | Preliminary static diff gives concrete candidates (IOHIDFamily, AppleSEPManager, network stack) | Reachability from an app/sandbox and PoC not shown |
 | CoreTrust/AMFI changes in 27.4b1 are security fixes | CoreTrust grew in previous security releases | Identify the changed logic; check whether 27.3 is affected |
-| TXM QA-automation/PCC strings are reachable from userland | The strings exist and look like developer-mode gates | No code path analysed; probably boot/device-tree gated |
+| TXM QA-automation/PCC strings are reachable from userland | **Closed statically 27/12** (`agents/sptm-txm-runtime-273/RAPPORT.md` §5): `enqa` → QA getter `0x1703a88c` (sole caller secure-init), decideur `0x17033a6c` (8-step priority incl. `policy+0x2ce` force byte with **no writer found**), mode from DT (`cs-system-policy`/`darwinos-security-environment`/`model`), writable-debug consumer requires devmode **and** `com.apple.private.cs.debugger` + clean address-space flag. No sandbox writer for `enqa`/`policy+0x2ce`/mode. |
 | hotd0g can be extended to `Library` | The sandbox extensions come from VoiceShortcuts; `Library` paths appear in the inode map | **Confirmed 23 Dec 2026**: `fid=` with Target Path `/private/var/mobile/Library` gives token `read-write` and lists 209 entries (`AppleMediaServices` read failed EPERM). **Write confirmed 24 Dec 2026**: after the `fid=` grant, `test db@target: write ok=true … /private/var/mobile/Library/testc_leak.db exists=true size=28672 writable=true` (before the grant: `errno=1`). Missing: SMS sub-paths, XPC service audit; cleanup of the Media/Library test copies pending |
 
 ---

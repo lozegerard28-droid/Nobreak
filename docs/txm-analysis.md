@@ -1,9 +1,12 @@
 # TXM Analysis — iOS 27.3 (24C69)
 
-> **Verification status (2026-12-22, IA 1).** String-level static notes from the initial transfer.
-> The presence of a string does not show that a code path is reachable, let alone that it weakens
-> TXM. No QA/PCC path has been analysed at control-flow level. TXM is byte-identical in 27.3 and
-> 27.3.1. See `docs/state-of-play.md`.
+> **Verification status (2026-12-27).** Control-flow analysis done 27/12 in
+> `agents/sptm-txm-runtime-273/RAPPORT.md` §5 (supersedes the 22/12 string-level
+> header): QA getter `0x1703a88c` ← secure-init only; decideur `0x17033a6c`
+> with `policy+0x2ce` force byte (no writer found in TXM/KC/SPTM);
+> mode from device-tree (`PlatformCode-Strict`→8, darwinos==6→7, else
+> model); writable-debug needs devmode **and** the debugger entitlement.
+> TXM is byte-identical in 27.3 and 27.3.1. See `docs/state-of-play.md`.
 
 ## Overview
 

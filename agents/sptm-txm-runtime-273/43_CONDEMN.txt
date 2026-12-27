@@ -1,0 +1,4 @@
+; fn_start=0xfffffff0270ed73c next=0xfffffff0270ed748 size=0xc dump 0xfffffff0270ed73c..0xfffffff0270ed748
+0xfffffff0270ed73c  bti      c
+0xfffffff0270ed740  mov      w2, #1
+0xfffffff0270ed744  b        #0xfffffff0270ed748
