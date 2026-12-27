@@ -421,3 +421,15 @@ Les 40 entrées de la table `+0x1d0` (SPKI complets) ont été parsées et test�
 - Rappel : avant le `blraa` final (@`0x85dc`), le 3ᵉ slice parsé (`x29-0x78`) doit être vide (`cbnz → erreur +0x20c`), et les paires d'entrée non nulles (bornes vérifiées).
 
 **VERDICT** : sélection d'algorithme = OID de la clé épinglée (exact) + masque hash constant + mode borné. Pas de downgrade, pas de confusion, pas de saut de vérification par les bits — quel que soit le contenu du profil présenté.
+
+### 5vicies. Entrée AMFI : table de policy statique + `_initializeAppleMobileFileIntegrity` (27.3)
+
+- **`0xeff54c` n'a aucun pointeur statique** dans l'image (scan fichier aligné-8 : 0 hit pour les 4 fns parentes) et aucun `movk #0xcbd2 → blraa` dans tout `__TEXT_EXEC` : le consommateur est le code kernel `cs_*`, qui détient la table enregistrée au runtime.
+- **La table est statique** : le constructeur `0xefe44c` (0x5ac B) remplit la struct **`0x7e8c050`** (`__DATA_CONST`, ≥0x988 B) avec des pointeurs PAC-valués (discriminants par slot) ; **`eff54c` = slot `+0x980`, PAC disc `0xcbd2`** (unique référence `adrp+add` @`0x8efe7c8` dans tout le texte AMFI). Autres slots notables : `+0x30/+0x58/+0x68/+0x80/+0x90/+0x3b8/+0x200/+0x3a0/+0x3a8/+0x318/+0x50/+0x158`.
+- **Enregistrement** : fin du ctor — struct de nom `@0x7e8cac8` (`{"AMFI" (via x19), "Apple Mobile File Integrity", &0x7e8d130, 1, …}`) puis `stub→0xa73c70` (GOT `0x7e90f78`) appelé avec `x1=&0x7e8c03c`. Le ctor est `_initializeAppleMobileFileIntegrity` (chaîne présente), appelé depuis `0xefe390` et `0xefec14`.
+- **Gates d'init** (tous kernel/physique, aucun reachable depuis userland) :
+  - boot-arg **`cs_enforcement_disable`** lu via stub `0x8f1add8` (PE_parse_boot_arg) : si présent+non-zéro et que `0x8f1adc8(0)` confirme → l'init **avorte l'enregistrement** (chemin research-mode standard) ;
+  - sonde research-mode `0xefec24` = **tombstone** (`mov w8,#0; and w0,#1; ret` → toujours 0 sur ce build ; le log « AMFI booted with research mode » est mort, valeur écrite `[0x7e8c044]=0`) ;
+  - modèle d'appareil lu via device-tree (`"iPhone"` @`0x7645ec0`) → désactivation des services JIT Swift Playgrounds (`[x23+0x3a]`, masques `0x10000000/0x20000000` via stub `0x8f1b468`).
+
+**VERDICT** : la chaîne d'entrée AMFI est entièrement cartographiée (init → table statique PAC → enregistrement kernel). Aucun point d'entrée contrôlable par un processus userland ; le seul contournement d'enregistrement exige le boot-arg `cs_enforcement_disable`, i.e. un contrôle physique/boot déjà acquis.
