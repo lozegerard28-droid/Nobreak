@@ -1,0 +1,148 @@
+[dbg] SEGNEW p=0x510000000048 alloc=179 nRoot=23 iStart=0 iEnd=0
+[dbg] SEGNEW p=0x510000000148 alloc=179 nRoot=23 iStart=0 iEnd=0
+[dbg] SEGNEW p=0x510000000248 alloc=179 nRoot=23 iStart=0 iEnd=0
+[dbg] SEGNEW p=0x510000000348 alloc=179 nRoot=23 iStart=0 iEnd=0
+[dbg] FINDPOS iPhrase=0 pCsr=0x5100000000dc
+[dbg] FINDPOS iPhrase=0 pHead=0x5100000000dd iHead=2
+[dbg] FINDPOS iPhrase=1 pCsr=(nil)
+[dbg] FINDPOS iPhrase=2 pCsr=0x5100000001e5
+[dbg] FINDPOS iPhrase=2 pHead=0x5100000001e6 iHead=1
+[dbg] FINDPOS iPhrase=3 pCsr=0x5100000002d5
+[dbg] FINDPOS iPhrase=3 pHead=0x5100000002d6 iHead=0
+[dbg] SEGFREE p=0x510000000148 rootOnly=1 aNode=(nil) nNode=23
+[dbg] SEGFREE p=0x510000000248 rootOnly=1 aNode=(nil) nNode=23
+[dbg] SEGFREE p=0x510000000348 rootOnly=1 aNode=(nil) nNode=23
+[dbg] FINDPOS iPhrase=4 pCsr=(nil)
+[dbg] ADV pIter=0x5100000000dd iIter=2 iNext=15 byte0=00
+[dbg] ADVLOOP pIter=0x5100000000dd iIter=2 byte=00
+=================================================================
+==16299==ERROR: AddressSanitizer: heap-use-after-free on address 0x5100000001e6 at pc 0x5f471fddce44 bp 0x7fff8e50bcd0 sp 0x7fff8e50bcc0
+READ of size 1 at 0x5100000001e6 thread T0
+    #0 0x5f471fddce43 in fts3SnippetAdvance /tmp/fts3-119372/dbg/sqlite3_dbg.c:210173
+    #1 0x5f471ffe247f in fts3SnippetNextCandidate /tmp/fts3-119372/dbg/sqlite3_dbg.c:210210
+    #2 0x5f471ffe247f in fts3BestSnippet /tmp/fts3-119372/dbg/sqlite3_dbg.c:210404
+    #3 0x5f471ffe247f in sqlite3Fts3Snippet /tmp/fts3-119372/dbg/sqlite3_dbg.c:211332
+    #4 0x5f471ffe247f in fts3SnippetFunc /tmp/fts3-119372/dbg/sqlite3_dbg.c:197344
+    #5 0x5f471ff724fd in sqlite3VdbeExec /tmp/fts3-119372/dbg/sqlite3_dbg.c:105301
+    #6 0x5f471ff74d19 in sqlite3Step /tmp/fts3-119372/dbg/sqlite3_dbg.c:94367
+    #7 0x5f471ff74d19 in sqlite3_step /tmp/fts3-119372/dbg/sqlite3_dbg.c:94428
+    #8 0x5f471ffc9aea in execSql /tmp/fts3-119372/dbg/sqlite3_dbg.c:161203
+    #9 0x5f471ffc9b5e in execSql /tmp/fts3-119372/dbg/sqlite3_dbg.c:161214
+    #10 0x5f471ffc9d7d in execSqlF /tmp/fts3-119372/dbg/sqlite3_dbg.c:161234
+    #11 0x5f471ff59b5a in sqlite3RunVacuum /tmp/fts3-119372/dbg/sqlite3_dbg.c:161462
+    #12 0x5f471ff6ffde in sqlite3VdbeExec /tmp/fts3-119372/dbg/sqlite3_dbg.c:104582
+    #13 0x5f471ff74d19 in sqlite3Step /tmp/fts3-119372/dbg/sqlite3_dbg.c:94367
+    #14 0x5f471ff74d19 in sqlite3_step /tmp/fts3-119372/dbg/sqlite3_dbg.c:94428
+    #15 0x5f471ff75706 in sqlite3_exec /tmp/fts3-119372/dbg/sqlite3_dbg.c:142099
+    #16 0x5f471fd97d89 in run_vacuum /workspace/chats/1649b7e087be247c5252312a/Nobreak/src/probe/vacuum_probe.c:136
+    #17 0x5f471fd98368 in main /workspace/chats/1649b7e087be247c5252312a/Nobreak/src/probe/vacuum_probe.c:198
+    #18 0x71899d1c91c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #19 0x71899d1c928a in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #20 0x5f471fd97944 in _start (/tmp/fts3-119372/dbg/sim_353_dbg_asan+0x37944) (BuildId: 444fb7413a2132d17b39ead4083afd159064d442)
+
+0x5100000001e6 is located 166 bytes inside of 192-byte region [0x510000000140,0x510000000200)
+freed by thread T0 here:
+    #0 0x71899d5974d8 in free ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:52
+    #1 0x5f471fddc890 in sqlite3MemFree /tmp/fts3-119372/dbg/sqlite3_dbg.c:28034
+    #2 0x5f471fde898b in sqlite3_free /tmp/fts3-119372/dbg/sqlite3_dbg.c:31848
+    #3 0x5f471ff0df77 in sqlite3Fts3SegReaderFree /tmp/fts3-119372/dbg/sqlite3_dbg.c:205589
+    #4 0x5f471ff0e146 in sqlite3Fts3SegReaderFinish /tmp/fts3-119372/dbg/sqlite3_dbg.c:207049
+    #5 0x5f472002a3e7 in fts3SegReaderCursorFree /tmp/fts3-119372/dbg/sqlite3_dbg.c:196755
+    #6 0x5f472002a3e7 in fts3TermSelect /tmp/fts3-119372/dbg/sqlite3_dbg.c:196806
+    #7 0x5f472002ac2e in fts3EvalPhraseLoad /tmp/fts3-119372/dbg/sqlite3_dbg.c:197939
+    #8 0x5f472002ac2e in fts3EvalPhraseStart /tmp/fts3-119372/dbg/sqlite3_dbg.c:198116
+    #9 0x5f472002b1da in fts3EvalRestart /tmp/fts3-119372/dbg/sqlite3_dbg.c:199368
+    #10 0x5f472002b2e8 in fts3EvalRestart /tmp/fts3-119372/dbg/sqlite3_dbg.c:199379
+    #11 0x5f472002b2e8 in fts3EvalRestart /tmp/fts3-119372/dbg/sqlite3_dbg.c:199379
+    #12 0x5f472002b8be in sqlite3Fts3EvalPhrasePoslist /tmp/fts3-119372/dbg/sqlite3_dbg.c:199678
+    #13 0x5f472002f624 in fts3SnippetFindPositions /tmp/fts3-119372/dbg/sqlite3_dbg.c:210304
+    #14 0x5f471fdb9afc in fts3ExprIterate2 /tmp/fts3-119372/dbg/sqlite3_dbg.c:210086
+    #15 0x5f471fdb9b90 in fts3ExprIterate2 /tmp/fts3-119372/dbg/sqlite3_dbg.c:210083
+    #16 0x5f471fdb9b90 in fts3ExprIterate2 /tmp/fts3-119372/dbg/sqlite3_dbg.c:210083
+    #17 0x5f471fdb9b90 in fts3ExprIterate2 /tmp/fts3-119372/dbg/sqlite3_dbg.c:210083
+    #18 0x5f471fdb9c67 in sqlite3Fts3ExprIterate /tmp/fts3-119372/dbg/sqlite3_dbg.c:210108
+    #19 0x5f471ffe1d3a in fts3BestSnippet /tmp/fts3-119372/dbg/sqlite3_dbg.c:210388
+    #20 0x5f471ffe1d3a in sqlite3Fts3Snippet /tmp/fts3-119372/dbg/sqlite3_dbg.c:211332
+    #21 0x5f471ffe1d3a in fts3SnippetFunc /tmp/fts3-119372/dbg/sqlite3_dbg.c:197344
+    #22 0x5f471ff724fd in sqlite3VdbeExec /tmp/fts3-119372/dbg/sqlite3_dbg.c:105301
+    #23 0x5f471ff74d19 in sqlite3Step /tmp/fts3-119372/dbg/sqlite3_dbg.c:94367
+    #24 0x5f471ff74d19 in sqlite3_step /tmp/fts3-119372/dbg/sqlite3_dbg.c:94428
+    #25 0x5f471ffc9aea in execSql /tmp/fts3-119372/dbg/sqlite3_dbg.c:161203
+    #26 0x5f471ffc9b5e in execSql /tmp/fts3-119372/dbg/sqlite3_dbg.c:161214
+    #27 0x5f471ffc9d7d in execSqlF /tmp/fts3-119372/dbg/sqlite3_dbg.c:161234
+    #28 0x5f471ff59b5a in sqlite3RunVacuum /tmp/fts3-119372/dbg/sqlite3_dbg.c:161462
+    #29 0x5f471ff6ffde in sqlite3VdbeExec /tmp/fts3-119372/dbg/sqlite3_dbg.c:104582
+    #30 0x5f471ff74d19 in sqlite3Step /tmp/fts3-119372/dbg/sqlite3_dbg.c:94367
+    #31 0x5f471ff74d19 in sqlite3_step /tmp/fts3-119372/dbg/sqlite3_dbg.c:94428
+    #32 0x5f471ff75706 in sqlite3_exec /tmp/fts3-119372/dbg/sqlite3_dbg.c:142099
+    #33 0x5f471fd97d89 in run_vacuum /workspace/chats/1649b7e087be247c5252312a/Nobreak/src/probe/vacuum_probe.c:136
+    #34 0x5f471fd98368 in main /workspace/chats/1649b7e087be247c5252312a/Nobreak/src/probe/vacuum_probe.c:198
+    #35 0x71899d1c91c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+
+previously allocated by thread T0 here:
+    #0 0x71899d5989c7 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0x5f471fe4a5de in sqlite3MemMalloc /tmp/fts3-119372/dbg/sqlite3_dbg.c:28007
+    #2 0x5f471fdf3286 in mallocWithAlarm /tmp/fts3-119372/dbg/sqlite3_dbg.c:31726
+    #3 0x5f471fdf3286 in sqlite3Malloc /tmp/fts3-119372/dbg/sqlite3_dbg.c:31751
+    #4 0x5f471fe86946 in sqlite3_malloc64 /tmp/fts3-119372/dbg/sqlite3_dbg.c:31775
+    #5 0x5f471fe9203b in sqlite3Fts3SegReaderNew /tmp/fts3-119372/dbg/sqlite3_dbg.c:205618
+    #6 0x5f4720021616 in fts3SegReaderCursor /tmp/fts3-119372/dbg/sqlite3_dbg.c:196619
+    #7 0x5f4720021ae2 in sqlite3Fts3SegReaderCursor /tmp/fts3-119372/dbg/sqlite3_dbg.c:196661
+    #8 0x5f4720021fee in fts3TermSegReaderCursor /tmp/fts3-119372/dbg/sqlite3_dbg.c:196740
+    #9 0x5f4720021fee in fts3EvalAllocateReaders /tmp/fts3-119372/dbg/sqlite3_dbg.c:197832
+    #10 0x5f4720022109 in fts3EvalAllocateReaders /tmp/fts3-119372/dbg/sqlite3_dbg.c:197844
+    #11 0x5f4720022109 in fts3EvalAllocateReaders /tmp/fts3-119372/dbg/sqlite3_dbg.c:197844
+    #12 0x5f4720022137 in fts3EvalAllocateReaders /tmp/fts3-119372/dbg/sqlite3_dbg.c:197845
+    #13 0x5f4720022137 in fts3EvalAllocateReaders /tmp/fts3-119372/dbg/sqlite3_dbg.c:197845
+    #14 0x5f472003b740 in fts3EvalStart /tmp/fts3-119372/dbg/sqlite3_dbg.c:198791
+    #15 0x5f472003b740 in fts3FilterMethod /tmp/fts3-119372/dbg/sqlite3_dbg.c:196970
+    #16 0x5f471ff712a8 in sqlite3VdbeExec /tmp/fts3-119372/dbg/sqlite3_dbg.c:104950
+    #17 0x5f471ff74d19 in sqlite3Step /tmp/fts3-119372/dbg/sqlite3_dbg.c:94367
+    #18 0x5f471ff74d19 in sqlite3_step /tmp/fts3-119372/dbg/sqlite3_dbg.c:94428
+    #19 0x5f471ffc9aea in execSql /tmp/fts3-119372/dbg/sqlite3_dbg.c:161203
+    #20 0x5f471ffc9b5e in execSql /tmp/fts3-119372/dbg/sqlite3_dbg.c:161214
+    #21 0x5f471ffc9d7d in execSqlF /tmp/fts3-119372/dbg/sqlite3_dbg.c:161234
+    #22 0x5f471ff59b5a in sqlite3RunVacuum /tmp/fts3-119372/dbg/sqlite3_dbg.c:161462
+    #23 0x5f471ff6ffde in sqlite3VdbeExec /tmp/fts3-119372/dbg/sqlite3_dbg.c:104582
+    #24 0x5f471ff74d19 in sqlite3Step /tmp/fts3-119372/dbg/sqlite3_dbg.c:94367
+    #25 0x5f471ff74d19 in sqlite3_step /tmp/fts3-119372/dbg/sqlite3_dbg.c:94428
+    #26 0x5f471ff75706 in sqlite3_exec /tmp/fts3-119372/dbg/sqlite3_dbg.c:142099
+    #27 0x5f471fd97d89 in run_vacuum /workspace/chats/1649b7e087be247c5252312a/Nobreak/src/probe/vacuum_probe.c:136
+    #28 0x5f471fd98368 in main /workspace/chats/1649b7e087be247c5252312a/Nobreak/src/probe/vacuum_probe.c:198
+    #29 0x71899d1c91c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #30 0x71899d1c928a in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #31 0x5f471fd97944 in _start (/tmp/fts3-119372/dbg/sim_353_dbg_asan+0x37944) (BuildId: 444fb7413a2132d17b39ead4083afd159064d442)
+
+SUMMARY: AddressSanitizer: heap-use-after-free /tmp/fts3-119372/dbg/sqlite3_dbg.c:210173 in fts3SnippetAdvance
+Shadow bytes around the buggy address:
+  0x50ffffffff00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x50ffffffff80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x510000000000: fa fa fa fa fa fa fa fa 00 00 00 00 00 00 00 00
+  0x510000000080: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x510000000100: fa fa fa fa fa fa fa fa fd fd fd fd fd fd fd fd
+=>0x510000000180: fd fd fd fd fd fd fd fd fd fd fd fd[fd]fd fd fd
+  0x510000000200: fa fa fa fa fa fa fa fa fd fd fd fd fd fd fd fd
+  0x510000000280: fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd
+  0x510000000300: fa fa fa fa fa fa fa fa fd fd fd fd fd fd fd fd
+  0x510000000380: fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd
+  0x510000000400: fa fa fa fa fa fa fa fa fd fd fd fd fd fd fd fd
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==16299==ABORTING

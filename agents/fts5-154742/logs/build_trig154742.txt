@@ -1,0 +1,2 @@
+-rw-r--r-- 1 fb1649b7e087be247c5252312a freebuff 16384 Dec 27 23:49 /tmp/fts5-154742/work/trig154742.db
+5a4d18f4790c417bb4d49eae1b406d8c8791c53fd0d99480beb1e2b0632da86a  /tmp/fts5-154742/work/trig154742.db

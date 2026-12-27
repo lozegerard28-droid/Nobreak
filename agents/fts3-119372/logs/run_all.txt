@@ -1,0 +1,44 @@
+== 0. builds
+  built: 3 binaries
+== 1. vendor reproducer in memory (pocs/uaf_inmemory.sql)
+  3.53.0 ASan rc=134
+  ok   3.53.0 ASan heap-use-after-free in fts3SnippetAdvance
+  3.54.0 ASan rc=0 -> 0</b>*bbb</b> a</b>
+  ok   3.54.0 clean (no ASan report)
+  3.55.0 ASan rc=0 -> 0</b>*bbb</b> a</b>
+  ok   3.55.0 clean (no ASan report)
+== 2. trapped DB + BackupAgent2 path: VACUUM main INTO on a fresh READONLY connection
+  3.53.0 ASan sim run rc=134
+  ok   3.53.0 VACUUM path: heap-use-after-free (execSql / sqlite3RunVacuum)
+  3.55.0 ASan sim run rc=0 (VACUUM main INTO '/tmp/fts3-119372/out_uaf.db': rc=0 extended=0 err=(none))
+  ok   3.55.0 VACUUM path clean
+== 3. instrumented 3.53.0 (no ASan): freed object, cache, reallocation
+  trace rc=0 (VACUUM main INTO '/tmp/fts3-119372/out_dbg.db': rc=0 extended=0 err=(none))
+  ok   trace: Fts3SegReader freed after a pHead was cached (FINDPOS iPhrase=2 then SEGFREE)
+  ok   trace: stale fts3SnippetAdvance reads the freed aNode (ADV pIter=...eb16)
+  non-ASan: VACUUM completes rc=0; the stale byte read is 0x00 (terminator) -> no crash
+  allocations between the free of 0x5ea2acc6ea78 (line 1346) and the first stale read (line 1368): 2 reuse after free (allocations returning the freed address after line 1346): none 
+  ok   mtrace: 2 small allocations in the window, no reuse of the freed reader
+== 4. ASan + traces (pHead address, freed region)
+  rc=1 on address 0x5100000001e6 / located 166 bytes inside of 192-byte region
+  ok   ASan+traces: read at cached pHead (0x..1e6), 166 bytes inside the 192-byte chunk
+== 5. static check: iOS 27.3 libsqlite3.dylib
+  rc=0
+    compile option ENABLE_FTS3              present: yes @ 0x19e945394
+    compile option ENABLE_FTS3_PARENTHESIS  present: yes @ 0x19e9453a0
+    compile option ENABLE_FTS4              present: yes @ 0x19e9453ce
+    compile option ENABLE_FTS3_TOKENIZER    present: yes @ 0x19e9453b8
+    compile option ENABLE_FTS5              present: yes @ 0x19e9453da
+    call fts3ExprIterate2 at 0x19e8ddb28, callback=0x19e8e0be4
+    call fts3ExprIterate2 at 0x19e8ddba8, callback=0x19e8e0adc
+    calls with fts3ExprLoadDoclistsCb : 1
+    calls with fts3SnippetFindPositions: 1
+  VERDICT: fix a87bd24 ABSENT (fts3BestSnippet calls fts3SnippetFindPositions 1 time; fixed code calls it twice) -> CVE-2026-119372 applies to 27.3
+  ok   static: fix a87bd24 ABSENT (1 call to fts3SnippetFindPositions)
+== 6. annex d829805113 (bug 49, FTS3 NEAR write): 3.53.0 vs 3.54/3.55
+  353 rc=0  1
+  354 rc=134 heap-buffer-overflow 
+  355 rc=134 heap-buffer-overflow 
+  ok   d829805113 not triggered on 3.53.0 (rc 0, rowid 1)
+  ok   d829805113 overflows on 3.54.0 and 3.55.0 (fts3PoslistMerge)
+== done: ALL OK

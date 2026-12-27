@@ -209,3 +209,14 @@ Analyse statique seule (43 images arm64e du cache partagé 27.3) ; aucun test iP
 | --- | --- | --- | --- |
 | disp2-scan | Dispatcheurs de l'univers signé portable | 1 587 sites indirects, 353 lignes (25 connus, 328 neufs / 180 cibles) ; 0 nouveau à 3 args choisis ; 1 nouveau à 2 args choisis `0x19e7f6570` (`x0` = structure, pas `fd`) ; mur `a0=fd` ⇒ `a1=S(C)/S(open)` inchangé | `agents/disp2-scan/RAPPORT.md` |
 | fdwrite-scan | Helper `g(fd, buf, N)` dans l'univers | **Négatif** : 4 sites write seulement ; aucune cible à longueur fixe depuis a1 | `agents/fdwrite-scan/RAPPORT.md` |
+
+## Sous-agents du 2026-12-27 (vague 25, IA 1 — 4 dossiers, tous terminés)
+
+Labo Linux x86_64 + statique 27.3 seulement ; aucun test iPhone (directive `d367d03`). Synthèse : `docs/state-of-play.md` §2.15.
+
+| Nom | Sujet | Résultat clé | Rapport |
+| --- | --- | --- | --- |
+| rtree-119378 | CVE-2026-119378 (R-Tree `nodeWrite` UAF) | Reproduit 3.53.0 ASan, corrigé 3.54/3.55 ; `RtreeNode` 860/1268 o, `iNode=0` ; correctif **ABSENT** 27.3 (`nodeWrite` 0x19e91cbe0) ; 1er temps bloqué, 2e temps OK au labo (réserve `Defensive`) ; 0 réutilisation → DoS au mieux | `agents/rtree-119378/RAPPORT.md` |
+| fts3-119372 | CVE-2026-119372 (FTS3/FTS4 `snippet()` UAF) | Reproduit 3.53.0 + chemin `VACUUM` READONLY ; `Fts3SegReader` 179 o, relecture de deltas seule, pas de fuite ; correctif **ABSENT** 27.3 ; annexe bug 49 : non applicable à 3.53.0 nu | `agents/fts3-119372/RAPPORT.md` |
+| fts5-154742 | CVE-2026-154742 (FTS5 secure-delete) + FTS3/4 `8a7ca3df4f` | `READ of size 130` après entrée de hash 136 o ; bloc `%_data` 411 o avec 130 o de tas recyclé (pointeurs) **lisible en SQL** ; montage trigger forgé + `VACUUM main INTO` READONLY OK (3.55 non-ASan rc=0, `exfil` = 411 o) ; correctif **ABSENT** 27.3 ; annexe : WRITE ~2 Gio (base 2,15 Go, DoS) | `agents/fts5-154742/RAPPORT.md` |
+| uaf-reuse-lab | Réutilisation du bloc libéré (bug 28, `e6289517ea`) | Bug 28 : 0 allocation dans la fenêtre (A=0, R=0, 46 free), XZone → SEGV 0x28 ; `e6289517ea` : OOM avant libération (A=0) → `out of memory (7)` ; ni copie ni libération contrôlée | `agents/uaf-reuse-lab/RAPPORT.md` |

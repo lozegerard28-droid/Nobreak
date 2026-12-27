@@ -1,0 +1,2 @@
+open rc=0
+prepare rc=7 err=out of memory

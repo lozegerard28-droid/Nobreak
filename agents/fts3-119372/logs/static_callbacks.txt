@@ -1,0 +1,118 @@
+=== 0x19e8e0adc ===
+; function 0x19e8e0adc..0x19e8e0be4
+0x19e8e0adc: pacibsp                                   
+0x19e8e0ae0: sub sp, sp, #0x30                         
+0x19e8e0ae4: stp x20, x19, [sp, #0x10]                 
+0x19e8e0ae8: stp x29, x30, [sp, #0x20]                 
+0x19e8e0aec: add x29, sp, #0x20                        
+0x19e8e0af0: mov x8, x0                                
+0x19e8e0af4: ldr x9, [x2, #0x18]                       
+0x19e8e0af8: mov w10, #0x30                            
+0x19e8e0afc: smull x10, w1, w10                        
+0x19e8e0b00: add x19, x9, x10                          
+0x19e8e0b04: ldr x9, [x0, #0x20]                       
+0x19e8e0b08: ldr w9, [x9, #0x50]                       
+0x19e8e0b0c: str w9, [x19]                             
+0x19e8e0b10: ldr x0, [x2]                              
+0x19e8e0b14: ldr w2, [x2, #8]                          
+0x19e8e0b18: add x3, sp, #8                            
+0x19e8e0b1c: mov x1, x8                                
+0x19e8e0b20: bl #0x19e8e0c9c                             ; func 0x19e8e0c9c
+0x19e8e0b24: ldr x8, [sp, #8]                          
+0x19e8e0b28: cbz x8, #0x19e8e0bd4                      
+0x19e8e0b2c: str x8, [x19, #8]                         
+0x19e8e0b30: ldrsb w10, [x8]                           
+0x19e8e0b34: and w9, w10, #0xff                        
+0x19e8e0b38: tbnz w10, #0x1f, #0x19e8e0b4c             
+0x19e8e0b3c: mov w10, #1                               
+0x19e8e0b40: subs w9, w9, #2                           
+0x19e8e0b44: b.lo #0x19e8e0ba8                         
+0x19e8e0b48: b #0x19e8e0bc8                            
+0x19e8e0b4c: and w9, w9, #0x7f                         
+0x19e8e0b50: ldrsb w10, [x8, #1]                       
+0x19e8e0b54: bfi w9, w10, #7, #8                       
+0x19e8e0b58: tbnz w10, #0x1f, #0x19e8e0b6c             
+0x19e8e0b5c: mov w10, #2                               
+0x19e8e0b60: subs w9, w9, #2                           
+0x19e8e0b64: b.lo #0x19e8e0ba8                         
+0x19e8e0b68: b #0x19e8e0bc8                            
+0x19e8e0b6c: and w9, w9, #0x3fff                       
+0x19e8e0b70: ldrsb w10, [x8, #2]                       
+0x19e8e0b74: bfi w9, w10, #0xe, #8                     
+0x19e8e0b78: tbnz w10, #0x1f, #0x19e8e0b8c             
+0x19e8e0b7c: mov w10, #3                               
+0x19e8e0b80: subs w9, w9, #2                           
+0x19e8e0b84: b.lo #0x19e8e0ba8                         
+0x19e8e0b88: b #0x19e8e0bc8                            
+0x19e8e0b8c: and w9, w9, #0x1fffff                     
+0x19e8e0b90: ldrsb w10, [x8, #3]                       
+0x19e8e0b94: bfi w9, w10, #0x15, #8                    
+0x19e8e0b98: tbnz w10, #0x1f, #0x19e8e0bb0             
+0x19e8e0b9c: mov w10, #4                               
+0x19e8e0ba0: subs w9, w9, #2                           
+0x19e8e0ba4: b.hs #0x19e8e0bc8                         
+0x19e8e0ba8: mov w0, #0x10b                            
+0x19e8e0bac: b #0x19e8e0bd4                            
+0x19e8e0bb0: and w9, w9, #0xfffffff                    
+0x19e8e0bb4: ldrb w10, [x8, #4]                        
+0x19e8e0bb8: bfi w9, w10, #0x1c, #3                    
+0x19e8e0bbc: mov w10, #5                               
+0x19e8e0bc0: subs w9, w9, #2                           
+0x19e8e0bc4: b.lo #0x19e8e0ba8                         
+0x19e8e0bc8: add x11, x8, x10                          
+0x19e8e0bcc: stp x9, x11, [x19, #0x10]                 
+0x19e8e0bd0: stp x9, x11, [x19, #0x20]                 
+0x19e8e0bd4: ldp x29, x30, [sp, #0x20]                 
+0x19e8e0bd8: ldp x20, x19, [sp, #0x10]                 
+0x19e8e0bdc: add sp, sp, #0x30                         
+0x19e8e0be0: retab                                     
+=== 0x19e8e0be4 ===
+; function 0x19e8e0be4..0x19e8e0c08
+0x19e8e0be4: ldr x8, [x0, #0x20]                       
+0x19e8e0be8: ldp w9, w10, [x2, #8]                     
+0x19e8e0bec: add w9, w9, #1                            
+0x19e8e0bf0: str w9, [x2, #8]                          
+0x19e8e0bf4: ldr w8, [x8, #0x50]                       
+0x19e8e0bf8: add w8, w10, w8                           
+0x19e8e0bfc: str w8, [x2, #0xc]                        
+0x19e8e0c00: mov w0, #0                                
+0x19e8e0c04: ret                                       
+=== 0x19e8e0c08 ===
+; function 0x19e8e0c08..0x19e8e0c9c
+0x19e8e0c08: pacibsp                                   
+0x19e8e0c0c: stp x24, x23, [sp, #-0x40]!               
+0x19e8e0c10: stp x22, x21, [sp, #0x10]                 
+0x19e8e0c14: stp x20, x19, [sp, #0x20]                 
+0x19e8e0c18: stp x29, x30, [sp, #0x30]                 
+0x19e8e0c1c: add x29, sp, #0x30                        
+0x19e8e0c20: mov x21, x3                               
+0x19e8e0c24: mov x20, x2                               
+0x19e8e0c28: mov x19, x1                               
+0x19e8e0c2c: mov x22, x0                               
+0x19e8e0c30: ldr w23, [x0]                             
+0x19e8e0c34: cmp w23, #5                               
+0x19e8e0c38: b.eq #0x19e8e0c6c                         
+0x19e8e0c3c: ldr x0, [x22, #0x10]                      
+0x19e8e0c40: mov x1, x19                               
+0x19e8e0c44: mov x2, x20                               
+0x19e8e0c48: mov x3, x21                               
+0x19e8e0c4c: bl #0x19e8e0c08                             ; func 0x19e8e0c08
+0x19e8e0c50: cmp w23, #2                               
+0x19e8e0c54: b.eq #0x19e8e0c88                         
+0x19e8e0c58: cbnz w0, #0x19e8e0c88                     
+0x19e8e0c5c: ldr x22, [x22, #0x18]                     
+0x19e8e0c60: ldr w23, [x22]                            
+0x19e8e0c64: cmp w23, #5                               
+0x19e8e0c68: b.ne #0x19e8e0c3c                         
+0x19e8e0c6c: ldr w1, [x19]                             
+0x19e8e0c70: mov x0, x22                               
+0x19e8e0c74: mov x2, x21                               
+0x19e8e0c78: blraaz x20                                
+0x19e8e0c7c: ldr w8, [x19]                             
+0x19e8e0c80: add w8, w8, #1                            
+0x19e8e0c84: str w8, [x19]                             
+0x19e8e0c88: ldp x29, x30, [sp, #0x30]                 
+0x19e8e0c8c: ldp x20, x19, [sp, #0x20]                 
+0x19e8e0c90: ldp x22, x21, [sp, #0x10]                 
+0x19e8e0c94: ldp x24, x23, [sp], #0x40                 
+0x19e8e0c98: retab                                     

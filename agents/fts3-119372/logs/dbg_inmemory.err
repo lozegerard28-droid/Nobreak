@@ -1,0 +1,23 @@
+[dbg] SEGFREE p=0x64cead8fc7c8 rootOnly=0 aNode=(nil) nNode=3
+[dbg] SEGNEW p=0x64cead90ba38 alloc=179 nRoot=23 iStart=0 iEnd=0
+[dbg] SEGNEW p=0x64cead90bb08 alloc=179 nRoot=23 iStart=0 iEnd=0
+[dbg] SEGNEW p=0x64cead90bbd8 alloc=179 nRoot=23 iStart=0 iEnd=0
+[dbg] SEGNEW p=0x64cead90bca8 alloc=179 nRoot=23 iStart=0 iEnd=0
+[dbg] FINDPOS iPhrase=0 pCsr=0x64cead90bacc
+[dbg] FINDPOS iPhrase=0 pHead=0x64cead90bacd iHead=2
+[dbg] FINDPOS iPhrase=1 pCsr=(nil)
+[dbg] FINDPOS iPhrase=2 pCsr=0x64cead90bba5
+[dbg] FINDPOS iPhrase=2 pHead=0x64cead90bba6 iHead=1
+[dbg] FINDPOS iPhrase=3 pCsr=0x64cead90bc65
+[dbg] FINDPOS iPhrase=3 pHead=0x64cead90bc66 iHead=0
+[dbg] SEGFREE p=0x64cead90bb08 rootOnly=1 aNode=(nil) nNode=23
+[dbg] SEGFREE p=0x64cead90bbd8 rootOnly=1 aNode=(nil) nNode=23
+[dbg] SEGFREE p=0x64cead90bca8 rootOnly=1 aNode=(nil) nNode=23
+[dbg] FINDPOS iPhrase=4 pCsr=(nil)
+[dbg] ADV pIter=0x64cead90bacd iIter=2 iNext=15 byte0=00
+[dbg] ADVLOOP pIter=0x64cead90bacd iIter=2 byte=00
+[dbg] ADV pIter=0x64cead90bba6 iIter=1 iNext=15 byte0=00
+[dbg] ADVLOOP pIter=0x64cead90bba6 iIter=1 byte=00
+[dbg] ADV pIter=0x64cead90bc66 iIter=0 iNext=15 byte0=00
+[dbg] ADVLOOP pIter=0x64cead90bc66 iIter=0 byte=00
+[dbg] SEGFREE p=0x64cead90ba38 rootOnly=1 aNode=0x64cead90bac0 nNode=23

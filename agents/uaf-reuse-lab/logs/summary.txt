@@ -1,0 +1,57 @@
+uaf-reuse-lab -- resume (WORK=/tmp/uaf-reuse-lab)
+
+== 0. tailles/offsets (probe_layout, 3.53.0 THREADSAFE=1 release)
+   sizeof(Btree)=72 sharable=17 pBt=8 pNext=32
+   sizeof(BtShared)=152 pCursor=16
+   sizeof(BtCursor)=296 pNext=40 pBt=32
+   sizeof(Index)=112 zName=0 pNext=40
+   sizeof(Table)=120 pIndex=16
+   sizeof(HashElem)=40 sizeof(VTable)=48 sizeof(Rtree)=968
+   -> Btree 72 o = bac XZone 80 ; BtShared 152 o = bac 160 ; Index+queue 176 o = bac 192
+
+== 1. bug 28, chemin standard (VACUUM INTO READONLY), ASan, alloc=log
+   ASan: heap-use-after-free READ of size 1, 17 o dans une region de 72 o, sqlite3BtreeEnter
+   fenetre seq 1624 (freed_Btree) -> 1691 (closecursor:enter) : A=0 R=0 F=46
+   le site UAF relit bien le Btree libere (pBtree=0x5070000008e0) ; 0 allocations, 0 realloc, 46 free dans la fenetre
+
+== 2. bug 28, simulateur XZone (free = bzero + cookie/lien 16 o), ASan
+   ==16377==ERROR: AddressSanitizer: SEGV on unknown address 0x000000000028 (pc 0x5f51af07a769 bp 0x7ffc5dbeb270 sp 0x7ffc5dbeb240 T0)
+   pile: #0 0x5f51af07a769 in sqlite3BtreeCloseCursor /tmp/uaf-reuse-lab/sqlite3_marks.c:77943
+   fenetre seq 1617 -> 1684 : A=0 R=0 F=46
+
+== 3. bug 28, contenu conserve (xzk), ASan
+   pas de signal ASan ; sortie: open rc=0 | page_count step rc=11 err=malformed database schema (tr) | VACUUM rc=1 err=no such table: main.r_rowid
+
+== 4. bug 28, variantes : vtab FTS5/FTS4 en transaction AVANT le R-Tree (aVTrans[0]=f, [1]=r)
+   fts5: fts5:rollback avant rtree:endtx ; fenetre A=0 R=0 F=99 ; A/R pendant fts5:rollback = 0
+   fts5 + XZone : SEGV 0x28 (sqlite3BtreeCloseCursor)
+   fts4: fts3:rollback avant rtree:endtx ; fenetre A=0 R=0 F=105 ; A/R pendant fts3:rollback = 0
+   fts4 + XZone : SEGV 0x28 (sqlite3BtreeCloseCursor)
+
+== 5. e6289517ea (collision sqlite_autoindex_*), SELECT * FROM comtax, ASan, alloc=log
+   ASan: heap-use-after-free READ of size 1, 144 o dans une region de 176 o, sqlite3StrICmp
+   collision: @@ 184 createindex:collision ; Index libere 0x50f000000a90 a seq 188 (freeindex:freed)
+   lecture fautive: 8e lookup de deletetable (seq 250, pas de 'idx_lookup_done' apres)
+   fenetre seq 188 (freed) -> 250 (lookup fautif) : A=0 R=0 F=19
+   sqlite3OomFault appele a seq 182 (avant exit_create_index seq 184) -> mallocFailed=1, lookaside sz=0
+
+== 6. e6289517ea, simulateur XZone (bloc zero) et contenu conserve (xzk), ASan
+   alloc=xz : pas de signal ; open rc=0 | prepare rc=7 err=out of memory ; A dans la fenetre = 0
+   alloc=xzk : pas de signal ; open rc=0 | prepare rc=7 err=out of memory ; A dans la fenetre = 0
+== 7. non-ASan (glibc, alloc=log)
+   bug 28 : open rc=0 | page_count step rc=11 err=malformed database schema (tr) | VACUUM rc=1 err=no such table: main.r_rowid ; fenetre A=0 R=0 F=46
+   autoindex alloc=log : open rc=0 | prepare rc=7 err=out of memory
+   autoindex alloc=xz : open rc=0 | prepare rc=7 err=out of memory
+   autoindex alloc=xzk : open rc=0 | prepare rc=7 err=out of memory
+
+== Reponse courte
+   - bug 28 : 0 allocation SQLite (A/R) entre la liberation du Btree/BtShared et la relecture,
+     sur le chemin standard et avec un vtab FTS5 ou FTS4 en transaction avant le R-Tree.
+     Sous XZone (bloc 80/160 o remis a zero + cookie/lien) : crash deterministe 0x28 dans
+     sqlite3BtreeCloseCursor (pBt->pCursor=0 -> pPrev=0 -> lecture pPrev->pNext a +0x28) :
+     c'est exactement le crash 0x28 observe sur iPhone par duper-cves. Aucun controle.
+   - e6289517ea : la collision appelle sqlite3OomFault (mallocFailed=1, lookaside sz=0) AVANT
+     la liberation -> aucune allocation SQLite ensuite ; le bloc Index de 176 o (bac 192) n'est
+     jamais recouvert. Sous XZone il est zero -> sqlite3StrICmp lit "" -> pas de crash,
+     resultat 'out of memory (7)'. Aucun controle, aucune fuite.
+

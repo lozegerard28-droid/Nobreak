@@ -1,0 +1,32 @@
+AddressSanitizer:DEADLYSIGNAL
+=================================================================
+==16382==ERROR: AddressSanitizer: SEGV on unknown address 0x000000000028 (pc 0x5aa92173d769 bp 0x7fffee0bf810 sp 0x7fffee0bf7e0 T0)
+==16382==The signal is caused by a READ memory access.
+==16382==Hint: address points to the zero page.
+    #0 0x5aa92173d769 in sqlite3BtreeCloseCursor /tmp/uaf-reuse-lab/sqlite3_marks.c:77943
+    #1 0x5aa92173d769 in sqlite3VdbeFreeCursorNN /tmp/uaf-reuse-lab/sqlite3_marks.c:90485
+    #2 0x5aa92173d9c9 in closeCursorsInFrame /tmp/uaf-reuse-lab/sqlite3_marks.c:90509
+    #3 0x5aa92173ef27 in closeAllCursors /tmp/uaf-reuse-lab/sqlite3_marks.c:90555
+    #4 0x5aa92173ef27 in sqlite3VdbeHalt /tmp/uaf-reuse-lab/sqlite3_marks.c:91048
+    #5 0x5aa92174111e in sqlite3VdbeReset /tmp/uaf-reuse-lab/sqlite3_marks.c:91307
+    #6 0x5aa92174125f in sqlite3_finalize /tmp/uaf-reuse-lab/sqlite3_marks.c:93630
+    #7 0x5aa9217414af in sqlite3_blob_close /tmp/uaf-reuse-lab/sqlite3_marks.c:106193
+    #8 0x5aa921741530 in nodeBlobReset /tmp/uaf-reuse-lab/sqlite3_marks.c:218821
+    #9 0x5aa921741603 in rtreeEndTransaction /tmp/uaf-reuse-lab/sqlite3_marks.c:221373
+    #10 0x5aa921741620 in rtreeRollback /tmp/uaf-reuse-lab/sqlite3_marks.c:221377
+    #11 0x5aa92161e7b7 in callFinaliser /tmp/uaf-reuse-lab/sqlite3_marks.c:162612
+    #12 0x5aa921713049 in sqlite3VtabRollback /tmp/uaf-reuse-lab/sqlite3_marks.c:162655
+    #13 0x5aa921713049 in sqlite3RollbackAll /tmp/uaf-reuse-lab/sqlite3_marks.c:188627
+    #14 0x5aa921740784 in sqlite3VdbeHalt /tmp/uaf-reuse-lab/sqlite3_marks.c:91149
+    #15 0x5aa9217ab767 in sqlite3VdbeExec /tmp/uaf-reuse-lab/sqlite3_marks.c:105749
+    #16 0x5aa9217ad0fe in sqlite3Step /tmp/uaf-reuse-lab/sqlite3_marks.c:94381
+    #17 0x5aa9217ad0fe in sqlite3_step /tmp/uaf-reuse-lab/sqlite3_marks.c:94442
+    #18 0x5aa9217adba0 in sqlite3_exec /tmp/uaf-reuse-lab/sqlite3_marks.c:142125
+    #19 0x5aa9215cbc2f in main /workspace/chats/1649b7e087be247c5252312a/Nobreak/agents/uaf-reuse-lab/harness.c:194
+    #20 0x7b28537db1c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #21 0x7b28537db28a in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #22 0x5aa9215caae4 in _start (/tmp/uaf-reuse-lab/harness_asan+0x38ae4) (BuildId: 446199a8066475ddd848ac4414ef36e643a0a12a)
+
+AddressSanitizer can not provide additional info.
+SUMMARY: AddressSanitizer: SEGV /tmp/uaf-reuse-lab/sqlite3_marks.c:77943 in sqlite3BtreeCloseCursor
+==16382==ABORTING

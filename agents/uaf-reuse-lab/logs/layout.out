@@ -1,0 +1,6 @@
+sizeof(Btree)=72 sharable=17 pBt=8 pNext=32
+sizeof(BtShared)=152 pCursor=16
+sizeof(BtCursor)=296 pNext=40 pBt=32
+sizeof(Index)=112 zName=0 pNext=40
+sizeof(Table)=120 pIndex=16
+sizeof(HashElem)=40 sizeof(VTable)=48 sizeof(Rtree)=968

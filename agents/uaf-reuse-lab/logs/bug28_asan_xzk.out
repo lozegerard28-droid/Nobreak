@@ -1,0 +1,3 @@
+open rc=0
+page_count step rc=11 err=malformed database schema (tr)
+VACUUM rc=1 err=no such table: main.r_rowid

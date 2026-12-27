@@ -1,0 +1,7 @@
+reader frees (line, addr): [(1346, '0x5e0f2a1c4a78'), (1354, '0x5e0f2a1c4b48'), (1360, '0x5e0f2a1c8fa8'), (1378, '0x5e0f2a1c57e8')]
+stale ADV reads (line, pIter, freed reader): [(1368, '0x5e0f2a1c4b16', '0x5e0f2a1c4a78'), (1370, '0x5e0f2a1c4bd6', '0x5e0f2a1c4b48')]
+allocations between the free of 0x5e0f2a1c4a78 (line 1346) and the first stale read (line 1368): 2
+   malloc line 1352 addr 0x5e0f2a1c4ec0 size 56
+   malloc line 1353 addr 0x5e0f2a1c4c90 size 24
+reuse after free (allocations returning the freed address after line 1346): none
+176..184-size class allocations in that window: []

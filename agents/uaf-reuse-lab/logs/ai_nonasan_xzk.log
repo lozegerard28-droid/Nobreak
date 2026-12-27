@@ -1,0 +1,451 @@
+@@ 1 ARM (nil)
+A 2 16 0x5c1c63a48500
+A 3 120 0x5c1c63a5b9f0
+A 4 8 0x5c1c63a5baa0
+A 5 16 0x5c1c63a5bae0
+A 6 8 0x5c1c63a5bb20
+R 7 0x5c1c63a5bae0 32 0x5c1c63a5bb60
+A 8 16 0x5c1c63a5bae0
+R 9 0x5c1c63a5bb60 48 0x5c1c63a5bbb0
+A 10 16 0x5c1c63a5bc10
+R 11 0x5c1c63a5bbb0 64 0x5c1c63a5bc50
+A 12 8 0x5c1c63a5bcc0
+R 13 0x5c1c63a5bc50 80 0x5c1c63a5bd00
+A 14 8 0x5c1c63a5bd80
+F 15 0x5c1c63a5bd80
+A 16 40 0x5c1c63a5bbb0
+@@ 17 parser:before_deleteNewTable (nil)
+@@ 18 finalize (nil)
+@@ 19 btree:enter 0x5c1c63a48c20
+@@ 20 btree:enter 0x5c1c63a48c20
+A 21 87360 0x5c1c63a5bdc0
+@@ 22 btree:enter 0x5c1c63a48c20
+@@ 23 btree:enter 0x5c1c63a48c20
+@@ 24 btree:enter 0x5c1c63a48c20
+@@ 25 btree:enter 0x5c1c63a48c20
+@@ 26 btree:enter 0x5c1c63a48c20
+@@ 27 btree:enter 0x5c1c63a48c20
+A 28 1400 0x5c1c63a71330
+@@ 29 parser:before_deleteNewTable (nil)
+A 30 8 0x5c1c63a5bd80
+A 31 120 0x5c1c63a71960
+A 32 8 0x5c1c63a71a10
+A 33 16 0x5c1c63a71a50
+A 34 40 0x5c1c63a71a90
+@@ 35 parser:before_deleteNewTable (nil)
+@@ 36 finalize (nil)
+A 37 80 0x5c1c63a71af0
+A 38 104 0x5c1c63a71b70
+A 39 80 0x5c1c63a71c10
+A 40 8 0x5c1c63a71c90
+A 41 32 0x5c1c63a5bb60
+A 42 176 0x5c1c63a71cd0
+@@ 43 createindex:hashinsert 0x5c1c63a71cd0
+A 44 40 0x5c1c63a71dc0
+@@ 45 createindex:no_collision (nil)
+@@ 46 createindex:exit (nil)
+F 47 0x5c1c63a71af0
+F 48 0x5c1c63a71b70
+F 49 0x5c1c63a71c90
+F 50 0x5c1c63a71c10
+F 51 0x5c1c63a5bb60
+@@ 52 parser:before_deleteNewTable (nil)
+@@ 53 finalize (nil)
+A 54 8 0x5c1c63a71c90
+A 55 120 0x5c1c63a71e20
+A 56 8 0x5c1c63a71ed0
+A 57 16 0x5c1c63a71f10
+A 58 32 0x5c1c63a5bb60
+A 59 80 0x5c1c63a71c10
+A 60 104 0x5c1c63a71b70
+A 61 176 0x5c1c63a71f50
+@@ 62 createindex:hashinsert 0x5c1c63a71f50
+A 63 40 0x5c1c63a72040
+@@ 64 createindex:no_collision (nil)
+@@ 65 createindex:exit (nil)
+F 66 0x5c1c63a71c10
+F 67 0x5c1c63a71b70
+F 68 0x5c1c63a5bb60
+A 69 8 0x5c1c63a720a0
+R 70 0x5c1c63a71f10 32 0x5c1c63a5bb60
+A 71 32 0x5c1c63a720e0
+A 72 80 0x5c1c63a71c10
+A 73 104 0x5c1c63a71b70
+A 74 176 0x5c1c63a72130
+@@ 75 createindex:hashinsert 0x5c1c63a72130
+A 76 40 0x5c1c63a72220
+@@ 77 createindex:no_collision (nil)
+@@ 78 createindex:exit (nil)
+F 79 0x5c1c63a71c10
+F 80 0x5c1c63a71b70
+F 81 0x5c1c63a720e0
+A 82 8 0x5c1c63a71f10
+R 83 0x5c1c63a5bb60 48 0x5c1c63a72280
+A 84 32 0x5c1c63a5bb60
+A 85 80 0x5c1c63a71c10
+A 86 104 0x5c1c63a71b70
+A 87 176 0x5c1c63a722e0
+@@ 88 createindex:hashinsert 0x5c1c63a722e0
+A 89 40 0x5c1c63a723d0
+@@ 90 createindex:no_collision (nil)
+@@ 91 createindex:exit (nil)
+F 92 0x5c1c63a71c10
+F 93 0x5c1c63a71b70
+F 94 0x5c1c63a5bb60
+A 95 8 0x5c1c63a72430
+R 96 0x5c1c63a72280 64 0x5c1c63a5bc50
+A 97 32 0x5c1c63a5bb60
+A 98 80 0x5c1c63a71c10
+A 99 104 0x5c1c63a71b70
+A 100 176 0x5c1c63a72470
+@@ 101 createindex:hashinsert 0x5c1c63a72470
+A 102 40 0x5c1c63a72280
+A 103 240 0x5c1c63a72560
+@@ 104 createindex:no_collision (nil)
+@@ 105 createindex:exit (nil)
+F 106 0x5c1c63a71c10
+F 107 0x5c1c63a71b70
+F 108 0x5c1c63a5bb60
+A 109 8 0x5c1c63a72690
+R 110 0x5c1c63a5bc50 80 0x5c1c63a71c10
+A 111 32 0x5c1c63a5bb60
+A 112 80 0x5c1c63a71af0
+A 113 104 0x5c1c63a71b70
+A 114 176 0x5c1c63a726d0
+@@ 115 createindex:hashinsert 0x5c1c63a726d0
+A 116 40 0x5c1c63a727c0
+@@ 117 createindex:no_collision (nil)
+@@ 118 createindex:exit (nil)
+F 119 0x5c1c63a71af0
+F 120 0x5c1c63a71b70
+F 121 0x5c1c63a5bb60
+A 122 8 0x5c1c63a72820
+R 123 0x5c1c63a71c10 96 0x5c1c63a72860
+A 124 32 0x5c1c63a5bb60
+A 125 80 0x5c1c63a71c10
+A 126 104 0x5c1c63a71b70
+A 127 176 0x5c1c63a728f0
+@@ 128 createindex:hashinsert 0x5c1c63a728f0
+A 129 40 0x5c1c63a729e0
+@@ 130 createindex:no_collision (nil)
+@@ 131 createindex:exit (nil)
+F 132 0x5c1c63a71c10
+F 133 0x5c1c63a71b70
+F 134 0x5c1c63a5bb60
+A 135 8 0x5c1c63a72a40
+R 136 0x5c1c63a72860 112 0x5c1c63a71b70
+A 137 32 0x5c1c63a5bb60
+A 138 80 0x5c1c63a71c10
+A 139 104 0x5c1c63a72a80
+A 140 176 0x5c1c63a72b20
+@@ 141 createindex:hashinsert 0x5c1c63a72b20
+A 142 40 0x5c1c63a72c10
+@@ 143 createindex:no_collision (nil)
+@@ 144 createindex:exit (nil)
+F 145 0x5c1c63a71c10
+F 146 0x5c1c63a72a80
+F 147 0x5c1c63a5bb60
+A 148 8 0x5c1c63a72c70
+R 149 0x5c1c63a71b70 128 0x5c1c63a72cb0
+A 150 32 0x5c1c63a5bb60
+A 151 80 0x5c1c63a71c10
+A 152 104 0x5c1c63a71b70
+A 153 176 0x5c1c63a72d60
+@@ 154 createindex:hashinsert 0x5c1c63a72d60
+A 155 40 0x5c1c63a72e50
+@@ 156 createindex:no_collision (nil)
+@@ 157 createindex:exit (nil)
+F 158 0x5c1c63a71c10
+F 159 0x5c1c63a71b70
+F 160 0x5c1c63a5bb60
+A 161 8 0x5c1c63a72eb0
+R 162 0x5c1c63a72cb0 144 0x5c1c63a72ef0
+A 163 32 0x5c1c63a5bb60
+A 164 80 0x5c1c63a71c10
+A 165 104 0x5c1c63a71b70
+A 166 176 0x5c1c63a72fc0
+@@ 167 createindex:hashinsert 0x5c1c63a72fc0
+A 168 40 0x5c1c63a730b0
+@@ 169 createindex:no_collision (nil)
+@@ 170 createindex:exit (nil)
+F 171 0x5c1c63a71c10
+F 172 0x5c1c63a71b70
+F 173 0x5c1c63a5bb60
+A 174 8 0x5c1c63a73110
+A 175 32 0x5c1c63a5bb60
+A 176 80 0x5c1c63a71c10
+A 177 104 0x5c1c63a71b70
+A 178 176 0x5c1c63a73150
+@@ 179 createindex:hashinsert 0x5c1c63a73150
+@@ 180 createindex:collision 0x5c1c63a71cd0
+@@ 181 oomfault 0x5c1c63a48540
+@@ 182 oomfault 0x5c1c63a48540
+@@ 183 createindex:exit 0x5c1c63a73150
+@@ 184 freeindex:enter 0x5c1c63a73150
+@@ 185 freeindex:free 0x5c1c63a73150
+F 186 0x5c1c63a73150
+@@ 187 freeindex:freed 0x5c1c63a73150
+F 188 0x5c1c63a71c10
+F 189 0x5c1c63a71b70
+F 190 0x5c1c63a5bb60
+@@ 191 parser:before_deleteNewTable 0x5c1c63a71e20
+@@ 192 deletetable:enter 0x5c1c63a71e20
+@@ 193 deletetable:idx_lookup 0x5c1c63a72fc0
+F 194 0x5c1c63a730b0
+@@ 195 deletetable:idx_lookup_done 0x5c1c63a72fc0
+@@ 196 freeindex:enter 0x5c1c63a72fc0
+@@ 197 freeindex:free 0x5c1c63a72fc0
+F 198 0x5c1c63a72fc0
+@@ 199 freeindex:freed 0x5c1c63a72fc0
+@@ 200 deletetable:idx_lookup 0x5c1c63a72d60
+F 201 0x5c1c63a72e50
+@@ 202 deletetable:idx_lookup_done 0x5c1c63a72d60
+@@ 203 freeindex:enter 0x5c1c63a72d60
+@@ 204 freeindex:free 0x5c1c63a72d60
+F 205 0x5c1c63a72d60
+@@ 206 freeindex:freed 0x5c1c63a72d60
+@@ 207 deletetable:idx_lookup 0x5c1c63a72b20
+F 208 0x5c1c63a72c10
+@@ 209 deletetable:idx_lookup_done 0x5c1c63a72b20
+@@ 210 freeindex:enter 0x5c1c63a72b20
+@@ 211 freeindex:free 0x5c1c63a72b20
+F 212 0x5c1c63a72b20
+@@ 213 freeindex:freed 0x5c1c63a72b20
+@@ 214 deletetable:idx_lookup 0x5c1c63a728f0
+F 215 0x5c1c63a729e0
+@@ 216 deletetable:idx_lookup_done 0x5c1c63a728f0
+@@ 217 freeindex:enter 0x5c1c63a728f0
+@@ 218 freeindex:free 0x5c1c63a728f0
+F 219 0x5c1c63a728f0
+@@ 220 freeindex:freed 0x5c1c63a728f0
+@@ 221 deletetable:idx_lookup 0x5c1c63a726d0
+F 222 0x5c1c63a727c0
+@@ 223 deletetable:idx_lookup_done 0x5c1c63a726d0
+@@ 224 freeindex:enter 0x5c1c63a726d0
+@@ 225 freeindex:free 0x5c1c63a726d0
+F 226 0x5c1c63a726d0
+@@ 227 freeindex:freed 0x5c1c63a726d0
+@@ 228 deletetable:idx_lookup 0x5c1c63a72470
+F 229 0x5c1c63a72280
+@@ 230 deletetable:idx_lookup_done 0x5c1c63a72470
+@@ 231 freeindex:enter 0x5c1c63a72470
+@@ 232 freeindex:free 0x5c1c63a72470
+F 233 0x5c1c63a72470
+@@ 234 freeindex:freed 0x5c1c63a72470
+@@ 235 deletetable:idx_lookup 0x5c1c63a722e0
+F 236 0x5c1c63a723d0
+@@ 237 deletetable:idx_lookup_done 0x5c1c63a722e0
+@@ 238 freeindex:enter 0x5c1c63a722e0
+@@ 239 freeindex:free 0x5c1c63a722e0
+F 240 0x5c1c63a722e0
+@@ 241 freeindex:freed 0x5c1c63a722e0
+@@ 242 deletetable:idx_lookup 0x5c1c63a72130
+F 243 0x5c1c63a72220
+@@ 244 deletetable:idx_lookup_done 0x5c1c63a72130
+@@ 245 freeindex:enter 0x5c1c63a72130
+@@ 246 freeindex:free 0x5c1c63a72130
+F 247 0x5c1c63a72130
+@@ 248 freeindex:freed 0x5c1c63a72130
+@@ 249 deletetable:idx_lookup 0x5c1c63a71f50
+F 250 0x5c1c63a72040
+@@ 251 deletetable:idx_lookup_done 0x5c1c63a71f50
+@@ 252 freeindex:enter 0x5c1c63a71f50
+@@ 253 freeindex:free 0x5c1c63a71f50
+F 254 0x5c1c63a71f50
+@@ 255 freeindex:freed 0x5c1c63a71f50
+F 256 0x5c1c63a71ed0
+F 257 0x5c1c63a720a0
+F 258 0x5c1c63a71f10
+F 259 0x5c1c63a72430
+F 260 0x5c1c63a72690
+F 261 0x5c1c63a72820
+F 262 0x5c1c63a72a40
+F 263 0x5c1c63a72c70
+F 264 0x5c1c63a72eb0
+F 265 0x5c1c63a73110
+F 266 0x5c1c63a72ef0
+F 267 0x5c1c63a71c90
+F 268 0x5c1c63a71e20
+@@ 269 oomfault 0x5c1c63a48540
+@@ 270 finalize (nil)
+@@ 271 oomfault 0x5c1c63a48540
+@@ 272 vdbeerror 0x5c1c63a56610
+@@ 273 oomfault 0x5c1c63a48540
+@@ 274 vdbeerror 0x5c1c63a56610
+@@ 275 oomfault 0x5c1c63a48540
+@@ 276 vdbehalt 0x5c1c63a56610
+@@ 277 closecursor:enter 0x5c1c63a55d50
+@@ 278 closecursor:pBtree 0x5c1c63a48c20
+@@ 279 closecursor:pBt 0x5c1c63a48ca0
+@@ 280 btree:enter 0x5c1c63a48c20
+@@ 281 closecursor:after_enter 0x5c1c63a48ca0
+@@ 282 rollbackall 0x5c1c63a48540
+@@ 283 btree:rollback 0x5c1c63a48c20
+@@ 284 btree:enter 0x5c1c63a48c20
+@@ 285 btree:enter 0x5c1c63a48c20
+@@ 286 vtab:rollback 0x5c1c63a48540
+@@ 287 rollbackall 0x5c1c63a48540
+@@ 288 btree:rollback 0x5c1c63a48c20
+@@ 289 btree:enter 0x5c1c63a48c20
+@@ 290 vtab:rollback 0x5c1c63a48540
+F 291 0x5c1c63a71330
+@@ 292 initone:after_exec (nil)
+@@ 293 initone:check (nil)
+@@ 294 btree:enter 0x5c1c63a48c20
+@@ 295 oomfault 0x5c1c63a48540
+@@ 296 oomfault 0x5c1c63a48540
+F 297 0x5c1c63a72560
+F 298 0x5c1c63a71dc0
+@@ 299 deletetable:enter 0x5c1c63a71960
+@@ 300 deletetable:idx_lookup 0x5c1c63a71cd0
+@@ 301 deletetable:idx_lookup_done 0x5c1c63a71cd0
+@@ 302 freeindex:enter 0x5c1c63a71cd0
+@@ 303 freeindex:free 0x5c1c63a71cd0
+F 304 0x5c1c63a71cd0
+@@ 305 freeindex:freed 0x5c1c63a71cd0
+F 306 0x5c1c63a71a10
+F 307 0x5c1c63a71a50
+F 308 0x5c1c63a5bd80
+F 309 0x5c1c63a71960
+@@ 310 deletetable:enter 0x5c1c63a5b9f0
+F 311 0x5c1c63a5baa0
+F 312 0x5c1c63a5bb20
+F 313 0x5c1c63a5bae0
+F 314 0x5c1c63a5bc10
+F 315 0x5c1c63a5bcc0
+F 316 0x5c1c63a5bd00
+F 317 0x5c1c63a48500
+F 318 0x5c1c63a5b9f0
+F 319 0x5c1c63a71a90
+F 320 0x5c1c63a5bbb0
+@@ 321 parser:before_deleteNewTable (nil)
+@@ 322 vtab:rollback 0x5c1c63a48540
+@@ 323 rollbackall 0x5c1c63a48540
+@@ 324 btree:rollback 0x5c1c63a48c20
+@@ 325 btree:enter 0x5c1c63a48c20
+@@ 326 vtab:rollback 0x5c1c63a48540
+@@ 327 resetallschemas:enter 0x5c1c63a48540
+@@ 328 resetallschemas:exit 0x5c1c63a48540
+@@ 329 btree:close:enter 0x5c1c63a48c20
+@@ 330 btree:close:enter_pBt 0x5c1c63a48ca0
+@@ 331 btree:enter 0x5c1c63a48c20
+@@ 332 btree:rollback 0x5c1c63a48c20
+@@ 333 btree:enter 0x5c1c63a48c20
+F 334 0x5c1c63a49710
+F 335 0x5c1c63a49690
+F 336 0x5c1c63a49650
+F 337 0x5c1c63a49770
+F 338 0x5c1c63a5bdc0
+F 339 0x5c1c63a4ac90
+F 340 0x5c1c63a4aba0
+F 341 0x5c1c63a492a0
+F 342 0x5c1c63a4b4c0
+@@ 343 btree:close:free_BtShared 0x5c1c63a48ca0
+F 344 0x5c1c63a48ca0
+@@ 345 btree:close:freed_BtShared 0x5c1c63a48ca0
+@@ 346 btree:close:free_Btree 0x5c1c63a48c20
+F 347 0x5c1c63a48c20
+@@ 348 btree:close:freed_Btree 0x5c1c63a48c20
+F 349 0x5c1c63a4d830
+F 350 0x5c1c63a4d470
+F 351 0x5c1c63a4d390
+F 352 0x5c1c63a4d920
+F 353 0x5c1c63a4d650
+F 354 0x5c1c63a4ce50
+F 355 0x5c1c63a4ce90
+F 356 0x5c1c63a4cee0
+F 357 0x5c1c63a4cc70
+F 358 0x5c1c63a4ccb0
+F 359 0x5c1c63a4cd00
+F 360 0x5c1c63a4d740
+F 361 0x5c1c63a4ca80
+F 362 0x5c1c63a4cac0
+F 363 0x5c1c63a4cb10
+F 364 0x5c1c63a4d560
+F 365 0x5c1c63a4c380
+F 366 0x5c1c63a4c3c0
+F 367 0x5c1c63a4c410
+F 368 0x5c1c63a4c260
+F 369 0x5c1c63a4c2a0
+F 370 0x5c1c63a4c2f0
+F 371 0x5c1c63a4bfb0
+F 372 0x5c1c63a4bff0
+F 373 0x5c1c63a4c040
+F 374 0x5c1c63a4b620
+F 375 0x5c1c63a4b660
+F 376 0x5c1c63a4b6b0
+F 377 0x5c1c63a4bcd0
+F 378 0x5c1c63a4bd10
+F 379 0x5c1c63a4bd60
+F 380 0x5c1c63a4bc40
+F 381 0x5c1c63a4bb50
+F 382 0x5c1c63a4be40
+F 383 0x5c1c63a4be80
+F 384 0x5c1c63a4bed0
+F 385 0x5c1c63a4c130
+F 386 0x5c1c63a4d8c0
+F 387 0x5c1c63a4d500
+F 388 0x5c1c63a4d410
+F 389 0x5c1c63a4d9b0
+F 390 0x5c1c63a4d6e0
+F 391 0x5c1c63a4cf70
+F 392 0x5c1c63a4cd80
+F 393 0x5c1c63a4d7d0
+F 394 0x5c1c63a4cba0
+F 395 0x5c1c63a4d5f0
+F 396 0x5c1c63a4c4a0
+F 397 0x5c1c63a4c0d0
+F 398 0x5c1c63a4b730
+F 399 0x5c1c63a4bde0
+F 400 0x5c1c63a4bbe0
+F 401 0x5c1c63a4bf50
+F 402 0x5c1c63a48b10
+F 403 0x5c1c63a48a00
+F 404 0x5c1c63a488f0
+F 405 0x5c1c63a48bc0
+F 406 0x5c1c63a48ab0
+F 407 0x5c1c63a489a0
+F 408 0x5c1c63a4dd50
+F 409 0x5c1c63a4d2c0
+F 410 0x5c1c63a4dbb0
+F 411 0x5c1c63a4da10
+F 412 0x5c1c63a4cfd0
+F 413 0x5c1c63a4cde0
+F 414 0x5c1c63a4cc00
+F 415 0x5c1c63a4ca10
+F 416 0x5c1c63a4d220
+F 417 0x5c1c63a4d180
+F 418 0x5c1c63a4d0e0
+F 419 0x5c1c63a4d040
+F 420 0x5c1c63a4c770
+F 421 0x5c1c63a4c810
+F 422 0x5c1c63a4dc80
+F 423 0x5c1c63a4dae0
+F 424 0x5c1c63a4b790
+F 425 0x5c1c63a4c500
+F 426 0x5c1c63a4c5d0
+F 427 0x5c1c63a4b8c0
+F 428 0x5c1c63a4bb10
+F 429 0x5c1c63a4bab0
+F 430 0x5c1c63a4ba70
+F 431 0x5c1c63a4ba10
+F 432 0x5c1c63a4b9d0
+F 433 0x5c1c63a4b970
+F 434 0x5c1c63a4b860
+F 435 0x5c1c63a4c6a0
+F 436 0x5c1c63a4c8e0
+F 437 0x5c1c63a4ddc0
+F 438 0x5c1c63a4d330
+F 439 0x5c1c63a4dc20
+F 440 0x5c1c63a4da80
+F 441 0x5c1c63a4c880
+F 442 0x5c1c63a4dcf0
+F 443 0x5c1c63a4db50
+F 444 0x5c1c63a4b800
+F 445 0x5c1c63a4c570
+F 446 0x5c1c63a4c640
+F 447 0x5c1c63a4c710
+F 448 0x5c1c63a4b570
+F 449 0x5c1c63a484a0
+F 450 0x5c1c63a4de20
+F 451 0x5c1c63a48540

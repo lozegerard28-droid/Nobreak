@@ -1,0 +1,100 @@
+=================================================================
+==16381==ERROR: AddressSanitizer: heap-use-after-free on address 0x507000000ab1 at pc 0x57140662445f bp 0x7ffc3bce9b70 sp 0x7ffc3bce9b60
+READ of size 1 at 0x507000000ab1 thread T0
+    #0 0x57140662445e in sqlite3BtreeEnter /tmp/uaf-reuse-lab/sqlite3_marks.c:72877
+    #1 0x57140674956e in sqlite3BtreeCloseCursor /tmp/uaf-reuse-lab/sqlite3_marks.c:77935
+    #2 0x57140674956e in sqlite3VdbeFreeCursorNN /tmp/uaf-reuse-lab/sqlite3_marks.c:90485
+    #3 0x5714067499c9 in closeCursorsInFrame /tmp/uaf-reuse-lab/sqlite3_marks.c:90509
+    #4 0x57140674af27 in closeAllCursors /tmp/uaf-reuse-lab/sqlite3_marks.c:90555
+    #5 0x57140674af27 in sqlite3VdbeHalt /tmp/uaf-reuse-lab/sqlite3_marks.c:91048
+    #6 0x57140674d11e in sqlite3VdbeReset /tmp/uaf-reuse-lab/sqlite3_marks.c:91307
+    #7 0x57140674d25f in sqlite3_finalize /tmp/uaf-reuse-lab/sqlite3_marks.c:93630
+    #8 0x57140674d4af in sqlite3_blob_close /tmp/uaf-reuse-lab/sqlite3_marks.c:106193
+    #9 0x57140674d530 in nodeBlobReset /tmp/uaf-reuse-lab/sqlite3_marks.c:218821
+    #10 0x57140674d603 in rtreeEndTransaction /tmp/uaf-reuse-lab/sqlite3_marks.c:221373
+    #11 0x57140674d620 in rtreeRollback /tmp/uaf-reuse-lab/sqlite3_marks.c:221377
+    #12 0x57140662a7b7 in callFinaliser /tmp/uaf-reuse-lab/sqlite3_marks.c:162612
+    #13 0x57140671f049 in sqlite3VtabRollback /tmp/uaf-reuse-lab/sqlite3_marks.c:162655
+    #14 0x57140671f049 in sqlite3RollbackAll /tmp/uaf-reuse-lab/sqlite3_marks.c:188627
+    #15 0x57140674c784 in sqlite3VdbeHalt /tmp/uaf-reuse-lab/sqlite3_marks.c:91149
+    #16 0x5714067b7767 in sqlite3VdbeExec /tmp/uaf-reuse-lab/sqlite3_marks.c:105749
+    #17 0x5714067b90fe in sqlite3Step /tmp/uaf-reuse-lab/sqlite3_marks.c:94381
+    #18 0x5714067b90fe in sqlite3_step /tmp/uaf-reuse-lab/sqlite3_marks.c:94442
+    #19 0x5714067b9ba0 in sqlite3_exec /tmp/uaf-reuse-lab/sqlite3_marks.c:142125
+    #20 0x5714065d7c2f in main /workspace/chats/1649b7e087be247c5252312a/Nobreak/agents/uaf-reuse-lab/harness.c:194
+    #21 0x75e96739e1c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #22 0x75e96739e28a in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #23 0x5714065d6ae4 in _start (/tmp/uaf-reuse-lab/harness_asan+0x38ae4) (BuildId: 446199a8066475ddd848ac4414ef36e643a0a12a)
+
+0x507000000ab1 is located 17 bytes inside of 72-byte region [0x507000000aa0,0x507000000ae8)
+freed by thread T0 here:
+    #0 0x75e96776c4d8 in free ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:52
+    #1 0x5714065d7305 in xf /workspace/chats/1649b7e087be247c5252312a/Nobreak/agents/uaf-reuse-lab/harness.c:129
+    #2 0x571406629343 in sqlite3_free /tmp/uaf-reuse-lab/sqlite3_marks.c:31847
+    #3 0x5714067484d5 in sqlite3BtreeClose /tmp/uaf-reuse-lab/sqlite3_marks.c:76072
+    #4 0x57140679e0ce in sqlite3RunVacuum /tmp/uaf-reuse-lab/sqlite3_marks.c:161612
+    #5 0x5714067b4213 in sqlite3VdbeExec /tmp/uaf-reuse-lab/sqlite3_marks.c:104596
+    #6 0x5714067b90fe in sqlite3Step /tmp/uaf-reuse-lab/sqlite3_marks.c:94381
+    #7 0x5714067b90fe in sqlite3_step /tmp/uaf-reuse-lab/sqlite3_marks.c:94442
+    #8 0x5714067b9ba0 in sqlite3_exec /tmp/uaf-reuse-lab/sqlite3_marks.c:142125
+    #9 0x5714065d7c2f in main /workspace/chats/1649b7e087be247c5252312a/Nobreak/agents/uaf-reuse-lab/harness.c:194
+    #10 0x75e96739e1c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #11 0x75e96739e28a in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #12 0x5714065d6ae4 in _start (/tmp/uaf-reuse-lab/harness_asan+0x38ae4) (BuildId: 446199a8066475ddd848ac4414ef36e643a0a12a)
+
+previously allocated by thread T0 here:
+    #0 0x75e96776d9c7 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0x5714065d70f6 in xm /workspace/chats/1649b7e087be247c5252312a/Nobreak/agents/uaf-reuse-lab/harness.c:122
+    #2 0x5714066342bb in mallocWithAlarm /tmp/uaf-reuse-lab/sqlite3_marks.c:31725
+    #3 0x5714066342bb in sqlite3Malloc /tmp/uaf-reuse-lab/sqlite3_marks.c:31750
+    #4 0x57140663a95d in sqlite3MallocZero /tmp/uaf-reuse-lab/sqlite3_marks.c:32029
+    #5 0x5714067409eb in sqlite3BtreeOpen /tmp/uaf-reuse-lab/sqlite3_marks.c:75670
+    #6 0x57140680a0b3 in attachFunc /tmp/uaf-reuse-lab/sqlite3_marks.c:125601
+    #7 0x5714067b6732 in sqlite3VdbeExec /tmp/uaf-reuse-lab/sqlite3_marks.c:105315
+    #8 0x5714067b90fe in sqlite3Step /tmp/uaf-reuse-lab/sqlite3_marks.c:94381
+    #9 0x5714067b90fe in sqlite3_step /tmp/uaf-reuse-lab/sqlite3_marks.c:94442
+    #10 0x57140680e72e in execSql /tmp/uaf-reuse-lab/sqlite3_marks.c:161232
+    #11 0x57140680e9c1 in execSqlF /tmp/uaf-reuse-lab/sqlite3_marks.c:161263
+    #12 0x57140679d641 in sqlite3RunVacuum /tmp/uaf-reuse-lab/sqlite3_marks.c:161420
+    #13 0x5714067b4213 in sqlite3VdbeExec /tmp/uaf-reuse-lab/sqlite3_marks.c:104596
+    #14 0x5714067b90fe in sqlite3Step /tmp/uaf-reuse-lab/sqlite3_marks.c:94381
+    #15 0x5714067b90fe in sqlite3_step /tmp/uaf-reuse-lab/sqlite3_marks.c:94442
+    #16 0x5714067b9ba0 in sqlite3_exec /tmp/uaf-reuse-lab/sqlite3_marks.c:142125
+    #17 0x5714065d7c2f in main /workspace/chats/1649b7e087be247c5252312a/Nobreak/agents/uaf-reuse-lab/harness.c:194
+    #18 0x75e96739e1c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #19 0x75e96739e28a in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #20 0x5714065d6ae4 in _start (/tmp/uaf-reuse-lab/harness_asan+0x38ae4) (BuildId: 446199a8066475ddd848ac4414ef36e643a0a12a)
+
+SUMMARY: AddressSanitizer: heap-use-after-free /tmp/uaf-reuse-lab/sqlite3_marks.c:72877 in sqlite3BtreeEnter
+Shadow bytes around the buggy address:
+  0x507000000800: fd fd fd fd fd fd fd fd fd fa fa fa fa fa fd fd
+  0x507000000880: fd fd fd fd fd fd fd fa fa fa fa fa fd fd fd fd
+  0x507000000900: fd fd fd fd fd fa fa fa fa fa fd fd fd fd fd fd
+  0x507000000980: fd fd fd fd fa fa fa fa fd fd fd fd fd fd fd fd
+  0x507000000a00: fd fd fa fa fa fa fd fd fd fd fd fd fd fd fd fd
+=>0x507000000a80: fa fa fa fa fd fd[fd]fd fd fd fd fd fd fa fa fa
+  0x507000000b00: fa fa fd fd fd fd fd fd fd fd fd fd fa fa fa fa
+  0x507000000b80: fd fd fd fd fd fd fd fd fd fd fa fa fa fa fd fd
+  0x507000000c00: fd fd fd fd fd fd fd fd fa fa fa fa fd fd fd fd
+  0x507000000c80: fd fd fd fd fd fd fa fa fa fa fd fd fd fd fd fd
+  0x507000000d00: fd fd fd fd fa fa fa fa fd fd fd fd fd fd fd fd
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==16381==ABORTING

@@ -1,0 +1,1 @@
+VACUUM main INTO '/tmp/fts3-119372/out_dbg.db': rc=0 extended=0 err=(none)

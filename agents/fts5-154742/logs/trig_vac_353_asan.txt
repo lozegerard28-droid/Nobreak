@@ -1,0 +1,96 @@
+=================================================================
+==16422==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x50d000001928 at pc 0x7323953e342e bp 0x7ffd08b7b670 sp 0x7ffd08b7ae18
+READ of size 130 at 0x50d000001928 thread T0
+    #0 0x7323953e342d in memcpy ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors_memintrinsics.inc:115
+    #1 0x632c431ec8dc in memcpy /usr/include/x86_64-linux-gnu/bits/string_fortified.h:29
+    #2 0x632c431ec8dc in fts5FlushOneHash /tmp/nb-sq/sqlite-amalgamation-3530000/sqlite3.c:255782
+    #3 0x632c431ec8dc in fts5IndexFlush /tmp/nb-sq/sqlite-amalgamation-3530000/sqlite3.c:255861
+    #4 0x632c431ed6cd in sqlite3Fts5IndexSync /tmp/nb-sq/sqlite-amalgamation-3530000/sqlite3.c:256858
+    #5 0x632c431ed6cd in sqlite3Fts5StorageSync /tmp/nb-sq/sqlite-amalgamation-3530000/sqlite3.c:264991
+    #6 0x632c431ed7b9 in sqlite3Fts5FlushToDisk /tmp/nb-sq/sqlite-amalgamation-3530000/sqlite3.c:262752
+    #7 0x632c432001ff in fts5SpecialInsert /tmp/nb-sq/sqlite-amalgamation-3530000/sqlite3.c:261409
+    #8 0x632c432001ff in fts5UpdateMethod /tmp/nb-sq/sqlite-amalgamation-3530000/sqlite3.c:261587
+    #9 0x632c43153008 in sqlite3VdbeExec /tmp/nb-sq/sqlite-amalgamation-3530000/sqlite3.c:105163
+    #10 0x632c43155da6 in sqlite3Step /tmp/nb-sq/sqlite-amalgamation-3530000/sqlite3.c:94365
+    #11 0x632c43155da6 in sqlite3_step /tmp/nb-sq/sqlite-amalgamation-3530000/sqlite3.c:94426
+    #12 0x632c431aab77 in execSql /tmp/nb-sq/sqlite-amalgamation-3530000/sqlite3.c:161201
+    #13 0x632c431aabeb in execSql /tmp/nb-sq/sqlite-amalgamation-3530000/sqlite3.c:161212
+    #14 0x632c431aae0a in execSqlF /tmp/nb-sq/sqlite-amalgamation-3530000/sqlite3.c:161232
+    #15 0x632c4313ac77 in sqlite3RunVacuum /tmp/nb-sq/sqlite-amalgamation-3530000/sqlite3.c:161479
+    #16 0x632c4315106b in sqlite3VdbeExec /tmp/nb-sq/sqlite-amalgamation-3530000/sqlite3.c:104580
+    #17 0x632c43155da6 in sqlite3Step /tmp/nb-sq/sqlite-amalgamation-3530000/sqlite3.c:94365
+    #18 0x632c43155da6 in sqlite3_step /tmp/nb-sq/sqlite-amalgamation-3530000/sqlite3.c:94426
+    #19 0x632c43263dbb in sqlite3_format_query_result /tmp/nb-sq/sqlite-amalgamation-3530000/shell.c:3877
+    #20 0x632c43274b41 in shell_exec /tmp/nb-sq/sqlite-amalgamation-3530000/shell.c:26620
+    #21 0x632c4327bc9a in runOneSqlLine /tmp/nb-sq/sqlite-amalgamation-3530000/shell.c:35778
+    #22 0x632c43291143 in main /tmp/nb-sq/sqlite-amalgamation-3530000/shell.c:37015
+    #23 0x7323950161c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #24 0x73239501628a in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #25 0x632c42f79fa4 in _start (/tmp/fts5-154742/bin/sqlite3_353_asan+0x5ffa4) (BuildId: d18bde26ce943d140f1546dabbc34b99a1cd17d0)
+
+0x50d000001928 is located 0 bytes after 136-byte region [0x50d0000018a0,0x50d000001928)
+allocated by thread T0 here:
+    #0 0x7323953e59c7 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0x632c4302b791 in sqlite3MemMalloc /tmp/nb-sq/sqlite-amalgamation-3530000/sqlite3.c:28005
+    #2 0x632c42fd4439 in mallocWithAlarm /tmp/nb-sq/sqlite-amalgamation-3530000/sqlite3.c:31724
+    #3 0x632c42fd4439 in sqlite3Malloc /tmp/nb-sq/sqlite-amalgamation-3530000/sqlite3.c:31749
+    #4 0x632c43067af9 in sqlite3_malloc64 /tmp/nb-sq/sqlite-amalgamation-3530000/sqlite3.c:31773
+    #5 0x632c43089079 in sqlite3Fts5HashWrite /tmp/nb-sq/sqlite-amalgamation-3530000/sqlite3.c:249749
+    #6 0x632c430897de in sqlite3Fts5IndexWrite /tmp/nb-sq/sqlite-amalgamation-3530000/sqlite3.c:257035
+    #7 0x632c430897de in fts5StorageInsertCallback /tmp/nb-sq/sqlite-amalgamation-3530000/sqlite3.c:263964
+    #8 0x632c43072beb in fts5UnicodeTokenize /tmp/nb-sq/sqlite-amalgamation-3530000/sqlite3.c:265568
+    #9 0x632c43091ce5 in sqlite3Fts5Tokenize /tmp/nb-sq/sqlite-amalgamation-3530000/sqlite3.c:245863
+    #10 0x632c431f8a04 in sqlite3Fts5StorageIndexInsert /tmp/nb-sq/sqlite-amalgamation-3530000/sqlite3.c:264582
+    #11 0x632c431f8d4c in fts5StorageInsert /tmp/nb-sq/sqlite-amalgamation-3530000/sqlite3.c:261459
+    #12 0x632c432005ac in fts5UpdateMethod /tmp/nb-sq/sqlite-amalgamation-3530000/sqlite3.c:261649
+    #13 0x632c43153008 in sqlite3VdbeExec /tmp/nb-sq/sqlite-amalgamation-3530000/sqlite3.c:105163
+    #14 0x632c43155da6 in sqlite3Step /tmp/nb-sq/sqlite-amalgamation-3530000/sqlite3.c:94365
+    #15 0x632c43155da6 in sqlite3_step /tmp/nb-sq/sqlite-amalgamation-3530000/sqlite3.c:94426
+    #16 0x632c431aab77 in execSql /tmp/nb-sq/sqlite-amalgamation-3530000/sqlite3.c:161201
+    #17 0x632c431aabeb in execSql /tmp/nb-sq/sqlite-amalgamation-3530000/sqlite3.c:161212
+    #18 0x632c431aae0a in execSqlF /tmp/nb-sq/sqlite-amalgamation-3530000/sqlite3.c:161232
+    #19 0x632c4313ac77 in sqlite3RunVacuum /tmp/nb-sq/sqlite-amalgamation-3530000/sqlite3.c:161479
+    #20 0x632c4315106b in sqlite3VdbeExec /tmp/nb-sq/sqlite-amalgamation-3530000/sqlite3.c:104580
+    #21 0x632c43155da6 in sqlite3Step /tmp/nb-sq/sqlite-amalgamation-3530000/sqlite3.c:94365
+    #22 0x632c43155da6 in sqlite3_step /tmp/nb-sq/sqlite-amalgamation-3530000/sqlite3.c:94426
+    #23 0x632c43263dbb in sqlite3_format_query_result /tmp/nb-sq/sqlite-amalgamation-3530000/shell.c:3877
+    #24 0x632c43274b41 in shell_exec /tmp/nb-sq/sqlite-amalgamation-3530000/shell.c:26620
+    #25 0x632c4327bc9a in runOneSqlLine /tmp/nb-sq/sqlite-amalgamation-3530000/shell.c:35778
+    #26 0x632c43291143 in main /tmp/nb-sq/sqlite-amalgamation-3530000/shell.c:37015
+    #27 0x7323950161c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #28 0x73239501628a in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #29 0x632c42f79fa4 in _start (/tmp/fts5-154742/bin/sqlite3_353_asan+0x5ffa4) (BuildId: d18bde26ce943d140f1546dabbc34b99a1cd17d0)
+
+SUMMARY: AddressSanitizer: heap-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors_memintrinsics.inc:115 in memcpy
+Shadow bytes around the buggy address:
+  0x50d000001680: fd fd fd fd fd fd fd fa fa fa fa fa fa fa fa fa
+  0x50d000001700: fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd
+  0x50d000001780: fd fa fa fa fa fa fa fa fa fa 00 00 00 00 00 00
+  0x50d000001800: 00 00 00 00 00 00 00 00 00 00 00 fa fa fa fa fa
+  0x50d000001880: fa fa fa fa 00 00 00 00 00 00 00 00 00 00 00 00
+=>0x50d000001900: 00 00 00 00 00[fa]fa fa fa fa fa fa fa fa fd fd
+  0x50d000001980: fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fa
+  0x50d000001a00: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x50d000001a80: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x50d000001b00: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x50d000001b80: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==16422==ABORTING

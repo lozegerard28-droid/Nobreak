@@ -1,0 +1,1 @@
+CREATE TABLE IF NOT EXISTS pwn AS SELECT snippet(ft0,'') FROM ft0 WHERE ft0 MATCH '"a" OR "" bbb NEAR 0 NEAR 1'

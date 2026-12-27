@@ -1,0 +1,30 @@
+# mtrace summary: SEGNEW / SEGFREE / FINDPOS / ADV lines + any allocation of size 176..184 bytes
+[dbg] SEGNEW p=0x5d20d21807e8 alloc=179 nRoot=23 iStart=0 iEnd=0
+[dbg] SEGNEW p=0x5d20d217fa78 alloc=179 nRoot=23 iStart=0 iEnd=0
+[dbg] SEGNEW p=0x5d20d217fb48 alloc=179 nRoot=23 iStart=0 iEnd=0
+[dbg] SEGNEW p=0x5d20d2183fa8 alloc=179 nRoot=23 iStart=0 iEnd=0
+[dbg] FINDPOS iPhrase=0 pCsr=0x5d20d218087c
+[dbg] FINDPOS iPhrase=0 pHead=0x5d20d218087d iHead=2
+[dbg] FINDPOS iPhrase=1 pCsr=(nil)
+[dbg] FINDPOS iPhrase=2 pCsr=0x5d20d217fb15
+[dbg] FINDPOS iPhrase=2 pHead=0x5d20d217fb16 iHead=1
+[dbg] FINDPOS iPhrase=3 pCsr=0x5d20d217fbd5
+[dbg] FINDPOS iPhrase=3 pHead=0x5d20d217fbd6 iHead=0
+[dbg] SEGFREE p=0x5d20d217fa78 rootOnly=1 aNode=(nil) nNode=23
+[dbg] SEGFREE p=0x5d20d217fb48 rootOnly=1 aNode=(nil) nNode=23
+[dbg] SEGFREE p=0x5d20d2183fa8 rootOnly=1 aNode=(nil) nNode=23
+[dbg] FINDPOS iPhrase=4 pCsr=(nil)
+[dbg] ADV pIter=0x5d20d218087d iIter=2 iNext=15 byte0=00
+[dbg] ADVLOOP pIter=0x5d20d218087d iIter=2 byte=00
+[dbg] ADV pIter=0x5d20d217fb16 iIter=1 iNext=15 byte0=00
+[dbg] ADVLOOP pIter=0x5d20d217fb16 iIter=1 byte=00
+[dbg] ADV pIter=0x5d20d217fbd6 iIter=0 iNext=15 byte0=00
+[dbg] ADVLOOP pIter=0x5d20d217fbd6 iIter=0 byte=00
+[dbg] SEGFREE p=0x5d20d21807e8 rootOnly=1 aNode=0x5d20d2180870 nNode=23
+--- allocations of 176..184 bytes in the whole run:
+M 0x5d20d213ea20 176
+M 0x5d20d21639a0 176
+M 0x5d20d217d5c0 176
+M 0x5d20d217d5c0 176
+M 0x5d20d217d5c0 184
+--- (end)

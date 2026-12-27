@@ -1,0 +1,1 @@
+built in /tmp/fts3-119372: sim_353_asan sim_355_asan sqlite3_353 sqlite3_353_asan sqlite3_354_asan sqlite3_355_asan 

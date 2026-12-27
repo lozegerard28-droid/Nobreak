@@ -1,0 +1,659 @@
+== fts5SegIterNext_Reverse 0x19e90209c..0x19e90215c (48 insns)
+  0x19e90209c: pacibsp   
+  0x19e9020a0: sub       sp, sp, #0x40
+  0x19e9020a4: stp       x22, x21, [sp, #0x10]
+  0x19e9020a8: stp       x20, x19, [sp, #0x20]
+  0x19e9020ac: stp       x29, x30, [sp, #0x30]
+  0x19e9020b0: add       x29, sp, #0x30
+  0x19e9020b4: mov       x19, x1
+  0x19e9020b8: ldr       w8, [x1, #0x48]
+  0x19e9020bc: subs      w8, w8, #1
+  0x19e9020c0: b.lt      #0x19e902134
+  0x19e9020c4: ldr       x9, [x19, #0x10]
+  0x19e9020c8: ldr       x21, [x9]
+  0x19e9020cc: str       w8, [x19, #0x48]
+  0x19e9020d0: ldr       x9, [x19, #0x50]
+  0x19e9020d4: ldrsw     x8, [x9, w8, uxtw #2]
+  0x19e9020d8: str       x8, [x19, #0x20]
+  0x19e9020dc: mov       x20, x0
+  0x19e9020e0: mov       x1, x19
+  0x19e9020e4: bl        #0x19e8f44e8
+  0x19e9020e8: ldr       w8, [x19, #0x20]
+  0x19e9020ec: ldr       x9, [x20]
+  0x19e9020f0: ldr       w9, [x9, #0x74]
+  0x19e9020f4: cmp       w9, #1
+  0x19e9020f8: b.eq      #0x19e902104
+  0x19e9020fc: ldr       w9, [x19, #0x78]
+  0x19e902100: add       w8, w9, w8
+  0x19e902104: add       x0, x21, w8, sxtw
+  0x19e902108: add       x1, sp, #8
+  0x19e90210c: bl        #0x19e8f41a0
+  0x19e902110: ldr       x8, [sp, #8]
+  0x19e902114: ldr       x9, [x19, #0x70]
+  0x19e902118: sub       x8, x9, x8
+  0x19e90211c: str       x8, [x19, #0x70]
+  0x19e902120: ldp       x29, x30, [sp, #0x30]
+  0x19e902124: ldp       x20, x19, [sp, #0x20]
+  0x19e902128: ldp       x22, x21, [sp, #0x10]
+  0x19e90212c: add       sp, sp, #0x40
+  0x19e902130: retab     
+  0x19e902134: mov       x1, x19
+  0x19e902138: ldp       x29, x30, [sp, #0x30]
+  0x19e90213c: ldp       x20, x19, [sp, #0x20]
+  0x19e902140: ldp       x22, x21, [sp, #0x10]
+  0x19e902144: add       sp, sp, #0x40
+  0x19e902148: autibsp   
+  0x19e90214c: eor       x16, x30, x30, lsl #1
+  0x19e902150: tbz       x16, #0x3e, #0x19e902158
+  0x19e902154: brk       #0xc471
+  0x19e902158: b         #0x19e8f38ec
+
+== fts5SegIterNext_None 0x19e90215c..0x19e90250c (236 insns)
+  0x19e90215c: pacibsp   
+  0x19e902160: sub       sp, sp, #0x60
+  0x19e902164: stp       x26, x25, [sp, #0x10]
+  0x19e902168: stp       x24, x23, [sp, #0x20]
+  0x19e90216c: stp       x22, x21, [sp, #0x30]
+  0x19e902170: stp       x20, x19, [sp, #0x40]
+  0x19e902174: stp       x29, x30, [sp, #0x50]
+  0x19e902178: add       x29, sp, #0x50
+  0x19e90217c: mov       x21, x2
+  0x19e902180: mov       x19, x1
+  0x19e902184: mov       x20, x0
+  0x19e902188: ldr       w22, [x1, #0x20]
+  0x19e90218c: ldr       x8, [x1]
+  0x19e902190: cbz       x8, #0x19e9021ac
+  0x19e902194: ldr       x8, [x19, #0x10]
+  0x19e902198: ldr       w8, [x8, #0xc]
+  0x19e90219c: cmp       w8, w22
+  0x19e9021a0: b.le      #0x19e902278
+  0x19e9021a4: mov       w23, #0
+  0x19e9021a8: b         #0x19e9021b0
+  0x19e9021ac: mov       w23, #1
+  0x19e9021b0: ldr       w8, [x19, #0x44]
+  0x19e9021b4: cmp       w22, w8
+  0x19e9021b8: b.ge      #0x19e9021f0
+  0x19e9021bc: ldr       x8, [x19, #0x10]
+  0x19e9021c0: ldr       x8, [x8]
+  0x19e9021c4: add       x0, x8, w22, sxtw
+  0x19e9021c8: add       x1, sp, #8
+  0x19e9021cc: bl        #0x19e8f41a0
+  0x19e9021d0: add       w8, w22, w0
+  0x19e9021d4: sxtw      x8, w8
+  0x19e9021d8: str       x8, [x19, #0x20]
+  0x19e9021dc: ldr       x8, [sp, #8]
+  0x19e9021e0: ldr       x9, [x19, #0x70]
+  0x19e9021e4: add       x8, x9, x8
+  0x19e9021e8: str       x8, [x19, #0x70]
+  0x19e9021ec: b         #0x19e9024d8
+  0x19e9021f0: ldrb      w8, [x19, #8]
+  0x19e9021f4: tbnz      w8, #0, #0x19e9022e4
+  0x19e9021f8: tbz       w23, #0, #0x19e902364
+  0x19e9021fc: ldr       x0, [x20, #0x18]
+  0x19e902200: ldr       x8, [x0, #0x18]
+  0x19e902204: ldr       x24, [x8, #8]
+  0x19e902208: str       x24, [x0, #0x18]
+  0x19e90220c: cbz       x24, #0x19e9022e4
+  0x19e902210: add       x23, x24, #0x30
+  0x19e902214: ldrsw     x25, [x24, #0x1c]
+  0x19e902218: mov       x1, x24
+  0x19e90221c: mov       x2, #0
+  0x19e902220: bl        #0x19e8ffb74
+  0x19e902224: add       x22, x23, x25
+  0x19e902228: ldr       w8, [x24, #0x18]
+  0x19e90222c: sub       w8, w8, w25
+  0x19e902230: sub       w8, w8, #0x30
+  0x19e902234: ldr       x9, [x19, #0x10]
+  0x19e902238: str       x22, [x9]
+  0x19e90223c: stp       w8, w8, [x9, #8]
+  0x19e902240: str       w8, [x19, #0x44]
+  0x19e902244: str       wzr, [x19, #0x68]
+  0x19e902248: cbz       w25, #0x19e9023f8
+  0x19e90224c: mov       w24, w25
+  0x19e902250: ldr       w8, [x19, #0x6c]
+  0x19e902254: cmp       w24, w8
+  0x19e902258: b.ls      #0x19e9023d4
+  0x19e90225c: add       x0, x20, #0x3c
+  0x19e902260: add       x1, x19, #0x60
+  0x19e902264: mov       x2, x24
+  0x19e902268: bl        #0x19e8eae04
+  0x19e90226c: cbnz      w0, #0x19e9023f8
+  0x19e902270: ldrsw     x8, [x19, #0x68]
+  0x19e902274: b         #0x19e9023d8
+  0x19e902278: mov       x0, x20
+  0x19e90227c: mov       x1, x19
+  0x19e902280: bl        #0x19e8f4334
+  0x19e902284: ldr       w8, [x20, #0x3c]
+  0x19e902288: cbnz      w8, #0x19e9023ac
+  0x19e90228c: ldr       x8, [x19, #0x10]
+  0x19e902290: cbz       x8, #0x19e9023ac
+  0x19e902294: str       xzr, [x19, #0x70]
+  0x19e902298: ldr       x9, [x19]
+  0x19e90229c: cbz       x9, #0x19e9023c8
+  0x19e9022a0: ldr       w8, [x8, #0xc]
+  0x19e9022a4: cmp       w8, #5
+  0x19e9022a8: cset      w23, lt
+  0x19e9022ac: cmp       w8, #4
+  0x19e9022b0: b.gt      #0x19e90242c
+  0x19e9022b4: mov       x0, x20
+  0x19e9022b8: mov       x1, x19
+  0x19e9022bc: bl        #0x19e8f4334
+  0x19e9022c0: ldr       w8, [x20, #0x3c]
+  0x19e9022c4: cbnz      w8, #0x19e9023ac
+  0x19e9022c8: ldr       x8, [x19, #0x10]
+  0x19e9022cc: cbz       x8, #0x19e9023ac
+  0x19e9022d0: str       xzr, [x19, #0x70]
+  0x19e9022d4: ldr       x9, [x19]
+  0x19e9022d8: mov       w22, #4
+  0x19e9022dc: cbnz      x9, #0x19e9022a0
+  0x19e9022e0: b         #0x19e9021b0
+  0x19e9022e4: ldr       x20, [x19, #0x10]
+  0x19e9022e8: cbz       x20, #0x19e9023a8
+  0x19e9022ec: adrp      x8, #0x1edec2000
+  0x19e9022f0: ldr       w8, [x8, #0x1e8]
+  0x19e9022f4: cbz       w8, #0x19e902398
+  0x19e9022f8: adrp      x21, #0x1edec5000
+  0x19e9022fc: ldr       x0, [x21, #0xbf0]
+  0x19e902300: cbz       x0, #0x19e902310
+  0x19e902304: adrp      x8, #0x1edec2000
+  0x19e902308: ldr       x8, [x8, #0x280]
+  0x19e90230c: blraaz    x8
+  0x19e902310: adrp      x22, #0x1edec2000
+  0x19e902314: add       x22, x22, #0x218
+  0x19e902318: ldr       x8, [x22, #0x10]
+  0x19e90231c: mov       x0, x20
+  0x19e902320: blraaz    x8
+  0x19e902324: adrp      x8, #0x1edec5000
+  0x19e902328: add       x8, x8, #0xa50
+  0x19e90232c: ldr       x9, [x8]
+  0x19e902330: sub       x9, x9, w0, sxtw
+  0x19e902334: str       x9, [x8]
+  0x19e902338: ldr       x9, [x8, #0x48]
+  0x19e90233c: sub       x9, x9, #1
+  0x19e902340: str       x9, [x8, #0x48]
+  0x19e902344: ldr       x8, [x22]
+  0x19e902348: mov       x0, x20
+  0x19e90234c: blraaz    x8
+  0x19e902350: ldr       x0, [x21, #0xbf0]
+  0x19e902354: cbz       x0, #0x19e9023a8
+  0x19e902358: adrp      x8, #0x1edec2000
+  0x19e90235c: ldr       x8, [x8, #0x290]
+  0x19e902360: b         #0x19e9023a4
+  0x19e902364: ldr       x8, [x19, #0x10]
+  0x19e902368: ldr       x23, [x8]
+  0x19e90236c: ldrsw     x8, [x8, #0xc]
+  0x19e902370: add       x0, x23, x8
+  0x19e902374: ldrsb     w9, [x0]
+  0x19e902378: and       w8, w9, #0xff
+  0x19e90237c: tbz       w9, #0x1f, #0x19e902444
+  0x19e902380: ldrsb     w10, [x0, #1]
+  0x19e902384: and       w9, w10, #0xff
+  0x19e902388: tbnz      w10, #0x1f, #0x19e902414
+  0x19e90238c: ubfiz     w8, w8, #7, #7
+  0x19e902390: orr       w8, w8, w9
+  0x19e902394: b         #0x19e902444
+  0x19e902398: adrp      x8, #0x1edec2000
+  0x19e90239c: ldr       x8, [x8, #0x218]
+  0x19e9023a0: mov       x0, x20
+  0x19e9023a4: blraaz    x8
+  0x19e9023a8: str       xzr, [x19, #0x10]
+  0x19e9023ac: ldp       x29, x30, [sp, #0x50]
+  0x19e9023b0: ldp       x20, x19, [sp, #0x40]
+  0x19e9023b4: ldp       x22, x21, [sp, #0x30]
+  0x19e9023b8: ldp       x24, x23, [sp, #0x20]
+  0x19e9023bc: ldp       x26, x25, [sp, #0x10]
+  0x19e9023c0: add       sp, sp, #0x60
+  0x19e9023c4: retab     
+  0x19e9023c8: mov       w23, #1
+  0x19e9023cc: mov       w22, #4
+  0x19e9023d0: b         #0x19e9021b0
+  0x19e9023d4: mov       x8, #0
+  0x19e9023d8: ldr       x9, [x19, #0x60]
+  0x19e9023dc: add       x0, x9, x8
+  0x19e9023e0: mov       x1, x23
+  0x19e9023e4: mov       x2, x24
+  0x19e9023e8: bl        #0x1a00cf690
+  0x19e9023ec: ldr       w8, [x19, #0x68]
+  0x19e9023f0: add       w8, w8, w24
+  0x19e9023f4: str       w8, [x19, #0x68]
+  0x19e9023f8: add       x1, x19, #0x70
+  0x19e9023fc: mov       x0, x22
+  0x19e902400: bl        #0x19e8f41a0
+  0x19e902404: mov       w8, w0
+  0x19e902408: str       x8, [x19, #0x20]
+  0x19e90240c: cbnz      x21, #0x19e9024d0
+  0x19e902410: b         #0x19e9024d8
+  0x19e902414: ldrsb     w10, [x0, #2]
+  0x19e902418: tbnz      w10, #0x1f, #0x19e902434
+  0x19e90241c: ubfiz     w8, w8, #0xe, #7
+  0x19e902420: bfi       w8, w9, #7, #7
+  0x19e902424: orr       w8, w8, w10
+  0x19e902428: b         #0x19e902444
+  0x19e90242c: mov       w22, #4
+  0x19e902430: b         #0x19e9021b0
+  0x19e902434: add       x1, sp, #8
+  0x19e902438: bl        #0x19e8f41a0
+  0x19e90243c: ldr       w8, [sp, #8]
+  0x19e902440: and       w8, w8, #0x7fffffff
+  0x19e902444: cmp       w22, w8
+  0x19e902448: b.ne      #0x19e902454
+  0x19e90244c: mov       w2, #0
+  0x19e902450: b         #0x19e9024b8
+  0x19e902454: add       x0, x23, w22, sxtw
+  0x19e902458: ldrsb     w8, [x0]
+  0x19e90245c: and       w2, w8, #0xff
+  0x19e902460: tbnz      w8, #0x1f, #0x19e90246c
+  0x19e902464: mov       w0, #1
+  0x19e902468: b         #0x19e9024b4
+  0x19e90246c: ldrsb     w9, [x0, #1]
+  0x19e902470: and       w8, w9, #0xff
+  0x19e902474: tbnz      w9, #0x1f, #0x19e902488
+  0x19e902478: ubfiz     w9, w2, #7, #7
+  0x19e90247c: orr       w2, w9, w8
+  0x19e902480: mov       w0, #2
+  0x19e902484: b         #0x19e9024b4
+  0x19e902488: ldrsb     w9, [x0, #2]
+  0x19e90248c: tbnz      w9, #0x1f, #0x19e9024a4
+  0x19e902490: ubfiz     w10, w2, #0xe, #7
+  0x19e902494: bfi       w10, w8, #7, #7
+  0x19e902498: orr       w2, w10, w9
+  0x19e90249c: mov       w0, #3
+  0x19e9024a0: b         #0x19e9024b4
+  0x19e9024a4: add       x1, sp, #8
+  0x19e9024a8: bl        #0x19e8f41a0
+  0x19e9024ac: ldr       w8, [sp, #8]
+  0x19e9024b0: and       w2, w8, #0x7fffffff
+  0x19e9024b4: add       w22, w0, w22
+  0x19e9024b8: sxtw      x8, w22
+  0x19e9024bc: str       x8, [x19, #0x20]
+  0x19e9024c0: mov       x0, x20
+  0x19e9024c4: mov       x1, x19
+  0x19e9024c8: bl        #0x19e901dfc
+  0x19e9024cc: cbz       x21, #0x19e9024d8
+  0x19e9024d0: mov       w8, #1
+  0x19e9024d4: str       w8, [x21]
+  0x19e9024d8: mov       x0, x20
+  0x19e9024dc: mov       x1, x19
+  0x19e9024e0: ldp       x29, x30, [sp, #0x50]
+  0x19e9024e4: ldp       x20, x19, [sp, #0x40]
+  0x19e9024e8: ldp       x22, x21, [sp, #0x30]
+  0x19e9024ec: ldp       x24, x23, [sp, #0x20]
+  0x19e9024f0: ldp       x26, x25, [sp, #0x10]
+  0x19e9024f4: add       sp, sp, #0x60
+  0x19e9024f8: autibsp   
+  0x19e9024fc: eor       x16, x30, x30, lsl #1
+  0x19e902500: tbz       x16, #0x3e, #0x19e902508
+  0x19e902504: brk       #0xc471
+  0x19e902508: b         #0x19e8f44e8
+
+== fts5SegIterNext 0x19e90250c..0x19e902ad0 (369 insns)
+  0x19e90250c: pacibsp   
+  0x19e902510: sub       sp, sp, #0x70
+  0x19e902514: stp       x26, x25, [sp, #0x20]
+  0x19e902518: stp       x24, x23, [sp, #0x30]
+  0x19e90251c: stp       x22, x21, [sp, #0x40]
+  0x19e902520: stp       x20, x19, [sp, #0x50]
+  0x19e902524: stp       x29, x30, [sp, #0x60]
+  0x19e902528: add       x29, sp, #0x60
+  0x19e90252c: mov       x20, x2
+  0x19e902530: mov       x19, x1
+  0x19e902534: mov       x21, x0
+  0x19e902538: ldr       x22, [x1, #0x10]
+  0x19e90253c: ldrsw     x8, [x22, #0xc]
+  0x19e902540: ldr       w9, [x1, #0x20]
+  0x19e902544: ldr       w10, [x1, #0x78]
+  0x19e902548: add       w24, w10, w9
+  0x19e90254c: cmp       w24, w8
+  0x19e902550: b.ge      #0x19e902590
+  0x19e902554: ldr       x23, [x22]
+  0x19e902558: ldr       w9, [x19, #0x44]
+  0x19e90255c: cmp       w24, w9
+  0x19e902560: b.ge      #0x19e902710
+  0x19e902564: add       x0, x23, w24, sxtw
+  0x19e902568: add       x1, sp, #0x18
+  0x19e90256c: bl        #0x19e8f41a0
+  0x19e902570: mov       w2, #0
+  0x19e902574: mov       w23, #0
+  0x19e902578: add       w24, w24, w0
+  0x19e90257c: ldr       x8, [sp, #0x18]
+  0x19e902580: ldr       x9, [x19, #0x70]
+  0x19e902584: add       x8, x9, x8
+  0x19e902588: str       x8, [x19, #0x70]
+  0x19e90258c: b         #0x19e9029bc
+  0x19e902590: ldr       x8, [x19]
+  0x19e902594: cbz       x8, #0x19e902730
+  0x19e902598: mov       w22, #0
+  0x19e90259c: mov       w23, #0
+  0x19e9025a0: b         #0x19e9025ac
+  0x19e9025a4: cmp       w22, w24
+  0x19e9025a8: b.gt      #0x19e902818
+  0x19e9025ac: cbnz      w22, #0x19e9027d4
+  0x19e9025b0: mov       x0, x21
+  0x19e9025b4: mov       x1, x19
+  0x19e9025b8: bl        #0x19e8f4334
+  0x19e9025bc: ldr       x25, [x19, #0x10]
+  0x19e9025c0: cbz       x25, #0x19e902ab4
+  0x19e9025c4: ldr       x8, [x25]
+  0x19e9025c8: ldrh      w9, [x8]
+  0x19e9025cc: rev16     w22, w9
+  0x19e9025d0: ldr       w24, [x25, #0xc]
+  0x19e9025d4: cmp       w22, #0
+  0x19e9025d8: ccmp      w24, w22, #4, ne
+  0x19e9025dc: b.gt      #0x19e902608
+  0x19e9025e0: ldr       w9, [x25, #8]
+  0x19e9025e4: cmp       w9, w24
+  0x19e9025e8: b.le      #0x19e9025a4
+  0x19e9025ec: sxtw      x9, w24
+  0x19e9025f0: add       x0, x8, x9
+  0x19e9025f4: ldrsb     w8, [x0]
+  0x19e9025f8: and       w22, w8, #0xff
+  0x19e9025fc: tbnz      w8, #0x1f, #0x19e90264c
+  0x19e902600: mov       w0, #1
+  0x19e902604: b         #0x19e9026d4
+  0x19e902608: add       x0, x8, w22, uxtw
+  0x19e90260c: add       x1, x19, #0x70
+  0x19e902610: bl        #0x19e8f41a0
+  0x19e902614: add       w22, w0, w22
+  0x19e902618: str       x22, [x19, #0x20]
+  0x19e90261c: ldp       w8, w24, [x25, #8]
+  0x19e902620: cmp       w8, w24
+  0x19e902624: b.le      #0x19e9025a4
+  0x19e902628: sxtw      x8, w24
+  0x19e90262c: ldr       x9, [x25]
+  0x19e902630: add       x0, x9, x8
+  0x19e902634: ldrsb     w9, [x0]
+  0x19e902638: and       w8, w9, #0xff
+  0x19e90263c: tbnz      w9, #0x1f, #0x19e902668
+  0x19e902640: str       w8, [x19, #0x44]
+  0x19e902644: mov       w0, #1
+  0x19e902648: b         #0x19e902700
+  0x19e90264c: ldrsb     w9, [x0, #1]
+  0x19e902650: and       w8, w9, #0xff
+  0x19e902654: tbnz      w9, #0x1f, #0x19e902688
+  0x19e902658: ubfiz     w9, w22, #7, #7
+  0x19e90265c: orr       w22, w9, w8
+  0x19e902660: mov       w0, #2
+  0x19e902664: b         #0x19e9026d4
+  0x19e902668: ldrsb     w10, [x0, #1]
+  0x19e90266c: and       w9, w10, #0xff
+  0x19e902670: tbnz      w10, #0x1f, #0x19e9026a4
+  0x19e902674: ubfiz     w8, w8, #7, #7
+  0x19e902678: orr       w8, w8, w9
+  0x19e90267c: str       w8, [x19, #0x44]
+  0x19e902680: mov       w0, #2
+  0x19e902684: b         #0x19e902700
+  0x19e902688: ldrsb     w9, [x0, #2]
+  0x19e90268c: tbnz      w9, #0x1f, #0x19e9026c4
+  0x19e902690: ubfiz     w10, w22, #0xe, #7
+  0x19e902694: bfi       w10, w8, #7, #7
+  0x19e902698: orr       w22, w10, w9
+  0x19e90269c: mov       w0, #3
+  0x19e9026a0: b         #0x19e9026d4
+  0x19e9026a4: ldrsb     w10, [x0, #2]
+  0x19e9026a8: tbnz      w10, #0x1f, #0x19e9026ec
+  0x19e9026ac: ubfiz     w8, w8, #0xe, #7
+  0x19e9026b0: bfi       w8, w9, #7, #7
+  0x19e9026b4: orr       w8, w8, w10
+  0x19e9026b8: str       w8, [x19, #0x44]
+  0x19e9026bc: mov       w0, #3
+  0x19e9026c0: b         #0x19e902700
+  0x19e9026c4: add       x1, sp, #0x18
+  0x19e9026c8: bl        #0x19e8f41a0
+  0x19e9026cc: ldr       w8, [sp, #0x18]
+  0x19e9026d0: and       w22, w8, #0x7fffffff
+  0x19e9026d4: mov       w8, w22
+  0x19e9026d8: str       x8, [x19, #0x20]
+  0x19e9026dc: add       w8, w0, w24
+  0x19e9026e0: stp       w8, w22, [x19, #0x40]
+  0x19e9026e4: mov       w23, #1
+  0x19e9026e8: b         #0x19e9025a4
+  0x19e9026ec: add       x1, sp, #0x18
+  0x19e9026f0: bl        #0x19e8f41a0
+  0x19e9026f4: ldr       w8, [sp, #0x18]
+  0x19e9026f8: and       w8, w8, #0x7fffffff
+  0x19e9026fc: str       w8, [x19, #0x44]
+  0x19e902700: add       w8, w0, w24
+  0x19e902704: str       w8, [x19, #0x40]
+  0x19e902708: ldr       w24, [x25, #0xc]
+  0x19e90270c: b         #0x19e9025a4
+  0x19e902710: add       x0, x23, x8
+  0x19e902714: ldrsb     w9, [x0]
+  0x19e902718: and       w8, w9, #0xff
+  0x19e90271c: tbnz      w9, #0x1f, #0x19e90284c
+  0x19e902720: cmp       w24, w8
+  0x19e902724: b.ne      #0x19e902868
+  0x19e902728: mov       w2, #0
+  0x19e90272c: b         #0x19e9029b8
+  0x19e902730: ldrb      w8, [x19, #8]
+  0x19e902734: tbnz      w8, #0, #0x19e9029f8
+  0x19e902738: ldr       x0, [x21, #0x18]
+  0x19e90273c: ldr       x8, [x0, #0x18]
+  0x19e902740: ldr       x24, [x8, #8]
+  0x19e902744: str       x24, [x0, #0x18]
+  0x19e902748: cbz       x24, #0x19e9029f8
+  0x19e90274c: add       x23, x24, #0x30
+  0x19e902750: ldrsw     x25, [x24, #0x1c]
+  0x19e902754: mov       x1, x24
+  0x19e902758: mov       x2, #0
+  0x19e90275c: bl        #0x19e8ffb74
+  0x19e902760: add       x22, x23, x25
+  0x19e902764: ldr       w8, [x24, #0x18]
+  0x19e902768: sub       w8, w8, w25
+  0x19e90276c: sub       w9, w8, #0x30
+  0x19e902770: ldr       x10, [x19, #0x10]
+  0x19e902774: str       x22, [x10]
+  0x19e902778: stp       w9, w9, [x10, #8]
+  0x19e90277c: sub       w8, w8, #0x2f
+  0x19e902780: str       w8, [x19, #0x44]
+  0x19e902784: str       wzr, [x19, #0x68]
+  0x19e902788: cbz       w25, #0x19e902900
+  0x19e90278c: mov       w24, w25
+  0x19e902790: ldr       w8, [x19, #0x6c]
+  0x19e902794: cmp       w24, w8
+  0x19e902798: b.ls      #0x19e9028d8
+  0x19e90279c: cmp       w8, #0
+  0x19e9027a0: mov       w9, #0x40
+  0x19e9027a4: csel      w8, w9, w8, eq
+  0x19e9027a8: sxtw      x8, w8
+  0x19e9027ac: mov       x25, x8
+  0x19e9027b0: lsl       x8, x8, #1
+  0x19e9027b4: cmp       x25, x24
+  0x19e9027b8: b.lo      #0x19e9027ac
+  0x19e9027bc: ldr       x26, [x19, #0x60]
+  0x19e9027c0: bl        #0x19e7917f0
+  0x19e9027c4: cbz       w0, #0x19e90297c
+  0x19e9027c8: mov       w8, #7
+  0x19e9027cc: str       w8, [x21, #0x3c]
+  0x19e9027d0: b         #0x19e902900
+  0x19e9027d4: ldr       x22, [x19, #0x10]
+  0x19e9027d8: cbz       x22, #0x19e902ab4
+  0x19e9027dc: mov       w2, #0
+  0x19e9027e0: cbnz      w23, #0x19e9029c8
+  0x19e9027e4: ldr       x21, [x19, #0x20]
+  0x19e9027e8: ldr       x8, [x22]
+  0x19e9027ec: add       x9, x21, #1
+  0x19e9027f0: str       x9, [x19, #0x20]
+  0x19e9027f4: add       x0, x8, x21
+  0x19e9027f8: ldrsb     w8, [x0]
+  0x19e9027fc: tbz       w8, #0x1f, #0x19e902aa4
+  0x19e902800: str       x21, [x19, #0x20]
+  0x19e902804: ldrsb     w9, [x0]
+  0x19e902808: and       w8, w9, #0xff
+  0x19e90280c: tbnz      w9, #0x1f, #0x19e9028bc
+  0x19e902810: mov       w9, #1
+  0x19e902814: b         #0x19e902a9c
+  0x19e902818: mov       w8, #0x10b
+  0x19e90281c: str       w8, [x21, #0x3c]
+  0x19e902820: ldr       x0, [x21]
+  0x19e902824: ldr       x8, [x19]
+  0x19e902828: ldr       x9, [x0, #0x18]
+  0x19e90282c: ldr       w10, [x19, #0xc]
+  0x19e902830: ldr       w8, [x8]
+  0x19e902834: stp       x8, x9, [sp, #8]
+  0x19e902838: str       x10, [sp]
+  0x19e90283c: adrp      x1, #0x19e943000
+  0x19e902840: add       x1, x1, #0xa8d
+  0x19e902844: bl        #0x19e8eaeb0
+  0x19e902848: b         #0x19e902ab4
+  0x19e90284c: ldrsb     w10, [x0, #1]
+  0x19e902850: and       w9, w10, #0xff
+  0x19e902854: tbnz      w10, #0x1f, #0x19e90289c
+  0x19e902858: ubfiz     w8, w8, #7, #7
+  0x19e90285c: orr       w8, w8, w9
+  0x19e902860: cmp       w24, w8
+  0x19e902864: b.eq      #0x19e902728
+  0x19e902868: add       x0, x23, w24, sxtw
+  0x19e90286c: ldrsb     w8, [x0]
+  0x19e902870: and       w2, w8, #0xff
+  0x19e902874: tbnz      w8, #0x1f, #0x19e902880
+  0x19e902878: mov       w0, #1
+  0x19e90287c: b         #0x19e9029b4
+  0x19e902880: ldrsb     w9, [x0, #1]
+  0x19e902884: and       w8, w9, #0xff
+  0x19e902888: tbnz      w9, #0x1f, #0x19e902928
+  0x19e90288c: ubfiz     w9, w2, #7, #7
+  0x19e902890: orr       w2, w9, w8
+  0x19e902894: mov       w0, #2
+  0x19e902898: b         #0x19e9029b4
+  0x19e90289c: ldrsb     w10, [x0, #2]
+  0x19e9028a0: tbnz      w10, #0x1f, #0x19e902944
+  0x19e9028a4: ubfiz     w8, w8, #0xe, #7
+  0x19e9028a8: bfi       w8, w9, #7, #7
+  0x19e9028ac: orr       w8, w8, w10
+  0x19e9028b0: cmp       w24, w8
+  0x19e9028b4: b.ne      #0x19e902868
+  0x19e9028b8: b         #0x19e902728
+  0x19e9028bc: ldrsb     w10, [x0, #1]
+  0x19e9028c0: and       w9, w10, #0xff
+  0x19e9028c4: tbnz      w10, #0x1f, #0x19e902960
+  0x19e9028c8: ubfiz     w8, w8, #7, #7
+  0x19e9028cc: orr       w8, w8, w9
+  0x19e9028d0: mov       w9, #2
+  0x19e9028d4: b         #0x19e902a9c
+  0x19e9028d8: mov       x9, #0
+  0x19e9028dc: ldr       x0, [x19, #0x60]
+  0x19e9028e0: add       x8, x0, x9
+  0x19e9028e4: mov       x0, x8
+  0x19e9028e8: mov       x1, x23
+  0x19e9028ec: mov       x2, x24
+  0x19e9028f0: bl        #0x1a00cf690
+  0x19e9028f4: ldr       w8, [x19, #0x68]
+  0x19e9028f8: add       w8, w8, w24
+  0x19e9028fc: str       w8, [x19, #0x68]
+  0x19e902900: add       x1, x19, #0x70
+  0x19e902904: mov       x0, x22
+  0x19e902908: bl        #0x19e8f41a0
+  0x19e90290c: mov       w21, w0
+  0x19e902910: str       x21, [x19, #0x20]
+  0x19e902914: mov       w8, #1
+  0x19e902918: str       w8, [x20]
+  0x19e90291c: ldr       x22, [x19, #0x10]
+  0x19e902920: cbnz      x22, #0x19e9027e8
+  0x19e902924: b         #0x19e902ab4
+  0x19e902928: ldrsb     w9, [x0, #2]
+  0x19e90292c: tbnz      w9, #0x1f, #0x19e9029a4
+  0x19e902930: ubfiz     w10, w2, #0xe, #7
+  0x19e902934: bfi       w10, w8, #7, #7
+  0x19e902938: orr       w2, w10, w9
+  0x19e90293c: mov       w0, #3
+  0x19e902940: b         #0x19e9029b4
+  0x19e902944: add       x1, sp, #0x18
+  0x19e902948: bl        #0x19e8f41a0
+  0x19e90294c: ldr       w8, [sp, #0x18]
+  0x19e902950: and       w8, w8, #0x7fffffff
+  0x19e902954: cmp       w24, w8
+  0x19e902958: b.eq      #0x19e902728
+  0x19e90295c: b         #0x19e902868
+  0x19e902960: ldrsb     w10, [x0, #2]
+  0x19e902964: tbnz      w10, #0x1f, #0x19e902a88
+  0x19e902968: ubfiz     w8, w8, #0xe, #7
+  0x19e90296c: bfi       w8, w9, #7, #7
+  0x19e902970: orr       w8, w8, w10
+  0x19e902974: mov       w9, #3
+  0x19e902978: b         #0x19e902a9c
+  0x19e90297c: mov       x0, x26
+  0x19e902980: mov       x1, x25
+  0x19e902984: mov       w2, #0xbafe
+  0x19e902988: movk      w2, #0x31d, lsl #16
+  0x19e90298c: bl        #0x19e807528
+  0x19e902990: cbz       x0, #0x19e9027c8
+  0x19e902994: str       w25, [x19, #0x6c]
+  0x19e902998: str       x0, [x19, #0x60]
+  0x19e90299c: ldrsw     x9, [x19, #0x68]
+  0x19e9029a0: b         #0x19e9028e0
+  0x19e9029a4: add       x1, sp, #0x18
+  0x19e9029a8: bl        #0x19e8f41a0
+  0x19e9029ac: ldr       w8, [sp, #0x18]
+  0x19e9029b0: and       w2, w8, #0x7fffffff
+  0x19e9029b4: add       w24, w0, w24
+  0x19e9029b8: mov       w23, #1
+  0x19e9029bc: sxtw      x8, w24
+  0x19e9029c0: str       x8, [x19, #0x20]
+  0x19e9029c4: cbz       w23, #0x19e9027e4
+  0x19e9029c8: ldrb      w8, [x19, #8]
+  0x19e9029cc: tbnz      w8, #0, #0x19e9029f8
+  0x19e9029d0: mov       x0, x21
+  0x19e9029d4: mov       x1, x19
+  0x19e9029d8: bl        #0x19e901dfc
+  0x19e9029dc: mov       x0, x21
+  0x19e9029e0: mov       x1, x19
+  0x19e9029e4: bl        #0x19e8f44e8
+  0x19e9029e8: cbz       x20, #0x19e902ab4
+  0x19e9029ec: mov       w8, #1
+  0x19e9029f0: str       w8, [x20]
+  0x19e9029f4: b         #0x19e902ab4
+  0x19e9029f8: adrp      x8, #0x1edec2000
+  0x19e9029fc: ldr       w8, [x8, #0x1e8]
+  0x19e902a00: cbz       w8, #0x19e902a70
+  0x19e902a04: adrp      x20, #0x1edec5000
+  0x19e902a08: ldr       x0, [x20, #0xbf0]
+  0x19e902a0c: cbz       x0, #0x19e902a1c
+  0x19e902a10: adrp      x8, #0x1edec2000
+  0x19e902a14: ldr       x8, [x8, #0x280]
+  0x19e902a18: blraaz    x8
+  0x19e902a1c: adrp      x21, #0x1edec2000
+  0x19e902a20: add       x21, x21, #0x218
+  0x19e902a24: ldr       x8, [x21, #0x10]
+  0x19e902a28: mov       x0, x22
+  0x19e902a2c: blraaz    x8
+  0x19e902a30: adrp      x8, #0x1edec5000
+  0x19e902a34: add       x8, x8, #0xa50
+  0x19e902a38: ldr       x9, [x8]
+  0x19e902a3c: sub       x9, x9, w0, sxtw
+  0x19e902a40: str       x9, [x8]
+  0x19e902a44: ldr       x9, [x8, #0x48]
+  0x19e902a48: sub       x9, x9, #1
+  0x19e902a4c: str       x9, [x8, #0x48]
+  0x19e902a50: ldr       x8, [x21]
+  0x19e902a54: mov       x0, x22
+  0x19e902a58: blraaz    x8
+  0x19e902a5c: ldr       x0, [x20, #0xbf0]
+  0x19e902a60: cbz       x0, #0x19e902a80
+  0x19e902a64: adrp      x8, #0x1edec2000
+  0x19e902a68: ldr       x8, [x8, #0x290]
+  0x19e902a6c: b         #0x19e902a7c
+  0x19e902a70: adrp      x8, #0x1edec2000
+  0x19e902a74: ldr       x8, [x8, #0x218]
+  0x19e902a78: mov       x0, x22
+  0x19e902a7c: blraaz    x8
+  0x19e902a80: str       xzr, [x19, #0x10]
+  0x19e902a84: b         #0x19e902ab4
+  0x19e902a88: add       x1, sp, #0x18
+  0x19e902a8c: bl        #0x19e8f41a0
+  0x19e902a90: ldr       w8, [sp, #0x18]
+  0x19e902a94: and       w8, w8, #0x7fffffff
+  0x19e902a98: mov       w9, w0
+  0x19e902a9c: add       x9, x9, x21
+  0x19e902aa0: str       x9, [x19, #0x20]
+  0x19e902aa4: and       w9, w8, #1
+  0x19e902aa8: strb      w9, [x19, #0x7c]
+  0x19e902aac: lsr       w8, w8, #1
+  0x19e902ab0: str       w8, [x19, #0x78]
+  0x19e902ab4: ldp       x29, x30, [sp, #0x60]
+  0x19e902ab8: ldp       x20, x19, [sp, #0x50]
+  0x19e902abc: ldp       x22, x21, [sp, #0x40]
+  0x19e902ac0: ldp       x24, x23, [sp, #0x30]
+  0x19e902ac4: ldp       x26, x25, [sp, #0x20]
+  0x19e902ac8: add       sp, sp, #0x70
+  0x19e902acc: retab     
+

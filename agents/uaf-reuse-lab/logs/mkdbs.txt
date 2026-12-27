@@ -1,0 +1,23 @@
+# mkdbs.sh (3.53.0)
+          defensive off
+          defensive off
+          defensive off
+          defensive off
+-rw-r--r-- 1 fb1649b7e087be247c5252312a freebuff 57344 Dec 27 23:49 /tmp/uaf-reuse-lab/ai.db
+-rw-r--r-- 1 fb1649b7e087be247c5252312a freebuff 20480 Dec 27 23:49 /tmp/uaf-reuse-lab/o1.db
+-rw-r--r-- 1 fb1649b7e087be247c5252312a freebuff 45056 Dec 27 23:49 /tmp/uaf-reuse-lab/o1_fts4.db
+-rw-r--r-- 1 fb1649b7e087be247c5252312a freebuff     0 Dec 27 23:02 /tmp/uaf-reuse-lab/o1_fts4_out.db
+-rw-r--r-- 1 fb1649b7e087be247c5252312a freebuff     0 Dec 27 23:02 /tmp/uaf-reuse-lab/o1_fts4_xz.db
+-rw-r--r-- 1 fb1649b7e087be247c5252312a freebuff 40960 Dec 27 23:49 /tmp/uaf-reuse-lab/o1_fts5.db
+-rw-r--r-- 1 fb1649b7e087be247c5252312a freebuff     0 Dec 27 23:02 /tmp/uaf-reuse-lab/o1_fts5_out.db
+-rw-r--r-- 1 fb1649b7e087be247c5252312a freebuff     0 Dec 27 23:02 /tmp/uaf-reuse-lab/o1_fts5_xz.db
+-rw-r--r-- 1 fb1649b7e087be247c5252312a freebuff     0 Dec 27 23:07 /tmp/uaf-reuse-lab/o1_na.db
+-rw-r--r-- 1 fb1649b7e087be247c5252312a freebuff     0 Dec 27 23:00 /tmp/uaf-reuse-lab/o1_out1.db
+-rw-r--r-- 1 fb1649b7e087be247c5252312a freebuff     0 Dec 27 23:06 /tmp/uaf-reuse-lab/o1_std.db
+-rw-r--r-- 1 fb1649b7e087be247c5252312a freebuff     0 Dec 27 23:01 /tmp/uaf-reuse-lab/o1_xz.db
+-rw-r--r-- 1 fb1649b7e087be247c5252312a freebuff     0 Dec 27 23:01 /tmp/uaf-reuse-lab/o1_xzk.db
+# sha256
+76b724966d6e93e7a35df3707cc72a0828657898ffc8d2fb7f0869c77e6b7735  /tmp/uaf-reuse-lab/o1.db
+d21d9c81f95c4362c1f71c1b50d7cc1eea2c8f5906cc643e86b752e6166acc2f  /tmp/uaf-reuse-lab/ai.db
+5dff21c246d072ef631e52c06f9616787504d4629b9148ed3e98b487f0f30db3  /tmp/uaf-reuse-lab/o1_fts5.db
+5ba0deb61d56ad53e78139cfd681698d3c667c4ed14ea20248da1cd4b10046ca  /tmp/uaf-reuse-lab/o1_fts4.db

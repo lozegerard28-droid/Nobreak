@@ -1,0 +1,1 @@
+Error in 2nd command line argument: database disk image is malformed

@@ -1,0 +1,1 @@
+Parse error near line 1: malformed database schema (tr2) - cannot create triggers on shadow tables (11)

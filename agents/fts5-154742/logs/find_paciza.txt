@@ -1,0 +1,136 @@
+dylib /tmp/nb/ios/libsqlite3.dylib text 0x19e790998..0x19e9309a8
+paciza instructions: 654
+paciza with target in FTS5 range: 124
+clusters (>=2 paciza within 200 o): 28
+---
+  0x19e8bdc98: paciza x16 -> 0x19e8e6e60  (func size guess 0xc8)
+  0x19e8bdca8: paciza x16 -> 0x19e8e6f28  (func size guess 0x100)
+  0x19e8bdcb8: paciza x16 -> 0x19e8e7028  (func size guess 0xa8)
+  0x19e8bdcc8: paciza x16 -> 0x19e8e70d0  (func size guess 0x118)
+  0x19e8bdcd8: paciza x16 -> 0x19e8e71e8  (func size guess 0x9c)
+  0x19e8bdd54: paciza x16 -> 0x19e8e7284  (func size guess 0x208)
+  0x19e8bdd80: paciza x16 -> 0x19e90f050  (func size guess 0xe80)
+  0x19e8bddb0: paciza x16 -> 0x19e90fed0  (func size guess 0x574)
+  0x19e8bdde0: paciza x16 -> 0x19e910444  (func size guess 0x580)
+---
+  0x19e8bdf70: paciza x16 -> 0x19e9109c4  (func size guess 0x344)
+  0x19e8bdfd4: paciza x16 -> 0x19e8e748c  (func size guess 0xa0)
+  0x19e8be014: paciza x16 -> 0x19e8e752c  (func size guess 0x20)
+  0x19e8be060: paciza x16 -> 0x19e8e754c  (func size guess 0x3ec)
+  0x19e8be0a0: paciza x16 -> 0x19e8e7938  (func size guess 0x44)
+  0x19e8be12c: paciza x16 -> 0x19e917f30  (func size guess 0x4bc)
+  0x19e8be168: paciza x16 -> 0x19e9183ec  (func size guess 0x158)
+  0x19e8be1a8: paciza x16 -> 0x19e918544  (func size guess 0x2e0)
+---
+  0x19e8ddb18: paciza x16 -> 0x19e8e0be4  (func size guess 0x24)
+  0x19e8ddb98: paciza x16 -> 0x19e8e0adc  (func size guess 0x108)
+---
+  0x19e8e028c: paciza x16 -> 0x19e8e0be4  (func size guess 0x24)
+  0x19e8e02d4: paciza x16 -> 0x19e8e0be4  (func size guess 0x24)
+  0x19e8e0308: paciza x16 -> 0x19e8e1cb0  (func size guess 0xd4)
+  0x19e8e03bc: paciza x16 -> 0x19e8e19fc  (func size guess 0x2b4)
+  0x19e8e0448: paciza x16 -> 0x19e8e1d84  (func size guess 0x10)
+---
+  0x19e8e648c: paciza x16 -> 0x19e90d204  (func size guess 0x16c)
+  0x19e8e64d4: paciza x16 -> 0x19e90d204  (func size guess 0x16c)
+---
+  0x19e8e6fe8: paciza x16 -> 0x19e90ede0  (func size guess 0x15c)
+  0x19e8e6ff8: paciza x16 -> 0x19e90ef3c  (func size guess 0x10)
+  0x19e8e7008: paciza x16 -> 0x19e90ef4c  (func size guess 0xf0)
+---
+  0x19e8e71a4: paciza x16 -> 0x19e90ede0  (func size guess 0x15c)
+  0x19e8e71b4: paciza x16 -> 0x19e90f03c  (func size guess 0x14)
+  0x19e8e71c4: paciza x16 -> 0x19e90ef4c  (func size guess 0xf0)
+---
+  0x19e8f16c8: paciza x16 -> 0x19e8f29ec  (func size guess 0x168)
+  0x19e8f16f4: paciza x16 -> 0x19e8f25f4  (func size guess 0x3f8)
+  0x19e8f1710: paciza x16 -> 0x19e8f25f4  (func size guess 0x3f8)
+  0x19e8f1728: paciza x16 -> 0x19e8f25f4  (func size guess 0x3f8)
+  0x19e8f173c: paciza x16 -> 0x19e8f25f4  (func size guess 0x3f8)
+  0x19e8f1754: paciza x16 -> 0x19e8f243c  (func size guess 0x1b8)
+  0x19e8f1768: paciza x16 -> 0x19e8f2b54  (func size guess 0x5c)
+  0x19e8f17d8: paciza x16 -> 0x19e8f2bb0  (func size guess 0x48)
+---
+  0x19e8f1d14: paciza x16 -> 0x19e8f63d0  (func size guess 0x244)
+  0x19e8f1d60: paciza x16 -> 0x19e8f63d0  (func size guess 0x244)
+---
+  0x19e8f814c: paciza x16 -> 0x19e90215c  (func size guess 0x3b0)
+  0x19e8f815c: paciza x16 -> 0x19e90209c  (func size guess 0xc0)
+  0x19e8f816c: paciza x16 -> 0x19e90250c  (func size guess 0x5c4)
+---
+  0x19e8f82f8: paciza x16 -> 0x19e90503c  (func size guess 0x14)
+  0x19e8f838c: paciza x16 -> 0x19e905484  (func size guess 0x104)
+  0x19e8f8410: paciza x16 -> 0x19e905050  (func size guess 0x11c)
+  0x19e8f8420: paciza x16 -> 0x19e90516c  (func size guess 0x8)
+  0x19e8f8460: paciza x16 -> 0x19e905174  (func size guess 0x310)
+  0x19e8f8470: paciza x16 -> 0x19e905588  (func size guess 0x4c)
+---
+  0x19e8f950c: paciza x16 -> 0x19e903360  (func size guess 0xfc)
+  0x19e8f951c: paciza x16 -> 0x19e902fd4  (func size guess 0x38c)
+  0x19e8f9540: paciza x16 -> 0x19e904204  (func size guess 0x1c8)
+  0x19e8f9550: paciza x16 -> 0x19e90345c  (func size guess 0xda8)
+---
+  0x19e8f9680: paciza x16 -> 0x19e9048e8  (func size guess 0x29c)
+  0x19e8f96b4: paciza x16 -> 0x19e9048e8  (func size guess 0x29c)
+---
+  0x19e8f9ba8: paciza x16 -> 0x19e90503c  (func size guess 0x14)
+  0x19e8f9bd8: paciza x16 -> 0x19e905484  (func size guess 0x104)
+---
+  0x19e8f9cc4: paciza x16 -> 0x19e905050  (func size guess 0x11c)
+  0x19e8f9cd4: paciza x16 -> 0x19e90516c  (func size guess 0x8)
+  0x19e8f9ce4: paciza x16 -> 0x19e905174  (func size guess 0x310)
+  0x19e8f9cf4: paciza x16 -> 0x19e905588  (func size guess 0x4c)
+---
+  0x19e8fa17c: paciza x16 -> 0x19e901df8  (func size guess 0x4)
+  0x19e8fa224: paciza x16 -> 0x19e90215c  (func size guess 0x3b0)
+  0x19e8fa234: paciza x16 -> 0x19e90209c  (func size guess 0xc0)
+  0x19e8fa244: paciza x16 -> 0x19e90250c  (func size guess 0x5c4)
+---
+  0x19e8fa390: paciza x16 -> 0x19e901df8  (func size guess 0x4)
+  0x19e8fa3e0: paciza x16 -> 0x19e90503c  (func size guess 0x14)
+  0x19e8fa40c: paciza x16 -> 0x19e905484  (func size guess 0x104)
+  0x19e8fa434: paciza x16 -> 0x19e905050  (func size guess 0x11c)
+  0x19e8fa444: paciza x16 -> 0x19e90516c  (func size guess 0x8)
+  0x19e8fa454: paciza x16 -> 0x19e905174  (func size guess 0x310)
+  0x19e8fa464: paciza x16 -> 0x19e905588  (func size guess 0x4c)
+---
+  0x19e8fa7a8: paciza x16 -> 0x19e90215c  (func size guess 0x3b0)
+  0x19e8fa7b8: paciza x16 -> 0x19e90209c  (func size guess 0xc0)
+  0x19e8fa7c8: paciza x16 -> 0x19e90250c  (func size guess 0x5c4)
+---
+  0x19e8fc238: paciza x16 -> 0x19e90215c  (func size guess 0x3b0)
+  0x19e8fc248: paciza x16 -> 0x19e90209c  (func size guess 0xc0)
+  0x19e8fc258: paciza x16 -> 0x19e90250c  (func size guess 0x5c4)
+---
+  0x19e902ee4: paciza x16 -> 0x19e90215c  (func size guess 0x3b0)
+  0x19e902ef4: paciza x16 -> 0x19e90209c  (func size guess 0xc0)
+  0x19e902f04: paciza x16 -> 0x19e90250c  (func size guess 0x5c4)
+---
+  0x19e9044a8: paciza x16 -> 0x19e90503c  (func size guess 0x14)
+  0x19e9044d8: paciza x16 -> 0x19e905484  (func size guess 0x104)
+  0x19e90452c: paciza x16 -> 0x19e905050  (func size guess 0x11c)
+  0x19e90453c: paciza x16 -> 0x19e90516c  (func size guess 0x8)
+  0x19e90454c: paciza x16 -> 0x19e905174  (func size guess 0x310)
+  0x19e90455c: paciza x16 -> 0x19e905588  (func size guess 0x4c)
+---
+  0x19e90567c: paciza x16 -> 0x19e905abc  (func size guess 0x170)
+  0x19e90568c: paciza x16 -> 0x19e905770  (func size guess 0x58)
+  0x19e905748: paciza x16 -> 0x19e9057c8  (func size guess 0x2f4)
+---
+  0x19e906a08: paciza x16 -> 0x19e909290  (func size guess 0x18)
+  0x19e906a58: paciza x16 -> 0x19e909290  (func size guess 0x18)
+---
+  0x19e9070d0: paciza x16 -> 0x19e8f243c  (func size guess 0x1b8)
+  0x19e9070e0: paciza x16 -> 0x19e8f25f4  (func size guess 0x3f8)
+---
+  0x19e9088dc: paciza x16 -> 0x19e908a48  (func size guess 0x4e8)
+  0x19e908928: paciza x16 -> 0x19e908a48  (func size guess 0x4e8)
+---
+  0x19e9097d8: paciza x16 -> 0x19e90d204  (func size guess 0x16c)
+  0x19e909820: paciza x16 -> 0x19e90d204  (func size guess 0x16c)
+---
+  0x19e90b120: paciza x16 -> 0x19e90d204  (func size guess 0x16c)
+  0x19e90b174: paciza x16 -> 0x19e90d204  (func size guess 0x16c)
+---
+  0x19e90b7d0: paciza x16 -> 0x19e90e138  (func size guess 0x250)
+  0x19e90b834: paciza x16 -> 0x19e90e138  (func size guess 0x250)

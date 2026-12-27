@@ -1,0 +1,17 @@
+dylib: /tmp/nb/ios/libsqlite3.dylib
+  source-id string '2026-04-09 12:25:13 8fa8248e303219400c646a885e36dfc52eae33d8' at 0x19e93a372
+  source-id string 'fts5: 2026-04-09 12:25:13 8fa8248e303219400c646a885e36dfc52e' at 0x19e944405
+  compile option ENABLE_FTS3              present: yes @ 0x19e945394
+  compile option ENABLE_FTS3_PARENTHESIS  present: yes @ 0x19e9453a0
+  compile option ENABLE_FTS4              present: yes @ 0x19e9453ce
+  compile option ENABLE_FTS3_TOKENIZER    present: yes @ 0x19e9453b8
+  compile option ENABLE_FTS5              present: yes @ 0x19e9453da
+string 'wrong number of arguments to function snippet()' at 0x19e942d83
+  referenced by functions: 0x19e8dd500, 0x19e90f050
+FTS3 fts3SnippetFunc (with inlined sqlite3Fts3Snippet/fts3BestSnippet): 0x19e8dd500..0x19e8ded70
+  1564 instructions
+  call fts3ExprIterate2 at 0x19e8ddb28, callback=0x19e8e0be4
+  call fts3ExprIterate2 at 0x19e8ddba8, callback=0x19e8e0adc
+  calls with fts3ExprLoadDoclistsCb : 1
+  calls with fts3SnippetFindPositions: 1
+VERDICT: fix a87bd24 ABSENT (fts3BestSnippet calls fts3SnippetFindPositions 1 time; fixed code calls it twice) -> CVE-2026-119372 applies to 27.3

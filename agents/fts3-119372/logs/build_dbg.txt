@@ -1,0 +1,2 @@
+patched -> /tmp/fts3-119372/dbg/sqlite3_dbg.c
+built in /tmp/fts3-119372/dbg: sqlite3_353_dbg sim_353_dbg sim_353_dbg_asan mtrace.so
