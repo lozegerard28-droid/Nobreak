@@ -1,0 +1,4 @@
+built /tmp/ro-sql-lab/va35e1947i.db (LEAK patch ranges: [])
+RO_ctrl_noxlog        lab=19/22 ios_ops=18 R=1 open2=1 close=0 size=0 PASS
+built /tmp/ro-sql-lab/v5513496fi.db (LEAK patch ranges: [])
+RO_ctrl_nothing       lab=18/22 ios_ops=16 R=0 open2=0 file_exists=False PASS

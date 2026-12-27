@@ -1,0 +1,113 @@
+built /tmp/ro-sql-lab/vdbfc0c5di.db (LEAK patch ranges: [])
+RO_T_close_r00         ro='PRAGMA page_count'    lab=20/22 ios_dw=17 ios_ops=20(21) R=1 C=1 open2=1 fn2=1 fd_cap=True file=True size=0 mode=0o400 PASS
+built /tmp/ro-sql-lab/vc160822ei.db (LEAK patch ranges: [])
+RO_T_close_r01         ro='PRAGMA page_count'    lab=20/22 ios_dw=17 ios_ops=20(21) R=1 C=1 open2=1 fn2=1 fd_cap=True file=True size=0 mode=0o400 PASS
+built /tmp/ro-sql-lab/vf413084di.db (LEAK patch ranges: [])
+RO_T_close_r02         ro='PRAGMA page_count'    lab=20/22 ios_dw=17 ios_ops=20(21) R=1 C=1 open2=1 fn2=1 fd_cap=True file=True size=0 mode=0o400 PASS
+built /tmp/ro-sql-lab/v2cb1b677i.db (LEAK patch ranges: [])
+RO_T_close_r03         ro='PRAGMA page_count'    lab=20/22 ios_dw=17 ios_ops=20(21) R=1 C=1 open2=1 fn2=1 fd_cap=True file=True size=0 mode=0o400 PASS
+built /tmp/ro-sql-lab/v54dd0e84i.db (LEAK patch ranges: [])
+RO_T_close_r04         ro='PRAGMA page_count'    lab=20/22 ios_dw=17 ios_ops=20(21) R=1 C=1 open2=1 fn2=1 fd_cap=True file=True size=0 mode=0o400 PASS
+built /tmp/ro-sql-lab/v1be19cabi.db (LEAK patch ranges: [])
+RO_T_close_r05         ro='PRAGMA page_count'    lab=20/22 ios_dw=17 ios_ops=20(21) R=1 C=1 open2=1 fn2=1 fd_cap=True file=True size=0 mode=0o400 PASS
+built /tmp/ro-sql-lab/vdf24ffc7i.db (LEAK patch ranges: [])
+RO_T_close_r06         ro='PRAGMA page_count'    lab=20/22 ios_dw=17 ios_ops=20(21) R=1 C=1 open2=1 fn2=1 fd_cap=True file=True size=0 mode=0o400 PASS
+built /tmp/ro-sql-lab/v43ca9250i.db (LEAK patch ranges: [])
+RO_T_close_r07         ro='PRAGMA page_count'    lab=20/22 ios_dw=17 ios_ops=20(21) R=1 C=1 open2=1 fn2=1 fd_cap=True file=True size=0 mode=0o400 PASS
+built /tmp/ro-sql-lab/va0e4fd23i.db (LEAK patch ranges: [])
+RO_T_close_r08         ro='PRAGMA page_count'    lab=20/22 ios_dw=17 ios_ops=20(21) R=1 C=1 open2=1 fn2=1 fd_cap=True file=True size=0 mode=0o400 PASS
+built /tmp/ro-sql-lab/v25e65c74i.db (LEAK patch ranges: [])
+RO_T_close_r09         ro='PRAGMA page_count'    lab=20/22 ios_dw=17 ios_ops=20(21) R=1 C=1 open2=1 fn2=1 fd_cap=True file=True size=0 mode=0o400 PASS
+built /tmp/ro-sql-lab/vfbcf50e8i.db (LEAK patch ranges: [])
+RO_T_close_r10         ro='PRAGMA page_count'    lab=20/22 ios_dw=17 ios_ops=20(21) R=1 C=1 open2=1 fn2=1 fd_cap=True file=True size=0 mode=0o400 PASS
+built /tmp/ro-sql-lab/vea601e24i.db (LEAK patch ranges: [])
+RO_T_close_r11         ro='PRAGMA page_count'    lab=20/22 ios_dw=17 ios_ops=20(21) R=1 C=1 open2=1 fn2=1 fd_cap=True file=True size=0 mode=0o400 PASS
+REPEAT RO_T_close: 12/12 PASS
+built /tmp/ro-sql-lab/v89c2c196i.db (LEAK patch ranges: [])
+RO_T_fchmod_r00        ro='PRAGMA page_count'    lab=20/22 ios_dw=17 ios_ops=20(21) R=1 C=1 open2=1 fn2=1 fd_cap=True file=True size=0 mode=0o6415 PASS
+built /tmp/ro-sql-lab/v82a3c996i.db (LEAK patch ranges: [])
+RO_T_fchmod_r01        ro='PRAGMA page_count'    lab=20/22 ios_dw=17 ios_ops=20(21) R=1 C=1 open2=1 fn2=1 fd_cap=True file=True size=0 mode=0o6415 PASS
+built /tmp/ro-sql-lab/v401312e4i.db (LEAK patch ranges: [])
+RO_T_fchmod_r02        ro='PRAGMA page_count'    lab=20/22 ios_dw=17 ios_ops=20(21) R=1 C=1 open2=1 fn2=1 fd_cap=True file=True size=0 mode=0o6415 PASS
+built /tmp/ro-sql-lab/v309e906bi.db (LEAK patch ranges: [])
+RO_T_fchmod_r03        ro='PRAGMA page_count'    lab=20/22 ios_dw=17 ios_ops=20(21) R=1 C=1 open2=1 fn2=1 fd_cap=True file=True size=0 mode=0o6415 PASS
+built /tmp/ro-sql-lab/v55b14c3di.db (LEAK patch ranges: [])
+RO_T_fchmod_r04        ro='PRAGMA page_count'    lab=20/22 ios_dw=17 ios_ops=20(21) R=1 C=1 open2=1 fn2=1 fd_cap=True file=True size=0 mode=0o6415 PASS
+built /tmp/ro-sql-lab/vd84fc868i.db (LEAK patch ranges: [])
+RO_T_fchmod_r05        ro='PRAGMA page_count'    lab=20/22 ios_dw=17 ios_ops=20(21) R=1 C=1 open2=1 fn2=1 fd_cap=True file=True size=0 mode=0o6415 PASS
+built /tmp/ro-sql-lab/v96537cd9i.db (LEAK patch ranges: [])
+RO_T_fchmod_r06        ro='PRAGMA page_count'    lab=20/22 ios_dw=17 ios_ops=20(21) R=1 C=1 open2=1 fn2=1 fd_cap=True file=True size=0 mode=0o6415 PASS
+built /tmp/ro-sql-lab/v03fe39c6i.db (LEAK patch ranges: [])
+RO_T_fchmod_r07        ro='PRAGMA page_count'    lab=20/22 ios_dw=17 ios_ops=20(21) R=1 C=1 open2=1 fn2=1 fd_cap=True file=True size=0 mode=0o6415 PASS
+built /tmp/ro-sql-lab/va070c194i.db (LEAK patch ranges: [])
+RO_T_fchmod_r08        ro='PRAGMA page_count'    lab=20/22 ios_dw=17 ios_ops=20(21) R=1 C=1 open2=1 fn2=1 fd_cap=True file=True size=0 mode=0o6415 PASS
+built /tmp/ro-sql-lab/ve297a2c6i.db (LEAK patch ranges: [])
+RO_T_fchmod_r09        ro='PRAGMA page_count'    lab=20/22 ios_dw=17 ios_ops=20(21) R=1 C=1 open2=1 fn2=1 fd_cap=True file=True size=0 mode=0o6415 PASS
+built /tmp/ro-sql-lab/vf9812bb6i.db (LEAK patch ranges: [])
+RO_T_fchmod_r10        ro='PRAGMA page_count'    lab=20/22 ios_dw=17 ios_ops=20(21) R=1 C=1 open2=1 fn2=1 fd_cap=True file=True size=0 mode=0o6415 PASS
+built /tmp/ro-sql-lab/v355a999di.db (LEAK patch ranges: [])
+RO_T_fchmod_r11        ro='PRAGMA page_count'    lab=20/22 ios_dw=17 ios_ops=20(21) R=1 C=1 open2=1 fn2=1 fd_cap=True file=True size=0 mode=0o6415 PASS
+REPEAT RO_T_fchmod: 12/12 PASS
+built /tmp/ro-sql-lab/vf342c062i.db (LEAK patch ranges: [])
+RO_T_close_g_r00       ro='PRAGMA page_count'    lab=21/22 ios_dw=18 ios_ops=21(21) R=1 C=1 open2=1 fn2=1 fd_cap=True file=True size=0 mode=0o400 PASS
+   guard: closeskip=1 closepath=1  NBXSC_UNIXCLOSE close skipped ([pFile+0x18]=0xffffffff)
+built /tmp/ro-sql-lab/v05dc27dbi.db (LEAK patch ranges: [])
+RO_T_close_g_r01       ro='PRAGMA page_count'    lab=21/22 ios_dw=18 ios_ops=21(21) R=1 C=1 open2=1 fn2=1 fd_cap=True file=True size=0 mode=0o400 PASS
+   guard: closeskip=1 closepath=1  NBXSC_UNIXCLOSE close skipped ([pFile+0x18]=0xffffffff)
+built /tmp/ro-sql-lab/vcb1039f1i.db (LEAK patch ranges: [])
+RO_T_close_g_r02       ro='PRAGMA page_count'    lab=21/22 ios_dw=18 ios_ops=21(21) R=1 C=1 open2=1 fn2=1 fd_cap=True file=True size=0 mode=0o400 PASS
+   guard: closeskip=1 closepath=1  NBXSC_UNIXCLOSE close skipped ([pFile+0x18]=0xffffffff)
+built /tmp/ro-sql-lab/vbca0393ci.db (LEAK patch ranges: [])
+RO_T_close_g_r03       ro='PRAGMA page_count'    lab=21/22 ios_dw=18 ios_ops=21(21) R=1 C=1 open2=1 fn2=1 fd_cap=True file=True size=0 mode=0o400 PASS
+   guard: closeskip=1 closepath=1  NBXSC_UNIXCLOSE close skipped ([pFile+0x18]=0xffffffff)
+built /tmp/ro-sql-lab/vdafa31d0i.db (LEAK patch ranges: [])
+RO_T_close_g_r04       ro='PRAGMA page_count'    lab=21/22 ios_dw=18 ios_ops=21(21) R=1 C=1 open2=1 fn2=1 fd_cap=True file=True size=0 mode=0o400 PASS
+   guard: closeskip=1 closepath=1  NBXSC_UNIXCLOSE close skipped ([pFile+0x18]=0xffffffff)
+built /tmp/ro-sql-lab/v758d372ei.db (LEAK patch ranges: [])
+RO_T_close_g_r05       ro='PRAGMA page_count'    lab=21/22 ios_dw=18 ios_ops=21(21) R=1 C=1 open2=1 fn2=1 fd_cap=True file=True size=0 mode=0o400 PASS
+   guard: closeskip=1 closepath=1  NBXSC_UNIXCLOSE close skipped ([pFile+0x18]=0xffffffff)
+built /tmp/ro-sql-lab/v7c761001i.db (LEAK patch ranges: [])
+RO_T_close_g_r06       ro='PRAGMA page_count'    lab=21/22 ios_dw=18 ios_ops=21(21) R=1 C=1 open2=1 fn2=1 fd_cap=True file=True size=0 mode=0o400 PASS
+   guard: closeskip=1 closepath=1  NBXSC_UNIXCLOSE close skipped ([pFile+0x18]=0xffffffff)
+built /tmp/ro-sql-lab/v9ee9ef96i.db (LEAK patch ranges: [])
+RO_T_close_g_r07       ro='PRAGMA page_count'    lab=21/22 ios_dw=18 ios_ops=21(21) R=1 C=1 open2=1 fn2=1 fd_cap=True file=True size=0 mode=0o400 PASS
+   guard: closeskip=1 closepath=1  NBXSC_UNIXCLOSE close skipped ([pFile+0x18]=0xffffffff)
+built /tmp/ro-sql-lab/v78b9e299i.db (LEAK patch ranges: [])
+RO_T_close_g_r08       ro='PRAGMA page_count'    lab=21/22 ios_dw=18 ios_ops=21(21) R=1 C=1 open2=1 fn2=1 fd_cap=True file=True size=0 mode=0o400 PASS
+   guard: closeskip=1 closepath=1  NBXSC_UNIXCLOSE close skipped ([pFile+0x18]=0xffffffff)
+built /tmp/ro-sql-lab/v3f8b01d0i.db (LEAK patch ranges: [])
+RO_T_close_g_r09       ro='PRAGMA page_count'    lab=21/22 ios_dw=18 ios_ops=21(21) R=1 C=1 open2=1 fn2=1 fd_cap=True file=True size=0 mode=0o400 PASS
+   guard: closeskip=1 closepath=1  NBXSC_UNIXCLOSE close skipped ([pFile+0x18]=0xffffffff)
+built /tmp/ro-sql-lab/v127ec157i.db (LEAK patch ranges: [])
+RO_T_close_g_r10       ro='PRAGMA page_count'    lab=21/22 ios_dw=18 ios_ops=21(21) R=1 C=1 open2=1 fn2=1 fd_cap=True file=True size=0 mode=0o400 PASS
+   guard: closeskip=1 closepath=1  NBXSC_UNIXCLOSE close skipped ([pFile+0x18]=0xffffffff)
+built /tmp/ro-sql-lab/v417160b5i.db (LEAK patch ranges: [])
+RO_T_close_g_r11       ro='PRAGMA page_count'    lab=21/22 ios_dw=18 ios_ops=21(21) R=1 C=1 open2=1 fn2=1 fd_cap=True file=True size=0 mode=0o400 PASS
+   guard: closeskip=1 closepath=1  NBXSC_UNIXCLOSE close skipped ([pFile+0x18]=0xffffffff)
+REPEAT RO_T_close_g: 12/12 PASS
+built /tmp/ro-sql-lab/va2f55eb6i.db (LEAK patch ranges: [])
+RO_A_close_r00         ro='PRAGMA page_count'    lab=20/22 ios_dw=17 ios_ops=20(21) R=1 C=1 open2=1 fn2=2 fd_cap=True file=True size=0 mode=0o400 PASS
+built /tmp/ro-sql-lab/v206822adi.db (LEAK patch ranges: [])
+RO_A_close_r01         ro='PRAGMA page_count'    lab=20/22 ios_dw=17 ios_ops=20(21) R=1 C=1 open2=1 fn2=2 fd_cap=True file=True size=0 mode=0o400 PASS
+built /tmp/ro-sql-lab/v0609700ei.db (LEAK patch ranges: [])
+RO_A_close_r02         ro='PRAGMA page_count'    lab=20/22 ios_dw=17 ios_ops=20(21) R=1 C=1 open2=1 fn2=2 fd_cap=True file=True size=0 mode=0o400 PASS
+built /tmp/ro-sql-lab/va0870fe5i.db (LEAK patch ranges: [])
+RO_A_close_r03         ro='PRAGMA page_count'    lab=20/22 ios_dw=17 ios_ops=20(21) R=1 C=1 open2=1 fn2=2 fd_cap=True file=True size=0 mode=0o400 PASS
+built /tmp/ro-sql-lab/v98d1a21ai.db (LEAK patch ranges: [])
+RO_A_close_r04         ro='PRAGMA page_count'    lab=20/22 ios_dw=17 ios_ops=20(21) R=1 C=1 open2=1 fn2=2 fd_cap=True file=True size=0 mode=0o400 PASS
+built /tmp/ro-sql-lab/v52a697adi.db (LEAK patch ranges: [])
+RO_A_close_r05         ro='PRAGMA page_count'    lab=20/22 ios_dw=17 ios_ops=20(21) R=1 C=1 open2=1 fn2=2 fd_cap=True file=True size=0 mode=0o400 PASS
+built /tmp/ro-sql-lab/v408ba326i.db (LEAK patch ranges: [])
+RO_A_close_r06         ro='PRAGMA page_count'    lab=20/22 ios_dw=17 ios_ops=20(21) R=1 C=1 open2=1 fn2=2 fd_cap=True file=True size=0 mode=0o400 PASS
+built /tmp/ro-sql-lab/v275e478ci.db (LEAK patch ranges: [])
+RO_A_close_r07         ro='PRAGMA page_count'    lab=20/22 ios_dw=17 ios_ops=20(21) R=1 C=1 open2=1 fn2=2 fd_cap=True file=True size=0 mode=0o400 PASS
+built /tmp/ro-sql-lab/v04f90e17i.db (LEAK patch ranges: [])
+RO_A_close_r08         ro='PRAGMA page_count'    lab=20/22 ios_dw=17 ios_ops=20(21) R=1 C=1 open2=1 fn2=2 fd_cap=True file=True size=0 mode=0o400 PASS
+built /tmp/ro-sql-lab/v5dc9e1b8i.db (LEAK patch ranges: [])
+RO_A_close_r09         ro='PRAGMA page_count'    lab=20/22 ios_dw=17 ios_ops=20(21) R=1 C=1 open2=1 fn2=2 fd_cap=True file=True size=0 mode=0o400 PASS
+built /tmp/ro-sql-lab/vbfe112dfi.db (LEAK patch ranges: [])
+RO_A_close_r10         ro='PRAGMA page_count'    lab=20/22 ios_dw=17 ios_ops=20(21) R=1 C=1 open2=1 fn2=2 fd_cap=True file=True size=0 mode=0o400 PASS
+built /tmp/ro-sql-lab/vd843076bi.db (LEAK patch ranges: [])
+RO_A_close_r11         ro='PRAGMA page_count'    lab=20/22 ios_dw=17 ios_ops=20(21) R=1 C=1 open2=1 fn2=2 fd_cap=True file=True size=0 mode=0o400 PASS
+REPEAT RO_A_close: 12/12 PASS
+REPEATS PASS

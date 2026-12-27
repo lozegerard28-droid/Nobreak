@@ -191,3 +191,12 @@ Labo Linux seulement ; aucun test iPhone (directive `d367d03`). Synthèse : `doc
 | realr-chain-lab | Chaîne `fd` avec le vrai `R` (labo) | 72/72 : `R→C→open` → fd à `[A0+0x20]` ; `xLog=T`/`xLog=A` → `close`/`fchmod`/`ftruncate`/`write`/`pwrite` ; **22 opcodes iOS** (slot 21) ; 0 montage à 2 args choisis ; `P2` négatif OK ; `xSqllog` = `T+0x10` → `P2=+4/+5` | `agents/realr-chain-lab/RAPPORT.md` |
 | kvs-reopen-lab | Schéma forgé dans la copie + 2e SQL du plugin | TABLE forgée ne survit pas ; **TRIGGER** forgé recopié verbatim → 2e exécution du payload sur la copie RW (`delete …; vacuum;`), 24 cas, 8/8 | `agents/kvs-reopen-lab/RAPPORT.md` |
 | trig2-lab | Payload dans le 2e temps (RW, trigger) | `SqlExec` RW écrit (`INSERT`/`UPDATE`/`CREATE TABLE IF NOT EXISTS`/`PRAGMA`/`REINDEX`) ; `ATTACH`/`VACUUM`/`DROP` refusés ; `SetCookie P1=0` + pivot OK, `P1=1/2` SIGSEGV ; `Halt p1=0` → plugin rc=0, 5/5 | `agents/trig2-lab/RAPPORT.md` |
+
+## Sous-agents du 2026-12-27 (vague 23, IA 1 — 2 dossiers, tous terminés)
+
+Labo Linux seulement ; aucun test iPhone (directive `d367d03`). Synthèse : `docs/state-of-play.md` §2.13.
+
+| Nom | Sujet | Résultat clé | Rapport |
+| --- | --- | --- | --- |
+| ro-sql-lab | Chaîne `fd` en 20 opcodes (SQL en lecture seule) | 21 variantes PASS, 2 contrôles, 48/48 : `PRAGMA user_version`/`page_count`/`schema_version`/`main.cache_size`/`database_list`/`SELECT 1 FROM sqlite_master LIMIT 1` = 1 hook ; `PRAGMA table_list`/`integrity_check` = 2 hooks (KO) ; 17 dwords = 20 opcodes, 21 avec garde | `agents/ro-sql-lab/RAPPORT.md` |
+| ro-trig2-lab | Chaîne rodata dans le 2e temps (trigger RW) | 34 cas, exit 0 : 11/12 chaînes OK sans pivot, 8/12 avec pivot `P1=0` ; chaîne réelle 20 opcodes OK | `agents/ro-trig2-lab/RAPPORT.md` |

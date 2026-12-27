@@ -1,0 +1,48 @@
+  ro11 0x00509530 r--p     'PRAGMA defer_foreign_keys = 1'
+  ro12 0x00509510 r--p     'BEGIN EXCLUSIVE;'
+  ro13 0x00509500 r--p     'ROLLBACK'
+  rodata (non inscriptible) : PASS
+ROCAT  0 'PRAGMA table_list'                    hooks=2 sql_ok=False hook_sql=-- SELECT k, v FROM 'main'.'ty_config'
+ROCAT  1 'PRAGMA user_version'                  hooks=1 sql_ok=True hook_sql=-- PRAGMA user_version
+ROCAT  2 'PRAGMA page_count'                    hooks=1 sql_ok=True hook_sql=-- PRAGMA page_count
+ROCAT  3 'PRAGMA schema_version'                hooks=1 sql_ok=True hook_sql=-- PRAGMA schema_version
+ROCAT  4 'PRAGMA integrity_check'               hooks=2 sql_ok=False hook_sql=-- SELECT k, v FROM 'main'.'ty_config'
+ROCAT  5 'PRAGMA main.cache_size'               hooks=1 sql_ok=True hook_sql=-- PRAGMA main.cache_size
+ROCAT  6 'PRAGMA database_list'                 hooks=1 sql_ok=True hook_sql=-- PRAGMA database_list
+ROCAT  7 'SELECT 1 FROM sqlite_master LIMIT 1'  hooks=1 sql_ok=True hook_sql=-- SELECT 1 FROM sqlite_master LIMIT 1
+ROCAT  8 'PRAGMA foreign_keys=OFF;'             hooks=1 sql_ok=True hook_sql=-- PRAGMA foreign_keys=OFF;
+ROCAT  9 'PRAGMA writable_schema=ON;'           hooks=1 sql_ok=True hook_sql=-- PRAGMA writable_schema=ON;
+ROCAT 10 'PRAGMA writable_schema=OFF;'          hooks=1 sql_ok=True hook_sql=-- PRAGMA writable_schema=OFF;
+ROCAT 11 'PRAGMA defer_foreign_keys = 1'        hooks=1 sql_ok=True hook_sql=-- PRAGMA defer_foreign_keys = 1
+ROCAT 12 'BEGIN EXCLUSIVE;'                     hooks=0 sql_ok=False hook_sql=(none)
+ROCAT 13 'ROLLBACK'                             hooks=2 sql_ok=True hook_sql=-- ROLLBACK
+RO_RC_T_1_close        ro='PRAGMA user_version'  lab=20/22 ios_dw=17 ios_ops=20(21) R=1 C=1 open2=1 fn2=1 fd_cap=True file=True size=0 mode=0o400 PASS
+RO_RC_T_1_ftrunc       ro='PRAGMA user_version'  lab=20/22 ios_dw=17 ios_ops=20(21) R=1 C=1 open2=1 fn2=1 fd_cap=True file=True size=4230413 mode=0o400 PASS
+RO_RC_T_1_fchmod       ro='PRAGMA user_version'  lab=20/22 ios_dw=17 ios_ops=20(21) R=1 C=1 open2=1 fn2=1 fd_cap=True file=True size=0 mode=0o6415 PASS
+RO_RC_T_1_write        ro='PRAGMA user_version'  lab=20/22 ios_dw=17 ios_ops=20(21) R=1 C=1 open2=1 fn2=1 fd_cap=True file=True size=18318067 mode=0o400 PASS
+RO_RC_T_2_close        ro='PRAGMA page_count'    lab=20/22 ios_dw=17 ios_ops=20(21) R=1 C=1 open2=1 fn2=1 fd_cap=True file=True size=0 mode=0o400 PASS
+RO_RC_T_2_ftrunc       ro='PRAGMA page_count'    lab=20/22 ios_dw=17 ios_ops=20(21) R=1 C=1 open2=1 fn2=1 fd_cap=True file=True size=4230413 mode=0o400 PASS
+RO_RC_T_2_fchmod       ro='PRAGMA page_count'    lab=20/22 ios_dw=17 ios_ops=20(21) R=1 C=1 open2=1 fn2=1 fd_cap=True file=True size=0 mode=0o6415 PASS
+RO_RC_T_2_write        ro='PRAGMA page_count'    lab=20/22 ios_dw=17 ios_ops=20(21) R=1 C=1 open2=1 fn2=1 fd_cap=True file=True size=18318067 mode=0o400 PASS
+RO_RC_T_3_close        ro='PRAGMA schema_version' lab=20/22 ios_dw=17 ios_ops=20(21) R=1 C=1 open2=1 fn2=1 fd_cap=True file=True size=0 mode=0o400 PASS
+RO_RC_T_3_ftrunc       ro='PRAGMA schema_version' lab=20/22 ios_dw=17 ios_ops=20(21) R=1 C=1 open2=1 fn2=1 fd_cap=True file=True size=4230413 mode=0o400 PASS
+RO_RC_T_3_fchmod       ro='PRAGMA schema_version' lab=20/22 ios_dw=17 ios_ops=20(21) R=1 C=1 open2=1 fn2=1 fd_cap=True file=True size=0 mode=0o6415 PASS
+RO_RC_T_3_write        ro='PRAGMA schema_version' lab=20/22 ios_dw=17 ios_ops=20(21) R=1 C=1 open2=1 fn2=1 fd_cap=True file=True size=18318067 mode=0o400 PASS
+RO_RC_A_2_close        ro='PRAGMA page_count'    lab=20/22 ios_dw=17 ios_ops=20(21) R=1 C=1 open2=1 fn2=2 fd_cap=True file=True size=0 mode=0o400 PASS
+RO_RC_A_2_fchmod       ro='PRAGMA page_count'    lab=20/22 ios_dw=17 ios_ops=20(21) R=1 C=1 open2=1 fn2=2 fd_cap=True file=True size=0 mode=0o2420 PASS
+RO_RC_A_2_write        ro='PRAGMA page_count'    lab=20/22 ios_dw=17 ios_ops=20(21) R=1 C=1 open2=1 fn2=2 fd_cap=True file=True size=36632032 mode=0o400 PASS
+RO_RC_A_2_pwrite       ro='PRAGMA page_count'    lab=20/22 ios_dw=17 ios_ops=20(21) R=1 C=1 open2=1 fn2=2 fd_cap=True file=True size=18316109 mode=0o400 PASS
+RO_RC_T_2_close_g      ro='PRAGMA page_count'    lab=21/22 ios_dw=18 ios_ops=21(21) R=1 C=1 open2=1 fn2=1 fd_cap=True file=True size=0 mode=0o400 PASS
+RO_RC_T_2_fchmod_g     ro='PRAGMA page_count'    lab=21/22 ios_dw=18 ios_ops=21(21) R=1 C=1 open2=1 fn2=1 fd_cap=True file=True size=0 mode=0o6415 PASS
+RO_RC_T_7_close        ro='SELECT 1 FROM sqlite_master LIMIT 1' lab=20/22 ios_dw=17 ios_ops=20(21) R=1 C=1 open2=1 fn2=1 fd_cap=True file=True size=0 mode=0o400 PASS
+RO_RC_T_5_close        ro='PRAGMA main.cache_size' lab=20/22 ios_dw=17 ios_ops=20(21) R=1 C=1 open2=1 fn2=1 fd_cap=True file=True size=0 mode=0o400 PASS
+RO_RC_T_6_close        ro='PRAGMA database_list' lab=20/22 ios_dw=17 ios_ops=20(21) R=1 C=1 open2=1 fn2=1 fd_cap=True file=True size=0 mode=0o400 PASS
+ALL PASS
+RO_ctrl_noxlog        lab=19/22 ios_ops=18 R=1 open2=1 close=0 size=0 PASS
+RO_ctrl_nothing       lab=18/22 ios_ops=16 R=0 open2=0 file_exists=False PASS
+REPEAT RO_T_close: 12/12 PASS
+REPEAT RO_T_fchmod: 12/12 PASS
+REPEAT RO_T_close_g: 12/12 PASS
+REPEAT RO_A_close: 12/12 PASS
+REPEATS PASS
+run_all: done

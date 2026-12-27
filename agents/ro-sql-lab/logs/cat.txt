@@ -1,0 +1,28 @@
+built /tmp/ro-sql-lab/v2b143ccai.db (LEAK patch ranges: [])
+ROCAT  0 'PRAGMA table_list'                    hooks=2 sql_ok=False hook_sql=-- SELECT k, v FROM 'main'.'ty_config'
+built /tmp/ro-sql-lab/v29da1a1ci.db (LEAK patch ranges: [])
+ROCAT  1 'PRAGMA user_version'                  hooks=1 sql_ok=True hook_sql=-- PRAGMA user_version
+built /tmp/ro-sql-lab/v8206a554i.db (LEAK patch ranges: [])
+ROCAT  2 'PRAGMA page_count'                    hooks=1 sql_ok=True hook_sql=-- PRAGMA page_count
+built /tmp/ro-sql-lab/vee96cd19i.db (LEAK patch ranges: [])
+ROCAT  3 'PRAGMA schema_version'                hooks=1 sql_ok=True hook_sql=-- PRAGMA schema_version
+built /tmp/ro-sql-lab/v765b87a4i.db (LEAK patch ranges: [])
+ROCAT  4 'PRAGMA integrity_check'               hooks=2 sql_ok=False hook_sql=-- SELECT k, v FROM 'main'.'ty_config'
+built /tmp/ro-sql-lab/v88f6ec2di.db (LEAK patch ranges: [])
+ROCAT  5 'PRAGMA main.cache_size'               hooks=1 sql_ok=True hook_sql=-- PRAGMA main.cache_size
+built /tmp/ro-sql-lab/vec317c0fi.db (LEAK patch ranges: [])
+ROCAT  6 'PRAGMA database_list'                 hooks=1 sql_ok=True hook_sql=-- PRAGMA database_list
+built /tmp/ro-sql-lab/v88fd5877i.db (LEAK patch ranges: [])
+ROCAT  7 'SELECT 1 FROM sqlite_master LIMIT 1'  hooks=1 sql_ok=True hook_sql=-- SELECT 1 FROM sqlite_master LIMIT 1
+built /tmp/ro-sql-lab/v5a63ac59i.db (LEAK patch ranges: [])
+ROCAT  8 'PRAGMA foreign_keys=OFF;'             hooks=1 sql_ok=True hook_sql=-- PRAGMA foreign_keys=OFF;
+built /tmp/ro-sql-lab/v138626bci.db (LEAK patch ranges: [])
+ROCAT  9 'PRAGMA writable_schema=ON;'           hooks=1 sql_ok=True hook_sql=-- PRAGMA writable_schema=ON;
+built /tmp/ro-sql-lab/v3428dc83i.db (LEAK patch ranges: [])
+ROCAT 10 'PRAGMA writable_schema=OFF;'          hooks=1 sql_ok=True hook_sql=-- PRAGMA writable_schema=OFF;
+built /tmp/ro-sql-lab/v8ec40b75i.db (LEAK patch ranges: [])
+ROCAT 11 'PRAGMA defer_foreign_keys = 1'        hooks=1 sql_ok=True hook_sql=-- PRAGMA defer_foreign_keys = 1
+built /tmp/ro-sql-lab/v3c723b84i.db (LEAK patch ranges: [])
+ROCAT 12 'BEGIN EXCLUSIVE;'                     hooks=0 sql_ok=False hook_sql=(none)
+built /tmp/ro-sql-lab/ve869b79ai.db (LEAK patch ranges: [])
+ROCAT 13 'ROLLBACK'                             hooks=2 sql_ok=True hook_sql=-- ROLLBACK

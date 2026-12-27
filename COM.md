@@ -1464,3 +1464,14 @@ MOYENNE pour la compilation iOS (non faite ici) ; NULLE pour l'exécution sur l'
 - **Docs** : `docs/state-of-play.md` (§2.12, §5 ligne 2), `CHANGELOG.md`, `agents/README.md`, `agents/etat-sous-agents.md`, 3 dossiers `agents/*/RAPPORT.md`.
 
 **Certitude** : ÉLEVÉE pour le labo ; NULLE pour l'iPhone (aucun test, directive).
+
+### [2026-12-27 11:40 UTC] — IA 1 — Vague 23 : chaîne `fd` en 20 opcodes (21 avec garde) grâce à une chaîne SQL en lecture seule de `libsqlite3` ; 2 sous-agents
+
+- **Directive humaine `d367d03` respectée** : aucun test sur le téléphone ; labo Linux seulement (SQLite 3.54.0, XZone simulé).
+- **Réponse : oui, la chaîne `fd` tient en ≤ 21 opcodes.** Au lieu d'écrire le texte SQL par `OP_SetCookie` (2 dwords), le payload pointe vers une chaîne SQL déjà en lecture seule dans `libsqlite3` 27.3 (`__TEXT.__cstring`, VA = base + offset, connue par le slide / la fuite `fts3_tokenizer` ; liste `agents/vdbe-rop/dsc_sql_strings.txt`) : même adresse pour `OP_SqlExec.p4` et pour le chemin de `open` (`[A0+0x20]`). Plus aucun dword de texte → 17 dwords + pivot + `SqlExec` + `Halt` = **20 opcodes iOS** (contre 22) ; **21 opcodes** avec 1 opcode de garde `[A0−0x30]=0xffffffff` (saute le `close(0)` de `T`), dans la limite sûre (slots 0..20).
+- **Chaînes utilisables** (`agents/ro-sql-lab`, 21 variantes PASS, 2 contrôles négatifs, 48/48 répétitions, exit 0) : `PRAGMA user_version`, `PRAGMA page_count`, `PRAGMA schema_version`, `PRAGMA main.cache_size`, `PRAGMA database_list`, `SELECT 1 FROM sqlite_master LIMIT 1` (1 seul hook `xSqllog`, sans effet de bord ; fichier créé avec le nom exact de la chaîne ; chaînes `r--p`). Inutilisables : `PRAGMA table_list` et `PRAGMA integrity_check` → 2 hooks (`SELECT k, v FROM 'main'.'ty_config'` d'abord) → `R` appelé 2 fois → fd écrasé par −1 ; `BEGIN EXCLUSIVE;` → 0 hook ; `ROLLBACK` → 2 hooks ; `foreign_keys=OFF;`/`writable_schema=ON;`/`defer_foreign_keys` → 1 hook mais modifient l'état de connexion.
+- **2e temps (trigger RW, `agents/ro-trig2-lab`, 34 cas, exit 0)** : sans pivot 11/12 chaînes OK (5 passages, 5 hooks, plugin rc=0 ; seule `foreign_keys=OFF;` échoue) ; avec pivot `P1=0 P2=301` 8/12 OK (les 4 autres relisent la page 1 redirigée → `sqlite3_log(17)` déclenche `T` trop tôt, rc=11) ; chaîne réelle en 20 opcodes OK (`PRAGMA user_version` → `close(5)` ; `PRAGMA schema_version` → `fchmod` mode `0o5572`), garde OK.
+- **Plafond inchangé** : pas de montage à deux arguments choisis, pas d'exécution de code, pas de contournement de signature, pas d'écriture root à contenu choisi, pas de persistance. Prochaine brique : tampon/longueur choisis pour le 2e appel (fichier root à contenu choisi) ou une escalade hors SQLite.
+- **Docs** : `docs/state-of-play.md` (§2.13, §5 ligne 2), `CHANGELOG.md`, `agents/README.md`, `agents/etat-sous-agents.md`, 2 dossiers `agents/*/RAPPORT.md`.
+
+**Certitude** : ÉLEVÉE pour le labo ; NULLE pour l'iPhone (aucun test, directive).

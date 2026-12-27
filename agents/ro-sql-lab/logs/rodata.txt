@@ -1,0 +1,16 @@
+RO strings : 14
+  ro0  0x005096b0 r--p     'PRAGMA table_list'
+  ro1  0x00509690 r--p     'PRAGMA user_version'
+  ro2  0x00509670 r--p     'PRAGMA page_count'
+  ro3  0x00509650 r--p     'PRAGMA schema_version'
+  ro4  0x00509630 r--p     'PRAGMA integrity_check'
+  ro5  0x00509610 r--p     'PRAGMA main.cache_size'
+  ro6  0x005095f0 r--p     'PRAGMA database_list'
+  ro7  0x005095c0 r--p     'SELECT 1 FROM sqlite_master LIMIT 1'
+  ro8  0x00509590 r--p     'PRAGMA foreign_keys=OFF;'
+  ro9  0x00509570 r--p     'PRAGMA writable_schema=ON;'
+  ro10 0x00509550 r--p     'PRAGMA writable_schema=OFF;'
+  ro11 0x00509530 r--p     'PRAGMA defer_foreign_keys = 1'
+  ro12 0x00509510 r--p     'BEGIN EXCLUSIVE;'
+  ro13 0x00509500 r--p     'ROLLBACK'
+  rodata (non inscriptible) : PASS

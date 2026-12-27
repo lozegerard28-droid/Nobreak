@@ -1,0 +1,149 @@
+== cat_00   ro=0 PRAGMA table_list                      framing=True n=5 rc=[0] err=['(none)'] hooks=5 plugin_rc=0 trg_out=[[381], [381]] uv=0 OK
+      sqlexec rc=0 err=(none)
+      sqlexec rc=0 err=(none)
+      sqlexec rc=0 err=(none)
+== cat_01   ro=1 PRAGMA user_version                    framing=True n=5 rc=[0] err=['(none)'] hooks=5 plugin_rc=0 trg_out=[[381], [381]] uv=0 OK
+      sqlexec rc=0 err=(none)
+      sqlexec rc=0 err=(none)
+      sqlexec rc=0 err=(none)
+== cat_02   ro=2 PRAGMA page_count                      framing=True n=5 rc=[0] err=['(none)'] hooks=5 plugin_rc=0 trg_out=[[381], [381]] uv=0 OK
+      sqlexec rc=0 err=(none)
+      sqlexec rc=0 err=(none)
+      sqlexec rc=0 err=(none)
+== cat_03   ro=3 PRAGMA schema_version                  framing=True n=5 rc=[0] err=['(none)'] hooks=5 plugin_rc=0 trg_out=[[381], [381]] uv=0 OK
+      sqlexec rc=0 err=(none)
+      sqlexec rc=0 err=(none)
+      sqlexec rc=0 err=(none)
+== cat_04   ro=4 SELECT 1 FROM sqlite_master LIMIT 1    framing=True n=5 rc=[0] err=['(none)'] hooks=5 plugin_rc=0 trg_out=[[381], [381]] uv=0 OK
+      sqlexec rc=0 err=(none)
+      sqlexec rc=0 err=(none)
+      sqlexec rc=0 err=(none)
+== cat_05   ro=5 PRAGMA database_list                   framing=True n=5 rc=[0] err=['(none)'] hooks=5 plugin_rc=0 trg_out=[[381], [381]] uv=0 OK
+      sqlexec rc=0 err=(none)
+      sqlexec rc=0 err=(none)
+      sqlexec rc=0 err=(none)
+== cat_06   ro=6 PRAGMA main.cache_size                 framing=True n=5 rc=[0] err=['(none)'] hooks=5 plugin_rc=0 trg_out=[[381], [381]] uv=0 OK
+      sqlexec rc=0 err=(none)
+      sqlexec rc=0 err=(none)
+      sqlexec rc=0 err=(none)
+== cat_07   ro=7 PRAGMA integrity_check                 framing=True n=5 rc=[0] err=['(none)'] hooks=5 plugin_rc=0 trg_out=[[381], [381]] uv=0 OK
+      sqlexec rc=0 err=(none)
+      sqlexec rc=0 err=(none)
+      sqlexec rc=0 err=(none)
+== cat_08   ro=8 PRAGMA foreign_keys=OFF;               framing=True n=1 rc=[0] err=['(none)'] hooks=1 plugin_rc=4 trg_out=[] uv=0 KO
+      sqlexec rc=0 err=(none)
+== cat_09   ro=9 PRAGMA journal_mode=DELETE             framing=True n=5 rc=[0] err=['(none)'] hooks=5 plugin_rc=0 trg_out=[[381], [381]] uv=0 OK
+      sqlexec rc=0 err=(none)
+      sqlexec rc=0 err=(none)
+      sqlexec rc=0 err=(none)
+== cat_10   ro=10 PRAGMA main.journal_mode               framing=True n=5 rc=[0] err=['(none)'] hooks=5 plugin_rc=0 trg_out=[[381], [381]] uv=0 OK
+      sqlexec rc=0 err=(none)
+      sqlexec rc=0 err=(none)
+      sqlexec rc=0 err=(none)
+== cat_11   ro=11 PRAGMA main.cache_spill                framing=True n=5 rc=[0] err=['(none)'] hooks=5 plugin_rc=0 trg_out=[[381], [381]] uv=0 OK
+      sqlexec rc=0 err=(none)
+      sqlexec rc=0 err=(none)
+      sqlexec rc=0 err=(none)
+== trial_ro00                 framing=True ops=12 ro="PRAGMA table_list" exit=139 plugin_rc=None file=False size=None mode=None
+   chain: sqlexec_rc=[11] R=1 C=0 open2=0 fd_cap=False close=1 fchmod=0 unixclose=31 calls=1 skipped0=False segv=1 FAIL
+   NBFC_CLOSE n=1 fd=5269712 -> r=-1 errno=9
+   NBTR_SUMMARY(segv) dispRreal=1 dispC=0 dispa=0 open2=0 close=1 fchmod=0 ftrunc=0 last_fd=-1 path="" cl_rc=-1 c_rc=-777 t_rc=-777
+== trial_ro01                 framing=True ops=12 ro="PRAGMA user_version" exit=139 plugin_rc=None file=True size=0 mode=0o644
+   chain: sqlexec_rc=[0] R=2 C=1 open2=1 fd_cap=True close=1 fchmod=0 unixclose=15 calls=1 skipped0=False segv=1 PASS
+   NBFC_OPEN2 n=1 path="PRAGMA user_version" flags=0x242 mode=0664 (x2=0x407db4) -> fd=5 errno=0
+   NBFC_CLOSE n=1 fd=5 -> r=0 errno=0
+   NBTR_SUMMARY(segv) dispRreal=2 dispC=1 dispa=0 open2=1 close=1 fchmod=0 ftrunc=0 last_fd=5 path="PRAGMA user_version" cl_rc=0 c_rc=-777 t_rc=-777
+== trial_ro02                 framing=True ops=12 ro="PRAGMA page_count" exit=139 plugin_rc=None file=False size=None mode=None
+   chain: sqlexec_rc=[11] R=1 C=0 open2=0 fd_cap=False close=1 fchmod=0 unixclose=31 calls=1 skipped0=False segv=1 FAIL
+   NBFC_CLOSE n=1 fd=5269648 -> r=-1 errno=9
+   NBTR_SUMMARY(segv) dispRreal=1 dispC=0 dispa=0 open2=0 close=1 fchmod=0 ftrunc=0 last_fd=-1 path="" cl_rc=-1 c_rc=-777 t_rc=-777
+== trial_ro03                 framing=True ops=12 ro="PRAGMA schema_version" exit=139 plugin_rc=None file=True size=0 mode=0o644
+   chain: sqlexec_rc=[0] R=2 C=1 open2=1 fd_cap=True close=1 fchmod=0 unixclose=15 calls=1 skipped0=False segv=1 PASS
+   NBFC_OPEN2 n=1 path="PRAGMA schema_version" flags=0x242 mode=0664 (x2=0x407db4) -> fd=5 errno=0
+   NBFC_CLOSE n=1 fd=5 -> r=0 errno=0
+   NBTR_SUMMARY(segv) dispRreal=2 dispC=1 dispa=0 open2=1 close=1 fchmod=0 ftrunc=0 last_fd=5 path="PRAGMA schema_version" cl_rc=0 c_rc=-777 t_rc=-777
+== trial_ro04                 framing=True ops=12 ro="SELECT 1 FROM sqlite_master LIMIT 1" exit=139 plugin_rc=None file=False size=None mode=None
+   chain: sqlexec_rc=[11] R=1 C=0 open2=0 fd_cap=False close=1 fchmod=0 unixclose=31 calls=1 skipped0=False segv=1 FAIL
+   NBFC_CLOSE n=1 fd=5269568 -> r=-1 errno=9
+   NBTR_SUMMARY(segv) dispRreal=1 dispC=0 dispa=0 open2=0 close=1 fchmod=0 ftrunc=0 last_fd=-1 path="" cl_rc=-1 c_rc=-777 t_rc=-777
+== trial_ro05                 framing=True ops=12 ro="PRAGMA database_list" exit=139 plugin_rc=None file=True size=0 mode=0o644
+   chain: sqlexec_rc=[0] R=2 C=1 open2=1 fd_cap=True close=1 fchmod=0 unixclose=15 calls=1 skipped0=False segv=1 PASS
+   NBFC_OPEN2 n=1 path="PRAGMA database_list" flags=0x242 mode=0664 (x2=0x407db4) -> fd=5 errno=0
+   NBFC_CLOSE n=1 fd=5 -> r=0 errno=0
+   NBTR_SUMMARY(segv) dispRreal=2 dispC=1 dispa=0 open2=1 close=1 fchmod=0 ftrunc=0 last_fd=5 path="PRAGMA database_list" cl_rc=0 c_rc=-777 t_rc=-777
+== trial_ro06                 framing=True ops=12 ro="PRAGMA main.cache_size" exit=139 plugin_rc=None file=True size=0 mode=0o644
+   chain: sqlexec_rc=[0] R=2 C=1 open2=1 fd_cap=True close=1 fchmod=0 unixclose=15 calls=1 skipped0=False segv=1 PASS
+   NBFC_OPEN2 n=1 path="PRAGMA main.cache_size" flags=0x242 mode=0664 (x2=0x407db4) -> fd=5 errno=0
+   NBFC_CLOSE n=1 fd=5 -> r=0 errno=0
+   NBTR_SUMMARY(segv) dispRreal=2 dispC=1 dispa=0 open2=1 close=1 fchmod=0 ftrunc=0 last_fd=5 path="PRAGMA main.cache_size" cl_rc=0 c_rc=-777 t_rc=-777
+== trial_ro07                 framing=True ops=12 ro="PRAGMA integrity_check" exit=139 plugin_rc=None file=False size=None mode=None
+   chain: sqlexec_rc=[11] R=1 C=0 open2=0 fd_cap=False close=1 fchmod=0 unixclose=31 calls=1 skipped0=False segv=1 FAIL
+   NBFC_CLOSE n=1 fd=5269472 -> r=-1 errno=9
+   NBTR_SUMMARY(segv) dispRreal=1 dispC=0 dispa=0 open2=0 close=1 fchmod=0 ftrunc=0 last_fd=-1 path="" cl_rc=-1 c_rc=-777 t_rc=-777
+== trial_ro08                 framing=True ops=12 ro="PRAGMA foreign_keys=OFF;" exit=139 plugin_rc=None file=True size=0 mode=0o644
+   chain: sqlexec_rc=[0] R=2 C=1 open2=1 fd_cap=True close=1 fchmod=0 unixclose=15 calls=1 skipped0=False segv=1 PASS
+   NBFC_OPEN2 n=1 path="PRAGMA foreign_keys=OFF;" flags=0x242 mode=0664 (x2=0x407db4) -> fd=5 errno=0
+   NBFC_CLOSE n=1 fd=5 -> r=0 errno=0
+   NBTR_SUMMARY(segv) dispRreal=2 dispC=1 dispa=0 open2=1 close=1 fchmod=0 ftrunc=0 last_fd=5 path="PRAGMA foreign_keys=OFF;" cl_rc=0 c_rc=-777 t_rc=-777
+== trial_ro09                 framing=True ops=12 ro="PRAGMA journal_mode=DELETE" exit=139 plugin_rc=None file=True size=0 mode=0o644
+   chain: sqlexec_rc=[0] R=2 C=1 open2=1 fd_cap=True close=1 fchmod=0 unixclose=15 calls=1 skipped0=False segv=1 PASS
+   NBFC_OPEN2 n=1 path="PRAGMA journal_mode=DELETE" flags=0x242 mode=0664 (x2=0x407db4) -> fd=5 errno=0
+   NBFC_CLOSE n=1 fd=5 -> r=0 errno=0
+   NBTR_SUMMARY(segv) dispRreal=2 dispC=1 dispa=0 open2=1 close=1 fchmod=0 ftrunc=0 last_fd=5 path="PRAGMA journal_mode=DELETE" cl_rc=0 c_rc=-777 t_rc=-777
+== trial_ro10                 framing=True ops=12 ro="PRAGMA main.journal_mode" exit=139 plugin_rc=None file=True size=0 mode=0o644
+   chain: sqlexec_rc=[0] R=2 C=1 open2=1 fd_cap=True close=1 fchmod=0 unixclose=15 calls=1 skipped0=False segv=1 PASS
+   NBFC_OPEN2 n=1 path="PRAGMA main.journal_mode" flags=0x242 mode=0664 (x2=0x407db4) -> fd=5 errno=0
+   NBFC_CLOSE n=1 fd=5 -> r=0 errno=0
+   NBTR_SUMMARY(segv) dispRreal=2 dispC=1 dispa=0 open2=1 close=1 fchmod=0 ftrunc=0 last_fd=5 path="PRAGMA main.journal_mode" cl_rc=0 c_rc=-777 t_rc=-777
+== trial_ro11                 framing=True ops=12 ro="PRAGMA main.cache_spill" exit=139 plugin_rc=None file=True size=0 mode=0o644
+   chain: sqlexec_rc=[0] R=2 C=1 open2=1 fd_cap=True close=1 fchmod=0 unixclose=15 calls=1 skipped0=False segv=1 PASS
+   NBFC_OPEN2 n=1 path="PRAGMA main.cache_spill" flags=0x242 mode=0664 (x2=0x407db4) -> fd=5 errno=0
+   NBFC_CLOSE n=1 fd=5 -> r=0 errno=0
+   NBTR_SUMMARY(segv) dispRreal=2 dispC=1 dispa=0 open2=1 close=1 fchmod=0 ftrunc=0 last_fd=5 path="PRAGMA main.cache_spill" cl_rc=0 c_rc=-777 t_rc=-777
+== chain_close_ro1            framing=True ops=12 ro="PRAGMA user_version" exit=139 plugin_rc=None file=True size=0 mode=0o644
+   chain: sqlexec_rc=[0] R=2 C=1 open2=1 fd_cap=True close=1 fchmod=0 unixclose=15 calls=1 skipped0=False segv=1 PASS
+   NBFC_OPEN2 n=1 path="PRAGMA user_version" flags=0x242 mode=0664 (x2=0x407db4) -> fd=5 errno=0
+   NBFC_CLOSE n=1 fd=5 -> r=0 errno=0
+   NBTR_SUMMARY(segv) dispRreal=2 dispC=1 dispa=0 open2=1 close=1 fchmod=0 ftrunc=0 last_fd=5 path="PRAGMA user_version" cl_rc=0 c_rc=-777 t_rc=-777
+== chain_fchmod_ro3           framing=True ops=12 ro="PRAGMA schema_version" exit=139 plugin_rc=None file=True size=0 mode=0o5572
+   chain: sqlexec_rc=[0] R=2 C=1 open2=1 fd_cap=True close=0 fchmod=1 unixclose=15 calls=1 skipped0=False segv=1 PASS
+   NBFC_OPEN2 n=1 path="PRAGMA schema_version" flags=0x242 mode=0664 (x2=0x407db4) -> fd=5 errno=0
+   NBFC_FCHMOD n=1 fd=5 mode=05572 -> r=0 errno=0
+   NBTR_SUMMARY(segv) dispRreal=2 dispC=1 dispa=0 open2=1 close=0 fchmod=1 ftrunc=0 last_fd=5 path="PRAGMA schema_version" cl_rc=-777 c_rc=0 t_rc=-777
+== chain_close_ro1_guard      framing=True ops=13 ro="PRAGMA user_version" exit=139 plugin_rc=None file=True size=0 mode=0o644
+   chain: sqlexec_rc=[0] R=2 C=1 open2=1 fd_cap=True close=1 fchmod=0 unixclose=15 calls=1 skipped0=True segv=1 PASS
+   NBFC_OPEN2 n=1 path="PRAGMA user_version" flags=0x242 mode=0664 (x2=0x407db4) -> fd=5 errno=0
+   NBFC_CLOSE n=1 fd=5 -> r=0 errno=0
+   NBTR_SUMMARY(segv) dispRreal=2 dispC=1 dispa=0 open2=1 close=1 fchmod=0 ftrunc=0 last_fd=5 path="PRAGMA user_version" cl_rc=0 c_rc=-777 t_rc=-777
+== ctrl_noxlog                framing=True ops=11 ro="PRAGMA user_version" exit=3 plugin_rc=11 file=True size=0 mode=0o644
+   chain: sqlexec_rc=[0] R=2 C=2 open2=2 fd_cap=True close=0 fchmod=0 unixclose=0 calls=0 skipped0=False segv=0 PASS
+   NBFC_OPEN2 n=1 path="PRAGMA user_version" flags=0x242 mode=0664 (x2=0x407db4) -> fd=5 errno=0
+== ctrl_nosqllog              framing=True ops=10 ro="PRAGMA user_version" exit=3 plugin_rc=11 file=False size=None mode=None
+   chain: sqlexec_rc=[0] R=0 C=0 open2=0 fd_cap=False close=0 fchmod=0 unixclose=0 calls=0 skipped0=False segv=0 PASS
+== chain_close_ro1_r0         framing=True ops=12 ro="PRAGMA user_version" exit=139 plugin_rc=None file=True size=0 mode=0o644
+   chain: sqlexec_rc=[0] R=2 C=1 open2=1 fd_cap=True close=1 fchmod=0 unixclose=15 calls=1 skipped0=False segv=1 PASS
+   NBFC_OPEN2 n=1 path="PRAGMA user_version" flags=0x242 mode=0664 (x2=0x407db4) -> fd=5 errno=0
+   NBFC_CLOSE n=1 fd=5 -> r=0 errno=0
+   NBTR_SUMMARY(segv) dispRreal=2 dispC=1 dispa=0 open2=1 close=1 fchmod=0 ftrunc=0 last_fd=5 path="PRAGMA user_version" cl_rc=0 c_rc=-777 t_rc=-777
+== chain_close_ro1_r1         framing=True ops=12 ro="PRAGMA user_version" exit=139 plugin_rc=None file=True size=0 mode=0o644
+   chain: sqlexec_rc=[0] R=2 C=1 open2=1 fd_cap=True close=1 fchmod=0 unixclose=15 calls=1 skipped0=False segv=1 PASS
+   NBFC_OPEN2 n=1 path="PRAGMA user_version" flags=0x242 mode=0664 (x2=0x407db4) -> fd=5 errno=0
+   NBFC_CLOSE n=1 fd=5 -> r=0 errno=0
+   NBTR_SUMMARY(segv) dispRreal=2 dispC=1 dispa=0 open2=1 close=1 fchmod=0 ftrunc=0 last_fd=5 path="PRAGMA user_version" cl_rc=0 c_rc=-777 t_rc=-777
+== chain_close_ro1_r2         framing=True ops=12 ro="PRAGMA user_version" exit=139 plugin_rc=None file=True size=0 mode=0o644
+   chain: sqlexec_rc=[0] R=2 C=1 open2=1 fd_cap=True close=1 fchmod=0 unixclose=15 calls=1 skipped0=False segv=1 PASS
+   NBFC_OPEN2 n=1 path="PRAGMA user_version" flags=0x242 mode=0664 (x2=0x407db4) -> fd=5 errno=0
+   NBFC_CLOSE n=1 fd=5 -> r=0 errno=0
+   NBTR_SUMMARY(segv) dispRreal=2 dispC=1 dispa=0 open2=1 close=1 fchmod=0 ftrunc=0 last_fd=5 path="PRAGMA user_version" cl_rc=0 c_rc=-777 t_rc=-777
+== chain_close_ro1_r3         framing=True ops=12 ro="PRAGMA user_version" exit=139 plugin_rc=None file=True size=0 mode=0o644
+   chain: sqlexec_rc=[0] R=2 C=1 open2=1 fd_cap=True close=1 fchmod=0 unixclose=15 calls=1 skipped0=False segv=1 PASS
+   NBFC_OPEN2 n=1 path="PRAGMA user_version" flags=0x242 mode=0664 (x2=0x407db4) -> fd=5 errno=0
+   NBFC_CLOSE n=1 fd=5 -> r=0 errno=0
+   NBTR_SUMMARY(segv) dispRreal=2 dispC=1 dispa=0 open2=1 close=1 fchmod=0 ftrunc=0 last_fd=5 path="PRAGMA user_version" cl_rc=0 c_rc=-777 t_rc=-777
+== chain_close_ro1_r4         framing=True ops=12 ro="PRAGMA user_version" exit=139 plugin_rc=None file=True size=0 mode=0o644
+   chain: sqlexec_rc=[0] R=2 C=1 open2=1 fd_cap=True close=1 fchmod=0 unixclose=15 calls=1 skipped0=False segv=1 PASS
+   NBFC_OPEN2 n=1 path="PRAGMA user_version" flags=0x242 mode=0664 (x2=0x407db4) -> fd=5 errno=0
+   NBFC_CLOSE n=1 fd=5 -> r=0 errno=0
+   NBTR_SUMMARY(segv) dispRreal=2 dispC=1 dispa=0 open2=1 close=1 fchmod=0 ftrunc=0 last_fd=5 path="PRAGMA user_version" cl_rc=0 c_rc=-777 t_rc=-777
+VERDICTS chain 10/10 PASS ; CAT 11/12 good ; TRIAL 8/12 good
+DONE 34 cases

@@ -1,0 +1,14 @@
+chain_close_ro1            PASS
+chain_fchmod_ro3           PASS
+chain_close_ro1_guard      PASS
+ctrl_noxlog                PASS
+ctrl_nosqllog              PASS
+chain_close_ro1_r0         PASS
+chain_close_ro1_r1         PASS
+chain_close_ro1_r2         PASS
+chain_close_ro1_r3         PASS
+chain_close_ro1_r4         PASS
+CAT good=11/12
+TRIAL chain-ok ro strings=8/12 idx=[1, 3, 5, 6, 8, 9, 10, 11]
+CHAIN 10/10 PASS
+VERDICTS chain 10/10 PASS ; CAT 11/12 good ; TRIAL 8/12 good
