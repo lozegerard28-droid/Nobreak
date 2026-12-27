@@ -1,0 +1,187 @@
+== sq_sel             framing=True plugin_rc=0 exit=0 segv=0 sqlexec=[0:(none); 0:(none)]
+   trace: hist18_corr={149: 5} over901=762 nbexec=0
+   copy : tables_extra=[] trigger=True trg_out=[(381,), (381,)] kvs=[('com.apple.itunesstored', 'k1'), ('com.apple.mobile.iTunes.store', 'k2')] uv=0 hdr36=00000000 hdr60=00000000
+== sq_ins             framing=True plugin_rc=0 exit=0 segv=0 sqlexec=[0:(none); 0:(none)]
+   trace: hist18_corr={149: 5} over901=762 nbexec=0
+   copy : tables_extra=[] trigger=True trg_out=[(7,), (7,), (381,), (7,), (7,), (7,), (381,)] kvs=[('com.apple.itunesstored', 'k1'), ('com.apple.mobile.iTunes.store', 'k2')] uv=0 hdr36=00000000 hdr60=00000000
+== sq_del             framing=True plugin_rc=0 exit=0 segv=0 sqlexec=[0:(none); 0:(none)]
+   trace: hist18_corr={149: 5} over901=762 nbexec=0
+   copy : tables_extra=[] trigger=True trg_out=[(381,)] kvs=[('com.apple.itunesstored', 'k1'), ('com.apple.mobile.iTunes.store', 'k2')] uv=0 hdr36=00000000 hdr60=00000000
+== sq_upd             framing=True plugin_rc=0 exit=0 segv=0 sqlexec=[0:(none); 0:(none)]
+   trace: hist18_corr={149: 5} over901=762 nbexec=0
+   copy : tables_extra=[] trigger=True trg_out=[(1,), (381,)] kvs=[('com.apple.itunesstored', 'k1'), ('com.apple.mobile.iTunes.store', 'k2')] uv=0 hdr36=00000000 hdr60=00000000
+== sq_ctmp            framing=True plugin_rc=4 exit=3 segv=0 sqlexec=[0:(none)]
+   trace: hist18_corr={149: 1} over901=255 nbexec=0
+   copy : tables_extra=[] trigger=True trg_out=[] kvs=[('com.apple.itunesstored', 'k1'), ('com.apple.mobile.iTunes.store', 'k2'), ('com.example.other', 'k3'), ('com.example.other2', 'k4')] uv=0 hdr36=00000000 hdr60=00000000
+== sq_cre             framing=True plugin_rc=1 exit=3 segv=0 sqlexec=[0:(none); 1:table t2 already exists]
+   trace: hist18_corr={149: 2} over901=128 nbexec=0
+   copy : tables_extra=[] trigger=True trg_out=[] kvs=[('com.apple.itunesstored', 'k1'), ('com.apple.mobile.iTunes.store', 'k2'), ('com.example.other', 'k3'), ('com.example.other2', 'k4')] uv=0 hdr36=00000000 hdr60=00000000
+== sq_creif           framing=True plugin_rc=0 exit=0 segv=0 sqlexec=[0:(none); 0:(none)]
+   trace: hist18_corr={149: 5} over901=510 nbexec=0
+   copy : tables_extra=['zz'] trigger=True trg_out=[(255,), (255,)] kvs=[('com.apple.itunesstored', 'k1'), ('com.apple.mobile.iTunes.store', 'k2')] uv=0 hdr36=00000000 hdr60=00000000
+== sq_cidx            framing=True plugin_rc=1 exit=3 segv=0 sqlexec=[0:(none); 1:index ix already exists]
+   trace: hist18_corr={149: 2} over901=255 nbexec=0
+   copy : tables_extra=[] trigger=True trg_out=[] kvs=[('com.apple.itunesstored', 'k1'), ('com.apple.mobile.iTunes.store', 'k2'), ('com.example.other', 'k3'), ('com.example.other2', 'k4')] uv=0 hdr36=00000000 hdr60=00000000
+== sq_att             framing=True plugin_rc=14 exit=3 segv=0 sqlexec=[14:unable to open database: x.db]
+   trace: hist18_corr={149: 1} over901=127 nbexec=0
+   copy : tables_extra=[] trigger=True trg_out=[] kvs=[('com.apple.itunesstored', 'k1'), ('com.apple.mobile.iTunes.store', 'k2'), ('com.example.other', 'k3'), ('com.example.other2', 'k4')] uv=0 hdr36=00000000 hdr60=00000000
+== sq_attcre          framing=True plugin_rc=14 exit=3 segv=0 sqlexec=[14:unable to open database: x.db]
+   trace: hist18_corr={149: 1} over901=127 nbexec=0
+   copy : tables_extra=[] trigger=True trg_out=[] kvs=[('com.apple.itunesstored', 'k1'), ('com.apple.mobile.iTunes.store', 'k2'), ('com.example.other', 'k3'), ('com.example.other2', 'k4')] uv=0 hdr36=00000000 hdr60=00000000
+== sq_uv              framing=True plugin_rc=0 exit=0 segv=0 sqlexec=[0:(none); 0:(none)]
+   trace: hist18_corr={149: 5} over901=762 nbexec=0
+   copy : tables_extra=[] trigger=True trg_out=[(381,), (381,)] kvs=[('com.apple.itunesstored', 'k1'), ('com.apple.mobile.iTunes.store', 'k2')] uv=7 hdr36=00000000 hdr60=00000007
+== sq_jm              framing=True plugin_rc=0 exit=0 segv=0 sqlexec=[0:(none); 0:(none)]
+   trace: hist18_corr={149: 5} over901=762 nbexec=0
+   copy : tables_extra=[] trigger=True trg_out=[(381,), (381,)] kvs=[('com.apple.itunesstored', 'k1'), ('com.apple.mobile.iTunes.store', 'k2')] uv=0 hdr36=00000000 hdr60=00000000
+== sq_drop            framing=True plugin_rc=6 exit=3 segv=0 sqlexec=[6:database table is locked]
+   trace: hist18_corr={149: 1} over901=127 nbexec=0
+   copy : tables_extra=[] trigger=True trg_out=[] kvs=[('com.apple.itunesstored', 'k1'), ('com.apple.mobile.iTunes.store', 'k2'), ('com.example.other', 'k3'), ('com.example.other2', 'k4')] uv=0 hdr36=00000000 hdr60=00000000
+== sq_droptrig        framing=True plugin_rc=1 exit=3 segv=0 sqlexec=[0:(none); 1:no such trigger: trg_del]
+   trace: hist18_corr={149: 2} over901=128 nbexec=0
+   copy : tables_extra=[] trigger=True trg_out=[] kvs=[('com.apple.itunesstored', 'k1'), ('com.apple.mobile.iTunes.store', 'k2'), ('com.example.other', 'k3'), ('com.example.other2', 'k4')] uv=0 hdr36=00000000 hdr60=00000000
+== sq_vac             framing=True plugin_rc=1 exit=3 segv=0 sqlexec=[1:cannot VACUUM - SQL statements in progre]
+   trace: hist18_corr={149: 1} over901=127 nbexec=0
+   copy : tables_extra=[] trigger=True trg_out=[] kvs=[('com.apple.itunesstored', 'k1'), ('com.apple.mobile.iTunes.store', 'k2'), ('com.example.other', 'k3'), ('com.example.other2', 'k4')] uv=0 hdr36=00000000 hdr60=00000000
+== sq_vacinto         framing=True plugin_rc=1 exit=3 segv=0 sqlexec=[1:cannot VACUUM - SQL statements in progre]
+   trace: hist18_corr={149: 1} over901=127 nbexec=0
+   copy : tables_extra=[] trigger=True trg_out=[] kvs=[('com.apple.itunesstored', 'k1'), ('com.apple.mobile.iTunes.store', 'k2'), ('com.example.other', 'k3'), ('com.example.other2', 'k4')] uv=0 hdr36=00000000 hdr60=00000000
+== sq_reind           framing=True plugin_rc=0 exit=0 segv=0 sqlexec=[0:(none); 0:(none)]
+   trace: hist18_corr={149: 5} over901=762 nbexec=0
+   copy : tables_extra=[] trigger=True trg_out=[(381,), (381,)] kvs=[('com.apple.itunesstored', 'k1'), ('com.apple.mobile.iTunes.store', 'k2')] uv=0 hdr36=00000000 hdr60=00000000
+== sq_multi           framing=True plugin_rc=0 exit=0 segv=0 sqlexec=[0:(none); 0:(none)]
+   trace: hist18_corr={149: 5} over901=762 nbexec=0
+   copy : tables_extra=[] trigger=True trg_out=[(8,), (8,), (381,), (8,), (8,), (8,), (381,)] kvs=[('com.apple.itunesstored', 'k1'), ('com.apple.mobile.iTunes.store', 'k2')] uv=0 hdr36=00000000 hdr60=00000000
+== sq_savep           framing=True plugin_rc=5 exit=3 segv=0 sqlexec=[5:cannot open savepoint - SQL statements i]
+   trace: hist18_corr={149: 1} over901=127 nbexec=0
+   copy : tables_extra=[] trigger=True trg_out=[] kvs=[('com.apple.itunesstored', 'k1'), ('com.apple.mobile.iTunes.store', 'k2'), ('com.example.other', 'k3'), ('com.example.other2', 'k4')] uv=0 hdr36=00000000 hdr60=00000000
+== sc_halt            framing=True plugin_rc=0 exit=0 segv=0 sqlexec=[-]
+   trace: hist18_corr={71: 5} over901=762 nbexec=0
+   copy : tables_extra=[] trigger=True trg_out=[(381,), (381,)] kvs=[('com.apple.itunesstored', 'k1'), ('com.apple.mobile.iTunes.store', 'k2')] uv=0 hdr36=00000000 hdr60=00000000
+   NBSETCOOKIE iDb=2 idx=2 val=00000004 nDb=3 pBt=0x78397a97f410 pPage1=0x78397a91c4b8 aData=0x78397a91c030 rel_aData=1240 P2_aData=301 P2_aDataHi=302
+   NBSETCOOKIE_RC iDb=2 idx=2 rc=0
+   control: no SetCookie
+== sc_p0_uv           framing=True plugin_rc=0 exit=0 segv=0 sqlexec=[-]
+   trace: hist18_corr={101: 5} over901=762 nbexec=0
+   copy : tables_extra=[] trigger=True trg_out=[(381,), (381,)] kvs=[('com.apple.itunesstored', 'k1'), ('com.apple.mobile.iTunes.store', 'k2')] uv=7 hdr36=00000000 hdr60=00000007
+   NBSETCOOKIE iDb=0 idx=6 val=00000007 nDb=2 pBt=0x76b8246b3000 pPage1=0x76b8246494b8 aData=0x76b824649030 rel_aData=1240 P2_aData=301 P2_aDataHi=302
+   NBSETCOOKIE_RC iDb=0 idx=6 rc=0
+   P1=0 P2=6 (offset 60 = user_version) = 7
+== sc_p0_p2           framing=True plugin_rc=0 exit=0 segv=0 sqlexec=[-]
+   trace: hist18_corr={101: 5} over901=762 nbexec=0
+   copy : tables_extra=[] trigger=True trg_out=[(381,), (381,)] kvs=[('com.apple.itunesstored', 'k1'), ('com.apple.mobile.iTunes.store', 'k2')] uv=0 hdr36=00000000 hdr60=00000000
+   NBSETCOOKIE iDb=0 idx=2 val=11223344 nDb=2 pBt=0x7f62a47b9000 pPage1=0x7f62a474f4b8 aData=0x7f62a474f030 rel_aData=1240 P2_aData=301 P2_aDataHi=302
+   NBSETCOOKIE_RC iDb=0 idx=2 rc=0
+   P1=0 P2=2 (offset 44)
+== sc_p0_p0           framing=True plugin_rc=0 exit=0 segv=0 sqlexec=[-]
+   trace: hist18_corr={101: 5} over901=762 nbexec=0
+   copy : tables_extra=[] trigger=True trg_out=[(381,), (381,)] kvs=[('com.apple.itunesstored', 'k1'), ('com.apple.mobile.iTunes.store', 'k2')] uv=0 hdr36=00000000 hdr60=00000000
+   NBSETCOOKIE iDb=0 idx=0 val=11223344 nDb=2 pBt=0x76c80bc53000 pPage1=0x76c80bbe94b8 aData=0x76c80bbe9030 rel_aData=1240 P2_aData=301 P2_aDataHi=302
+   NBSETCOOKIE_RC iDb=0 idx=0 rc=0
+   P1=0 P2=0 (offset 36)
+== sc_p1_uv           framing=True plugin_rc=None exit=139 segv=1 sqlexec=[-]
+   trace: hist18_corr={101: 1} over901=127 nbexec=0
+   copy : tables_extra=[] trigger=True trg_out=[] kvs=[('com.apple.itunesstored', 'k1'), ('com.apple.mobile.iTunes.store', 'k2'), ('com.example.other', 'k3'), ('com.example.other2', 'k4')] uv=0 hdr36=00000000 hdr60=00000000
+   NBSETCOOKIE iDb=1 idx=6 val=00000007 nDb=2 pBt=(nil) pPage1=(nil) aData=(nil)
+   P1=1 (temp db) P2=6
+== sc_p2_0            framing=True plugin_rc=None exit=139 segv=1 sqlexec=[-]
+   trace: hist18_corr={101: 1} over901=127 nbexec=0
+   copy : tables_extra=[] trigger=True trg_out=[] kvs=[('com.apple.itunesstored', 'k1'), ('com.apple.mobile.iTunes.store', 'k2'), ('com.example.other', 'k3'), ('com.example.other2', 'k4')] uv=0 hdr36=00000000 hdr60=00000000
+   NBSETCOOKIE iDb=2 idx=0 val=11223344 nDb=2 OUT_OF_RANGE pBt_raw=(nil)
+   P1=2 (vacuum_db) in a DELETE
+== sc_pivot           framing=True plugin_rc=11 exit=3 segv=0 sqlexec=[-]
+   trace: hist18_corr={101: 1} over901=127 nbexec=0
+   copy : tables_extra=[] trigger=True trg_out=[] kvs=[('com.apple.itunesstored', 'k1'), ('com.apple.mobile.iTunes.store', 'k2'), ('com.example.other', 'k3'), ('com.example.other2', 'k4')] uv=0 hdr36=00000000 hdr60=00000000
+   NBSETCOOKIE iDb=0 idx=301 val=dcffff3f nDb=2 pBt=0x7f134eb5a000 pPage1=0x7f134eaf04b8 aData=0x7f134eaf0030 rel_aData=1240 P2_aData=301 P2_aDataHi=302
+   NBSETCOOKIE_RC iDb=0 idx=301 rc=0
+   XZ_PIVOT_VALUE=cafebabe qword=00000000cafebabe
+   P1=0 P2=301 pivot aData->canary, P2=0 write 0xCAFEBABE (mem)
+== sc_pivot_uv        framing=True plugin_rc=11 exit=3 segv=0 sqlexec=[-]
+   trace: hist18_corr={101: 1} over901=127 nbexec=0
+   copy : tables_extra=[] trigger=True trg_out=[] kvs=[('com.apple.itunesstored', 'k1'), ('com.apple.mobile.iTunes.store', 'k2'), ('com.example.other', 'k3'), ('com.example.other2', 'k4')] uv=0 hdr36=00000000 hdr60=00000000
+   NBSETCOOKIE iDb=0 idx=301 val=dcffff3f nDb=2 pBt=0x71471137d000 pPage1=0x7147113134b8 aData=0x714711313030 rel_aData=1240 P2_aData=301 P2_aDataHi=302
+   NBSETCOOKIE_RC iDb=0 idx=301 rc=0
+   XZ_PIVOT_VALUE=11111111 qword=0000000011111111
+   pivot P1=0 P2=301 only + Halt
+== hk_sel             framing=True plugin_rc=0 exit=0 segv=0 sqlexec=[0:(none); 0:(none)]
+   trace: hist18_corr={149: 5} over901=762 nbexec=0
+   copy : tables_extra=[] trigger=True trg_out=[(381,), (381,)] kvs=[('com.apple.itunesstored', 'k1'), ('com.apple.mobile.iTunes.store', 'k2')] uv=0 hdr36=00000000 hdr60=00000000
+   TRIG_HOOKS=1 + OP_SqlExec(SELECT 1)
+   hooks: sqllog_total=816 sqllog_SELECT1=5 xlog_total=0
+   NBSQL_HOOK n=137 pArg=0x8877665544332211 db=0x7430f31db000 iStmt=1 len=11 sql=-- SELECT 1
+== hk_ins             framing=True plugin_rc=0 exit=0 segv=0 sqlexec=[0:(none); 0:(none)]
+   trace: hist18_corr={149: 5} over901=762 nbexec=0
+   copy : tables_extra=[] trigger=True trg_out=[(7,), (7,), (381,), (7,), (7,), (7,), (381,)] kvs=[('com.apple.itunesstored', 'k1'), ('com.apple.mobile.iTunes.store', 'k2')] uv=0 hdr36=00000000 hdr60=00000000
+   TRIG_HOOKS=1 + OP_SqlExec(INSERT)
+   hooks: sqllog_total=816 sqllog_SELECT1=0 xlog_total=0
+== hk_halt11          framing=True plugin_rc=11 exit=3 segv=0 sqlexec=[-]
+   trace: hist18_corr={71: 1} over901=127 nbexec=0
+   copy : tables_extra=[] trigger=True trg_out=[] kvs=[('com.apple.itunesstored', 'k1'), ('com.apple.mobile.iTunes.store', 'k2'), ('com.example.other', 'k3'), ('com.example.other2', 'k4')] uv=0 hdr36=00000000 hdr60=00000000
+   NBXLOG_TARGET n=1 pArg=0x1122334455667788 rc=11 msg=statement aborts at 0: ; [SELECT pgno FROM 'main'.'ty_idx' WHERE segid=? AND term<=? ORDER BY term DESC LIMIT 1]
+   NBXLOG_TARGET n=2 pArg=0x1122334455667788 rc=11 msg=statement aborts at 13: database disk image is malformed; [/* TRIGGER trg_del */ delete from kvs_value where domain not in ('com.apple.itunesstored', 'com.apple.mobile.
+   TRIG_HOOKS=1 + Halt p1=11 p2=2 (-> xLog)
+   hooks: sqllog_total=137 sqllog_SELECT1=0 xlog_total=2
+== hk_ctrl            framing=True plugin_rc=0 exit=0 segv=0 sqlexec=[-]
+   trace: hist18_corr={71: 5} over901=762 nbexec=0
+   copy : tables_extra=[] trigger=True trg_out=[(381,), (381,)] kvs=[('com.apple.itunesstored', 'k1'), ('com.apple.mobile.iTunes.store', 'k2')] uv=0 hdr36=00000000 hdr60=00000000
+   TRIG_HOOKS=1 + Halt p1=0 (control)
+   hooks: sqllog_total=811 sqllog_SELECT1=0 xlog_total=0
+== hk_no              framing=True plugin_rc=11 exit=3 segv=0 sqlexec=[-]
+   trace: hist18_corr={71: 1} over901=127 nbexec=0
+   copy : tables_extra=[] trigger=True trg_out=[] kvs=[('com.apple.itunesstored', 'k1'), ('com.apple.mobile.iTunes.store', 'k2'), ('com.example.other', 'k3'), ('com.example.other2', 'k4')] uv=0 hdr36=00000000 hdr60=00000000
+   no hooks + Halt p1=11 p2=2 (control)
+   hooks: sqllog_total=0 sqllog_SELECT1=0 xlog_total=0
+== end0_00            framing=True plugin_rc=0 exit=0 segv=0 sqlexec=[-]
+   trace: hist18_corr={71: 5} over901=762 nbexec=0
+   copy : tables_extra=[] trigger=True trg_out=[(381,), (381,)] kvs=[('com.apple.itunesstored', 'k1'), ('com.apple.mobile.iTunes.store', 'k2')] uv=0 hdr36=00000000 hdr60=00000000
+   Halt p1=0 p2=0
+== end0_01            framing=True plugin_rc=0 exit=0 segv=0 sqlexec=[-]
+   trace: hist18_corr={71: 5} over901=762 nbexec=0
+   copy : tables_extra=[] trigger=True trg_out=[(381,), (381,)] kvs=[('com.apple.itunesstored', 'k1'), ('com.apple.mobile.iTunes.store', 'k2')] uv=0 hdr36=00000000 hdr60=00000000
+   Halt p1=0 p2=0
+== end0_02            framing=True plugin_rc=0 exit=0 segv=0 sqlexec=[-]
+   trace: hist18_corr={71: 5} over901=762 nbexec=0
+   copy : tables_extra=[] trigger=True trg_out=[(381,), (381,)] kvs=[('com.apple.itunesstored', 'k1'), ('com.apple.mobile.iTunes.store', 'k2')] uv=0 hdr36=00000000 hdr60=00000000
+   Halt p1=0 p2=0
+== end0_03            framing=True plugin_rc=0 exit=0 segv=0 sqlexec=[-]
+   trace: hist18_corr={71: 5} over901=762 nbexec=0
+   copy : tables_extra=[] trigger=True trg_out=[(381,), (381,)] kvs=[('com.apple.itunesstored', 'k1'), ('com.apple.mobile.iTunes.store', 'k2')] uv=0 hdr36=00000000 hdr60=00000000
+   Halt p1=0 p2=0
+== end0_04            framing=True plugin_rc=0 exit=0 segv=0 sqlexec=[-]
+   trace: hist18_corr={71: 5} over901=762 nbexec=0
+   copy : tables_extra=[] trigger=True trg_out=[(381,), (381,)] kvs=[('com.apple.itunesstored', 'k1'), ('com.apple.mobile.iTunes.store', 'k2')] uv=0 hdr36=00000000 hdr60=00000000
+   Halt p1=0 p2=0
+== end11_00           framing=True plugin_rc=11 exit=3 segv=0 sqlexec=[-]
+   trace: hist18_corr={71: 1} over901=127 nbexec=0
+   copy : tables_extra=[] trigger=True trg_out=[] kvs=[('com.apple.itunesstored', 'k1'), ('com.apple.mobile.iTunes.store', 'k2'), ('com.example.other', 'k3'), ('com.example.other2', 'k4')] uv=0 hdr36=00000000 hdr60=00000000
+   Halt p1=11 p2=2
+== end11_01           framing=True plugin_rc=11 exit=3 segv=0 sqlexec=[-]
+   trace: hist18_corr={71: 1} over901=127 nbexec=0
+   copy : tables_extra=[] trigger=True trg_out=[] kvs=[('com.apple.itunesstored', 'k1'), ('com.apple.mobile.iTunes.store', 'k2'), ('com.example.other', 'k3'), ('com.example.other2', 'k4')] uv=0 hdr36=00000000 hdr60=00000000
+   Halt p1=11 p2=2
+== end11_02           framing=True plugin_rc=11 exit=3 segv=0 sqlexec=[-]
+   trace: hist18_corr={71: 1} over901=127 nbexec=0
+   copy : tables_extra=[] trigger=True trg_out=[] kvs=[('com.apple.itunesstored', 'k1'), ('com.apple.mobile.iTunes.store', 'k2'), ('com.example.other', 'k3'), ('com.example.other2', 'k4')] uv=0 hdr36=00000000 hdr60=00000000
+   Halt p1=11 p2=2
+== end11_03           framing=True plugin_rc=11 exit=3 segv=0 sqlexec=[-]
+   trace: hist18_corr={71: 1} over901=127 nbexec=0
+   copy : tables_extra=[] trigger=True trg_out=[] kvs=[('com.apple.itunesstored', 'k1'), ('com.apple.mobile.iTunes.store', 'k2'), ('com.example.other', 'k3'), ('com.example.other2', 'k4')] uv=0 hdr36=00000000 hdr60=00000000
+   Halt p1=11 p2=2
+== end11_04           framing=True plugin_rc=11 exit=3 segv=0 sqlexec=[-]
+   trace: hist18_corr={71: 1} over901=127 nbexec=0
+   copy : tables_extra=[] trigger=True trg_out=[] kvs=[('com.apple.itunesstored', 'k1'), ('com.apple.mobile.iTunes.store', 'k2'), ('com.example.other', 'k3'), ('com.example.other2', 'k4')] uv=0 hdr36=00000000 hdr60=00000000
+   Halt p1=11 p2=2
+== chain_close        framing=True plugin_rc=None exit=139 segv=1 sqlexec=[0:(none)]
+   trace: hist18_corr={101: 1} over901=127 nbexec=0
+   copy : tables_extra=[] trigger=True trg_out=[] kvs=[('com.apple.itunesstored', 'k1'), ('com.apple.mobile.iTunes.store', 'k2'), ('com.example.other', 'k3'), ('com.example.other2', 'k4')] uv=0 hdr36=00000000 hdr60=00000000
+   chain: R=2 C=1 open2=1 fn2=1 fd_cap=True unixclose=4 calls=1 segv=1
+   file "SELECT 1": exists=True size=0 mode=0o604 (DISPC&0777=0o532)
+   NBTR_SUMMARY(segv) dispRreal=2 dispC=1 dispa=0 open2=1 close=1 fchmod=0 ftrunc=0 last_fd=5 path="SELECT 1" cl_rc=0 c_rc=-777 t_rc=-777
+== chain_fchmod       framing=True plugin_rc=None exit=139 segv=1 sqlexec=[0:(none)]
+   trace: hist18_corr={101: 1} over901=127 nbexec=0
+   copy : tables_extra=[] trigger=True trg_out=[] kvs=[('com.apple.itunesstored', 'k1'), ('com.apple.mobile.iTunes.store', 'k2'), ('com.example.other', 'k3'), ('com.example.other2', 'k4')] uv=0 hdr36=00000000 hdr60=00000000
+   chain: R=2 C=1 open2=1 fn2=1 fd_cap=True unixclose=4 calls=1 segv=1
+   file "SELECT 1": exists=True size=0 mode=0o5532 (DISPC&0777=0o532)
+   NBTR_SUMMARY(segv) dispRreal=2 dispC=1 dispa=0 open2=1 close=0 fchmod=1 ftrunc=0 last_fd=5 path="SELECT 1" cl_rc=-777 c_rc=0 t_rc=-777
+VERDICTS 44/44 PASS
+DONE 44 cases

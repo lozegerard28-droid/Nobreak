@@ -1,0 +1,4 @@
+first: nbexec=17 hist18={} corr={} over901=0
+copy schema objects: []
+reopen: rc=None 
+copy inspect: no copy

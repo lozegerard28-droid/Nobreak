@@ -1,0 +1,7 @@
+first: nbexec=96 hist18={} corr={} over901=0
+reopen: nbexec=176154 hist18={8: 763, 149: 5} corr={149: 5} over901=762
+copy schema objects: [('table', 'tx_data', 2), ('table', 'tx_idx', 3), ('table', 'tx_content', 4), ('table', 'tx_docsize', 5), ('table', 'tx_config', 6), ('table', 'n', 7), ('table', 'kvs_value', 8), ('table', 'trg_out', 9), ('table', 'ty_data', 10), ('table', 'ty_idx', 11), ('table', 'ty_docsize', 12), ('table', 'ty_config', 14), ('table', 'tx', 0), ('table', 'ty', 0), ('trigger', 'trg_del', 0)]
+reopen: rc=0 PLUGIN_SQL=delete from kvs_value where domain not in ('com.apple.itunesstored', 'com.apple.mobile.iTunes.store'); vacuum;
+reopen_rw: sqlite3_exec(delete from kvs_value where domain not in ('com.apple.itunesstored', 'com.apple.mobile.iTunes.store'); vacuum;) rc=0 extended=0 err=(none)
+kvs_value=[('com.apple.itunesstored', 'k1'), ('com.apple.mobile.iTunes.store', 'k2')]
+trg_out=[(7,), (7,), (381,), (7,), (7,), (7,), (381,)]

@@ -1,0 +1,7 @@
+montages enumeres : 786432 affectations x 3 cibles xSqllog
+etats avec FD capture apres appel 1 : 64
+appels 2e (FN2 ou T) avec a0 == FD : 72
+valeurs de a1 observees quand a0 == FD : [('C', 64), ('OPEN', 8)]
+montages avec a0 == FD ET a1 choisi (K/STR) : 0
+  exemple a1=C : appel1=R affect={'0x10': 'C', '0x18': '0', '0x20': 'STR', '0x28': 'OPEN', '0x30': 'K', '0x38': '0'} -> xLog=T P=A0-72 -> T ('FD', 'C', 'ZMSG')
+  exemple a1=OPEN : appel1=R affect={'0x10': 'C', '0x18': 'FN2', '0x20': 'STR', '0x28': 'OPEN', '0x30': 'K', '0x38': '0'} -> xLog=A P=A0+8 -> FN2 ('FD', 'OPEN', 'ZMSG', 'X3')

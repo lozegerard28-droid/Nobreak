@@ -1,0 +1,15 @@
+table   tx_data      tbl=tx_data    root=2 sqllen=58 sql=CREATE TABLE 'tx_data'(id INTEGER PRIMARY KEY, block BLOB)
+table   tx_idx       tbl=tx_idx     root=3 sqllen=80 sql=CREATE TABLE 'tx_idx'(segid, term, pgno, PRIMARY KEY(segid, term)) WITHOUT ROWID
+table   tx_content   tbl=tx_content root=4 sqllen=57 sql=CREATE TABLE 'tx_content'(id INTEGER PRIMARY KEY, c0, c1)
+table   tx_docsize   tbl=tx_docsize root=5 sqllen=58 sql=CREATE TABLE 'tx_docsize'(id INTEGER PRIMARY KEY, sz BLOB)
+table   tx_config    tbl=tx_config  root=6 sqllen=56 sql=CREATE TABLE 'tx_config'(k PRIMARY KEY, v) WITHOUT ROWID
+table   n            tbl=n          root=7 sqllen=17 sql=CREATE TABLE n(x)
+table   kvs_value    tbl=kvs_value  root=8 sqllen=57 sql=CREATE TABLE kvs_value(domain TEXT, key TEXT, value BLOB)
+table   trg_out      tbl=trg_out    root=9 sqllen=23 sql=CREATE TABLE trg_out(x)
+table   ty_data      tbl=ty_data    root=10 sqllen=58 sql=CREATE TABLE 'ty_data'(id INTEGER PRIMARY KEY, block BLOB)
+table   ty_idx       tbl=ty_idx     root=11 sqllen=80 sql=CREATE TABLE 'ty_idx'(segid, term, pgno, PRIMARY KEY(segid, term)) WITHOUT ROWID
+table   ty_docsize   tbl=ty_docsize root=12 sqllen=58 sql=CREATE TABLE 'ty_docsize'(id INTEGER PRIMARY KEY, sz BLOB)
+table   ty_config    tbl=ty_config  root=14 sqllen=56 sql=CREATE TABLE 'ty_config'(k PRIMARY KEY, v) WITHOUT ROWID
+table   tx           tbl=tx         root=0 sqllen=42 sql=CREATE VIRTUAL TABLE tx USING fts5(c0, c1)
+table   ty           tbl=ty         root=0 sqllen=50 sql=CREATE VIRTUAL TABLE ty USING fts5(c0, content='')
+trigger trg_del      tbl=kvs_value  root=0 sqllen=156 sql=CREATE TRIGGER trg_del AFTER DELETE ON kvs_value BEGIN INSERT INTO trg_out SELECT count(*) FROM n CROSS JOIN ty('a*') AS y CROSS JOIN tx('c0 : a') AS x; END

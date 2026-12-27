@@ -191,3 +191,13 @@ Statique 27.3 / labo Linux seulement ; aucun test iPhone (directive `d367d03`). 
 | [`backupd-flow-static/RAPPORT.md`](backupd-flow-static/RAPPORT.md) | Flux BackupAgent2 autour du VACUUM | `toPath` = `/private/var/tmp/backupd-<aléa>/<aléa>` ; `lchown`/`lchmod`, journaux supprimés ; 1 réouverture RW conditionnelle (kvs.sqlitedb : `delete…; vacuum;`) ; échec → repli copie puis marqueur + MBError 9 ; 1 retry max, le dernier saute la compaction |
 | [`vtabwrappers-static/RAPPORT.md`](vtabwrappers-static/RAPPORT.md) | Les « 12 wrappers vtab » de `x2_formc.tsv` | En fait 17 stubs de 12 o des tables `memvfs` (0x1edec1b00) et `memdb` (0x1edec27e0) : `fn([A0+0x20], db, fn, 1)`, 1 argument choisi, 2 niveaux ; tous dans l'univers ; aucun plus fort qu'ImageIO `_Launch` |
 | [`activate-ext-static/RAPPORT.md`](activate-ext-static/RAPPORT.md) | `PRAGMA activate_extensions`, VFS `memdb`/`memvfs`, auto-extensions | VFS vanilla enregistrés par défaut, atteignables par URI (`ATTACH 'file:…?vfs=memdb'`, `memvfs&ptr=&sz=`) en lecture seule ; `activate_extensions` = portier SEE seulement ; `sqlite3_auto_extension` = MISUSE ; `csv` 0 appelant ; `__sqlite3_apple_archive` = API C |
+
+## Sous-agents du 2026-12-27 (vagues 21–22, IA 1 — 3 dossiers, tous terminés)
+
+Labo Linux seulement ; aucun test iPhone (directive `d367d03`). Synthèse : `docs/state-of-play.md` §2.12.
+
+| Dossier | Sujet | Résultat clé |
+| --- | --- | --- |
+| [`realr-chain-lab/RAPPORT.md`](realr-chain-lab/RAPPORT.md) | Chaîne `fd` avec le vrai `R` 0x1d5351ecc (labo) | 72/72 + 3 contrôles : `R→C→open` capture le `fd` à `[A0+0x20]`, puis `xLog=T`/`xLog=A` → `close`/`fchmod`/`ftruncate`/`write`/`pwrite` ; **22 opcodes iOS** (19 dwords, `SELECT 1` = SQL + chemin) ; aucun montage à 2 args choisis (énumération 786 432) ; `P2` négatif OK ; `xSqllog` = `T+0x10` (`P2=+4/+5`) |
+| [`kvs-reopen-lab/RAPPORT.md`](kvs-reopen-lab/RAPPORT.md) | Schéma forgé dans la copie `VACUUM INTO` + 2e SQL du plugin `kvs.sqlitedb` | Ligne TABLE forgée : ne survit pas (matérialisée ; copie invalide → rc=11). Ligne **TRIGGER** forgée : recopiée verbatim, `delete …; vacuum;` RW la déclenche → payload ré-exécuté (2e point d'exécution, connexion RW) ; 24 cas, 8/8 |
+| [`trig2-lab/RAPPORT.md`](trig2-lab/RAPPORT.md) | Ce que le payload fait dans le 2e temps (RW, trigger) | `OP_SqlExec` écrit (`INSERT`/`UPDATE`/`DELETE`/`CREATE TABLE IF NOT EXISTS`/`PRAGMA user_version`/`REINDEX`) ; `ATTACH`/`VACUUM`/`DROP` refusés ; `SetCookie P1=0` + pivot OK, `P1=1/2` crashent ; hooks + chaîne `realr` OK ; `Halt p1=0` → plugin rc=0, 5/5 |

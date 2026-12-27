@@ -1,0 +1,811 @@
+built /tmp/realr-chain-lab/vfa98d2f3i.db (LEAK patch ranges: [])
+# SQL_SELECT_1: lab_slots=14/22 writes=1 text=2 framing=True est=1 ios_dw=4 ios_ops=7(21 OK) exit=139
+  NBFC_FD before_vacuum fd=0 -> pipe:[59063]
+  NBFC_FD before_vacuum fd=1 -> pipe:[61120]
+  NBFC_FD before_vacuum fd=2 -> pipe:[61121]
+  NBFC_FD before_vacuum fd=3 -> /tmp/realr-chain-lab/vfa98d2f3i.db
+  NBFC_FD before_vacuum fd=4 -> /proc/10340/fd
+  NBSQL_TRACE v=0xefab920 db=0xef1a360 xSqllog=0x40908f pArg=(nil) zExpanded=0xef13d10 len=11 zSql=0x794fdbc08ea0 raw=SELECT 1
+  NBSEGV sig=11 addr=0x60 rip=0x42038b
+  NBFC_SUMMARY(segv) dispR=0 open=0 open1=0 creat=0 write=0 ftrunc=0 fchmod=0 close=0 mkdir=0 unlink=0 last_fd=-1 open_flags=0x0 path="" w_rc=-777 t_rc=-777 c_rc=-777 cl_rc=-777 mk_rc=-777 un_rc=-777
+  NBRR_SUMMARY(segv) dispRreal=0 dispC=0 open2=0 pwrite=0 lseek=0 pw_rc=-777 pw_off=0 ls_rc=-777 last_fd=-1 path="" open_flags=0x0
+  NBFC_FD segv fd=0 -> pipe:[59063]
+  NBFC_FD segv fd=1 -> pipe:[61120]
+  NBFC_FD segv fd=2 -> pipe:[61121]
+  NBFC_FD segv fd=3 -> /tmp/realr-chain-lab/vfa98d2f3i.db
+  NBFC_FD segv fd=4 -> /tmp/realr-chain-lab/vfa98d2f3o.db
+  NBFC_FD segv fd=5 -> /tmp/realr-chain-lab/vfa98d2f3o.db-journal
+  NBFC_FD segv fd=6 -> /proc/10340/fd
+SQL_SELECT_1       bytes= 8 slots=14/22 hooks=1 vacuum_rc=None
+   NBSQL_HOOK n=1 pArg=0x0000000000000000 db=0xef1a360 zSql=0xef13d10 iStmt=1 len=11 sql=-- SELECT 1
+built /tmp/realr-chain-lab/vfa98d2f3i.db (LEAK patch ranges: [])
+# SQL_SELECT_1: lab_slots=15/22 writes=1 text=3 framing=True est=1 ios_dw=5 ios_ops=8(21 OK) exit=139
+  NBFC_FD before_vacuum fd=0 -> pipe:[59063]
+  NBFC_FD before_vacuum fd=1 -> pipe:[61129]
+  NBFC_FD before_vacuum fd=2 -> pipe:[61130]
+  NBFC_FD before_vacuum fd=3 -> /tmp/realr-chain-lab/vfa98d2f3i.db
+  NBFC_FD before_vacuum fd=4 -> /proc/10343/fd
+  NBSQL_TRACE v=0x58ef920 db=0x585e360 xSqllog=0x40908f pArg=(nil) zExpanded=0x5857d10 len=11 zSql=0x768b20208ea0 raw=SELECT 1
+  NBSEGV sig=11 addr=0x60 rip=0x42038b
+  NBFC_SUMMARY(segv) dispR=0 open=0 open1=0 creat=0 write=0 ftrunc=0 fchmod=0 close=0 mkdir=0 unlink=0 last_fd=-1 open_flags=0x0 path="" w_rc=-777 t_rc=-777 c_rc=-777 cl_rc=-777 mk_rc=-777 un_rc=-777
+  NBRR_SUMMARY(segv) dispRreal=0 dispC=0 open2=0 pwrite=0 lseek=0 pw_rc=-777 pw_off=0 ls_rc=-777 last_fd=-1 path="" open_flags=0x0
+  NBFC_FD segv fd=0 -> pipe:[59063]
+  NBFC_FD segv fd=1 -> pipe:[61129]
+  NBFC_FD segv fd=2 -> pipe:[61130]
+  NBFC_FD segv fd=3 -> /tmp/realr-chain-lab/vfa98d2f3i.db
+  NBFC_FD segv fd=4 -> /tmp/realr-chain-lab/vfa98d2f3o.db
+  NBFC_FD segv fd=5 -> /tmp/realr-chain-lab/vfa98d2f3o.db-journal
+  NBFC_FD segv fd=6 -> /proc/10343/fd
+SQL_SELECT_1       bytes= 9 slots=15/22 hooks=1 vacuum_rc=None
+   NBSQL_HOOK n=1 pArg=0x0000000000000000 db=0x585e360 zSql=0x5857d10 iStmt=1 len=11 sql=-- SELECT 1
+built /tmp/realr-chain-lab/ve4de02fbi.db (LEAK patch ranges: [])
+# SQL_SELECT_1_c2: lab_slots=15/22 writes=1 text=3 framing=True est=1 ios_dw=5 ios_ops=8(21 OK) exit=139
+  NBFC_FD before_vacuum fd=0 -> pipe:[59063]
+  NBFC_FD before_vacuum fd=1 -> pipe:[61138]
+  NBFC_FD before_vacuum fd=2 -> pipe:[61139]
+  NBFC_FD before_vacuum fd=3 -> /tmp/realr-chain-lab/ve4de02fbi.db
+  NBFC_FD before_vacuum fd=4 -> /proc/10346/fd
+  NBSQL_TRACE v=0xccb2920 db=0xcc21360 xSqllog=0x40908f pArg=(nil) zExpanded=0xcc1ad10 len=11 zSql=0x7751df208ea0 raw=SELECT 1
+  NBSEGV sig=11 addr=0x60 rip=0x42038b
+  NBFC_SUMMARY(segv) dispR=0 open=0 open1=0 creat=0 write=0 ftrunc=0 fchmod=0 close=0 mkdir=0 unlink=0 last_fd=-1 open_flags=0x0 path="" w_rc=-777 t_rc=-777 c_rc=-777 cl_rc=-777 mk_rc=-777 un_rc=-777
+  NBRR_SUMMARY(segv) dispRreal=0 dispC=0 open2=0 pwrite=0 lseek=0 pw_rc=-777 pw_off=0 ls_rc=-777 last_fd=-1 path="" open_flags=0x0
+  NBFC_FD segv fd=0 -> pipe:[59063]
+  NBFC_FD segv fd=1 -> pipe:[61138]
+  NBFC_FD segv fd=2 -> pipe:[61139]
+  NBFC_FD segv fd=3 -> /tmp/realr-chain-lab/ve4de02fbi.db
+  NBFC_FD segv fd=4 -> /tmp/realr-chain-lab/ve4de02fbo.db
+  NBFC_FD segv fd=5 -> /tmp/realr-chain-lab/ve4de02fbo.db-journal
+  NBFC_FD segv fd=6 -> /proc/10346/fd
+SQL_SELECT_1_c2    bytes=12 slots=15/22 hooks=1 vacuum_rc=None
+   NBSQL_HOOK n=1 pArg=0x0000000000000000 db=0xcc21360 zSql=0xcc1ad10 iStmt=1 len=11 sql=-- SELECT 1
+built /tmp/realr-chain-lab/vbeb27907i.db (LEAK patch ranges: [])
+# SQL_SELECT_1_SELECT_2: lab_slots=17/22 writes=1 text=5 framing=True est=1 ios_dw=7 ios_ops=10(21 OK) exit=139
+  NBFC_FD before_vacuum fd=0 -> pipe:[59063]
+  NBFC_FD before_vacuum fd=1 -> pipe:[61147]
+  NBFC_FD before_vacuum fd=2 -> pipe:[61148]
+  NBFC_FD before_vacuum fd=3 -> /tmp/realr-chain-lab/vbeb27907i.db
+  NBFC_FD before_vacuum fd=4 -> /proc/10349/fd
+  NBSQL_TRACE v=0x1edf6920 db=0x1ed65360 xSqllog=0x40908f pArg=(nil) zExpanded=0x1ed5ed10 len=12 zSql=0x7b1edc608ea0 raw=SELECT 1;
+  NBSQL_TRACE v=0x1edf6920 db=0x1ed65360 xSqllog=0x40908f pArg=(nil) zExpanded=0x1ed5ed10 len=11 zSql=0x7b1edc60b420 raw=SELECT 2
+  NBSEGV sig=11 addr=0x60 rip=0x42038b
+  NBFC_SUMMARY(segv) dispR=0 open=0 open1=0 creat=0 write=0 ftrunc=0 fchmod=0 close=0 mkdir=0 unlink=0 last_fd=-1 open_flags=0x0 path="" w_rc=-777 t_rc=-777 c_rc=-777 cl_rc=-777 mk_rc=-777 un_rc=-777
+  NBRR_SUMMARY(segv) dispRreal=0 dispC=0 open2=0 pwrite=0 lseek=0 pw_rc=-777 pw_off=0 ls_rc=-777 last_fd=-1 path="" open_flags=0x0
+  NBFC_FD segv fd=0 -> pipe:[59063]
+  NBFC_FD segv fd=1 -> pipe:[61147]
+  NBFC_FD segv fd=2 -> pipe:[61148]
+  NBFC_FD segv fd=3 -> /tmp/realr-chain-lab/vbeb27907i.db
+  NBFC_FD segv fd=4 -> /tmp/realr-chain-lab/vbeb27907o.db
+  NBFC_FD segv fd=5 -> /tmp/realr-chain-lab/vbeb27907o.db-journal
+  NBFC_FD segv fd=6 -> /proc/10349/fd
+SQL_SELECT_1_SELECT_2 bytes=17 slots=17/22 hooks=2 vacuum_rc=None
+   NBSQL_HOOK n=1 pArg=0x0000000000000000 db=0x1ed65360 zSql=0x1ed5ed10 iStmt=1 len=12 sql=-- SELECT 1;
+   NBSQL_HOOK n=2 pArg=0x0000000000000000 db=0x1ed65360 zSql=0x1ed5ed10 iStmt=1 len=11 sql=-- SELECT 2
+built /tmp/realr-chain-lab/veb2fbb8ai.db (LEAK patch ranges: [])
+# SQL_SELECT_0: lab_slots=14/22 writes=1 text=2 framing=True est=1 ios_dw=4 ios_ops=7(21 OK) exit=139
+  NBFC_FD before_vacuum fd=0 -> pipe:[59063]
+  NBFC_FD before_vacuum fd=1 -> pipe:[61156]
+  NBFC_FD before_vacuum fd=2 -> pipe:[61157]
+  NBFC_FD before_vacuum fd=3 -> /tmp/realr-chain-lab/veb2fbb8ai.db
+  NBFC_FD before_vacuum fd=4 -> /proc/10352/fd
+  NBSQL_TRACE v=0x14237920 db=0x141a6360 xSqllog=0x40908f pArg=(nil) zExpanded=0x1419fd10 len=11 zSql=0x753a52e08ea0 raw=SELECT 0
+  NBSEGV sig=11 addr=0x60 rip=0x42038b
+  NBFC_SUMMARY(segv) dispR=0 open=0 open1=0 creat=0 write=0 ftrunc=0 fchmod=0 close=0 mkdir=0 unlink=0 last_fd=-1 open_flags=0x0 path="" w_rc=-777 t_rc=-777 c_rc=-777 cl_rc=-777 mk_rc=-777 un_rc=-777
+  NBRR_SUMMARY(segv) dispRreal=0 dispC=0 open2=0 pwrite=0 lseek=0 pw_rc=-777 pw_off=0 ls_rc=-777 last_fd=-1 path="" open_flags=0x0
+  NBFC_FD segv fd=0 -> pipe:[59063]
+  NBFC_FD segv fd=1 -> pipe:[61156]
+  NBFC_FD segv fd=2 -> pipe:[61157]
+  NBFC_FD segv fd=3 -> /tmp/realr-chain-lab/veb2fbb8ai.db
+  NBFC_FD segv fd=4 -> /tmp/realr-chain-lab/veb2fbb8ao.db
+  NBFC_FD segv fd=5 -> /tmp/realr-chain-lab/veb2fbb8ao.db-journal
+  NBFC_FD segv fd=6 -> /proc/10352/fd
+SQL_SELECT_0       bytes= 8 slots=14/22 hooks=1 vacuum_rc=None
+   NBSQL_HOOK n=1 pArg=0x0000000000000000 db=0x141a6360 zSql=0x1419fd10 iStmt=1 len=11 sql=-- SELECT 0
+built /tmp/realr-chain-lab/vfd35d192i.db (LEAK patch ranges: [])
+# SQL_ANALYZE: lab_slots=14/22 writes=1 text=2 framing=True est=1 ios_dw=4 ios_ops=7(21 OK) exit=139
+  NBFC_FD before_vacuum fd=0 -> pipe:[59063]
+  NBFC_FD before_vacuum fd=1 -> pipe:[61165]
+  NBFC_FD before_vacuum fd=2 -> pipe:[61166]
+  NBFC_FD before_vacuum fd=3 -> /tmp/realr-chain-lab/vfd35d192i.db
+  NBFC_FD before_vacuum fd=4 -> /proc/10355/fd
+  NBSEGV sig=11 addr=0x60 rip=0x42038b
+  NBFC_SUMMARY(segv) dispR=0 open=0 open1=0 creat=0 write=0 ftrunc=0 fchmod=0 close=0 mkdir=0 unlink=0 last_fd=-1 open_flags=0x0 path="" w_rc=-777 t_rc=-777 c_rc=-777 cl_rc=-777 mk_rc=-777 un_rc=-777
+  NBRR_SUMMARY(segv) dispRreal=0 dispC=0 open2=0 pwrite=0 lseek=0 pw_rc=-777 pw_off=0 ls_rc=-777 last_fd=-1 path="" open_flags=0x0
+  NBFC_FD segv fd=0 -> pipe:[59063]
+  NBFC_FD segv fd=1 -> pipe:[61165]
+  NBFC_FD segv fd=2 -> pipe:[61166]
+  NBFC_FD segv fd=3 -> /tmp/realr-chain-lab/vfd35d192i.db
+  NBFC_FD segv fd=4 -> /tmp/realr-chain-lab/vfd35d192o.db
+  NBFC_FD segv fd=5 -> /tmp/realr-chain-lab/vfd35d192o.db-journal
+  NBFC_FD segv fd=6 -> /proc/10355/fd
+SQL_ANALYZE        bytes= 7 slots=14/22 hooks=0 vacuum_rc=None
+built /tmp/realr-chain-lab/v483ef1d6i.db (LEAK patch ranges: [])
+# SQL_REINDEX: lab_slots=14/22 writes=1 text=2 framing=True est=1 ios_dw=4 ios_ops=7(21 OK) exit=139
+  NBFC_FD before_vacuum fd=0 -> pipe:[59063]
+  NBFC_FD before_vacuum fd=1 -> pipe:[61174]
+  NBFC_FD before_vacuum fd=2 -> pipe:[61175]
+  NBFC_FD before_vacuum fd=3 -> /tmp/realr-chain-lab/v483ef1d6i.db
+  NBFC_FD before_vacuum fd=4 -> /proc/10358/fd
+  NBSEGV sig=11 addr=0x60 rip=0x42038b
+  NBFC_SUMMARY(segv) dispR=0 open=0 open1=0 creat=0 write=0 ftrunc=0 fchmod=0 close=0 mkdir=0 unlink=0 last_fd=-1 open_flags=0x0 path="" w_rc=-777 t_rc=-777 c_rc=-777 cl_rc=-777 mk_rc=-777 un_rc=-777
+  NBRR_SUMMARY(segv) dispRreal=0 dispC=0 open2=0 pwrite=0 lseek=0 pw_rc=-777 pw_off=0 ls_rc=-777 last_fd=-1 path="" open_flags=0x0
+  NBFC_FD segv fd=0 -> pipe:[59063]
+  NBFC_FD segv fd=1 -> pipe:[61174]
+  NBFC_FD segv fd=2 -> pipe:[61175]
+  NBFC_FD segv fd=3 -> /tmp/realr-chain-lab/v483ef1d6i.db
+  NBFC_FD segv fd=4 -> /tmp/realr-chain-lab/v483ef1d6o.db
+  NBFC_FD segv fd=5 -> /tmp/realr-chain-lab/v483ef1d6o.db-journal
+  NBFC_FD segv fd=6 -> /proc/10358/fd
+SQL_REINDEX        bytes= 7 slots=14/22 hooks=0 vacuum_rc=None
+built /tmp/realr-chain-lab/v46100600i.db (LEAK patch ranges: [])
+# SQL_VACUUM: lab_slots=14/22 writes=1 text=2 framing=True est=1 ios_dw=4 ios_ops=7(21 OK) exit=139
+  NBFC_FD before_vacuum fd=0 -> pipe:[59063]
+  NBFC_FD before_vacuum fd=1 -> pipe:[61183]
+  NBFC_FD before_vacuum fd=2 -> pipe:[61184]
+  NBFC_FD before_vacuum fd=3 -> /tmp/realr-chain-lab/v46100600i.db
+  NBFC_FD before_vacuum fd=4 -> /proc/10361/fd
+  NBSEGV sig=11 addr=0x60 rip=0x42038b
+  NBFC_SUMMARY(segv) dispR=0 open=0 open1=0 creat=0 write=0 ftrunc=0 fchmod=0 close=0 mkdir=0 unlink=0 last_fd=-1 open_flags=0x0 path="" w_rc=-777 t_rc=-777 c_rc=-777 cl_rc=-777 mk_rc=-777 un_rc=-777
+  NBRR_SUMMARY(segv) dispRreal=0 dispC=0 open2=0 pwrite=0 lseek=0 pw_rc=-777 pw_off=0 ls_rc=-777 last_fd=-1 path="" open_flags=0x0
+  NBFC_FD segv fd=0 -> pipe:[59063]
+  NBFC_FD segv fd=1 -> pipe:[61183]
+  NBFC_FD segv fd=2 -> pipe:[61184]
+  NBFC_FD segv fd=3 -> /tmp/realr-chain-lab/v46100600i.db
+  NBFC_FD segv fd=4 -> /tmp/realr-chain-lab/v46100600o.db
+  NBFC_FD segv fd=5 -> /tmp/realr-chain-lab/v46100600o.db-journal
+  NBFC_FD segv fd=6 -> /proc/10361/fd
+SQL_VACUUM         bytes= 6 slots=14/22 hooks=0 vacuum_rc=None
+built /tmp/realr-chain-lab/v7a709c66i.db (LEAK patch ranges: [])
+# SQL_BEGIN: lab_slots=14/22 writes=1 text=2 framing=True est=1 ios_dw=4 ios_ops=7(21 OK) exit=139
+  NBFC_FD before_vacuum fd=0 -> pipe:[59063]
+  NBFC_FD before_vacuum fd=1 -> pipe:[61192]
+  NBFC_FD before_vacuum fd=2 -> pipe:[61193]
+  NBFC_FD before_vacuum fd=3 -> /tmp/realr-chain-lab/v7a709c66i.db
+  NBFC_FD before_vacuum fd=4 -> /proc/10364/fd
+  NBSEGV sig=11 addr=0x60 rip=0x42038b
+  NBFC_SUMMARY(segv) dispR=0 open=0 open1=0 creat=0 write=0 ftrunc=0 fchmod=0 close=0 mkdir=0 unlink=0 last_fd=-1 open_flags=0x0 path="" w_rc=-777 t_rc=-777 c_rc=-777 cl_rc=-777 mk_rc=-777 un_rc=-777
+  NBRR_SUMMARY(segv) dispRreal=0 dispC=0 open2=0 pwrite=0 lseek=0 pw_rc=-777 pw_off=0 ls_rc=-777 last_fd=-1 path="" open_flags=0x0
+  NBFC_FD segv fd=0 -> pipe:[59063]
+  NBFC_FD segv fd=1 -> pipe:[61192]
+  NBFC_FD segv fd=2 -> pipe:[61193]
+  NBFC_FD segv fd=3 -> /tmp/realr-chain-lab/v7a709c66i.db
+  NBFC_FD segv fd=4 -> /tmp/realr-chain-lab/v7a709c66o.db
+  NBFC_FD segv fd=5 -> /tmp/realr-chain-lab/v7a709c66o.db-journal
+  NBFC_FD segv fd=6 -> /proc/10364/fd
+SQL_BEGIN          bytes= 5 slots=14/22 hooks=0 vacuum_rc=None
+built /tmp/realr-chain-lab/vefc46c70i.db (LEAK patch ranges: [])
+# SQL_COMMIT: lab_slots=14/22 writes=1 text=2 framing=True est=1 ios_dw=4 ios_ops=7(21 OK) exit=139
+  NBFC_FD before_vacuum fd=0 -> pipe:[59063]
+  NBFC_FD before_vacuum fd=1 -> pipe:[61195]
+  NBFC_FD before_vacuum fd=2 -> pipe:[61196]
+  NBFC_FD before_vacuum fd=3 -> /tmp/realr-chain-lab/vefc46c70i.db
+  NBFC_FD before_vacuum fd=4 -> /proc/10367/fd
+  NBSEGV sig=11 addr=0x60 rip=0x42038b
+  NBFC_SUMMARY(segv) dispR=0 open=0 open1=0 creat=0 write=0 ftrunc=0 fchmod=0 close=0 mkdir=0 unlink=0 last_fd=-1 open_flags=0x0 path="" w_rc=-777 t_rc=-777 c_rc=-777 cl_rc=-777 mk_rc=-777 un_rc=-777
+  NBRR_SUMMARY(segv) dispRreal=0 dispC=0 open2=0 pwrite=0 lseek=0 pw_rc=-777 pw_off=0 ls_rc=-777 last_fd=-1 path="" open_flags=0x0
+  NBFC_FD segv fd=0 -> pipe:[59063]
+  NBFC_FD segv fd=1 -> pipe:[61195]
+  NBFC_FD segv fd=2 -> pipe:[61196]
+  NBFC_FD segv fd=3 -> /tmp/realr-chain-lab/vefc46c70i.db
+  NBFC_FD segv fd=4 -> /tmp/realr-chain-lab/vefc46c70o.db
+  NBFC_FD segv fd=5 -> /tmp/realr-chain-lab/vefc46c70o.db-journal
+  NBFC_FD segv fd=6 -> /proc/10367/fd
+SQL_COMMIT         bytes= 6 slots=14/22 hooks=0 vacuum_rc=None
+built /tmp/realr-chain-lab/v68326c3fi.db (LEAK patch ranges: [])
+# SQL_END: lab_slots=13/22 writes=1 text=1 framing=True est=1 ios_dw=3 ios_ops=6(21 OK) exit=139
+  NBFC_FD before_vacuum fd=0 -> pipe:[59063]
+  NBFC_FD before_vacuum fd=1 -> pipe:[60249]
+  NBFC_FD before_vacuum fd=2 -> pipe:[60250]
+  NBFC_FD before_vacuum fd=3 -> /tmp/realr-chain-lab/v68326c3fi.db
+  NBFC_FD before_vacuum fd=4 -> /proc/10370/fd
+  NBSEGV sig=11 addr=0x60 rip=0x42038b
+  NBFC_SUMMARY(segv) dispR=0 open=0 open1=0 creat=0 write=0 ftrunc=0 fchmod=0 close=0 mkdir=0 unlink=0 last_fd=-1 open_flags=0x0 path="" w_rc=-777 t_rc=-777 c_rc=-777 cl_rc=-777 mk_rc=-777 un_rc=-777
+  NBRR_SUMMARY(segv) dispRreal=0 dispC=0 open2=0 pwrite=0 lseek=0 pw_rc=-777 pw_off=0 ls_rc=-777 last_fd=-1 path="" open_flags=0x0
+  NBFC_FD segv fd=0 -> pipe:[59063]
+  NBFC_FD segv fd=1 -> pipe:[60249]
+  NBFC_FD segv fd=2 -> pipe:[60250]
+  NBFC_FD segv fd=3 -> /tmp/realr-chain-lab/v68326c3fi.db
+  NBFC_FD segv fd=4 -> /tmp/realr-chain-lab/v68326c3fo.db
+  NBFC_FD segv fd=5 -> /tmp/realr-chain-lab/v68326c3fo.db-journal
+  NBFC_FD segv fd=6 -> /proc/10370/fd
+SQL_END            bytes= 3 slots=13/22 hooks=0 vacuum_rc=None
+built /tmp/realr-chain-lab/vf49a5b5ei.db (LEAK patch ranges: [])
+# SQL_ROLLBACK: lab_slots=14/22 writes=1 text=2 framing=True est=1 ios_dw=4 ios_ops=7(21 OK) exit=139
+  NBFC_FD before_vacuum fd=0 -> pipe:[59063]
+  NBFC_FD before_vacuum fd=1 -> pipe:[60258]
+  NBFC_FD before_vacuum fd=2 -> pipe:[60259]
+  NBFC_FD before_vacuum fd=3 -> /tmp/realr-chain-lab/vf49a5b5ei.db
+  NBFC_FD before_vacuum fd=4 -> /proc/10373/fd
+  NBSQL_TRACE v=0xd223920 db=0xd192360 xSqllog=0x40908f pArg=(nil) zExpanded=0xd18b430 len=11 zSql=0x77c99780b420 raw=ROLLBACK
+  NBSQL_TRACE v=0x77c9978079e0 db=0xd192360 xSqllog=0x40908f pArg=(nil) zExpanded=0xd1cf310 len=180 zSql=0x77c997806720 raw=SELECT'INSERT INTO vacuum_3d38dc38bf2074af.'||quote(name)||' SELECT*FROM"main".'||quote(name)FROM vacuum_3d38dc38bf2074a
+  NBSEGV sig=11 addr=0x60 rip=0x42038b
+  NBFC_SUMMARY(segv) dispR=0 open=0 open1=0 creat=0 write=0 ftrunc=0 fchmod=0 close=0 mkdir=0 unlink=0 last_fd=-1 open_flags=0x0 path="" w_rc=-777 t_rc=-777 c_rc=-777 cl_rc=-777 mk_rc=-777 un_rc=-777
+  NBRR_SUMMARY(segv) dispRreal=0 dispC=0 open2=0 pwrite=0 lseek=0 pw_rc=-777 pw_off=0 ls_rc=-777 last_fd=-1 path="" open_flags=0x0
+  NBFC_FD segv fd=0 -> pipe:[59063]
+  NBFC_FD segv fd=1 -> pipe:[60258]
+  NBFC_FD segv fd=2 -> pipe:[60259]
+  NBFC_FD segv fd=3 -> /tmp/realr-chain-lab/vf49a5b5ei.db
+  NBFC_FD segv fd=4 -> /tmp/realr-chain-lab/vf49a5b5eo.db
+  NBFC_FD segv fd=5 -> /proc/10373/fd
+SQL_ROLLBACK       bytes= 8 slots=14/22 hooks=2 vacuum_rc=None
+   NBSQL_HOOK n=1 pArg=0x0000000000000000 db=0xd192360 zSql=0xd18b430 iStmt=1 len=11 sql=-- ROLLBACK
+   NBSQL_HOOK n=2 pArg=0x0000000000000000 db=0xd192360 zSql=0xd1cf310 iStmt=1 len=180 sql=SELECT'INSERT INTO vacuum_3d38dc38bf2074af.'||quote(name)||' SELECT*FROM"main".'||q
+built /tmp/realr-chain-lab/v97e361f2i.db (LEAK patch ranges: [])
+# SQL_PRAGMA: lab_slots=14/22 writes=1 text=2 framing=True est=1 ios_dw=4 ios_ops=7(21 OK) exit=139
+  NBFC_FD before_vacuum fd=0 -> pipe:[59063]
+  NBFC_FD before_vacuum fd=1 -> pipe:[61221]
+  NBFC_FD before_vacuum fd=2 -> pipe:[61222]
+  NBFC_FD before_vacuum fd=3 -> /tmp/realr-chain-lab/v97e361f2i.db
+  NBFC_FD before_vacuum fd=4 -> /proc/10376/fd
+  NBSEGV sig=11 addr=0x60 rip=0x42038b
+  NBFC_SUMMARY(segv) dispR=0 open=0 open1=0 creat=0 write=0 ftrunc=0 fchmod=0 close=0 mkdir=0 unlink=0 last_fd=-1 open_flags=0x0 path="" w_rc=-777 t_rc=-777 c_rc=-777 cl_rc=-777 mk_rc=-777 un_rc=-777
+  NBRR_SUMMARY(segv) dispRreal=0 dispC=0 open2=0 pwrite=0 lseek=0 pw_rc=-777 pw_off=0 ls_rc=-777 last_fd=-1 path="" open_flags=0x0
+  NBFC_FD segv fd=0 -> pipe:[59063]
+  NBFC_FD segv fd=1 -> pipe:[61221]
+  NBFC_FD segv fd=2 -> pipe:[61222]
+  NBFC_FD segv fd=3 -> /tmp/realr-chain-lab/v97e361f2i.db
+  NBFC_FD segv fd=4 -> /tmp/realr-chain-lab/v97e361f2o.db
+  NBFC_FD segv fd=5 -> /tmp/realr-chain-lab/v97e361f2o.db-journal
+  NBFC_FD segv fd=6 -> /proc/10376/fd
+SQL_PRAGMA         bytes= 6 slots=14/22 hooks=0 vacuum_rc=None
+built /tmp/realr-chain-lab/v5ead7cd2i.db (LEAK patch ranges: [])
+# SQL_SELECT: lab_slots=14/22 writes=1 text=2 framing=True est=1 ios_dw=4 ios_ops=7(21 OK) exit=139
+  NBFC_FD before_vacuum fd=0 -> pipe:[59063]
+  NBFC_FD before_vacuum fd=1 -> pipe:[60267]
+  NBFC_FD before_vacuum fd=2 -> pipe:[60268]
+  NBFC_FD before_vacuum fd=3 -> /tmp/realr-chain-lab/v5ead7cd2i.db
+  NBFC_FD before_vacuum fd=4 -> /proc/10379/fd
+  NBSEGV sig=11 addr=0x60 rip=0x42038b
+  NBFC_SUMMARY(segv) dispR=0 open=0 open1=0 creat=0 write=0 ftrunc=0 fchmod=0 close=0 mkdir=0 unlink=0 last_fd=-1 open_flags=0x0 path="" w_rc=-777 t_rc=-777 c_rc=-777 cl_rc=-777 mk_rc=-777 un_rc=-777
+  NBRR_SUMMARY(segv) dispRreal=0 dispC=0 open2=0 pwrite=0 lseek=0 pw_rc=-777 pw_off=0 ls_rc=-777 last_fd=-1 path="" open_flags=0x0
+  NBFC_FD segv fd=0 -> pipe:[59063]
+  NBFC_FD segv fd=1 -> pipe:[60267]
+  NBFC_FD segv fd=2 -> pipe:[60268]
+  NBFC_FD segv fd=3 -> /tmp/realr-chain-lab/v5ead7cd2i.db
+  NBFC_FD segv fd=4 -> /tmp/realr-chain-lab/v5ead7cd2o.db
+  NBFC_FD segv fd=5 -> /tmp/realr-chain-lab/v5ead7cd2o.db-journal
+  NBFC_FD segv fd=6 -> /proc/10379/fd
+SQL_SELECT         bytes= 6 slots=14/22 hooks=0 vacuum_rc=None
+built /tmp/realr-chain-lab/ve01b2071i.db (LEAK patch ranges: [])
+# SQL_VALUES_1: lab_slots=15/22 writes=1 text=3 framing=True est=1 ios_dw=5 ios_ops=8(21 OK) exit=139
+  NBFC_FD before_vacuum fd=0 -> pipe:[59063]
+  NBFC_FD before_vacuum fd=1 -> pipe:[60276]
+  NBFC_FD before_vacuum fd=2 -> pipe:[60277]
+  NBFC_FD before_vacuum fd=3 -> /tmp/realr-chain-lab/ve01b2071i.db
+  NBFC_FD before_vacuum fd=4 -> /proc/10382/fd
+  NBSQL_TRACE v=0x9874920 db=0x97e3360 xSqllog=0x40908f pArg=(nil) zExpanded=0x97dcd10 len=12 zSql=0x7e07d0c08da0 raw=VALUES(1)
+  NBSEGV sig=11 addr=0x60 rip=0x42038b
+  NBFC_SUMMARY(segv) dispR=0 open=0 open1=0 creat=0 write=0 ftrunc=0 fchmod=0 close=0 mkdir=0 unlink=0 last_fd=-1 open_flags=0x0 path="" w_rc=-777 t_rc=-777 c_rc=-777 cl_rc=-777 mk_rc=-777 un_rc=-777
+  NBRR_SUMMARY(segv) dispRreal=0 dispC=0 open2=0 pwrite=0 lseek=0 pw_rc=-777 pw_off=0 ls_rc=-777 last_fd=-1 path="" open_flags=0x0
+  NBFC_FD segv fd=0 -> pipe:[59063]
+  NBFC_FD segv fd=1 -> pipe:[60276]
+  NBFC_FD segv fd=2 -> pipe:[60277]
+  NBFC_FD segv fd=3 -> /tmp/realr-chain-lab/ve01b2071i.db
+  NBFC_FD segv fd=4 -> /tmp/realr-chain-lab/ve01b2071o.db
+  NBFC_FD segv fd=5 -> /tmp/realr-chain-lab/ve01b2071o.db-journal
+  NBFC_FD segv fd=6 -> /proc/10382/fd
+SQL_VALUES_1       bytes= 9 slots=15/22 hooks=1 vacuum_rc=None
+   NBSQL_HOOK n=1 pArg=0x0000000000000000 db=0x97e3360 zSql=0x97dcd10 iStmt=1 len=12 sql=-- VALUES(1)
+built /tmp/realr-chain-lab/v4c11afaci.db (LEAK patch ranges: [])
+# SQL_EXPLAIN_SELECT_1: lab_slots=16/22 writes=1 text=4 framing=True est=1 ios_dw=6 ios_ops=9(21 OK) exit=139
+  NBFC_FD before_vacuum fd=0 -> pipe:[59063]
+  NBFC_FD before_vacuum fd=1 -> pipe:[61239]
+  NBFC_FD before_vacuum fd=2 -> pipe:[61240]
+  NBFC_FD before_vacuum fd=3 -> /tmp/realr-chain-lab/v4c11afaci.db
+  NBFC_FD before_vacuum fd=4 -> /proc/10385/fd
+  NBSQL_TRACE v=0x3f910920 db=0x3f87f360 xSqllog=0x40908f pArg=(nil) zExpanded=0x3f8cc270 len=19 zSql=0x772c10208ea0 raw=EXPLAIN SELECT 1
+  NBSEGV sig=11 addr=0x60 rip=0x42038b
+  NBFC_SUMMARY(segv) dispR=0 open=0 open1=0 creat=0 write=0 ftrunc=0 fchmod=0 close=0 mkdir=0 unlink=0 last_fd=-1 open_flags=0x0 path="" w_rc=-777 t_rc=-777 c_rc=-777 cl_rc=-777 mk_rc=-777 un_rc=-777
+  NBRR_SUMMARY(segv) dispRreal=0 dispC=0 open2=0 pwrite=0 lseek=0 pw_rc=-777 pw_off=0 ls_rc=-777 last_fd=-1 path="" open_flags=0x0
+  NBFC_FD segv fd=0 -> pipe:[59063]
+  NBFC_FD segv fd=1 -> pipe:[61239]
+  NBFC_FD segv fd=2 -> pipe:[61240]
+  NBFC_FD segv fd=3 -> /tmp/realr-chain-lab/v4c11afaci.db
+  NBFC_FD segv fd=4 -> /tmp/realr-chain-lab/v4c11afaco.db
+  NBFC_FD segv fd=5 -> /tmp/realr-chain-lab/v4c11afaco.db-journal
+  NBFC_FD segv fd=6 -> /proc/10385/fd
+SQL_EXPLAIN_SELECT_1 bytes=16 slots=16/22 hooks=1 vacuum_rc=None
+   NBSQL_HOOK n=1 pArg=0x0000000000000000 db=0x3f87f360 zSql=0x3f8cc270 iStmt=1 len=19 sql=-- EXPLAIN SELECT 1
+built /tmp/realr-chain-lab/v8fb599afi.db (LEAK patch ranges: [])
+# RC_T_close: lab_slots=22/22 writes=9 text=2 framing=True est=1 ios_dw=19 ios_ops=22(22 slot21) exit=139
+  NBFC_FD before_vacuum fd=0 -> pipe:[59063]
+  NBFC_FD before_vacuum fd=1 -> pipe:[61248]
+  NBFC_FD before_vacuum fd=2 -> pipe:[61249]
+  NBFC_FD before_vacuum fd=3 -> /tmp/realr-chain-lab/v8fb599afi.db
+  NBFC_FD before_vacuum fd=4 -> /proc/10388/fd
+  NBSQL_TRACE v=0x23920920 db=0x2388f360 xSqllog=0x408c20 pArg=0x53c5f0 zExpanded=0x23888d10 len=11 zSql=0x7e79c1808ea0 raw=SELECT 1
+  NBRR_R n=1 p=0x53c5f0 fn=0x0000000000408ccd x1=0x2388f360 x2=0x23888d10 x3=1
+  NBRR_C n=1 p=0x53c5f0 fn=0x00000000004094d0 a0=0x000000000053d2d8 a1=0x0000000000000242 x3=1
+  NBFC_OPEN2 n=1 path="SELECT 1" flags=0x242 mode=0320 (x2=0x4094d0) -> fd=6 errno=0
+  NBRR_C_RET r=0x0000000000000006
+  NBRR_R_RET stored [p+0x20]=0x0000000000000006
+  NBXSC_UNIXCLOSE T pFile=0x000000000053c5a8 x1=0xb
+  NBXSC_UNIXCLOSE WARNING pFile != A0/A0b
+  NBFC_CLOSE n=1 fd=6 -> r=0 errno=0
+  NBXSC_UNIXCLOSE close path fd=0 (lab: aSyscall.close not simulated)
+  NBXSC_UNIXCLOSE zeroised pFile..pFile+0xbf
+  NBXSC_UNIXCLOSE T pFile=0x000000000053c5a8 x1=0xb
+  NBXSC_UNIXCLOSE WARNING pFile != A0/A0b
+  NBXSC_UNIXCLOSE [pFile+0x68]==0 -> call skipped
+  NBXSC_UNIXCLOSE close path fd=0 (lab: aSyscall.close not simulated)
+  NBXSC_UNIXCLOSE zeroised pFile..pFile+0xbf
+  NBSEGV sig=11 addr=0x60 rip=0x42038b
+  NBFC_SUMMARY(segv) dispR=0 open=0 open1=0 creat=0 write=0 ftrunc=0 fchmod=0 close=1 mkdir=0 unlink=0 last_fd=6 open_flags=0x242 path="SELECT 1" w_rc=-777 t_rc=-777 c_rc=-777 cl_rc=0 mk_rc=-777 un_rc=-777
+  NBRR_SUMMARY(segv) dispRreal=1 dispC=1 open2=1 pwrite=0 lseek=0 pw_rc=-777 pw_off=0 ls_rc=-777 last_fd=6 path="SELECT 1" open_flags=0x242
+  NBFC_FD segv fd=0 -> pipe:[59063]
+  NBFC_FD segv fd=1 -> pipe:[61248]
+  NBFC_FD segv fd=2 -> pipe:[61249]
+  NBFC_FD segv fd=3 -> /tmp/realr-chain-lab/v8fb599afi.db
+  NBFC_FD segv fd=4 -> /tmp/realr-chain-lab/v8fb599afo.db
+  NBFC_FD segv fd=5 -> /tmp/realr-chain-lab/v8fb599afo.db-journal
+  NBFC_FD segv fd=6 -> /proc/10388/fd
+RC_T_close     lab=22/22 ios_dw=19 ios_ops=22(22) R=1 C=1 open2=1 fn2=1 fd_cap=True warn=0
+   file "SELECT 1": exists=True size=0 mode=0o300 head=b''
+   call: NBXSC_CALL slot(munmap)@0x53d2c8=0x00000000004098e6 arg0=0x0000000000000006 arg1=0x0000000000408ccd
+   PASS
+built /tmp/realr-chain-lab/v8ffa4104i.db (LEAK patch ranges: [])
+# RC_T_ftrunc: lab_slots=22/22 writes=9 text=2 framing=True est=1 ios_dw=19 ios_ops=22(22 slot21) exit=139
+  NBFC_FD before_vacuum fd=0 -> pipe:[59063]
+  NBFC_FD before_vacuum fd=1 -> pipe:[60294]
+  NBFC_FD before_vacuum fd=2 -> pipe:[60295]
+  NBFC_FD before_vacuum fd=3 -> /tmp/realr-chain-lab/v8ffa4104i.db
+  NBFC_FD before_vacuum fd=4 -> /proc/10391/fd
+  NBSQL_TRACE v=0x15777920 db=0x156e6360 xSqllog=0x408c20 pArg=0x53c5f0 zExpanded=0x156dfd10 len=11 zSql=0x7eefbb808ea0 raw=SELECT 1
+  NBRR_R n=1 p=0x53c5f0 fn=0x0000000000408ccd x1=0x156e6360 x2=0x156dfd10 x3=1
+  NBRR_C n=1 p=0x53c5f0 fn=0x00000000004094d0 a0=0x000000000053d2d8 a1=0x0000000000000242 x3=1
+  NBFC_OPEN2 n=1 path="SELECT 1" flags=0x242 mode=0320 (x2=0x4094d0) -> fd=6 errno=0
+  NBRR_C_RET r=0x0000000000000006
+  NBRR_R_RET stored [p+0x20]=0x0000000000000006
+  NBXSC_UNIXCLOSE T pFile=0x000000000053c5a8 x1=0xb
+  NBXSC_UNIXCLOSE WARNING pFile != A0/A0b
+  NBFC_FTRUNC n=1 fd=6 len=4230349 -> r=0 errno=0
+  NBXSC_UNIXCLOSE close path fd=0 (lab: aSyscall.close not simulated)
+  NBXSC_UNIXCLOSE zeroised pFile..pFile+0xbf
+  NBXSC_UNIXCLOSE T pFile=0x000000000053c5a8 x1=0xb
+  NBXSC_UNIXCLOSE WARNING pFile != A0/A0b
+  NBXSC_UNIXCLOSE [pFile+0x68]==0 -> call skipped
+  NBXSC_UNIXCLOSE close path fd=0 (lab: aSyscall.close not simulated)
+  NBXSC_UNIXCLOSE zeroised pFile..pFile+0xbf
+  NBSEGV sig=11 addr=0x60 rip=0x42038b
+  NBFC_SUMMARY(segv) dispR=0 open=0 open1=0 creat=0 write=0 ftrunc=1 fchmod=0 close=0 mkdir=0 unlink=0 last_fd=6 open_flags=0x242 path="SELECT 1" w_rc=-777 t_rc=0 c_rc=-777 cl_rc=-777 mk_rc=-777 un_rc=-777
+  NBRR_SUMMARY(segv) dispRreal=1 dispC=1 open2=1 pwrite=0 lseek=0 pw_rc=-777 pw_off=0 ls_rc=-777 last_fd=6 path="SELECT 1" open_flags=0x242
+  NBFC_FD segv fd=0 -> pipe:[59063]
+  NBFC_FD segv fd=1 -> pipe:[60294]
+  NBFC_FD segv fd=2 -> pipe:[60295]
+  NBFC_FD segv fd=3 -> /tmp/realr-chain-lab/v8ffa4104i.db
+  NBFC_FD segv fd=4 -> /tmp/realr-chain-lab/v8ffa4104o.db
+  NBFC_FD segv fd=5 -> /tmp/realr-chain-lab/v8ffa4104o.db-journal
+  NBFC_FD segv fd=6 -> /tmp/realr-chain-lab/SELECT 1
+  NBFC_FD segv fd=7 -> /proc/10391/fd
+RC_T_ftrunc    lab=22/22 ios_dw=19 ios_ops=22(22) R=1 C=1 open2=1 fn2=1 fd_cap=True warn=0
+   file "SELECT 1": exists=True size=4230349 mode=0o300 head=b''
+   call: NBXSC_CALL slot(munmap)@0x53d2c8=0x00000000004097d8 arg0=0x0000000000000006 arg1=0x0000000000408ccd
+   PASS
+built /tmp/realr-chain-lab/v6e0503a4i.db (LEAK patch ranges: [])
+# RC_T_fchmod: lab_slots=22/22 writes=9 text=2 framing=True est=1 ios_dw=19 ios_ops=22(22 slot21) exit=139
+  NBFC_FD before_vacuum fd=0 -> pipe:[59063]
+  NBFC_FD before_vacuum fd=1 -> pipe:[60303]
+  NBFC_FD before_vacuum fd=2 -> pipe:[60304]
+  NBFC_FD before_vacuum fd=3 -> /tmp/realr-chain-lab/v6e0503a4i.db
+  NBFC_FD before_vacuum fd=4 -> /proc/10394/fd
+  NBSQL_TRACE v=0xef9d920 db=0xef0c360 xSqllog=0x408c20 pArg=0x53c5f0 zExpanded=0xef05d10 len=11 zSql=0x7a34d0c08ea0 raw=SELECT 1
+  NBRR_R n=1 p=0x53c5f0 fn=0x0000000000408ccd x1=0xef0c360 x2=0xef05d10 x3=1
+  NBRR_C n=1 p=0x53c5f0 fn=0x00000000004094d0 a0=0x000000000053d2d8 a1=0x0000000000000242 x3=1
+  NBFC_OPEN2 n=1 path="SELECT 1" flags=0x242 mode=0320 (x2=0x4094d0) -> fd=6 errno=0
+  NBRR_C_RET r=0x0000000000000006
+  NBRR_R_RET stored [p+0x20]=0x0000000000000006
+  NBXSC_UNIXCLOSE T pFile=0x000000000053c5a8 x1=0xb
+  NBXSC_UNIXCLOSE WARNING pFile != A0/A0b
+  NBFC_FCHMOD n=1 fd=6 mode=06315 -> r=0 errno=0
+  NBXSC_UNIXCLOSE close path fd=0 (lab: aSyscall.close not simulated)
+  NBXSC_UNIXCLOSE zeroised pFile..pFile+0xbf
+  NBXSC_UNIXCLOSE T pFile=0x000000000053c5a8 x1=0xb
+  NBXSC_UNIXCLOSE WARNING pFile != A0/A0b
+  NBXSC_UNIXCLOSE [pFile+0x68]==0 -> call skipped
+  NBXSC_UNIXCLOSE close path fd=0 (lab: aSyscall.close not simulated)
+  NBXSC_UNIXCLOSE zeroised pFile..pFile+0xbf
+  NBSEGV sig=11 addr=0x60 rip=0x42038b
+  NBFC_SUMMARY(segv) dispR=0 open=0 open1=0 creat=0 write=0 ftrunc=0 fchmod=1 close=0 mkdir=0 unlink=0 last_fd=6 open_flags=0x242 path="SELECT 1" w_rc=-777 t_rc=-777 c_rc=0 cl_rc=-777 mk_rc=-777 un_rc=-777
+  NBRR_SUMMARY(segv) dispRreal=1 dispC=1 open2=1 pwrite=0 lseek=0 pw_rc=-777 pw_off=0 ls_rc=-777 last_fd=6 path="SELECT 1" open_flags=0x242
+  NBFC_FD segv fd=0 -> pipe:[59063]
+  NBFC_FD segv fd=1 -> pipe:[60303]
+  NBFC_FD segv fd=2 -> pipe:[60304]
+  NBFC_FD segv fd=3 -> /tmp/realr-chain-lab/v6e0503a4i.db
+  NBFC_FD segv fd=4 -> /tmp/realr-chain-lab/v6e0503a4o.db
+  NBFC_FD segv fd=5 -> /tmp/realr-chain-lab/v6e0503a4o.db-journal
+  NBFC_FD segv fd=6 -> /tmp/realr-chain-lab/SELECT 1
+  NBFC_FD segv fd=7 -> /proc/10394/fd
+RC_T_fchmod    lab=22/22 ios_dw=19 ios_ops=22(22) R=1 C=1 open2=1 fn2=1 fd_cap=True warn=0
+   file "SELECT 1": exists=True size=0 mode=0o6315 head=b''
+   call: NBXSC_CALL slot(munmap)@0x53d2c8=0x000000000040985a arg0=0x0000000000000006 arg1=0x0000000000408ccd
+   PASS
+built /tmp/realr-chain-lab/vcc54bd92i.db (LEAK patch ranges: [])
+# RC_T_write: lab_slots=22/22 writes=9 text=2 framing=True est=1 ios_dw=19 ios_ops=22(22 slot21) exit=139
+  NBFC_FD before_vacuum fd=0 -> pipe:[59063]
+  NBFC_FD before_vacuum fd=1 -> pipe:[60312]
+  NBFC_FD before_vacuum fd=2 -> pipe:[60313]
+  NBFC_FD before_vacuum fd=3 -> /tmp/realr-chain-lab/vcc54bd92i.db
+  NBFC_FD before_vacuum fd=4 -> /proc/10397/fd
+  NBSQL_TRACE v=0x235c1920 db=0x23530360 xSqllog=0x408c20 pArg=0x53c5f0 zExpanded=0x23529d10 len=11 zSql=0x71c66ec08ea0 raw=SELECT 1
+  NBRR_R n=1 p=0x53c5f0 fn=0x0000000000408ccd x1=0x23530360 x2=0x23529d10 x3=1
+  NBRR_C n=1 p=0x53c5f0 fn=0x00000000004094d0 a0=0x000000000053d2d8 a1=0x0000000000000242 x3=1
+  NBFC_OPEN2 n=1 path="SELECT 1" flags=0x242 mode=0320 (x2=0x4094d0) -> fd=6 errno=0
+  NBRR_C_RET r=0x0000000000000006
+  NBRR_R_RET stored [p+0x20]=0x0000000000000006
+  NBXSC_UNIXCLOSE T pFile=0x000000000053c5a8 x1=0xb
+  NBXSC_UNIXCLOSE WARNING pFile != A0/A0b
+  NBFC_WRITE n=1 fd=6 buf=0x0000000000408ccd count=0x00007ffc56d88e80 -> r=18318131 errno=0
+  NBXSC_UNIXCLOSE close path fd=0 (lab: aSyscall.close not simulated)
+  NBXSC_UNIXCLOSE zeroised pFile..pFile+0xbf
+  NBXSC_UNIXCLOSE T pFile=0x000000000053c5a8 x1=0xb
+  NBXSC_UNIXCLOSE WARNING pFile != A0/A0b
+  NBXSC_UNIXCLOSE [pFile+0x68]==0 -> call skipped
+  NBXSC_UNIXCLOSE close path fd=0 (lab: aSyscall.close not simulated)
+  NBXSC_UNIXCLOSE zeroised pFile..pFile+0xbf
+  NBSEGV sig=11 addr=0x60 rip=0x42038b
+  NBFC_SUMMARY(segv) dispR=0 open=0 open1=0 creat=0 write=1 ftrunc=0 fchmod=0 close=0 mkdir=0 unlink=0 last_fd=6 open_flags=0x242 path="SELECT 1" w_rc=18318131 t_rc=-777 c_rc=-777 cl_rc=-777 mk_rc=-777 un_rc=-777
+  NBRR_SUMMARY(segv) dispRreal=1 dispC=1 open2=1 pwrite=0 lseek=0 pw_rc=-777 pw_off=0 ls_rc=-777 last_fd=6 path="SELECT 1" open_flags=0x242
+  NBFC_FD segv fd=0 -> pipe:[59063]
+  NBFC_FD segv fd=1 -> pipe:[60312]
+  NBFC_FD segv fd=2 -> pipe:[60313]
+  NBFC_FD segv fd=3 -> /tmp/realr-chain-lab/vcc54bd92i.db
+  NBFC_FD segv fd=4 -> /tmp/realr-chain-lab/vcc54bd92o.db
+  NBFC_FD segv fd=5 -> /tmp/realr-chain-lab/vcc54bd92o.db-journal
+  NBFC_FD segv fd=6 -> /tmp/realr-chain-lab/SELECT 1
+  NBFC_FD segv fd=7 -> /proc/10397/fd
+RC_T_write     lab=22/22 ios_dw=19 ios_ops=22(22) R=1 C=1 open2=1 fn2=1 fd_cap=True warn=0
+   file "SELECT 1": exists=True size=18318131 mode=0o300 head=b''
+   call: NBXSC_CALL slot(munmap)@0x53d2c8=0x000000000040974e arg0=0x0000000000000006 arg1=0x0000000000408ccd
+   PASS
+built /tmp/realr-chain-lab/v200263eai.db (LEAK patch ranges: [])
+# RC_A_close: lab_slots=22/22 writes=9 text=2 framing=True est=1 ios_dw=19 ios_ops=22(22 slot21) exit=139
+  NBFC_FD before_vacuum fd=0 -> pipe:[59063]
+  NBFC_FD before_vacuum fd=1 -> pipe:[61287]
+  NBFC_FD before_vacuum fd=2 -> pipe:[61288]
+  NBFC_FD before_vacuum fd=3 -> /tmp/realr-chain-lab/v200263eai.db
+  NBFC_FD before_vacuum fd=4 -> /proc/10400/fd
+  NBSQL_TRACE v=0x2fd5d920 db=0x2fccc360 xSqllog=0x408c20 pArg=0x53c5f0 zExpanded=0x2fcc5d10 len=11 zSql=0x7eed5ae08ea0 raw=SELECT 1
+  NBRR_R n=1 p=0x53c5f0 fn=0x0000000000408ccd x1=0x2fccc360 x2=0x2fcc5d10 x3=1
+  NBRR_C n=1 p=0x53c5f0 fn=0x00000000004094d0 a0=0x000000000053d2d8 a1=0x0000000000000242 x3=1
+  NBFC_OPEN2 n=1 path="SELECT 1" flags=0x242 mode=0320 (x2=0x4094d0) -> fd=6 errno=0
+  NBRR_C_RET r=0x0000000000000006
+  NBRR_R_RET stored [p+0x20]=0x0000000000000006
+  NBXSC_DISPA p=0x53c5f8 fn=0x00000000004098e6 a0=0x0000000000000006 a1=0x00000000004094d0
+  NBFC_CLOSE n=1 fd=6 -> r=0 errno=0
+  NBXSC_DISPA_RET r=0x0000000000000000 [p+0x28] 32-bit store old=00000000|00000242 -> 00000243|00000000
+  NBXSC_DISPA p=0x53c5f8 fn=0x00000000004098e6 a0=0x0000000000000006 a1=0x00000000004094d0
+  NBFC_CLOSE n=2 fd=6 -> r=-1 errno=9
+  NBXSC_DISPA_RET r=0xffffffffffffffff [p+0x28] 32-bit store old=00000000|00000243 -> 00000243|00000000
+  NBSEGV sig=11 addr=0x60 rip=0x42038b
+  NBFC_SUMMARY(segv) dispR=0 open=0 open1=0 creat=0 write=0 ftrunc=0 fchmod=0 close=2 mkdir=0 unlink=0 last_fd=6 open_flags=0x242 path="SELECT 1" w_rc=-777 t_rc=-777 c_rc=-777 cl_rc=-1 mk_rc=-777 un_rc=-777
+  NBRR_SUMMARY(segv) dispRreal=1 dispC=1 open2=1 pwrite=0 lseek=0 pw_rc=-777 pw_off=0 ls_rc=-777 last_fd=6 path="SELECT 1" open_flags=0x242
+  NBFC_FD segv fd=0 -> pipe:[59063]
+  NBFC_FD segv fd=1 -> pipe:[61287]
+  NBFC_FD segv fd=2 -> pipe:[61288]
+  NBFC_FD segv fd=3 -> /tmp/realr-chain-lab/v200263eai.db
+  NBFC_FD segv fd=4 -> /tmp/realr-chain-lab/v200263eao.db
+  NBFC_FD segv fd=5 -> /tmp/realr-chain-lab/v200263eao.db-journal
+  NBFC_FD segv fd=6 -> /proc/10400/fd
+RC_A_close     lab=22/22 ios_dw=19 ios_ops=22(22) R=1 C=1 open2=1 dispa(fd)=2 fn2=2 fd_cap=True
+   file "SELECT 1": exists=True size=0 mode=0o300 head=b''
+   dispa2: NBXSC_DISPA p=0x53c5f8 fn=0x00000000004098e6 a0=0x0000000000000006 a1=0x00000000004094d0
+   fn2: NBFC_CLOSE n=1 fd=6 -> r=0 errno=0
+   PASS
+built /tmp/realr-chain-lab/vd6626021i.db (LEAK patch ranges: [])
+# RC_A_fchmod: lab_slots=22/22 writes=9 text=2 framing=True est=1 ios_dw=19 ios_ops=22(22 slot21) exit=139
+  NBFC_FD before_vacuum fd=0 -> pipe:[59063]
+  NBFC_FD before_vacuum fd=1 -> pipe:[61296]
+  NBFC_FD before_vacuum fd=2 -> pipe:[61297]
+  NBFC_FD before_vacuum fd=3 -> /tmp/realr-chain-lab/vd6626021i.db
+  NBFC_FD before_vacuum fd=4 -> /proc/10403/fd
+  NBSQL_TRACE v=0x3610d920 db=0x3607c360 xSqllog=0x408c20 pArg=0x53c5f0 zExpanded=0x36075d10 len=11 zSql=0x77f71ca08ea0 raw=SELECT 1
+  NBRR_R n=1 p=0x53c5f0 fn=0x0000000000408ccd x1=0x3607c360 x2=0x36075d10 x3=1
+  NBRR_C n=1 p=0x53c5f0 fn=0x00000000004094d0 a0=0x000000000053d2d8 a1=0x0000000000000242 x3=1
+  NBFC_OPEN2 n=1 path="SELECT 1" flags=0x242 mode=0320 (x2=0x4094d0) -> fd=6 errno=0
+  NBRR_C_RET r=0x0000000000000006
+  NBRR_R_RET stored [p+0x20]=0x0000000000000006
+  NBXSC_DISPA p=0x53c5f8 fn=0x000000000040985a a0=0x0000000000000006 a1=0x00000000004094d0
+  NBFC_FCHMOD n=1 fd=6 mode=02320 -> r=0 errno=0
+  NBXSC_DISPA_RET r=0x0000000000000000 [p+0x28] 32-bit store old=00000000|00000242 -> 00000243|00000000
+  NBXSC_DISPA p=0x53c5f8 fn=0x000000000040985a a0=0x0000000000000006 a1=0x00000000004094d0
+  NBFC_FCHMOD n=2 fd=6 mode=02320 -> r=0 errno=0
+  NBXSC_DISPA_RET r=0x0000000000000000 [p+0x28] 32-bit store old=00000000|00000243 -> 00000243|00000000
+  NBSEGV sig=11 addr=0x60 rip=0x42038b
+  NBFC_SUMMARY(segv) dispR=0 open=0 open1=0 creat=0 write=0 ftrunc=0 fchmod=2 close=0 mkdir=0 unlink=0 last_fd=6 open_flags=0x242 path="SELECT 1" w_rc=-777 t_rc=-777 c_rc=0 cl_rc=-777 mk_rc=-777 un_rc=-777
+  NBRR_SUMMARY(segv) dispRreal=1 dispC=1 open2=1 pwrite=0 lseek=0 pw_rc=-777 pw_off=0 ls_rc=-777 last_fd=6 path="SELECT 1" open_flags=0x242
+  NBFC_FD segv fd=0 -> pipe:[59063]
+  NBFC_FD segv fd=1 -> pipe:[61296]
+  NBFC_FD segv fd=2 -> pipe:[61297]
+  NBFC_FD segv fd=3 -> /tmp/realr-chain-lab/vd6626021i.db
+  NBFC_FD segv fd=4 -> /tmp/realr-chain-lab/vd6626021o.db
+  NBFC_FD segv fd=5 -> /tmp/realr-chain-lab/vd6626021o.db-journal
+  NBFC_FD segv fd=6 -> /tmp/realr-chain-lab/SELECT 1
+  NBFC_FD segv fd=7 -> /proc/10403/fd
+RC_A_fchmod    lab=22/22 ios_dw=19 ios_ops=22(22) R=1 C=1 open2=1 dispa(fd)=2 fn2=2 fd_cap=True
+   file "SELECT 1": exists=True size=0 mode=0o2320 head=b''
+   dispa2: NBXSC_DISPA p=0x53c5f8 fn=0x000000000040985a a0=0x0000000000000006 a1=0x00000000004094d0
+   fn2: NBFC_FCHMOD n=1 fd=6 mode=02320 -> r=0 errno=0
+   PASS
+built /tmp/realr-chain-lab/v7c46ad73i.db (LEAK patch ranges: [])
+# RC_A_write: lab_slots=22/22 writes=9 text=2 framing=True est=1 ios_dw=19 ios_ops=22(22 slot21) exit=139
+  NBFC_FD before_vacuum fd=0 -> pipe:[59063]
+  NBFC_FD before_vacuum fd=1 -> pipe:[61305]
+  NBFC_FD before_vacuum fd=2 -> pipe:[61306]
+  NBFC_FD before_vacuum fd=3 -> /tmp/realr-chain-lab/v7c46ad73i.db
+  NBFC_FD before_vacuum fd=4 -> /proc/10406/fd
+  NBSQL_TRACE v=0x28214920 db=0x28183360 xSqllog=0x408c20 pArg=0x53c5f0 zExpanded=0x2817cd10 len=11 zSql=0x759674408ea0 raw=SELECT 1
+  NBRR_R n=1 p=0x53c5f0 fn=0x0000000000408ccd x1=0x28183360 x2=0x2817cd10 x3=1
+  NBRR_C n=1 p=0x53c5f0 fn=0x00000000004094d0 a0=0x000000000053d2d8 a1=0x0000000000000242 x3=1
+  NBFC_OPEN2 n=1 path="SELECT 1" flags=0x242 mode=0320 (x2=0x4094d0) -> fd=6 errno=0
+  NBRR_C_RET r=0x0000000000000006
+  NBRR_R_RET stored [p+0x20]=0x0000000000000006
+  NBXSC_DISPA p=0x53c5f8 fn=0x000000000040974e a0=0x0000000000000006 a1=0x00000000004094d0
+  NBFC_WRITE n=1 fd=6 buf=0x00000000004094d0 count=0x00007ffcba46a980 -> r=18316080 errno=0
+  NBXSC_DISPA_RET r=0x0000000001177b30 [p+0x28] 32-bit store old=00000000|00000242 -> 00000242|00000000
+  NBXSC_DISPA p=0x53c5f8 fn=0x000000000040974e a0=0x0000000000000006 a1=0x00000000004094d0
+  NBFC_WRITE n=2 fd=6 buf=0x00000000004094d0 count=0x00007ffcba46ade0 -> r=18316080 errno=0
+  NBXSC_DISPA_RET r=0x0000000001177b30 [p+0x28] 32-bit store old=00000000|00000242 -> 00000242|00000000
+  NBSEGV sig=11 addr=0x60 rip=0x42038b
+  NBFC_SUMMARY(segv) dispR=0 open=0 open1=0 creat=0 write=2 ftrunc=0 fchmod=0 close=0 mkdir=0 unlink=0 last_fd=6 open_flags=0x242 path="SELECT 1" w_rc=18316080 t_rc=-777 c_rc=-777 cl_rc=-777 mk_rc=-777 un_rc=-777
+  NBRR_SUMMARY(segv) dispRreal=1 dispC=1 open2=1 pwrite=0 lseek=0 pw_rc=-777 pw_off=0 ls_rc=-777 last_fd=6 path="SELECT 1" open_flags=0x242
+  NBFC_FD segv fd=0 -> pipe:[59063]
+  NBFC_FD segv fd=1 -> pipe:[61305]
+  NBFC_FD segv fd=2 -> pipe:[61306]
+  NBFC_FD segv fd=3 -> /tmp/realr-chain-lab/v7c46ad73i.db
+  NBFC_FD segv fd=4 -> /tmp/realr-chain-lab/v7c46ad73o.db
+  NBFC_FD segv fd=5 -> /tmp/realr-chain-lab/v7c46ad73o.db-journal
+  NBFC_FD segv fd=6 -> /tmp/realr-chain-lab/SELECT 1
+  NBFC_FD segv fd=7 -> /proc/10406/fd
+RC_A_write     lab=22/22 ios_dw=19 ios_ops=22(22) R=1 C=1 open2=1 dispa(fd)=2 fn2=2 fd_cap=True
+   file "SELECT 1": exists=True size=36632160 mode=0o300 head=b''
+   dispa2: NBXSC_DISPA p=0x53c5f8 fn=0x000000000040974e a0=0x0000000000000006 a1=0x00000000004094d0
+   fn2: NBFC_WRITE n=1 fd=6 buf=0x00000000004094d0 count=0x00007ffcba46a980 -> r=18316080 errno=0
+   PASS
+built /tmp/realr-chain-lab/vd2d1b775i.db (LEAK patch ranges: [])
+# RC_A_pwrite: lab_slots=22/22 writes=9 text=2 framing=True est=1 ios_dw=19 ios_ops=22(22 slot21) exit=139
+  NBFC_FD before_vacuum fd=0 -> pipe:[59063]
+  NBFC_FD before_vacuum fd=1 -> pipe:[61314]
+  NBFC_FD before_vacuum fd=2 -> pipe:[61315]
+  NBFC_FD before_vacuum fd=3 -> /tmp/realr-chain-lab/vd2d1b775i.db
+  NBFC_FD before_vacuum fd=4 -> /proc/10409/fd
+  NBSQL_TRACE v=0xbdb1920 db=0xbd20360 xSqllog=0x408c20 pArg=0x53c5f0 zExpanded=0xbd19d10 len=11 zSql=0x7e5119808ea0 raw=SELECT 1
+  NBRR_R n=1 p=0x53c5f0 fn=0x0000000000408ccd x1=0xbd20360 x2=0xbd19d10 x3=1
+  NBRR_C n=1 p=0x53c5f0 fn=0x00000000004094d0 a0=0x000000000053d2d8 a1=0x0000000000000242 x3=1
+  NBFC_OPEN2 n=1 path="SELECT 1" flags=0x242 mode=0320 (x2=0x4094d0) -> fd=6 errno=0
+  NBRR_C_RET r=0x0000000000000006
+  NBRR_R_RET stored [p+0x20]=0x0000000000000006
+  NBXSC_DISPA p=0x53c5f8 fn=0x0000000000409623 a0=0x0000000000000006 a1=0x00000000004094d0
+  NBRR_PWRITE n=1 fd=6 buf=0x00000000004094d0 count=0x00007ffe0a73f710 off=93 -> r=18316080 errno=0
+  NBXSC_DISPA_RET r=0x0000000001177b30 [p+0x28] 32-bit store old=00000000|00000242 -> 00000242|00000000
+  NBXSC_DISPA p=0x53c5f8 fn=0x0000000000409623 a0=0x0000000000000006 a1=0x00000000004094d0
+  NBRR_PWRITE n=2 fd=6 buf=0x00000000004094d0 count=0x00007ffe0a73fb70 off=93 -> r=18316080 errno=0
+  NBXSC_DISPA_RET r=0x0000000001177b30 [p+0x28] 32-bit store old=00000000|00000242 -> 00000242|00000000
+  NBSEGV sig=11 addr=0x60 rip=0x42038b
+  NBFC_SUMMARY(segv) dispR=0 open=0 open1=0 creat=0 write=0 ftrunc=0 fchmod=0 close=0 mkdir=0 unlink=0 last_fd=6 open_flags=0x242 path="SELECT 1" w_rc=-777 t_rc=-777 c_rc=-777 cl_rc=-777 mk_rc=-777 un_rc=-777
+  NBRR_SUMMARY(segv) dispRreal=1 dispC=1 open2=1 pwrite=2 lseek=0 pw_rc=18316080 pw_off=93 ls_rc=-777 last_fd=6 path="SELECT 1" open_flags=0x242
+  NBFC_FD segv fd=0 -> pipe:[59063]
+  NBFC_FD segv fd=1 -> pipe:[61314]
+  NBFC_FD segv fd=2 -> pipe:[61315]
+  NBFC_FD segv fd=3 -> /tmp/realr-chain-lab/vd2d1b775i.db
+  NBFC_FD segv fd=4 -> /tmp/realr-chain-lab/vd2d1b775o.db
+  NBFC_FD segv fd=5 -> /tmp/realr-chain-lab/vd2d1b775o.db-journal
+  NBFC_FD segv fd=6 -> /tmp/realr-chain-lab/SELECT 1
+  NBFC_FD segv fd=7 -> /proc/10409/fd
+RC_A_pwrite    lab=22/22 ios_dw=19 ios_ops=22(22) R=1 C=1 open2=1 dispa(fd)=2 fn2=2 fd_cap=True
+   file "SELECT 1": exists=True size=18316173 mode=0o300 head=b''
+   dispa2: NBXSC_DISPA p=0x53c5f8 fn=0x0000000000409623 a0=0x0000000000000006 a1=0x00000000004094d0
+   fn2: NBRR_PWRITE n=1 fd=6 buf=0x00000000004094d0 count=0x00007ffe0a73f710 off=93 -> r=18316080 errno=0
+   PASS
+built /tmp/realr-chain-lab/vca6496d0i.db (LEAK patch ranges: [])
+# RA_capture: lab_slots=20/22 writes=7 text=2 framing=True est=1 ios_dw=15 ios_ops=18(21 OK) exit=139
+  NBFC_FD before_vacuum fd=0 -> pipe:[59063]
+  NBFC_FD before_vacuum fd=1 -> pipe:[61323]
+  NBFC_FD before_vacuum fd=2 -> pipe:[61324]
+  NBFC_FD before_vacuum fd=3 -> /tmp/realr-chain-lab/vca6496d0i.db
+  NBFC_FD before_vacuum fd=4 -> /proc/10412/fd
+  NBSQL_TRACE v=0x22f60920 db=0x22ecf360 xSqllog=0x408c20 pArg=0x53c5f0 zExpanded=0x22ec8d10 len=11 zSql=0x7cc91f008ea0 raw=SELECT 1
+  NBRR_R n=1 p=0x53c5f0 fn=0x0000000000408b39 x1=0x22ecf360 x2=0x22ec8d10 x3=1
+  NBXSC_DISPA p=0x53c5f0 fn=0x0000000000408b39 a0=0x000000000053c6f0 a1=0x0000000000000000
+  NBXSC_DISPA p=0x53c6f0 fn=0x00000000004094d0 a0=0x000000000053d2d8 a1=0x0000000000000242
+  NBFC_OPEN2 n=1 path="SELECT 1" flags=0x242 mode=0420 (x2=0x22ec8d10) -> fd=6 errno=0
+  NBXSC_DISPA_RET r=0x0000000000000006 [p+0x28] 32-bit store old=00000000|00000000 -> 00000000|00000000
+  NBXSC_DISPA_RET r=0x0000000000000006 [p+0x28] 32-bit store old=00000000|00000000 -> 00000000|00000000
+  NBRR_R_RET stored [p+0x20]=0x0000000000000006
+  NBSEGV sig=11 addr=0x60 rip=0x42038b
+  NBFC_SUMMARY(segv) dispR=0 open=0 open1=0 creat=0 write=0 ftrunc=0 fchmod=0 close=0 mkdir=0 unlink=0 last_fd=6 open_flags=0x242 path="SELECT 1" w_rc=-777 t_rc=-777 c_rc=-777 cl_rc=-777 mk_rc=-777 un_rc=-777
+  NBRR_SUMMARY(segv) dispRreal=1 dispC=0 open2=1 pwrite=0 lseek=0 pw_rc=-777 pw_off=0 ls_rc=-777 last_fd=6 path="SELECT 1" open_flags=0x242
+  NBFC_FD segv fd=0 -> pipe:[59063]
+  NBFC_FD segv fd=1 -> pipe:[61323]
+  NBFC_FD segv fd=2 -> pipe:[61324]
+  NBFC_FD segv fd=3 -> /tmp/realr-chain-lab/vca6496d0i.db
+  NBFC_FD segv fd=4 -> /tmp/realr-chain-lab/vca6496d0o.db
+  NBFC_FD segv fd=5 -> /tmp/realr-chain-lab/vca6496d0o.db-journal
+  NBFC_FD segv fd=6 -> /tmp/realr-chain-lab/SELECT 1
+  NBFC_FD segv fd=7 -> /proc/10412/fd
+RA_capture     lab=20/22 ios_dw=15 ios_ops=18(21) R=1 dispa=2 open2=1 fd_cap=True
+   RA_T (capture + 2e appel T) : lab_slots=23/22(HORS) ios_dw=21 ios_ops=24 (HORS BUDGET) -> non executable au labo
+   Rret: NBRR_R_RET stored [p+0x20]=0x0000000000000006
+   PASS
+built /tmp/realr-chain-lab/v44e3f45bi.db (LEAK patch ranges: [])
+# P2_real: lab_slots=22/22 writes=6 text=5 framing=True est=1 ios_dw=16 ios_ops=19(21 OK) exit=139
+  NBFC_FD before_vacuum fd=0 -> pipe:[59063]
+  NBFC_FD before_vacuum fd=1 -> pipe:[60370]
+  NBFC_FD before_vacuum fd=2 -> pipe:[60371]
+  NBFC_FD before_vacuum fd=3 -> /tmp/realr-chain-lab/v44e3f45bi.db
+  NBFC_FD before_vacuum fd=4 -> /proc/10415/fd
+  NBSQL_TRACE v=0x18073920 db=0x17fe2360 xSqllog=0x408c20 pArg=0x53c5f0 zExpanded=0x17fdbd10 len=12 zSql=0x7eaec8208ea0 raw=SELECT 1;
+  NBRR_R n=1 p=0x53c5f0 fn=0x0000000000408ccd x1=0x17fe2360 x2=0x17fdbd10 x3=1
+  NBRR_C n=1 p=0x53c5f0 fn=0x00000000004094d0 a0=0x000000000053d2d8 a1=0x0000000000000242 x3=1
+  NBFC_OPEN2 n=1 path="SELECT 1;SELECT 2" flags=0x242 mode=0320 (x2=0x4094d0) -> fd=6 errno=0
+  NBRR_C_RET r=0x0000000000000006
+  NBRR_R_RET stored [p+0x20]=0x0000000000000006
+  NBSQL_TRACE v=0x18073920 db=0x17fe2360 xSqllog=0x408c20 pArg=0x53c5f0 zExpanded=0x17fdbd10 len=11 zSql=0x7eaec820b420 raw=SELECT 2
+  NBRR_R n=2 p=0x53c5f0 fn=0x0000000000408ccd x1=0x17fe2360 x2=0x17fdbd10 x3=1
+  NBRR_C n=2 p=0x53c5f0 fn=0x00000000004094d0 a0=0x0000000000000006 a1=0x0000000000000242 x3=1
+  NBFC_OPEN2 n=2 path=(bad ptr 0x6) -> fd=-1 errno=EFAULT
+  NBRR_C_RET r=0xffffffffffffffff
+  NBRR_R_RET stored [p+0x20]=0xffffffffffffffff
+  NBSEGV sig=11 addr=0x60 rip=0x42038b
+  NBFC_SUMMARY(segv) dispR=0 open=0 open1=0 creat=0 write=0 ftrunc=0 fchmod=0 close=0 mkdir=0 unlink=0 last_fd=-1 open_flags=0x242 path="" w_rc=-777 t_rc=-777 c_rc=-777 cl_rc=-777 mk_rc=-777 un_rc=-777
+  NBRR_SUMMARY(segv) dispRreal=2 dispC=2 open2=2 pwrite=0 lseek=0 pw_rc=-777 pw_off=0 ls_rc=-777 last_fd=-1 path="" open_flags=0x242
+  NBFC_FD segv fd=0 -> pipe:[59063]
+  NBFC_FD segv fd=1 -> pipe:[60370]
+  NBFC_FD segv fd=2 -> pipe:[60371]
+  NBFC_FD segv fd=3 -> /tmp/realr-chain-lab/v44e3f45bi.db
+  NBFC_FD segv fd=4 -> /tmp/realr-chain-lab/v44e3f45bo.db
+  NBFC_FD segv fd=5 -> /tmp/realr-chain-lab/v44e3f45bo.db-journal
+  NBFC_FD segv fd=6 -> /tmp/realr-chain-lab/SELECT 1;SELECT 2
+  NBFC_FD segv fd=7 -> /proc/10415/fd
+P2_real        lab=22/22 ios_dw=16 ios_ops=19(21) R=2 open2=2 summary=NBRR_SUMMARY(segv) dispRreal=2 dispC=2 open2=2 pwrite=0 lseek=0 pw_rc=-777 pw_off=0 ls_rc=-777 last_fd=-1 path="" open_flags=0x242
+   NBRR_R_RET stored [p+0x20]=0x0000000000000006
+   NBRR_R_RET stored [p+0x20]=0xffffffffffffffff
+   NBFC_OPEN2 n=1 path="SELECT 1;SELECT 2" flags=0x242 mode=0320 (x2=0x4094d0) -> fd=6 errno=0
+   NBFC_OPEN2 n=2 path=(bad ptr 0x6) -> fd=-1 errno=EFAULT
+   PASS
+built /tmp/realr-chain-lab/vff482436i.db (LEAK patch ranges: [])
+# RC_ctrl_noxlog: lab_slots=21/22 writes=8 text=2 framing=True est=1 ios_dw=17 ios_ops=20(21 OK) exit=139
+  NBFC_FD before_vacuum fd=0 -> pipe:[59063]
+  NBFC_FD before_vacuum fd=1 -> pipe:[61342]
+  NBFC_FD before_vacuum fd=2 -> pipe:[61343]
+  NBFC_FD before_vacuum fd=3 -> /tmp/realr-chain-lab/vff482436i.db
+  NBFC_FD before_vacuum fd=4 -> /proc/10418/fd
+  NBSQL_TRACE v=0xf8ac920 db=0xf81b360 xSqllog=0x408c20 pArg=0x53c5f0 zExpanded=0xf814d10 len=11 zSql=0x798252a08ea0 raw=SELECT 1
+  NBRR_R n=1 p=0x53c5f0 fn=0x0000000000408ccd x1=0xf81b360 x2=0xf814d10 x3=1
+  NBRR_C n=1 p=0x53c5f0 fn=0x00000000004094d0 a0=0x000000000053d2d8 a1=0x0000000000000242 x3=1
+  NBFC_OPEN2 n=1 path="SELECT 1" flags=0x242 mode=0320 (x2=0x4094d0) -> fd=6 errno=0
+  NBRR_C_RET r=0x0000000000000006
+  NBRR_R_RET stored [p+0x20]=0x0000000000000006
+  NBSEGV sig=11 addr=0x60 rip=0x42038b
+  NBFC_SUMMARY(segv) dispR=0 open=0 open1=0 creat=0 write=0 ftrunc=0 fchmod=0 close=0 mkdir=0 unlink=0 last_fd=6 open_flags=0x242 path="SELECT 1" w_rc=-777 t_rc=-777 c_rc=-777 cl_rc=-777 mk_rc=-777 un_rc=-777
+  NBRR_SUMMARY(segv) dispRreal=1 dispC=1 open2=1 pwrite=0 lseek=0 pw_rc=-777 pw_off=0 ls_rc=-777 last_fd=6 path="SELECT 1" open_flags=0x242
+  NBFC_FD segv fd=0 -> pipe:[59063]
+  NBFC_FD segv fd=1 -> pipe:[61342]
+  NBFC_FD segv fd=2 -> pipe:[61343]
+  NBFC_FD segv fd=3 -> /tmp/realr-chain-lab/vff482436i.db
+  NBFC_FD segv fd=4 -> /tmp/realr-chain-lab/vff482436o.db
+  NBFC_FD segv fd=5 -> /tmp/realr-chain-lab/vff482436o.db-journal
+  NBFC_FD segv fd=6 -> /tmp/realr-chain-lab/SELECT 1
+  NBFC_FD segv fd=7 -> /proc/10418/fd
+RC_ctrl_noxlog lab=21/22 R=1 open2=1 close=0 size=0 PASS
+built /tmp/realr-chain-lab/v38709976i.db (LEAK patch ranges: [])
+# RC_ctrl_nothing: lab_slots=20/22 writes=7 text=2 framing=True est=1 ios_dw=15 ios_ops=18(21 OK) exit=139
+  NBFC_FD before_vacuum fd=0 -> pipe:[59063]
+  NBFC_FD before_vacuum fd=1 -> pipe:[61351]
+  NBFC_FD before_vacuum fd=2 -> pipe:[61352]
+  NBFC_FD before_vacuum fd=3 -> /tmp/realr-chain-lab/v38709976i.db
+  NBFC_FD before_vacuum fd=4 -> /proc/10421/fd
+  NBSEGV sig=11 addr=0x60 rip=0x42038b
+  NBFC_SUMMARY(segv) dispR=0 open=0 open1=0 creat=0 write=0 ftrunc=0 fchmod=0 close=0 mkdir=0 unlink=0 last_fd=-1 open_flags=0x0 path="" w_rc=-777 t_rc=-777 c_rc=-777 cl_rc=-777 mk_rc=-777 un_rc=-777
+  NBRR_SUMMARY(segv) dispRreal=0 dispC=0 open2=0 pwrite=0 lseek=0 pw_rc=-777 pw_off=0 ls_rc=-777 last_fd=-1 path="" open_flags=0x0
+  NBFC_FD segv fd=0 -> pipe:[59063]
+  NBFC_FD segv fd=1 -> pipe:[61351]
+  NBFC_FD segv fd=2 -> pipe:[61352]
+  NBFC_FD segv fd=3 -> /tmp/realr-chain-lab/v38709976i.db
+  NBFC_FD segv fd=4 -> /tmp/realr-chain-lab/v38709976o.db
+  NBFC_FD segv fd=5 -> /tmp/realr-chain-lab/v38709976o.db-journal
+  NBFC_FD segv fd=6 -> /proc/10421/fd
+RC_ctrl_nothing lab=20/22 R=0 open2=0 file_exists=False close=0 PASS
+built /tmp/realr-chain-lab/v42303697i.db (LEAK patch ranges: [])
+# RC_oldR: lab_slots=22/22 writes=9 text=2 framing=True est=1 ios_dw=18 ios_ops=21(21 OK) exit=139
+  NBFC_FD before_vacuum fd=0 -> pipe:[59063]
+  NBFC_FD before_vacuum fd=1 -> pipe:[61360]
+  NBFC_FD before_vacuum fd=2 -> pipe:[61361]
+  NBFC_FD before_vacuum fd=3 -> /tmp/realr-chain-lab/v42303697i.db
+  NBFC_FD before_vacuum fd=4 -> /proc/10424/fd
+  NBSQL_TRACE v=0x3766a920 db=0x375d9360 xSqllog=0x408d96 pArg=0x53c5f0 zExpanded=0x375d2d10 len=11 zSql=0x7b166b008ea0 raw=SELECT 1
+  NBFC_DISPR n=1 p=0x53c5f0 fn=0x0000000000408ccd a0=0x0000000000000000 a1=0x000000000053d2d8 x3=1
+  NBSEGV sig=11 addr=0x28 rip=0x408ce2
+  NBFC_SUMMARY(segv) dispR=1 open=0 open1=0 creat=0 write=0 ftrunc=0 fchmod=0 close=0 mkdir=0 unlink=0 last_fd=-1 open_flags=0x0 path="" w_rc=-777 t_rc=-777 c_rc=-777 cl_rc=-777 mk_rc=-777 un_rc=-777
+  NBRR_SUMMARY(segv) dispRreal=0 dispC=0 open2=0 pwrite=0 lseek=0 pw_rc=-777 pw_off=0 ls_rc=-777 last_fd=-1 path="" open_flags=0x0
+  NBFC_FD segv fd=0 -> pipe:[59063]
+  NBFC_FD segv fd=1 -> pipe:[61360]
+  NBFC_FD segv fd=2 -> pipe:[61361]
+  NBFC_FD segv fd=3 -> /tmp/realr-chain-lab/v42303697i.db
+  NBFC_FD segv fd=4 -> /tmp/realr-chain-lab/v42303697o.db
+  NBFC_FD segv fd=5 -> /tmp/realr-chain-lab/v42303697o.db-journal
+  NBFC_FD segv fd=6 -> /proc/10424/fd
+RC_oldR        lab=22/22 R_real=0 open2=0 segv=True (l ancienne doublure R ne lit pas x0=A0) PASS
+built /tmp/realr-chain-lab/v41e8cf31i.db (LEAK patch ranges: [])
+P2neg T=0x537678 D=0x5372e8 P2=-228 (0xffffff1c) framing=True setcookie=1 write_target_after=0xcafebabe11223344 PASS
+   NBSETCOOKIE iDb=2 idx=-228 val=44332211 pPage1=0x18c48a78 aData=0x537654 aOp=0x18c62f30 aMem=0x18c632a8 rel_aData=410063988 P2_aData=102515988 P2_aDataHi=102515989
+   NBXSC_SUMMARY(segv) sqllog=0 target2=0 target2_x0=0x0000000000000000 target2_x3=-1 dispa=0 unixclose=0 write8=0 munmap_orig=0 write_target=0xcafebabe11223344 write_target2=0x0badf00dcafe1234 a0_zero=1
+   Apple: xLog T=0x1edec2378 ; xSqllog champ=0x1edec2388 -> P2=+4 ; pSqllogArg=0x1edec2390 -> P2=+6
+   Apple: slot dsc de S(R)=0x1e8656958 -> (slot-T)/4=-23178888 (0xfe9e5178) : adresse du slot, PAS le champ xSqllog
+built /tmp/realr-chain-lab/v61b73431i.db (LEAK patch ranges: [])
+built /tmp/realr-chain-lab/v8ad768f1i.db (LEAK patch ranges: [])
+built /tmp/realr-chain-lab/v49930343i.db (LEAK patch ranges: [])
+built /tmp/realr-chain-lab/vbe1effc5i.db (LEAK patch ranges: [])
+built /tmp/realr-chain-lab/v60a2f163i.db (LEAK patch ranges: [])
+built /tmp/realr-chain-lab/vac46f7a3i.db (LEAK patch ranges: [])
+built /tmp/realr-chain-lab/v84135a93i.db (LEAK patch ranges: [])
+built /tmp/realr-chain-lab/v7463effci.db (LEAK patch ranges: [])
+built /tmp/realr-chain-lab/v2b3c3719i.db (LEAK patch ranges: [])
+built /tmp/realr-chain-lab/v54294202i.db (LEAK patch ranges: [])
+built /tmp/realr-chain-lab/v78ee008ai.db (LEAK patch ranges: [])
+built /tmp/realr-chain-lab/v6311df28i.db (LEAK patch ranges: [])
+REPEAT RC_T_close: 12/12 PASS
+built /tmp/realr-chain-lab/vc6b26eafi.db (LEAK patch ranges: [])
+built /tmp/realr-chain-lab/v7fc4b88ei.db (LEAK patch ranges: [])
+built /tmp/realr-chain-lab/v9a156acei.db (LEAK patch ranges: [])
+built /tmp/realr-chain-lab/v935c554di.db (LEAK patch ranges: [])
+built /tmp/realr-chain-lab/v56031490i.db (LEAK patch ranges: [])
+built /tmp/realr-chain-lab/v841d2dffi.db (LEAK patch ranges: [])
+built /tmp/realr-chain-lab/vfdf2f0e9i.db (LEAK patch ranges: [])
+built /tmp/realr-chain-lab/v1b88df37i.db (LEAK patch ranges: [])
+built /tmp/realr-chain-lab/vca7328cfi.db (LEAK patch ranges: [])
+built /tmp/realr-chain-lab/v4cebe6e4i.db (LEAK patch ranges: [])
+built /tmp/realr-chain-lab/vca373406i.db (LEAK patch ranges: [])
+built /tmp/realr-chain-lab/vc4771813i.db (LEAK patch ranges: [])
+REPEAT RC_T_ftrunc: 12/12 PASS
+built /tmp/realr-chain-lab/v4b85f574i.db (LEAK patch ranges: [])
+built /tmp/realr-chain-lab/vd0a676e8i.db (LEAK patch ranges: [])
+built /tmp/realr-chain-lab/vca3dc769i.db (LEAK patch ranges: [])
+built /tmp/realr-chain-lab/vf394c789i.db (LEAK patch ranges: [])
+built /tmp/realr-chain-lab/v02529d3ci.db (LEAK patch ranges: [])
+built /tmp/realr-chain-lab/va96282dei.db (LEAK patch ranges: [])
+built /tmp/realr-chain-lab/v2b13e1d9i.db (LEAK patch ranges: [])
+built /tmp/realr-chain-lab/v4dd7656fi.db (LEAK patch ranges: [])
+built /tmp/realr-chain-lab/ve2ef68c8i.db (LEAK patch ranges: [])
+built /tmp/realr-chain-lab/v700d3c36i.db (LEAK patch ranges: [])
+built /tmp/realr-chain-lab/v1f9b038bi.db (LEAK patch ranges: [])
+built /tmp/realr-chain-lab/vaf46490ei.db (LEAK patch ranges: [])
+REPEAT RC_T_fchmod: 12/12 PASS
+built /tmp/realr-chain-lab/v38594705i.db (LEAK patch ranges: [])
+built /tmp/realr-chain-lab/v7e17fa9ci.db (LEAK patch ranges: [])
+built /tmp/realr-chain-lab/v13e04379i.db (LEAK patch ranges: [])
+built /tmp/realr-chain-lab/vbdd62884i.db (LEAK patch ranges: [])
+built /tmp/realr-chain-lab/v80181a77i.db (LEAK patch ranges: [])
+built /tmp/realr-chain-lab/ve254946bi.db (LEAK patch ranges: [])
+built /tmp/realr-chain-lab/va9d4728fi.db (LEAK patch ranges: [])
+built /tmp/realr-chain-lab/v0aaae845i.db (LEAK patch ranges: [])
+built /tmp/realr-chain-lab/v3ffe4bbbi.db (LEAK patch ranges: [])
+built /tmp/realr-chain-lab/vfcbf9893i.db (LEAK patch ranges: [])
+built /tmp/realr-chain-lab/v8e92dd11i.db (LEAK patch ranges: [])
+built /tmp/realr-chain-lab/ve0f7ab72i.db (LEAK patch ranges: [])
+REPEAT RC_T_write: 12/12 PASS
+built /tmp/realr-chain-lab/v2f0f5e14i.db (LEAK patch ranges: [])
+built /tmp/realr-chain-lab/v2ef4d3ddi.db (LEAK patch ranges: [])
+built /tmp/realr-chain-lab/va0419caci.db (LEAK patch ranges: [])
+built /tmp/realr-chain-lab/vd61de02ai.db (LEAK patch ranges: [])
+built /tmp/realr-chain-lab/v8c9e0b6di.db (LEAK patch ranges: [])
+built /tmp/realr-chain-lab/v91dff26ei.db (LEAK patch ranges: [])
+built /tmp/realr-chain-lab/v1bcf7cefi.db (LEAK patch ranges: [])
+built /tmp/realr-chain-lab/v6b7c51eci.db (LEAK patch ranges: [])
+built /tmp/realr-chain-lab/v7300ead3i.db (LEAK patch ranges: [])
+built /tmp/realr-chain-lab/ve86d94efi.db (LEAK patch ranges: [])
+built /tmp/realr-chain-lab/v33fdaee6i.db (LEAK patch ranges: [])
+built /tmp/realr-chain-lab/v46f36d47i.db (LEAK patch ranges: [])
+REPEAT RC_A_close: 12/12 PASS
+built /tmp/realr-chain-lab/v97edf99ci.db (LEAK patch ranges: [])
+built /tmp/realr-chain-lab/v8d45d317i.db (LEAK patch ranges: [])
+built /tmp/realr-chain-lab/vf0872d8ei.db (LEAK patch ranges: [])
+built /tmp/realr-chain-lab/vb0d92b42i.db (LEAK patch ranges: [])
+built /tmp/realr-chain-lab/v68a54a95i.db (LEAK patch ranges: [])
+built /tmp/realr-chain-lab/vd6b78b5ei.db (LEAK patch ranges: [])
+built /tmp/realr-chain-lab/v5a1b9bc7i.db (LEAK patch ranges: [])
+built /tmp/realr-chain-lab/v29c3a4cbi.db (LEAK patch ranges: [])
+built /tmp/realr-chain-lab/vc823ff60i.db (LEAK patch ranges: [])
+built /tmp/realr-chain-lab/v6151bfcbi.db (LEAK patch ranges: [])
+built /tmp/realr-chain-lab/v36a931a3i.db (LEAK patch ranges: [])
+built /tmp/realr-chain-lab/vdbc71debi.db (LEAK patch ranges: [])
+REPEAT RC_A_pwrite: 12/12 PASS
+ALL PASS

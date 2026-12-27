@@ -181,3 +181,13 @@ Statique 27.3 / labo Linux seulement ; aucun test iPhone (directive `d367d03`). 
 | backupd-flow-static | Flux BackupAgent2 (chemins, sortie, retry) | `toPath` `/private/var/tmp/backupd-<aléa>/<aléa>` ; réouverture RW conditionnelle kvs.sqlitedb ; repli copie + MBError 9 ; 1 retry max sans compaction | `agents/backupd-flow-static/RAPPORT.md` |
 | vtabwrappers-static | Stubs `memvfs`/`memdb` (ex-« wrappers vtab ») | 17 stubs `fn([A0+0x20], db, fn, 1)` ; aucun plus fort que `_Launch` ; tous dans l'univers | `agents/vtabwrappers-static/RAPPORT.md` |
 | activate-ext-static | `activate_extensions`, VFS `memdb`/`memvfs` | VFS enregistrés par défaut, `ATTACH …?vfs=memdb` (lecture seule) ; `memvfs` `ptr=`/`sz=` ; aucune activation d'extension ; auto-extensions MISUSE | `agents/activate-ext-static/RAPPORT.md` |
+
+## Sous-agents du 2026-12-27 (vagues 21–22, IA 1 — 3 dossiers, tous terminés)
+
+Labo Linux seulement ; aucun test iPhone (directive `d367d03`). Synthèse : `docs/state-of-play.md` §2.12.
+
+| Nom | Sujet | Résultat clé | Rapport |
+| --- | --- | --- | --- |
+| realr-chain-lab | Chaîne `fd` avec le vrai `R` (labo) | 72/72 : `R→C→open` → fd à `[A0+0x20]` ; `xLog=T`/`xLog=A` → `close`/`fchmod`/`ftruncate`/`write`/`pwrite` ; **22 opcodes iOS** (slot 21) ; 0 montage à 2 args choisis ; `P2` négatif OK ; `xSqllog` = `T+0x10` → `P2=+4/+5` | `agents/realr-chain-lab/RAPPORT.md` |
+| kvs-reopen-lab | Schéma forgé dans la copie + 2e SQL du plugin | TABLE forgée ne survit pas ; **TRIGGER** forgé recopié verbatim → 2e exécution du payload sur la copie RW (`delete …; vacuum;`), 24 cas, 8/8 | `agents/kvs-reopen-lab/RAPPORT.md` |
+| trig2-lab | Payload dans le 2e temps (RW, trigger) | `SqlExec` RW écrit (`INSERT`/`UPDATE`/`CREATE TABLE IF NOT EXISTS`/`PRAGMA`/`REINDEX`) ; `ATTACH`/`VACUUM`/`DROP` refusés ; `SetCookie P1=0` + pivot OK, `P1=1/2` SIGSEGV ; `Halt p1=0` → plugin rc=0, 5/5 | `agents/trig2-lab/RAPPORT.md` |

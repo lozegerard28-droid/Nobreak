@@ -1,0 +1,141 @@
+trap_view      PASS
+    run_rc=0                         PASS
+    first payload exec (op 71)       PASS
+    first over901>=1                 PASS
+    copy has materialized pwn        PASS
+    copy has view pwn (duplicate)    PASS
+    copy: no forged AS SELECT row    PASS
+    reopen sqlite3_exec rc=11 malformed PASS
+    reopen: no payload exec          PASS
+fresh          PASS
+    run_rc=11 (no copy)              PASS
+none           PASS
+    run_rc=0                         PASS
+    first: no payload exec           PASS
+    reopen sqlite3_exec rc=0         PASS
+    reopen: no payload exec          PASS
+    kvs_value cleaned (2 rows)       PASS
+    trg_out empty                    PASS
+trig_halt      PASS
+    run_rc=0                         PASS
+    first: no payload exec (quiet)   PASS
+    copy has trigger verbatim        PASS
+    reopen sqlite3_exec rc=0         PASS
+    R2 overflow over901>=1           PASS
+    R2 payload exec (op 71)          PASS
+    R2 trg_out=(381,),(381,)         PASS
+    R2 kvs_value cleaned             PASS
+    copy tx_data identical           PASS
+    copy ty_data identical           PASS
+trig_result    PASS
+    run_rc=0                         PASS
+    first: no payload exec           PASS
+    reopen sqlite3_exec rc=0         PASS
+    R2 payload exec (op 72)          PASS
+    R2 trg_out=(127,),(0,)           PASS
+trig_sql_sel   PASS
+    run_rc=0                         PASS
+    first: no payload exec           PASS
+    reopen sqlite3_exec rc=0         PASS
+    R2 payload exec (SqlExec 149)    PASS
+    R2 trg_out=(381,),(381,)         PASS
+trig_sql_ins   PASS
+    run_rc=0                         PASS
+    first: no payload exec           PASS
+    reopen sqlite3_exec rc=0         PASS
+    R2 payload exec (SqlExec 149)    PASS
+    R2 row 7 written by SqlExec      PASS
+trig_sql_cre   PASS
+    run_rc=0                         PASS
+    first: no payload exec           PASS
+    reopen sqlite3_exec rc=1 SQL logic err PASS
+    R2 payload exec (SqlExec 149)    PASS
+    no zz table in copy              PASS
+rep_trig_00    PASS
+    run_rc=0                         PASS
+    first quiet                      PASS
+    reopen sqlite3_exec rc=0         PASS
+    R2 exec op71                     PASS
+    R2 trg_out                       PASS
+rep_trig_01    PASS
+    run_rc=0                         PASS
+    first quiet                      PASS
+    reopen sqlite3_exec rc=0         PASS
+    R2 exec op71                     PASS
+    R2 trg_out                       PASS
+rep_trig_02    PASS
+    run_rc=0                         PASS
+    first quiet                      PASS
+    reopen sqlite3_exec rc=0         PASS
+    R2 exec op71                     PASS
+    R2 trg_out                       PASS
+rep_trig_03    PASS
+    run_rc=0                         PASS
+    first quiet                      PASS
+    reopen sqlite3_exec rc=0         PASS
+    R2 exec op71                     PASS
+    R2 trg_out                       PASS
+rep_trig_04    PASS
+    run_rc=0                         PASS
+    first quiet                      PASS
+    reopen sqlite3_exec rc=0         PASS
+    R2 exec op71                     PASS
+    R2 trg_out                       PASS
+rep_trig_05    PASS
+    run_rc=0                         PASS
+    first quiet                      PASS
+    reopen sqlite3_exec rc=0         PASS
+    R2 exec op71                     PASS
+    R2 trg_out                       PASS
+rep_trig_06    PASS
+    run_rc=0                         PASS
+    first quiet                      PASS
+    reopen sqlite3_exec rc=0         PASS
+    R2 exec op71                     PASS
+    R2 trg_out                       PASS
+rep_trig_07    PASS
+    run_rc=0                         PASS
+    first quiet                      PASS
+    reopen sqlite3_exec rc=0         PASS
+    R2 exec op71                     PASS
+    R2 trg_out                       PASS
+rep_none_00    PASS
+    run_rc=0                         PASS
+    first quiet                      PASS
+    reopen sqlite3_exec rc=0         PASS
+    R2 no exec                       PASS
+rep_none_01    PASS
+    run_rc=0                         PASS
+    first quiet                      PASS
+    reopen sqlite3_exec rc=0         PASS
+    R2 no exec                       PASS
+rep_none_02    PASS
+    run_rc=0                         PASS
+    first quiet                      PASS
+    reopen sqlite3_exec rc=0         PASS
+    R2 no exec                       PASS
+rep_none_03    PASS
+    run_rc=0                         PASS
+    first quiet                      PASS
+    reopen sqlite3_exec rc=0         PASS
+    R2 no exec                       PASS
+rep_none_04    PASS
+    run_rc=0                         PASS
+    first quiet                      PASS
+    reopen sqlite3_exec rc=0         PASS
+    R2 no exec                       PASS
+rep_none_05    PASS
+    run_rc=0                         PASS
+    first quiet                      PASS
+    reopen sqlite3_exec rc=0         PASS
+    R2 no exec                       PASS
+rep_none_06    PASS
+    run_rc=0                         PASS
+    first quiet                      PASS
+    reopen sqlite3_exec rc=0         PASS
+    R2 no exec                       PASS
+rep_none_07    PASS
+    run_rc=0                         PASS
+    first quiet                      PASS
+    reopen sqlite3_exec rc=0         PASS
+    R2 no exec                       PASS
