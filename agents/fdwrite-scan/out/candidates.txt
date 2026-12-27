@@ -1,0 +1,40 @@
+fdwrite-scan (wave 24) - candidates for g(fd, buf, N) / write helper
+========================================================================
+
+A. Calls to write-family stubs that could be named (stub-W-*):
+  0x189533c0c libsystem_c.dylib | ___swrite | call 0x189533c20 bl _write@0x1900ce6b0 | x0=[A0+0x12] x1=A1 x2=A2 x3=A3
+  0x19e792200 libsqlite3.dylib | _sqlite3_config | call 0x19e792284 bl _fprintf@0x1a00d90e0 | x0=[abs(0x1e0158970)+0x0] x1=abs(0x19e94175f) x2=ret x3=ret
+  0x19e833368 libsqlite3.dylib | _sqlite3_rekey_v2 | call 0x19e833390 b _write@0x1a00d1370 | x0=A0 x1=A1 x2=A2 x3=A2
+  0x19e833394 libsqlite3.dylib | _sqlite3_rekey_v2 | call 0x19e8333c4 b _pwrite@0x1a00d9440 | x0=A0 x1=A1 x2=A2 x3=A3
+  -> 4 site(s); all x0/x1/x2 are the incoming arguments (wrappers) or a FILE* field; no target passes a chosen buffer + small length.
+
+B. Exact g(fd, buf, N) shape among unresolved callees (x0=A0, x1=A1, 0<x2 const<=4096):
+  0x180725b0c CoreFoundation | ___CFCanonicalNameCompare | call 0x180725b20 bl 0x18813fb50 | x2=const(0x100)
+  0x18d108d50 CFNetwork | __ZL21TXTDictionaryKeyEqualPK10__CFStringS1_ | call 0x18d108d60 bl 0x1900cf1f0 | x2=const(0x1)
+  0x19e839e5c libsqlite3.dylib | _sqlite3_rekey_v2 | call 0x19e839e60 b 0x19e834038 | x2=const(0x1)
+  -> 3 site(s): compare-like (const 1 or 0x100) or local helper; none is a write.
+
+C. Portable targets with write-like names (out/write_named.txt):
+  total=108 ; x0 dereferenced early (pointer required)=39 ; x0 untouched in the first insns=69
+  0x194f83a64 AppSupport ___CPCGDestinationKTXDataConsumerPutBytes -> x0_first_use=0x194f83a88 ldr x8, [x0]
+  0x194f83594 AppSupport _finalizeWriter -> x0_first_use=0x194f835a8 ldr x0, [x0, #0x10]
+  0x18063121c CoreFoundation _dataWrite -> x0_first_use=0x180631248 ldp x9, x10, [x0, #8]
+  0x1807068f8 CoreFoundation _fileWrite -> x0_first_use=none-in-first-20
+  0x187a16c14 ImageIO __ZN14KTXWritePlugin9WriteProcEPvS0_S0_S0_ -> x0_first_use=none-in-first-60
+  0x187b7a570 ImageIO __ZN14PDFWritePlugin16ConsumerPutBytesEPvPKvm -> x0_first_use=none-in-first-1
+  0x187aec640 ImageIO __ZN15KTX2WritePlugin9WriteProcEPvS0_S0_S0_ -> x0_first_use=none-in-first-60
+  0x187e2214c ImageIO _ktxTexture1_WriteToMemory -> x0_first_use=none-in-first-52
+  0x187e2209c ImageIO _ktxTexture1_WriteToNamedFile -> x0_first_use=none-in-first-44
+  0x187e22020 ImageIO _ktxTexture1_WriteToStdioStream -> x0_first_use=none-in-first-31
+  0x187e21d1c ImageIO _ktxTexture1_WriteToStream -> x0_first_use=0x187e21d70 ldr x8, [x0, #0x70]
+  0x187e23d84 ImageIO _ktxTexture2_WriteToMemory -> x0_first_use=none-in-first-52
+  0x187e23cd4 ImageIO _ktxTexture2_WriteToNamedFile -> x0_first_use=none-in-first-44
+  0x187e23c58 ImageIO _ktxTexture2_WriteToStdioStream -> x0_first_use=none-in-first-31
+  0x187e235c4 ImageIO _ktxTexture2_WriteToStream -> x0_first_use=0x187e235fc ldr x10, [x0, #0xa0]
+  0x189533c0c libsystem_c.dylib ___swrite -> x0_first_use=0x189533c18 ldrsh w0, [x0, #0x12]
+
+Conclusion: no portable signed target acts as write(fd, buf, N) or writes a
+fixed length from a1 to fd=a0. The write-family stubs reachable in the universe
+are only used by the aSyscall wrappers (S(write) 0x19e833368, S(pwrite) 0x19e833394)
+and by ___swrite (fd read at [x0+0x12]). Named candidates all need a pointer in x0
+(CFWriteStream, FILE*, ImageIO plugin/session) or use another argument.

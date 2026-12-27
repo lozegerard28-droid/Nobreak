@@ -200,3 +200,12 @@ Labo Linux seulement ; aucun test iPhone (directive `d367d03`). Synthèse : `doc
 | --- | --- | --- | --- |
 | ro-sql-lab | Chaîne `fd` en 20 opcodes (SQL en lecture seule) | 21 variantes PASS, 2 contrôles, 48/48 : `PRAGMA user_version`/`page_count`/`schema_version`/`main.cache_size`/`database_list`/`SELECT 1 FROM sqlite_master LIMIT 1` = 1 hook ; `PRAGMA table_list`/`integrity_check` = 2 hooks (KO) ; 17 dwords = 20 opcodes, 21 avec garde | `agents/ro-sql-lab/RAPPORT.md` |
 | ro-trig2-lab | Chaîne rodata dans le 2e temps (trigger RW) | 34 cas, exit 0 : 11/12 chaînes OK sans pivot, 8/12 avec pivot `P1=0` ; chaîne réelle 20 opcodes OK | `agents/ro-trig2-lab/RAPPORT.md` |
+
+## Sous-agents du 2026-12-27 (vague 24, IA 1 — 2 dossiers, tous terminés)
+
+Analyse statique seule (43 images arm64e du cache partagé 27.3) ; aucun test iPhone (directive `d367d03`). Synthèse : `docs/state-of-play.md` §2.14.
+
+| Nom | Sujet | Résultat clé | Rapport |
+| --- | --- | --- | --- |
+| disp2-scan | Dispatcheurs de l'univers signé portable | 1 587 sites indirects, 353 lignes (25 connus, 328 neufs / 180 cibles) ; 0 nouveau à 3 args choisis ; 1 nouveau à 2 args choisis `0x19e7f6570` (`x0` = structure, pas `fd`) ; mur `a0=fd` ⇒ `a1=S(C)/S(open)` inchangé | `agents/disp2-scan/RAPPORT.md` |
+| fdwrite-scan | Helper `g(fd, buf, N)` dans l'univers | **Négatif** : 4 sites write seulement ; aucune cible à longueur fixe depuis a1 | `agents/fdwrite-scan/RAPPORT.md` |

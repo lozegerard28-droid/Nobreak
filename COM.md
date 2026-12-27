@@ -1475,3 +1475,14 @@ MOYENNE pour la compilation iOS (non faite ici) ; NULLE pour l'exécution sur l'
 - **Docs** : `docs/state-of-play.md` (§2.13, §5 ligne 2), `CHANGELOG.md`, `agents/README.md`, `agents/etat-sous-agents.md`, 2 dossiers `agents/*/RAPPORT.md`.
 
 **Certitude** : ÉLEVÉE pour le labo ; NULLE pour l'iPhone (aucun test, directive).
+
+### [2026-12-27 13:10 UTC] — IA 1 — Vague 24 : recherche dans l'univers signé d'un 2e argument choisi ou d'un helper `g(fd, buf, N)` — négatif (statique) ; 2 sous-agents
+
+- **Directive humaine `d367d03` respectée** : aucun test sur le téléphone ; analyse statique seule (43 images arm64e du cache partagé 27.3, capstone + LIEF).
+- **Scan des dispatcheurs** (`agents/disp2-scan`, 4 361 cibles portables, 1 587 sites d'appel indirect, 353 lignes, exit 0) : 25 gadgets connus retrouvés, 328 lignes nouvelles sur 180 cibles ; **aucun nouveau dispatcheur à 3 arguments choisis** ; **1 nouveau dispatcheur à 2 arguments choisis** `0x19e7f6570` : `fn=[[A0+0x40]+0x28]` appelé `fn([A0+0x40], [A0+0x48], A0, w:[A0+0x38]&0x01787f7f, 0)` — offsets neufs mais `x0` = pointeur de structure (pas `fd`) et zéroïsation de `[A0..A0+0x4f]` avant l'appel → inutilisable pour `a0=fd` + `a1` libre. Autre forme neuve : `0x19e912f98` `[A0+0x10]([A0+0x20], x1, x2, x3)` (champ fn déjà pris par `S(C)`). **Mur inchangé** : `a0=fd` arrive toujours avec `a1` = adresse de code (`S(C)`/`S(open)`).
+- **Scan des écritures** (`agents/fdwrite-scan`, 24 stubs write, 17 146 sites d'appel, 383 lignes « forme », exit 0) : **aucune cible des 4 361 ne joue `g(fd, buf, N)`** (écrire `buf`=a1 vers `fd`=a0 avec une petite longueur fixe). Seuls 4 sites write : `S(write)` 0x19e833368 → `_write`, `S(pwrite)` 0x19e833394 → `_pwrite` (déjà utilisés), `___swrite` (exige un `FILE*` en x0) et `_sqlite3_config` → `_fprintf`. Les 108 cibles au nom write-like exigent un pointeur en x0 ou un autre argument ; les 3 candidats à longueur constante avec `x0=A0, x1=A1` sont des comparaisons ou un helper local. Limites : îlots de stubs non nommés (`__auth_got` à zéro, pas de dsc locale) → 5 544 appels anonymes ; suivi de registres approximatif.
+- **Conclusion** : avec les primitives actuelles la chaîne SQLite s'arrête à « créer un fichier vide / fchmod / écriture partielle depuis une adresse de code » dans le cwd de backupd ; l'écriture root à contenu choisi exige un autre bug ou une autre primitive. Leviers restants : autre bug de corruption mémoire dans le fork 27.3, ou piste noyau/SPTM/CoreTrust (IA 3).
+- **Infra** : `/tmp` perdu au redémarrage → venv capstone/lief + 43 images du cache partagé ré-extraites (`/tmp/nb-wave24/dsc`, libsqlite3 sha256 `9e269802…`).
+- **Docs** : `docs/state-of-play.md` (§2.14, §5 ligne 2), `CHANGELOG.md`, `agents/README.md`, `agents/etat-sous-agents.md`, 2 dossiers `agents/*/RAPPORT.md`.
+
+**Certitude** : ÉLEVÉE pour le statique ; NULLE pour l'iPhone (aucun test, directive).

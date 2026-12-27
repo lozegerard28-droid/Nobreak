@@ -1,0 +1,14 @@
+disp2-scan - resume (statique, iOS 27.3 24C69, 43 images, univers auth_div0.tsv)
+
+lignes indirect_sites.tsv : 1587
+lignes dispatchers.tsv    : 353  (connus 25, nouveaux 328)
+cibles uniques (nouveaux): 180
+cibles uniques (connus)  : 25
+
+== nouveaux dispatcheurs par image ==
+  libcorecrypto.dylib              51
+  libsqlite3.dylib                 22
+  libsystem_info.dylib             20
+  libMobileGestalt.dylib           18
+...
+new_dispatchers.txt: 16 entrees curees

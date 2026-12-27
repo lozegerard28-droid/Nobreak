@@ -1,0 +1,109 @@
+named write-like targets: 108
+0x194f83a64	AppSupport	___CPCGDestinationKTXDataConsumerPutBytes	func=0x194f83a64	insns=30	x0_first_use=0x194f83a88 ldr x8, [x0]
+0x194f83594	AppSupport	_finalizeWriter	func=0x194f83594	insns=48	x0_first_use=0x194f835a8 ldr x0, [x0, #0x10]
+0x18d1cdcb0	CFNetwork	__ZN20CFNetworkWriteStream13_createStreamEP15__CFWriteStreamPv	func=0x18d1cdcb0	insns=6	x0_first_use=none-in-first-6
+0x18d1cdb14	CFNetwork	__ZN20CFNetworkWriteStream14httpStreamOpenEP15__CFWriteStreamP13CFStreamErrorPhPv	func=0x18d1cdb14	insns=12	x0_first_use=none-in-first-12
+0x18d1cdbcc	CFNetwork	__ZN20CFNetworkWriteStream15httpStreamCloseEP15__CFWriteStreamPv	func=0x18d1cdbcc	insns=10	x0_first_use=none-in-first-10
+0x18d1cdb70	CFNetwork	__ZN20CFNetworkWriteStream15httpStreamWriteEP15__CFWriteStreamPKhlP13CFStreamErrorPv	func=0x18d1cdb70	insns=13	x0_first_use=none-in-first-13
+0x18d1cdba4	CFNetwork	__ZN20CFNetworkWriteStream18httpStreamCanWriteEP15__CFWriteStreamPv	func=0x18d1cdba4	insns=10	x0_first_use=none-in-first-10
+0x18d1cda80	CFNetwork	__ZN20CFNetworkWriteStream18httpStreamFinalizeEP15__CFWriteStreamPv	func=0x18d1cda80	insns=27	x0_first_use=none-in-first-27
+0x18d1cdc50	CFNetwork	__ZN20CFNetworkWriteStream18httpStreamScheduleEP15__CFWriteStreamP11__CFRunLoopPK10__CFStringPv	func=0x18d1cdc50	insns=12	x0_first_use=none-in-first-12
+0x18d1cdc80	CFNetwork	__ZN20CFNetworkWriteStream20httpStreamUnscheduleEP15__CFWriteStreamP11__CFRunLoopPK10__CFStringPv	func=0x18d1cdc80	insns=12	x0_first_use=none-in-first-12
+0x18d1cdc20	CFNetwork	__ZN20CFNetworkWriteStream21httpStreamSetPropertyEP15__CFWriteStreamPK10__CFStringPKvPv	func=0x18d1cdc20	insns=12	x0_first_use=none-in-first-12
+0x18d1cdbf4	CFNetwork	__ZN20CFNetworkWriteStream22httpStreamCopyPropertyEP15__CFWriteStreamPK10__CFStringPv	func=0x18d1cdbf4	insns=11	x0_first_use=none-in-first-11
+0x18d1cdb44	CFNetwork	__ZN20CFNetworkWriteStream23httpStreamOpenCompletedEP15__CFWriteStreamP13CFStreamErrorPv	func=0x18d1cdb44	insns=11	x0_first_use=none-in-first-11
+0x18d1cdaec	CFNetwork	__ZN20CFNetworkWriteStream25httpStreamCopyDescriptionEP15__CFWriteStreamPv	func=0x18d1cdaec	insns=10	x0_first_use=none-in-first-10
+0x18d16c168	CFNetwork	__ZN20WriteStreamCallbacks11_unscheduleEP15__CFWriteStreamP11__CFRunLoopPK10__CFStringPv	func=0x18d16c168	insns=17	x0_first_use=0x18d16c18c ldr x16, [x0]
+0x18d16c0e0	CFNetwork	__ZN20WriteStreamCallbacks12_setPropertyEP15__CFWriteStreamPK10__CFStringPKvPv	func=0x18d16c0e0	insns=17	x0_first_use=0x18d16c104 ldr x16, [x0]
+0x18d16c0a0	CFNetwork	__ZN20WriteStreamCallbacks13_copyPropertyEP15__CFWriteStreamPK10__CFStringPv	func=0x18d16c0a0	insns=16	x0_first_use=0x18d16c0c0 ldr x16, [x0]
+0x18d16bfa0	CFNetwork	__ZN20WriteStreamCallbacks14_openCompletedEP15__CFWriteStreamP13CFStreamErrorPv	func=0x18d16bfa0	insns=16	x0_first_use=0x18d16bfc0 ldr x16, [x0]
+0x18d16bf20	CFNetwork	__ZN20WriteStreamCallbacks16_copyDescriptionEP15__CFWriteStreamPv	func=0x18d16bf20	insns=15	x0_first_use=0x18d16bf3c ldr x16, [x0]
+0x18d16bf5c	CFNetwork	__ZN20WriteStreamCallbacks5_openEP15__CFWriteStreamP13CFStreamErrorPhPv	func=0x18d16bf5c	insns=17	x0_first_use=0x18d16bf80 ldr x16, [x0]
+0x18d16c064	CFNetwork	__ZN20WriteStreamCallbacks6_closeEP15__CFWriteStreamPv	func=0x18d16c064	insns=15	x0_first_use=0x18d16c080 ldr x16, [x0]
+0x18d16bfe0	CFNetwork	__ZN20WriteStreamCallbacks6_writeEP15__CFWriteStreamPKhlP13CFStreamErrorPv	func=0x18d16bfe0	insns=18	x0_first_use=0x18d16c008 ldr x16, [x0]
+0x18d16c028	CFNetwork	__ZN20WriteStreamCallbacks9_canWriteEP15__CFWriteStreamPv	func=0x18d16c028	insns=15	x0_first_use=0x18d16c044 ldr x16, [x0]
+0x18d16bee4	CFNetwork	__ZN20WriteStreamCallbacks9_finalizeEP15__CFWriteStreamPv	func=0x18d16bee4	insns=15	x0_first_use=0x18d16bf00 ldr x16, [x0]
+0x18d16c124	CFNetwork	__ZN20WriteStreamCallbacks9_scheduleEP15__CFWriteStreamP11__CFRunLoopPK10__CFStringPv	func=0x18d16c124	insns=17	x0_first_use=0x18d16c148 ldr x16, [x0]
+0x18d12b0fc	CFNetwork	__ZN25CoreStreamCFStreamSupportIP15__CFWriteStream15CoreWriteStreamE12_stream_openES1_P13CFStreamErrorPhPv	func=0x18d12b0fc	insns=45	x0_first_use=none-in-first-45
+0x18d12b2ec	CFNetwork	__ZN25CoreStreamCFStreamSupportIP15__CFWriteStream15CoreWriteStreamE13_stream_closeES1_Pv	func=0x18d12b2ec	insns=23	x0_first_use=none-in-first-23
+0x18d12b0d4	CFNetwork	__ZN25CoreStreamCFStreamSupportIP15__CFWriteStream15CoreWriteStreamE16_stream_finalizeES1_Pv	func=0x18d12b0d4	insns=2	x0_first_use=none-in-first-2
+0x18d12b418	CFNetwork	__ZN25CoreStreamCFStreamSupportIP15__CFWriteStream15CoreWriteStreamE16_stream_scheduleES1_P11__CFRunLoopPK10__CFStringPv	func=0x18d12b418	insns=2	x0_first_use=none-in-first-2
+0x18d12b420	CFNetwork	__ZN25CoreStreamCFStreamSupportIP15__CFWriteStream15CoreWriteStreamE18_stream_unscheduleES1_P11__CFRunLoopPK10__CFStringPv	func=0x18d12b420	insns=2	x0_first_use=none-in-first-2
+0x18d12b3a0	CFNetwork	__ZN25CoreStreamCFStreamSupportIP15__CFWriteStream15CoreWriteStreamE19_stream_setPropertyES1_PK10__CFStringPKvPv	func=0x18d12b3a0	insns=22	x0_first_use=0x18d12b3c4 ldr x16, [x0]
+0x18d12b348	CFNetwork	__ZN25CoreStreamCFStreamSupportIP15__CFWriteStream15CoreWriteStreamE20_stream_copyPropertyES1_PK10__CFStringPv	func=0x18d12b348	insns=22	x0_first_use=0x18d12b36c ldr x16, [x0]
+0x18d12b1b0	CFNetwork	__ZN25CoreStreamCFStreamSupportIP15__CFWriteStream15CoreWriteStreamE21_stream_openCompletedES1_P13CFStreamErrorPv	func=0x18d12b1b0	insns=20	x0_first_use=none-in-first-20
+0x18d12b3f8	CFNetwork	__ZN25CoreStreamCFStreamSupportIP15__CFWriteStream15CoreWriteStreamE21_stream_requestEventsES1_mPv	func=0x18d12b3f8	insns=8	x0_first_use=none-in-first-8
+0x18d12b0dc	CFNetwork	__ZN25CoreStreamCFStreamSupportIP15__CFWriteStream15CoreWriteStreamE23_stream_copyDescriptionES1_Pv	func=0x18d12b0dc	insns=8	x0_first_use=none-in-first-8
+0x18d12b200	CFNetwork	__ZN30CoreWriteStreamCFStreamSupport13_stream_writeEP15__CFWriteStreamPKhlP13CFStreamErrorPv	func=0x18d12b200	insns=25	x0_first_use=none-in-first-25
+0x18d12b264	CFNetwork	__ZN30CoreWriteStreamCFStreamSupport16_stream_canWriteEP15__CFWriteStreamPv	func=0x18d12b264	insns=34	x0_first_use=none-in-first-34
+0x18d12af98	CFNetwork	__ZN30CoreWriteStreamCFStreamSupport32_stream_create_and_bump_refcountEP15__CFWriteStreamPv	func=0x18d12af98	insns=79	x0_first_use=0x18d12afe8 stp q0, q0, [x0]
+0x180762558	CoreFoundation	_boundPairCanWrite	func=0x180762558	insns=15	x0_first_use=none-in-first-15
+0x18071aa84	CoreFoundation	_boundPairWrite	func=0x18071aa84	insns=119	x0_first_use=none-in-first-119
+0x18071b278	CoreFoundation	_boundPairWriteClose	func=0x18071b278	insns=54	x0_first_use=none-in-first-54
+0x18071a590	CoreFoundation	_boundPairWriteCreate	func=0x18071a590	insns=4	x0_first_use=none-in-first-4
+0x18071b350	CoreFoundation	_boundPairWriteFinalize	func=0x18071b350	insns=30	x0_first_use=none-in-first-30
+0x18071a940	CoreFoundation	_boundPairWriteOpen	func=0x18071a940	insns=26	x0_first_use=none-in-first-26
+0x18076252c	CoreFoundation	_boundPairWriteOpenComplete	func=0x18076252c	insns=11	x0_first_use=none-in-first-11
+0x18071a8d8	CoreFoundation	_boundPairWriteRequestEvents	func=0x18071a8d8	insns=1	x0_first_use=none-in-first-1
+0x18071a8dc	CoreFoundation	_boundPairWriteSchedule	func=0x18071a8dc	insns=23	x0_first_use=none-in-first-23
+0x18071b1e0	CoreFoundation	_boundPairWriteUnschedule	func=0x18071b1e0	insns=6	x0_first_use=none-in-first-6
+0x18073939c	CoreFoundation	_dataCanWrite	func=0x18073939c	insns=13	x0_first_use=none-in-first-13
+0x18063121c	CoreFoundation	_dataWrite	func=0x18063121c	insns=92	x0_first_use=0x180631248 ldp x9, x10, [x0, #8]
+0x180738fcc	CoreFoundation	_fileCanWrite	func=0x180738fcc	insns=2	x0_first_use=none-in-first-2
+0x1807068f8	CoreFoundation	_fileWrite	func=0x1807068f8	insns=20	x0_first_use=none-in-first-20
+0x180739360	CoreFoundation	_writeDataCopyDescription	func=0x180739360	insns=15	x0_first_use=none-in-first-15
+0x1806309f8	CoreFoundation	_writeDataCreate	func=0x1806309f8	insns=59	x0_first_use=0x180630a84 stp xzr, xzr, [x0, #0x30]
+0x180632bb0	CoreFoundation	_writeDataFinalize	func=0x180632bb0	insns=35	x0_first_use=none-in-first-35
+0x180630f28	CoreFoundation	_writeDataOpen	func=0x180630f28	insns=31	x0_first_use=none-in-first-31
+0x1807393d0	CoreFoundation	_writeDataSchedule	func=0x1807393d0	insns=39	x0_first_use=none-in-first-39
+0x180ae3a14	Foundation	_storeARCWeakAt	func=0x180ae3a14	insns=8	x0_first_use=0x180ae3a1c ldr x8, [x0]
+0x180ae4748	Foundation	_storePointerAt	func=0x180ae4748	insns=2	x0_first_use=none-in-first-2
+0x1879f4b24	ImageIO	_TIFFInitDumpMode	func=0x1879f4b24	insns=22	x0_first_use=0x1879f4b30 str x16, [x0, #0x3c0]
+0x1879d5500	ImageIO	__ZL28_CGImageWriteSessionFinalizePKv	func=0x1879d5500	insns=22	x0_first_use=0x1879d5524 ldr x0, [x0, #0x18]
+0x187b654ac	ImageIO	__ZL33_CGImageWriteSessionCopyDebugDescPKv	func=0x187b654ac	insns=2	x0_first_use=none-in-first-2
+0x1879df608	ImageIO	__ZN14ATXWritePlugin9WriteProcEPvS0_S0_S0_	func=0x1879df608	insns=62	x0_first_use=none-in-first-62
+0x187bfd69c	ImageIO	__ZN14EXRWritePlugin9WriteProcEPvS0_S0_S0_	func=0x187bfd69c	insns=50	x0_first_use=none-in-first-50
+0x187c1ff8c	ImageIO	__ZN14JP2WritePlugin9WriteProcEPvS0_S0_S0_	func=0x187c1ff8c	insns=60	x0_first_use=none-in-first-60
+0x187a16c14	ImageIO	__ZN14KTXWritePlugin9WriteProcEPvS0_S0_S0_	func=0x187a16c14	insns=60	x0_first_use=none-in-first-60
+0x187b3a440	ImageIO	__ZN14PBMWritePlugin9WriteProcEPvS0_S0_S0_	func=0x187b3a440	insns=60	x0_first_use=none-in-first-60
+0x187b7a570	ImageIO	__ZN14PDFWritePlugin16ConsumerPutBytesEPvPKvm	func=0x187b7a570	insns=1	x0_first_use=none-in-first-1
+0x1879b4b3c	ImageIO	__ZN14PNGWritePlugin9WriteProcEPvS0_S0_S0_	func=0x1879b4b3c	insns=69	x0_first_use=none-in-first-69
+0x187c05cf0	ImageIO	__ZN14PSDWritePlugin9WriteProcEPvS0_S0_S0_	func=0x187c05cf0	insns=61	x0_first_use=none-in-first-61
+0x187bc8fb8	ImageIO	__ZN14PVRWritePlugin9WriteProcEPvS0_S0_S0_	func=0x187bc8fb8	insns=63	x0_first_use=none-in-first-63
+0x187bd8a60	ImageIO	__ZN15ICNSWritePlugin9WriteProcEPvS0_S0_S0_	func=0x187bd8a60	insns=60	x0_first_use=none-in-first-60
+0x187aec640	ImageIO	__ZN15KTX2WritePlugin9WriteProcEPvS0_S0_S0_	func=0x187aec640	insns=60	x0_first_use=none-in-first-60
+0x187e2214c	ImageIO	_ktxTexture1_WriteToMemory	func=0x187e2214c	insns=52	x0_first_use=none-in-first-52
+0x187e2209c	ImageIO	_ktxTexture1_WriteToNamedFile	func=0x187e2209c	insns=44	x0_first_use=none-in-first-44
+0x187e22020	ImageIO	_ktxTexture1_WriteToStdioStream	func=0x187e22020	insns=31	x0_first_use=none-in-first-31
+0x187e21d1c	ImageIO	_ktxTexture1_WriteToStream	func=0x187e21d1c	insns=128	x0_first_use=0x187e21d70 ldr x8, [x0, #0x70]
+0x187e23d84	ImageIO	_ktxTexture2_WriteToMemory	func=0x187e23d84	insns=52	x0_first_use=none-in-first-52
+0x187e23cd4	ImageIO	_ktxTexture2_WriteToNamedFile	func=0x187e23cd4	insns=44	x0_first_use=none-in-first-44
+0x187e23c58	ImageIO	_ktxTexture2_WriteToStdioStream	func=0x187e23c58	insns=31	x0_first_use=none-in-first-31
+0x187e235c4	ImageIO	_ktxTexture2_WriteToStream	func=0x187e235c4	insns=128	x0_first_use=0x187e235fc ldr x10, [x0, #0xa0]
+0x1895e45d8	Security	_SSLAdvanceInternalRecordLayerWriteCipher	func=0x1895e45d8	insns=2	x0_first_use=none-in-first-2
+0x1895e40c4	Security	_SSLRecordServiceWriteQueueInternal	func=0x1895e40c4	insns=44	x0_first_use=none-in-first-44
+0x1895e4480	Security	_SSLRecordWriteInternal	func=0x1895e4480	insns=55	x0_first_use=0x1895e44a0 ldr x0, [x0]
+0x18968a884	Security	_SSLRollbackInternalRecordLayerWriteCipher	func=0x18968a884	insns=2	x0_first_use=none-in-first-2
+0x1895e455c	Security	_tls_handshake_advance_write_callback	func=0x1895e455c	insns=25	x0_first_use=0x1895e4570 ldrb w8, [x0, #0x13b]
+0x18968a70c	Security	_tls_handshake_rollback_write_callback	func=0x18968a70c	insns=3	x0_first_use=none-in-first-3
+0x1895e4440	Security	_tls_handshake_write_callback	func=0x1895e4440	insns=16	x0_first_use=0x1895e4450 ldp x8, x0, [x0, #0x28]
+0x1abccc4f4	SystemConfiguration	___SCDynamicStoreCopyDescription	func=0x1abccc4f4	insns=128	x0_first_use=none-in-first-128
+0x1abcbe2f0	SystemConfiguration	___SCDynamicStoreDeallocate	func=0x1abcbe2f0	insns=98	x0_first_use=none-in-first-98
+0x1af73b694	libdispatch.dylib	__Xconsume_send_once_right	func=0x1af73b694	insns=23	x0_first_use=0x1af73b6a8 ldr w8, [x0]
+0x1af73b514	libdispatch.dylib	__Xmach_notify_no_senders	func=0x1af73b514	insns=25	x0_first_use=0x1af73b528 ldr w8, [x0]
+0x1af73b578	libdispatch.dylib	__Xmach_notify_send_once	func=0x1af73b578	insns=23	x0_first_use=0x1af73b58c ldr w8, [x0]
+0x1af73b428	libdispatch.dylib	__Xmach_notify_send_possible	func=0x1af73b428	insns=25	x0_first_use=0x1af73b43c ldr w8, [x0]
+0x1af72aaa4	libdispatch.dylib	__dispatch_mach_send_create	func=0x1af72aaa4	insns=10	x0_first_use=0x1af72aabc str w8, [x0, #0x58]
+0x1af72aa84	libdispatch.dylib	__dispatch_mach_send_update	func=0x1af72aa84	insns=8	x0_first_use=0x1af72aa88 ldr w2, [x0, #0x30]
+0x1af72aa6c	libdispatch.dylib	__dispatch_source_mach_send_create	func=0x1af72aa6c	insns=6	x0_first_use=none-in-first-6
+0x181e5218c	libswiftCore.dylib	__ZNSt3__116__variant_detail12__visitation6__base12__dispatcherIJLm0EEE10__dispatchB9fqn220106IOZNS0_6__dtorINS0_8__traitsIJN21InProcessReaderWriter6BufferIKN5swift14TargetMetadataINSA_9InProcessEEEEENSA_12BuilderErrorEEEELNS0_6_TraitE1EE9__destroyB9fqn220106EvEUlRT_E_JRNS0_6__baseILSI_1EJSF_SG_EEEEEEDcSK_DpT0_	func=0x181e5218c	insns=1	x0_first_use=none-in-first-1
+0x181e521a4	libswiftCore.dylib	__ZNSt3__116__variant_detail12__visitation6__base12__dispatcherIJLm0EEE10__dispatchB9fqn220106IOZNS0_6__dtorINS0_8__traitsIJN21InProcessReaderWriter6BufferIKN5swift25TargetValueTypeDescriptorINSA_9InProcessEEEEENSA_12BuilderErrorEEEELNS0_6_TraitE1EE9__destroyB9fqn220106EvEUlRT_E_JRNS0_6__baseILSI_1EJSF_SG_EEEEEEDcSK_DpT0_	func=0x181e521a4	insns=1	x0_first_use=none-in-first-1
+0x181e52190	libswiftCore.dylib	__ZNSt3__116__variant_detail12__visitation6__base12__dispatcherIJLm1EEE10__dispatchB9fqn220106IOZNS0_6__dtorINS0_8__traitsIJN21InProcessReaderWriter6BufferIKN5swift14TargetMetadataINSA_9InProcessEEEEENSA_12BuilderErrorEEEELNS0_6_TraitE1EE9__destroyB9fqn220106EvEUlRT_E_JRNS0_6__baseILSI_1EJSF_SG_EEEEEEDcSK_DpT0_	func=0x181e52190	insns=5	x0_first_use=none-in-first-5
+0x181e521a8	libswiftCore.dylib	__ZNSt3__116__variant_detail12__visitation6__base12__dispatcherIJLm1EEE10__dispatchB9fqn220106IOZNS0_6__dtorINS0_8__traitsIJN21InProcessReaderWriter6BufferIKN5swift25TargetValueTypeDescriptorINSA_9InProcessEEEEENSA_12BuilderErrorEEEELNS0_6_TraitE1EE9__destroyB9fqn220106EvEUlRT_E_JRNS0_6__baseILSI_1EJSF_SG_EEEEEEDcSK_DpT0_	func=0x181e521a8	insns=5	x0_first_use=none-in-first-5
+0x189533c0c	libsystem_c.dylib	___swrite	func=0x189533c0c	insns=8	x0_first_use=0x189533c18 ldrsh w0, [x0, #0x12]
+0x19e787b40	libsystem_info.dylib	_xdrmem_putbytes	func=0x19e787b40	insns=23	x0_first_use=0x19e787b6c str w8, [x0, #0x28]
+0x19e7884c4	libsystem_info.dylib	_xdrrec_putbytes	func=0x19e7884c4	insns=42	x0_first_use=0x19e7884ec ldr x21, [x0, #0x18]
+0x19e788af0	libsystem_info.dylib	_xdrstdio_putbytes	func=0x19e788af0	insns=18	x0_first_use=0x19e788b04 ldr x3, [x0, #0x18]
+0x18ebba7d8	libsystem_trace.dylib	__XStateDump	func=0x18ebba7d8	insns=27	x0_first_use=0x18ebba7ec ldr w8, [x0]
+0x1805e9e54	libxpc.dylib	__Xmach_notify_no_senders	func=0x1805e9e54	insns=72	x0_first_use=0x1805e9e70 ldr w8, [x0]
+0x1805e9f74	libxpc.dylib	__Xmach_notify_send_once	func=0x1805e9f74	insns=100	x0_first_use=0x1805e9fa0 ldr w8, [x0]

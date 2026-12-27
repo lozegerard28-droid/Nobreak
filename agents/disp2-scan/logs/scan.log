@@ -1,0 +1,4 @@
+images=43 targets=4361 no_image=8 no_funcstart=0 truncated=65
+indirect_sites=1587 dispatchers=353 tail_sites=2007
+fn_root: {'glob': 813, 'unk': 421, 'arg0': 289, 'arg1': 49, 'arg2': 12, 'arg3': 2, 'arg7': 1}
+dispatchers by img: {'libcorecrypto.dylib': 104, 'libsqlite3.dylib': 54, 'libMobileGestalt.dylib': 46, 'libsystem_info.dylib': 36, 'ImageIO': 32, 'Security': 21, 'CoreFoundation': 18, 'libsystem_c.dylib': 13, 'IOKit': 11, 'Foundation': 7, 'SystemConfiguration': 4, 'CFNetwork': 3, 'AppSupport': 2, 'libsystem_kernel.dylib': 2}

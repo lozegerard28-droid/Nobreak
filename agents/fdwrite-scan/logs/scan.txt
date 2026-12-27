@@ -1,0 +1,15 @@
+write-family exports: 24 | island stubs named: 170
+unique targets: 4361
+targets unique: 4361
+img_missing: 0  mid-not-start: 8  notext: 0  short: 0  cap>16k: 0  fails: 0
+calls total: 17146
+  island   5544
+  ext      5421
+  local    3752
+  field    1080
+  indirect 798
+  stub-named 547
+  stub-W-fd 3
+  stub-W-fmt 1
+shape candidates (unresolved callee, 0 < x2 const <= 4096): 383
+
