@@ -1,0 +1,19 @@
+NB49 aOp ptr=0x731519808340 nOpAlloc=30
+NB49 aOp ptr=0x731519808340 nOpAlloc=30
+NB49 aOp ptr=0x731519807e90 nOpAlloc=30
+NB49 aOp ptr=0x731519ce2000 nOpAlloc=25
+NB49 aOp ptr=0x731519ce2000 nOpAlloc=25
+NB49 aOp ptr=0x731519d2a800 nOpAlloc=50
+NB49 alloc aaOutput0 ptr=0x731519cea180 req=354 nDoclist=343
+NB49 alloc aaOutput0 ptr=0x731519cea300 req=357 nDoclist=346
+NB49 alloc aTmp ptr=0x731519cfa600 req=1384
+NB49 nearTrim IN nNear=10 nParam1=11 nParam2=11 pList=0x731519cea301 nList=345 paPoslist=0x731519cea181 pnToken=1
+NB49 nearMerge aTmp=0x731519cfa600 len1=331 len2=332
+NB49 nearTrim OUT res=1 written=333
+NB49 nearTrim IN nNear=10 nParam1=11 nParam2=11 pList=0x731519cea181 nList=342 paPoslist=0x731519cea301 pnToken=1
+NB49 nearMerge aTmp=0x731519cfa600 len1=331 len2=331
+NBWRITE tag=colcopy dst=0x731519cea2cd len=323 src=0x731519cfa607 owner_seq=460 owner_tag=aaOut owner_alive=1 owner_ptr=0x731519cea180 req=360 block=384 zone=tiny chunk=17 bidx=1 off=333 end=656 end_minus_req=296 beyond_block=272 src_head=0808080408070507030605050703070608070605080703070707070707070707
+NBWRITE chunk_live chunk=17 cap=42 size=16384 kind=tiny count=3: [bidx=0 seq=343 tag=- req=344 delta=-384] [bidx=1 seq=460 tag=aaOut req=360 delta=0] [bidx=2 seq=468 tag=aaOut req=360 delta=384]
+NBWRITE after_blocks owner_bidx=1: [2=live seq=468 tag=aaOut req=360] [3=fresh] [4=fresh] [5=fresh] [6=fresh] [7=fresh] [8=fresh]
+NBWRITE bin_live block=384 bin=19 count=3: [chunk=17 bidx=0 seq=343 tag=- req=344 delta=-384] [chunk=17 bidx=1 seq=460 tag=aaOut req=360 delta=0] [chunk=17 bidx=2 seq=468 tag=aaOut req=360 delta=384]
+NB49 nearTrim OUT res=1 written=656

@@ -231,3 +231,14 @@ Labo Linux x86_64 + statique 27.3 seulement ; aucun test iPhone (directive `d367
 | leak154742-steer | Pilotage de la fuite CVE-2026-154742 | 130 o = 2 + 69 o dans une `Fts5HashEntry` de 128 o + **59 o hors allocation** ; longueur pilotable (blocs de 179 à 64 139 o), répétable ; pointeurs de tas seulement (aucun pointeur de code/dsc) ; complément de `bytecode()`/`dyn-read` | `agents/leak154742-steer/RAPPORT.md` |
 | schema-harden-2612 | Cinq correctifs SQLite du 19–22/12/2026 | `5f020403f0` et `b44d57ea37` reproduits, absents de 27.3, mais inertes pour backupd (`trusted_schema=1`) / aucun primitif ; `7e4e637d65` déjà connu ; `75f378385c` sans objet (3.55.0 seulement) ; `029446353f` reproduit (corruption logique) mais non atteignable (commit requis) | `agents/schema-harden-2612/RAPPORT.md` |
 | docsize-2712 | Bug `251a6ce62e` (27/12, FTS5 `%_docsize` tronqué) | `READ of size 1` après 1216 o (3.53–3.55 ASan) ; 1 à 8 o hors enregistrement ; **aucune fuite en SQL pur** (bm25/snippet propagent l'erreur) ; correctif **ABSENT** 27.3 (`sqlite3Fts5StorageDocsize` 0x19e9090d8) ; aucun primitif | `agents/docsize-2712/RAPPORT.md` |
+
+## Sous-agents du 2026-12-28 (vague 27, IA 1 — 4 dossiers, tous terminés)
+
+Labo Linux x86_64 + statique 27.3 + web seulement ; aucun test iPhone (directive `d367d03`). Synthèse : `docs/state-of-play.md` §2.17.
+
+| Nom | Sujet | Résultat clé | Rapport |
+| --- | --- | --- | --- |
+| bug49-xzone | Bug 49 sous XZone simulé | Tampon `aaOut` (terme « aa ») suivi de `aaOut` « bb » (260/320), bloc frais (48), libre (12) — **0/320 objet vivant** ; `aOp` du même bac toujours avant ; VACUUM rc=0 après débordement ; pas de chemin vers `aOp`/`Vdbe` | `agents/bug49-xzone/RAPPORT.md` |
+| bug49-codec | Contenu et alignement du débordement bug 49 | Column-list de varints FTS3 (pas de `0x00`) ; encodeur `encode_target(T)` validé (500/500, ASan + `VACUUM` READONLY) ; alignement pilotable ; slot `VdbeOp` complet impossible sauf `Noop`/`Explain` ; échange de préfixe d'opcode 1–2 o au mieux | `agents/bug49-codec/RAPPORT.md` |
+| june-batch | Correctifs SQLite de juin 2026 dans 27.3 | 11 correctifs `branch-3.53` **PRÉSENTS** ; trunk-seul `9d0e394080` (`fts5DlidxLvlPrev` 0x19e8f474c) **ABSENT** = OOB read sans usage (faible) ; 13 items non tranchés | `agents/june-batch/RAPPORT.md` |
+| web-watch-2612 | Veille publique 23–28/12/2026 | Rien de public pour 27.3/A15 ; Terminus source 25/12 ≤ 27.2.1 ; Calif 0-click 27.3 (étapes privées) ; **repros publiques CVE-2026-145459 (VM 27.2.1)** : `type='index'`/`CREATE TRIGGER`, 57 o FTS5, `aColName` `Mem` 640 o, `Mem.xDel = paci0(dlopen)` ; `17ca6256` à vérifier | `agents/web-watch-2612/RAPPORT.md` |

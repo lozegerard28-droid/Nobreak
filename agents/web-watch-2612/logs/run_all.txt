@@ -1,0 +1,58 @@
+ok   - RAPPORT.md present et non vide
+ok   - section: ## 0.
+ok   - section: ## 1.
+ok   - section: ## 2.
+ok   - section: ## 3.
+ok   - section: ## 4.
+ok   - section: ## 5.
+ok   - section: ## 6.
+ok   - section: ## 7.
+ok   - section: ## 8.
+ok   - section: ## 9.
+ok   - titre present: Calif
+ok   - titre present: Terminus
+ok   - titre present: CVE-2026-145459
+ok   - titre present: TrollStore
+ok   - titre present: Versions iOS
+ok   - titre present: hotd0g
+ok   - titre present: SQLite
+ok   - titre present: Ce que ça change
+ok   - titre present: Sources
+ok   - mot-cle: CVE-2026-114015
+ok   - mot-cle: CVE-2026-145443
+ok   - mot-cle: Private Relay
+ok   - mot-cle: 24D5036l
+ok   - mot-cle: 27.2.1
+ok   - mot-cle: Revealer-team/Terminus
+ok   - mot-cle: acheong08
+ok   - mot-cle: fts5MergePrefixLists
+ok   - mot-cle: 17ca6256
+ok   - mot-cle: aColName
+ok   - mot-cle: xDel
+ok   - mot-cle: paci0
+ok   - mot-cle: TrollStore27
+ok   - mot-cle: CVE-2023-41991
+ok   - mot-cle: OneInstaller
+ok   - mot-cle: registerApplicationDictionary
+ok   - mot-cle: GestaltX
+ok   - mot-cle: MyCERT
+ok   - mot-cle: 27.3.2
+ok   - mot-cle: bêta 2
+ok   - au moins 40 URL uniques (74)
+ok   - source: calif.io/research/airdrop
+ok   - source: github.com/Revealer-team/Terminus
+ok   - source: github.com/acheong08/CVE-2026-145459
+ok   - source: support.apple.com/en-us/150281
+ok   - source: cisa.gov/known-exploited-vulnerabilities-catalog
+ok   - source: sqlite.org/bugs/info/2026-12-01T10:50:37Z
+ok   - source: github.com/huami1314/GestaltX/blob/main/CHANGELOG.md
+ok   - source: github.com/opa334/TrollStore/pull/967
+ok   - source: github.com/akshaynexus/OneiOS/pull/523
+ok   - source: nextjailbreak.com/spot-fake-ios-jailbreak-scam-guide
+ok   - directive d367d03 citee
+ok   - mention aucun test telephone
+ok   - etat: aucun jailbreak public A15/27.3
+ok   - TrollStore27 qualifie non fiable
+----
+URL uniques: 74
+ALL OK

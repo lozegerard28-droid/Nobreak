@@ -1,0 +1,1 @@
+wrote /tmp/bug49-codec/stock.sql root 701 d1 343 d2 346

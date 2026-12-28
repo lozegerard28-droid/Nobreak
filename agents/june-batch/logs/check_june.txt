@@ -1,0 +1,47 @@
+dylib : /tmp/nb/ios/libsqlite3.dylib
+sha256: 9e269802171110a4d554559400ee7df90cd1ad849618186e6a157e88b2d4123e
+  [OK]   binaire 27.3 attendu (sha256)
+source-id: ['2026-04-09 12:25:13 8fa8248e303219400c646a885e36dfc52eae33d83f4412e3f369b2be5373aapl']
+  [OK]   source-id fork Apple (2026-04-09 ... aapl)
+
+== A. 85afd8e291 (12/06) - fts3PutDeltaVarint : delta negatif refuse (garde, lot de juin)
+  [OK]   fts3PoslistMerge 0x19e8d1ba8 : subs/b.mi 0x19e8d1e5c -> 0x19e8d1ea0 (mov x8,x11)
+  [OK]   fts3PoslistPhraseMerge 0x19e8d2158 : subs/b.mi 0x19e8d2400 -> 0x19e8d242c
+
+== B. bbaad09b3d / 081c9ebeb4a8 (26/06) - fts3EvalDeferredPhrase : aOut = nPoslist*2 + 8
+  [OK]   fts3EvalTestExpr 0x19e8d419c (fts3EvalDeferredPhrase inlina) : 2*nPoslist+8, malloc+memset | 0x19e8d4a1c sbfiz #1 (=x2), +8, memset
+
+== C. 833d058ee3 / 258595adb3bd (28/06) - fts5SegIterNextInit : iTermOff > szLeaf -> FTS5_CORRUPT
+  [OK]   fts5SetupPrefixIter 0x19e8f76d8 (fts5SegIterNextInit inlina) : cmp iTermOff,szLeaf ; b.le ; sinon rc=0x10b
+
+== D. e583a723fa / e7d405200ac4 (03/06) - fts5PoslistFilterCallback : saut de varint borne a 9 octets
+  [OK]   fts5PoslistFilterCallback 0x19e9057c8 : iEnd=iOff+8 ; boucle cmp x8,x9 ; b.lt (borne 9 o) | 0x19e90592c add w9,w9,#8 ; 0x19e905940 cmp x8,x9 ; 0x19e905948 b.lt
+
+== E. 8427cac764 / 6c1aa834f6ee (03/06) - fts5DoSecureDelete : iStart > nPg -> corruption
+  [OK]   fts5FlushSecureDelete 0x19e8fd434 (fts5DoSecureDelete inlina) : cmp iStart,nPg ; b.le ; sinon rc=0x10b | 0x19e8fd75c cmp w22,w27 ; 0x19e8fd760 b.le ; 0x19e8fd764 mov w8,#0x10b
+
+== F. a6eb055c35 / 78a50f9e743a (08/06) - fts5SnippetFunction : nToken borne a [0,64]
+  [OK]   fts5SnippetFunction 0x19e90f050 : cmp valeur,#0x40 ; mov w8,#0x40 (clamp 64) | 0x19e90f2d4 cmp x0,#0x40 ; 0x19e90f2dc mov w8,#0x40
+
+== G. 4e875ae5c3 / 3b161d32a0dd (11/06) - RTree nodeAcquire : iNode <= 0 -> corruption
+  [OK]   nodeAcquire 0x19e91d114 : apres blob_open OK, cmp iNode,#1 ; b.lt ; w23=0x10b | 0x19e91d288 cmp x24,#1 ; 0x19e91d28c b.lt ; 0x19e91d2d0 mov w23,#0x10b
+
+== H. 27f80408b8 / 0c7f44361ff1 (26/06) - RTree : iDepth >= RTREE_MAX_DEPTH (40) refuse
+  [OK]   nodeAcquire 0x19e91d114 : cmp iDepth,#0x27 (39) ; b.hi -> corruption (= refus si >= 40) | 0x19e91d47c cmp w8,#0x27 ; 0x19e91d480 b.hi
+
+== I. a9cea5b555 / 160a2c26d2fd (24/06) - sqlite3ParseUri : longueur en 64 bits (strlen)
+  [OK]   sqlite3ParseUri 0x19e8a0620 : bl strlen (0x1a00d09e0) ; nByte = x26+8 en 64 bits
+  [OK]   sqlite3ParseUri : pas de masque sqlite3Strlen30 (#0x3fffffff) - longueur i64 | 0x3fffffff trouve: []
+
+== J. 38430aa5ed / c89700b6c06e (16/06) - vues : profondeur limitee (message ajoute)
+  [OK]   chaine 'VIEWs and/or subqueries nested too deep' + reference | chaine 0x19e93e2a7 ; refs ['0x19e870e90']
+  [OK]   chaine 'triggers nested too deep' + reference | chaine 0x19e93f0b9 ; refs ['0x19e7f12d0']
+
+== K. 9d0e394080 / 62d17739bc27 (01/06, TRUNK seulement, jamais retropote sur 3.53) :
+      fts5DlidxLvlPrev : while( a[ii]==0 ) SANS borne nn
+  [OK]   fts5DlidxLvlPrev 0x19e8f474c : boucle 0x19e8f47cc-0x19e8f47d8 sans cmp (pas de borne nn) -> correctif ABSENT | 0x19e8f47d0 ldrb w9,[x25,x8] ; 0x19e8f47d8 cbz w9,0x19e8f47cc
+
+RESUME june-batch : 16 OK, 0 FAIL
+VERDICT : 11 correctifs de juin 2026 (branche 3.53) verifies PRESENTS dans libsqlite3 27.3
+          (lot 03/06 -> 28/06/2026 : 3.53.2, 3.53.3 et correctifs du 27-28/06 de 3.53.4) ;
+          et 1 correctif de juin TRUNK-seul (9d0e394080, fts5DlidxLvlPrev) verifie ABSENT.

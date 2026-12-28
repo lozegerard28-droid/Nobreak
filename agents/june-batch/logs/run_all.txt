@@ -1,0 +1,183 @@
+== june-batch run_all : 2026-12-28T11:28:46Z
+== 1. verification statique (tools/check_june.py)
+dylib : /tmp/nb/ios/libsqlite3.dylib
+sha256: 9e269802171110a4d554559400ee7df90cd1ad849618186e6a157e88b2d4123e
+  [OK]   binaire 27.3 attendu (sha256)
+source-id: ['2026-04-09 12:25:13 8fa8248e303219400c646a885e36dfc52eae33d83f4412e3f369b2be5373aapl']
+  [OK]   source-id fork Apple (2026-04-09 ... aapl)
+
+== A. 85afd8e291 (12/06) - fts3PutDeltaVarint : delta negatif refuse (garde, lot de juin)
+  [OK]   fts3PoslistMerge 0x19e8d1ba8 : subs/b.mi 0x19e8d1e5c -> 0x19e8d1ea0 (mov x8,x11)
+  [OK]   fts3PoslistPhraseMerge 0x19e8d2158 : subs/b.mi 0x19e8d2400 -> 0x19e8d242c
+
+== B. bbaad09b3d (26/06) - fts3EvalDeferredPhrase : aOut = nPoslist*2 + 8
+  [OK]   fts3EvalTestExpr 0x19e8d419c (fts3EvalDeferredPhrase inlina) : 2*nPoslist+8, malloc+memset | 0x19e8d4a1c sbfiz #1 (=x2), +8, memset
+
+== C. 833d058ee3 (28/06) - fts5SegIterNextInit : iTermOff > szLeaf -> FTS5_CORRUPT
+  [OK]   fts5SetupPrefixIter 0x19e8f76d8 (fts5SegIterNextInit inlina) : cmp iTermOff,szLeaf ; b.le ; sinon rc=0x10b
+
+== D. e583a723fa (03/06) - fts5PoslistFilterCallback : saut de varint borne a 9 octets
+  [OK]   fts5PoslistFilterCallback 0x19e9057c8 : iEnd=iOff+8 ; boucle cmp x8,x9 ; b.lt (borne 9 o) | 0x19e90592c add w9,w9,#8 ; 0x19e905940 cmp x8,x9 ; 0x19e905948 b.lt
+
+== E. 8427cac764 (03/06) - fts5DoSecureDelete : iStart > nPg -> corruption
+  [OK]   fts5FlushSecureDelete 0x19e8fd434 (fts5DoSecureDelete inlina) : cmp iStart,nPg ; b.le ; sinon rc=0x10b | 0x19e8fd75c cmp w22,w27 ; 0x19e8fd760 b.le ; 0x19e8fd764 mov w8,#0x10b
+
+== F. a6eb055c35 (08/06, fusion 78a50f9e743a) - fts5SnippetFunction : nToken borne a [0,64]
+  [OK]   fts5SnippetFunction 0x19e90f050 : cmp valeur,#0x40 ; mov w8,#0x40 (clamp 64) | 0x19e90f2d4 cmp x0,#0x40 ; 0x19e90f2dc mov w8,#0x40
+
+== G. 4e875ae5c3 (11/06) - RTree nodeAcquire : iNode <= 0 -> corruption
+  [OK]   nodeAcquire 0x19e91d114 : apres blob_open OK, cmp iNode,#1 ; b.lt ; w23=0x10b | 0x19e91d288 cmp x24,#1 ; 0x19e91d28c b.lt ; 0x19e91d2d0 mov w23,#0x10b
+
+== H. 27f80408b8 (26/06) - RTree : iDepth >= RTREE_MAX_DEPTH (40) refuse
+  [OK]   nodeAcquire 0x19e91d114 : cmp iDepth,#0x27 (39) ; b.hi -> corruption (= refus si >= 40) | 0x19e91d47c cmp w8,#0x27 ; 0x19e91d480 b.hi
+
+== I. a9cea5b555 (24/06) - sqlite3ParseUri : longueur en 64 bits (strlen)
+  [OK]   sqlite3ParseUri 0x19e8a0620 : bl strlen (0x1a00d09e0) ; nByte = x26+8 en 64 bits
+  [OK]   sqlite3ParseUri : pas de masque sqlite3Strlen30 (#0x3fffffff) - longueur i64 | 0x3fffffff trouve: []
+
+== J. 38430aa5ed (16/06) + b22709dcb3 (15/06) - vues : profondeur limitee (message ajoute)
+  [OK]   chaine 'VIEWs and/or subqueries nested too deep' + reference | chaine 0x19e93e2a7 ; refs ['0x19e870e90']
+  [OK]   chaine 'triggers nested too deep' + reference | chaine 0x19e93f0b9 ; refs ['0x19e7f12d0']
+
+== K. 9d0e394080 / 62d17739bc27 (01/06, TRUNK seulement, jamais retropote sur 3.53) :
+      fts5DlidxLvlPrev : while( a[ii]==0 ) SANS borne nn
+  [OK]   fts5DlidxLvlPrev 0x19e8f474c : boucle 0x19e8f47cc-0x19e8f47d8 sans cmp (pas de borne nn) -> correctif ABSENT | 0x19e8f47d0 ldrb w9,[x25,x8] ; 0x19e8f47d8 cbz w9,0x19e8f47cc
+
+RESUME june-batch : 16 OK, 0 FAIL
+VERDICT : 11 correctifs de juin 2026 (branche 3.53) verifies PRESENTS dans libsqlite3 27.3
+          (lot 03/06 -> 28/06/2026 : 3.53.2, 3.53.3 et correctifs du 27-28/06 de 3.53.4) ;
+          et 1 correctif de juin TRUNK-seul (9d0e394080, fts5DlidxLvlPrev) verifie ABSENT.
+== rc check_june = 0
+
+== 2. preuve fts5DlidxLvlPrev (tools/dump_dlidx.py)
+dylib: /tmp/nb/ios/libsqlite3.dylib
+fts5DlidxLvlPrev : 0x19e8f474c..0x19e8f4948 (127 insns)
+champs Fts5DlidxLvl : pData+0, iOff+8, bEof+0xc, iFirstOff+0x10, iLeafPgno+0x14, iRowid+0x18
+  0x19e8f474c: pacibsp  
+  0x19e8f4750: sub      sp, sp, #0x70
+  0x19e8f4754: stp      x28, x27, [sp, #0x10]
+  0x19e8f4758: stp      x26, x25, [sp, #0x20]
+  0x19e8f475c: stp      x24, x23, [sp, #0x30]
+  0x19e8f4760: stp      x22, x21, [sp, #0x40]
+  0x19e8f4764: stp      x20, x19, [sp, #0x50]
+  0x19e8f4768: stp      x29, x30, [sp, #0x60]
+  0x19e8f476c: add      x29, sp, #0x60
+  0x19e8f4770: mov      x22, x2
+  0x19e8f4774: mov      x21, x1
+  0x19e8f4778: mov      x20, x0
+  0x19e8f477c: add      x8, x1, #8
+  0x19e8f4780: sxtw     x23, w22
+  0x19e8f4784: add      x19, x8, x23, lsl #5
+  0x19e8f4788: ldr      w24, [x19, #8]
+  0x19e8f478c: ldr      w8, [x19, #0x10]
+  0x19e8f4790: cmp      w24, w8
+  0x19e8f4794: b.le     #0x19e8f481c
+  0x19e8f4798: ldr      x8, [x19]   # <-- boucle sans borne nn (correctif absent)
+  0x19e8f479c: ldr      x25, [x8]   # <-- boucle sans borne nn (correctif absent)
+  0x19e8f47a0: str      wzr, [x19, #8]
+  0x19e8f47a4: mov      x0, x19
+  0x19e8f47a8: bl       #0x19e8f3cf4   # <-- boucle sans borne nn (correctif absent)
+  0x19e8f47ac: ldr      w26, [x19, #8]   # <-- boucle sans borne nn (correctif absent)
+  0x19e8f47b0: sxtw     x8, w26
+  0x19e8f47b4: add      x9, x25, x8
+  0x19e8f47b8: ldrb     w9, [x9]
+  0x19e8f47bc: cbz      w9, #0x19e8f47c8
+  0x19e8f47c0: mov      w27, #1
+  0x19e8f47c4: b        #0x19e8f47e0
+  0x19e8f47c8: mov      w27, #1   # <-- boucle sans borne nn (correctif absent)
+  0x19e8f47cc: add      x8, x8, #1   # <-- boucle sans borne nn (correctif absent)
+  0x19e8f47d0: ldrb     w9, [x25, x8]   # <-- boucle sans borne nn (correctif absent)
+  0x19e8f47d4: add      w27, w27, #1   # <-- boucle sans borne nn (correctif absent)
+  0x19e8f47d8: cbz      w9, #0x19e8f47cc   # <-- boucle sans borne nn (correctif absent)
+  0x19e8f47dc: mov      x26, x8
+  0x19e8f47e0: add      x0, x25, x8
+  0x19e8f47e4: add      x1, sp, #8
+  0x19e8f47e8: bl       #0x19e8f41a0
+  0x19e8f47ec: add      w26, w26, w0
+  0x19e8f47f0: cmp      w26, w24
+  0x19e8f47f4: b.ge     #0x19e8f4828
+  0x19e8f47f8: ldr      w8, [x19, #0x14]
+  0x19e8f47fc: add      w8, w8, w27
+  0x19e8f4800: str      w8, [x19, #0x14]
+  0x19e8f4804: ldr      x8, [sp, #8]
+  0x19e8f4808: ldr      x9, [x19, #0x18]
+  0x19e8f480c: add      x8, x9, x8
+  0x19e8f4810: str      x8, [x19, #0x18]
+  0x19e8f4814: str      w26, [x19, #8]
+  0x19e8f4818: b        #0x19e8f47b0
+  0x19e8f481c: mov      w8, #1
+  0x19e8f4820: str      w8, [x19, #0xc]
+  0x19e8f4824: b        #0x19e8f4830
+  0x19e8f4828: ldr      w8, [x19, #0xc]
+  0x19e8f482c: cbz      w8, #0x19e8f4928
+  0x19e8f4830: add      w2, w22, #1
+  0x19e8f4834: ldr      w8, [x21]
+  0x19e8f4838: cmp      w2, w8
+  0x19e8f483c: b.ge     #0x19e8f4928
+  0x19e8f4840: mov      x0, x20
+  0x19e8f4844: mov      x1, x21
+  0x19e8f4848: bl       #0x19e8f474c
+  0x19e8f484c: ldr      w8, [x19, #0x2c]
+  0x19e8f4850: cbnz     w8, #0x19e8f4928
+  0x19e8f4854: ldr      x22, [x19]
+  0x19e8f4858: cbz      x22, #0x19e8f48e4
+  0x19e8f485c: adrp     x8, #0x1edec2000
+  0x19e8f4860: ldr      w8, [x8, #0x1e8]
+  0x19e8f4864: cbz      w8, #0x19e8f48d4
+  0x19e8f4868: adrp     x24, #0x1edec5000
+  0x19e8f486c: ldr      x0, [x24, #0xbf0]
+  0x19e8f4870: cbz      x0, #0x19e8f4880
+  0x19e8f4874: adrp     x8, #0x1edec2000
+  0x19e8f4878: ldr      x8, [x8, #0x280]
+  0x19e8f487c: blraaz   x8
+  0x19e8f4880: adrp     x25, #0x1edec2000
+  0x19e8f4884: add      x25, x25, #0x218
+  0x19e8f4888: ldr      x8, [x25, #0x10]
+  0x19e8f488c: mov      x0, x22
+  0x19e8f4890: blraaz   x8
+  0x19e8f4894: adrp     x8, #0x1edec5000
+  0x19e8f4898: add      x8, x8, #0xa50
+  0x19e8f489c: ldr      x9, [x8]
+  0x19e8f48a0: sub      x9, x9, w0, sxtw
+  0x19e8f48a4: str      x9, [x8]
+  0x19e8f48a8: ldr      x9, [x8, #0x48]
+  0x19e8f48ac: sub      x9, x9, #1
+  0x19e8f48b0: str      x9, [x8, #0x48]
+  0x19e8f48b4: ldr      x8, [x25]
+  0x19e8f48b8: mov      x0, x22
+  0x19e8f48bc: blraaz   x8
+  0x19e8f48c0: ldr      x0, [x24, #0xbf0]
+  0x19e8f48c4: cbz      x0, #0x19e8f48e4
+  0x19e8f48c8: adrp     x8, #0x1edec2000
+  0x19e8f48cc: ldr      x8, [x8, #0x290]
+  0x19e8f48d0: b        #0x19e8f48e0
+  0x19e8f48d4: adrp     x8, #0x1edec2000
+  0x19e8f48d8: ldr      x8, [x8, #0x218]
+  0x19e8f48dc: mov      x0, x22
+  0x19e8f48e0: blraaz   x8
+  0x19e8f48e4: movi     v0.2d, #0000000000000000
+  0x19e8f48e8: stp      q0, q0, [x19]
+  0x19e8f48ec: ldr      w8, [x21, #4]
+  0x19e8f48f0: lsl      x9, x23, #0x1f
+  0x19e8f48f4: ldrsw    x10, [x19, #0x34]
+  0x19e8f48f8: add      x8, x9, x8, lsl #37
+  0x19e8f48fc: add      x8, x8, x10
+  0x19e8f4900: mov      x9, #0x1000000000
+  0x19e8f4904: add      x1, x8, x9
+  0x19e8f4908: mov      x0, x20
+  0x19e8f490c: bl       #0x19e8f3e64
+  0x19e8f4910: str      x0, [x19]
+  0x19e8f4914: cbz      x0, #0x19e8f4928
+  0x19e8f4918: mov      x0, x19
+  0x19e8f491c: bl       #0x19e8f3cf4
+  0x19e8f4920: cbz      w0, #0x19e8f4918
+  0x19e8f4924: str      wzr, [x19, #0xc]
+  0x19e8f4928: ldp      x29, x30, [sp, #0x60]
+  0x19e8f492c: ldp      x20, x19, [sp, #0x50]
+  0x19e8f4930: ldp      x22, x21, [sp, #0x40]
+  0x19e8f4934: ldp      x24, x23, [sp, #0x30]
+  0x19e8f4938: ldp      x26, x25, [sp, #0x20]
+  0x19e8f493c: ldp      x28, x27, [sp, #0x10]
+  0x19e8f4940: add      sp, sp, #0x70
+  0x19e8f4944: retab    
+== rc dump_dlidx = 0

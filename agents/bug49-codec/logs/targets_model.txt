@@ -1,0 +1,33 @@
+T len= 1 m=24 v0=150 |S|= 25 dst= 32 R= 53
+T len= 2 m=24 v0=102 |S|= 26 dst= 32 R= 53
+T len= 3 m=23 v0=150 |S|= 26 dst= 33 R= 54
+T len= 4 m=23 v0=102 |S|= 27 dst= 33 R= 54
+T len= 5 m=22 v0=150 |S|= 27 dst= 34 R= 55
+T len= 6 m=22 v0=102 |S|= 28 dst= 34 R= 55
+T len= 7 m=21 v0=150 |S|= 28 dst= 35 R= 56
+T len= 8 m=21 v0=102 |S|= 29 dst= 35 R= 56
+T len= 9 m=24 v0=150 |S|= 33 dst= 40 R= 61
+T len=10 m=24 v0=102 |S|= 34 dst= 40 R= 61
+T len=11 m=23 v0=150 |S|= 34 dst= 41 R= 62
+T len=12 m=23 v0=102 |S|= 35 dst= 41 R= 62
+T len=13 m=22 v0=150 |S|= 35 dst= 42 R= 63
+T len=14 m=22 v0=102 |S|= 36 dst= 42 R= 63
+T len=15 m=21 v0=150 |S|= 36 dst= 43 R= 64
+T len=16 m=21 v0=102 |S|= 37 dst= 43 R= 64
+T len=17 m=24 v0=150 |S|= 41 dst= 48 R= 69
+T len=18 m=24 v0=102 |S|= 42 dst= 48 R= 69
+T len=19 m=23 v0=150 |S|= 42 dst= 49 R= 70
+T len=20 m=23 v0=102 |S|= 43 dst= 49 R= 70
+T len=21 m=22 v0=150 |S|= 43 dst= 50 R= 71
+T len=22 m=22 v0=102 |S|= 44 dst= 50 R= 71
+T len=23 m=21 v0=150 |S|= 44 dst= 51 R= 72
+T len=24 m=21 v0=102 |S|= 45 dst= 51 R= 72
+T len=25 m=24 v0=150 |S|= 49 dst= 56 R= 77
+T len=26 m=24 v0=102 |S|= 50 dst= 56 R= 77
+T len=27 m=23 v0=150 |S|= 50 dst= 57 R= 78
+T len=28 m=23 v0=102 |S|= 51 dst= 57 R= 78
+T len=29 m=22 v0=150 |S|= 51 dst= 58 R= 79
+T len=30 m=22 v0=102 |S|= 52 dst= 58 R= 79
+T len=31 m=21 v0=150 |S|= 52 dst= 59 R= 80
+T len=32 m=21 v0=102 |S|= 53 dst= 59 R= 80
+targets: fails=0

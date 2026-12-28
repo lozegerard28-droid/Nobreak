@@ -1,0 +1,6 @@
+rc=-6  S=25 o  P=1 o  nDoclistA=42  R=53
+colcopy n=25 (attendu 25)  hex_prefix_ok=True
+pList(trim2)=0x506000000b69  dst-pList=31 (attendu 31)
+ASan WRITE of size 25 at 0x506000000ba0
+region [0x506000000b60,0x506000000ba0) size=64 ; end-dst=24 (premier octet hors bornes = S[24]) ; P correspond a S[24:]
+RESULT: OK

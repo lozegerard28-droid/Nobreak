@@ -1,0 +1,1 @@
+fuzz: tot=200 fails=0

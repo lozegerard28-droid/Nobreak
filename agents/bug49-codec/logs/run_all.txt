@@ -1,0 +1,74 @@
+== 0. build (binaire 3.54.0 instrumente + ASan)
+  /tmp/bug49-codec/sqlite3_plain
+  /tmp/bug49-codec/sqlite3_trace_asan
+== 1. modele Python : varints, PoC amont 2.2 rejoue au bit pres
+  stock ASan rc=134 : WRITE of size 323 at 0x513000002670 thread T0
+  ok   stock : rc ASan 134 (WRITE 323)
+  colcopies: [(7, 323, 332)]
+  EXPECTED {'pm1': 330, 'pm2': 330, 'ncopy': 323, 'srcoff': 7, 'out_before': 330}
+  MATCH
+  outA hex (first 80): 9401070707030708080804080705070306050507030706080706050807030707070707070707070707070707070707070707070707070707070707070707070707070707070707070707070707070707
+  ok   modele = binaire (PM 330/331, 330/330, colcopy src=7 n=323 dst=332)
+== 2. langage du flux copie et de la fenetre (window.py)
+  47                       got=True  want=True  (frontiere)
+  bd7f                     got=True  want=True  (frontiere)
+  01                       got=True  want=True  (suite de varint (commence avant T))
+  410141                   got=False want=False (frontiere: varint 1 octet de valeur 1 ; suite: varint 1 octet de valeur 1)
+  00                       got=False want=False (octet 0x00 interdit)
+  4100                     got=False want=False (octet 0x00 interdit)
+  8100                     got=False want=False (octet 0x00 interdit)
+  81818181818181818101     got=True  want=True  (frontiere)
+  8181818181818181818101   got=False want=False (frontiere: varint > 10 octets ; suite: varint > 10 octets)
+  8181818181818181817f     got=True  want=True  (frontiere)
+  4181                     got=False want=False (frontiere: T finit dans un varint (dernier octet continuation) ; suite: T finit dans un varint (dernier octet continuation))
+  4701                     got=False want=False (frontiere: varint 1 octet de valeur 1 ; suite: varint 1 octet de valeur 1)
+  ok   window.py : cas attendus
+  ok   0x00 interdit ; 0x01 seul interdit ; 0x01 fin de varint OK
+  saves [100,95,96] -> 660000
+  saves [100,95,97] -> 660100
+  ok   delta 0 -> octet 0x00 (660000) ; delta 1 -> octet 0x01 (660100)
+== 3. encodeur : fuzz modele (200 suites aleatoires de valeurs)
+  fuzz: tot=200 fails=0
+  ok   fuzz 200/200 ok (model)
+== 4. encodeur cible : longueurs 1..32 (parite, m, u=v0)
+  T len= 1 m=24 v0=150 |S|= 25 dst= 32 R= 53
+  T len= 2 m=24 v0=102 |S|= 26 dst= 32 R= 53
+  T len= 3 m=23 v0=150 |S|= 26 dst= 33 R= 54
+  T len= 8 m=21 v0=102 |S|= 29 dst= 35 R= 56
+  T len=24 m=21 v0=102 |S|= 45 dst= 51 R= 72
+  T len=32 m=21 v0=102 |S|= 53 dst= 59 R= 80
+  targets: fails=0
+  ok   cibles 1..32 toutes placables (fails=0)
+  mix len=11 m=23 v0=150 ok=True S=41414141414141414141414141414141414141414141418101414141ff7f02020202
+  ok   cible mixte multi-octets encodable
+== 5. VdbeOp : analyse statique (table Apple 27.3 du depot + prefixes)
+  == Apple 27.3 : 192 opcodes (table ../../blueprint-root/out/apple_ops.tsv)
+  opcodes accessibles comme 1er octet seul (2..127) : 126
+    ex. : Init=8, Goto=9, Once=15, If=16, Rewind=36, Next=40, Eq=54, IfPos=61, Return=69, Halt=72, Integer=73, String=75, Null=77, Blob=79, Move=81, Copy=82, ResultRow=86, Column=96, SetCookie=102, Add=107, Concat=112, Close=124
+  opcodes >= 128 (il faut |T| >= 2 : [octet][p4type<0x80]) : 64
+    ex. : Insert=130, IdxInsert=140, SqlExec=150, Noop=189, Explain=190
+  == Effet d'un prefixe T de longueur |T| (octets 0..|T|-1 = T, |T| = 0x00, puis origine)
+    |T|=1  : champs touches = opcode, p4type               | octet 1 (0x00) tombe dans p4type
+    |T|=2  : champs touches = opcode, p4type, p5           | octet 2 (0x00) tombe dans p5
+    |T|=40 : champs touches = opcode, p4type, p5, p1, p2, p3, p4, nExec, nCycle, ? | octet 40 (0x00) tombe dans ?
+    cible swap Halt (1 o)            T=48       |S|=25  m=24 v0=150 ok=True
+    cible Noop (2 o, p4type=0x7f)    T=bd7f     |S|=26  m=24 v0=102 ok=True
+    cible swap SetCookie (1 o)       T=66       |S|=25  m=24 v0=150 ok=True
+    cible swap Init (1 o)            T=08       |S|=25  m=24 v0=150 ok=True
+    slot complet Noop 40 o : ok=True m=21 |S|=61
+  ok   vdbe_slots.py : 192 opcodes Apple ; 126 accessibles en 1 octet ; slot Noop 40 o encodable
+== 6. binaire 3.54.0 ASan : cibles reelles au debut du voisin (memoire)
+  T=47 : colcopy n=25 (attendu 25)  hex_prefix_ok=True RESULT: OK 
+  ok   memoire T=47 : OK (colcopy + WRITE + debut voisin = T)
+  T=bd7f : colcopy n=26 (attendu 26)  hex_prefix_ok=True RESULT: OK 
+  ok   memoire T=bd7f : OK (colcopy + WRITE + debut voisin = T)
+  T=01 : colcopy n=25 (attendu 25)  hex_prefix_ok=True RESULT: OK 
+  ok   memoire T=01 : OK (colcopy + WRITE + debut voisin = T)
+  T=41x8 : colcopy n=29 (attendu 29)  hex_prefix_ok=True RESULT: OK 
+  ok   memoire T=41x8 : OK (colcopy + WRITE + debut voisin = T)
+  region [0x5060000010a0,0x5060000010e0) size=64 ; end-dst=24 (premier octet hors bornes = S[24]) ; P correspond a S[24:]
+  region [0x5060000010a0,0x5060000010e0) size=64 ; end-dst=24 (premier octet hors bornes = S[24]) ; P correspond a S[24:]
+== 7. binaire 3.54.0 ASan : chemin chaine (VACUUM main INTO READONLY + schema forge)
+  VACUUM T=47 : colcopy n=25 (attendu 25)  hex_prefix_ok=True RESULT: OK 
+  ok   VACUUM READONLY T=47 : OK (WRITE 25, sqlite3RunVacuum/execSql)
+== done: ALL OK

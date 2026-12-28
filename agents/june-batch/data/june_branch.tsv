@@ -1,0 +1,78 @@
+date	fossil	github	subject
+2026-06-01	27b4f821c7	193a8f367397	Do not allow the argument to a table-valued function to reference a table
+2026-06-01	4c0455efe5	b2543d009832	Disable transitive WHERE constraints when there are explicit COLLATE 
+2026-06-01	5ceba3fe8d	4902f35e63f7	For expressions of the form "(x, y...) IN (SELECT a, b ...)" where the 
+2026-06-01	ae9c99b904	81ceb00b0076	Fix an integer overflow that could lead to a buffer overrun in the zipfile 
+2026-06-01	ca800b1d2d	8626a528e16c	Extra defenses against integer overflows in the untested, unused, and
+2026-06-01	dc1cc4d908	2a95fade3350	Fix a minor problem with test case mjournal-3.3.
+2026-06-02	46e74947f1	0851e6a4feb0	Remove a NEVER() that is actually reachable.  This same NEVER() was removed
+2026-06-02	919d393a3b	31a9e5c5d96b	Update the session module so that it can apply changesets containing two or more UPDATE changes that form a dependency loop - so that no single UPDATE can be applied independently without violating a constraint.
+2026-06-03	004d85c5f1	b9e656f6f712	Fix a faulty assert() in rtree that could fire when processing an unusually large record.
+2026-06-03	1389ec7bf6	ceb66403bbf3	Fix an integer overflow problem in fts3 that could lead to a buffer overwrite on platforms where size_t is 32-bits.
+2026-06-03	2d1dc1c6c6	42be6fdf229b	Make the (unused, untested, and unsupported) ext/misc/compress.c routines
+2026-06-03	46fbc23c16	c911dda3d3b8	Fix a potential UAF bug in the zipfile extension.
+2026-06-03	8427cac764	6c1aa834f6ee	Fix another buffer overread in fts5 that could occur when processing
+2026-06-03	ac00a18dcf	5e132e142ff1	Fix harmless compiler warning.
+2026-06-03	b5f9dc646d	f7915390d5b3	The prefix_length() function should stop at the first NUL terminator.
+2026-06-03	b8fce837cf	c867ce4b89de	Use tail recursion on the larger of the two partitions when doing a
+2026-06-03	c32ddb6a3f	edec48cd40d0	Avoid excessive recursion and stack overflow in fts3 when processing a corrupt
+2026-06-03	d6e03d8c77	ccc132c5be20	Version 3.53.2
+2026-06-03	e583a723fa	e7d405200ac4	Fix another potential buffer overrun that could occur in fts5 when 
+2026-06-04	06fcd92e66	1e1679194e00	Remove all references to GetNativeSystemInfo() on Windows, which is 
+2026-06-04	10d9da4f48	9403250ef827	Disable the vector-IN-SELECT optimization if the number of columns is so
+2026-06-04	3be41e1752	d9439caee6a7	Fix a crash that could be caused by configuring the pager-cache with a bulk allocation too small to fit even one page.
+2026-06-04	96818a375a	244554d02f45	Increment the patch level to 3.53.3.
+2026-06-04	af0bf4ee77	1ba44fc5e028	Fix problems with expressions like "(?,?,?) IN (SELECT c,b,a FROM ...)" when there is an index on columns "c", "b" and "a", but not in that order.
+2026-06-04	e14e19c1b3	eaba46222c52	Remove the data type ANY added to the shell's CSV imports.
+2026-06-08	a6eb055c35	78a50f9e743a	Fix four obscure yet separate problems in FTS5.
+2026-06-11	1657b9716f	801d847cd97a	Harden code that processes Fossil Deltas against OOM and maliciously
+2026-06-11	4e875ae5c3	3b161d32a0dd	Improved detection of corrupt node IDs in RTree shadow tables.
+2026-06-11	a36fc58e55	a89c9f34d837	Fix a signed-integer overflow in fts5 that might occur when dealing with strategicly corrupted records.
+2026-06-11	c40f3e8e78	84865cd22aab	Fix a possible signed integer overflow in the RBU extension given a 
+2026-06-11	cd7bb77fdf	d7436d6cf177	Enhance the ".ar -x" command to add the undocumented --debug option and
+2026-06-12	42fe4d2e8b	2dc1c576e972	Fix a signed integer overflow that could occur in fts3 when processing corrupt database records.
+2026-06-12	85afd8e291	790e97cb4fb1	Fix a buffer overwrite in fts3 that could occur while processing NEAR queries against corrupt records.
+2026-06-12	9a79ca31ff	619e38a5527b	When using a read-only WAL/SHM, handle a corrupt page size in the WAL
+2026-06-12	aa756c8038	33e4dc8833e4	When reading a super-journal name from a journal file, allocate a new buffer rather than using Pager.pTmpSpace. This prevents a buffer overrun that could occur when using a VFS with a large sqlite3_vfs.mxPathname value with a database with a small page size.
+2026-06-13	5019306601	aff01bd5a453	Make the --header option to the CLI sticky, so that it does not get
+2026-06-15	3a4667ce36	051745a6c3e9	Avoid a possible buffer overrun in 32-bit builds of fts5 that could occur when processing corrupt records.
+2026-06-15	4f21004f9b	633e08da828c	Fix a problem that could cause fts5 to return incorrect answers when performing prefix queries on tokens with synonyms.
+2026-06-15	5d344e0288	732bffada943	Fix a problem sometimes causing an UPSERT to incorrectly convert an excluded.* column from type REAL to INT in cases where doing so does not cause data loss.
+2026-06-15	ae568e059b	461f6c14c5d1	Fix rounding behavior in the decimal extension when all leading digits
+2026-06-15	b22709dcb3	d49588d0d9de	Enhance SQLITE_LIMIT_TRIGGER_DEPTH so that it also limits a chain of
+2026-06-15	e10ff7cd09	2161a3d88bc7	Improvements to handling of inequality constraints on generate_series().value
+2026-06-16	38430aa5ed	c89700b6c06e	Limit VIEW recursion depth to SQLITE_LIMIT_EXPR_DEPTH to prevent 
+2026-06-16	c25ac7af86	e9d40c821d08	Fix instances of potential buffer overflow caused by loading the contents of a stat4 table with an absurd number of samples in a 32-bit build.
+2026-06-17	571846a9c2	bb1d375577ab	Improved detection of when the alternative windows-compatible main() is
+2026-06-17	89d9120af9	168184da7c91	Fix CLI CSV test cases so that they suppress the CR on windows and thus
+2026-06-19	4d993e8f5f	b2de7df9345f	Fix an fts5 problem causing attempts to create locale=1 tables with more than 115 columns to fail.
+2026-06-19	6c22c34e9a	d5b7e82ccd10	Fix a cast in fts3_write so that it is applied as intended.
+2026-06-22	4c773f5d64	06ca05fdfd33	Fixes for kvvfs journaling. Bug reports [bugs:20e208fe172cae4f|2026-06-20T08:49:41Z] and [bugs:76acc88b573e3a16|2026-06-20T18:35:54Z].
+2026-06-23	121a749d0f	b9e0f62c3a65	Merge the fixes for the use-after-free problem caused by executing an ATTACH when a backup operation was active, and for the OOB read in the unused spellfix1 extension.
+2026-06-23	246f46614f	486d424ed817	Do not use shared locks on SHM files when the filename is a long DOS-device
+2026-06-23	7e8de3ba28	a43ebd6ecf97	Fix a NULL pointer dereference that could occur in the unionvtab virtual table if the configuration SQL returned an SQL NULL value in place of a table name.
+2026-06-23	c980094956	4f53fb28cd6f	Fixes for three separate AI-discovered bugs in non-deliverable extensions.
+2026-06-23	ee4f5d82a3	703395c39e0c	Fix a NULL pointer dereference that can occur when misusing a extension
+2026-06-24	6826c17021	77af28550f9e	Check for cells extending too far past the end of a page while search
+2026-06-24	9471fa2c9c	a2d0dcb1a095	When rolling back a journal that contains a super-journal pointer, only attempt to unlink the super-journal if (a) the filename looks like one that SQLite might have generated, and (b) the super-journal contains the name of the journal being rolled back. This is to limit the extent to which SQLite can be caused to delete arbitrary files by supplying it with a crafted hot-journal.
+2026-06-24	a9cea5b555	160a2c26d2fd	Fix the sqlite3ParseUri() for improved defenses against ridiculously long
+2026-06-24	d9177ed965	81beeb985579	Revert the recent fixes to backup code and instead fix the problem reported by forum post [forum:15d82885e2 | 15d82885e2] (that a call to sqlite3_deserialize() after sqlite3_backup_init() but before the first call to sqlite3_backup_step() on the destination db of a backup could cause a crash) by deferring caching the pointer to the destination Btree until after it is locked.
+2026-06-25	7927329d25	e4db8c528001	Have sqlite3_drop_modules() take the database mutex.
+2026-06-26	0d57a60060	3cc868b7c0fa	Have API functions sqlite3_serialize, sqlite3_limit, sqlite3_busy_timeout, sqlite3_error_offset, sqlite3_db_name, sqlite3_get_autocommit, sqlite3_errcode, sqlite3_total_changes64, sqlite3_changes64, sqlite3_last_insert_rowid and sqlite3_expired take and hold the database mutex while running.
+2026-06-26	12d0d2363a	e151b6e4a117	Fix both a buffer overread and overwrite in the sessions rebase module.
+2026-06-26	1a888ea60b	1ead879172ad	Improved detection of corrupt freelist chains on btree pages.
+2026-06-26	27f80408b8	0c7f44361ff1	Extra margin to prevent queue overflow in the RTree extension.
+2026-06-26	2e1fdfbcc9	948ff608cad9	Avoid 32-bit integer overflow in the zipfile extension given
+2026-06-26	512d944945	36d1b6d6abd5	Fix compiler warnings.
+2026-06-26	6a55dc85b7	a9fc90f932ee	Fix parsing of unterminated "&#91;" tokens in the incremental integrity
+2026-06-26	9a1729a484	842e4e5f2050	Fix unbounded whitespace skip in the decimal extension.
+2026-06-26	bbaad09b3d	081c9ebeb4a8	Fix the size of an allocation in fts3 to take into account that when merging a phrase doclist, each entry may grow by up to 1 byte if the rhs position of the merged lists is stored.
+2026-06-26	c4af6acfb0	7317e00f90c2	Fix parsing of quoted instantiation arguments in the spellfix extension.
+2026-06-26	d4c0e51e4a	92a6c5c3636f	Version 3.53.3
+2026-06-26	edfe25b68a	549b467f4898	Fix the (non-deliverable, testing-use-only) closure extension so that it
+2026-06-26	f73adcfc87	a7751a871bdc	Fix a buffer overread that could occur in fts5 within a memcmp() when doing an integrity-check on corrupted records.
+2026-06-27	3c8ba6dca0	00f5dc622a92	In the amatch.c and fuzzer.c extensions (both of which are experimental,
+2026-06-27	65214f43c8	9d7dbd4a2f40	Patch level to 4.
+2026-06-27	713f3cf69a	1d6e8d6c2f20	Make sure local functions in the series.c extension have only file scope.
+2026-06-27	f45d03b1c5	450db5fbb490	Do not allow an integer overflow to bypass a leaf-term bound check
+2026-06-28	833d058ee3	258595adb3bd	Check for oversized iTermOff in fs5SegIterNextInit() and trigger a

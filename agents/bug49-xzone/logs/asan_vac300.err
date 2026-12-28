@@ -1,0 +1,100 @@
+=================================================================
+==15220==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x513000001870 at pc 0x779da0ba6303 bp 0x7ffdd7b994e0 sp 0x7ffdd7b98c88
+WRITE of size 323 at 0x513000001870 thread T0
+    #0 0x779da0ba6302 in memcpy ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors_memintrinsics.inc:115
+    #1 0x622d37dea232 in memcpy /usr/include/x86_64-linux-gnu/bits/string_fortified.h:29
+    #2 0x622d37dea232 in fts3ColumnlistCopy /tmp/bug49-xzone/amal/sqlite3.c:197047
+    #3 0x622d37dea749 in fts3PoslistMerge /tmp/bug49-xzone/amal/sqlite3.c:197183
+    #4 0x622d37dfc96e in fts3PoslistNearMerge /tmp/bug49-xzone/amal/sqlite3.c:197370
+    #5 0x622d37dfc96e in fts3EvalNearTrim /tmp/bug49-xzone/amal/sqlite3.c:200187
+    #6 0x622d37eb3699 in fts3EvalNearTest /tmp/bug49-xzone/amal/sqlite3.c:200449
+    #7 0x622d37eb3699 in fts3EvalTestExpr /tmp/bug49-xzone/amal/sqlite3.c:200483
+    #8 0x622d38004471 in sqlite3Fts3EvalTestDeferred /tmp/bug49-xzone/amal/sqlite3.c:200600
+    #9 0x622d3800a6ce in fts3EvalNext /tmp/bug49-xzone/amal/sqlite3.c:200630
+    #10 0x622d3800a6ce in fts3NextMethod /tmp/bug49-xzone/amal/sqlite3.c:198161
+    #11 0x622d38061639 in fts3FilterMethod /tmp/bug49-xzone/amal/sqlite3.c:198310
+    #12 0x622d37f94c1a in sqlite3VdbeExec /tmp/bug49-xzone/amal/sqlite3.c:104936
+    #13 0x622d37f98909 in sqlite3Step /tmp/bug49-xzone/amal/sqlite3.c:94146
+    #14 0x622d37f98909 in sqlite3_step /tmp/bug49-xzone/amal/sqlite3.c:94207
+    #15 0x622d37feeae3 in execSql /tmp/bug49-xzone/amal/sqlite3.c:162146
+    #16 0x622d37feeb57 in execSql /tmp/bug49-xzone/amal/sqlite3.c:162157
+    #17 0x622d37feed76 in execSqlF /tmp/bug49-xzone/amal/sqlite3.c:162177
+    #18 0x622d37f7a04f in sqlite3RunVacuum /tmp/bug49-xzone/amal/sqlite3.c:162405
+    #19 0x622d37f935ba in sqlite3VdbeExec /tmp/bug49-xzone/amal/sqlite3.c:104568
+    #20 0x622d37f98909 in sqlite3Step /tmp/bug49-xzone/amal/sqlite3.c:94146
+    #21 0x622d37f98909 in sqlite3_step /tmp/bug49-xzone/amal/sqlite3.c:94207
+    #22 0x622d380b008c in sqlite3_format_query_result /tmp/bug49-xzone/amal/shell.c:4083
+    #23 0x622d380c0e11 in shell_exec /tmp/bug49-xzone/amal/shell.c:28648
+    #24 0x622d380c7711 in runOneSqlLine /tmp/bug49-xzone/amal/shell.c:38335
+    #25 0x622d380de4ae in main /tmp/bug49-xzone/amal/shell.c:39620
+    #26 0x779da07d91c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #27 0x779da07d928a in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #28 0x622d37db3024 in _start (/tmp/bug49-xzone/sqlite3_354_asan+0x64024) (BuildId: 6dc316cb599276b114a4a311eb208bc5ae329611)
+
+0x513000001870 is located 0 bytes after 368-byte region [0x513000001700,0x513000001870)
+allocated by thread T0 here:
+    #0 0x779da0ba89c7 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0x622d37e721b7 in sqlite3MemMalloc /tmp/bug49-xzone/amal/sqlite3.c:28393
+    #2 0x622d37e0dc08 in mallocWithAlarm /tmp/bug49-xzone/amal/sqlite3.c:32087
+    #3 0x622d37e0dc08 in sqlite3Malloc /tmp/bug49-xzone/amal/sqlite3.c:32112
+    #4 0x622d37e21c52 in sqlite3_malloc64 /tmp/bug49-xzone/amal/sqlite3.c:32136
+    #5 0x622d3804f9db in fts3TermSelectMerge /tmp/bug49-xzone/amal/sqlite3.c:197791
+    #6 0x622d3804f9db in fts3TermSelect /tmp/bug49-xzone/amal/sqlite3.c:198090
+    #7 0x622d38050a2a in fts3EvalPhraseLoad /tmp/bug49-xzone/amal/sqlite3.c:199244
+    #8 0x622d38050a2a in fts3EvalPhraseStart /tmp/bug49-xzone/amal/sqlite3.c:199422
+    #9 0x622d3805679a in fts3EvalStartReaders /tmp/bug49-xzone/amal/sqlite3.c:199804
+    #10 0x622d3805681f in fts3EvalStartReaders /tmp/bug49-xzone/amal/sqlite3.c:199806
+    #11 0x622d38061563 in fts3EvalStart /tmp/bug49-xzone/amal/sqlite3.c:200132
+    #12 0x622d38061563 in fts3FilterMethod /tmp/bug49-xzone/amal/sqlite3.c:198270
+    #13 0x622d37f94c1a in sqlite3VdbeExec /tmp/bug49-xzone/amal/sqlite3.c:104936
+    #14 0x622d37f98909 in sqlite3Step /tmp/bug49-xzone/amal/sqlite3.c:94146
+    #15 0x622d37f98909 in sqlite3_step /tmp/bug49-xzone/amal/sqlite3.c:94207
+    #16 0x622d37feeae3 in execSql /tmp/bug49-xzone/amal/sqlite3.c:162146
+    #17 0x622d37feeb57 in execSql /tmp/bug49-xzone/amal/sqlite3.c:162157
+    #18 0x622d37feed76 in execSqlF /tmp/bug49-xzone/amal/sqlite3.c:162177
+    #19 0x622d37f7a04f in sqlite3RunVacuum /tmp/bug49-xzone/amal/sqlite3.c:162405
+    #20 0x622d37f935ba in sqlite3VdbeExec /tmp/bug49-xzone/amal/sqlite3.c:104568
+    #21 0x622d37f98909 in sqlite3Step /tmp/bug49-xzone/amal/sqlite3.c:94146
+    #22 0x622d37f98909 in sqlite3_step /tmp/bug49-xzone/amal/sqlite3.c:94207
+    #23 0x622d380b008c in sqlite3_format_query_result /tmp/bug49-xzone/amal/shell.c:4083
+    #24 0x622d380c0e11 in shell_exec /tmp/bug49-xzone/amal/shell.c:28648
+    #25 0x622d380c7711 in runOneSqlLine /tmp/bug49-xzone/amal/shell.c:38335
+    #26 0x622d380de4ae in main /tmp/bug49-xzone/amal/shell.c:39620
+    #27 0x779da07d91c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #28 0x779da07d928a in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #29 0x622d37db3024 in _start (/tmp/bug49-xzone/sqlite3_354_asan+0x64024) (BuildId: 6dc316cb599276b114a4a311eb208bc5ae329611)
+
+SUMMARY: AddressSanitizer: heap-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors_memintrinsics.inc:115 in memcpy
+Shadow bytes around the buggy address:
+  0x513000001580: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x513000001600: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x513000001680: 00 00 00 00 fa fa fa fa fa fa fa fa fa fa fa fa
+  0x513000001700: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x513000001780: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+=>0x513000001800: 00 00 00 00 00 00 00 00 00 00 00 00 00 00[fa]fa
+  0x513000001880: fa fa fa fa fa fa fa fa 00 00 00 00 00 00 00 00
+  0x513000001900: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x513000001980: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x513000001a00: 00 00 00 00 00 00 fa fa fa fa fa fa fa fa fa fa
+  0x513000001a80: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==15220==ABORTING
+Aborted

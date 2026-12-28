@@ -1,0 +1,1 @@
+VACUUM main INTO '/tmp/bug49-xzone/cases/vac_300_950_out.db': rc=0 extended=0 err=(none)

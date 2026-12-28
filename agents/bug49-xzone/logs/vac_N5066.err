@@ -1,0 +1,53 @@
+NB49 aOp ptr=0x7d37db808340 nOpAlloc=30
+NB49 aOp ptr=0x7d37db8079e0 nOpAlloc=30
+NB49 aOp ptr=0x7d37dbc43000 nOpAlloc=25
+NB49 aOp ptr=0x7d37db8079e0 nOpAlloc=30
+NB49 aOp ptr=0x7d37db807530 nOpAlloc=30
+NB49 aOp ptr=0x7d37db8079e0 nOpAlloc=30
+NB49 aOp ptr=0x7d37db807080 nOpAlloc=30
+NB49 aOp ptr=0x7d37dbc43400 nOpAlloc=25
+NB49 aOp ptr=0x7d37dbc84000 nOpAlloc=50
+NB49 aOp ptr=0x7d37db805460 nOpAlloc=30
+NB49 aOp ptr=0x7d37dbc43400 nOpAlloc=25
+NB49 aOp ptr=0x7d37dbc84000 nOpAlloc=50
+NB49 aOp ptr=0x7d37db805460 nOpAlloc=30
+NB49 aOp ptr=0x7d37dbc43400 nOpAlloc=25
+NB49 aOp ptr=0x7d37dbc84000 nOpAlloc=50
+NB49 aOp ptr=0x7d37db804650 nOpAlloc=30
+NB49 aOp ptr=0x7d37dbc43400 nOpAlloc=25
+NB49 aOp ptr=0x7d37dbc84000 nOpAlloc=50
+NB49 aOp ptr=0x7d37db804fb0 nOpAlloc=30
+NB49 aOp ptr=0x7d37dbc43400 nOpAlloc=25
+NB49 aOp ptr=0x7d37dbc84000 nOpAlloc=50
+NB49 aOp ptr=0x7d37db804fb0 nOpAlloc=30
+NB49 aOp ptr=0x7d37dbc43400 nOpAlloc=25
+NB49 aOp ptr=0x7d37dbc43800 nOpAlloc=25
+NB49 aOp ptr=0x7d37dbc43800 nOpAlloc=25
+NB49 aOp ptr=0x7d37dbc84000 nOpAlloc=50
+NB49 aOp ptr=0x7d37dbc24000 nOpAlloc=100
+NB49 aOp ptr=0x7d37dbc43400 nOpAlloc=25
+NB49 aOp ptr=0x7d37dbc84000 nOpAlloc=50
+NB49 alloc aaOutput0 ptr=0x7d37dbc95800 req=5120 nDoclist=5109
+NB49 alloc aaOutput0 ptr=0x7d37dafb0000 req=5123 nDoclist=5112
+NB49 alloc aTmp ptr=0x7d37daf9c000 req=20448
+NB49 nearTrim IN nNear=10 nParam1=11 nParam2=11 pList=0x7d37dafb0001 nList=5111 paPoslist=0x7d37dbc95801 pnToken=1
+NB49 nearMerge aTmp=0x7d37daf9c000 len1=5097 len2=5098
+NB49 nearTrim OUT res=1 written=5099
+NB49 nearTrim IN nNear=10 nParam1=11 nParam2=11 pList=0x7d37dbc95801 nList=5108 paPoslist=0x7d37dafb0001 pnToken=1
+NB49 nearMerge aTmp=0x7d37daf9c000 len1=5097 len2=5097
+NBWRITE tag=colcopy dst=0x7d37dbc96beb len=5089 src=0x7d37daf9c007 owner_seq=1320 owner_tag=aaOut owner_alive=1 owner_ptr=0x7d37dbc95800 req=5120 block=5120 zone=small chunk=7 bidx=2 off=5099 end=10188 end_minus_req=5068 beyond_block=5068 src_head=0808080408070507030605050703070608070605080703070707070707070707
+NBWRITE chunk_live chunk=7 cap=12 size=65536 kind=small count=3: [bidx=0 seq=22 tag=- req=4104 delta=-10240] [bidx=1 seq=301 tag=- req=4104 delta=-5120] [bidx=2 seq=1320 tag=aaOut req=5120 delta=0]
+NBWRITE after_blocks owner_bidx=2: [3=free] [4=free] [5=free] [6=free] [7=free] [8=free] [9=free]
+NBWRITE bin_live block=5120 bin=7 count=3: [chunk=7 bidx=0 seq=22 tag=- req=4104 delta=-10240] [chunk=7 bidx=1 seq=301 tag=- req=4104 delta=-5120] [chunk=7 bidx=2 seq=1320 tag=aaOut req=5120 delta=0]
+NB49 nearTrim OUT res=1 written=10188
+NB49 aOp ptr=0x7d37db804650 nOpAlloc=30
+NB49 aOp ptr=0x7d37db8079e0 nOpAlloc=30
+NB49 aOp ptr=0x7d37db807080 nOpAlloc=30
+NB49 aOp ptr=0x7d37db805dc0 nOpAlloc=30
+NB49 aOp ptr=0x7d37db805dc0 nOpAlloc=30
+NB49 aOp ptr=0x7d37db805dc0 nOpAlloc=30
+NB49 aOp ptr=0x7d37db805dc0 nOpAlloc=30
+NB49 aOp ptr=0x7d37db805dc0 nOpAlloc=30
+NB49 aOp ptr=0x7d37db805dc0 nOpAlloc=30
+NB49 aOp ptr=0x7d37db806bd0 nOpAlloc=30
+NB49 aOp ptr=0x7d37dbc0b000 nOpAlloc=60

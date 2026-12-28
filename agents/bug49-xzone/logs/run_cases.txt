@@ -1,0 +1,20 @@
+vac_N300               req=360 block=384 tiny chunk=16 bidx=2 off=333 len=323 end=656 end-req=296 beyond_block=272 | NBWRITE after_blocks owner_bidx=2: [3=live seq=1304 tag=aaOut req=360] [4=fresh] [5=fresh] [6=fresh] [7=fresh] [8=fresh] [9=fresh]
+   sim rc=0 | VACUUM main INTO '/tmp/bug49-xzone/cases/vac_N300_out.db': rc=0 extended=0 err=(none)
+vac_N950               req=1008 block=1024 tiny chunk=17 bidx=2 off=983 len=973 end=1956 end-req=948 beyond_block=932 | NBWRITE after_blocks owner_bidx=2: [3=live seq=1320 tag=aaOut req=1008] [4=fresh] [5=fresh] [6=fresh] [7=fresh] [8=fresh] [9=fresh]
+   sim rc=0 | VACUUM main INTO '/tmp/bug49-xzone/cases/vac_N950_out.db': rc=0 extended=0 err=(none)
+vac_N1800              req=1856 block=2048 tiny chunk=9 bidx=3 off=1833 len=1823 end=3656 end-req=1800 beyond_block=1608 | NBWRITE after_blocks owner_bidx=3: [4=live seq=1320 tag=aaOut req=1864] [5=fresh] [6=fresh] [7=fresh]
+   sim rc=0 | VACUUM main INTO '/tmp/bug49-xzone/cases/vac_N1800_out.db': rc=0 extended=0 err=(none)
+vac_N4000              req=4056 block=4096 tiny chunk=21 bidx=2 off=4033 len=4023 end=8056 end-req=4000 beyond_block=3960 | NBWRITE after_blocks owner_bidx=2: [3=live seq=1328 tag=aaOut req=4064]
+   sim rc=0 | VACUUM main INTO '/tmp/bug49-xzone/cases/vac_N4000_out.db': rc=0 extended=0 err=(none)
+vac_300_950            req=360 block=384 tiny chunk=16 bidx=2 off=333 len=323 end=656 end-req=296 beyond_block=272 | NBWRITE after_blocks owner_bidx=2: [3=fresh] [4=fresh] [5=fresh] [6=fresh] [7=fresh] [8=fresh] [9=fresh]
+   sim rc=0 | VACUUM main INTO '/tmp/bug49-xzone/cases/vac_300_950_out.db': rc=0 extended=0 err=(none)
+vac_N5066              req=5120 block=5120 small chunk=7 bidx=2 off=5099 len=5089 end=10188 end-req=5068 beyond_block=5068 | NBWRITE after_blocks owner_bidx=2: [3=free] [4=free] [5=free] [6=free] [7=free] [8=free] [9=free]
+   sim rc=0 | VACUUM main INTO '/tmp/bug49-xzone/cases/vac_N5066_out.db': rc=0 extended=0 err=(none)
+vac_n3                 req=360 block=384 tiny chunk=16 bidx=2 off=333 len=323 end=656 end-req=296 beyond_block=272 | NBWRITE after_blocks owner_bidx=2: [3=live seq=1422 tag=aaOut req=360] [4=fresh] [5=fresh] [6=fresh] [7=fresh] [8=fresh] [9=fresh]
+   sim rc=0 | VACUUM main INTO '/tmp/bug49-xzone/cases/vac_n3_out.db': rc=0 extended=0 err=(none)
+vac3_300               req=360 block=384 tiny chunk=16 bidx=4 off=333 len=323 end=656 end-req=296 beyond_block=272 | NBWRITE after_blocks owner_bidx=4: [5=fresh] [6=fresh] [7=fresh] [8=fresh] [9=fresh] [10=fresh] [11=fresh]
+   sim rc=0 | VACUUM main INTO '/tmp/bug49-xzone/cases/vac3_300_out.db': rc=0 extended=0 err=(none)
+plain_300              req=360 block=384 tiny chunk=17 bidx=1 off=333 len=323 end=656 end-req=296 beyond_block=272 | NBWRITE after_blocks owner_bidx=1: [2=live seq=468 tag=aaOut req=360] [3=fresh] [4=fresh] [5=fresh] [6=fresh] [7=fresh] [8=fresh]
+   sim rc=0 | SELECT rowid FROM t2 WHERE t2 MATCH 'aa* NEAR bb*': rc=0 extended=0 err=(none)
+plain_1800             req=1856 block=2048 tiny chunk=9 bidx=2 off=1833 len=1823 end=3656 end-req=1800 beyond_block=1608 | NBWRITE after_blocks owner_bidx=2: [3=live seq=484 tag=aaOut req=1864] [4=fresh] [5=fresh] [6=fresh] [7=fresh]
+   sim rc=0 | SELECT rowid FROM t2 WHERE t2 MATCH 'aa* NEAR bb*': rc=0 extended=0 err=(none)

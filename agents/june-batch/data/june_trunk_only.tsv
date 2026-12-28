@@ -1,0 +1,11 @@
+date	fossil	github	sujet	branche-3.53	statut-27.3
+2026-06-01	9d0e394080	62d17739bc27	FTS5 fts5DlidxLvlPrev : while(a[ii]==0) sans borne (debordement de lecture)	TRUNK seulement (absent 3.53.1..3.53.4)	ABSENT de 27.3 (verifie, 0x19e8f474c)
+2026-06-15	79dc1949b2	b273dc8de1fe	FTS3 matchinfo : tailles en 64 bits (fts3MIBufferNew/fts3MatchinfoSize)	TRUNK seulement (absent 3.53.1..3.53.4)	non verifie dans le binaire (probablement absent) ; impact 64 bits incertain
+2026-06-25	c30ea3cefe	c07e6ad039c8	sqlite_log() marque unsafe/direct-only (fonction SQL non documentee)	TRUNK seulement	non verifie ; pas une corruption memoire
+2026-06-24	15a6482300	d87f8c496549	printf %!.*s : debordement entier (C-API seulement, pas SQL)	TRUNK seulement	non applicable (C-API, hors SQL)
+2026-06-25	eac324048482	eac324048482	sqlite3_str_vappendf : robustesse (suites de 15a6482300)	TRUNK seulement	non applicable (C-API / printf interne)
+2026-06-01	b48ca02d640e	b48ca02d640e	PRAGMA integrity_check ameliore	TRUNK seulement	hors SQL backupd (integrity_check non appele)
+2026-06-27	a907dc5d9916	a907dc5d9916	CTE utilisee comme table-valued function : detection	TRUNK seulement	logique/planner, pas memoire
+2026-06-28	a38e6fdf96b7	a38e6fdf96b7	tables d'ombre marquees a l'enregistrement d'un module	TRUNK seulement	logique (trusted_schema), pas memoire
+2026-06-25	02ea41d5241e	02ea41d5241e	super-journal : validite du nom verifiee plus tot (reprise de aa756c8038)	TRUNK seulement	sidecar -journal requis ; non verifie
+2026-06-23	72d26f46603e	72d26f46603e	fonctions internes : interdiction d'usage hors SQL genere	TRUNK seulement	durcissement, pas memoire
