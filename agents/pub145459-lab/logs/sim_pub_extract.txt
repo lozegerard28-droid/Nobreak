@@ -1,0 +1,45 @@
+NBMERGE start nBuf=15 nOut=512 out=0x7504ae25c400 nSpace=512 p1=0x7504ae533780 p1n=81
+NBMERGE tailNEG rowid=2 out.n=4 nSpace=512 tmp.n=4 nTail=-5
+NBMERGE tailNEG rowid=4 out.n=23 nSpace=512 tmp.n=4 nTail=-5
+NBMERGE tailNEG rowid=6 out.n=42 nSpace=512 tmp.n=4 nTail=-5
+NBMERGE tailNEG rowid=8 out.n=61 nSpace=512 tmp.n=4 nTail=-5
+NBMERGE tailNEG rowid=10 out.n=80 nSpace=512 tmp.n=4 nTail=-5
+NBMERGE tailNEG rowid=12 out.n=99 nSpace=512 tmp.n=4 nTail=-5
+NBMERGE tailNEG rowid=14 out.n=118 nSpace=512 tmp.n=4 nTail=-5
+NBMERGE tailNEG rowid=16 out.n=137 nSpace=512 tmp.n=4 nTail=-5
+NBMERGE tailNEG rowid=18 out.n=156 nSpace=512 tmp.n=4 nTail=-5
+NBMERGE tailNEG rowid=20 out.n=175 nSpace=512 tmp.n=4 nTail=-5
+NBMERGE tailNEG rowid=22 out.n=194 nSpace=512 tmp.n=4 nTail=-5
+NBMERGE tailNEG rowid=24 out.n=213 nSpace=512 tmp.n=4 nTail=-5
+NBMERGE tailNEG rowid=26 out.n=232 nSpace=512 tmp.n=4 nTail=-5
+NBMERGE tailNEG rowid=28 out.n=251 nSpace=512 tmp.n=4 nTail=-5
+NBMERGE tailNEG rowid=30 out.n=270 nSpace=512 tmp.n=4 nTail=-5
+NBMERGE tailNEG rowid=32 out.n=289 nSpace=512 tmp.n=4 nTail=-5
+NBMERGE tailNEG rowid=34 out.n=308 nSpace=512 tmp.n=4 nTail=-5
+NBMERGE tailNEG rowid=36 out.n=327 nSpace=512 tmp.n=4 nTail=-5
+NBMERGE tailNEG rowid=38 out.n=346 nSpace=512 tmp.n=4 nTail=-5
+NBMERGE tailNEG rowid=40 out.n=365 nSpace=512 tmp.n=4 nTail=-5
+NBMERGE tailNEG rowid=42 out.n=384 nSpace=512 tmp.n=4 nTail=-5
+NBMERGE tailNEG rowid=44 out.n=403 nSpace=512 tmp.n=4 nTail=-5
+NBMERGE tailNEG rowid=46 out.n=422 nSpace=512 tmp.n=4 nTail=-5
+NBMERGE tailNEG rowid=48 out.n=441 nSpace=512 tmp.n=4 nTail=-5
+NBMERGE tailNEG rowid=50 out.n=460 nSpace=512 tmp.n=4 nTail=-5
+NBMERGE tailNEG rowid=52 out.n=479 nSpace=512 tmp.n=4 nTail=-5
+NBMERGE tailNEG rowid=54 out.n=498 nSpace=512 tmp.n=4 nTail=-5
+NBMERGE copy OVERFLOW rowid=55 out.n=512 nSpace=512 len=4
+XZOVERFLOW rowid=55 out.p=0x7504ae25c400 out.n=512 nSpace=512 block=512 zone=tiny chunk=163 bidx=2 len=4 write_end=516 beyond_block=4 src_head=06808002
+XZREPORT tag=overflow ptr=0x7504ae25c400 req=512 block=512 zone=tiny chunk=163 bidx=2 out_n=512 nSpace=512 block_end=0x7504ae25c600
+XZREPORT next=0x7504ae25c600 chunk=163 bidx=3 state=fresh (never used) (tiny, no allocation starts here)
+NBMERGE copy OVERFLOW rowid=56 out.n=517 nSpace=512 len=31
+XZOVERFLOW rowid=56 out.p=0x7504ae25c400 out.n=517 nSpace=512 block=512 zone=tiny chunk=163 bidx=2 len=31 write_end=548 beyond_block=36 src_head=3c0000dacfa6800100000000000000001000000040409e0100000000000000
+XZREPORT tag=overflow ptr=0x7504ae25c400 req=512 block=512 zone=tiny chunk=163 bidx=2 out_n=517 nSpace=512 block_end=0x7504ae25c600
+XZREPORT next=0x7504ae25c600 chunk=163 bidx=3 state=fresh (never used) (tiny, no allocation starts here)
+NBMERGE copy OVERFLOW rowid=57 out.n=549 nSpace=512 len=20
+XZOVERFLOW rowid=57 out.p=0x7504ae25c400 out.n=549 nSpace=512 block=512 zone=tiny chunk=163 bidx=2 len=20 write_end=569 beyond_block=57 src_head=2600000000000000000000ac0246800100606900
+XZREPORT tag=overflow ptr=0x7504ae25c400 req=512 block=512 zone=tiny chunk=163 bidx=2 out_n=549 nSpace=512 block_end=0x7504ae25c600
+XZREPORT next=0x7504ae25c600 chunk=163 bidx=3 state=fresh (never used) (tiny, no allocation starts here)
+NBMERGE end out.n=569 nSpace=512 out.p=0x7504ae25c400
+XZAFTER merge=1 out.p=0x7504ae25c400 out.n=569 nSpace=512 block=512 over=57 zone=tiny chunk=163 bidx=2 overflow_bytes(57)=06808002013c0000dacfa6800100000000000000001000000040409e0100000000000000012600000000000000000000ac0246800100606900
+XZAFTER next_block=0x7504ae25c600 has no live allocation record; bytes_now=06808002013c0000dacfa6800100000000000000001000000040409e01000000
+XZREPORT tag=merge_end ptr=0x7504ae25c400 req=512 block=512 zone=tiny chunk=163 bidx=2 out_n=569 nSpace=512 block_end=0x7504ae25c600
+XZREPORT next=0x7504ae25c600 chunk=163 bidx=3 state=fresh (never used) (tiny, no allocation starts here)

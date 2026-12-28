@@ -1,0 +1,13 @@
+== labo rapide (hors mission principale) : shell SQLite 3.54.0, db publique
+0a5a1209ce4542066580c79680ad279f953fd1d802edd2d09832592e92ad89c4  /tmp/pub145459-read/acheong08/artifacts/db_final_dlopen.db
+53790090eb68666f44c3bcc1eeadb44c6d2a67aad741d37fc63d378d912502a6  /tmp/pub145459-read/acheong08/artifacts/dlopen49_27.2.1.hex
+-- VACUUM INTO READONLY sans trusted_schema=ON:
+Error in 2nd command line argument: unsafe use of MATCH()
+rc=1
+-- VACUUM INTO READONLY avec PRAGMA trusted_schema=ON:
+corrupted size vs. prev_size
+/bin/bash: line 1: 28999 Aborted                 ./shell354 "file:/tmp/pub145459-read/acheong08/artifacts/db_final_dlopen.db?mode=ro" "PRAGMA trusted_schema=ON;" "VACUUM INTO '/tmp/pub145459-read/work/o2.db';" 2>&1
+rc=134
+-- meme base, SELECT normal:
+Parse error in 2nd command line argument: malformed database schema (p1) (11)
+rc=1

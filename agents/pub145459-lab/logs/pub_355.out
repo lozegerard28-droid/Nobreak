@@ -1,0 +1,2 @@
+open rc=0
+vacuum rc=11 ext=11 err=[fts5: corruption in table "ft_prefix"]

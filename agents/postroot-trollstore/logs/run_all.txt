@@ -1,0 +1,33 @@
+ok   BackupAgent2: 62 keys
+ok   BackupAgent2: allowedSPI = 11 operations, incl. Install + InstallForLaunchServices
+ok   BackupAgent2: com.apple.rootless.install = True
+ok   BackupAgent2: datavault.controller = True
+ok   BackupAgent2: 7 storage classes (trustd-private, ManagedConfiguration, eligibilityd, ...)
+ok   BackupAgent2: no platform-application / no-sandbox / get-task-allow / dynamic-codesigning / cs.debugger / task_for_pid / allow-jit
+ok   BackupAgent2: no amfi.* entitlement
+ok   BackupAgent2: no InstallCoordination.allowed (backupd only)
+ok   BackupAgent2: canmaplsdatabase + mis.profiles.write
+ok   backupd: InstallCoordination.allowed = True
+ok   backupd: allowedSPI has 10 operations incl. CreateSerializedPlaceholder (no Archive/RemoveArchive)
+ok   backupd: same 7 storage classes + rootless.install
+ok   sandbox: (allow default)
+ok   sandbox: (deny job-creation)
+ok   sandbox: deny file-write-unlink on /private /private/var /private/var/run
+ok   sandbox: no (deny mach-lookup*) line
+ok   sandbox: no explicit /var/ read-write exception (backupd only)
+ok   BackupAgent2 binary sha256 c861df7f...
+ok   BackupAgent2 binary: embedded entitlements carry allowedSPI/InstallForLaunchServices/Install/rootless.install/trustd-private
+ok   sha256 ios/libmis.dylib
+ok   sha256 ios/MobileInstallation
+ok   sha256 ios/InstalledContentLibrary
+ok   sha256 ios/MobileContainerManager
+ok   sha256 rootfs/24C69__iPhone14,2/usr/libexec/installd
+ok   libmis 27.3: exports MISValidateSignatureAndCopyInfo/MISValidateSignature, uses SecStaticCodeCheckValidityWithErrors + provision profile
+ok   InstalledContentLibrary 27.3: MICodeSigningVerifier -> MISValidateSignatureAndCopyInfo; allowAdhocSigning/boot-arg/test-mode strings
+ok   installd 27.3: _validateBundle(...) + MICodeSigningVerifier + ApplicationVerificationFailed + allowedSPI check
+ok   MobileInstallation 27.3: MIInstallerClient + test-mode API + installd service
+ok   MobileInstallation 27.3: no MobileInstallationInstallForLaunchServices symbol
+ok   InstalledContentLibrary symbols at expected addresses (codeSigningEnforcementIsDisabled 0x1abc27a3c, _validateSignatureAndCopyInfo 0x1abc61bd4, performValidation 0x1abc622e0)
+----
+checks: 30 ok, 0 FAIL, 0 skip
+ALL OK

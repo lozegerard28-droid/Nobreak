@@ -1,0 +1,16 @@
+ok   v354 1 attendu=asan obtenu=asan rc=1 WRITE of size 4 at 0x51900000f988 thread T0
+ok   v354 2 attendu=asan obtenu=asan rc=1 WRITE of size 2 at 0x5070000031d8 thread T0
+ok   v354 3 attendu=asan obtenu=asan rc=1 WRITE of size 6 at 0x5070000038d8 thread T0
+ok   v354 4 attendu=asan obtenu=asan rc=1 WRITE of size 1 at 0x50700000324d thread T0
+ok   v354 5 attendu=asan obtenu=asan rc=1 WRITE of size 1 at 0x503000002f38 thread T0
+ok   v354 6a attendu=asan obtenu=asan rc=1 WRITE of size 1 at 0x513000002b90 thread T0
+ok   v354 7 attendu=asan obtenu=asan rc=1 READ of size 4 at 0x519000010998 thread T0
+ok   v354 8 attendu=asan obtenu=asan rc=1 READ of size 8 at 0x518000001ba8 thread T0
+ok   v355 1 attendu=clean obtenu=clean rc=1 
+ok   v355 2 attendu=clean obtenu=clean rc=0 
+ok   v355 3 attendu=clean obtenu=clean rc=1 
+ok   v355 4 attendu=clean obtenu=clean rc=1 
+ok   v355 5 attendu=clean obtenu=clean rc=0 
+ok   v355 6a attendu=clean obtenu=clean rc=0 
+ok   v355 7 attendu=clean obtenu=clean rc=1 
+ok   v355 8 attendu=clean obtenu=clean rc=1 

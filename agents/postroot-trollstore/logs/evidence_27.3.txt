@@ -1,0 +1,57 @@
+== entitlements-BackupAgent2-27.3.plist (62 keys)
+  com.apple.private.mobileinstall.allowedSPI = ['Archive', 'RemoveArchive', 'CopySafeHarbors', 'Install', 'InstallForLaunchServices', 'Uninstall', 'UninstallForLaunchServices', 'Lookup', 'ProcessRestoredContainer', 'RegisterSafeHarbor', 'RemoveSafeHarbor']
+  com.apple.rootless.install = True
+  com.apple.private.security.datavault.controller = True
+  com.apple.private.coreservices.canmaplsdatabase = True
+  com.apple.private.mis.profiles.write = True
+  com.apple.private.InstallCoordination.allowed = '<absent>'
+  storage classes (7): DoNotDisturb, FileProvider, ManagedConfiguration, MessagesMetaData, MobileBackup, eligibilityd, trustd-private
+== entitlements-backupd-27.3.plist (106 keys)
+  com.apple.private.mobileinstall.allowedSPI = ['CopySafeHarbors', 'Install', 'InstallForLaunchServices', 'CreateSerializedPlaceholder', 'Lookup', 'ProcessRestoredContainer', 'RegisterSafeHarbor', 'RemoveSafeHarbor', 'Uninstall', 'UninstallForLaunchServices']
+  com.apple.rootless.install = True
+  com.apple.private.security.datavault.controller = True
+  com.apple.private.coreservices.canmaplsdatabase = True
+  com.apple.private.mis.profiles.write = True
+  com.apple.private.InstallCoordination.allowed = True
+  com.apple.appstored.coordinate-apps = True
+  com.apple.private.appstored = ['Restore']
+  storage classes (7): DoNotDisturb, FileProvider, ManagedConfiguration, MessagesMetaData, MobileBackup, eligibilityd, trustd-private
+
+== ios/InstalledContentLibrary  sha256=b8c32461a4fd9705cd14f6910c1655647f65f0975cf1b31a622aa23b64f462c8  size=1564672
+  [yes] Code signing enforcement is disabled.
+  [yes] amfi_interface_query_bootarg_state returned error %s
+  [yes] Pref set to ignore code signing enforcement boot-args
+  [yes] INTERNAL-ONLY BEHAVIOR: allowing bundle at %@ despite its ad-hoc signature because boot-args allow it to be runnable.
+  [yes] Locally signed apps are unrestricted because boot-args are set
+  [yes] In test mode, forcing code signing enforcement to be enabled
+  [yes] Allowing possibly ad-hoc signed binary at path %@ because we're running in test mode
+  [yes] Skipping macho file not runnable failure during test mode
+  [yes] com.apple.installd.testMode
+== rootfs/24C69__iPhone14,2/usr/libexec/installd  sha256=def758438b221861c9c77a37799dfe8bc00a073ead1c869cd638d4e44429c1f0  size=961888
+  [yes] _validateBundle:validatingResources:performingOnlineAuthorization:checkingTrustCacheIfApplicable:allowingFreeProfileValidation:skippingProfileIDValidation:error:
+  [yes] ApplicationVerificationFailed
+  [yes] Process %@ is required to have an entitlement named "%@" with an array containing "%@" to call the MobileInstallation SPI.
+  [yes] _ValidateMIAllowedSPIEntitlement
+  [yes] System app upgrade is missing upgrade entitlement (disable code signing enforcement via boot-args to avoid this).
+  [yes] Can't set test flags because installd is not in test mode.
+  [yes] com.apple.mobile.installd
+== ios/MobileInstallation  sha256=e5df17990175b06861e187b04aa0d657aabee5bea9e84ed90de1fbf89a9c0531  size=405504
+  [yes] MIInstallerClient
+  [yes] MobileInstallationSetTestMode
+  [yes] MobileInstallationGetTestModeEnabled
+  [yes] MobileInstallationCopyInstalledDeveloperAppsForLaunchServices
+  [yes] com.apple.mobile.installd
+== ios/libmis.dylib  sha256=1350dc26383e4fcd5524b5a4881153fe3532151481f43f37820ca1e785d76024  size=565248
+  [yes] _MISValidateSignatureAndCopyInfo
+  [yes] _MISValidateSignature
+  [yes] _SecStaticCodeCheckValidityWithErrors
+  [yes] _amfi_developer_mode_status
+  [yes] A valid provisioning profile for this executable was not found.
+
+== InstalledContentLibrary imagebase 0x1abba8000
+  0x1abc27a3c -[MIDaemonConfiguration codeSigningEnforcementIsDisabled]
+  0x1abc61bd4 +[MICodeSigningVerifier _validateSignatureAndCopyInfoForURL:withOptions:error:]
+  0x1abc622e0 -[MICodeSigningVerifier performValidationWithError:]
+  0x1abc63cf4 -[MICodeSigningVerifier allowAdhocSigning]
+  0x1abc63cfc -[MICodeSigningVerifier setAllowAdhocSigning:]
+  0x1abc48888 -[MIExecutableBundle codeSigningInfoByValidatingResources:performingOnlineAuthorization:ignoringCachedSigningInfo:checkingTrustCacheIfApplicable:skippingProfileIDValidation:error:]

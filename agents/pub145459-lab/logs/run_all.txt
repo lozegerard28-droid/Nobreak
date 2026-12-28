@@ -1,0 +1,38 @@
+== 0. build (WORK=/tmp/pub145459-lab/work)
+  build rc=0 : built in /tmp/pub145459-lab/work: sqlite3_354 sqlite3_354_asan sqlite3_355_asan ro_vac ro_vac_asan ro_vac_355_asan sim_pub min10.db
+== 1. statique 27.3 : correctif 17ca6256 (nTail<0) dans fts5MergePrefixLists
+  ok   27.3 : correctif 17ca6256 ABSENT (pas de test de signe sur nTail)
+  ok   27.3 : sequence nTail = nPoslist - iOff, tmp.n+nTail > nTmp-8, b.gt
+== 2. test amont minimal (17ca6256 test 10.0) : 3.54.0 ASan
+  rc=1 : WRITE of size 4 at 0x519000003b88 thread T0
+  ok   min10 3.54 ASan : WRITE of size 4 (heap-buffer-overflow)
+  ok   min10 3.54 ASan : pile fts5MergePrefixLists (258509) + region 1032 o (1024+8)
+== 3. test amont minimal : 3.55.0 ASan (correctif present)
+  ok   min10 3.55 : fts5: corruption in table, aucun rapport ASan
+== 4. base publique db_final_dlopen.db : schema (rows type='index' / CREATE TRIGGER)
+  ok   base publique : 68 lignes, p1/p2 = type index, rootpage 0, SQL CREATE TRIGGER
+  ouverture normale : Parse error in 2nd command line argument: malformed database schema (p1) (11)
+  ok   ouverture normale refuse la base : malformed database schema (p1)
+== 5. base publique, flux backupd (open READONLY + VACUUM main INTO, sans PRAGMA) : 3.54.0 ASan
+  rc=1 : WRITE of size 4 at 0x516000067a88 thread T0
+  ok   pub 3.54 ASan : WRITE of size 4 apres une region de 520 o (512+8)
+  ok   pub 3.54 ASan : pile fts5MergePrefixLists <- ... <- execSql <- sqlite3RunVacuum
+== 6. base publique, flux backupd : 3.54.0 non-ASan
+  rc=134 : corrupted size vs. prev_size
+  ok   pub 3.54 non-ASan : arret glibc (corrupted size / munmap_chunk), rc 134
+== 7. base publique, flux backupd : 3.55.0 ASan (correctif 17ca6256 present)
+  rc=3 : vacuum rc=11 ext=11 err=[fts5: corruption in table "ft_prefix"]
+  ok   pub 3.55 : fts5: corruption in table ft_prefix, aucun rapport ASan
+== 8. variante type='trigger' (au lieu de type='index') : le trigger ne part plus avant la copie
+  update changes=2
+  ok   variante type='trigger' : 2 lignes modifiees, pas de debordement (no such table: main.warm0_data)
+== 9. XZone sim sur la base publique (VACUUM main INTO, flux backupd)
+  rc=3 : VACUUM main INTO '/tmp/pub145459-lab/work/out_pub_sim.db': rc=19 extended=19 err=FTS_SURVIVED
+  ok   sim pub : out nSpace=512, nTail negatifs (27), 3 copies en debordement, fin out.n=569 (57 o hors bloc)
+  ok   sim pub : les 57 o ecrits contiennent z=0x180A6CFDA (dacfa68001) et xDel=0x69600001804602ac (ac02468001006069)
+  ok   sim pub : voisin out+512 = bloc frais du meme chunk 512 (pas l'aColName 640, hors BackupAgent2)
+  ok   sim pub : apres debordement, le trigger leve FTS_SURVIVED (rc=19) sans crash
+== 10. XZone sim sur le test amont minimal (MATCH direct READONLY)
+  rc=3 : query rc=7 extended=7 err=out of memory
+  ok   sim min10 : out nSpace=1024, nTail=-5 (75), fin out.n=1425 (401 o hors bloc)
+== done: 17 ok, 0 FAIL

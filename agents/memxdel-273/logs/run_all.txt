@@ -1,0 +1,75 @@
+== 1. Mem vanilla 3.54.0 (mem_layout)
+built /tmp/memxdel-273/mem_layout
+sizeof(Mem)=56
+u=0 z=8 n=16 flags=20 enc=22 eSubtype=23 db=24 szMalloc=32 uTemp=36 zMalloc=40 xDel=48
+MEM_Dyn=0x1000 MEM_Agg=0x8000 MEM_Str=0x2 MEM_Blob=0x10 MEM_Null=0x1 MEM_Static=0x2000 MEM_Ephem=0x4000
+ok   vanilla: sizeof(Mem)=56, xDel=+0x30
+== 2. sites d'appel Mem.xDel dans libsqlite3 27.3 (find_xdel_sites.py)
+hits: 53 -> /workspace/chats/1649b7e087be247c5252312a/Nobreak/agents/memxdel-273/logs/xdel_exact.tsv
+0x19e796364 0x19e7963e4 blraaz x8->[x8+0x30] x0=[x19+0x48] dyn= tail38= 
+0x19e7a74c4 0x19e7a7890 blraaz x8->[x8+0x30] x0=[x19+0x48] dyn= tail38= 
+0x19e7a74c4 0x19e7a7a04 blraaz x8->[x8+0x30] x0=[x19+0x48] dyn= tail38= 
+0x19e7a74c4 0x19e7a7b58 blraaz x8->[x20+0x30] x0=mov x0, x20 dyn= tail38= 
+0x19e7a84d4 0x19e7a8850 blraaz x8->[x8+0x30] x0=[x19+0x10] dyn= tail38= 
+0x19e7a9000 0x19e7a91b4 blraaz x8->[x8+0x30] x0=[x23+-0x38] dyn= tail38= 
+0x19e7bde10 0x19e7bdf7c blraaz x8->[x19+0x30] x0=Mem.z([x19+8]) dyn=0x19e7bdf48:tbz w8, #0xc, #0x19e7bdf80 tail38=0x19e7bdf4c:ldrb w9, [x19, #0x38] 
+0x19e7bf098 0x19e7c12c4 blraaz x8->[x22+0x30] x0=mov x0, x21 dyn= tail38= 
+0x19e7cfab4 0x19e7cfef0 blraaz x8->[x20+0x30] x0=mov x0, x20 dyn= tail38= 
+0x19e7cfab4 0x19e7d01b8 blraaz x8->[x20+0x30] x0=mov x0, x20 dyn= tail38= 
+0x19e7cfab4 0x19e7d0308 blraaz x8->[x20+0x30] x0=mov x0, x20 dyn= tail38= 
+0x19e7d0ad4 0x19e7d0e24 blraaz x8->[x0+0x30] x0=[x19+0x0] dyn= tail38= 
+0x19e7d0ad4 0x19e7d0e6c blraaz x8->[x8+0x30] x0=[x19+0x50] dyn= tail38= 
+0x19e7e7a3c 0x19e7e7bc8 blraaz x8->[x8+0x30] x0=[x19+0x50] dyn= tail38= 
+0x19e7e7d4c 0x19e7e7fc0 blraaz x8->[x0+0x30] x0=[x19+0x0] dyn= tail38= 
+0x19e7f3c54 0x19e7f4b34 blraaz x8->[x8+0x30] x0=[x20+0x8] dyn= tail38= 
+0x19e7fc7c4 0x19e7fc81c blraaz x8->[x8+0x30] x0=[x0+0x50] dyn= tail38= 
+0x19e7fc7c4 0x19e7fcd8c blraaz x8->[x8+0x30] x0=mov x0, x22 dyn= tail38= 
+0x19e7fc7c4 0x19e7fd020 blraaz x8->[x23+0x30] x0=mov x0, x23 dyn= tail38= 
+0x19e7fd430 0x19e7fd480 blraaz x8->[x9+0x30] x0=[x0+0x48] dyn= tail38= 
+0x19e80dc80 0x19e80dcac blraaz x8->[x8+0x30] x0=unk dyn= tail38= 
+0x19e821e4c 0x19e82212c blraaz x8->[x8+0x30] x0=[x20+0x8] dyn= tail38= _sqlite3_snapshot_recover
+0x19e823510 0x19e8238d4 blraaz x8->[x19+0x30] x0=[x19+0x28] dyn= tail38= _sqlite3session_diff
+0x19e824e50 0x19e825030 blraaz x8->[x24+0x30] x0=[x24+0x28] dyn= tail38= 
+0x19e834af0 0x19e834b90 blraaz x8->[x24+0x30] x0=mov x0, x19 dyn= tail38= 
+0x19e83d83c 0x19e83d888 blraaz x8->[x8+0x30] x0=unk dyn= tail38= 
+0x19e840bd8 0x19e840d70 blraaz x8->[x8+0x30] x0=[x23+0x50] dyn= tail38= 
+0x19e8410a0 0x19e8410e0 blraaz x8->[x8+0x30] x0=[x19+0x10] dyn= tail38= 
+0x19e844714 0x19e844758 braaz x2->[x8+0x30] x0=[x19+0x50] dyn= tail38= 
+0x19e845974 0x19e845a48 blraaz x8->[x19+0x30] x0=Mem.z([x19+8]) dyn=0x19e845a10:tbz w8, #0xc, #0x19e845a4c tail38=0x19e845a14:ldrb w9, [x19, #0x38] 
+0x19e84b2d8 0x19e84b538 blraaz x8->[x0+0x30] x0=[x19+0x0] dyn= tail38= 
+0x19e84b564 0x19e84b600 blraaz x8->[x0+0x30] x0=[x19+0x0] dyn= tail38= 
+0x19e84b564 0x19e84b6dc blraaz x8->[x0+0x30] x0=[x19+0x0] dyn= tail38=0x19e84b6ac:ldr x8, [x8, #0x38] 
+0x19e84b738 0x19e84baf0 blraaz x8->[x9+0x30] x0=[x8+0x48] dyn= tail38= 
+0x19e8ce6c8 0x19e8cedc8 blraaz x8->[x27+0x30] x0=mov x0, x21 dyn= tail38= 
+0x19e8cf3d4 0x19e8cf488 blraaz x8->[x28+0x30] x0=mov x0, x21 dyn= tail38= 
+0x19e8d35a0 0x19e8d36ec blraaz x8->[x19+0x30] x0=mov x0, x25 dyn= tail38= 
+0x19e8d845c 0x19e8d84ec blraaz x8->[x25+0x30] x0=mov x0, x22 dyn= tail38= 
+0x19e8d89ac 0x19e8d92a4 blraaz x8->[x23+0x30] x0=mov x0, x25 dyn= tail38= 
+0x19e8dd500 0x19e8de644 blraaz x8->[x8+0x30] x0=unk dyn= tail38= 
+0x19e8dd500 0x19e8de754 blraaz x8->[x20+0x30] x0=mov x0, x27 dyn= tail38= 
+0x19e8ded70 0x19e8df3b0 blraaz x8->[x22+0x30] x0=mov x0, x24 dyn= tail38= 
+0x19e8f2d18 0x19e8f2e98 blraaz x8->[x23+0x30] x0=mov x0, x21 dyn= tail38= 
+0x19e8f2d18 0x19e8f30d4 blraaz x8->[x23+0x30] x0=mov x0, x21 dyn= tail38= 
+0x19e8f2d18 0x19e8f326c blraaz x8->[x23+0x30] x0=mov x0, x21 dyn= tail38= 
+0x19e8fc3f0 0x19e8fc548 blraaz x8->[x21+0x30] x0=[sp+0x8] dyn= tail38= 
+0x19e8fc3f0 0x19e8fc660 blraaz x8->[x21+0x30] x0=[sp+0x8] dyn= tail38= 
+0x19e9043cc 0x19e904620 blraaz x8->[x27+0x30] x0=mov x0, x22 dyn= tail38= 
+0x19e9043cc 0x19e904798 blraaz x8->[x27+0x30] x0=mov x0, x22 dyn= tail38= 
+0x19e90f050 0x19e90f358 blraaz x8->[x21+0x30] x0=mov x0, x22 dyn= tail38= 
+0x19e910444 0x19e910544 blraaz x8->[x21+0x30] x0=mov x0, x20 dyn= tail38= 
+0x19e92f46c 0x19e92f508 blraaz x8->[x9+0x30] x0=[x8+0x48] dyn= tail38= 
+0x19e92f46c 0x19e92f57c blraaz x9->[x0+0x30] x0=[x8+0x0] dyn= tail38= 
+ok   2 sites xDel: 0x19e7bdf7c (sqlite3VdbeMemGrow), 0x19e845a48 (release helper)
+== 3. layout Mem Apple 27.3, aColName 640, PAC blraaz (check_apple.py)
+aColName(n=2) = 2*5*64 = 640 bytes ; aColName(n=1) = 320
+checks: 55 ok, 0 FAIL
+ok   check_apple.py exit 0
+== 4. univers signe copiable (check_universe.py)
+universe: 5440 slots, 4361 cibles uniques
+ok   aSyscall.open         slot 0x1ef3aaaa8 -> 0x19e8332ec  wrapper open(z, x1, x2) ; x1/x2 non fixes
+ok   aSyscall.unlink       slot 0x1ef3aac28 -> 0x23fd89490  unlink(z) : SUPPRIME le chemin z (x1 ignore)
+ok   aSyscall.mkdir        slot 0x1ef3aac58 -> 0x23fd89438  mkdir(z, x1) : cree le repertoire z, mode = x1
+ok   aSyscall.rmdir        slot 0x1ef3aac70 -> 0x23fd88b20  rmdir(z) : SUPPRIME le repertoire z
+checks: 25 ok, 0 FAIL
+ok   check_universe.py exit 0
+== ALL OK

@@ -1,0 +1,87 @@
+=================================================================
+==579==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x519000003b88 at pc 0x76fa3c3d2303 bp 0x7ffe5c31c0a0 sp 0x7ffe5c31b848
+WRITE of size 4 at 0x519000003b88 thread T0
+    #0 0x76fa3c3d2302 in memcpy ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors_memintrinsics.inc:115
+    #1 0x6037bc6cc0f6 in memcpy /usr/include/x86_64-linux-gnu/bits/string_fortified.h:29
+    #2 0x6037bc6cc0f6 in fts5MergePrefixLists sq354/sqlite3.c:258509
+    #3 0x6037bc83340d in fts5SetupPrefixIter sq354/sqlite3.c:258966
+    #4 0x6037bc83340d in sqlite3Fts5IndexQuery sq354/sqlite3.c:259683
+    #5 0x6037bc834b11 in fts5ExprNearInitAll sq354/sqlite3.c:249295
+    #6 0x6037bc834b11 in fts5ExprNodeFirst sq354/sqlite3.c:249812
+    #7 0x6037bc835064 in sqlite3Fts5ExprFirst sq354/sqlite3.c:249876
+    #8 0x6037bc8352b3 in fts5CursorFirst sq354/sqlite3.c:262920
+    #9 0x6037bc839006 in fts5FilterMethod sq354/sqlite3.c:263401
+    #10 0x6037bc791c1a in sqlite3VdbeExec sq354/sqlite3.c:104936
+    #11 0x6037bc795909 in sqlite3Step sq354/sqlite3.c:94146
+    #12 0x6037bc795909 in sqlite3_step sq354/sqlite3.c:94207
+    #13 0x6037bc8ad08c in sqlite3_format_query_result sq354/shell.c:4083
+    #14 0x6037bc8bde11 in shell_exec sq354/shell.c:28648
+    #15 0x6037bc8c4711 in runOneSqlLine sq354/shell.c:38335
+    #16 0x6037bc8d8153 in process_input sq354/shell.c:38531
+    #17 0x6037bc8db87a in main sq354/shell.c:39683
+    #18 0x76fa3c0051c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #19 0x76fa3c00528a in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #20 0x6037bc5b0024 in _start (/tmp/pub145459-lab/work/sqlite3_354_asan+0x64024) (BuildId: 2cdc3eecfd4f58df297e9a1facc592a8eb83ab2f)
+
+0x519000003b88 is located 0 bytes after 1032-byte region [0x519000003780,0x519000003b88)
+allocated by thread T0 here:
+    #0 0x76fa3c3d49c7 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0x6037bc66f1b7 in sqlite3MemMalloc sq354/sqlite3.c:28393
+    #2 0x6037bc60ac08 in mallocWithAlarm sq354/sqlite3.c:32087
+    #3 0x6037bc60ac08 in sqlite3Malloc sq354/sqlite3.c:32112
+    #4 0x6037bc611190 in sqlite3Realloc sq354/sqlite3.c:32319
+    #5 0x6037bc6b3404 in sqlite3_realloc64 sq354/sqlite3.c:32383
+    #6 0x6037bc6bda33 in sqlite3Fts5BufferSize sq354/sqlite3.c:246799
+    #7 0x6037bc6cb4d7 in fts5MergePrefixLists sq354/sqlite3.c:258422
+    #8 0x6037bc83340d in fts5SetupPrefixIter sq354/sqlite3.c:258966
+    #9 0x6037bc83340d in sqlite3Fts5IndexQuery sq354/sqlite3.c:259683
+    #10 0x6037bc834b11 in fts5ExprNearInitAll sq354/sqlite3.c:249295
+    #11 0x6037bc834b11 in fts5ExprNodeFirst sq354/sqlite3.c:249812
+    #12 0x6037bc835064 in sqlite3Fts5ExprFirst sq354/sqlite3.c:249876
+    #13 0x6037bc8352b3 in fts5CursorFirst sq354/sqlite3.c:262920
+    #14 0x6037bc839006 in fts5FilterMethod sq354/sqlite3.c:263401
+    #15 0x6037bc791c1a in sqlite3VdbeExec sq354/sqlite3.c:104936
+    #16 0x6037bc795909 in sqlite3Step sq354/sqlite3.c:94146
+    #17 0x6037bc795909 in sqlite3_step sq354/sqlite3.c:94207
+    #18 0x6037bc8ad08c in sqlite3_format_query_result sq354/shell.c:4083
+    #19 0x6037bc8bde11 in shell_exec sq354/shell.c:28648
+    #20 0x6037bc8c4711 in runOneSqlLine sq354/shell.c:38335
+    #21 0x6037bc8d8153 in process_input sq354/shell.c:38531
+    #22 0x6037bc8db87a in main sq354/shell.c:39683
+    #23 0x76fa3c0051c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #24 0x76fa3c00528a in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #25 0x6037bc5b0024 in _start (/tmp/pub145459-lab/work/sqlite3_354_asan+0x64024) (BuildId: 2cdc3eecfd4f58df297e9a1facc592a8eb83ab2f)
+
+SUMMARY: AddressSanitizer: heap-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors_memintrinsics.inc:115 in memcpy
+Shadow bytes around the buggy address:
+  0x519000003900: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x519000003980: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x519000003a00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x519000003a80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x519000003b00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+=>0x519000003b80: 00[fa]fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x519000003c00: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x519000003c80: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x519000003d00: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x519000003d80: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x519000003e00: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==579==ABORTING

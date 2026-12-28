@@ -1,0 +1,20 @@
+libsqlite3 : /tmp/nb/ios/libsqlite3.dylib
+sha256     : 9e269802171110a4d554559400ee7df90cd1ad849618186e6a157e88b2d4123e
+fts5MergePrefixLists = 0x19e90345c ; extrait 0x19e903e20..0x19e903e50 :
+  0x19e903e20: bl        #0x19e84cd70
+  0x19e903e24: add       w26, w26, w0
+  0x19e903e28: ldr       w8, [x22, #0x18]
+  0x19e903e2c: ldr       w9, [x22, #0x28]
+  0x19e903e30: sub       w25, w8, w9
+  0x19e903e34: add       w8, w26, w25
+  0x19e903e38: sub       w9, w20, #8
+  0x19e903e3c: cmp       w8, w9
+  0x19e903e40: b.gt      #0x19e9041d0
+  0x19e903e44: ldp       x20, x22, [sp, #0x18]
+  0x19e903e48: add       x0, x22, x20
+  0x19e903e4c: lsl       w8, w8, #1
+  0x19e903e50: sxtw      x1, w8
+no compare/test on w25 (nTail) between 0x19e903e28 and 0x19e903e48
+RESULT: 17ca6256 FIX ABSENT -> 27.3 vulnerable (nTail<0 not rejected)
+source 3.55.0: nTail<0 test present = True
+source 3.54.0: nTail<0 test present = False

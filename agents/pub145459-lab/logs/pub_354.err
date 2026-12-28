@@ -1,0 +1,95 @@
+=================================================================
+==600==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x516000067a88 at pc 0x78e9222e0303 bp 0x7fff2436e890 sp 0x7fff2436e038
+WRITE of size 4 at 0x516000067a88 thread T0
+    #0 0x78e9222e0302 in memcpy ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors_memintrinsics.inc:115
+    #1 0x5f2149ad3e97 in memcpy /usr/include/x86_64-linux-gnu/bits/string_fortified.h:29
+    #2 0x5f2149ad3e97 in fts5MergePrefixLists sq354/sqlite3.c:258509
+    #3 0x5f2149c3b1ae in fts5SetupPrefixIter sq354/sqlite3.c:258966
+    #4 0x5f2149c3b1ae in sqlite3Fts5IndexQuery sq354/sqlite3.c:259683
+    #5 0x5f2149c3c8b2 in fts5ExprNearInitAll sq354/sqlite3.c:249295
+    #6 0x5f2149c3c8b2 in fts5ExprNodeFirst sq354/sqlite3.c:249812
+    #7 0x5f2149c3ce05 in sqlite3Fts5ExprFirst sq354/sqlite3.c:249876
+    #8 0x5f2149c3d054 in fts5CursorFirst sq354/sqlite3.c:262920
+    #9 0x5f2149c40da7 in fts5FilterMethod sq354/sqlite3.c:263401
+    #10 0x5f2149b999bb in sqlite3VdbeExec sq354/sqlite3.c:104936
+    #11 0x5f2149b9d6aa in sqlite3Step sq354/sqlite3.c:94146
+    #12 0x5f2149b9d6aa in sqlite3_step sq354/sqlite3.c:94207
+    #13 0x5f2149bf3884 in execSql sq354/sqlite3.c:162146
+    #14 0x5f2149bf38f8 in execSql sq354/sqlite3.c:162157
+    #15 0x5f2149bf3b17 in execSqlF sq354/sqlite3.c:162177
+    #16 0x5f2149b7ee80 in sqlite3RunVacuum sq354/sqlite3.c:162424
+    #17 0x5f2149b9835b in sqlite3VdbeExec sq354/sqlite3.c:104568
+    #18 0x5f2149b9d6aa in sqlite3Step sq354/sqlite3.c:94146
+    #19 0x5f2149b9d6aa in sqlite3_step sq354/sqlite3.c:94207
+    #20 0x5f2149b9e09c in sqlite3_exec sq354/sqlite3.c:142812
+    #21 0x5f21499b7c36 in main /workspace/chats/1649b7e087be247c5252312a/Nobreak/agents/pub145459-lab/ro_vac.c:32
+    #22 0x78e921f131c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #23 0x78e921f1328a in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #24 0x5f21499b7964 in _start (/tmp/pub145459-lab/work/ro_vac_asan+0x37964) (BuildId: 4c38ccb5993803e2903fcf984ab83a58c1431c6c)
+
+0x516000067a88 is located 0 bytes after 520-byte region [0x516000067880,0x516000067a88)
+allocated by thread T0 here:
+    #0 0x78e9222e29c7 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0x5f2149a76f58 in sqlite3MemMalloc sq354/sqlite3.c:28393
+    #2 0x5f2149a129a9 in mallocWithAlarm sq354/sqlite3.c:32087
+    #3 0x5f2149a129a9 in sqlite3Malloc sq354/sqlite3.c:32112
+    #4 0x5f2149a18f31 in sqlite3Realloc sq354/sqlite3.c:32319
+    #5 0x5f2149abb1a5 in sqlite3_realloc64 sq354/sqlite3.c:32383
+    #6 0x5f2149ac57d4 in sqlite3Fts5BufferSize sq354/sqlite3.c:246799
+    #7 0x5f2149ad3278 in fts5MergePrefixLists sq354/sqlite3.c:258422
+    #8 0x5f2149c3b1ae in fts5SetupPrefixIter sq354/sqlite3.c:258966
+    #9 0x5f2149c3b1ae in sqlite3Fts5IndexQuery sq354/sqlite3.c:259683
+    #10 0x5f2149c3c8b2 in fts5ExprNearInitAll sq354/sqlite3.c:249295
+    #11 0x5f2149c3c8b2 in fts5ExprNodeFirst sq354/sqlite3.c:249812
+    #12 0x5f2149c3ce05 in sqlite3Fts5ExprFirst sq354/sqlite3.c:249876
+    #13 0x5f2149c3d054 in fts5CursorFirst sq354/sqlite3.c:262920
+    #14 0x5f2149c40da7 in fts5FilterMethod sq354/sqlite3.c:263401
+    #15 0x5f2149b999bb in sqlite3VdbeExec sq354/sqlite3.c:104936
+    #16 0x5f2149b9d6aa in sqlite3Step sq354/sqlite3.c:94146
+    #17 0x5f2149b9d6aa in sqlite3_step sq354/sqlite3.c:94207
+    #18 0x5f2149bf3884 in execSql sq354/sqlite3.c:162146
+    #19 0x5f2149bf38f8 in execSql sq354/sqlite3.c:162157
+    #20 0x5f2149bf3b17 in execSqlF sq354/sqlite3.c:162177
+    #21 0x5f2149b7ee80 in sqlite3RunVacuum sq354/sqlite3.c:162424
+    #22 0x5f2149b9835b in sqlite3VdbeExec sq354/sqlite3.c:104568
+    #23 0x5f2149b9d6aa in sqlite3Step sq354/sqlite3.c:94146
+    #24 0x5f2149b9d6aa in sqlite3_step sq354/sqlite3.c:94207
+    #25 0x5f2149b9e09c in sqlite3_exec sq354/sqlite3.c:142812
+    #26 0x5f21499b7c36 in main /workspace/chats/1649b7e087be247c5252312a/Nobreak/agents/pub145459-lab/ro_vac.c:32
+    #27 0x78e921f131c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #28 0x78e921f1328a in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #29 0x5f21499b7964 in _start (/tmp/pub145459-lab/work/ro_vac_asan+0x37964) (BuildId: 4c38ccb5993803e2903fcf984ab83a58c1431c6c)
+
+SUMMARY: AddressSanitizer: heap-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors_memintrinsics.inc:115 in memcpy
+Shadow bytes around the buggy address:
+  0x516000067800: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x516000067880: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x516000067900: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x516000067980: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x516000067a00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+=>0x516000067a80: 00[fa]fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x516000067b00: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x516000067b80: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x516000067c00: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x516000067c80: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x516000067d00: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==600==ABORTING

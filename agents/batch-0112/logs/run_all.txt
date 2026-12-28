@@ -1,0 +1,38 @@
+== 1. statique 27.3 (tools/check_batch.py)
+   check_batch.py exit 0 (12 ok, 0 FAIL)
+dylib /tmp/nb/ios/libsqlite3.dylib
+sha256 9e269802171110a4d554559400ee7df90cd1ad849618186e6a157e88b2d4123e
+ok   Issue 1 fts5MergePrefixLists nTail<0 (1a6e282e6c) | bloc 0x19e903e30..0x19e903e40 sans test de signe de nTail -> ABSENT
+ok   contexte CVE-2026-154740 (memcpy non borne 0x19e90390c) | present (fix 89c3edfb3a absent, deja connu)
+ok   Issue 2 fts5IndexExtractColset (eba1538fb9) | croissance = nPos sans +8 ni memset -> ABSENT
+ok   Issue 3 fts5PoslistFilterCallback (9241f6f281) | garde 06/2026 (e583a723fa) presente ; pas de test i>nChunk apres iCol -> ABSENT
+ok   Issue 4 fts5PoslistOffsetsCallback (6ed662e2d3) | arithmetique 32 bits, aucun controle iVal<2 / iRead>=nCol -> ABSENT
+ok   Issue 5 fts3EvalDeferredPhrase (ae0ebc20d2) | allocation nPoslist*2+8 (w27) independante de doclist.nList -> ABSENT
+ok   Issue 6A fts3PoslistMerge (46a9868f78) | test iCol==0 seul (cbz), aucun rejet iCol<=iPrevCol / 0x7fffffff -> ABSENT
+ok   Issue 6B/7B fts3PoslistPhraseMerge (FTS3_POSVAL_OK) | garde 12/06 (85afd8e291) presente ; aucun controle de borne >=2 / <=0x80000001 -> ABSENT
+ok   Issue 7A rtreeInsertCell (ec7b6a713d hunk 1) | bloc mapping 0x19e91ec20..0x19e91ec98 : pas de boucle pParent, pas de 0x10b -> ABSENT
+ok   Issue 7A piege updateMapping inline (0x19e91fde8) | boucle pParent preexistante (updateMapping) ; ne pas confondre avec le correctif
+ok   Issue 7B rtreeUpdate rc==SQLITE_OK (ec7b6a713d hunk 2) | aucun test de rc avant sqlite3_value_type(aData[0]) -> ABSENT
+ok   Issue 8 sqlite_drop_column FuncDef (95d8187ca8) | nArg=3 flags=0x00840801 (BUILTIN|INTERNAL|CONSTANT|UTF8, sans DIRECT 0x80000) -> ABSENT
+== 12 ok, 0 FAIL
+== 2. binaires labo ASan (3.54.0 / 3.55.0)
+built: /tmp/batch-0112/sq354_asan /tmp/batch-0112/sq355_asan
+   build ok
+== 3. PoC du rapport 01/12/2026 : 3.54.0 ASan (vulnerable) vs 3.55.0 ASan (corrige)
+ok   v354 1 attendu=asan obtenu=asan rc=1 WRITE of size 4 at 0x51900000f988 thread T0
+ok   v354 2 attendu=asan obtenu=asan rc=1 WRITE of size 2 at 0x5070000031d8 thread T0
+ok   v354 3 attendu=asan obtenu=asan rc=1 WRITE of size 6 at 0x5070000038d8 thread T0
+ok   v354 4 attendu=asan obtenu=asan rc=1 WRITE of size 1 at 0x50700000324d thread T0
+ok   v354 5 attendu=asan obtenu=asan rc=1 WRITE of size 1 at 0x503000002f38 thread T0
+ok   v354 6a attendu=asan obtenu=asan rc=1 WRITE of size 1 at 0x513000002b90 thread T0
+ok   v354 7 attendu=asan obtenu=asan rc=1 READ of size 4 at 0x519000010998 thread T0
+ok   v354 8 attendu=asan obtenu=asan rc=1 READ of size 8 at 0x518000001ba8 thread T0
+ok   v355 1 attendu=clean obtenu=clean rc=1 
+ok   v355 2 attendu=clean obtenu=clean rc=0 
+ok   v355 3 attendu=clean obtenu=clean rc=1 
+ok   v355 4 attendu=clean obtenu=clean rc=1 
+ok   v355 5 attendu=clean obtenu=clean rc=0 
+ok   v355 6a attendu=clean obtenu=clean rc=0 
+ok   v355 7 attendu=clean obtenu=clean rc=1 
+ok   v355 8 attendu=clean obtenu=clean rc=1 
+== done: ALL OK

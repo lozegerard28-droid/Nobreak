@@ -1,0 +1,76 @@
+=== 354 issue1
+==32170==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x51900000f988 at pc 0x7cd6e1e5d303 bp 0x7fff8d90c090 sp 0x7fff8d90b838
+WRITE of size 4 at 0x51900000f988 thread T0
+    #0 0x7cd6e1e5d302 in memcpy ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors_memintrinsics.inc:115
+    #1 0x5b9e5c5111db in memcpy /usr/include/x86_64-linux-gnu/bits/string_fortified.h:29
+    #2 0x5b9e5c5111db in fts5MergePrefixLists /tmp/nb-sq/sqlite-amalgamation-3540000/sqlite3.c:258509
+    #3 0x5b9e5c6764d4 in fts5SetupPrefixIter /tmp/nb-sq/sqlite-amalgamation-3540000/sqlite3.c:258966
+    #4 0x5b9e5c6764d4 in sqlite3Fts5IndexQuery /tmp/nb-sq/sqlite-amalgamation-3540000/sqlite3.c:259683
+    #5 0x5b9e5c677bd8 in fts5ExprNearInitAll /tmp/nb-sq/sqlite-amalgamation-3540000/sqlite3.c:249295
+=== 354 issue2
+==32185==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x5070000031d8 at pc 0x71302f56b303 bp 0x7fff95b48c40 sp 0x7fff95b483e8
+WRITE of size 2 at 0x5070000031d8 thread T0
+    #0 0x71302f56b302 in memcpy ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors_memintrinsics.inc:115
+    #1 0x58e31155fb1f in memcpy /usr/include/x86_64-linux-gnu/bits/string_fortified.h:29
+    #2 0x58e31155fb1f in fts5IndexExtractColset /tmp/nb-sq/sqlite-amalgamation-3540000/sqlite3.c:255927
+    #3 0x58e31155fb1f in fts5IterSetOutputs_Full /tmp/nb-sq/sqlite-amalgamation-3540000/sqlite3.c:256068
+    #4 0x58e311565ae2 in fts5MultiIterFinishSetup /tmp/nb-sq/sqlite-amalgamation-3540000/sqlite3.c:256135
+    #5 0x58e311568195 in fts5MultiIterNew /tmp/nb-sq/sqlite-amalgamation-3540000/sqlite3.c:256224
+=== 354 issue3
+==32200==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x5070000038d8 at pc 0x74bbf7fc8303 bp 0x7ffcaeeb35e0 sp 0x7ffcaeeb2d88
+WRITE of size 6 at 0x5070000038d8 thread T0
+    #0 0x74bbf7fc8302 in memcpy ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors_memintrinsics.inc:115
+    #1 0x56efee5d71fa in memcpy /usr/include/x86_64-linux-gnu/bits/string_fortified.h:29
+    #2 0x56efee5d71fa in fts5PoslistFilterCallback /tmp/nb-sq/sqlite-amalgamation-3540000/sqlite3.c:255784
+    #3 0x56efee804c7b in fts5ChunkIterate /tmp/nb-sq/sqlite-amalgamation-3540000/sqlite3.c:255814
+    #4 0x56efee804fd4 in fts5SegiterPoslist /tmp/nb-sq/sqlite-amalgamation-3540000/sqlite3.c:255864
+    #5 0x56efee805cfa in fts5IterSetOutputs_Full /tmp/nb-sq/sqlite-amalgamation-3540000/sqlite3.c:256074
+=== 354 issue4
+==32215==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x50700000324d at pc 0x58315a272b05 bp 0x7ffdf1f5be40 sp 0x7ffdf1f5be30
+WRITE of size 1 at 0x50700000324d thread T0
+    #0 0x58315a272b04 in fts5PutVarint64 /tmp/nb-sq/sqlite-amalgamation-3540000/sqlite3.c:269814
+    #1 0x58315a272cae in sqlite3Fts5PutVarint /tmp/nb-sq/sqlite-amalgamation-3540000/sqlite3.c:269845
+    #2 0x58315a27319d in fts5PoslistOffsetsCallback /tmp/nb-sq/sqlite-amalgamation-3540000/sqlite3.c:255735
+    #3 0x58315a4a7c7b in fts5ChunkIterate /tmp/nb-sq/sqlite-amalgamation-3540000/sqlite3.c:255814
+    #4 0x58315a4a80f7 in fts5SegiterPoslist /tmp/nb-sq/sqlite-amalgamation-3540000/sqlite3.c:255870
+    #5 0x58315a4a81bf in fts5IterSetOutputs_Col /tmp/nb-sq/sqlite-amalgamation-3540000/sqlite3.c:255996
+=== 354 issue5
+==32230==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x503000002f38 at pc 0x57e997f7f0f0 bp 0x7ffe95c29ba0 sp 0x7ffe95c29b90
+WRITE of size 1 at 0x503000002f38 thread T0
+    #0 0x57e997f7f0ef in sqlite3Fts3PutVarint /tmp/nb-sq/sqlite-amalgamation-3540000/sqlite3.c:195224
+    #1 0x57e997fa92be in fts3PutDeltaVarint /tmp/nb-sq/sqlite-amalgamation-3540000/sqlite3.c:196967
+    #2 0x57e997fa92be in fts3PoslistPhraseMerge /tmp/nb-sq/sqlite-amalgamation-3540000/sqlite3.c:197274
+    #3 0x57e99805e575 in fts3EvalDeferredPhrase /tmp/nb-sq/sqlite-amalgamation-3540000/sqlite3.c:199348
+    #4 0x57e99805e575 in fts3EvalTestExpr /tmp/nb-sq/sqlite-amalgamation-3540000/sqlite3.c:200541
+    #5 0x57e9981ac538 in sqlite3Fts3EvalTestDeferred /tmp/nb-sq/sqlite-amalgamation-3540000/sqlite3.c:200600
+=== 354 issue6a
+==32245==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x513000002b90 at pc 0x578bb29aa0f0 bp 0x7ffe80dbc450 sp 0x7ffe80dbc440
+WRITE of size 1 at 0x513000002b90 thread T0
+    #0 0x578bb29aa0ef in sqlite3Fts3PutVarint /tmp/nb-sq/sqlite-amalgamation-3540000/sqlite3.c:195224
+    #1 0x578bb29aab75 in fts3PutColNumber /tmp/nb-sq/sqlite-amalgamation-3540000/sqlite3.c:197106
+    #2 0x578bb29c2f92 in fts3PoslistMerge /tmp/nb-sq/sqlite-amalgamation-3540000/sqlite3.c:197182
+    #3 0x578bb29d4d9f in fts3PoslistNearMerge /tmp/nb-sq/sqlite-amalgamation-3540000/sqlite3.c:197370
+    #4 0x578bb29d4d9f in fts3EvalNearTrim /tmp/nb-sq/sqlite-amalgamation-3540000/sqlite3.c:200187
+    #5 0x578bb2a88a52 in fts3EvalNearTest /tmp/nb-sq/sqlite-amalgamation-3540000/sqlite3.c:200436
+=== 354 issue7
+==32260==ERROR: AddressSanitizer: heap-use-after-free on address 0x519000010998 at pc 0x5ee0f8439963 bp 0x7ffcfed886b0 sp 0x7ffcfed886a0
+READ of size 4 at 0x519000010998 thread T0
+    #0 0x5ee0f8439962 in nodeRelease /tmp/nb-sq/sqlite-amalgamation-3540000/sqlite3.c:220571
+    #1 0x5ee0f845c89a in rtreeDeleteRowid /tmp/nb-sq/sqlite-amalgamation-3540000/sqlite3.c:222673
+    #2 0x5ee0f845dc97 in rtreeUpdate /tmp/nb-sq/sqlite-amalgamation-3540000/sqlite3.c:222883
+    #3 0x5ee0f83dbe9b in sqlite3VdbeExec /tmp/nb-sq/sqlite-amalgamation-3540000/sqlite3.c:105151
+    #4 0x5ee0f83debee in sqlite3Step /tmp/nb-sq/sqlite-amalgamation-3540000/sqlite3.c:94146
+    #5 0x5ee0f83debee in sqlite3_step /tmp/nb-sq/sqlite-amalgamation-3540000/sqlite3.c:94207
+=== 354 issue8
+==32275==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x518000001ba8 at pc 0x5d68790a2723 bp 0x7ffd71c5b800 sp 0x7ffd71c5b7f0
+READ of size 8 at 0x518000001ba8 thread T0
+    #0 0x5d68790a2722 in dropColumnFunc /tmp/nb-sq/sqlite-amalgamation-3540000/sqlite3.c:122868
+    #1 0x5d68790514a2 in sqlite3VdbeExec /tmp/nb-sq/sqlite-amalgamation-3540000/sqlite3.c:105287
+    #2 0x5d6879053bee in sqlite3Step /tmp/nb-sq/sqlite-amalgamation-3540000/sqlite3.c:94146
+    #3 0x5d6879053bee in sqlite3_step /tmp/nb-sq/sqlite-amalgamation-3540000/sqlite3.c:94207
+    #4 0x5d687916addf in sqlite3_format_query_result /tmp/nb-sq/sqlite-amalgamation-3540000/shell.c:4083
+    #5 0x5d687917bb64 in shell_exec /tmp/nb-sq/sqlite-amalgamation-3540000/shell.c:28648
+=== 355 issue1 (stderr)
+=== 355 issue4 (stderr)
+=== 355 issue7 (stderr)
+=== 355 issue8 (stderr)

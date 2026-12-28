@@ -1,0 +1,1 @@
+VACUUM main INTO '/tmp/pub145459-lab/work/out_pub_sim.db': rc=19 extended=19 err=FTS_SURVIVED

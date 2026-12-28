@@ -1,0 +1,209 @@
+NBMERGE start nBuf=15 nOut=984 out=0x72dfae49cc00 nSpace=1024 p1=0x72dfae4c4400 p1n=225
+NBMERGE tailNEG rowid=1 out.n=1 nSpace=1024 tmp.n=4 nTail=-5
+NBMERGE tailNEG rowid=3 out.n=20 nSpace=1024 tmp.n=4 nTail=-5
+NBMERGE tailNEG rowid=5 out.n=39 nSpace=1024 tmp.n=4 nTail=-5
+NBMERGE tailNEG rowid=7 out.n=58 nSpace=1024 tmp.n=4 nTail=-5
+NBMERGE tailNEG rowid=9 out.n=77 nSpace=1024 tmp.n=4 nTail=-5
+NBMERGE tailNEG rowid=11 out.n=96 nSpace=1024 tmp.n=4 nTail=-5
+NBMERGE tailNEG rowid=13 out.n=115 nSpace=1024 tmp.n=4 nTail=-5
+NBMERGE tailNEG rowid=15 out.n=134 nSpace=1024 tmp.n=4 nTail=-5
+NBMERGE tailNEG rowid=17 out.n=153 nSpace=1024 tmp.n=4 nTail=-5
+NBMERGE tailNEG rowid=19 out.n=172 nSpace=1024 tmp.n=4 nTail=-5
+NBMERGE tailNEG rowid=21 out.n=191 nSpace=1024 tmp.n=4 nTail=-5
+NBMERGE tailNEG rowid=23 out.n=210 nSpace=1024 tmp.n=4 nTail=-5
+NBMERGE tailNEG rowid=25 out.n=229 nSpace=1024 tmp.n=4 nTail=-5
+NBMERGE tailNEG rowid=27 out.n=248 nSpace=1024 tmp.n=4 nTail=-5
+NBMERGE tailNEG rowid=29 out.n=267 nSpace=1024 tmp.n=4 nTail=-5
+NBMERGE tailNEG rowid=31 out.n=286 nSpace=1024 tmp.n=4 nTail=-5
+NBMERGE tailNEG rowid=33 out.n=305 nSpace=1024 tmp.n=4 nTail=-5
+NBMERGE tailNEG rowid=35 out.n=324 nSpace=1024 tmp.n=4 nTail=-5
+NBMERGE tailNEG rowid=37 out.n=343 nSpace=1024 tmp.n=4 nTail=-5
+NBMERGE tailNEG rowid=39 out.n=362 nSpace=1024 tmp.n=4 nTail=-5
+NBMERGE tailNEG rowid=41 out.n=381 nSpace=1024 tmp.n=4 nTail=-5
+NBMERGE tailNEG rowid=43 out.n=400 nSpace=1024 tmp.n=4 nTail=-5
+NBMERGE tailNEG rowid=45 out.n=419 nSpace=1024 tmp.n=4 nTail=-5
+NBMERGE tailNEG rowid=47 out.n=438 nSpace=1024 tmp.n=4 nTail=-5
+NBMERGE tailNEG rowid=49 out.n=457 nSpace=1024 tmp.n=4 nTail=-5
+NBMERGE tailNEG rowid=51 out.n=476 nSpace=1024 tmp.n=4 nTail=-5
+NBMERGE tailNEG rowid=53 out.n=495 nSpace=1024 tmp.n=4 nTail=-5
+NBMERGE tailNEG rowid=55 out.n=514 nSpace=1024 tmp.n=4 nTail=-5
+NBMERGE tailNEG rowid=57 out.n=533 nSpace=1024 tmp.n=4 nTail=-5
+NBMERGE tailNEG rowid=59 out.n=552 nSpace=1024 tmp.n=4 nTail=-5
+NBMERGE tailNEG rowid=61 out.n=571 nSpace=1024 tmp.n=4 nTail=-5
+NBMERGE tailNEG rowid=63 out.n=590 nSpace=1024 tmp.n=4 nTail=-5
+NBMERGE tailNEG rowid=65 out.n=609 nSpace=1024 tmp.n=4 nTail=-5
+NBMERGE tailNEG rowid=67 out.n=628 nSpace=1024 tmp.n=4 nTail=-5
+NBMERGE tailNEG rowid=69 out.n=647 nSpace=1024 tmp.n=4 nTail=-5
+NBMERGE tailNEG rowid=71 out.n=666 nSpace=1024 tmp.n=4 nTail=-5
+NBMERGE tailNEG rowid=73 out.n=685 nSpace=1024 tmp.n=4 nTail=-5
+NBMERGE tailNEG rowid=75 out.n=704 nSpace=1024 tmp.n=4 nTail=-5
+NBMERGE tailNEG rowid=77 out.n=723 nSpace=1024 tmp.n=4 nTail=-5
+NBMERGE tailNEG rowid=79 out.n=742 nSpace=1024 tmp.n=4 nTail=-5
+NBMERGE tailNEG rowid=81 out.n=761 nSpace=1024 tmp.n=4 nTail=-5
+NBMERGE tailNEG rowid=83 out.n=780 nSpace=1024 tmp.n=4 nTail=-5
+NBMERGE tailNEG rowid=85 out.n=799 nSpace=1024 tmp.n=4 nTail=-5
+NBMERGE tailNEG rowid=87 out.n=818 nSpace=1024 tmp.n=4 nTail=-5
+NBMERGE tailNEG rowid=89 out.n=837 nSpace=1024 tmp.n=4 nTail=-5
+NBMERGE tailNEG rowid=91 out.n=856 nSpace=1024 tmp.n=4 nTail=-5
+NBMERGE tailNEG rowid=93 out.n=875 nSpace=1024 tmp.n=4 nTail=-5
+NBMERGE tailNEG rowid=95 out.n=894 nSpace=1024 tmp.n=4 nTail=-5
+NBMERGE tailNEG rowid=97 out.n=913 nSpace=1024 tmp.n=4 nTail=-5
+NBMERGE tailNEG rowid=99 out.n=932 nSpace=1024 tmp.n=4 nTail=-5
+NBMERGE tailNEG rowid=101 out.n=951 nSpace=1024 tmp.n=4 nTail=-5
+NBMERGE tailNEG rowid=103 out.n=970 nSpace=1024 tmp.n=4 nTail=-5
+NBMERGE tailNEG rowid=105 out.n=989 nSpace=1024 tmp.n=4 nTail=-5
+NBMERGE tailNEG rowid=107 out.n=1008 nSpace=1024 tmp.n=4 nTail=-5
+NBMERGE copy OVERFLOW rowid=108 out.n=1022 nSpace=1024 len=4
+XZOVERFLOW rowid=108 out.p=0x72dfae49cc00 out.n=1022 nSpace=1024 block=1024 zone=tiny chunk=18 bidx=3 len=4 write_end=1026 beyond_block=2 src_head=06808002
+XZREPORT tag=overflow ptr=0x72dfae49cc00 req=1024 block=1024 zone=tiny chunk=18 bidx=3 out_n=1022 nSpace=1024 block_end=0x72dfae49d000
+NBMERGE merge OVERFLOW rowid=109 out.n=1027 nSpace=1024 tmp.n=4 nTail=-5
+XZOVERFLOW rowid=109 out.p=0x72dfae49cc00 out.n=1027 nSpace=1024 block=1024 zone=tiny chunk=18 bidx=3 len=4 write_end=1031 beyond_block=7 src_head=02010602
+XZREPORT tag=overflow ptr=0x72dfae49cc00 req=1024 block=1024 zone=tiny chunk=18 bidx=3 out_n=1027 nSpace=1024 block_end=0x72dfae49d000
+NBMERGE tailNEG rowid=109 out.n=1027 nSpace=1024 tmp.n=4 nTail=-5
+NBMERGE copy OVERFLOW rowid=110 out.n=1041 nSpace=1024 len=4
+XZOVERFLOW rowid=110 out.p=0x72dfae49cc00 out.n=1041 nSpace=1024 block=1024 zone=tiny chunk=18 bidx=3 len=4 write_end=1045 beyond_block=21 src_head=06808002
+XZREPORT tag=overflow ptr=0x72dfae49cc00 req=1024 block=1024 zone=tiny chunk=18 bidx=3 out_n=1041 nSpace=1024 block_end=0x72dfae49d000
+NBMERGE merge OVERFLOW rowid=111 out.n=1046 nSpace=1024 tmp.n=4 nTail=-5
+XZOVERFLOW rowid=111 out.p=0x72dfae49cc00 out.n=1046 nSpace=1024 block=1024 zone=tiny chunk=18 bidx=3 len=4 write_end=1050 beyond_block=26 src_head=02010602
+XZREPORT tag=overflow ptr=0x72dfae49cc00 req=1024 block=1024 zone=tiny chunk=18 bidx=3 out_n=1046 nSpace=1024 block_end=0x72dfae49d000
+NBMERGE tailNEG rowid=111 out.n=1046 nSpace=1024 tmp.n=4 nTail=-5
+NBMERGE copy OVERFLOW rowid=112 out.n=1060 nSpace=1024 len=4
+XZOVERFLOW rowid=112 out.p=0x72dfae49cc00 out.n=1060 nSpace=1024 block=1024 zone=tiny chunk=18 bidx=3 len=4 write_end=1064 beyond_block=40 src_head=06808002
+XZREPORT tag=overflow ptr=0x72dfae49cc00 req=1024 block=1024 zone=tiny chunk=18 bidx=3 out_n=1060 nSpace=1024 block_end=0x72dfae49d000
+NBMERGE merge OVERFLOW rowid=113 out.n=1065 nSpace=1024 tmp.n=4 nTail=-5
+XZOVERFLOW rowid=113 out.p=0x72dfae49cc00 out.n=1065 nSpace=1024 block=1024 zone=tiny chunk=18 bidx=3 len=4 write_end=1069 beyond_block=45 src_head=02010602
+XZREPORT tag=overflow ptr=0x72dfae49cc00 req=1024 block=1024 zone=tiny chunk=18 bidx=3 out_n=1065 nSpace=1024 block_end=0x72dfae49d000
+NBMERGE tailNEG rowid=113 out.n=1065 nSpace=1024 tmp.n=4 nTail=-5
+NBMERGE copy OVERFLOW rowid=114 out.n=1079 nSpace=1024 len=4
+XZOVERFLOW rowid=114 out.p=0x72dfae49cc00 out.n=1079 nSpace=1024 block=1024 zone=tiny chunk=18 bidx=3 len=4 write_end=1083 beyond_block=59 src_head=06808002
+XZREPORT tag=overflow ptr=0x72dfae49cc00 req=1024 block=1024 zone=tiny chunk=18 bidx=3 out_n=1079 nSpace=1024 block_end=0x72dfae49d000
+NBMERGE merge OVERFLOW rowid=115 out.n=1084 nSpace=1024 tmp.n=4 nTail=-5
+XZOVERFLOW rowid=115 out.p=0x72dfae49cc00 out.n=1084 nSpace=1024 block=1024 zone=tiny chunk=18 bidx=3 len=4 write_end=1088 beyond_block=64 src_head=02010602
+XZREPORT tag=overflow ptr=0x72dfae49cc00 req=1024 block=1024 zone=tiny chunk=18 bidx=3 out_n=1084 nSpace=1024 block_end=0x72dfae49d000
+NBMERGE tailNEG rowid=115 out.n=1084 nSpace=1024 tmp.n=4 nTail=-5
+NBMERGE copy OVERFLOW rowid=116 out.n=1098 nSpace=1024 len=4
+XZOVERFLOW rowid=116 out.p=0x72dfae49cc00 out.n=1098 nSpace=1024 block=1024 zone=tiny chunk=18 bidx=3 len=4 write_end=1102 beyond_block=78 src_head=06808002
+XZREPORT tag=overflow ptr=0x72dfae49cc00 req=1024 block=1024 zone=tiny chunk=18 bidx=3 out_n=1098 nSpace=1024 block_end=0x72dfae49d000
+NBMERGE merge OVERFLOW rowid=117 out.n=1103 nSpace=1024 tmp.n=4 nTail=-5
+XZOVERFLOW rowid=117 out.p=0x72dfae49cc00 out.n=1103 nSpace=1024 block=1024 zone=tiny chunk=18 bidx=3 len=4 write_end=1107 beyond_block=83 src_head=02010602
+XZREPORT tag=overflow ptr=0x72dfae49cc00 req=1024 block=1024 zone=tiny chunk=18 bidx=3 out_n=1103 nSpace=1024 block_end=0x72dfae49d000
+NBMERGE tailNEG rowid=117 out.n=1103 nSpace=1024 tmp.n=4 nTail=-5
+NBMERGE copy OVERFLOW rowid=118 out.n=1117 nSpace=1024 len=4
+XZOVERFLOW rowid=118 out.p=0x72dfae49cc00 out.n=1117 nSpace=1024 block=1024 zone=tiny chunk=18 bidx=3 len=4 write_end=1121 beyond_block=97 src_head=06808002
+XZREPORT tag=overflow ptr=0x72dfae49cc00 req=1024 block=1024 zone=tiny chunk=18 bidx=3 out_n=1117 nSpace=1024 block_end=0x72dfae49d000
+NBMERGE merge OVERFLOW rowid=119 out.n=1122 nSpace=1024 tmp.n=4 nTail=-5
+XZOVERFLOW rowid=119 out.p=0x72dfae49cc00 out.n=1122 nSpace=1024 block=1024 zone=tiny chunk=18 bidx=3 len=4 write_end=1126 beyond_block=102 src_head=02010602
+XZREPORT tag=overflow ptr=0x72dfae49cc00 req=1024 block=1024 zone=tiny chunk=18 bidx=3 out_n=1122 nSpace=1024 block_end=0x72dfae49d000
+NBMERGE tailNEG rowid=119 out.n=1122 nSpace=1024 tmp.n=4 nTail=-5
+NBMERGE copy OVERFLOW rowid=120 out.n=1136 nSpace=1024 len=4
+XZOVERFLOW rowid=120 out.p=0x72dfae49cc00 out.n=1136 nSpace=1024 block=1024 zone=tiny chunk=18 bidx=3 len=4 write_end=1140 beyond_block=116 src_head=06808002
+XZREPORT tag=overflow ptr=0x72dfae49cc00 req=1024 block=1024 zone=tiny chunk=18 bidx=3 out_n=1136 nSpace=1024 block_end=0x72dfae49d000
+NBMERGE merge OVERFLOW rowid=121 out.n=1141 nSpace=1024 tmp.n=4 nTail=-5
+XZOVERFLOW rowid=121 out.p=0x72dfae49cc00 out.n=1141 nSpace=1024 block=1024 zone=tiny chunk=18 bidx=3 len=4 write_end=1145 beyond_block=121 src_head=02010602
+XZREPORT tag=overflow ptr=0x72dfae49cc00 req=1024 block=1024 zone=tiny chunk=18 bidx=3 out_n=1141 nSpace=1024 block_end=0x72dfae49d000
+NBMERGE tailNEG rowid=121 out.n=1141 nSpace=1024 tmp.n=4 nTail=-5
+NBMERGE copy OVERFLOW rowid=122 out.n=1155 nSpace=1024 len=4
+XZOVERFLOW rowid=122 out.p=0x72dfae49cc00 out.n=1155 nSpace=1024 block=1024 zone=tiny chunk=18 bidx=3 len=4 write_end=1159 beyond_block=135 src_head=06808002
+XZREPORT tag=overflow ptr=0x72dfae49cc00 req=1024 block=1024 zone=tiny chunk=18 bidx=3 out_n=1155 nSpace=1024 block_end=0x72dfae49d000
+NBMERGE merge OVERFLOW rowid=123 out.n=1160 nSpace=1024 tmp.n=4 nTail=-5
+XZOVERFLOW rowid=123 out.p=0x72dfae49cc00 out.n=1160 nSpace=1024 block=1024 zone=tiny chunk=18 bidx=3 len=4 write_end=1164 beyond_block=140 src_head=02010602
+XZREPORT tag=overflow ptr=0x72dfae49cc00 req=1024 block=1024 zone=tiny chunk=18 bidx=3 out_n=1160 nSpace=1024 block_end=0x72dfae49d000
+NBMERGE tailNEG rowid=123 out.n=1160 nSpace=1024 tmp.n=4 nTail=-5
+NBMERGE copy OVERFLOW rowid=124 out.n=1174 nSpace=1024 len=4
+XZOVERFLOW rowid=124 out.p=0x72dfae49cc00 out.n=1174 nSpace=1024 block=1024 zone=tiny chunk=18 bidx=3 len=4 write_end=1178 beyond_block=154 src_head=06808002
+XZREPORT tag=overflow ptr=0x72dfae49cc00 req=1024 block=1024 zone=tiny chunk=18 bidx=3 out_n=1174 nSpace=1024 block_end=0x72dfae49d000
+NBMERGE merge OVERFLOW rowid=125 out.n=1179 nSpace=1024 tmp.n=4 nTail=-5
+XZOVERFLOW rowid=125 out.p=0x72dfae49cc00 out.n=1179 nSpace=1024 block=1024 zone=tiny chunk=18 bidx=3 len=4 write_end=1183 beyond_block=159 src_head=02010602
+XZREPORT tag=overflow ptr=0x72dfae49cc00 req=1024 block=1024 zone=tiny chunk=18 bidx=3 out_n=1179 nSpace=1024 block_end=0x72dfae49d000
+NBMERGE tailNEG rowid=125 out.n=1179 nSpace=1024 tmp.n=4 nTail=-5
+NBMERGE copy OVERFLOW rowid=126 out.n=1193 nSpace=1024 len=4
+XZOVERFLOW rowid=126 out.p=0x72dfae49cc00 out.n=1193 nSpace=1024 block=1024 zone=tiny chunk=18 bidx=3 len=4 write_end=1197 beyond_block=173 src_head=06808002
+XZREPORT tag=overflow ptr=0x72dfae49cc00 req=1024 block=1024 zone=tiny chunk=18 bidx=3 out_n=1193 nSpace=1024 block_end=0x72dfae49d000
+NBMERGE merge OVERFLOW rowid=127 out.n=1198 nSpace=1024 tmp.n=4 nTail=-5
+XZOVERFLOW rowid=127 out.p=0x72dfae49cc00 out.n=1198 nSpace=1024 block=1024 zone=tiny chunk=18 bidx=3 len=4 write_end=1202 beyond_block=178 src_head=02010602
+XZREPORT tag=overflow ptr=0x72dfae49cc00 req=1024 block=1024 zone=tiny chunk=18 bidx=3 out_n=1198 nSpace=1024 block_end=0x72dfae49d000
+NBMERGE tailNEG rowid=127 out.n=1198 nSpace=1024 tmp.n=4 nTail=-5
+NBMERGE copy OVERFLOW rowid=128 out.n=1212 nSpace=1024 len=4
+XZOVERFLOW rowid=128 out.p=0x72dfae49cc00 out.n=1212 nSpace=1024 block=1024 zone=tiny chunk=18 bidx=3 len=4 write_end=1216 beyond_block=192 src_head=06808002
+XZREPORT tag=overflow ptr=0x72dfae49cc00 req=1024 block=1024 zone=tiny chunk=18 bidx=3 out_n=1212 nSpace=1024 block_end=0x72dfae49d000
+NBMERGE merge OVERFLOW rowid=129 out.n=1217 nSpace=1024 tmp.n=4 nTail=-5
+XZOVERFLOW rowid=129 out.p=0x72dfae49cc00 out.n=1217 nSpace=1024 block=1024 zone=tiny chunk=18 bidx=3 len=4 write_end=1221 beyond_block=197 src_head=02010602
+XZREPORT tag=overflow ptr=0x72dfae49cc00 req=1024 block=1024 zone=tiny chunk=18 bidx=3 out_n=1217 nSpace=1024 block_end=0x72dfae49d000
+NBMERGE tailNEG rowid=129 out.n=1217 nSpace=1024 tmp.n=4 nTail=-5
+NBMERGE copy OVERFLOW rowid=130 out.n=1231 nSpace=1024 len=4
+XZOVERFLOW rowid=130 out.p=0x72dfae49cc00 out.n=1231 nSpace=1024 block=1024 zone=tiny chunk=18 bidx=3 len=4 write_end=1235 beyond_block=211 src_head=06808002
+XZREPORT tag=overflow ptr=0x72dfae49cc00 req=1024 block=1024 zone=tiny chunk=18 bidx=3 out_n=1231 nSpace=1024 block_end=0x72dfae49d000
+NBMERGE merge OVERFLOW rowid=131 out.n=1236 nSpace=1024 tmp.n=4 nTail=-5
+XZOVERFLOW rowid=131 out.p=0x72dfae49cc00 out.n=1236 nSpace=1024 block=1024 zone=tiny chunk=18 bidx=3 len=4 write_end=1240 beyond_block=216 src_head=02010602
+XZREPORT tag=overflow ptr=0x72dfae49cc00 req=1024 block=1024 zone=tiny chunk=18 bidx=3 out_n=1236 nSpace=1024 block_end=0x72dfae49d000
+NBMERGE tailNEG rowid=131 out.n=1236 nSpace=1024 tmp.n=4 nTail=-5
+NBMERGE copy OVERFLOW rowid=132 out.n=1250 nSpace=1024 len=4
+XZOVERFLOW rowid=132 out.p=0x72dfae49cc00 out.n=1250 nSpace=1024 block=1024 zone=tiny chunk=18 bidx=3 len=4 write_end=1254 beyond_block=230 src_head=06808002
+XZREPORT tag=overflow ptr=0x72dfae49cc00 req=1024 block=1024 zone=tiny chunk=18 bidx=3 out_n=1250 nSpace=1024 block_end=0x72dfae49d000
+NBMERGE merge OVERFLOW rowid=133 out.n=1255 nSpace=1024 tmp.n=4 nTail=-5
+XZOVERFLOW rowid=133 out.p=0x72dfae49cc00 out.n=1255 nSpace=1024 block=1024 zone=tiny chunk=18 bidx=3 len=4 write_end=1259 beyond_block=235 src_head=02010602
+XZREPORT tag=overflow ptr=0x72dfae49cc00 req=1024 block=1024 zone=tiny chunk=18 bidx=3 out_n=1255 nSpace=1024 block_end=0x72dfae49d000
+NBMERGE tailNEG rowid=133 out.n=1255 nSpace=1024 tmp.n=4 nTail=-5
+NBMERGE copy OVERFLOW rowid=134 out.n=1269 nSpace=1024 len=4
+XZOVERFLOW rowid=134 out.p=0x72dfae49cc00 out.n=1269 nSpace=1024 block=1024 zone=tiny chunk=18 bidx=3 len=4 write_end=1273 beyond_block=249 src_head=06808002
+XZREPORT tag=overflow ptr=0x72dfae49cc00 req=1024 block=1024 zone=tiny chunk=18 bidx=3 out_n=1269 nSpace=1024 block_end=0x72dfae49d000
+NBMERGE merge OVERFLOW rowid=135 out.n=1274 nSpace=1024 tmp.n=4 nTail=-5
+XZOVERFLOW rowid=135 out.p=0x72dfae49cc00 out.n=1274 nSpace=1024 block=1024 zone=tiny chunk=18 bidx=3 len=4 write_end=1278 beyond_block=254 src_head=02010602
+XZREPORT tag=overflow ptr=0x72dfae49cc00 req=1024 block=1024 zone=tiny chunk=18 bidx=3 out_n=1274 nSpace=1024 block_end=0x72dfae49d000
+NBMERGE tailNEG rowid=135 out.n=1274 nSpace=1024 tmp.n=4 nTail=-5
+NBMERGE copy OVERFLOW rowid=136 out.n=1288 nSpace=1024 len=4
+XZOVERFLOW rowid=136 out.p=0x72dfae49cc00 out.n=1288 nSpace=1024 block=1024 zone=tiny chunk=18 bidx=3 len=4 write_end=1292 beyond_block=268 src_head=06808002
+XZREPORT tag=overflow ptr=0x72dfae49cc00 req=1024 block=1024 zone=tiny chunk=18 bidx=3 out_n=1288 nSpace=1024 block_end=0x72dfae49d000
+NBMERGE merge OVERFLOW rowid=137 out.n=1293 nSpace=1024 tmp.n=4 nTail=-5
+XZOVERFLOW rowid=137 out.p=0x72dfae49cc00 out.n=1293 nSpace=1024 block=1024 zone=tiny chunk=18 bidx=3 len=4 write_end=1297 beyond_block=273 src_head=02010602
+XZREPORT tag=overflow ptr=0x72dfae49cc00 req=1024 block=1024 zone=tiny chunk=18 bidx=3 out_n=1293 nSpace=1024 block_end=0x72dfae49d000
+NBMERGE tailNEG rowid=137 out.n=1293 nSpace=1024 tmp.n=4 nTail=-5
+NBMERGE copy OVERFLOW rowid=138 out.n=1307 nSpace=1024 len=4
+XZOVERFLOW rowid=138 out.p=0x72dfae49cc00 out.n=1307 nSpace=1024 block=1024 zone=tiny chunk=18 bidx=3 len=4 write_end=1311 beyond_block=287 src_head=06808002
+XZREPORT tag=overflow ptr=0x72dfae49cc00 req=1024 block=1024 zone=tiny chunk=18 bidx=3 out_n=1307 nSpace=1024 block_end=0x72dfae49d000
+NBMERGE merge OVERFLOW rowid=139 out.n=1312 nSpace=1024 tmp.n=4 nTail=-5
+XZOVERFLOW rowid=139 out.p=0x72dfae49cc00 out.n=1312 nSpace=1024 block=1024 zone=tiny chunk=18 bidx=3 len=4 write_end=1316 beyond_block=292 src_head=02010602
+XZREPORT tag=overflow ptr=0x72dfae49cc00 req=1024 block=1024 zone=tiny chunk=18 bidx=3 out_n=1312 nSpace=1024 block_end=0x72dfae49d000
+NBMERGE tailNEG rowid=139 out.n=1312 nSpace=1024 tmp.n=4 nTail=-5
+NBMERGE copy OVERFLOW rowid=140 out.n=1326 nSpace=1024 len=4
+XZOVERFLOW rowid=140 out.p=0x72dfae49cc00 out.n=1326 nSpace=1024 block=1024 zone=tiny chunk=18 bidx=3 len=4 write_end=1330 beyond_block=306 src_head=06808002
+XZREPORT tag=overflow ptr=0x72dfae49cc00 req=1024 block=1024 zone=tiny chunk=18 bidx=3 out_n=1326 nSpace=1024 block_end=0x72dfae49d000
+NBMERGE merge OVERFLOW rowid=141 out.n=1331 nSpace=1024 tmp.n=4 nTail=-5
+XZOVERFLOW rowid=141 out.p=0x72dfae49cc00 out.n=1331 nSpace=1024 block=1024 zone=tiny chunk=18 bidx=3 len=4 write_end=1335 beyond_block=311 src_head=02010602
+XZREPORT tag=overflow ptr=0x72dfae49cc00 req=1024 block=1024 zone=tiny chunk=18 bidx=3 out_n=1331 nSpace=1024 block_end=0x72dfae49d000
+NBMERGE tailNEG rowid=141 out.n=1331 nSpace=1024 tmp.n=4 nTail=-5
+NBMERGE copy OVERFLOW rowid=142 out.n=1345 nSpace=1024 len=4
+XZOVERFLOW rowid=142 out.p=0x72dfae49cc00 out.n=1345 nSpace=1024 block=1024 zone=tiny chunk=18 bidx=3 len=4 write_end=1349 beyond_block=325 src_head=06808002
+XZREPORT tag=overflow ptr=0x72dfae49cc00 req=1024 block=1024 zone=tiny chunk=18 bidx=3 out_n=1345 nSpace=1024 block_end=0x72dfae49d000
+NBMERGE merge OVERFLOW rowid=143 out.n=1350 nSpace=1024 tmp.n=4 nTail=-5
+XZOVERFLOW rowid=143 out.p=0x72dfae49cc00 out.n=1350 nSpace=1024 block=1024 zone=tiny chunk=18 bidx=3 len=4 write_end=1354 beyond_block=330 src_head=02010602
+XZREPORT tag=overflow ptr=0x72dfae49cc00 req=1024 block=1024 zone=tiny chunk=18 bidx=3 out_n=1350 nSpace=1024 block_end=0x72dfae49d000
+NBMERGE tailNEG rowid=143 out.n=1350 nSpace=1024 tmp.n=4 nTail=-5
+NBMERGE copy OVERFLOW rowid=144 out.n=1364 nSpace=1024 len=4
+XZOVERFLOW rowid=144 out.p=0x72dfae49cc00 out.n=1364 nSpace=1024 block=1024 zone=tiny chunk=18 bidx=3 len=4 write_end=1368 beyond_block=344 src_head=06808002
+XZREPORT tag=overflow ptr=0x72dfae49cc00 req=1024 block=1024 zone=tiny chunk=18 bidx=3 out_n=1364 nSpace=1024 block_end=0x72dfae49d000
+NBMERGE merge OVERFLOW rowid=145 out.n=1369 nSpace=1024 tmp.n=4 nTail=-5
+XZOVERFLOW rowid=145 out.p=0x72dfae49cc00 out.n=1369 nSpace=1024 block=1024 zone=tiny chunk=18 bidx=3 len=4 write_end=1373 beyond_block=349 src_head=02010602
+XZREPORT tag=overflow ptr=0x72dfae49cc00 req=1024 block=1024 zone=tiny chunk=18 bidx=3 out_n=1369 nSpace=1024 block_end=0x72dfae49d000
+NBMERGE tailNEG rowid=145 out.n=1369 nSpace=1024 tmp.n=4 nTail=-5
+NBMERGE copy OVERFLOW rowid=146 out.n=1383 nSpace=1024 len=4
+XZOVERFLOW rowid=146 out.p=0x72dfae49cc00 out.n=1383 nSpace=1024 block=1024 zone=tiny chunk=18 bidx=3 len=4 write_end=1387 beyond_block=363 src_head=06808002
+XZREPORT tag=overflow ptr=0x72dfae49cc00 req=1024 block=1024 zone=tiny chunk=18 bidx=3 out_n=1383 nSpace=1024 block_end=0x72dfae49d000
+NBMERGE merge OVERFLOW rowid=147 out.n=1388 nSpace=1024 tmp.n=4 nTail=-5
+XZOVERFLOW rowid=147 out.p=0x72dfae49cc00 out.n=1388 nSpace=1024 block=1024 zone=tiny chunk=18 bidx=3 len=4 write_end=1392 beyond_block=368 src_head=02010602
+XZREPORT tag=overflow ptr=0x72dfae49cc00 req=1024 block=1024 zone=tiny chunk=18 bidx=3 out_n=1388 nSpace=1024 block_end=0x72dfae49d000
+NBMERGE tailNEG rowid=147 out.n=1388 nSpace=1024 tmp.n=4 nTail=-5
+NBMERGE copy OVERFLOW rowid=148 out.n=1402 nSpace=1024 len=4
+XZOVERFLOW rowid=148 out.p=0x72dfae49cc00 out.n=1402 nSpace=1024 block=1024 zone=tiny chunk=18 bidx=3 len=4 write_end=1406 beyond_block=382 src_head=06808002
+XZREPORT tag=overflow ptr=0x72dfae49cc00 req=1024 block=1024 zone=tiny chunk=18 bidx=3 out_n=1402 nSpace=1024 block_end=0x72dfae49d000
+NBMERGE merge OVERFLOW rowid=149 out.n=1407 nSpace=1024 tmp.n=4 nTail=-5
+XZOVERFLOW rowid=149 out.p=0x72dfae49cc00 out.n=1407 nSpace=1024 block=1024 zone=tiny chunk=18 bidx=3 len=4 write_end=1411 beyond_block=387 src_head=02010602
+XZREPORT tag=overflow ptr=0x72dfae49cc00 req=1024 block=1024 zone=tiny chunk=18 bidx=3 out_n=1407 nSpace=1024 block_end=0x72dfae49d000
+NBMERGE tailNEG rowid=149 out.n=1407 nSpace=1024 tmp.n=4 nTail=-5
+NBMERGE copy OVERFLOW rowid=150 out.n=1421 nSpace=1024 len=4
+XZOVERFLOW rowid=150 out.p=0x72dfae49cc00 out.n=1421 nSpace=1024 block=1024 zone=tiny chunk=18 bidx=3 len=4 write_end=1425 beyond_block=401 src_head=06808002
+XZREPORT tag=overflow ptr=0x72dfae49cc00 req=1024 block=1024 zone=tiny chunk=18 bidx=3 out_n=1421 nSpace=1024 block_end=0x72dfae49d000
+NBMERGE end out.n=1425 nSpace=1024 out.p=0x72dfae49cc00
+XZAFTER merge=1 out.p=0x72dfae49cc00 out.n=1425 nSpace=1024 block=1024 over=401 zone=tiny chunk=18 bidx=3 overflow_bytes(401)=800201fffffffffffffffffe02010602010680800201fffffffffffffffffe02010602010680800201fffffffffffffffffe02010602010680800201fffffffffffffffffe02010602010680800201fffffffffffffffffe0201060201068080
+XZAFTER next_block=0x72dfae49d000 has no live allocation record; bytes_now=800201fffffffffffffffffe02010602010680800201fffffffffffffffffe02
+XZREPORT tag=merge_end ptr=0x72dfae49cc00 req=1024 block=1024 zone=tiny chunk=18 bidx=3 out_n=1425 nSpace=1024 block_end=0x72dfae49d000
