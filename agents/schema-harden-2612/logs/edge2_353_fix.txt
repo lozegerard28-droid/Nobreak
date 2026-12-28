@@ -1,0 +1,10 @@
+== edge2 trusted_schema=0
+Q t2.1 SELECT * FROM v1r   rc=1 msg=no such table: main.r1_node rows=0 log=[]
+Q t2.2 rtreecheck('r1')    rc=1 msg=SQL logic error rows=0 log=[]
+Q t2.3 integrity_check     rc=1 msg=no such table: main.r1_node rows=0 log=[xConnectsqlite_stat1 xConnectr1_node]
+Q t2.4 SELECT * FROM v2r   rc=1 msg=unsafe use of virtual table "sqlite_stat1" rows=0 log=[xConnectsqlite_stat1]
+== edge2 trusted_schema=1
+Q t2.1 SELECT * FROM v1r   rc=1 msg=no such table: main.r1_node rows=0 log=[]
+Q t2.2 rtreecheck('r1')    rc=1 msg=SQL logic error rows=0 log=[]
+Q t2.3 integrity_check     rc=1 msg=no such table: main.r1_node rows=0 log=[xConnectsqlite_stat1 xBestIndex xFilter xColumn xConnectr1_node]
+Q t2.4 SELECT * FROM v2r   rc=0 msg= rows=1 log=[xConnectsqlite_stat1 xBestIndex xFilter xColumn]

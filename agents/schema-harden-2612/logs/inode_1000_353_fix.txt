@@ -1,0 +1,4 @@
+== inode datalen=1000 trusted_schema=1
+Q inode SELECT * FROM v1r  rc=1 msg=no such table: main.r1_node rows=0 log=[]
+Q inode count(*)           rc=1 msg=no such table: main.r1_node rows=0 log=[]
+Q inode integrity_check    rc=1 msg=no such table: main.r1_node rows=0 log=[xConnectr1_node]

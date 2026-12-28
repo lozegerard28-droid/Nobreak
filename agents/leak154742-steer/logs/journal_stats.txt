@@ -1,0 +1,4 @@
+logs/run_glibc_trace.txt: at [OOB]: live allocs=593, live in request 113..128=40 {128: 8, 120: 32}
+   alloc requests 113..128 (whole run): {120: 96, 128: 17}
+logs/run_xz_trace.txt: at [OOB]: live allocs=593, live in request 113..128=40 {128: 8, 120: 32}
+   alloc requests 113..128 (whole run): {120: 96, 128: 17}

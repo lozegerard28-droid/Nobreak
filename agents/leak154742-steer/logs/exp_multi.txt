@@ -1,0 +1,62 @@
+== n_x=253 n_src=2: value=256 nPos=128 nCopy=130 (expect block 411 bytes)
+   VACUUM rc=0 err=not an error | A 1 16 0x582f300382a0
+F 2 0x582f300382a0
+A 3 840 0x582f300382c0
+A 4 128 0x582f30038610
+A 5 40 0x582f300386a0
+A 6 128 0x5
+   exfil block id=1 len=3 (281+nCopy=411 DIFF)
+   exfil block id=10 len=15 (281+nCopy=411 DIFF)
+   exfil block id=137438953473 len=12 (281+nCopy=411 DIFF)
+   exfil block id=274877906945 len=411 (281+nCopy=411 OK)
+   exfil block id=1 len=3 (281+nCopy=411 DIFF)
+   exfil block id=10 len=21 (281+nCopy=411 DIFF)
+   exfil block id=137438953473 len=12 (281+nCopy=411 DIFF)
+   exfil block id=274877906945 len=411 (281+nCopy=411 OK)
+   exfil block id=412316860417 len=12 (281+nCopy=411 DIFF)
+   exfil block id=549755813889 len=411 (281+nCopy=411 OK)
+   exfil (id,len)xcount: {('1', '3'): 2, ('10', '15'): 1, ('137438953473', '12'): 2, ('274877906945', '411'): 2, ('10', '21'): 1, ('412316860417', '12'): 1, ('549755813889', '411'): 1}
+== n_x=253 n_src=3: value=256 nPos=128 nCopy=130 (expect block 411 bytes)
+   VACUUM rc=0 err=not an error | A 1 16 0x59d6245c92a0
+F 2 0x59d6245c92a0
+A 3 840 0x59d6245c92c0
+A 4 128 0x59d6245c9610
+A 5 40 0x59d6245c96a0
+A 6 128 0x5
+   exfil block id=1 len=3 (281+nCopy=411 DIFF)
+   exfil block id=10 len=15 (281+nCopy=411 DIFF)
+   exfil block id=137438953473 len=12 (281+nCopy=411 DIFF)
+   exfil block id=274877906945 len=411 (281+nCopy=411 OK)
+   exfil block id=1 len=3 (281+nCopy=411 DIFF)
+   exfil block id=10 len=21 (281+nCopy=411 DIFF)
+   exfil block id=137438953473 len=12 (281+nCopy=411 DIFF)
+   exfil block id=274877906945 len=411 (281+nCopy=411 OK)
+   exfil block id=412316860417 len=12 (281+nCopy=411 DIFF)
+   exfil block id=549755813889 len=411 (281+nCopy=411 OK)
+   exfil block id=1 len=3 (281+nCopy=411 DIFF)
+   exfil block id=10 len=27 (281+nCopy=411 DIFF)
+   exfil block id=137438953473 len=12 (281+nCopy=411 DIFF)
+   exfil block id=274877906945 len=411 (281+nCopy=411 OK)
+   exfil block id=412316860417 len=12 (281+nCopy=411 DIFF)
+   exfil block id=549755813889 len=411 (281+nCopy=411 OK)
+   exfil block id=687194767361 len=12 (281+nCopy=411 DIFF)
+   exfil block id=824633720833 len=411 (281+nCopy=411 OK)
+   exfil (id,len)xcount: {('1', '3'): 3, ('10', '15'): 1, ('137438953473', '12'): 3, ('274877906945', '411'): 3, ('10', '21'): 1, ('412316860417', '12'): 2, ('549755813889', '411'): 2, ('10', '27'): 1, ('687194767361', '12'): 1, ('824633720833', '411'): 1}
+== n_x=509 n_src=2: value=512 nPos=256 nCopy=258 (expect block 539 bytes)
+   VACUUM rc=0 err=not an error | A 1 16 0x5a513e1322a0
+F 2 0x5a513e1322a0
+A 3 840 0x5a513e1322c0
+A 4 128 0x5a513e132610
+A 5 40 0x5a513e1326a0
+A 6 128 0x5
+   exfil block id=1 len=3 (281+nCopy=539 DIFF)
+   exfil block id=10 len=15 (281+nCopy=539 DIFF)
+   exfil block id=137438953473 len=12 (281+nCopy=539 DIFF)
+   exfil block id=274877906945 len=795 (281+nCopy=539 DIFF)
+   exfil block id=1 len=3 (281+nCopy=539 DIFF)
+   exfil block id=10 len=21 (281+nCopy=539 DIFF)
+   exfil block id=137438953473 len=12 (281+nCopy=539 DIFF)
+   exfil block id=274877906945 len=795 (281+nCopy=539 DIFF)
+   exfil block id=412316860417 len=12 (281+nCopy=539 DIFF)
+   exfil block id=549755813889 len=795 (281+nCopy=539 DIFF)
+   exfil (id,len)xcount: {('1', '3'): 2, ('10', '15'): 1, ('137438953473', '12'): 2, ('274877906945', '795'): 2, ('10', '21'): 1, ('412316860417', '12'): 1, ('549755813889', '795'): 1}

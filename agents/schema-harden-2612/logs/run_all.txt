@@ -1,0 +1,48 @@
+== 1. static 27.3 libsqlite3: prepFlags of the 2026-12-22 fixes
+  ok   27.3 dylib sha256 9e269802
+  ok   fts3ContentColumns: prepFlags=0 -> 5f020403f0 ABSENT
+  ok   rtreeCheckPrepare: v2 -> b44d57ea37 ABSENT
+  ok   getIntFromStmt: v2 (no NO_VTAB)
+  ok   rtreeQueryStat1: v2 (no FROM_DDL)
+  ok   control: rtree aux statements 0x85 = SAVESQL|NO_VTAB|PERSISTENT
+== 2. item 4: FTS4 content=<virtual table> (3.53.0 vanilla vs +fix)
+  ok   vanilla trusted=0: content=lg connected + xBestIndex (bypass)
+  ok   vanilla trusted=0: content=dbstat accepted
+  ok   vanilla: table_info(f2) exposes the 10 dbstat columns
+  ok   fixed trusted=0: v1 refused (lg)
+  ok   fixed: content=dbstat refused
+  ok   fixed: table_info(f2) refused
+== 3. item 2: R-Tree shadow tables / sqlite_stat1 as virtual tables
+  ok   vanilla: SELECT FROM v1r runs the fake r1_node vtab (iNodeSize=1)
+  ok   vanilla: rtreecheck runs the fake vtab
+  ok   vanilla trusted=0: sqlite_stat1 vtab queried
+  ok   fixed: v1r -> no such table main.r1_node
+  ok   fixed: rtreecheck refused
+  ok   fixed trusted=0: sqlite_stat1 refused
+  ok   vanilla trusted=1: fake r1_node vtab used (datalen=1000)
+  ok   fixed trusted=1: fake r1_node vtab not used (only xConnect attempted)
+  ok   fixed trusted=1: no such table r1_node
+== 4. 029446353f: page number 0xFFFFFFFE (3.53.0 / 3.55.0 vanilla vs 3.53.0+pgfix)
+  ok   3.53.0 hot journal: scan of p returns rows of t (nBad=135 nRow=137)
+  ok   3.53.0+pgfix: clean scan (nBad=0 nRow=10)
+  ok   3.55.0 hot journal: same bug
+  ok   ASan journal: same wrong rows
+  ok   ASan journal: no memory error reported
+  ok   3.53.0 forged wal: scan of p returns rows of t
+  ok   3.53.0+pgfix: clean scan
+  ok   3.55.0 forged wal: same bug
+  ok   ASan wal: no memory error reported
+  ok   0xFFFFFFFE (3.53.0): clean (nBad=0 nRow=10)
+  ok   0xFFFFFFFE (+pgfix): clean
+  ok   0xFFFFFFFF (3.53.0, 2 TB sparse): wrong rows
+  ok   0xFFFFFFFF (+pgfix): malformed at prepare
+  ok   ASan sparse 0xFFFFFFFF: same wrong rows
+  ok   ASan sparse: no memory error reported
+== 5. reachability in the BackupAgent2 path
+  ok   hot journal + READONLY: rc=8 readonly (no commit -> no bug)
+  ok   hot journal + VACUUM: rc=8 readonly
+  ok   2 TB sparse DB + READONLY count: works (3.53.0)
+  ok   2 TB sparse DB + VACUUM INTO: works (3.53.0), no commit on main
+  ok   2 TB sparse DB + pgfix: malformed
+
+run_all: ALL OK

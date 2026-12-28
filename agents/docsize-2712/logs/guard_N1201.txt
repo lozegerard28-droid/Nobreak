@@ -1,0 +1,4 @@
+SQL: SELECT rowid, colsize_retry(t, 134) FROM t('abc')
+row: 1 | rc1=267 n1=65 | rc2=0 n2=65
+step end rc=101 extended=101 err=no more rows available rows=1
+guard allocations=1091 pad_byte=0x41

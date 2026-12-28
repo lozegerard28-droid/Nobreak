@@ -1,0 +1,28 @@
+dylib: /tmp/nb/ios/libsqlite3.dylib
+sha256: 9e269802171110a4d554559400ee7df90cd1ad849618186e6a157e88b2d4123e
+source-id at 0x19e93a372: '2026-04-09 12:25:13 8fa8248e303219400c646a885e36dfc52eae33d8'
+fts3 init: 0x19e8bd61c (calls sqlite3_create_module_v2); module struct: 0x1e4154728
+iVersion: 4
+  xOpen    0x19e8c757c
+  xClose   0x19e8c75ec
+  xFilter  0x19e8c76a8
+  xNext    0x19e8c7e20
+  xEof     0x19e8c7f60
+  xColumn  0x19e8c7fa0
+  xRowid   0x19e8c8188
+  xUpdate  0x19e8c8198
+xNext=0x19e8c7e20 fts3EvalNextRow=0x19e8d2b58 sqlite3Fts3EvalTestDeferred=0x19e8d35a0 fts3EvalTestExpr=0x19e8d419c
+fts3EvalNearTrim=0x19e8d5054 fts3PoslistPhraseMerge=0x19e8d2158 fts3PoslistMerge=0x19e8d1ba8
+fts3PoslistMerge (0x19e8d1ba8..0x19e8d2158): 1 boucle(s) d'ecriture de varint
+  boucle 0x19e8d1e6c: GARDE PRESENTE: 0x19e8d1e5c subs x12, x8, x11 ; 0x19e8d1e60 b.mi #0x19e8d1ea0 -> cible 0x19e8d1ea0 (mov x8, x11)
+fts3PoslistPhraseMerge (0x19e8d2158..0x19e8d2798): 2 boucle(s) d'ecriture de varint
+  boucle 0x19e8d2380: pas de garde (subs/b.mi) avant la boucle (ecriture de numero de colonne / sans delta)
+  boucle 0x19e8d2410: GARDE PRESENTE: 0x19e8d2400 subs x9, x8, x21 ; 0x19e8d2404 b.mi #0x19e8d242c -> cible 0x19e8d242c (mov x8, x21)
+VERDICT garde 85afd8e291 (12/06/2026, delta negatif refuse): PRESENTE
+appel fts3PoslistMerge a 0x19e8d510c ; 5 instructions avant : mov x0, sp | add x1, sp, #0x28 | add x2, sp, #0x10
+VERDICT correctif d829805113 (18/12/2026, pEnd/pRc) : ABSENT (appel a 3 arguments, pas de pEnd)
+
+3.53.0 (avril 2026) : pas de garde, pas de pEnd -> PoC bug 49 inerte (mesure labo).
+3.54.0 / 3.55.0    : garde presente, pas de pEnd -> PoC bug 49 deborde (mesure labo).
+27.3               : garde PRESENTE, pEnd ABSENT -> bug 49 OUVERT
+VERDICT GLOBAL: bug 49 APPLICABLE en 27.3 (comme 3.54.0/3.55.0 avant d829805113)

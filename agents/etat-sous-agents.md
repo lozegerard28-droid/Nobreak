@@ -220,3 +220,14 @@ Labo Linux x86_64 + statique 27.3 seulement ; aucun test iPhone (directive `d367
 | fts3-119372 | CVE-2026-119372 (FTS3/FTS4 `snippet()` UAF) | Reproduit 3.53.0 + chemin `VACUUM` READONLY ; `Fts3SegReader` 179 o, relecture de deltas seule, pas de fuite ; correctif **ABSENT** 27.3 ; annexe bug 49 : non applicable à 3.53.0 nu | `agents/fts3-119372/RAPPORT.md` |
 | fts5-154742 | CVE-2026-154742 (FTS5 secure-delete) + FTS3/4 `8a7ca3df4f` | `READ of size 130` après entrée de hash 136 o ; bloc `%_data` 411 o avec 130 o de tas recyclé (pointeurs) **lisible en SQL** ; montage trigger forgé + `VACUUM main INTO` READONLY OK (3.55 non-ASan rc=0, `exfil` = 411 o) ; correctif **ABSENT** 27.3 ; annexe : WRITE ~2 Gio (base 2,15 Go, DoS) | `agents/fts5-154742/RAPPORT.md` |
 | uaf-reuse-lab | Réutilisation du bloc libéré (bug 28, `e6289517ea`) | Bug 28 : 0 allocation dans la fenêtre (A=0, R=0, 46 free), XZone → SEGV 0x28 ; `e6289517ea` : OOM avant libération (A=0) → `out of memory (7)` ; ni copie ni libération contrôlée | `agents/uaf-reuse-lab/RAPPORT.md` |
+
+## Sous-agents du 2026-12-28 (vague 26, IA 1 — 4 dossiers, tous terminés)
+
+Labo Linux x86_64 + statique 27.3 seulement ; aucun test iPhone (directive `d367d03`). Synthèse : `docs/state-of-play.md` §2.16.
+
+| Nom | Sujet | Résultat clé | Rapport |
+| --- | --- | --- | --- |
+| bug49-273 | Bug 49 (`d829805113`, FTS3/FTS4 NEAR) dans 27.3 | Garde du 12/06 **présent** (`fts3PoslistMerge` 0x19e8d1ba8, `fts3PoslistPhraseMerge` 0x19e8d2158 : lot de juin rétro-porté) ; correctif du 18/12 **absent** → **ouvert en 27.3** ; débordement de taille pilotée : `WRITE 323` (PoC amont 2.2), jusqu'à 60 023 o (tampon N+68, copie N+23), contenu = varints FTS3 choisis ; MATCH READONLY ou `VACUUM` smuggled ; non-ASan `munmap_chunk` | `agents/bug49-273/RAPPORT.md` |
+| leak154742-steer | Pilotage de la fuite CVE-2026-154742 | 130 o = 2 + 69 o dans une `Fts5HashEntry` de 128 o + **59 o hors allocation** ; longueur pilotable (blocs de 179 à 64 139 o), répétable ; pointeurs de tas seulement (aucun pointeur de code/dsc) ; complément de `bytecode()`/`dyn-read` | `agents/leak154742-steer/RAPPORT.md` |
+| schema-harden-2612 | Cinq correctifs SQLite du 19–22/12/2026 | `5f020403f0` et `b44d57ea37` reproduits, absents de 27.3, mais inertes pour backupd (`trusted_schema=1`) / aucun primitif ; `7e4e637d65` déjà connu ; `75f378385c` sans objet (3.55.0 seulement) ; `029446353f` reproduit (corruption logique) mais non atteignable (commit requis) | `agents/schema-harden-2612/RAPPORT.md` |
+| docsize-2712 | Bug `251a6ce62e` (27/12, FTS5 `%_docsize` tronqué) | `READ of size 1` après 1216 o (3.53–3.55 ASan) ; 1 à 8 o hors enregistrement ; **aucune fuite en SQL pur** (bm25/snippet propagent l'erreur) ; correctif **ABSENT** 27.3 (`sqlite3Fts5StorageDocsize` 0x19e9090d8) ; aucun primitif | `agents/docsize-2712/RAPPORT.md` |

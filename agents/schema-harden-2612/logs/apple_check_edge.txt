@@ -1,0 +1,51 @@
+dylib: /tmp/nb/ios/libsqlite3.dylib
+sha256: 9e269802171110a4d554559400ee7df90cd1ad849618186e6a157e88b2d4123e
+wrapper _sqlite3_prepare     0x19e8169d8 -> b 0x19e79847c (= sqlite3LockAndPrepare)
+wrapper _sqlite3_prepare_v2  0x19e7e1dc8 -> b 0x19e79847c (= sqlite3LockAndPrepare)
+wrapper _sqlite3_prepare_v3  0x19e8169ec -> b 0x19e79847c (= sqlite3LockAndPrepare)
+
+== string 0x19e9428eb 'SELECT * FROM %Q.%Q'
+   xref in func 0x19e8ca2d8 at 0x19e8cb518
+   xref in func 0x19e918868 at 0x19e91892c
+   xref in func 0x19e91e0a0 at 0x19e91e0d4
+   -- func 0x19e8ca2d8..0x19e8cc7c8, strings: tokenize; tokenize; unrecognized parameter: %s; fts3; fts3; desc
+      prepare call at 0x19e8cb548 : w3=0x0  prepFlags=0 -> sqlite3_prepare (NO fix flag)
+   -- func 0x19e918868..0x19e918afc, strings: SELECT * FROM %Q.'%q_rowid'; SELECT * FROM %Q.%Q; Schema corrupt or not an rtree; _rowid; _parent
+   -- func 0x19e91e0a0..0x19e91e244, strings: SELECT * FROM %Q.%Q; rtree constraint failed: %s.(%s<=%s); UNIQUE constraint failed: %s.%s
+      prepare call at 0x19e91e100 : w3=0x80  prepFlags=0x80 (SAVESQL) -> sqlite3_prepare_v2 (NO fix flag)
+
+== string 0x19e944889 "SELECT length(data) FROM '%q'.'%q_node' WHERE nodeno = 1"
+   xref in func 0x19e91b7d0 at 0x19e91bccc
+   -- func 0x19e91b7d0..0x19e91c50c, strings: CREATE TABLE x(%.*s INT; ,%.*s; Auxiliary rtree columns must be last; PRAGMA %Q.page_size; SELECT length(data) FROM '%q'.'%q_node' WHERE nodeno = 1; undersize RTree blobs in "%q_node"
+      prepare call at 0x19e91bc1c : w3=0x80  prepFlags=0x80 (SAVESQL) -> sqlite3_prepare_v2 (NO fix flag)
+      prepare call at 0x19e91bcfc : w3=0x80  prepFlags=0x80 (SAVESQL) -> sqlite3_prepare_v2 (NO fix flag)
+      prepare call at 0x19e91c0c8 : w3=0x80  prepFlags=0x80 (SAVESQL) -> sqlite3_prepare_v2 (NO fix flag)
+      prepare call at 0x19e91c230 : w3=0x85  prepFlags=0x85 -> sqlite3_prepare_v3(flags=0x05) NO_VTAB
+      prepare call at 0x19e91c43c : w3=0x85  prepFlags=0x85 -> sqlite3_prepare_v3(flags=0x05) NO_VTAB
+
+== string 0x19e944c44 "SELECT stat FROM %Q.sqlite_stat1 WHERE tbl = '%q_rowid'"
+   xref in func 0x19e91b7d0 at 0x19e91c090
+   -- func 0x19e91b7d0..0x19e91c50c, strings: CREATE TABLE x(%.*s INT; ,%.*s; Auxiliary rtree columns must be last; PRAGMA %Q.page_size; SELECT length(data) FROM '%q'.'%q_node' WHERE nodeno = 1; undersize RTree blobs in "%q_node"
+      prepare call at 0x19e91bc1c : w3=0x80  prepFlags=0x80 (SAVESQL) -> sqlite3_prepare_v2 (NO fix flag)
+      prepare call at 0x19e91bcfc : w3=0x80  prepFlags=0x80 (SAVESQL) -> sqlite3_prepare_v2 (NO fix flag)
+      prepare call at 0x19e91c0c8 : w3=0x80  prepFlags=0x80 (SAVESQL) -> sqlite3_prepare_v2 (NO fix flag)
+      prepare call at 0x19e91c230 : w3=0x85  prepFlags=0x85 -> sqlite3_prepare_v3(flags=0x05) NO_VTAB
+      prepare call at 0x19e91c43c : w3=0x85  prepFlags=0x85 -> sqlite3_prepare_v3(flags=0x05) NO_VTAB
+
+== rtreeCheckPrepare (callee of rtreeCheckTable 0x19e918868) = 0x19e918afc
+      prepare call at 0x19e918b68 : w3=0x80  prepFlags=0x80 (SAVESQL) -> sqlite3_prepare_v2 (NO fix flag)
+
+VERDICT (iOS 27.3, source-id 2026-04-09, fork of 3.53.0):
+  * fts3ContentColumns (inside 0x19e8ca2d8): prepare with prepFlags=0
+    -> 5f020403f0 (FROM_DDL) ABSENT.
+  * rtreeCheckPrepare 0x19e918afc: prepare with prepFlags=0x80 (v2)
+    -> b44d57ea37 (NO_VTAB per-statement bVtab) ABSENT.
+  * getIntFromStmt (inlined in 0x19e91b7d0, call 0x19e91bcfc): 0x80 (v2)
+    -> NO_VTAB ABSENT.
+  * rtreeQueryStat1 (inlined in 0x19e91b7d0, call 0x19e91c0c8): 0x80 (v2)
+    -> FROM_DDL ABSENT.
+  * control: rtree aux read/write statements use 0x85 = SAVESQL|NO_VTAB|PERSISTENT
+    (as in 3.53.0, call sites 0x19e91c230 / 0x19e91c43c).
+  * 7e4e637d65 absent: see agents/rank-directonly (fts5CursorFirstSorted called
+    unchecked from fts5FilterMethod 0x19e8e44e8).
+

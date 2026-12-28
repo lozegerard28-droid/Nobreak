@@ -1,0 +1,10 @@
+== edge2 trusted_schema=0
+Q t2.1 SELECT * FROM v1r   rc=11 msg=undersize RTree blobs in "r1_node" rows=0 log=[xConnectr1_node xBestIndex xFilter xColumn xColumn]
+Q t2.2 rtreecheck('r1')    rc=11 msg=database disk image is malformed rows=0 log=[xBestIndex xFilter xColumn xColumn]
+Q t2.3 integrity_check     rc=11 msg=undersize RTree blobs in "r1_node" rows=0 log=[xConnectsqlite_stat1 xBestIndex xFilter xColumn xBestIndex xFilter xColumn xColumn]
+Q t2.4 SELECT * FROM v2r   rc=0 msg= rows=1 log=[xConnectsqlite_stat1 xBestIndex xFilter xColumn]
+== edge2 trusted_schema=1
+Q t2.1 SELECT * FROM v1r   rc=11 msg=undersize RTree blobs in "r1_node" rows=0 log=[xConnectr1_node xBestIndex xFilter xColumn xColumn]
+Q t2.2 rtreecheck('r1')    rc=11 msg=database disk image is malformed rows=0 log=[xBestIndex xFilter xColumn xColumn]
+Q t2.3 integrity_check     rc=11 msg=undersize RTree blobs in "r1_node" rows=0 log=[xConnectsqlite_stat1 xBestIndex xFilter xColumn xBestIndex xFilter xColumn xColumn]
+Q t2.4 SELECT * FROM v2r   rc=0 msg= rows=1 log=[xConnectsqlite_stat1 xBestIndex xFilter xColumn]

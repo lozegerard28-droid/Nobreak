@@ -1,0 +1,2 @@
+patched -> /tmp/leak154742-steer/sqlite3_dbg.c
+built /tmp/leak154742-steer/harness_dbg, /tmp/leak154742-steer/harness_plain and /tmp/leak154742-steer/sqlite3_cli

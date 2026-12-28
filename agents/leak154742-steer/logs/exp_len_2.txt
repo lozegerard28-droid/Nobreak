@@ -1,0 +1,54 @@
+== n_x=9000 n_src=1: value=9003 nPos=4501 nCopy=4503 (expect block 4784 bytes)
+F 2 0x57d7d27252a0
+A 3 840 0x57d7d27252c0
+A 4 128 0x57d7d2725610
+A 5 40 0x57d7d27256a0
+A 6 128 0x5
+   exfil block id=1 len=3 (281+nCopy=4784 DIFF)
+   exfil block id=10 len=15 (281+nCopy=4784 DIFF)
+   exfil block id=137438953473 len=12 (281+nCopy=4784 DIFF)
+   exfil block id=274877906945 len=4050 (281+nCopy=4784 DIFF)
+   exfil block id=274877906946 len=4050 (281+nCopy=4784 DIFF)
+   exfil block id=274877906947 len=4050 (281+nCopy=4784 DIFF)
+   exfil block id=274877906948 len=1394 (281+nCopy=4784 DIFF)
+== n_x=20000 n_src=1: value=20003 nPos=10001 nCopy=10004 (expect block 10285 bytes)
+F 2 0x5de5ebcae2a0
+A 3 840 0x5de5ebcae2c0
+A 4 128 0x5de5ebcae610
+A 5 40 0x5de5ebcae6a0
+A 6 128 0x5
+   exfil block id=1 len=4 (281+nCopy=10285 DIFF)
+   exfil block id=10 len=15 (281+nCopy=10285 DIFF)
+   exfil block id=137438953473 len=12 (281+nCopy=10285 DIFF)
+   exfil block id=274877906945 len=4050 (281+nCopy=10285 DIFF)
+   exfil block id=274877906946 len=4050 (281+nCopy=10285 DIFF)
+   exfil block id=274877906947 len=4050 (281+nCopy=10285 DIFF)
+   exfil block id=274877906948 len=4050 (281+nCopy=10285 DIFF)
+   exfil block id=274877906949 len=4050 (281+nCopy=10285 DIFF)
+   exfil block id=274877906950 len=4050 (281+nCopy=10285 DIFF)
+   exfil block id=274877906951 len=4050 (281+nCopy=10285 DIFF)
+   exfil block id=274877906952 len=1711 (281+nCopy=10285 DIFF)
+== n_x=40000 n_src=1: value=40003 nPos=20001 nCopy=20004 (expect block 20285 bytes)
+F 2 0x5969f03e22a0
+A 3 840 0x5969f03e22c0
+A 4 128 0x5969f03e2610
+A 5 40 0x5969f03e26a0
+A 6 128 0x5
+   exfil block id=1 len=4 (281+nCopy=20285 DIFF)
+   exfil block id=10 len=15 (281+nCopy=20285 DIFF)
+   exfil block id=137438953473 len=12 (281+nCopy=20285 DIFF)
+   exfil block id=274877906945 len=4050 (281+nCopy=20285 DIFF)
+   exfil block id=274877906946 len=4050 (281+nCopy=20285 DIFF)
+   exfil block id=274877906947 len=4050 (281+nCopy=20285 DIFF)
+   exfil block id=274877906948 len=4050 (281+nCopy=20285 DIFF)
+   exfil block id=274877906949 len=4050 (281+nCopy=20285 DIFF)
+   exfil block id=274877906950 len=4050 (281+nCopy=20285 DIFF)
+   exfil block id=274877906951 len=4050 (281+nCopy=20285 DIFF)
+   exfil block id=274877906952 len=4050 (281+nCopy=20285 DIFF)
+   exfil block id=274877906953 len=4050 (281+nCopy=20285 DIFF)
+   exfil block id=274877906954 len=4050 (281+nCopy=20285 DIFF)
+   exfil block id=274877906955 len=4050 (281+nCopy=20285 DIFF)
+   exfil block id=274877906956 len=4050 (281+nCopy=20285 DIFF)
+   exfil block id=274877906957 len=4050 (281+nCopy=20285 DIFF)
+   exfil block id=274877906958 len=4050 (281+nCopy=20285 DIFF)
+   exfil block id=274877906959 len=3389 (281+nCopy=20285 DIFF)

@@ -1,0 +1,28 @@
+== T1 glibc heap (alloc=log): trace + leaked block
+  ok   [OOB] line: nAlloc=128 nData=59 nDoclist=8 nPos=128 bDel=0 nCopy=130 over=59
+  ok   src = entry+57 (end of doclist), end = entry+128 (nAlloc)
+  ok   [SEAL] the delete marker is sealed with bDel=1 (nData=56 iSz=55)
+  ok   [W] delete rowid=3 tok=aa -> bDel=1
+  ok   [W] last token aa at iPos=254 -> nData=59 (the 2-byte varint 82 00 = 254+2)
+  ok   [HASH] 128-byte entry
+  ok   exfil block 274877906945 = 411 bytes (got 411)
+  ok   block[0x12] = 82 00 (copy starts with the size varint, value 256 -> nPos 128)
+  ok   [DUMP] entry hex shows key 0aa + doclist 02 02 03 01 01 02 82 00 (the copy starts at the 82 00)
+  ok   leaked copy contains >=2 aligned heap-pointer-like values (3: ['0x500000000000', '0x500000000000', '0x647f90cafa60'])
+== T2 XZone model (alloc=xz: tiny chunks 16 KiB, bzero on free): trace + leaked block
+  ok   [OOB] same shape under the XZone model (over=59)
+  ok   exfil block = 411 bytes
+  ok   copy = 82 00 + ...
+  ok   copy[2..71) = 69 zero bytes (entry slack: block was zeroed on free)
+  ok   copy[71..87) = the next 128-byte block's first 16 bytes (free-list link + cookie)
+  ok   link pointer in the same 128-bin chunk: 0x57b80cc90740 (entry 0x57b80cc90640, delta 0x100)
+  ok   copy[87..130) = rest of the neighbour block (zeros)
+== T3 length steering, multi-leak, double VACUUM
+  ok   n_x=253 -> block 411 bytes (got 411)
+  ok   n_x=509 -> block 795 bytes (got 795)
+  ok   n_x=1021 -> block 1563 bytes (got 1563)
+  ok   n_src=2: id 274877906945|411 twice
+  ok   n_src=2: a 2nd leaked segment 549755813889|411
+  ok   double VACUUM: both outputs exfil count|maxlen = 4|411 (got ['4|411', '4|411'])
+
+verify: ALL OK

@@ -1,0 +1,51 @@
+# x86_64 gcc -O2, amalgame 3.54.0 : fts3PoslistMerge (extrait, boucle fts3PutDeltaVarint inlina)
+   12108:	0f 1f 84 00 00 00 00 	nopl   0x0(%rax,%rax,1)
+   1210f:	00 
+   12110:	4d 39 f7             	cmp    %r14,%r15
+   12113:	4c 89 f7             	mov    %r14,%rdi
+   12116:	49 0f 4e ff          	cmovle %r15,%rdi
+   1211a:	48 89 f8             	mov    %rdi,%rax
+   1211d:	4c 29 e0             	sub    %r12,%rax
+   12120:	78 3a                	js     1215c <fts3PoslistMerge+0x2cc>
+   12122:	4c 8b 44 24 18       	mov    0x18(%rsp),%r8
+   12127:	4c 89 c2             	mov    %r8,%rdx
+   1212a:	66 0f 1f 44 00 00    	nopw   0x0(%rax,%rax,1)
+   12130:	89 c1                	mov    %eax,%ecx
+   12132:	48 89 d6             	mov    %rdx,%rsi
+   12135:	41 89 c1             	mov    %eax,%r9d
+   12138:	48 83 c2 01          	add    $0x1,%rdx
+   1213c:	83 c9 80             	or     $0xffffff80,%ecx
+   1213f:	48 c1 e8 07          	shr    $0x7,%rax
+   12143:	88 4a ff             	mov    %cl,-0x1(%rdx)
+   12146:	75 e8                	jne    12130 <fts3PoslistMerge+0x2a0>
+   12148:	4c 29 c2             	sub    %r8,%rdx
+   1214b:	44 88 0e             	mov    %r9b,(%rsi)
+   1214e:	49 89 fc             	mov    %rdi,%r12
+   12151:	48 63 d2             	movslq %edx,%rdx
+   12154:	49 01 d0             	add    %rdx,%r8
+   12157:	4c 89 44 24 18       	mov    %r8,0x18(%rsp)
+
+# x86_64 gcc -O2, amalgame 3.53.0 : fts3PoslistMerge (meme zone, SANS le test js)
+   11f43:	0f 8e 09 01 00 00    	jle    12052 <fts3PoslistMerge+0x382>
+   11f49:	4c 8b 7c 24 18       	mov    0x18(%rsp),%r15
+   11f4e:	45 31 f6             	xor    %r14d,%r14d
+   11f51:	0f 1f 80 00 00 00 00 	nopl   0x0(%rax)
+   11f58:	4c 39 e5             	cmp    %r12,%rbp
+   11f5b:	4c 89 e7             	mov    %r12,%rdi
+   11f5e:	4c 89 fa             	mov    %r15,%rdx
+   11f61:	48 0f 4e fd          	cmovle %rbp,%rdi
+   11f65:	48 89 f8             	mov    %rdi,%rax
+   11f68:	4c 29 f0             	sub    %r14,%rax
+   11f6b:	0f 1f 44 00 00       	nopl   0x0(%rax,%rax,1)
+   11f70:	89 c1                	mov    %eax,%ecx
+   11f72:	48 89 d6             	mov    %rdx,%rsi
+   11f75:	41 89 c2             	mov    %eax,%r10d
+   11f78:	48 83 c2 01          	add    $0x1,%rdx
+   11f7c:	83 c9 80             	or     $0xffffff80,%ecx
+   11f7f:	48 c1 e8 07          	shr    $0x7,%rax
+   11f83:	88 4a ff             	mov    %cl,-0x1(%rdx)
+   11f86:	75 e8                	jne    11f70 <fts3PoslistMerge+0x2a0>
+   11f88:	4c 29 fa             	sub    %r15,%rdx
+   11f8b:	44 88 16             	mov    %r10b,(%rsi)
+   11f8e:	4c 8d 77 fe          	lea    -0x2(%rdi),%r14
+   11f92:	48 63 d2             	movslq %edx,%rdx

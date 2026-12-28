@@ -1,0 +1,1 @@
+VACUUM main INTO 'out_smug.db': rc=11 extended=11 err=database disk image is malformed

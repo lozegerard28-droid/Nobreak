@@ -1,0 +1,88 @@
+=================================================================
+==30527==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x525000002080 at pc 0x7b2ec6224303 bp 0x7ffdeeb825d0 sp 0x7ffdeeb81d78
+WRITE of size 8023 at 0x525000002080 thread T0
+    #0 0x7b2ec6224302 in memcpy ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors_memintrinsics.inc:115
+    #1 0x5a6a0ceeb232 in memcpy /usr/include/x86_64-linux-gnu/bits/string_fortified.h:29
+    #2 0x5a6a0ceeb232 in fts3ColumnlistCopy sqlite-amalgamation-3540000/sqlite3.c:197047
+    #3 0x5a6a0ceeb749 in fts3PoslistMerge sqlite-amalgamation-3540000/sqlite3.c:197183
+    #4 0x5a6a0cefd96e in fts3PoslistNearMerge sqlite-amalgamation-3540000/sqlite3.c:197370
+    #5 0x5a6a0cefd96e in fts3EvalNearTrim sqlite-amalgamation-3540000/sqlite3.c:200187
+    #6 0x5a6a0cfb4699 in fts3EvalNearTest sqlite-amalgamation-3540000/sqlite3.c:200449
+    #7 0x5a6a0cfb4699 in fts3EvalTestExpr sqlite-amalgamation-3540000/sqlite3.c:200483
+    #8 0x5a6a0d105471 in sqlite3Fts3EvalTestDeferred sqlite-amalgamation-3540000/sqlite3.c:200600
+    #9 0x5a6a0d10b6ce in fts3EvalNext sqlite-amalgamation-3540000/sqlite3.c:200630
+    #10 0x5a6a0d10b6ce in fts3NextMethod sqlite-amalgamation-3540000/sqlite3.c:198161
+    #11 0x5a6a0d162639 in fts3FilterMethod sqlite-amalgamation-3540000/sqlite3.c:198310
+    #12 0x5a6a0d095c1a in sqlite3VdbeExec sqlite-amalgamation-3540000/sqlite3.c:104936
+    #13 0x5a6a0d099909 in sqlite3Step sqlite-amalgamation-3540000/sqlite3.c:94146
+    #14 0x5a6a0d099909 in sqlite3_step sqlite-amalgamation-3540000/sqlite3.c:94207
+    #15 0x5a6a0d1b108c in sqlite3_format_query_result sqlite-amalgamation-3540000/shell.c:4083
+    #16 0x5a6a0d1c1e11 in shell_exec sqlite-amalgamation-3540000/shell.c:28648
+    #17 0x5a6a0d1c8711 in runOneSqlLine sqlite-amalgamation-3540000/shell.c:38335
+    #18 0x5a6a0d1dc153 in process_input sqlite-amalgamation-3540000/shell.c:38531
+    #19 0x5a6a0d1df87a in main sqlite-amalgamation-3540000/shell.c:39683
+    #20 0x7b2ec5e571c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #21 0x7b2ec5e5728a in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #22 0x5a6a0ceb4024 in _start (/tmp/bug49-273/sqlite3_354_asan+0x64024) (BuildId: f5593ba785dde4ff9cbe6d71e9322ec2e1523bd3)
+
+0x525000002080 is located 0 bytes after 8064-byte region [0x525000000100,0x525000002080)
+allocated by thread T0 here:
+    #0 0x7b2ec62269c7 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0x5a6a0cf731b7 in sqlite3MemMalloc sqlite-amalgamation-3540000/sqlite3.c:28393
+    #2 0x5a6a0cf0ec08 in mallocWithAlarm sqlite-amalgamation-3540000/sqlite3.c:32087
+    #3 0x5a6a0cf0ec08 in sqlite3Malloc sqlite-amalgamation-3540000/sqlite3.c:32112
+    #4 0x5a6a0cf22c52 in sqlite3_malloc64 sqlite-amalgamation-3540000/sqlite3.c:32136
+    #5 0x5a6a0d1509db in fts3TermSelectMerge sqlite-amalgamation-3540000/sqlite3.c:197791
+    #6 0x5a6a0d1509db in fts3TermSelect sqlite-amalgamation-3540000/sqlite3.c:198090
+    #7 0x5a6a0d151a2a in fts3EvalPhraseLoad sqlite-amalgamation-3540000/sqlite3.c:199244
+    #8 0x5a6a0d151a2a in fts3EvalPhraseStart sqlite-amalgamation-3540000/sqlite3.c:199422
+    #9 0x5a6a0d15779a in fts3EvalStartReaders sqlite-amalgamation-3540000/sqlite3.c:199804
+    #10 0x5a6a0d15781f in fts3EvalStartReaders sqlite-amalgamation-3540000/sqlite3.c:199806
+    #11 0x5a6a0d162563 in fts3EvalStart sqlite-amalgamation-3540000/sqlite3.c:200132
+    #12 0x5a6a0d162563 in fts3FilterMethod sqlite-amalgamation-3540000/sqlite3.c:198270
+    #13 0x5a6a0d095c1a in sqlite3VdbeExec sqlite-amalgamation-3540000/sqlite3.c:104936
+    #14 0x5a6a0d099909 in sqlite3Step sqlite-amalgamation-3540000/sqlite3.c:94146
+    #15 0x5a6a0d099909 in sqlite3_step sqlite-amalgamation-3540000/sqlite3.c:94207
+    #16 0x5a6a0d1b108c in sqlite3_format_query_result sqlite-amalgamation-3540000/shell.c:4083
+    #17 0x5a6a0d1c1e11 in shell_exec sqlite-amalgamation-3540000/shell.c:28648
+    #18 0x5a6a0d1c8711 in runOneSqlLine sqlite-amalgamation-3540000/shell.c:38335
+    #19 0x5a6a0d1dc153 in process_input sqlite-amalgamation-3540000/shell.c:38531
+    #20 0x5a6a0d1df87a in main sqlite-amalgamation-3540000/shell.c:39683
+    #21 0x7b2ec5e571c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #22 0x7b2ec5e5728a in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #23 0x5a6a0ceb4024 in _start (/tmp/bug49-273/sqlite3_354_asan+0x64024) (BuildId: f5593ba785dde4ff9cbe6d71e9322ec2e1523bd3)
+
+SUMMARY: AddressSanitizer: heap-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors_memintrinsics.inc:115 in memcpy
+Shadow bytes around the buggy address:
+  0x525000001e00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x525000001e80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x525000001f00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x525000001f80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x525000002000: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+=>0x525000002080:[fa]fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x525000002100: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x525000002180: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x525000002200: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x525000002280: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x525000002300: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==30527==ABORTING
+Aborted

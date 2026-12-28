@@ -1,0 +1,406 @@
+From 029446353f9aab20a044a54911628064391912f9 Mon Sep 17 00:00:00 2001
+From: dan <Dan Kennedy>
+Date: Sat, 19 Dec 2026 15:55:41 +0000
+Subject: [PATCH] More thoroughly enforce 0xFFFFFFFE as the largest allowable
+ page number. Fix for bug 17 of [bugs:af2938a8e08039e | anthropic-20261216].
+
+FossilOrigin-Name: ed2d21e4638ca33db7016ba39f21948edbab00ddd228c0758d8a40de845915b6
+---
+ manifest           | 30 ++++++++++----------
+ manifest.uuid      |  2 +-
+ src/btree.c        |  4 +++
+ src/dbpage.c       |  2 +-
+ src/pager.c        |  3 ++
+ src/pragma.c       |  2 +-
+ src/sqliteInt.h    |  8 ++++++
+ src/sqliteLimit.h  |  3 +-
+ src/wal.c          | 11 +++++---
+ test/corruptN.test | 65 ++++++++++++++++++++++++++++++++++++++++++++
+ test/misc007.sql   | 68 ++++++++++++++++++++++++++++++++++++++++++++++
+ 11 files changed, 175 insertions(+), 23 deletions(-)
+
+diff --git a/manifest b/manifest
+index ebbf89a854..a57322120e 100644
+--- a/manifest
++++ b/manifest
+@@ -1,5 +1,5 @@
+-C In\sFTS3/4:\scompute\ssegment\sleaf\sentry\ssizes\susing\si64\sand\sreject\sentries\stoo\slarge\sfor\sthe\sleaf\sbuffer,\sto\sprevent\san\sinteger\soverflow\sand\ssubsequent\sbuffer\soverwrite\swhen\smerging\ssegments\sfrom\sa\smalformed\sdb.\sAddresses\s[bugs:af2938a8e08039e|anthropic-20261216\sbug\s23].
+-D 2026-12-19T15:02:30.937
++C More\sthoroughly\senforce\s0xFFFFFFFE\sas\sthe\slargest\sallowable\spage\snumber.\sFix\sfor\sbug\s17\sof\s[bugs:af2938a8e08039e\s|\santhropic-20261216].
++D 2026-12-19T15:55:41.928
+ F .fossil-settings/binary-glob 61195414528fb3ea9693577e1980230d78a1f8b0a54c78cf1b9b24d0a409ed6a x
+ F .fossil-settings/empty-dirs dbb81e8fc0401ac46a1491ab34a7f2c7c0452f2f06b54ebb845d024ca8283ef1
+ F .fossil-settings/ignore-glob 35175cdfcf539b2318cb04a9901442804be81cd677d8b889fcc9149c21f239ea
+@@ -776,7 +776,7 @@ F src/auth.c b5ece4e1edccad082c0332fa0087df225473bae0feea9269f824312201377185
+ F src/backup.c 3e6a9b182897b73025a4a2e8a153c8d2f0855fd0c2234c7ede2560e0f9f0ab66
+ F src/bitvec.c e242d4496774dfc88fa278177dd23b607dce369ccafb3f61b41638eea2c9b399
+ F src/btmutex.c 8a6878fcbb95b37021e4ec20d72efeb197d1b114915af73239f1b1f638b3b844
+-F src/btree.c bd8aa520c7b03e032edb3eed2a77f6a18c62c87c68903604b25f9ab473be9365
++F src/btree.c 02d8a7842f8a23a8dc8f90281af4c7da9205277fa72de26ccbe447567c69b9ae
+ F src/btree.h 2ee0ddfdf4f8530ad1d46afffd7da21a0e243bfab10973011ac6f6b7fb4109a1
+ F src/btreeInt.h df956bca48cd49d2a38886bc3b02045c039e8a16353f86fccd116c6487f79d82
+ F src/build.c 90510025b37d9b9699cdb354f5b560bb9a9d249f7b3b8788347daa4a64647d38
+@@ -784,7 +784,7 @@ F src/callback.c 3605bbf02bd7ed46c79cd48346db4a32fc51d67624400539c0532f4eead804a
+ F src/carray.c 7e922b672ea82f83822baad092a0d4fd9b0074d1be2fa7d15cceeb8792212b2c
+ F src/complete.c 9649b151d4117bc378e712fe19e68989edc62727bb5ef5265229d1fc391598a1
+ F src/date.c 5f8f229831ac3f3977db5edd970bd2dd8a00da9a0003f8950a373d0284836b50
+-F src/dbpage.c c2916c0acf065dfb12a98ef6ea2750ddbab40df2e772756b94c87b5697b2f306
++F src/dbpage.c db7ea6943a4d5b85c08fbdc805152b698ef6e1c507637862755177932337b0c0
+ F src/dbstat.c 87865b1d8493d1d39d537d55e32e0a5a81ab3aee753c0fa4a787e779341a4b7e
+ F src/delete.c f3f07c1fb6ac87fac2425d48fd40ecb2f24a4495a9966f5a939668d3576916c8
+ F src/expr.c b935a42504987de2989badb1e65484e075a6480e7c1899fb195e9a740f73b21b
+@@ -824,13 +824,13 @@ F src/os_setup.h 8efc64eda6a6c2f221387eefc2e7e45fd5a3d5c8337a7a83519ba4fbd2957ae
+ F src/os_unix.c 086a30642d3c83790e1d8462b9831ffed7140c50a11e76b75606e5031347f44c
+ F src/os_win.c fed2d8891c559feb141d39d3bcdd2dfffbf899b3f9ac1ef284edf64b0954a990
+ F src/os_win.h bc7792c60f1d990f651b6bc9e2f417738f49586de7b06ab64644c48fb653f352
+-F src/pager.c f99cc8a0e86bb63ea9527e8c06951ebdea8eae80259e194b6d36675dfa085be5
++F src/pager.c 7c7d42d7095921f78c4d962298d264c954e5cd7cc49c4bfa1eb1e86e3d158f4a
+ F src/pager.h 53cabc1fd881a9c078eab7db6c233bc0ed29d8938fc05585f0e75e80d905d308
+ F src/parse.y bcbb2984456a806d0324809fc74a14bd3da9a1d856fed59116f8940a7b4ebee4
+ F src/pcache.c 588cc3c5ccaaadde689ed35ce5c5c891a1f7b1f4d1f56f6cf0143b74d8ee6484
+ F src/pcache.h 00c5797ddf546ee0fe2828d7f75d1afbf1b40ba054f362905326c5ccca15e60c
+ F src/pcache1.c 93d9497272b214d25d82495db10b662b1c718050dea749d7cfe60b8e0cb0e4c2
+-F src/pragma.c 525b8ab5d510cbff4bab49341162f00e7ae5cbd84046f0d13b815e0941101ea5
++F src/pragma.c e7ed8cc2eaaf53112fd6ea6737186373a58d3c2b9fa664cb21ff98e0b3690d03
+ F src/prepare.c 64b1b4efc6c02c77d848657407de0c3de359dbef8e5e88487c411c2c2adc1600
+ F src/printf.c 39902e3117dac804c4948eb12df73d6b4016b6c532310de4ebb56a66c271b2fe
+ F src/random.c 606b00941a1d7dd09c381d3279a058d771f406c5213c9932bbd93d5587be4b9c
+@@ -841,8 +841,8 @@ F src/shell.c.in c5a0e096ffc42da48bd026733a73ceb397943162fa58d11820405670c13cae5
+ F src/sqlite.h.in 7829e6680b5a27f6881e753710a57b635f38801d84a38987dcf3850868ecb426
+ F src/sqlite3.rc 015537e6ac1eec6c7050e17b616c2ffe6f70fca241835a84a4f0d5937383c479
+ F src/sqlite3ext.h 5e113c4c0442f2f1b3345d44cbe4b82fad45f2fc0c35f0ed4eef27fb8f1cb394
+-F src/sqliteInt.h d0aa0bf3dedd82e5e8eb7cc2ebfdd37fe8bea89451f99eb7e7c6cdfef9a52393
+-F src/sqliteLimit.h 5ede216957155d2b6cdeec7f6b83e797b8e39fe0ae4c9bbfb965c8e7cf27ccb9
++F src/sqliteInt.h bc5dceccc9ecac8e34bac76d6cda311233ec73f69b341053014d087542a80cc4
++F src/sqliteLimit.h e01e9e76339dcedf4b1bee956d1f1b038d54edce69a7f1677a8f95eae6a2d4c9
+ F src/status.c 0b1de6b7bd3a1804a24fec96242d20a22aa14632f0440dd6bfdc605601b7f6c5
+ F src/table.c 0f141b58a16de7e2fbe81c308379e7279f4c6b50eb08efeec5892794a0ba30d1
+ F src/tclsqlite.c ef6b69d919800d1b2d3e1b57a1a0e78872c3bddd413a4bc639a865226cf91b16
+@@ -915,7 +915,7 @@ F src/vdbetrace.c 49e689f751505839742f4a243a1a566e57d5c9eaf0d33bbaa26e2de3febf7b
+ F src/vdbevtab.c 63ef7d94e83ddc90adee99a3fc57b55d13757481afc7ed8ec0b1e3b80dfeebe9
+ F src/vtab.c c5af70144775e6538e3f3c389b21e110df65e2114887dccda3639418941f3fd4
+ F src/vxworks.h 9d18819c5235b49c2340a8a4d48195ec5d5afb637b152406de95a9436beeaeab
+-F src/wal.c 238d05fec434c81d8f403086c101c8056e2a25d70d2be2d6f668a800f83e67e0
++F src/wal.c 5b6b7e59bd8d668dff5ee90d4d813884fe31608a30a20e501e85fa125596c7a5
+ F src/wal.h c6251cfc1950643a976625ca452e46dc9b466b4f5dd2e85f244f29f79bf68ace
+ F src/walker.c 7af241c7394be7c72f1ad1e8f95f3eca00fd04c77b9b0d62cbbd2726abae1ae3
+ F src/where.c e1009c94af4848c424a432c4c42bf5b2a0a48ceb8cfd2a8f2641da4c770b078f
+@@ -1125,7 +1125,7 @@ F test/corruptJ.test 4d5ccc4bf959464229a836d60142831ef76a5aa4
+ F test/corruptK.test ac13504593d89d69690d45479547616ed12644d42b5cb7eeb2e759a76fc23dcb
+ F test/corruptL.test de43ef9e9c30c6d3614a56d9d38f407eedde7105b0d2756fbd32ba3b0f6cb3ac
+ F test/corruptM.test 7d574320e08c1b36caa3e47262061f186367d593a7e305d35f15289cc2c3e067
+-F test/corruptN.test 7b19453ec28cedffe15dee643650494619ebf92ba31690c0492e11a59d109c11
++F test/corruptN.test c7cae5231ec2c90807fd9b73dfdf22f4d5e0ec1c479016acc792d30ff28abef6
+ F test/cost.test 3786cd1cc6d1ab416004a1e39387fb0db0c8e259f46b0bce62cbdc328f2c55a0
+ F test/count.test cd4bd531066e8d77ef8fe1e3fc8253d042072e117ccab214b290cf83f1602249
+ F test/countofview.test 4088e461a10ee33e69803c177a69aa1d7bba81a9ffc2df66d76465a22ca7fdfc
+@@ -1569,7 +1569,7 @@ F test/misc003.sql 9b5e2d019e6c56607fd25a98ea1d36c6d57b2d23ad2c4d3e72772586ce2f2
+ F test/misc004.sql c51941aae5a432256577122fd8353e2e3a2d96727f6ce77a9176b227b215107f
+ F test/misc005.sql 558bc8d97c2fee443fba3dc6a4852580d773847f321109fad64cd4fc071d975c
+ F test/misc006.sql 262e9b070cf9cb0335006d714c245b7e0669209cb249a85f58efe729775f2f74
+-F test/misc007.sql 9eae78d278af01a6c9e3ce2e3dbc1efc4dabf33b3cf12c6f3bce631a75fa3c33
++F test/misc007.sql af890d78ba5a6d9fa604659540280355e3d81186ce11df5b12319a5f4adfdaee
+ F test/misc1.test e3e36262aff1bd9b8b9bf1eeb3af04adb3fc1e23f0a92dbff708bba9e939ace1
+ F test/misc2.test a1a3573cc02662becd967766021d6f16c54684d56df5f227481c7ef0d9df0bd0
+ F test/misc3.test 252118219f59672835c93da66679500f251e474f43e6aaecdc59a0794bb9c65b
+@@ -2362,8 +2362,8 @@ F tool/warnings-clang.sh bbf6a1e685e534c92ec2bfba5b1745f34fb6f0bc2a362850723a9ee
+ F tool/warnings.sh a554d13f6e5cf3760f041b87939e3d616ec6961859c3245e8ef701d1eafc2ca2
+ F tool/win/sqlite.vsix deb315d026cc8400325c5863eef847784a219a2f
+ F tool/winmain.c 00c8fb88e365c9017db14c73d3c78af62194d9644feaf60e220ab0f411f3604c
+-P 01486d95f067a2913f364feb46fb072c347cc20a48abcfbf878567708b9f6baa
+-R 365e67ccbd4e7fe9f86d35112a3c399e
+-U stephan
+-Z 0143924861edef3b5f88bd295e43615d
++P 74d25345e9b8ad0298cbf8ac93ad93d99428e3d7471f0744300cb18320a339e2
++R 0fb208ba127beee147e723d19e069332
++U dan
++Z 29384e624f36c6e7e09ad86469acb2d3
+ # Remove this line to create a well-formed Fossil manifest.
+diff --git a/manifest.uuid b/manifest.uuid
+index b5ae39eb08..41cd9b04fd 100644
+--- a/manifest.uuid
++++ b/manifest.uuid
+@@ -1 +1 @@
+-74d25345e9b8ad0298cbf8ac93ad93d99428e3d7471f0744300cb18320a339e2
++ed2d21e4638ca33db7016ba39f21948edbab00ddd228c0758d8a40de845915b6
+diff --git a/src/btree.c b/src/btree.c
+index 2e82508cbf..91d589ec5a 100644
+--- a/src/btree.c
++++ b/src/btree.c
+@@ -3442,6 +3442,10 @@ static int lockBtree(BtShared *pBt){
+                                    pageSize-usableSize);
+       return rc;
+     }
++    if( nPageFile>SQLITE_MAX_PGNO ){
++      rc = SQLITE_CORRUPT_BKPT;
++      goto page1_init_failed;
++    }
+     if( nPage>nPageFile ){
+       if( sqlite3WritableSchema(pBt->db)==0 ){
+         rc = SQLITE_CORRUPT_BKPT;
+diff --git a/src/dbpage.c b/src/dbpage.c
+index a950845125..1a4397ef02 100644
+--- a/src/dbpage.c
++++ b/src/dbpage.c
+@@ -401,7 +401,7 @@ static int dbpageUpdate(
+     }
+   }
+   pBt = pTab->db->aDb[iDb].pBt;
+-  if( pgno64<1 || pgno64>4294967294U || NEVER(pBt==0) ){
++  if( pgno64<1 || pgno64>SQLITE_MAX_PGNO || NEVER(pBt==0) ){
+     zErr = "bad page number";
+     goto update_fail;
+   }
+diff --git a/src/pager.c b/src/pager.c
+index 2687b12352..b9fc46cfe8 100644
+--- a/src/pager.c
++++ b/src/pager.c
+@@ -1680,6 +1680,9 @@ static int readJournalHdr(
+   ){
+     return rc;
+   }
++  if( *pDbSize>SQLITE_MAX_PGNO ){
++    return SQLITE_DONE;
++  }
+ 
+   if( pPager->journalOff==0 ){
+     u32 iPageSize;               /* Page-size field of journal header */
+diff --git a/src/pragma.c b/src/pragma.c
+index a36832e52e..12fd147026 100644
+--- a/src/pragma.c
++++ b/src/pragma.c
+@@ -684,7 +684,7 @@ void sqlite3Pragma(
+     }else{
+       if( zRight && sqlite3DecOrHexToI64(zRight,&x)==0 ){
+         if( x<0 ) x = 0;
+-        else if( x>0xfffffffe ) x = 0xfffffffe;
++        else if( x>SQLITE_MAX_PGNO ) x = SQLITE_MAX_PGNO;
+       }else{
+         x = 0;
+       }
+diff --git a/src/sqliteInt.h b/src/sqliteInt.h
+index d487246400..d2a90cf8e4 100644
+--- a/src/sqliteInt.h
++++ b/src/sqliteInt.h
+@@ -1713,6 +1713,14 @@ typedef int (*sqlite3_xauth)(void*,int,const char*,const char*,const char*,
+ */
+ #define SQLITE_MAX_DB (SQLITE_MAX_ATTACHED+2)
+ 
++/*
++** The largest page number that can ever be valid. Unlike
++** SQLITE_MAX_PAGE_COUNT, this may not be changed at compile-time. A
++** database, wal or journal file that contains a page number larger
++** than this is corrupt.
++*/
++#define SQLITE_MAX_PGNO 0xfffffffe /* 4294967294 */
++
+ /*
+ ** Each database connection is an instance of the following structure.
+ */
+diff --git a/src/sqliteLimit.h b/src/sqliteLimit.h
+index adc4d8229e..6c193c9025 100644
+--- a/src/sqliteLimit.h
++++ b/src/sqliteLimit.h
+@@ -237,13 +237,14 @@
+ # define SQLITE_MAX_DEFAULT_PAGE_SIZE SQLITE_DEFAULT_PAGE_SIZE
+ #endif
+ 
+-
+ /*
+ ** Maximum number of pages in one database file.
+ **
+ ** This is really just the default value for the max_page_count pragma.
+ ** This value can be lowered (or raised) at run-time using the
+ ** max_page_count macro.
++**
++** In practice, the hard limit for this value is 0xfffffffe.
+ */
+ #ifndef SQLITE_MAX_PAGE_COUNT
+ # define SQLITE_MAX_PAGE_COUNT 0xfffffffe /* 4294967294 */
+diff --git a/src/wal.c b/src/wal.c
+index 9ede17c6c7..29fa6171c5 100644
+--- a/src/wal.c
++++ b/src/wal.c
+@@ -1039,6 +1039,7 @@ static int walDecodeFrame(
+   int nativeCksum;                /* True for native byte-order checksums */
+   u32 *aCksum = pWal->hdr.aFrameCksum;
+   u32 pgno;                       /* Page number of the frame */
++  u32 nTruncate;                  /* Value of db size field */
+   assert( WAL_FRAME_HDRSIZE==24 );
+ 
+   /* A frame is only valid if the salt values in the frame-header
+@@ -1048,10 +1049,12 @@ static int walDecodeFrame(
+     return 0;
+   }
+ 
+-  /* A frame is only valid if the page number is greater than zero.
+-  */
++  /* A frame is only valid if the page number is between 1 and
++  ** SQLITE_MAX_PGNO, inclusive. The "truncate" field must be
++  ** between 0 and SQLITE_MAX_PGNO.  */
+   pgno = sqlite3Get4byte(&aFrame[0]);
+-  if( pgno==0 ){
++  nTruncate = sqlite3Get4byte(&aFrame[4]);
++  if( pgno==0 || pgno>SQLITE_MAX_PGNO || nTruncate>SQLITE_MAX_PGNO ){
+     return 0;
+   }
+ 
+@@ -1080,7 +1083,7 @@ static int walDecodeFrame(
+   ** and the new database size.
+   */
+   *piPage = pgno;
+-  *pnTruncate = sqlite3Get4byte(&aFrame[4]);
++  *pnTruncate = nTruncate;
+   return 1;
+ }
+ 
+diff --git a/test/corruptN.test b/test/corruptN.test
+index 3f64217cdf..d84d246f0b 100644
+--- a/test/corruptN.test
++++ b/test/corruptN.test
+@@ -389,4 +389,69 @@ foreach {tn iPage nBlob nLocal bPast} {
+   } {1}
+ }
+ 
++#-------------------------------------------------------------------------
++# 2026-12-16 OSS Scanner report bug 17
++#
++# A database file that is 0xFFFFFFFF pages in size is corrupt, as that is
++# one page larger than the largest valid database.  It used to be that
++# committing a transaction on such a database discarded all pages from the
++# cache, including those in use by other statements.
++#
++# The test uses a 2TB sparse file, so only run it on Linux.  And skip it if
++# the file-system does not support files that large.
++#
++if {$::tcl_platform(os)=="Linux"} {
++  foreach {tn nPg res} {
++    1 0xFFFFFFFE {0 {0 10}}
++    2 0xFFFFFFFF {1 {database disk image is malformed}}
++  } {
++    reset_db
++    do_execsql_test 9.$tn.0 {
++      PRAGMA page_size = 512;
++      PRAGMA auto_vacuum = 0;
++      CREATE TABLE u(a);
++      CREATE TABLE p(b);
++      CREATE TABLE t(b);
++      INSERT INTO u VALUES(1);
++      WITH s(i) AS (SELECT 1 UNION ALL SELECT i+1 FROM s WHERE i<10)
++        INSERT INTO p SELECT 'p' || hex(zeroblob(50)) FROM s;
++      WITH s(i) AS (SELECT 1 UNION ALL SELECT i+1 FROM s WHERE i<140)
++        INSERT INTO t SELECT 't' || hex(zeroblob(50)) FROM s;
++    }
++    db close
++
++    set bSparse [expr {![catch {
++      set fd [open test.db r+]
++      chan truncate $fd [expr {$nPg * wide(512)}]
++    }]}]
++    catch { close $fd }
++
++    # Scan table p.  At the second row, update u and then read all of t.
++    # Return the number of rows visited that do not belong to table p,
++    # followed by the total number of rows visited.
++    if {$bSparse} {
++      do_test 9.$tn.1 {
++        sqlite3 db test.db
++        set nBad 0
++        set nRow 0
++        set rc [catch {
++          db eval { SELECT substr(b,1,1) AS c FROM p } {
++            if {$c!="p"} { incr nBad }
++            if {[incr nRow]==2} {
++              db eval { UPDATE u SET a=a+1 }
++              db eval { SELECT count(*) FROM t }
++            }
++          }
++          list $nBad $nRow
++        } msg]
++        list $rc $msg
++      } $res
++    }
++
++    # Do not leave a 2TB file lying around.
++    catch { db close }
++    forcedelete test.db
++  }
++}
++
+ finish_test
+diff --git a/test/misc007.sql b/test/misc007.sql
+index 78082c941b..db20e20505 100644
+--- a/test/misc007.sql
++++ b/test/misc007.sql
+@@ -692,3 +692,71 @@ PRAGMA writable_schema=RESET;
+ VACUUM;
+ .check --glob '*rror near line *: no such table: main.r_rowid*'
+ .endif /* capable('rtree') */
++
++------------------------------------------------------------------------------
++-- 2026-12-16 OSS Scanner report bug 17
++--
++-- A corrupt *-wal or hot *-journal file may claim that the database is
++-- 0xFFFFFFFF pages in size.  When the next transaction committed, the
++-- limit passed to the page cache to truncate it, size+1, used to wrap
++-- around to 0.  That discarded every page in the cache, including those
++-- in use by other statements.  Below, the UPDATE and count(*) are run part
++-- way through a scan of p.  The scan used to go on to return rows of t.
++--
++-- Refusing to use the corrupt file is also acceptable, so long as no row
++-- of t is returned by the scan of p.
++--
++.if capable('unsafe') AND NOT capable('OMIT_WAL')
++.mode --reset list
++.open --new misc007-17.db
++PRAGMA page_size=512;
++PRAGMA auto_vacuum=0;
++CREATE TABLE u(a);
++CREATE TABLE p(b);
++CREATE TABLE t(b);
++INSERT INTO u VALUES(1);
++WITH RECURSIVE s(i) AS (SELECT 1 UNION ALL SELECT i+1 FROM s WHERE i<10)
++  INSERT INTO p SELECT 'p' || hex(zeroblob(50)) FROM s;
++WITH RECURSIVE s(i) AS (SELECT 1 UNION ALL SELECT i+1 FROM s WHERE i<140)
++  INSERT INTO t SELECT 't' || hex(zeroblob(50)) FROM s;
++
++-- A hot journal with no records, for a database of 0xFFFFFFFF pages.
++--
++.open :memory:
++.testcase 1300
++SELECT writefile('misc007-17.db-journal',
++  unhex('d9d505f920a163d7' || '00000000' || '00000000' || 'ffffffff'
++     || '00000200' || '00000200') || zeroblob(484));
++.check 512
++.open misc007-17.db
++.testcase 1310
++SELECT substr(b,1,1), CASE WHEN rowid=2 THEN
++    tryeval('UPDATE u SET a=a+1') || tryeval('SELECT count(*) FROM t')
++  END FROM p;
++.check --notglob '*t|*'
++.testcase 1320
++SELECT count(*) FROM p WHERE b GLOB 'p*';
++.check 10
++
++-- A wal file holding one frame, for page 2 (the root of u).  The frame
++-- commits a database of 0xFFFFFFFF pages.
++--
++.testcase 1325
++PRAGMA journal_mode=wal;
++.check wal
++.open :memory:
++.testcase 1330
++SELECT writefile('misc007-17.db-wal',
++  unhex('377f0683002de21800000200000000001111111122222222'
++     || '2715dbe8f010d7c3'
++     || '00000002ffffffff1111111122222222cf2b5d040343e228'
++     || '0d0000000101fc0001fc') || zeroblob(498) || unhex('02010209'));
++.check 568
++.open misc007-17.db
++.testcase 1340
++SELECT substr(b,1,1), CASE WHEN rowid=2 THEN
++    tryeval('UPDATE u SET a=a+1') || tryeval('SELECT count(*) FROM t')
++  END FROM p;
++.check --notglob '*t|*'
++.open :memory:
++.endif /* capable('unsafe') AND NOT capable('OMIT_WAL') */

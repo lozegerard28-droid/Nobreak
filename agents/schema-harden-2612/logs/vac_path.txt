@@ -1,0 +1,10 @@
+# hot journal (hj.db + hj.db-journal), READONLY SELECT / VACUUM main INTO
+count: prepare rc=8 err=attempt to write a readonly database
+vac: rc=8 err=attempt to write a readonly database
+# forged -wal (hj2.db + hj2.db-wal), READONLY SELECT / VACUUM main INTO
+count: prepare rc=0 step rc=100 n=10 err=not an error
+vac: rc=1 err=output file already exists
+count: prepare rc=0 step rc=100 n=10 err=not an error
+vac: rc=0 err=not an error
+count: prepare rc=11 err=database disk image is malformed
+vac: rc=11 err=database disk image is malformed

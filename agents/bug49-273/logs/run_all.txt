@@ -1,0 +1,60 @@
+== 0. builds + pocs
+== 1. statique 27.3 : garde 85afd8e291 (12/06) presente, correctif d829805113 (18/12) absent
+  fts3EvalNearTrim=0x19e8d5054 fts3PoslistPhraseMerge=0x19e8d2158 fts3PoslistMerge=0x19e8d1ba8
+    boucle 0x19e8d1e6c: GARDE PRESENTE: 0x19e8d1e5c subs x12, x8, x11 ; 0x19e8d1e60 b.mi #0x19e8d1ea0 -> cible 0x19e8d1ea0 (mov x8, x11)
+    boucle 0x19e8d2410: GARDE PRESENTE: 0x19e8d2400 subs x9, x8, x21 ; 0x19e8d2404 b.mi #0x19e8d242c -> cible 0x19e8d242c (mov x8, x21)
+  VERDICT garde 85afd8e291 (12/06/2026, delta negatif refuse): PRESENTE
+  appel fts3PoslistMerge a 0x19e8d510c ; 5 instructions avant : mov x0, sp | add x1, sp, #0x28 | add x2, sp, #0x10
+  VERDICT correctif d829805113 (18/12/2026, pEnd/pRc) : ABSENT (appel a 3 arguments, pas de pEnd)
+  VERDICT GLOBAL: bug 49 APPLICABLE en 27.3 (comme 3.54.0/3.55.0 avant d829805113)
+  ok   garde presente dans fts3PoslistMerge (b.mi -> mov x8, x11)
+  ok   garde presente dans fts3PoslistPhraseMerge (b.mi -> mov x8, x21)
+  ok   VERDICT garde : PRESENTE
+  ok   correctif 18/12 absent (appel fts3PoslistMerge a 3 arguments, pas de pEnd)
+  ok   VERDICT GLOBAL : bug 49 APPLICABLE en 27.3
+== 2. Labo A - test amont 2.1 (racine 99 o, debordement 1 o)
+  3.54.0 ASan rc=134 : WRITE of size 1 at 0x5060000010e0 thread T0
+  ok   3.54.0 WRITE of size 1 apres une region de 64 o (fts3PoslistMerge)
+  3.55.0 ASan rc=134 : WRITE of size 1 at 0x506000001140 thread T0
+  ok   3.55.0 WRITE of size 1 apres une region de 64 o (fts3PoslistMerge)
+  3.53.0 ASan rc=0 (temoin sans garde) -> 1
+  ok   3.53.0 : inerte (rc 0, aucun rapport ASan, 1 ligne rendue)
+== 3. Labo B - test amont 2.2 (racine 701 o, WRITE 323 o)
+  3.54.0 ASan rc=134 : WRITE of size 323 at 0x513000002670 thread T0 / 0x513000002670 is located 0 bytes after 368-byte region [0x513000002500,0x513000002670)
+  ok   3.54.0 WRITE of size 323 apres une region de 368 o (fts3ColumnlistCopy <- fts3PoslistMerge)
+  3.55.0 ASan rc=134 : WRITE of size 323 at 0x513000002670 thread T0 / 0x513000002670 is located 0 bytes after 368-byte region [0x513000002500,0x513000002670)
+  ok   3.55.0 WRITE of size 323 apres une region de 368 o (fts3ColumnlistCopy <- fts3PoslistMerge)
+  3.53.0 ASan rc=0 -> 1
+  ok   3.53.0 : inerte (rc 0, aucun rapport ASan)
+  3.54.0 sans le garde (controle negatif) rc=0 -> 1
+  ok   controle : 3.54.0 sans garde = inerte (le garde est le declencheur)
+== 4. Labo C - taille du debordement pilotee par la racine (N=1000, N=8000)
+  N=1000 rc=134 : WRITE of size 1023 at 0x51900001cba8 thread T0 / 0x51900001cba8 is located 0 bytes after 1064-byte region [0x51900001c780,0x51900001cba8)
+  N=8000 rc=134 : WRITE of size 8023 at 0x525000002080 thread T0 / 0x525000002080 is located 0 bytes after 8064-byte region [0x525000000100,0x525000002080)
+  ok   N=1000 : WRITE of size 1023 apres 1064 o
+  ok   N=8000 : WRITE of size 8023 apres 8064 o
+  ok   3.55.0 ASan N=1000 : meme WRITE 1023 (1064 o)
+  ok   table fts3 (pas fts4) : meme WRITE 323
+== 5. Labo D - traces 3.54.0 (tampon, VACUUM, memcpy)
+  [T] TermSelectMerge alloc nDoclist=343 size=354 ptr=0x513000002508
+  [T] TermSelectMerge alloc nDoclist=346 size=357 ptr=0x5130000026c8
+  [T] nearTrim IN nNear=10 nParam1=11 nParam2=11 pList=0x5130000026c9 nList=345 paPoslist=0x513000002509 pnToken=1 nt=1
+  [T] nearMerge aTmp=0x51a000003688 len1=331 len2=332
+  [T] nearTrim OUT res=1 written=333
+  [T] nearTrim IN nNear=10 nParam1=11 nParam2=11 pList=0x513000002509 nList=342 paPoslist=0x5130000026c9 pnToken=1 nt=1
+  [T] nearMerge aTmp=0x51a000003688 len1=331 len2=331
+  [T] colcopy n=323 dst=0x513000002655 src=0x51a00000368f hex=080808040807050703060505070307060807060508070307
+  ok   trace : aaOutput[0] = malloc(nDoclist+11) = 354 o (nDoclist=343)
+  ok   trace : colcopy n=323 (memcpy du debordement)
+  ok   trace : deux passes fts3EvalNearTrim (nNear=10)
+== 6. Labo E - sans ASan (connexion READONLY fraiche) : corruption du tas
+  3.54.0 non-ASan rc=134 : munmap_chunk(): invalid pointer
+  ok   3.54.0 non-ASan : arret allocateur (munmap_chunk / invalid pointer)
+  3.55.0 non-ASan rc=134 : munmap_chunk(): invalid pointer
+  ok   3.55.0 non-ASan : arret allocateur (munmap_chunk / invalid pointer)
+== 7. Labo F - chemin chaine : VACUUM main INTO READONLY + ligne sqlite_schema forgee
+  3.54.0 ASan VACUUM rc=134 : WRITE of size 323 at 0x513000001870 thread T0
+  ok   VACUUM READONLY : WRITE of size 323 (fts3ColumnlistCopy, sqlite3RunVacuum)
+  3.53.0 ASan VACUUM rc=0 -> 
+  ok   3.53.0 VACUUM : rc 0, aucun rapport ASan, base de sortie creee
+== done: ALL OK

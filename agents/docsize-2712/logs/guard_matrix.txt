@@ -1,0 +1,19 @@
+N=1207 in-record-bytes=1 pad=  0: observed n1=n2=0 model value=0 (varint len=2, OOB bytes read=1) OK
+N=1207 in-record-bytes=1 pad=  1: observed n1=n2=1 model value=1 (varint len=2, OOB bytes read=1) OK
+N=1207 in-record-bytes=1 pad= 42: observed n1=n2=42 model value=42 (varint len=2, OOB bytes read=1) OK
+N=1207 in-record-bytes=1 pad= 65: observed n1=n2=65 model value=65 (varint len=2, OOB bytes read=1) OK
+N=1207 in-record-bytes=1 pad=127: observed n1=n2=127 model value=127 (varint len=2, OOB bytes read=1) OK
+N=1207 in-record-bytes=1 pad=128: observed n1=n2=128 model value=128 (varint len=9, OOB bytes read=8) OK
+N=1207 in-record-bytes=1 pad=129: observed n1=n2=541098369 model value=541098369 (varint len=9, OOB bytes read=8) OK
+N=1207 in-record-bytes=1 pad=200: observed n1=n2=304367816 model value=304367816 (varint len=9, OOB bytes read=8) OK
+N=1207 in-record-bytes=1 pad=255: observed n1=n2=2147483647 model value=2147483647 (varint len=9, OOB bytes read=8) OK
+N=1208 in-record-bytes=2 pad=  0: observed n1=n2=0 model value=0 (varint len=3, OOB bytes read=1) OK
+N=1208 in-record-bytes=2 pad= 65: observed n1=n2=65 model value=65 (varint len=3, OOB bytes read=1) OK
+N=1208 in-record-bytes=2 pad=127: observed n1=n2=127 model value=127 (varint len=3, OOB bytes read=1) OK
+N=1208 in-record-bytes=2 pad=128: observed n1=n2=128 model value=128 (varint len=9, OOB bytes read=7) OK
+N=1208 in-record-bytes=2 pad=255: observed n1=n2=2147483647 model value=2147483647 (varint len=9, OOB bytes read=7) OK
+N=1204 in-record-bytes=5 pad=  0: observed n1=n2=0 model value=0 (varint len=6, OOB bytes read=1) OK
+N=1204 in-record-bytes=5 pad= 65: observed n1=n2=65 model value=65 (varint len=6, OOB bytes read=1) OK
+N=1204 in-record-bytes=5 pad=128: observed n1=n2=128 model value=128 (varint len=9, OOB bytes read=4) OK
+N=1204 in-record-bytes=5 pad=255: observed n1=n2=536870911 model value=536870911 (varint len=9, OOB bytes read=4) OK
+matrix: 18 cases, 0 mismatches

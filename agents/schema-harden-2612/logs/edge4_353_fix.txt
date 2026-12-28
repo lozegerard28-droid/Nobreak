@@ -1,0 +1,8 @@
+== edge4 trusted_schema=0
+Q t4.v1 WHERE 0            rc=1 msg=unsafe use of virtual table "lg" rows=0 log=[xConnectlg]
+Q t4.v2 WHERE 0            rc=1 msg=unsafe use of virtual table "dbstat" rows=0 log=[]
+Q t4.table_info(f2)        rc=1 msg=unsafe use of virtual table "dbstat" rows=0 log=[]
+== edge4 trusted_schema=1
+Q t4.v1 WHERE 0            rc=0 msg= rows=0 log=[xConnectlg xBestIndex]
+Q t4.v2 WHERE 0            rc=1 msg=unsafe use of virtual table "dbstat" rows=0 log=[]
+Q t4.table_info(f2)        rc=1 msg=unsafe use of virtual table "dbstat" rows=0 log=[]

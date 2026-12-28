@@ -1,0 +1,1 @@
+journal(0xFFFFFFFF): scan rc=0 finalize=0 nBad=0 nRow=10 mid(update=0, countt=0)

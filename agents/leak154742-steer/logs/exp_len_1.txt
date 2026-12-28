@@ -1,0 +1,56 @@
+== n_x=100 n_src=1: value=103 nPos=51 nCopy=52 (expect block 333 bytes)
+   VACUUM rc=0 err=not an error | A 1 16 0x59ef4ec502a0
+F 2 0x59ef4ec502a0
+A 3 840 0x59ef4ec502c0
+A 4 128 0x59ef4ec50610
+A 5 40 0x59ef4ec506a0
+A 6 128 0x5
+   exfil block id=1 len=2 (281+nCopy=333 DIFF)
+   exfil block id=10 len=15 (281+nCopy=333 DIFF)
+   exfil block id=137438953473 len=12 (281+nCopy=333 DIFF)
+   exfil block id=274877906945 len=179 (281+nCopy=333 DIFF)
+== n_x=253 n_src=1: value=256 nPos=128 nCopy=130 (expect block 411 bytes)
+   VACUUM rc=0 err=not an error | A 1 16 0x63da1be522a0
+F 2 0x63da1be522a0
+A 3 840 0x63da1be522c0
+A 4 128 0x63da1be52610
+A 5 40 0x63da1be526a0
+A 6 128 0x6
+   exfil block id=1 len=3 (281+nCopy=411 DIFF)
+   exfil block id=10 len=15 (281+nCopy=411 DIFF)
+   exfil block id=137438953473 len=12 (281+nCopy=411 DIFF)
+   exfil block id=274877906945 len=411 (281+nCopy=411 OK)
+== n_x=509 n_src=1: value=512 nPos=256 nCopy=258 (expect block 539 bytes)
+   VACUUM rc=0 err=not an error | A 1 16 0x60ba4e17e2a0
+F 2 0x60ba4e17e2a0
+A 3 840 0x60ba4e17e2c0
+A 4 128 0x60ba4e17e610
+A 5 40 0x60ba4e17e6a0
+A 6 128 0x6
+   exfil block id=1 len=3 (281+nCopy=539 DIFF)
+   exfil block id=10 len=15 (281+nCopy=539 DIFF)
+   exfil block id=137438953473 len=12 (281+nCopy=539 DIFF)
+   exfil block id=274877906945 len=795 (281+nCopy=539 DIFF)
+== n_x=1021 n_src=1: value=1024 nPos=512 nCopy=514 (expect block 795 bytes)
+   VACUUM rc=0 err=not an error | A 1 16 0x5650358a12a0
+F 2 0x5650358a12a0
+A 3 840 0x5650358a12c0
+A 4 128 0x5650358a1610
+A 5 40 0x5650358a16a0
+A 6 128 0x5
+   exfil block id=1 len=3 (281+nCopy=795 DIFF)
+   exfil block id=10 len=15 (281+nCopy=795 DIFF)
+   exfil block id=137438953473 len=12 (281+nCopy=795 DIFF)
+   exfil block id=274877906945 len=1563 (281+nCopy=795 DIFF)
+== n_x=4093 n_src=1: value=4096 nPos=2048 nCopy=2050 (expect block 2331 bytes)
+   VACUUM rc=0 err=not an error | A 1 16 0x5559fe96b2a0
+F 2 0x5559fe96b2a0
+A 3 840 0x5559fe96b2c0
+A 4 128 0x5559fe96b610
+A 5 40 0x5559fe96b6a0
+A 6 128 0x5
+   exfil block id=1 len=3 (281+nCopy=2331 DIFF)
+   exfil block id=10 len=15 (281+nCopy=2331 DIFF)
+   exfil block id=137438953473 len=12 (281+nCopy=2331 DIFF)
+   exfil block id=274877906945 len=4050 (281+nCopy=2331 DIFF)
+   exfil block id=274877906946 len=2125 (281+nCopy=2331 DIFF)

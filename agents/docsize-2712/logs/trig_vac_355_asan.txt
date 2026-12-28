@@ -1,0 +1,1 @@
+VACUUM main INTO 'out_trig.db': rc=1 extended=1 err=trigger trsrc cannot reference objects in database main
