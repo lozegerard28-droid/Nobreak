@@ -1,0 +1,9 @@
+i4_distinct  rc=0   
+i4_hex       rc=0   
+i4_ctrl      rc=0   
+i4_reuse     rc=0   
+i5a_tables   rc=0   
+i5b_vdbe     rc=0   
+i1_rank      rc=0   
+i1_ctrl      rc=0   
+traps: i4_distinct i4_hex i4_ctrl i4_reuse i5a_tables i5b_vdbe i1_rank i1_ctrl

@@ -1,0 +1,18 @@
+== issue3_252 3.54.0 rc=-6 ==
+          defensive off
+1
+double free or corruption (out)
+
+== issue3_252 3.55.0 rc=1 ==
+          defensive off
+Error near line 13: fts5: corruption in table "ft_564"
+
+
+== issue4_338 3.54.0 rc=-6 ==
+          defensive off
+free(): invalid next size (normal)
+
+== issue4_338 3.55.0 rc=1 ==
+          defensive off
+Error near line 7: fts5: corruption in table "ft_off"
+

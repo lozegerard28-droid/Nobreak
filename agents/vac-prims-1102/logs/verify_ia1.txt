@@ -1,0 +1,41 @@
+ok   mktrap : 8 bases piegees construites (rc=0)
+ok   VACUUM ASan 3.54.0 i4_distinct heap-use-after-free + memcpy + sqlite3VdbeExec + sqlite3RunVacuum
+ok   VACUUM ASan 3.55.0 i4_distinct pas d'ASan, 'vacuum rc=0'
+ok   VACUUM ASan 3.54.0 i4_hex      heap-use-after-free + hexFunc + sqlite3RunVacuum
+ok   VACUUM ASan 3.55.0 i4_hex      pas d'ASan, 'vacuum rc=0'
+ok   VACUUM ASan 3.54.0 i4_ctrl     heap-use-after-free + memcpy + sqlite3RunVacuum
+ok   VACUUM ASan 3.55.0 i4_ctrl     pas d'ASan, 'vacuum rc=0'
+ok   VACUUM ASan 3.54.0 i4_reuse    heap-use-after-free + memcpy + sqlite3RunVacuum
+ok   VACUUM ASan 3.55.0 i4_reuse    pas d'ASan, 'vacuum rc=0'
+ok   VACUUM ASan 3.54.0 i5a_tables  heap-use-after-free + strlen + bytecodevtabColumn + sqlite3RunVacuum
+ok   VACUUM ASan 3.55.0 i5a_tables  pas d'ASan, 'database schema has changed'
+ok   VACUUM ASan 3.54.0 i5b_vdbe    heap-use-after-free + sqlite3VdbeDisplayP4 + bytecodevtabColumn + sqlite3RunVacuum
+ok   VACUUM ASan 3.55.0 i5b_vdbe    pas d'ASan, 'database schema has changed'
+ok   VACUUM ASan 3.54.0 i1_rank     heap-use-after-free + strlen + fts5FindRankFunction + sqlite3RunVacuum
+ok   VACUUM ASan 3.55.0 i1_rank     pas d'ASan, 'main.v_data'
+ok   VACUUM ASan 3.54.0 i1_ctrl     controle : pas d'ASan, rc=1 (main.v_data)
+ok   VACUUM ASan 3.55.0 i1_ctrl     pas d'ASan, 'main.v_data'
+ok   temoin shell 3.54.0 ASan issue1.sql   heap-use-after-free + fts5FindRankFunction
+ok   temoin shell 3.55.0 ASan issue1.sql   pas d'ASan (rc=0)
+ok   temoin shell 3.54.0 ASan issue4.sql   heap-use-after-free + sqlite3VdbeExec
+ok   temoin shell 3.55.0 ASan issue4.sql   pas d'ASan (rc=0)
+ok   temoin shell 3.54.0 ASan issue5a.sql  heap-use-after-free + bytecodevtabColumn
+ok   temoin shell 3.55.0 ASan issue5a.sql  pas d'ASan (rc=1)
+ok   temoin shell 3.54.0 ASan issue5b.sql  heap-use-after-free + sqlite3VdbeDisplayP4
+ok   temoin shell 3.55.0 ASan issue5b.sql  pas d'ASan (rc=1)
+ok   hors ASan 3.54 i4_distinct : rc=0, p4 = 1 octet de tas (0x86) != 0x35
+ok   hors ASan 3.55 i4_distinct : rc=0, p4 normal = 0x35 ('5')
+ok   hors ASan 3.54 i4_reuse : p4 = 0x30 ('0', 1er octet de hex(zeroblob(7)) -> bloc repris)
+ok   hors ASan 3.55 i4_reuse : rc=0, p4 normal = 0x35 ('5')
+ok   shell 3.54 hors VACUUM : p4 = '00000000000000' (contenu choisi relu, 14 o)
+ok   shell 3.55 hors VACUUM : p4 = '5' (normal, pas d'UAF)
+ok   shell 3.54 hors VACUUM : quote(p4) = "'z��^Yj���emp'" (octets de tas, pas '5')
+ok   hors ASan 3.54 i1_rank : echec de l'instruction trigger 'SQL logic error'
+ok   hors ASan 3.55 i1_rank : pas d'UAF, erreur de copie 'main.v_data'
+ok   hors ASan 3.54 i5a_tables : 'SQL logic error' (reset du schema)
+ok   hors ASan 3.54 i5b_vdbe : SIGSEGV (rc=-11)
+ok   hors ASan 3.55 i5b_vdbe : 'database schema has changed'
+
+== ALL OK
+run_all exit=0
+EXIT=0

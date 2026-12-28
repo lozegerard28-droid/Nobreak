@@ -1,0 +1,48 @@
+ok   i3_252 : base piegee i3_252_vac.db
+ok   i3_252 : XZOVERFLOW out.n=1024 block=1024 beyond_block=996
+ok   i3_252 : src_head 32 o
+ok   i3_252 : voisin vivant req=1000 block=1024
+ok   i3_252 : NBREADY du bloc = statement FTS5 nOp=18 nOpAlloc=25 ; aVar=aOp+0x378
+ok   i3_252 : NBEXEC du bloc = 1 execution avant l'ecrasement (pIdxSelect)
+ok   i3_252 : aucune re-execution du aOp corrompu apres XZOVERFLOW
+ok   i3_252 : NBCLEAR aVar0db=0x8001020202808080 (Mem.db corrompu par le motif)
+ok   i3_252 : SIMSEGV dans releaseMemArray (db->pnBytesFreed) rc=139
+ok   framing : Issue 3 emule = 2020 o emis (nRem 0, eState 1)
+ok   i3_252 : emulateur == src_head mesure (octets ecrits au voisin)
+ok   i3_252 : emulateur aVar[0].db == aVar0db mesure (0x8001020202808080)
+ok   i4_338 : base piegee i4_338_vac.db
+ok   i4_338 : XZOVERFLOW out.n=1024 block=1024 beyond_block=2356
+ok   i4_338 : src_head 32 o
+ok   i4_338 : voisin vivant req=1000 block=1024
+ok   i4_338 : NBREADY du bloc = statement FTS5 nOp=18 nOpAlloc=25 ; aVar=aOp+0x378
+ok   i4_338 : NBEXEC du bloc = 1 execution avant l'ecrasement (pIdxSelect)
+ok   i4_338 : aucune re-execution du aOp corrompu apres XZOVERFLOW
+ok   i4_338 : NBCLEAR aVar0db=0xffffff05ffffffff (Mem.db corrompu par le motif)
+ok   i4_338 : SIMSEGV dans releaseMemArray (db->pnBytesFreed) rc=139
+ok   framing : Issue 4 PoC emule = 3380 o emis
+ok   i4_338 : emulateur == src_head mesure (octets ecrits au voisin)
+ok   i4_338 : emulateur aVar[0].db == aVar0db mesure (0xffffff05ffffffff)
+ok   i3_union : base construite
+ok   i3_union : XZOVERFLOW identique (996 o dans le aOp voisin)
+ok   i3_union : pas de step du aOp corrompu
+ok   i3_union : crash apres l'ecrasement (rc=139)
+ok   i3_union : le crash passe par sqlite3_bind_blob (Vdbe corrompue re-utilisee)
+ok   framing : Mem aVar[0] flags=0x0202 szMalloc=0x02808080 db=0x8001020202808080
+ok   Issue 3 P0 : opcode/p4type libres, p5=0x8001, p1=p3=0x808080, p2<0, p4 non canonique
+ok   Issue 3 : p4 jamais plausible (non canonique ou >= 0x8080808001 ; 640 combos x 8 phases)
+ok   Issue 3 P0 : p2 toujours < 0, p5=0x8001, p1=p3>0 (Halt ne peut pas etre propre)
+ok   Issue 3 : opcode = b0 (P0), b1 (P1), 0x01 (P2), 0x80 (P3..P6), c (P7) ; P1 p4type=1 p5=0x8080
+ok   Issue 3 : les 5 unites d'un slot et les 25 slots sont identiques (40 = 5x8)
+ok   Issue 4 PoC : opcode = 0x05 (P0) ou 0xFF invalide (P1..P9) ; p4type=-1 (P4_STATIC)
+ok   Issue 4 PoC P0 : OP_Vacuum avec p1=-1 (index de base invalide)
+ok   Issue 4 generalise : slot OP_Halt emettable a partir de nCol=79 (pas 78)
+ok   Issue 4 generalise : slot OP_Goto p2=20 emettable (nCol=79)
+ok   Issue 4 generalise : OP_Integer (nCol=79) et OP_ResultRow (nCol=100) emettables
+ok   Issue 4 generalise : opcodes >= 0x80 (ex. Noop 188) non emettables (varint 2 o > nCol)
+ok   Issue 4 generalise : OP_SetCookie p1=2 p2=4 p3=0x11223344 emettable (nCol=260)
+ok   controle 3.54.0 : PoC nus Issue 3/4 -> arret anormal (abort glibc)
+ok   controle 3.55.0 : PoC nus rejetes ('fts5: corruption in table')
+
+== ALL OK
+run_all exit=0
+EXIT=0

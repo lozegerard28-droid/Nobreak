@@ -1,0 +1,2 @@
+open rc=0
+vacuum rc=1 ext=1 err=[SQL logic error]

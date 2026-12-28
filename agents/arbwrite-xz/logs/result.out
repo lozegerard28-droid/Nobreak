@@ -1,0 +1,6 @@
+ATK db=0x600000004000 db_aux=0x600000004380 v_aop=0x600000060000 v_nop=35 v_nopalloc=60 v_nmem=31 s0_aop=0x77e0bd8147f0 s0_nop=8 ns=1
+VACUUM rc=19 extended=19 err=FTS_SURVIVED
+STEP_S i=0 rc=100 buf=0x600000060000 len=2300 match_v_aop=1
+AOP_HEAD 48 00 00 00 77 07 00 00
+STEP_V rc=100 col0=1911 probe_calls=0 a0=0x0 a1=0x0 a2=0x0 ctx=(nil) match_at=0
+ARB_END probe_calls=0 match_at=0

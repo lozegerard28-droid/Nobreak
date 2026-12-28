@@ -1,0 +1,833 @@
+NBREADY p=0x7ba6950087f0 aOp=0x7ba695008340 aVar=0x7ba695008780 aMem=0x7ba695008780 pFree=(nil) nOp=5 nOpAlloc=30 nMem=2 nVar=0 nCursor=0 zSql=(null)
+NBEXEC no=1 p=0x7ba6950087f0 aOp=0x7ba695008340 nOp=5 nOpAlloc=30 pc=0 nMem=2 nVar=0 nCursor=0 zSql=VACUUM main INTO '/tmp/aop-0112/run/out_i4_338.db'
+NBREADY p=0x7ba695007e90 aOp=0x7ba6950079e0 aVar=0x7ba695007d08 aMem=0x7ba695007d08 pFree=(nil) nOp=15 nOpAlloc=30 nMem=7 nVar=0 nCursor=2 zSql=(null)
+NBEXEC no=2 p=0x7ba695007e90 aOp=0x7ba6950079e0 nOp=15 nOpAlloc=30 pc=0 nMem=7 nVar=0 nCursor=2 zSql=(null)
+NBEXEC no=3 p=0x7ba695007e90 aOp=0x7ba6950079e0 nOp=15 nOpAlloc=30 pc=11 nMem=7 nVar=0 nCursor=2 zSql=(null)
+NBEXEC no=4 p=0x7ba695007e90 aOp=0x7ba6950079e0 nOp=15 nOpAlloc=30 pc=11 nMem=7 nVar=0 nCursor=2 zSql=(null)
+NBEXEC no=5 p=0x7ba695007e90 aOp=0x7ba6950079e0 nOp=15 nOpAlloc=30 pc=11 nMem=7 nVar=0 nCursor=2 zSql=(null)
+NBEXEC no=6 p=0x7ba695007e90 aOp=0x7ba6950079e0 nOp=15 nOpAlloc=30 pc=11 nMem=7 nVar=0 nCursor=2 zSql=(null)
+NBEXEC no=7 p=0x7ba695007e90 aOp=0x7ba6950079e0 nOp=15 nOpAlloc=30 pc=11 nMem=7 nVar=0 nCursor=2 zSql=(null)
+NBEXEC no=8 p=0x7ba695007e90 aOp=0x7ba6950079e0 nOp=15 nOpAlloc=30 pc=11 nMem=7 nVar=0 nCursor=2 zSql=(null)
+NBEXEC no=9 p=0x7ba695007e90 aOp=0x7ba6950079e0 nOp=15 nOpAlloc=30 pc=11 nMem=7 nVar=0 nCursor=2 zSql=(null)
+NBREADY p=0x7ba6954da000 aOp=0x7ba6954d2000 aVar=0x7ba6954d2378 aMem=0x7ba6954d2378 pFree=(nil) nOp=5 nOpAlloc=25 nMem=2 nVar=0 nCursor=0 zSql=(null)
+NBCLEAR p=0x7ba6954da000 aOp=0x7ba6954d2000 aVar=0x7ba6954d2378 aVar0db=0x7ba69555e000 aMem=0x7ba6954d2378 aColName=(nil) nOp=5 nOpAlloc=25 nVar=0 nMem=2 nRes=0 eVdbeState=1 zSql=(null)
+NBEXEC no=10 p=0x7ba695007e90 aOp=0x7ba6950079e0 nOp=15 nOpAlloc=30 pc=11 nMem=7 nVar=0 nCursor=2 zSql=(null)
+NBCLEAR p=0x7ba695007e90 aOp=0x7ba6950079e0 aVar=0x7ba695007d08 aVar0db=0x7ba69555e000 aMem=0x7ba695007d08 aColName=0x7ba6954e2000 nOp=15 nOpAlloc=30 nVar=0 nMem=7 nRes=5 eVdbeState=3 zSql=(null)
+NBREADY p=0x7ba695007e90 aOp=0x7ba6950079e0 aVar=0x7ba695007d78 aMem=0x7ba695007d78 pFree=(nil) nOp=8 nOpAlloc=30 nMem=5 nVar=0 nCursor=0 zSql=(null)
+NBEXEC no=11 p=0x7ba695007e90 aOp=0x7ba6950079e0 nOp=8 nOpAlloc=30 pc=0 nMem=5 nVar=0 nCursor=0 zSql=ATTACH '/tmp/aop-0112/run/out_i4_338.db' AS vacuum_166bafab007db591
+NBREADY p=0x7ba695007530 aOp=0x7ba695007080 aVar=0x7ba6950073a8 aMem=0x7ba6950073a8 pFree=(nil) nOp=15 nOpAlloc=30 nMem=7 nVar=0 nCursor=2 zSql=(null)
+NBEXEC no=12 p=0x7ba695007530 aOp=0x7ba695007080 nOp=15 nOpAlloc=30 pc=0 nMem=7 nVar=0 nCursor=2 zSql=(null)
+NBCLEAR p=0x7ba695007530 aOp=0x7ba695007080 aVar=0x7ba6950073a8 aVar0db=0x7ba69555e000 aMem=0x7ba6950073a8 aColName=0x7ba6954e2000 nOp=15 nOpAlloc=30 nVar=0 nMem=7 nRes=5 eVdbeState=3 zSql=(null)
+NBCLEAR p=0x7ba695007e90 aOp=0x7ba6950079e0 aVar=0x7ba695007d78 aVar0db=0x7ba69555e000 aMem=0x7ba695007d78 aColName=(nil) nOp=8 nOpAlloc=30 nVar=0 nMem=5 nRes=0 eVdbeState=3 zSql=ATTACH '/tmp/aop-0112/run/out_i4_338.db' AS vacuum_166bafab007db591
+NBREADY p=0x7ba695007e90 aOp=0x7ba6950079e0 aVar=0x7ba695007e90 aMem=0x7ba695007e90 pFree=(nil) nOp=4 nOpAlloc=30 nMem=0 nVar=0 nCursor=0 zSql=(null)
+NBEXEC no=13 p=0x7ba695007e90 aOp=0x7ba6950079e0 nOp=4 nOpAlloc=30 pc=0 nMem=0 nVar=0 nCursor=0 zSql=BEGIN
+NBCLEAR p=0x7ba695007e90 aOp=0x7ba6950079e0 aVar=0x7ba695007e90 aVar0db=0x7fff60434270 aMem=0x7ba695007e90 aColName=(nil) nOp=4 nOpAlloc=30 nVar=0 nMem=0 nRes=0 eVdbeState=3 zSql=BEGIN
+NBREADY p=0x7ba6950079e0 aOp=0x7ba695007530 aVar=0x7ba695007890 aMem=0x7ba695007890 pFree=(nil) nOp=21 nOpAlloc=30 nMem=6 nVar=0 nCursor=1 zSql=(null)
+NBEXEC no=14 p=0x7ba6950079e0 aOp=0x7ba695007530 nOp=21 nOpAlloc=30 pc=0 nMem=6 nVar=0 nCursor=1 zSql=SELECT sql FROM "main".sqlite_schema WHERE type='table'AND name<>'sqlite_sequence' AND coalesce(rootpage,1)>0
+NBREADY p=0x7ba6954da000 aOp=0x7ba695513000 aVar=0x7ba6955137d0 aMem=0x7ba69555ea80 pFree=0x7ba69555ea80 nOp=32 nOpAlloc=50 nMem=14 nVar=0 nCursor=3 zSql=(null)
+NBEXEC no=15 p=0x7ba6954da000 aOp=0x7ba695513000 nOp=32 nOpAlloc=50 pc=0 nMem=14 nVar=0 nCursor=3 zSql=CREATE TABLE 'ft_off_data'(id INTEGER PRIMARY KEY, block BLOB)
+NBREADY p=0x7ba695005910 aOp=0x7ba695005460 aVar=0x7ba695005910 aMem=0x7ba695004fb0 pFree=0x7ba695004fb0 nOp=21 nOpAlloc=30 nMem=10 nVar=0 nCursor=2 zSql=(null)
+NBEXEC no=16 p=0x7ba695005910 aOp=0x7ba695005460 nOp=21 nOpAlloc=30 pc=0 nMem=10 nVar=0 nCursor=2 zSql=(null)
+NBEXEC no=17 p=0x7ba695005910 aOp=0x7ba695005460 nOp=21 nOpAlloc=30 pc=15 nMem=10 nVar=0 nCursor=2 zSql=(null)
+NBCLEAR p=0x7ba695005910 aOp=0x7ba695005460 aVar=0x7ba695005910 aVar0db=0x7fff60433e30 aMem=0x7ba695004fb0 aColName=0x7ba6954e2000 nOp=21 nOpAlloc=30 nVar=0 nMem=10 nRes=5 eVdbeState=3 zSql=(null)
+NBCLEAR p=0x7ba6954da000 aOp=0x7ba695513000 aVar=0x7ba6955137d0 aVar0db=(nil) aMem=0x7ba69555ea80 aColName=(nil) nOp=32 nOpAlloc=50 nVar=0 nMem=14 nRes=0 eVdbeState=3 zSql=CREATE TABLE 'ft_off_data'(id INTEGER PRIMARY KEY, block BLOB)
+NBEXEC no=18 p=0x7ba6950079e0 aOp=0x7ba695007530 nOp=21 nOpAlloc=30 pc=14 nMem=6 nVar=0 nCursor=1 zSql=SELECT sql FROM "main".sqlite_schema WHERE type='table'AND name<>'sqlite_sequence' AND coalesce(rootpage,1)>0
+NBREADY p=0x7ba6954da000 aOp=0x7ba695513000 aVar=0x7ba6955137d0 aMem=0x7ba6954e2000 pFree=0x7ba6954e2000 nOp=43 nOpAlloc=50 nMem=23 nVar=0 nCursor=4 zSql=(null)
+NBEXEC no=19 p=0x7ba6954da000 aOp=0x7ba695513000 nOp=43 nOpAlloc=50 pc=0 nMem=23 nVar=0 nCursor=4 zSql=CREATE TABLE 'ft_off_idx'(segid, term, pgno, PRIMARY KEY(segid, term)) WITHOUT ROWID
+NBREADY p=0x7ba695005910 aOp=0x7ba695005460 aVar=0x7ba695005910 aMem=0x7ba695004fb0 pFree=0x7ba695004fb0 nOp=21 nOpAlloc=30 nMem=10 nVar=0 nCursor=2 zSql=(null)
+NBEXEC no=20 p=0x7ba695005910 aOp=0x7ba695005460 nOp=21 nOpAlloc=30 pc=0 nMem=10 nVar=0 nCursor=2 zSql=(null)
+NBEXEC no=21 p=0x7ba695005910 aOp=0x7ba695005460 nOp=21 nOpAlloc=30 pc=15 nMem=10 nVar=0 nCursor=2 zSql=(null)
+NBCLEAR p=0x7ba695005910 aOp=0x7ba695005460 aVar=0x7ba695005910 aVar0db=0x7fff60433e30 aMem=0x7ba695004fb0 aColName=0x7ba6954e2600 nOp=21 nOpAlloc=30 nVar=0 nMem=10 nRes=5 eVdbeState=3 zSql=(null)
+NBCLEAR p=0x7ba6954da000 aOp=0x7ba695513000 aVar=0x7ba6955137d0 aVar0db=(nil) aMem=0x7ba6954e2000 aColName=(nil) nOp=43 nOpAlloc=50 nVar=0 nMem=23 nRes=0 eVdbeState=3 zSql=CREATE TABLE 'ft_off_idx'(segid, term, pgno, PRIMARY KEY(segid, term)) WITHOUT ROWID
+NBEXEC no=22 p=0x7ba6950079e0 aOp=0x7ba695007530 nOp=21 nOpAlloc=30 pc=14 nMem=6 nVar=0 nCursor=1 zSql=SELECT sql FROM "main".sqlite_schema WHERE type='table'AND name<>'sqlite_sequence' AND coalesce(rootpage,1)>0
+NBREADY p=0x7ba6954da000 aOp=0x7ba695513000 aVar=0x7ba6955137d0 aMem=0x7ba69555ea80 pFree=0x7ba69555ea80 nOp=32 nOpAlloc=50 nMem=14 nVar=0 nCursor=3 zSql=(null)
+NBEXEC no=23 p=0x7ba6954da000 aOp=0x7ba695513000 nOp=32 nOpAlloc=50 pc=0 nMem=14 nVar=0 nCursor=3 zSql=CREATE TABLE 'ft_off_content'(id INTEGER PRIMARY KEY, c0, c1, c2, c3)
+NBREADY p=0x7ba695005910 aOp=0x7ba695005460 aVar=0x7ba695005910 aMem=0x7ba695004fb0 pFree=0x7ba695004fb0 nOp=21 nOpAlloc=30 nMem=10 nVar=0 nCursor=2 zSql=(null)
+NBEXEC no=24 p=0x7ba695005910 aOp=0x7ba695005460 nOp=21 nOpAlloc=30 pc=0 nMem=10 nVar=0 nCursor=2 zSql=(null)
+NBEXEC no=25 p=0x7ba695005910 aOp=0x7ba695005460 nOp=21 nOpAlloc=30 pc=15 nMem=10 nVar=0 nCursor=2 zSql=(null)
+NBCLEAR p=0x7ba695005910 aOp=0x7ba695005460 aVar=0x7ba695005910 aVar0db=0x7fff60433e30 aMem=0x7ba695004fb0 aColName=0x7ba6954e2000 nOp=21 nOpAlloc=30 nVar=0 nMem=10 nRes=5 eVdbeState=3 zSql=(null)
+NBCLEAR p=0x7ba6954da000 aOp=0x7ba695513000 aVar=0x7ba6955137d0 aVar0db=(nil) aMem=0x7ba69555ea80 aColName=(nil) nOp=32 nOpAlloc=50 nVar=0 nMem=14 nRes=0 eVdbeState=3 zSql=CREATE TABLE 'ft_off_content'(id INTEGER PRIMARY KEY, c0, c1, c2, c3)
+NBEXEC no=26 p=0x7ba6950079e0 aOp=0x7ba695007530 nOp=21 nOpAlloc=30 pc=14 nMem=6 nVar=0 nCursor=1 zSql=SELECT sql FROM "main".sqlite_schema WHERE type='table'AND name<>'sqlite_sequence' AND coalesce(rootpage,1)>0
+NBREADY p=0x7ba6954da000 aOp=0x7ba695513000 aVar=0x7ba6955137d0 aMem=0x7ba69555ea80 pFree=0x7ba69555ea80 nOp=32 nOpAlloc=50 nMem=14 nVar=0 nCursor=3 zSql=(null)
+NBEXEC no=27 p=0x7ba6954da000 aOp=0x7ba695513000 nOp=32 nOpAlloc=50 pc=0 nMem=14 nVar=0 nCursor=3 zSql=CREATE TABLE 'ft_off_docsize'(id INTEGER PRIMARY KEY, sz BLOB)
+NBREADY p=0x7ba695005910 aOp=0x7ba695005460 aVar=0x7ba695005910 aMem=0x7ba695004fb0 pFree=0x7ba695004fb0 nOp=21 nOpAlloc=30 nMem=10 nVar=0 nCursor=2 zSql=(null)
+NBEXEC no=28 p=0x7ba695005910 aOp=0x7ba695005460 nOp=21 nOpAlloc=30 pc=0 nMem=10 nVar=0 nCursor=2 zSql=(null)
+NBEXEC no=29 p=0x7ba695005910 aOp=0x7ba695005460 nOp=21 nOpAlloc=30 pc=15 nMem=10 nVar=0 nCursor=2 zSql=(null)
+NBCLEAR p=0x7ba695005910 aOp=0x7ba695005460 aVar=0x7ba695005910 aVar0db=0x7fff60433e30 aMem=0x7ba695004fb0 aColName=0x7ba6954e2000 nOp=21 nOpAlloc=30 nVar=0 nMem=10 nRes=5 eVdbeState=3 zSql=(null)
+NBCLEAR p=0x7ba6954da000 aOp=0x7ba695513000 aVar=0x7ba6955137d0 aVar0db=(nil) aMem=0x7ba69555ea80 aColName=(nil) nOp=32 nOpAlloc=50 nVar=0 nMem=14 nRes=0 eVdbeState=3 zSql=CREATE TABLE 'ft_off_docsize'(id INTEGER PRIMARY KEY, sz BLOB)
+NBEXEC no=30 p=0x7ba6950079e0 aOp=0x7ba695007530 nOp=21 nOpAlloc=30 pc=14 nMem=6 nVar=0 nCursor=1 zSql=SELECT sql FROM "main".sqlite_schema WHERE type='table'AND name<>'sqlite_sequence' AND coalesce(rootpage,1)>0
+NBREADY p=0x7ba6954da000 aOp=0x7ba695513000 aVar=0x7ba6955137d0 aMem=0x7ba6954e2000 pFree=0x7ba6954e2000 nOp=43 nOpAlloc=50 nMem=23 nVar=0 nCursor=4 zSql=(null)
+NBEXEC no=31 p=0x7ba6954da000 aOp=0x7ba695513000 nOp=43 nOpAlloc=50 pc=0 nMem=23 nVar=0 nCursor=4 zSql=CREATE TABLE 'ft_off_config'(k PRIMARY KEY, v) WITHOUT ROWID
+NBREADY p=0x7ba695005910 aOp=0x7ba695005460 aVar=0x7ba695005910 aMem=0x7ba695004fb0 pFree=0x7ba695004fb0 nOp=21 nOpAlloc=30 nMem=10 nVar=0 nCursor=2 zSql=(null)
+NBEXEC no=32 p=0x7ba695005910 aOp=0x7ba695005460 nOp=21 nOpAlloc=30 pc=0 nMem=10 nVar=0 nCursor=2 zSql=(null)
+NBEXEC no=33 p=0x7ba695005910 aOp=0x7ba695005460 nOp=21 nOpAlloc=30 pc=15 nMem=10 nVar=0 nCursor=2 zSql=(null)
+NBCLEAR p=0x7ba695005910 aOp=0x7ba695005460 aVar=0x7ba695005910 aVar0db=0x7fff60433e30 aMem=0x7ba695004fb0 aColName=0x7ba6954e2600 nOp=21 nOpAlloc=30 nVar=0 nMem=10 nRes=5 eVdbeState=3 zSql=(null)
+NBCLEAR p=0x7ba6954da000 aOp=0x7ba695513000 aVar=0x7ba6955137d0 aVar0db=(nil) aMem=0x7ba6954e2000 aColName=(nil) nOp=43 nOpAlloc=50 nVar=0 nMem=23 nRes=0 eVdbeState=3 zSql=CREATE TABLE 'ft_off_config'(k PRIMARY KEY, v) WITHOUT ROWID
+NBEXEC no=34 p=0x7ba6950079e0 aOp=0x7ba695007530 nOp=21 nOpAlloc=30 pc=14 nMem=6 nVar=0 nCursor=1 zSql=SELECT sql FROM "main".sqlite_schema WHERE type='table'AND name<>'sqlite_sequence' AND coalesce(rootpage,1)>0
+NBREADY p=0x7ba6954da180 aOp=0x7ba6954d2400 aVar=0x7ba6954d2708 aMem=0x7ba6954d2708 pFree=(nil) nOp=17 nOpAlloc=25 nMem=4 nVar=0 nCursor=1 zSql=(null)
+NBCLEAR p=0x7ba6954da180 aOp=0x7ba6954d2400 aVar=0x7ba6954d2708 aVar0db=0x7ba69555e000 aMem=0x7ba6954d2708 aColName=(nil) nOp=17 nOpAlloc=25 nVar=0 nMem=4 nRes=0 eVdbeState=1 zSql=(null)
+NBREADY p=0x7ba6954da180 aOp=0x7ba6954d2400 aVar=0x7ba6954d2708 aMem=0x7ba6954d2708 pFree=(nil) nOp=11 nOpAlloc=25 nMem=4 nVar=0 nCursor=2 zSql=(null)
+NBEXEC no=35 p=0x7ba6954da180 aOp=0x7ba6954d2400 nOp=11 nOpAlloc=25 pc=0 nMem=4 nVar=0 nCursor=2 zSql=SELECT k, v FROM 'main'.'ft_off_config'
+NBEXEC no=36 p=0x7ba6954da180 aOp=0x7ba6954d2400 nOp=11 nOpAlloc=25 pc=7 nMem=4 nVar=0 nCursor=2 zSql=SELECT k, v FROM 'main'.'ft_off_config'
+NBCLEAR p=0x7ba6954da180 aOp=0x7ba6954d2400 aVar=0x7ba6954d2708 aVar0db=0x7ba69555e000 aMem=0x7ba6954d2708 aColName=0x7ba6954aa000 nOp=11 nOpAlloc=25 nVar=0 nMem=4 nRes=2 eVdbeState=3 zSql=SELECT k, v FROM 'main'.'ft_off_config'
+NBREADY p=0x7ba6954da000 aOp=0x7ba6954b3000 aVar=0x7ba6954b3a98 aMem=0x7ba6954b3a98 pFree=(nil) nOp=51 nOpAlloc=100 nMem=23 nVar=0 nCursor=5 zSql=(null)
+NBEXEC no=37 p=0x7ba6954da000 aOp=0x7ba6954b3000 nOp=51 nOpAlloc=100 pc=0 nMem=23 nVar=0 nCursor=5 zSql=CREATE TABLE IF NOT EXISTS pwn AS SELECT rowid FROM ft_off WHERE ft_off MATCH '{a d} : apple'
+NBREADY p=0x7ba6954da180 aOp=0x7ba6954d2000 aVar=0x7ba6954d2340 aMem=0x7ba6954d2340 pFree=(nil) nOp=7 nOpAlloc=25 nMem=3 nVar=0 nCursor=0 zSql=(null)
+NBEXEC no=38 p=0x7ba6954da180 aOp=0x7ba6954d2000 nOp=7 nOpAlloc=25 pc=0 nMem=3 nVar=0 nCursor=0 zSql=PRAGMA 'main'.data_version
+NBEXEC no=39 p=0x7ba6954da180 aOp=0x7ba6954d2000 nOp=7 nOpAlloc=25 pc=0 nMem=3 nVar=0 nCursor=0 zSql=PRAGMA 'main'.data_version
+NBREADY p=0x7ba695005dc0 aOp=0x7ba695005910 aVar=0x7ba695005d50 aMem=0x7ba695005d50 pFree=(nil) nOp=8 nOpAlloc=30 nMem=2 nVar=0 nCursor=1 zSql=(null)
+NBEXEC no=40 p=0x7ba695005dc0 aOp=0x7ba695005910 nOp=8 nOpAlloc=30 pc=0 nMem=2 nVar=0 nCursor=1 zSql=(null)
+NBREADY p=0x7ba695004fb0 aOp=0x7ba695004b00 aVar=0x7ba695004ed0 aMem=0x7ba695004ed0 pFree=(nil) nOp=11 nOpAlloc=30 nMem=4 nVar=0 nCursor=2 zSql=(null)
+NBEXEC no=41 p=0x7ba695004fb0 aOp=0x7ba695004b00 nOp=11 nOpAlloc=30 pc=0 nMem=4 nVar=0 nCursor=2 zSql=SELECT k, v FROM 'main'.'ft_off_config'
+NBEXEC no=42 p=0x7ba695004fb0 aOp=0x7ba695004b00 nOp=11 nOpAlloc=30 pc=7 nMem=4 nVar=0 nCursor=2 zSql=SELECT k, v FROM 'main'.'ft_off_config'
+NBCLEAR p=0x7ba695004fb0 aOp=0x7ba695004b00 aVar=0x7ba695004ed0 aVar0db=0x7ba69555e000 aMem=0x7ba695004ed0 aColName=0x7ba695004650 nOp=11 nOpAlloc=30 nVar=0 nMem=4 nRes=2 eVdbeState=3 zSql=SELECT k, v FROM 'main'.'ft_off_config'
+NBREADY p=0x7ba6954da480 aOp=0x7ba6954d2400 aVar=0x7ba6954d2778 aMem=0x7ba6954a21c0 pFree=0x7ba6954a21c0 nOp=18 nOpAlloc=25 nMem=7 nVar=2 nCursor=3 zSql=(null)
+NBREADY p=0x7ba6954da600 aOp=0x7ba6954d2800 aVar=0x7ba6954d2b78 aMem=0x7ba6954a2380 pFree=0x7ba6954a2380 nOp=18 nOpAlloc=25 nMem=7 nVar=2 nCursor=3 zSql=(null)
+NBCLEAR p=0x7ba6954da600 aOp=0x7ba6954d2400 aVar=0x7ba6954d2778 aVar0db=0x7ba69555e000 aMem=0x7ba6954a21c0 aColName=0x7ba6954ca140 nOp=18 nOpAlloc=25 nVar=2 nMem=7 nRes=1 eVdbeState=1 zSql=SELECT pgno FROM 'main'.'ft_off_idx' WHERE segid=? AND term<=? ORDER BY term DESC LIMIT 1
+NBEXEC no=43 p=0x7ba6954da480 aOp=0x7ba6954d2800 nOp=18 nOpAlloc=25 pc=0 nMem=7 nVar=2 nCursor=3 zSql=SELECT pgno FROM 'main'.'ft_off_idx' WHERE segid=? AND term<=? ORDER BY term DESC LIMIT 1
+NBEXEC no=44 p=0x7ba695005dc0 aOp=0x7ba695005910 nOp=8 nOpAlloc=30 pc=4 nMem=2 nVar=0 nCursor=1 zSql=(null)
+[T4] cb iVal=3 iRead=3 iWrite=0 n=0 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=1 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=10 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=11 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=20 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=21 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=30 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=31 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=40 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=41 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=50 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=51 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=60 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=61 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=70 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=71 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=80 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=81 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=90 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=91 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=100 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=101 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=110 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=111 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=120 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=121 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=130 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=131 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=140 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=141 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=150 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=151 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=160 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=161 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=170 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=171 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=180 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=181 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=190 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=191 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=200 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=201 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=210 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=211 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=220 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=221 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=230 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=231 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=240 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=241 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=250 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=251 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=260 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=261 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=270 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=271 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=280 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=281 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=290 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=291 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=300 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=301 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=310 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=311 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=320 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=321 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=330 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=331 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=340 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=341 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=350 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=351 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=360 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=361 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=370 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=371 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=380 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=381 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=390 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=391 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=400 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=401 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=410 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=411 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=420 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=421 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=430 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=431 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=440 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=441 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=450 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=451 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=460 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=461 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=470 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=471 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=480 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=481 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=490 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=491 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=500 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=501 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=510 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=511 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=520 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=521 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=530 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=531 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=540 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=541 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=550 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=551 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=560 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=561 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=570 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=571 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=580 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=581 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=590 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=591 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=600 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=601 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=610 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=611 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=620 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=621 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=630 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=631 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=640 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=641 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=650 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=651 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=660 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=661 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=670 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=671 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=680 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=681 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=690 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=691 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=700 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=701 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=710 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=711 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=720 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=721 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=730 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=731 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=740 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=741 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=750 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=751 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=760 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=761 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=770 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=771 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=780 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=781 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=790 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=791 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=800 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=801 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=810 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=811 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=820 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=821 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=830 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=831 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=840 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=841 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=850 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=851 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=860 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=861 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=870 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=871 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=880 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=881 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=890 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=891 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=900 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=901 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=910 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=911 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=920 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=921 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=930 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=931 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=940 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=941 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=950 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=951 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=960 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=961 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=970 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=971 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=980 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=981 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=990 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=991 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=1000 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=1001 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=1010 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=1011 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=1020 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=1021 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=1030 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=1031 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=1040 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=1041 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=1050 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=1051 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=1060 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=1061 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=1070 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=1071 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=1080 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=1081 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=1090 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=1091 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=1100 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=1101 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=1110 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=1111 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=1120 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=1121 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=1130 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=1131 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=1140 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=1141 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=1150 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=1151 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=1160 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=1161 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=1170 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=1171 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=1180 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=1181 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=1190 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=1191 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=1200 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=1201 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=1210 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=1211 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=1220 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=1221 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=1230 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=1231 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=1240 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=1241 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=1250 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=1251 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=1260 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=1261 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=1270 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=1271 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=1280 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=1281 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=1290 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=1291 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=1300 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=1301 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=1310 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=1311 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=1320 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=1321 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=1330 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=1331 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=1340 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=1341 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=1350 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=1351 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=1360 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=1361 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=1370 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=1371 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=1380 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=1381 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=1390 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=1391 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=1400 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=1401 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=1410 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=1411 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=1420 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=1421 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=1430 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=1431 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=1440 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=1441 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=1450 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=1451 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=1460 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=1461 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=1470 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=1471 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=1480 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=1481 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=1490 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=1491 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=1500 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=1501 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=1510 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=1511 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=1520 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=1521 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=1530 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=1531 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=1540 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=1541 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=1550 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=1551 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=1560 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=1561 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=1570 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=1571 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=1580 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=1581 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=1590 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=1591 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=1600 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=1601 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=1610 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=1611 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=1620 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=1621 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=1630 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=1631 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=1640 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=1641 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=1650 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=1651 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=1660 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=1661 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=1670 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=1671 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=1680 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=1681 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=1690 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=1691 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=1700 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=1701 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=1710 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=1711 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=1720 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=1721 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=1730 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=1731 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=1740 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=1741 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=1750 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=1751 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=1760 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=1761 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=1770 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=1771 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=1780 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=1781 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=1790 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=1791 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=1800 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=1801 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=1810 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=1811 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=1820 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=1821 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=1830 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=1831 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=1840 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=1841 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=1850 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=1851 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=1860 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=1861 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=1870 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=1871 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=1880 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=1881 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=1890 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=1891 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=1900 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=1901 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=1910 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=1911 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=1920 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=1921 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=1930 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=1931 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=1940 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=1941 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=1950 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=1951 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=1960 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=1961 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=1970 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=1971 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=1980 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=1981 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=1990 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=1991 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=2000 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=2001 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=2010 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=2011 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=2020 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=2021 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=2030 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=2031 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=2040 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=2041 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=2050 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=2051 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=2060 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=2061 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=2070 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=2071 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=2080 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=2081 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=2090 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=2091 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=2100 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=2101 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=2110 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=2111 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=2120 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=2121 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=2130 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=2131 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=2140 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=2141 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=2150 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=2151 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=2160 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=2161 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=2170 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=2171 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=2180 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=2181 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=2190 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=2191 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=2200 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=2201 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=2210 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=2211 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=2220 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=2221 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=2230 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=2231 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=2240 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=2241 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=2250 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=2251 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=2260 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=2261 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=2270 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=2271 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=2280 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=2281 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=2290 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=2291 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=2300 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=2301 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=2310 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=2311 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=2320 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=2321 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=2330 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=2331 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=2340 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=2341 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=2350 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=2351 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=2360 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=2361 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=2370 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=2371 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=2380 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=2381 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=2390 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=2391 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=2400 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=2401 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=2410 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=2411 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=2420 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=2421 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=2430 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=2431 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=2440 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=2441 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=2450 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=2451 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=2460 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=2461 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=2470 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=2471 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=2480 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=2481 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=2490 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=2491 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=2500 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=2501 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=2510 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=2511 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=2520 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=2521 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=2530 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=2531 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=2540 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=2541 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=2550 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=2551 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=2560 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=2561 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=2570 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=2571 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=2580 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=2581 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=2590 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=2591 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=2600 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=2601 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=2610 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=2611 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=2620 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=2621 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=2630 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=2631 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=2640 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=2641 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=2650 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=2651 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=2660 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=2661 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=2670 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=2671 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=2680 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=2681 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=2690 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=2691 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=2700 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=2701 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=2710 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=2711 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=2720 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=2721 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=2730 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=2731 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=2740 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=2741 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=2750 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=2751 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=2760 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=2761 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=2770 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=2771 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=2780 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=2781 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=2790 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=2791 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=2800 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=2801 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=2810 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=2811 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=2820 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=2821 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=2830 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=2831 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=2840 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=2841 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=2850 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=2851 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=2860 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=2861 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=2870 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=2871 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=2880 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=2881 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=2890 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=2891 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=2900 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=2901 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=2910 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=2911 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=2920 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=2921 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=2930 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=2931 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=2940 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=2941 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=2950 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=2951 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=2960 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=2961 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=2970 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=2971 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=2980 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=2981 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=2990 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=2991 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=3000 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=3001 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=3010 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=3011 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=3020 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=3021 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=3030 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=3031 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=3040 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=3041 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=3050 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=3051 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=3060 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=3061 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=3070 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=3071 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=3080 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=3081 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=3090 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=3091 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=3100 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=3101 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=3110 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=3111 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=3120 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=3121 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=3130 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=3131 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=3140 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=3141 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=3150 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=3151 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=3160 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=3161 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=3170 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=3171 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=3180 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=3181 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=3190 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=3191 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=3200 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=3201 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=3210 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=3211 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=3220 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=3221 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=3230 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=3231 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=3240 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=3241 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=3250 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=3251 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=3260 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=3261 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=3270 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=3271 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=3280 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=3281 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=3290 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=3291 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=3300 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=3301 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=3310 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=3311 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=3320 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=3321 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=3330 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=3331 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=3340 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=3341 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=3350 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=3351 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=3360 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=3361 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=3370 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=3371 cap=1024
+XZOVERFLOW rowid=1 out.p=0x7ba6954d2400 out.n=1024 nSpace=1024 block=1024 zone=tiny chunk=17 bidx=1 len=2356 write_end=3380 beyond_block=2356 src_head=ffffffffffff05ffffffffffffffffff05ffffffffffffffffff05ffffffffff
+XZREPORT tag=overflow ptr=0x7ba6954d2400 req=1024 block=1024 zone=tiny chunk=17 bidx=1 out_n=1024 nSpace=1024 block_end=0x7ba6954d2800
+XZREPORT next seq=1403 alive=1 ptr=0x7ba6954d2800 req=1000 block=1024 zone=tiny chunk=17 bidx=2 delta=1024 head=ffffffffffff05ffffffffffffffffff05ffffffffffffffffff05ffffffffff
+XZREPORT live_same_bin block=1024 count=3
+  live seq=1280 alive=1 ptr=0x7ba6954d2000 req=1000 block=1024 zone=tiny chunk=17 bidx=0 delta=-1024 head=0800000002000000060000000000000000000000000000000200000000000000
+  live seq=1403 alive=1 ptr=0x7ba6954d2800 req=1000 block=1024 zone=tiny chunk=17 bidx=2 delta=1024 head=ffffffffffff05ffffffffffffffffff05ffffffffffffffffff05ffffffffff
+  live seq=1466 alive=1 ptr=0x7ba6954d2400 req=1024 block=1024 zone=tiny chunk=17 bidx=1 delta=0 head=05ffffffffffffffffff05ffffffffffffffffff05ffffffffffffffffff05ff
+NBREADY p=0x7ba695004650 aOp=0x7ba6950041a0 aVar=0x7ba695004650 aMem=0x7ba695003cf0 pFree=0x7ba695003cf0 nOp=21 nOpAlloc=30 nMem=10 nVar=0 nCursor=2 zSql=(null)
+NBEXEC no=45 p=0x7ba695004650 aOp=0x7ba6950041a0 nOp=21 nOpAlloc=30 pc=0 nMem=10 nVar=0 nCursor=2 zSql=(null)
+NBEXEC no=46 p=0x7ba695004650 aOp=0x7ba6950041a0 nOp=21 nOpAlloc=30 pc=15 nMem=10 nVar=0 nCursor=2 zSql=(null)
+NBCLEAR p=0x7ba695004650 aOp=0x7ba6950041a0 aVar=0x7ba695004650 aVar0db=0x7fff60433e30 aMem=0x7ba695003cf0 aColName=0x7ba6954e2000 nOp=21 nOpAlloc=30 nVar=0 nMem=10 nRes=5 eVdbeState=3 zSql=(null)
+NBCLEAR p=0x7ba695005dc0 aOp=0x7ba695005910 aVar=0x7ba695005d50 aVar0db=0x7ba69555e000 aMem=0x7ba695005d50 aColName=(nil) nOp=8 nOpAlloc=30 nVar=0 nMem=2 nRes=0 eVdbeState=3 zSql=(null)
+NBCLEAR p=0x7ba6954da000 aOp=0x7ba6954b3000 aVar=0x7ba6954b3a98 aVar0db=0x7ba69555e000 aMem=0x7ba6954b3a98 aColName=(nil) nOp=51 nOpAlloc=100 nVar=0 nMem=23 nRes=0 eVdbeState=3 zSql=CREATE TABLE IF NOT EXISTS pwn AS SELECT rowid FROM ft_off WHERE ft_off MATCH '{a d} : apple'
+NBEXEC no=47 p=0x7ba6950079e0 aOp=0x7ba695007530 nOp=21 nOpAlloc=30 pc=14 nMem=6 nVar=0 nCursor=1 zSql=SELECT sql FROM "main".sqlite_schema WHERE type='table'AND name<>'sqlite_sequence' AND coalesce(rootpage,1)>0
+NBCLEAR p=0x7ba6950079e0 aOp=0x7ba695007530 aVar=0x7ba695007890 aVar0db=0x7ba69555e000 aMem=0x7ba695007890 aColName=0x7ba695007080 nOp=21 nOpAlloc=30 nVar=0 nMem=6 nRes=1 eVdbeState=3 zSql=SELECT sql FROM "main".sqlite_schema WHERE type='table'AND name<>'sqlite_sequence' AND coalesce(rootpage,1)>0
+NBREADY p=0x7ba695007e90 aOp=0x7ba6950079e0 aVar=0x7ba695007db0 aMem=0x7ba695007db0 pFree=(nil) nOp=13 nOpAlloc=30 nMem=4 nVar=0 nCursor=1 zSql=(null)
+NBEXEC no=48 p=0x7ba695007e90 aOp=0x7ba6950079e0 nOp=13 nOpAlloc=30 pc=0 nMem=4 nVar=0 nCursor=1 zSql=SELECT sql FROM "main".sqlite_schema WHERE type='index'
+NBCLEAR p=0x7ba695007e90 aOp=0x7ba6950079e0 aVar=0x7ba695007db0 aVar0db=0x7ba69555e000 aMem=0x7ba695007db0 aColName=0x7ba695007530 nOp=13 nOpAlloc=30 nVar=0 nMem=4 nRes=1 eVdbeState=3 zSql=SELECT sql FROM "main".sqlite_schema WHERE type='index'
+NBREADY p=0x7ba6950079e0 aOp=0x7ba695007530 aVar=0x7ba6950079e0 aMem=0x7ba695006bd0 pFree=0x7ba695006bd0 nOp=26 nOpAlloc=30 nMem=10 nVar=0 nCursor=1 zSql=(null)
+NBEXEC no=49 p=0x7ba6950079e0 aOp=0x7ba695007530 nOp=26 nOpAlloc=30 pc=0 nMem=10 nVar=0 nCursor=1 zSql=SELECT'INSERT INTO vacuum_166bafab007db591.'||quote(name)||' SELECT*FROM"main".'||quote(name)FROM vacuum_166bafab007db591.sqlite_schema WHERE type='table'AND coalesce(rootpage,1)>0
+NBREADY p=0x7ba695006270 aOp=0x7ba695005dc0 aVar=0x7ba695006190 aMem=0x7ba695006190 pFree=(nil) nOp=16 nOpAlloc=30 nMem=4 nVar=0 nCursor=2 zSql=(null)
+NBEXEC no=50 p=0x7ba695006270 aOp=0x7ba695005dc0 nOp=16 nOpAlloc=30 pc=0 nMem=4 nVar=0 nCursor=2 zSql=INSERT INTO vacuum_166bafab007db591.'ft_off_data' SELECT*FROM"main".'ft_off_data'
+NBCLEAR p=0x7ba695006270 aOp=0x7ba695005dc0 aVar=0x7ba695006190 aVar0db=0x7ba69555e000 aMem=0x7ba695006190 aColName=(nil) nOp=16 nOpAlloc=30 nVar=0 nMem=4 nRes=0 eVdbeState=3 zSql=INSERT INTO vacuum_166bafab007db591.'ft_off_data' SELECT*FROM"main".'ft_off_data'
+NBEXEC no=51 p=0x7ba6950079e0 aOp=0x7ba695007530 nOp=26 nOpAlloc=30 pc=18 nMem=10 nVar=0 nCursor=1 zSql=SELECT'INSERT INTO vacuum_166bafab007db591.'||quote(name)||' SELECT*FROM"main".'||quote(name)FROM vacuum_166bafab007db591.sqlite_schema WHERE type='table'AND coalesce(rootpage,1)>0
+NBREADY p=0x7ba695006270 aOp=0x7ba695005dc0 aVar=0x7ba695006190 aMem=0x7ba695006190 pFree=(nil) nOp=16 nOpAlloc=30 nMem=4 nVar=0 nCursor=2 zSql=(null)
+NBEXEC no=52 p=0x7ba695006270 aOp=0x7ba695005dc0 nOp=16 nOpAlloc=30 pc=0 nMem=4 nVar=0 nCursor=2 zSql=INSERT INTO vacuum_166bafab007db591.'ft_off_idx' SELECT*FROM"main".'ft_off_idx'
+NBCLEAR p=0x7ba695006270 aOp=0x7ba695005dc0 aVar=0x7ba695006190 aVar0db=0x7ba69555e000 aMem=0x7ba695006190 aColName=(nil) nOp=16 nOpAlloc=30 nVar=0 nMem=4 nRes=0 eVdbeState=3 zSql=INSERT INTO vacuum_166bafab007db591.'ft_off_idx' SELECT*FROM"main".'ft_off_idx'
+NBEXEC no=53 p=0x7ba6950079e0 aOp=0x7ba695007530 nOp=26 nOpAlloc=30 pc=18 nMem=10 nVar=0 nCursor=1 zSql=SELECT'INSERT INTO vacuum_166bafab007db591.'||quote(name)||' SELECT*FROM"main".'||quote(name)FROM vacuum_166bafab007db591.sqlite_schema WHERE type='table'AND coalesce(rootpage,1)>0
+NBREADY p=0x7ba695006270 aOp=0x7ba695005dc0 aVar=0x7ba695006190 aMem=0x7ba695006190 pFree=(nil) nOp=16 nOpAlloc=30 nMem=4 nVar=0 nCursor=2 zSql=(null)
+NBEXEC no=54 p=0x7ba695006270 aOp=0x7ba695005dc0 nOp=16 nOpAlloc=30 pc=0 nMem=4 nVar=0 nCursor=2 zSql=INSERT INTO vacuum_166bafab007db591.'ft_off_content' SELECT*FROM"main".'ft_off_content'
+NBCLEAR p=0x7ba695006270 aOp=0x7ba695005dc0 aVar=0x7ba695006190 aVar0db=0x7ba69555e000 aMem=0x7ba695006190 aColName=(nil) nOp=16 nOpAlloc=30 nVar=0 nMem=4 nRes=0 eVdbeState=3 zSql=INSERT INTO vacuum_166bafab007db591.'ft_off_content' SELECT*FROM"main".'ft_off_content'
+NBEXEC no=55 p=0x7ba6950079e0 aOp=0x7ba695007530 nOp=26 nOpAlloc=30 pc=18 nMem=10 nVar=0 nCursor=1 zSql=SELECT'INSERT INTO vacuum_166bafab007db591.'||quote(name)||' SELECT*FROM"main".'||quote(name)FROM vacuum_166bafab007db591.sqlite_schema WHERE type='table'AND coalesce(rootpage,1)>0
+NBREADY p=0x7ba695006270 aOp=0x7ba695005dc0 aVar=0x7ba695006190 aMem=0x7ba695006190 pFree=(nil) nOp=16 nOpAlloc=30 nMem=4 nVar=0 nCursor=2 zSql=(null)
+NBEXEC no=56 p=0x7ba695006270 aOp=0x7ba695005dc0 nOp=16 nOpAlloc=30 pc=0 nMem=4 nVar=0 nCursor=2 zSql=INSERT INTO vacuum_166bafab007db591.'ft_off_docsize' SELECT*FROM"main".'ft_off_docsize'
+NBCLEAR p=0x7ba695006270 aOp=0x7ba695005dc0 aVar=0x7ba695006190 aVar0db=0x7ba69555e000 aMem=0x7ba695006190 aColName=(nil) nOp=16 nOpAlloc=30 nVar=0 nMem=4 nRes=0 eVdbeState=3 zSql=INSERT INTO vacuum_166bafab007db591.'ft_off_docsize' SELECT*FROM"main".'ft_off_docsize'
+NBEXEC no=57 p=0x7ba6950079e0 aOp=0x7ba695007530 nOp=26 nOpAlloc=30 pc=18 nMem=10 nVar=0 nCursor=1 zSql=SELECT'INSERT INTO vacuum_166bafab007db591.'||quote(name)||' SELECT*FROM"main".'||quote(name)FROM vacuum_166bafab007db591.sqlite_schema WHERE type='table'AND coalesce(rootpage,1)>0
+NBREADY p=0x7ba695006270 aOp=0x7ba695005dc0 aVar=0x7ba695006190 aMem=0x7ba695006190 pFree=(nil) nOp=16 nOpAlloc=30 nMem=4 nVar=0 nCursor=2 zSql=(null)
+NBEXEC no=58 p=0x7ba695006270 aOp=0x7ba695005dc0 nOp=16 nOpAlloc=30 pc=0 nMem=4 nVar=0 nCursor=2 zSql=INSERT INTO vacuum_166bafab007db591.'ft_off_config' SELECT*FROM"main".'ft_off_config'
+NBCLEAR p=0x7ba695006270 aOp=0x7ba695005dc0 aVar=0x7ba695006190 aVar0db=0x7ba69555e000 aMem=0x7ba695006190 aColName=(nil) nOp=16 nOpAlloc=30 nVar=0 nMem=4 nRes=0 eVdbeState=3 zSql=INSERT INTO vacuum_166bafab007db591.'ft_off_config' SELECT*FROM"main".'ft_off_config'
+NBEXEC no=59 p=0x7ba6950079e0 aOp=0x7ba695007530 nOp=26 nOpAlloc=30 pc=18 nMem=10 nVar=0 nCursor=1 zSql=SELECT'INSERT INTO vacuum_166bafab007db591.'||quote(name)||' SELECT*FROM"main".'||quote(name)FROM vacuum_166bafab007db591.sqlite_schema WHERE type='table'AND coalesce(rootpage,1)>0
+NBREADY p=0x7ba695006270 aOp=0x7ba695005dc0 aVar=0x7ba695006270 aMem=0x7ba695005910 pFree=0x7ba695005910 nOp=25 nOpAlloc=30 nMem=8 nVar=0 nCursor=2 zSql=(null)
+NBEXEC no=60 p=0x7ba695006270 aOp=0x7ba695005dc0 nOp=25 nOpAlloc=30 pc=0 nMem=8 nVar=0 nCursor=2 zSql=INSERT INTO vacuum_166bafab007db591.'pwn' SELECT*FROM"main".'pwn'
+NBCLEAR p=0x7ba695006270 aOp=0x7ba695005dc0 aVar=0x7ba695006270 aVar0db=0x7fff60434110 aMem=0x7ba695005910 aColName=(nil) nOp=25 nOpAlloc=30 nVar=0 nMem=8 nRes=0 eVdbeState=3 zSql=INSERT INTO vacuum_166bafab007db591.'pwn' SELECT*FROM"main".'pwn'
+NBEXEC no=61 p=0x7ba6950079e0 aOp=0x7ba695007530 nOp=26 nOpAlloc=30 pc=18 nMem=10 nVar=0 nCursor=1 zSql=SELECT'INSERT INTO vacuum_166bafab007db591.'||quote(name)||' SELECT*FROM"main".'||quote(name)FROM vacuum_166bafab007db591.sqlite_schema WHERE type='table'AND coalesce(rootpage,1)>0
+NBCLEAR p=0x7ba6950079e0 aOp=0x7ba695007530 aVar=0x7ba6950079e0 aVar0db=0x7fff60434170 aMem=0x7ba695006bd0 aColName=0x7ba695007080 nOp=26 nOpAlloc=30 nVar=0 nMem=10 nRes=1 eVdbeState=3 zSql=SELECT'INSERT INTO vacuum_166bafab007db591.'||quote(name)||' SELECT*FROM"main".'||quote(name)FROM vacuum_166bafab007db591.sqlite_schema WHERE type='table'AND coalesce(rootpage,1)>0
+NBREADY p=0x7ba6950079e0 aOp=0x7ba69549a000 aVar=0x7ba69549a5e0 aMem=0x7ba69549a5e0 pFree=(nil) nOp=35 nOpAlloc=60 nMem=16 nVar=0 nCursor=2 zSql=(null)
+NBEXEC no=62 p=0x7ba6950079e0 aOp=0x7ba69549a000 nOp=35 nOpAlloc=60 pc=0 nMem=16 nVar=0 nCursor=2 zSql=INSERT INTO vacuum_166bafab007db591.sqlite_schema SELECT*FROM "main".sqlite_schema WHERE type IN('view','trigger') OR(type='table'AND rootpage=0)
+NBCLEAR p=0x7ba6950079e0 aOp=0x7ba69549a000 aVar=0x7ba69549a5e0 aVar0db=0x7ba69555e000 aMem=0x7ba69549a5e0 aColName=(nil) nOp=35 nOpAlloc=60 nVar=0 nMem=16 nRes=0 eVdbeState=3 zSql=INSERT INTO vacuum_166bafab007db591.sqlite_schema SELECT*FROM "main".sqlite_schema WHERE type IN('view','trigger') OR(type='table'AND rootpage=0)
+NBCLEAR p=0x7ba6954da480 aOp=0x7ba6954d2800 aVar=0x7ba6954d2b78 aVar0db=0xffffff05ffffffff aMem=0x7ba6954a2380 aColName=0x7ba6954ca280 nOp=18 nOpAlloc=25 nVar=2 nMem=7 nRes=1 eVdbeState=1 zSql=SELECT pgno FROM 'main'.'ft_off_idx' WHERE segid=? AND term<=? ORDER BY term DESC LIMIT 1
+SIMSEGV sig=11 addr=0xffffff060000031f rip=0x421588
+/tmp/aop-0112/sim_dbg[0x4067d4]
+/lib/x86_64-linux-gnu/libc.so.6(+0x45330)[0x7ba6956a7330]
+/tmp/aop-0112/sim_dbg[0x421588]
+/tmp/aop-0112/sim_dbg[0x424d29]
+/tmp/aop-0112/sim_dbg(sqlite3_finalize+0x44)[0x4849f8]
+/tmp/aop-0112/sim_dbg[0x487689]
+/tmp/aop-0112/sim_dbg[0x487757]
+/tmp/aop-0112/sim_dbg[0x487785]
+/tmp/aop-0112/sim_dbg[0x4205f9]
+/tmp/aop-0112/sim_dbg[0x420677]
+/tmp/aop-0112/sim_dbg[0x425104]
+/tmp/aop-0112/sim_dbg[0x4a176d]
+/tmp/aop-0112/sim_dbg[0x4a8ccf]
+/tmp/aop-0112/sim_dbg(sqlite3_step+0x2cd)[0x4aacad]
+/tmp/aop-0112/sim_dbg(sqlite3_exec+0x191)[0x4ab201]
+/tmp/aop-0112/sim_dbg(main+0x29d)[0x406ac6]
+/lib/x86_64-linux-gnu/libc.so.6(+0x2a1ca)[0x7ba69568c1ca]
+/lib/x86_64-linux-gnu/libc.so.6(__libc_start_main+0x8b)[0x7ba69568c28b]
+/tmp/aop-0112/sim_dbg(_start+0x25)[0x4066d5]

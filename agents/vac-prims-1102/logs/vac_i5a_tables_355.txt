@@ -1,0 +1,2 @@
+open rc=0
+vacuum rc=17 ext=17 err=[database schema has changed]

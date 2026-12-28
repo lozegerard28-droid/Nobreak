@@ -1,0 +1,6 @@
+XZALLOC seq=136026 op=F ptr=0x600000060000 binblk=2560 zone=tiny chunk=18 bidx=0 req=2400 block=2560 alive=0
+XZALLOC seq=136273 op=F ptr=0x600000060000 binblk=2560 zone=tiny chunk=18 bidx=0 req=2304 block=2560 alive=0
+XZALLOC seq=136272 op=M ptr=0x600000060000 binblk=2560 zone=tiny chunk=18 bidx=0 req=2304 block=2560 alive=1
+XZOVERFLOW rowid=57 out.p=0x6000004c7e00 out.n=549 nSpace=512 block=512 zone=tiny chunk=176 bidx=31 len=20 write_end=569 beyond_block=57 src_head=2600000000060000600000000000000000000000
+XZARENA tag=overflow end=0x6000004c8000 == chunk=177 binblk=640 size=16384 slot0_seq=119816 slot0_req=560 slot0_alive=1
+XZARENA slot0 seq=119816 alive=1 ptr=0x6000004c8000 req=560 block=640 zone=tiny chunk=177 bidx=0 delta=512 head=0000000000000000e0554a000060000002000000020201000040000000600000

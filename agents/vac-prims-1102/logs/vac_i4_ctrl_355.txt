@@ -1,0 +1,2 @@
+open rc=0
+vacuum rc=0 ext=0 err=[(none)]
