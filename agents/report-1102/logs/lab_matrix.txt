@@ -1,0 +1,16 @@
+issue1   354 rc=1   ==13656==ERROR: AddressSanitizer: heap-use-after-free on address 0x503000001668 at pc 0x710548c4796f bp 0x7ffc091376a0 sp 0x7ffc09136e48
+issue1   355 rc=0   <clean>
+issue2a  354 rc=1   ==13671==ERROR: AddressSanitizer: heap-use-after-free on address 0x506000001b88 at pc 0x57dc0fd0bc81 bp 0x7ffe67ea5eb0 sp 0x7ffe67ea5ea0
+issue2a  355 rc=1   Error near line 30: SQL logic error
+issue2b  354 rc=1   ==13686==ERROR: AddressSanitizer: stack-overflow on address 0x7ffd7ac30ff8 (pc 0x6394f5052e99 bp 0x7ffd7ac310f0 sp 0x7ffd7ac30fa0 T0)
+issue2b  355 rc=1   Error near line 19: SQL logic error
+issue3   354 rc=1   ==13700==ERROR: AddressSanitizer: heap-use-after-free on address 0x51b000002388 at pc 0x5c0df4c33ba5 bp 0x7ffe5c955c80 sp 0x7ffe5c955c70
+issue3   355 rc=1   Error near line 10: no such database: s_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+issue4   354 rc=1   ==13713==ERROR: AddressSanitizer: heap-use-after-free on address 0x5020000003b8 at pc 0x7adfb8f1842e bp 0x7ffdf73e25b0 sp 0x7ffdf73e1d58
+issue4   355 rc=0   <clean>
+issue5a  354 rc=1   ==13726==ERROR: AddressSanitizer: heap-use-after-free on address 0x504000001a98 at pc 0x70c66ec1696f bp 0x7ffe2d30ecb0 sp 0x7ffe2d30e458
+issue5a  355 rc=1   Error near line 5: database schema has changed
+issue5b  354 rc=1   ==13739==ERROR: AddressSanitizer: heap-use-after-free on address 0x50c000000888 at pc 0x60b24b6b0b2a bp 0x7fffade46e80 sp 0x7fffade46e70
+issue5b  355 rc=1   Error near line 5: database schema has changed
+issue6   354 rc=1   ==13752==ERROR: AddressSanitizer: heap-use-after-free on address 0x508000005328 at pc 0x5cd3253fb9ca bp 0x7ffd91ffaac0 sp 0x7ffd91ffaab0
+issue6   355 rc=0   <clean>

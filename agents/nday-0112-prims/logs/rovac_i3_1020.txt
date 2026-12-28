@@ -1,0 +1,61 @@
+-0112-prims/sqlite3_trace.c:32383
+    #6 0x575069df6f33 in sqlite3Fts5BufferSize /tmp/nday-0112-prims/sqlite3_trace.c:246809
+    #7 0x575069f552e0 in fts5SegiterPoslist /tmp/nday-0112-prims/sqlite3_trace.c:255867
+    #8 0x575069f564ae in fts5IterSetOutputs_Full /tmp/nday-0112-prims/sqlite3_trace.c:256096
+    #9 0x575069f5c24c in fts5MultiIterFinishSetup /tmp/nday-0112-prims/sqlite3_trace.c:256157
+    #10 0x575069f5e8ff in fts5MultiIterNew /tmp/nday-0112-prims/sqlite3_trace.c:256246
+    #11 0x575069f6d626 in sqlite3Fts5IndexQuery /tmp/nday-0112-prims/sqlite3_trace.c:259697
+    #12 0x575069f6e342 in fts5ExprNearInitAll /tmp/nday-0112-prims/sqlite3_trace.c:249305
+    #13 0x575069f6e342 in fts5ExprNodeFirst /tmp/nday-0112-prims/sqlite3_trace.c:249822
+    #14 0x575069f6e895 in sqlite3Fts5ExprFirst /tmp/nday-0112-prims/sqlite3_trace.c:249886
+    #15 0x575069f6eae4 in fts5CursorFirst /tmp/nday-0112-prims/sqlite3_trace.c:262942
+    #16 0x575069f72837 in fts5FilterMethod /tmp/nday-0112-prims/sqlite3_trace.c:263423
+    #17 0x575069ecb11a in sqlite3VdbeExec /tmp/nday-0112-prims/sqlite3_trace.c:104936
+    #18 0x575069ecee09 in sqlite3Step /tmp/nday-0112-prims/sqlite3_trace.c:94146
+    #19 0x575069ecee09 in sqlite3_step /tmp/nday-0112-prims/sqlite3_trace.c:94207
+    #20 0x575069f24fe3 in execSql /tmp/nday-0112-prims/sqlite3_trace.c:162146
+    #21 0x575069f25057 in execSql /tmp/nday-0112-prims/sqlite3_trace.c:162157
+    #22 0x575069f25276 in execSqlF /tmp/nday-0112-prims/sqlite3_trace.c:162177
+    #23 0x575069eb054f in sqlite3RunVacuum /tmp/nday-0112-prims/sqlite3_trace.c:162405
+    #24 0x575069ec9aba in sqlite3VdbeExec /tmp/nday-0112-prims/sqlite3_trace.c:104568
+    #25 0x575069ecee09 in sqlite3Step /tmp/nday-0112-prims/sqlite3_trace.c:94146
+    #26 0x575069ecee09 in sqlite3_step /tmp/nday-0112-prims/sqlite3_trace.c:94207
+    #27 0x575069ecf7fb in sqlite3_exec /tmp/nday-0112-prims/sqlite3_trace.c:142812
+    #28 0x575069ce8c36 in main /workspace/chats/1649b7e087be247c5252312a/Nobreak/agents/nday-0112-prims/tools/ro_vac.c:27
+    #29 0x7bf49d6041c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #30 0x7bf49d60428a in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #31 0x575069ce8964 in _start (/tmp/nday-0112-prims/ro_vac_trace_asan+0x37964) (BuildId: 3713250a5be9eb10a6934f57b3f0f9c269f9a4fd)
+
+SUMMARY: AddressSanitizer: heap-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors_memintrinsics.inc:115 in memcpy
+Shadow bytes around the buggy address:
+  0x521000007280: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x521000007300: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x521000007380: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x521000007400: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x521000007480: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+=>0x521000007500: 00[fa]fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x521000007580: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x521000007600: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x521000007680: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x521000007700: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x521000007780: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==13672==ABORTING

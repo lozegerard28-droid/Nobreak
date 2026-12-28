@@ -1,0 +1,16 @@
+sizeof(Mem)=56
+off z=8 n=16 flags=20 enc=22 eSubtype=23 db=24 szMalloc=32 uTemp=36 zMalloc=40 xDel=48
+MEM_Null=0x1 MEM_Str=0x2 MEM_Term=0x200 MEM_Dyn=0x1000 MEM_Agg=0x8000
+COLNAME_N=5
+nResColumn=2 nResAlloc=2
+aColName=0x58a774ed01b8 db0_ok=1
+colname[0] flags=0x202 n=1 db_ok=1 szMalloc=128 z=1
+colname[1] flags=0x202 n=1 db_ok=1 szMalloc=128 z=2
+colname[2] flags=0x1 n=0 db_ok=1 szMalloc=0 z=(non-str)
+colname[3] flags=0x1 n=0 db_ok=1 szMalloc=0 z=(non-str)
+colname[4] flags=0x1 n=0 db_ok=1 szMalloc=0 z=(non-str)
+colname[5] flags=0x1 n=0 db_ok=1 szMalloc=0 z=(non-str)
+colname[6] flags=0x1 n=0 db_ok=1 szMalloc=0 z=(non-str)
+colname[7] flags=0x1 n=0 db_ok=1 szMalloc=0 z=(non-str)
+colname[8] flags=0x1 n=0 db_ok=1 szMalloc=0 z=(non-str)
+colname[9] flags=0x1 n=0 db_ok=1 szMalloc=0 z=(non-str)

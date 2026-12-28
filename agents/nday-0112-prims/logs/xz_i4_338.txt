@@ -1,0 +1,105 @@
+Read=0 iWrite=3 n=2901 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=2910 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=2911 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=2920 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=2921 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=2930 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=2931 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=2940 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=2941 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=2950 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=2951 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=2960 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=2961 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=2970 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=2971 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=2980 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=2981 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=2990 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=2991 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=3000 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=3001 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=3010 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=3011 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=3020 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=3021 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=3030 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=3031 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=3040 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=3041 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=3050 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=3051 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=3060 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=3061 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=3070 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=3071 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=3080 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=3081 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=3090 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=3091 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=3100 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=3101 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=3110 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=3111 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=3120 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=3121 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=3130 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=3131 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=3140 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=3141 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=3150 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=3151 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=3160 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=3161 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=3170 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=3171 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=3180 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=3181 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=3190 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=3191 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=3200 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=3201 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=3210 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=3211 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=3220 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=3221 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=3230 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=3231 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=3240 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=3241 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=3250 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=3251 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=3260 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=3261 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=3270 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=3271 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=3280 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=3281 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=3290 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=3291 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=3300 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=3301 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=3310 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=3311 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=3320 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=3321 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=3330 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=3331 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=3340 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=3341 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=3350 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=3351 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=3360 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=3361 cap=1024
+[T4] cb iVal=3 iRead=3 iWrite=0 n=3370 cap=1024
+[T4] cb iVal=0 iRead=0 iWrite=3 n=3371 cap=1024
+[T34] segiter detail=2 nPos=1014 n=3380 cap=1024
+XZOVERFLOW rowid=1 out.p=0x794af73a9c00 out.n=1024 nSpace=1024 block=1024 zone=tiny chunk=8 bidx=3 len=2356 write_end=3380 beyond_block=2356 src_head=ffffffffffff05ffffffffffffffffff05ffffffffffffffffff05ffffffffff
+XZREPORT tag=overflow ptr=0x794af73a9c00 req=1024 block=1024 zone=tiny chunk=8 bidx=3 out_n=1024 nSpace=1024 block_end=0x794af73aa000
+XZREPORT next seq=1403 alive=1 ptr=0x794af73aa000 req=1000 block=1024 zone=tiny chunk=8 bidx=4 delta=1024 head=ffffffffffff05ffffffffffffffffff05ffffffffffffffffff05ffffffffff
+XZREPORT live_same_bin block=1024 count=5
+  live seq=14 alive=1 ptr=0x794af73a9000 req=928 block=1024 zone=tiny chunk=8 bidx=0 delta=-3072 head=a0da520000000000000001000100020a00000100000101000000000001000000
+  live seq=312 alive=1 ptr=0x794af73a9400 req=912 block=1024 zone=tiny chunk=8 bidx=1 delta=-2048 head=a0da520000000000000001000100020a00000000000302000000000001000000
+  live seq=1280 alive=1 ptr=0x794af73a9800 req=1000 block=1024 zone=tiny chunk=8 bidx=2 delta=-1024 head=0800000002000000060000000000000000000000000000000200000000000000
+  live seq=1403 alive=1 ptr=0x794af73aa000 req=1000 block=1024 zone=tiny chunk=8 bidx=4 delta=1024 head=ffffffffffff05ffffffffffffffffff05ffffffffffffffffff05ffffffffff
+  live seq=1466 alive=1 ptr=0x794af73a9c00 req=1024 block=1024 zone=tiny chunk=8 bidx=3 delta=0 head=05ffffffffffffffffff05ffffffffffffffffff05ffffffffffffffffff05ff

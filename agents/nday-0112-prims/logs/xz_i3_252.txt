@@ -1,0 +1,95 @@
+ cap=1024
+[T3] appA iStart=0 i=2 len=2 nChunk=4 n=1684 cap=1024
+[T3] appB iStart=2 i=8 len=6 nChunk=4 n=1686 cap=1024
+[T3] appA iStart=0 i=2 len=2 nChunk=4 n=1692 cap=1024
+[T3] appB iStart=2 i=8 len=6 nChunk=4 n=1694 cap=1024
+[T3] appA iStart=0 i=2 len=2 nChunk=4 n=1700 cap=1024
+[T3] appB iStart=2 i=8 len=6 nChunk=4 n=1702 cap=1024
+[T3] appA iStart=0 i=2 len=2 nChunk=4 n=1708 cap=1024
+[T3] appB iStart=2 i=8 len=6 nChunk=4 n=1710 cap=1024
+[T3] appA iStart=0 i=2 len=2 nChunk=4 n=1716 cap=1024
+[T3] appB iStart=2 i=8 len=6 nChunk=4 n=1718 cap=1024
+[T3] appA iStart=0 i=2 len=2 nChunk=4 n=1724 cap=1024
+[T3] appB iStart=2 i=8 len=6 nChunk=4 n=1726 cap=1024
+[T3] appA iStart=0 i=2 len=2 nChunk=4 n=1732 cap=1024
+[T3] appB iStart=2 i=8 len=6 nChunk=4 n=1734 cap=1024
+[T3] appA iStart=0 i=2 len=2 nChunk=4 n=1740 cap=1024
+[T3] appB iStart=2 i=8 len=6 nChunk=4 n=1742 cap=1024
+[T3] appA iStart=0 i=2 len=2 nChunk=4 n=1748 cap=1024
+[T3] appB iStart=2 i=8 len=6 nChunk=4 n=1750 cap=1024
+[T3] appA iStart=0 i=2 len=2 nChunk=4 n=1756 cap=1024
+[T3] appB iStart=2 i=8 len=6 nChunk=4 n=1758 cap=1024
+[T3] appA iStart=0 i=2 len=2 nChunk=4 n=1764 cap=1024
+[T3] appB iStart=2 i=8 len=6 nChunk=4 n=1766 cap=1024
+[T3] appA iStart=0 i=2 len=2 nChunk=4 n=1772 cap=1024
+[T3] appB iStart=2 i=8 len=6 nChunk=4 n=1774 cap=1024
+[T3] appA iStart=0 i=2 len=2 nChunk=4 n=1780 cap=1024
+[T3] appB iStart=2 i=8 len=6 nChunk=4 n=1782 cap=1024
+[T3] appA iStart=0 i=2 len=2 nChunk=4 n=1788 cap=1024
+[T3] appB iStart=2 i=8 len=6 nChunk=4 n=1790 cap=1024
+[T3] appA iStart=0 i=2 len=2 nChunk=4 n=1796 cap=1024
+[T3] appB iStart=2 i=8 len=6 nChunk=4 n=1798 cap=1024
+[T3] appA iStart=0 i=2 len=2 nChunk=4 n=1804 cap=1024
+[T3] appB iStart=2 i=8 len=6 nChunk=4 n=1806 cap=1024
+[T3] appA iStart=0 i=2 len=2 nChunk=4 n=1812 cap=1024
+[T3] appB iStart=2 i=8 len=6 nChunk=4 n=1814 cap=1024
+[T3] appA iStart=0 i=2 len=2 nChunk=4 n=1820 cap=1024
+[T3] appB iStart=2 i=8 len=6 nChunk=4 n=1822 cap=1024
+[T3] appA iStart=0 i=2 len=2 nChunk=4 n=1828 cap=1024
+[T3] appB iStart=2 i=8 len=6 nChunk=4 n=1830 cap=1024
+[T3] appA iStart=0 i=2 len=2 nChunk=4 n=1836 cap=1024
+[T3] appB iStart=2 i=8 len=6 nChunk=4 n=1838 cap=1024
+[T3] appA iStart=0 i=2 len=2 nChunk=4 n=1844 cap=1024
+[T3] appB iStart=2 i=8 len=6 nChunk=4 n=1846 cap=1024
+[T3] appA iStart=0 i=2 len=2 nChunk=4 n=1852 cap=1024
+[T3] appB iStart=2 i=8 len=6 nChunk=4 n=1854 cap=1024
+[T3] appA iStart=0 i=2 len=2 nChunk=4 n=1860 cap=1024
+[T3] appB iStart=2 i=8 len=6 nChunk=4 n=1862 cap=1024
+[T3] appA iStart=0 i=2 len=2 nChunk=4 n=1868 cap=1024
+[T3] appB iStart=2 i=8 len=6 nChunk=4 n=1870 cap=1024
+[T3] appA iStart=0 i=2 len=2 nChunk=4 n=1876 cap=1024
+[T3] appB iStart=2 i=8 len=6 nChunk=4 n=1878 cap=1024
+[T3] appA iStart=0 i=2 len=2 nChunk=4 n=1884 cap=1024
+[T3] appB iStart=2 i=8 len=6 nChunk=4 n=1886 cap=1024
+[T3] appA iStart=0 i=2 len=2 nChunk=4 n=1892 cap=1024
+[T3] appB iStart=2 i=8 len=6 nChunk=4 n=1894 cap=1024
+[T3] appA iStart=0 i=2 len=2 nChunk=4 n=1900 cap=1024
+[T3] appB iStart=2 i=8 len=6 nChunk=4 n=1902 cap=1024
+[T3] appA iStart=0 i=2 len=2 nChunk=4 n=1908 cap=1024
+[T3] appB iStart=2 i=8 len=6 nChunk=4 n=1910 cap=1024
+[T3] appA iStart=0 i=2 len=2 nChunk=4 n=1916 cap=1024
+[T3] appB iStart=2 i=8 len=6 nChunk=4 n=1918 cap=1024
+[T3] appA iStart=0 i=2 len=2 nChunk=4 n=1924 cap=1024
+[T3] appB iStart=2 i=8 len=6 nChunk=4 n=1926 cap=1024
+[T3] appA iStart=0 i=2 len=2 nChunk=4 n=1932 cap=1024
+[T3] appB iStart=2 i=8 len=6 nChunk=4 n=1934 cap=1024
+[T3] appA iStart=0 i=2 len=2 nChunk=4 n=1940 cap=1024
+[T3] appB iStart=2 i=8 len=6 nChunk=4 n=1942 cap=1024
+[T3] appA iStart=0 i=2 len=2 nChunk=4 n=1948 cap=1024
+[T3] appB iStart=2 i=8 len=6 nChunk=4 n=1950 cap=1024
+[T3] appA iStart=0 i=2 len=2 nChunk=4 n=1956 cap=1024
+[T3] appB iStart=2 i=8 len=6 nChunk=4 n=1958 cap=1024
+[T3] appA iStart=0 i=2 len=2 nChunk=4 n=1964 cap=1024
+[T3] appB iStart=2 i=8 len=6 nChunk=4 n=1966 cap=1024
+[T3] appA iStart=0 i=2 len=2 nChunk=4 n=1972 cap=1024
+[T3] appB iStart=2 i=8 len=6 nChunk=4 n=1974 cap=1024
+[T3] appA iStart=0 i=2 len=2 nChunk=4 n=1980 cap=1024
+[T3] appB iStart=2 i=8 len=6 nChunk=4 n=1982 cap=1024
+[T3] appA iStart=0 i=2 len=2 nChunk=4 n=1988 cap=1024
+[T3] appB iStart=2 i=8 len=6 nChunk=4 n=1990 cap=1024
+[T3] appA iStart=0 i=2 len=2 nChunk=4 n=1996 cap=1024
+[T3] appB iStart=2 i=8 len=6 nChunk=4 n=1998 cap=1024
+[T3] appA iStart=0 i=2 len=2 nChunk=4 n=2004 cap=1024
+[T3] appB iStart=2 i=8 len=6 nChunk=4 n=2006 cap=1024
+[T3] appA iStart=0 i=2 len=2 nChunk=4 n=2012 cap=1024
+[T3] appB iStart=2 i=8 len=6 nChunk=4 n=2014 cap=1024
+[T34] segiter detail=0 nPos=1016 n=2020 cap=1024
+XZOVERFLOW rowid=1 out.p=0x725e1c40ac00 out.n=1024 nSpace=1024 block=1024 zone=tiny chunk=8 bidx=3 len=996 write_end=2020 beyond_block=996 src_head=8080800202020180808080020202018080808002020201808080800202020180
+XZREPORT tag=overflow ptr=0x725e1c40ac00 req=1024 block=1024 zone=tiny chunk=8 bidx=3 out_n=1024 nSpace=1024 block_end=0x725e1c40b000
+XZREPORT next seq=1381 alive=1 ptr=0x725e1c40b000 req=1000 block=1024 zone=tiny chunk=8 bidx=4 delta=1024 head=8080800202020180808080020202018080808002020201808080800202020180
+XZREPORT live_same_bin block=1024 count=5
+  live seq=14 alive=1 ptr=0x725e1c40a000 req=928 block=1024 zone=tiny chunk=8 bidx=0 delta=-3072 head=a0da520000000000000001000100020a00000100000101000000000001000000
+  live seq=306 alive=1 ptr=0x725e1c40a400 req=912 block=1024 zone=tiny chunk=8 bidx=1 delta=-2048 head=a0da520000000000000001000100020a00000000000302000000000001000000
+  live seq=1259 alive=1 ptr=0x725e1c40a800 req=1000 block=1024 zone=tiny chunk=8 bidx=2 delta=-1024 head=0800000002000000060000000000000000000000000000000200000000000000
+  live seq=1381 alive=1 ptr=0x725e1c40b000 req=1000 block=1024 zone=tiny chunk=8 bidx=4 delta=1024 head=8080800202020180808080020202018080808002020201808080800202020180
+  live seq=1444 alive=1 ptr=0x725e1c40ac00 req=1024 block=1024 zone=tiny chunk=8 bidx=3 delta=0 head=0202020202020202020202020202018080808002020201808080800202020180

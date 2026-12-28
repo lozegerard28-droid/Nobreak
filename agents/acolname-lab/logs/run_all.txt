@@ -1,0 +1,32 @@
+== 0. build (WORK=/tmp/acolname-lab/work)
+  build rc=0 : built in /tmp/acolname-lab/work: sqlite3_354 sqlite3_354_asan sim_acol
+== 1. cas aColName (harnais XZone arene : tools/check_hit.py)
+symbols: acol_marker=0x4ffb80 acol_xdel_probe=0x406736 acol_fake_db=0x530340
+== A. controle : parametres publics (n480=63, nwarm=29, nftc=32, cb=31, ca=1)
+   {'out_n': 569, 'chunk': 163, 'bidx': 2, 'over': 57, 'hit': 0, 'fts_survived': True}
+  ok   A : out.n=569 (57 o hors bloc), over=57
+  ok   A : out PAS au slot 31 (bidx=2 dans notre etat de base)
+  ok   A : le voisin n'est pas l'aColName 640 (pas de XZARENA 640)
+  ok   A : aucun appel ACOL_XDEL_CALLED (hit=0)
+  ok   A : VACUUM rc=19 FTS_SURVIVED (pas de crash)
+== B. reglage 1 : n480=92, nwarm=29, nftc=37, cb=33, ca=1, payload labo
+   {'out_n': 569, 'chunk': 175, 'bidx': 31, 'over': 57, 'arena_bin': 640, 'arena_req': 560, 'arena_alive': 1, 'hit': 1, 'hit_arg': 5241728, 'fts_survived': True}
+  ok   B : out.n=569 (57 o hors bloc), over=57
+  ok   B : out au DERNIER slot de son chunk 512 (bidx=31)
+  ok   B : le chunk suivant (out+512) est un chunk 640 (binblk=640)
+  ok   B : son slot 0 est une allocation vivante de 560 o (aColName 2 colonnes)
+  ok   B : les 57 o debordes = [6 fixes]+filler+01 26+up (payload labo)
+  ok   B : ACOL_XDEL_CALLED hit=1, x0 = &acol_marker
+  ok   B : la chaine lue a l'adresse x0 est le marqueur (ACOL_XDEL_MARKER_MATCH)
+  ok   B : un seul appel (ACOL_END hit=1), VACUUM rc=19 FTS_SURVIVED
+== C. reglage 2 : n480=92, nwarm=29, nftc=39, cb=31, ca=1, payload labo
+   {'out_n': 569, 'chunk': 178, 'bidx': 31, 'over': 57, 'arena_bin': 640, 'arena_req': 560, 'arena_alive': 1, 'hit': 1, 'hit_arg': 5241728, 'fts_survived': True}
+  ok   C : bidx=31, chunk suivant 640 slot 0 vivant 560 o
+  ok   C : ACOL_XDEL_CALLED hit=1, x0 = &acol_marker, marqueur lu
+== D. controle negatif : reglage 1, payload flags=0 (pas de MEM_Dyn)
+   {'out_n': 569, 'bidx': 31, 'arena_bin': 640, 'arena_req': 560, 'hit': 0, 'fts_survived': True}
+  ok   D : meme geometrie (bidx=31, 640 slot 0 vivant)
+  ok   D : aucun appel ACOL_XDEL_CALLED (hit=0) sans MEM_Dyn
+  ok   D : VACUUM rc=19 FTS_SURVIVED
+== done: 18 ok, 0 FAIL
+== done: ALL OK

@@ -1,0 +1,2 @@
+open rc=0
+vacuum rc=1 ext=1 err=[no such table: vacuum_f08a7d74b2308c2f.rt]

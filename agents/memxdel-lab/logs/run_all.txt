@@ -1,0 +1,69 @@
+== 1. build du harnais memtest (SQLite 3.54.0 vanilla, internes visibles, -DNDEBUG)
+built /tmp/memxdel-lab/memtest
+ok   memtest construit (3240152 octets)
+== 2. layout Mem vanilla 3.54.0 (memtest layout)
+sizeof(Mem)=56
+off z=8 n=16 flags=20 enc=22 eSubtype=23 db=24 szMalloc=32 uTemp=36 zMalloc=40 xDel=48
+MEM_Null=0x1 MEM_Str=0x2 MEM_Term=0x200 MEM_Dyn=0x1000 MEM_Agg=0x8000
+COLNAME_N=5
+nResColumn=2 nResAlloc=2
+aColName=0x58a774ed01b8 db0_ok=1
+colname[0] flags=0x202 n=1 db_ok=1 szMalloc=128 z=1
+colname[1] flags=0x202 n=1 db_ok=1 szMalloc=128 z=2
+colname[2] flags=0x1 n=0 db_ok=1 szMalloc=0 z=(non-str)
+colname[3] flags=0x1 n=0 db_ok=1 szMalloc=0 z=(non-str)
+colname[4] flags=0x1 n=0 db_ok=1 szMalloc=0 z=(non-str)
+colname[5] flags=0x1 n=0 db_ok=1 szMalloc=0 z=(non-str)
+colname[6] flags=0x1 n=0 db_ok=1 szMalloc=0 z=(non-str)
+colname[7] flags=0x1 n=0 db_ok=1 szMalloc=0 z=(non-str)
+colname[8] flags=0x1 n=0 db_ok=1 szMalloc=0 z=(non-str)
+colname[9] flags=0x1 n=0 db_ok=1 szMalloc=0 z=(non-str)
+ok   sizeof(Mem)=56, xDel=+0x30, COLNAME_N=5, aColName = 2x5 Mem
+== 3. (a) LECTURE : Mem falsifie MEM_Str -> sqlite3_column_name
+colname0_ptr=0x5debe7ce86e0 secret_ptr=0x5debe7ce86e0 eq=1 str=SECRET-0123456789-ABCDEF
+colname1_untouched=2
+step_rc=100
+name_after_step_eq=1
+decltype0=DECLT
+ok   (a) z choisi renvoye tel quel par sqlite3_column_name / column_decltype (API C seulement)
+== 4. (b) xDel : Mem MEM_Dyn + xDel=sonde -> appel a la finalisation seulement
+step_rc=100 calls_after_step=0
+reset_rc=0 calls_after_reset=0
+calls_after_finalize=1 arg_ok=1
+ok   (b) xDel(z) appele 1x a sqlite3_finalize, argument z exact
+== 5. (c) zMalloc : Mem MEM_Null + szMalloc=64 + zMalloc=choisi -> free arbitraire
+victim=0x62e641f18eb8
+alloc_before_finalize_same=0
+same_after_finalize=1
+victim_byte0=0x50
+ok   (c) sqlite3_free(zMalloc choisi) a la finalisation ; l'allocation suivante (meme classe) reprend le bloc
+== 5b. (c-entree>=1) Mem non premier : son champ db n'est jamais lu (db=0 OK)
+victim=0x5e69245a7eb8
+same_after_finalize=1
+victim_byte0=0x50
+ok   (c-entree>=1) une entree > 0 libere zMalloc avec le db de aColName[0] (db=0 dans la charge)
+== 6. (c-SQL) la liberation arbitraire est exploitable par une allocation SQL (randomblob)
+victim=0x62ebb3278eb8
+prepare2_rc=0
+step2_rc=100 victim32_before=0x56 victim32_after=0xb8
+ok   (c-SQL) SELECT randomblob(62) reutilise le bloc libere (octet 32 : 0x56 -> 0xb8)
+== 7. (c2) zMalloc avec db = faux sqlite3 (tampon zero) -> free arbitraire sans vrai db
+victim=0x57e678fd3eb8 fake_db=0x7ffd8619fed0
+same_after_finalize=1
+victim_byte0=0x50
+ok   (c2) db = buffer zero de 2 Kio suffit (lookaside vide, pnBytesFreed NULL)
+== 8. (c3) faux db + pnBytesFreed -> *pnBytesFreed += taille (primitive d'addition)
+counter_before=0 victim=0x5ac9db693eb8
+counter_after=64
+ok   (c3) *pnBytesFreed += 64 (xSize) — addition 32 bits a une adresse choisie
+== 8b. (c4) faux db + lookaside -> *(u64*)cible = pFree (ecriture 8 o choisie)
+target_before=0xaaaaaaaaaaaaaaaa
+target_after=0x1122334455667788 expected=0x1122334455667788 match=1
+ok   (c4) branche lookaside de sqlite3DbNNFreeNN : ecriture de 8 octets choisis a l'adresse zMalloc
+== 9. (d) MEM_Agg + faux FuncDef -> xFinalize(&ctx) (x0 = pile, pas un pointeur choisi)
+calls=1 ctx=0x7fff70cf6420 ctx_eq_mem=0 ctx_pmem_eq_mem=1 ctx_pfunc_eq_def=1
+ok   (d) xFinalize(&ctx) : ctx sur la pile (pMem = Mem corrompu, pFunc = faux FuncDef)
+== 10. statique 27.3 (check_273.py)
+checks: 60 ok, 0 FAIL
+ok   check_273.py exit 0 (checks: 60 ok, 0 FAIL)
+== ALL OK

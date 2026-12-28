@@ -1,0 +1,61 @@
+28393
+    #2 0x61ebde2aa161 in mallocWithAlarm /tmp/nday-0112-prims/sqlite3_trace.c:32087
+    #3 0x61ebde2aa161 in sqlite3Malloc /tmp/nday-0112-prims/sqlite3_trace.c:32112
+    #4 0x61ebde2b06e9 in sqlite3Realloc /tmp/nday-0112-prims/sqlite3_trace.c:32319
+    #5 0x61ebde352b63 in sqlite3_realloc64 /tmp/nday-0112-prims/sqlite3_trace.c:32383
+    #6 0x61ebde35d192 in sqlite3Fts5BufferSize /tmp/nday-0112-prims/sqlite3_trace.c:246809
+    #7 0x61ebde4bc13b in fts5IndexExtractColset /tmp/nday-0112-prims/sqlite3_trace.c:255919
+    #8 0x61ebde4bc13b in fts5IterSetOutputs_Full /tmp/nday-0112-prims/sqlite3_trace.c:256088
+    #9 0x61ebde4c24ab in fts5MultiIterFinishSetup /tmp/nday-0112-prims/sqlite3_trace.c:256157
+    #10 0x61ebde4c4b5e in fts5MultiIterNew /tmp/nday-0112-prims/sqlite3_trace.c:256246
+    #11 0x61ebde4d3885 in sqlite3Fts5IndexQuery /tmp/nday-0112-prims/sqlite3_trace.c:259697
+    #12 0x61ebde4d45a1 in fts5ExprNearInitAll /tmp/nday-0112-prims/sqlite3_trace.c:249305
+    #13 0x61ebde4d45a1 in fts5ExprNodeFirst /tmp/nday-0112-prims/sqlite3_trace.c:249822
+    #14 0x61ebde4d4af4 in sqlite3Fts5ExprFirst /tmp/nday-0112-prims/sqlite3_trace.c:249886
+    #15 0x61ebde4d4d43 in fts5CursorFirst /tmp/nday-0112-prims/sqlite3_trace.c:262942
+    #16 0x61ebde4d8a96 in fts5FilterMethod /tmp/nday-0112-prims/sqlite3_trace.c:263423
+    #17 0x61ebde431379 in sqlite3VdbeExec /tmp/nday-0112-prims/sqlite3_trace.c:104936
+    #18 0x61ebde435068 in sqlite3Step /tmp/nday-0112-prims/sqlite3_trace.c:94146
+    #19 0x61ebde435068 in sqlite3_step /tmp/nday-0112-prims/sqlite3_trace.c:94207
+    #20 0x61ebde54cb1c in sqlite3_format_query_result /tmp/nb-sq/sqlite-amalgamation-3540000/shell.c:4083
+    #21 0x61ebde55d8a1 in shell_exec /tmp/nb-sq/sqlite-amalgamation-3540000/shell.c:28648
+    #22 0x61ebde5641a1 in runOneSqlLine /tmp/nb-sq/sqlite-amalgamation-3540000/shell.c:38335
+    #23 0x61ebde577be3 in process_input /tmp/nb-sq/sqlite-amalgamation-3540000/shell.c:38531
+    #24 0x61ebde57abd8 in main /tmp/nb-sq/sqlite-amalgamation-3540000/shell.c:39600
+    #25 0x7e057fd5a1c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #26 0x7e057fd5a28a in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #27 0x61ebde24f024 in _start (/tmp/nday-0112-prims/sq354_trace_asan+0x64024) (BuildId: 372d54660842c0e70004f7b16e1d183af54e4dbe)
+
+SUMMARY: AddressSanitizer: heap-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors_memintrinsics.inc:115 in memcpy
+Shadow bytes around the buggy address:
+  0x507000002f00: fd fd fd fd fd fd fd fd fa fa fa fa fd fd fd fd
+  0x507000002f80: fd fd fd fd fd fd fa fa fa fa fd fd fd fd fd fd
+  0x507000003000: fd fd fd fd fa fa fa fa fd fd fd fd fd fd fd fd
+  0x507000003080: fd fa fa fa fa fa 00 00 00 00 00 00 00 00 00 fa
+  0x507000003100: fa fa fa fa 00 00 00 00 00 00 00 00 00 fa fa fa
+=>0x507000003180: fa fa 00 00 00 00 00 00 00 00 00[fa]fa fa fa fa
+  0x507000003200: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x507000003280: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x507000003300: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x507000003380: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x507000003400: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==13578==ABORTING

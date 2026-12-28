@@ -1,0 +1,44 @@
+ok   ASan issue2.sql   rc=-6 WRITE of size 2 + fts5IndexExtractColset
+ok   ASan issue3.sql   rc=-6 WRITE of size 6 + fts5PoslistFilterCallback
+ok   ASan issue4.sql   rc=-6 WRITE of size 1 + fts5PoslistOffsetsCallback
+ok   ASan issue5.sql   rc=-6 WRITE of size 1 + fts3EvalDeferredPhrase
+ok   ASan issue6a.sql  rc=-6 WRITE of size 1 + fts3PoslistMerge
+ok   ASan issue7.sql   rc=-6 heap-use-after-free + nodeRelease
+ok   ASan issue8.sql   rc=-6 READ of size 8 + dropColumnFunc
+ok   trace issue2.sql     [T2] out nPos=64 nData=65 cap=64
+ok   trace issue3_60.sql  [T34] segiter detail=0 nPos=248 n=484 cap=256
+ok   trace issue3_252.sql [T34] segiter detail=0 nPos=1016 n=2020 cap=1024
+ok   trace issue4_60.sql  [T34] segiter detail=2 nPos=180 n=600 cap=256
+ok   trace issue4_338.sql [T34] segiter detail=2 nPos=1014 n=3380 cap=1024
+ok   trace issue5_100.sql [T5] out=102 cap=12
+ok   trace issue5_126.sql [T5] out=128 cap=12
+ok   trace issue6a_16.sql [T6] nearTrim res=1 out=142 nList=112 nNear=5
+ok   issue5 k=127 : 'malformed' avant [T5] out (limite nList=128)
+ok   issue6a m=18 : erreur SQL (corruption)
+ok   mkdb i3_252 (mkdb: /tmp/nday-0112-prims/run_all/xz/i3_252.db (32768 o) + /tmp/nday-0112-prims/run_all/xz/i3_252.db_vac.db (trap rc=0 ))
+ok   VACUUM READONLY ASan i3_252   fts5PoslistFilterCallback (sqlite3RunVacuum)
+ok   mkdb i4_340 (mkdb: /tmp/nday-0112-prims/run_all/xz/i4_340.db (24576 o) + /tmp/nday-0112-prims/run_all/xz/i4_340.db_vac.db (trap rc=0 ))
+ok   VACUUM READONLY ASan i4_340   fts5PoslistOffsetsCallback (sqlite3RunVacuum)
+ok   mkdb i3_1020 (mkdb: /tmp/nday-0112-prims/run_all/xz/i3_1020.db (53248 o) + /tmp/nday-0112-prims/run_all/xz/i3_1020.db_vac.db (trap rc=0 ))
+ok   VACUUM READONLY ASan i3_1020  fts5PoslistFilterCallback (sqlite3RunVacuum)
+ok   mkdb i4_1360 (mkdb: /tmp/nday-0112-prims/run_all/xz/i4_1360.db (28672 o) + /tmp/nday-0112-prims/run_all/xz/i4_1360.db_vac.db (trap rc=0 ))
+ok   VACUUM READONLY ASan i4_1360  fts5PoslistOffsetsCallback (sqlite3RunVacuum)
+ok   XZone i3_252   out.n=1024 block=1024 beyond_block=996
+ok   XZone i3_252   voisin vivant req=1000 (aOp) + crash rc=-11
+ok   XZone i4_338   out.n=1024 block=1024 beyond_block=2356
+ok   XZone i4_338   voisin vivant req=1000 (aOp) + crash rc=-11
+ok   XZone i3_1020  out.n=4096 block=4096 beyond_block=4068
+ok   XZone i3_1020  voisin frais + VACUUM rc=0
+ok   XZone i4_1360  out.n=4096 block=4096 beyond_block=9504
+ok   XZone i4_1360  voisin frais + VACUUM rc=0
+ok   trigger t7_trigger     'no such table: vacuum_' ASan=False
+ok   trigger t7b_mainrt     'malformed' ASan=False
+ok   trigger t7c_rootpage1  'malformed' ASan=False
+ok   trigger t8_plain       'table sqlite_stat1 may not be indexed' ASan=False
+ok   trigger t8_drop_row    'malformed' ASan=False
+ok   trigger t8_drop_trig   'malformed' ASan=False
+ok   trigger t8_idx         'no such function: sqlite_drop_column' ASan=False
+ok   trigger t8_idx2        'vacuum rc=0' ASan=False
+ok   temoin Issue 8 hors VACUUM : DROP TABLE -> ASan READ 8 dropColumnFunc
+
+== ALL OK

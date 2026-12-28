@@ -1,0 +1,13 @@
+.bail off
+.open :memory:
+.dbconfig defensive off
+CREATE VIRTUAL TABLE ft_564 USING fts5(a, b, c, detail=full);
+BEGIN;
+INSERT INTO ft_564 VALUES('apple', 'apple', 'apple');
+INSERT INTO ft_564 VALUES('apple', 'apple', 'apple');
+COMMIT;
+UPDATE ft_564_data SET block = X'0000001a06306170706c6501837002020202020202020202020204' WHERE id = 137438953473;
+WITH RECURSIVE cnt(x) AS (SELECT 2 UNION ALL SELECT x+1 FROM cnt WHERE x <= 59)
+INSERT OR REPLACE INTO ft_564_data(id, block)
+SELECT 137438953472 + x, X'000000080202018080808002' FROM cnt;
+SELECT rowid FROM ft_564 WHERE ft_564 MATCH '{a c} : apple';

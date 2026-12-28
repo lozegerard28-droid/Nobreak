@@ -1,0 +1,62 @@
+.c:28648
+    #10 0x5557b58231a1 in runOneSqlLine /tmp/nb-sq/sqlite-amalgamation-3540000/shell.c:38335
+    #11 0x5557b5836be3 in process_input /tmp/nb-sq/sqlite-amalgamation-3540000/shell.c:38531
+    #12 0x5557b5839bd8 in main /tmp/nb-sq/sqlite-amalgamation-3540000/shell.c:39600
+    #13 0x7831816041c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #14 0x78318160428a in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #15 0x5557b550e024 in _start (/tmp/nday-0112-prims/sq354_trace_asan+0x64024) (BuildId: 372d54660842c0e70004f7b16e1d183af54e4dbe)
+
+previously allocated by thread T0 here:
+    #0 0x7831819d39c7 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0x5557b55cd710 in sqlite3MemMalloc /tmp/nday-0112-prims/sqlite3_trace.c:28393
+    #2 0x5557b5569161 in mallocWithAlarm /tmp/nday-0112-prims/sqlite3_trace.c:32087
+    #3 0x5557b5569161 in sqlite3Malloc /tmp/nday-0112-prims/sqlite3_trace.c:32112
+    #4 0x5557b557d1ab in sqlite3_malloc64 /tmp/nday-0112-prims/sqlite3_trace.c:32136
+    #5 0x5557b5770054 in nodeAcquire /tmp/nday-0112-prims/sqlite3_trace.c:220418
+    #6 0x5557b5771981 in rtreeDeleteRowid /tmp/nday-0112-prims/sqlite3_trace.c:222611
+    #7 0x5557b577314e in rtreeUpdate /tmp/nday-0112-prims/sqlite3_trace.c:222877
+    #8 0x5557b56f12b7 in sqlite3VdbeExec /tmp/nday-0112-prims/sqlite3_trace.c:105151
+    #9 0x5557b56f4068 in sqlite3Step /tmp/nday-0112-prims/sqlite3_trace.c:94146
+    #10 0x5557b56f4068 in sqlite3_step /tmp/nday-0112-prims/sqlite3_trace.c:94207
+    #11 0x5557b580bb1c in sqlite3_format_query_result /tmp/nb-sq/sqlite-amalgamation-3540000/shell.c:4083
+    #12 0x5557b581c8a1 in shell_exec /tmp/nb-sq/sqlite-amalgamation-3540000/shell.c:28648
+    #13 0x5557b58231a1 in runOneSqlLine /tmp/nb-sq/sqlite-amalgamation-3540000/shell.c:38335
+    #14 0x5557b5836be3 in process_input /tmp/nb-sq/sqlite-amalgamation-3540000/shell.c:38531
+    #15 0x5557b5839bd8 in main /tmp/nb-sq/sqlite-amalgamation-3540000/shell.c:39600
+    #16 0x7831816041c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #17 0x78318160428a in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #18 0x5557b550e024 in _start (/tmp/nday-0112-prims/sq354_trace_asan+0x64024) (BuildId: 372d54660842c0e70004f7b16e1d183af54e4dbe)
+
+SUMMARY: AddressSanitizer: heap-use-after-free /tmp/nday-0112-prims/sqlite3_trace.c:220581 in nodeRelease
+Shadow bytes around the buggy address:
+  0x519000010700: fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd
+  0x519000010780: fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd
+  0x519000010800: fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd
+  0x519000010880: fd fd fd fd fd fd fa fa fa fa fa fa fa fa fa fa
+  0x519000010900: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+=>0x519000010980: fd fd fd[fd]fd fd fd fd fd fd fd fd fd fd fd fd
+  0x519000010a00: fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd
+  0x519000010a80: fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd
+  0x519000010b00: fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd
+  0x519000010b80: fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd
+  0x519000010c00: fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==13599==ABORTING

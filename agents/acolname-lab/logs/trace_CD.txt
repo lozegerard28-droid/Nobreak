@@ -1,0 +1,13 @@
+/tmp/acolname-lab/work/cases/C_tune39.err:XZARENA tag=overflow end=0x7a85a3456000 == chunk=179 binblk=640 size=16384 slot0_seq=121584 slot0_req=560 slot0_alive=1
+/tmp/acolname-lab/work/cases/C_tune39.err:XZARENA tag=overflow end=0x7a85a3456000 == chunk=179 binblk=640 size=16384 slot0_seq=121584 slot0_req=560 slot0_alive=1
+/tmp/acolname-lab/work/cases/C_tune39.err:XZARENA tag=overflow end=0x7a85a3456000 == chunk=179 binblk=640 size=16384 slot0_seq=121584 slot0_req=560 slot0_alive=1
+/tmp/acolname-lab/work/cases/C_tune39.err:XZAFTER merge=1 out.p=0x7a85a3455e00 out.n=569 nSpace=512 block=512 over=57 zone=tiny chunk=178 bidx=31 overflow_bytes(57)=06808002013c000080fb4f00000000000000000000100000400353000000000000000000012600000000000000000000366740000000000000
+/tmp/acolname-lab/work/cases/C_tune39.err:ACOL_XDEL_CALLED hit=1 x0=0x4ffb80
+/tmp/acolname-lab/work/cases/C_tune39.err:ACOL_XDEL_BYTES 2f 74 6d 70 2f 61 63 6f
+/tmp/acolname-lab/work/cases/C_tune39.err:ACOL_XDEL_MARKER_MATCH /tmp/acolname-lab/ACOL_XDEL_MARKER
+/tmp/acolname-lab/work/cases/C_tune39.err:ACOL_END hit=1 arg=0x4ffb80
+/tmp/acolname-lab/work/cases/D_noflag.err:XZARENA tag=overflow end=0x7ad363202000 == chunk=176 binblk=640 size=16384 slot0_seq=119650 slot0_req=560 slot0_alive=1
+/tmp/acolname-lab/work/cases/D_noflag.err:XZARENA tag=overflow end=0x7ad363202000 == chunk=176 binblk=640 size=16384 slot0_seq=119650 slot0_req=560 slot0_alive=1
+/tmp/acolname-lab/work/cases/D_noflag.err:XZARENA tag=overflow end=0x7ad363202000 == chunk=176 binblk=640 size=16384 slot0_seq=119650 slot0_req=560 slot0_alive=1
+/tmp/acolname-lab/work/cases/D_noflag.err:XZAFTER merge=1 out.p=0x7ad363201e00 out.n=569 nSpace=512 block=512 over=57 zone=tiny chunk=175 bidx=31 overflow_bytes(57)=06808002013c000080fb4f00000000000000000000000000400353000000000000000000012600000000000000000000366740000000000000
+/tmp/acolname-lab/work/cases/D_noflag.err:ACOL_END hit=0 arg=(nil)

@@ -1,0 +1,3 @@
+/tmp/acolname-lab/work/cases/A_public_params.out:VACUUM main INTO '/tmp/acolname-lab/work/cases/A_public_params.out.db': rc=19 extended=19 err=FTS_SURVIVED
+/tmp/acolname-lab/work/cases/A_public_params.err:XZAFTER merge=1 out.p=0x7223edfa0400 out.n=569 nSpace=512 block=512 over=57 zone=tiny chunk=163 bidx=2 overflow_bytes(57)=06808002013c000080fb4f00000000000000000000100000400353000000000000000000012600000000000000000000366740000000000000
+/tmp/acolname-lab/work/cases/A_public_params.err:ACOL_END hit=0 arg=(nil)

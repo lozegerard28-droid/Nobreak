@@ -254,3 +254,14 @@ Labo Linux x86_64 + statique 27.3 + sources publiques ; aucun test iPhone (direc
 | pub145459-lab | Reproduire la chaîne publique au labo (XZone) | Base publique ouvrable seulement par VACUUM READONLY ; `type='index'` tire pendant la copie (`type='trigger'` non) ; `17ca6256` (`nTail=-5`) : ASan WRITE 4 o après 520 o ; XZone `out` 512 o → `out.n=569`, 57 o hors bloc ; voisin = bloc frais (aColName/xDel non reproduits) ; 3.55.0 refuse | `agents/pub145459-lab/RAPPORT.md` |
 | memxdel-273 | `Mem.xDel` 27.3 : site, PAC, cibles copiables | `Mem` 64 o en 27.3 ; `aColName = (nResColumn×5)<<6` (2 col. = 640 o) ; 2 sites `xDel(Mem.z)` dont 0x19e845a48 `blraaz x8` (clé IA mod 0) ; 5 440 slots portables valides (dont `unlink`/`rmdir`/`mkdir`/`access`/`open`) → `fn(z)` seulement ; pas de `dlopen`/execve/system/mprotect/rename ; même classe que xLog/R/A | `agents/memxdel-273/RAPPORT.md` |
 | postroot-trollstore | Après root dans BackupAgent2 : TrollStore/persistance | **Non** : `installd` → `MICodeSigningVerifier` → `MISValidateSignatureAndCopyInfo` (`libmis`) → `ApplicationVerificationFailed` ; AMFI au lancement ; `mobileinstall.allowedSPI` = 11 opérations, `rootless.install`, 7 classes, `canmaplsdatabase`, `mis.profiles.write`, pas d'`InstallCoordination.allowed`/`platform-application`/`dynamic-codesigning` ; tolérances non activables ; seule capacité : `trustd-private` → `TrustStore.sqlite3` (data-only) | `agents/postroot-trollstore/RAPPORT.md` |
+
+## Sous-agents du 2026-12-28 (vague 29, IA 1 — 4 dossiers, tous terminés)
+
+Labo Linux x86_64 + statique 27.3 + sources publiques ; aucun test iPhone (directive `d367d03`). Synthèse : `docs/state-of-play.md` §2.19.
+
+| Nom | Sujet | Résultat clé | Rapport |
+| --- | --- | --- | --- |
+| report-1102 | Second rapport SQLite du 01/12 (6 issues) dans 27.3 | **Absents 1, 3, 4, 5** (statique) ; 2 et 6 non tranchés ; labo 3.54.0 ASan : 8 PoC déclenchent, 3.55.0 propre ; `vtab:%p` intact (`sqlite3VdbeDisplayP4` 0x19e846a44) ; piste : issue 4 UAF de lecture `SELECT DISTINCT` sur `bytecode()` | `agents/report-1102/RAPPORT.md` |
+| nday-0112-prims | Issues 2–6 du lot 01/12 : tailles et primitives | **Issue 3** 996/4 068 o (motif 8 o, 6 choisis) ; **Issue 4** 2 356/9 504 o ; VACUUM READONLY OK ; XZone bac 1024 → `aOp` vivant 1 000 o écrasé (SIGSEGV) ; Issue 2/5/6A faibles ; Issues 7/8 non atteignables | `agents/nday-0112-prims/RAPPORT.md` |
+| acolname-lab | `aColName`/`Mem.xDel` sous XZone | Arène contiguë + réglages → `aColName` après `out` → 57 o → `Mem.xDel` → **`fn(z)` mesuré (hit=1)** ; contrôles hit=0 ; `db` lisible + `-DNDEBUG` ; même classe `fn(z)` | `agents/acolname-lab/RAPPORT.md` |
+| memxdel-lab | `Mem` de `aColName` corrompu | **Libération arbitraire** (`zMalloc`) réutilisée par SQL ; faux `db` : add 32 bits / écriture 8 o ; pas de fuite SQL par nom de colonne ; statique 27.3 60 vérifs | `agents/memxdel-lab/RAPPORT.md` |

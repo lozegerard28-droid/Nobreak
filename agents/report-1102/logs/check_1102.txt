@@ -1,0 +1,16 @@
+dylib /tmp/nb/ios/libsqlite3.dylib
+sha256 9e269802171110a4d554559400ee7df90cd1ad849618186e6a157e88b2d4123e
+ok   module bytecode/tables_used 0x1ef3ab0a0 -> xColumn 0x19e923ce8 | xConnect 0x19e923490 xFilter 0x19e9238f0 xColumn 0x19e923ce8
+ok   Issue 4 bytecodevtabColumn : cache zP4 + SQLITE_STATIC (0x19e923df4..0x19e923ee4) | ldr [x0,#0x28]/cbnz/cache -> sqlite3VdbeDisplayP4 0x19e846a44 ; result_text x4=0 (SQLITE_STATIC) -> ABSENT
+ok   Issue 4 : aucun sqlite3_free comme destructeur dans xColumn | x4 prend seulement ['#0']
+ok   Issue 4 tables_used type/schema/name : SQLITE_STATIC (cases 20-22) | 0x19e923e5c/e74/e8c -> 0x19e923ed0 (w2=-1, x4=0) -> TXT statique -> ABSENT
+ok   Issue 5 bytecodevtabColumn : pas de test Vdbe.expired / retour SQLITE_SCHEMA | en-tete 0x19e923ce8..0x19e923d10 sans test ; chaine 'schema change' absente -> ABSENT
+ok   xNext 0x19e923ba8 : liberation de zP4 (curseur +0x28) via sqlite3Config.xFree | ancien layout du curseur (champ zP4) confirme
+ok   sqlite3VdbeDisplayP4 0x19e846a44 : chaine 'vtab:%p' toujours referencee | notre fuite vtab:%p via bytecode() reste valide (le durcissement ne change pas le texte)
+ok   Issue 1 fts5CursorParseRank : copie nue pConfig->zRank/zRankArgs (0x19e8e4268..0x19e8e427c) | ldr [pConfig,#0xd8] -> str [pCsr,#0x60] ; ldr [pConfig,#0xe0] -> str [pCsr,#0x68] ; aucun strndup -> ABSENT
+ok   fts5FindRankFunction (inline 0x19e8e4840) : reference 'no such function: %s' inchangee | contexte identifie
+ok   module dbstat 0x1ef3aafd8 -> statConnect 0x19e9210ec, statFilter 0x19e921868 | xOpen 0x19e921438 xNext 0x19e921f98
+ok   Issue 3 statConnect : StatTable.iDb entier a +0x20, malloc(0x28), pas de copie de zDb | bl sqlite3FindDbName 0x19e87026c ; malloc 0x28 ; str w21,[x8,#0x20] ; pas de memcpy -> ABSENT
+ok   Issue 3 statFilter : pCsr->iDb = pTab->iDb (ldr w9,[pTab,#0x20] ; str [pCsr,#0x14]) | 0x19e921bac..0x19e921bb4 ; pas d'appel sqlite3FindDbName -> ABSENT
+note Issue 2/6 : non tranches statiquement (fonctions FTS5 static non localisees) - labo 3.54.0
+== 12 ok, 0 FAIL

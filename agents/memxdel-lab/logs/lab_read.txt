@@ -1,0 +1,5 @@
+colname0_ptr=0x5debe7ce86e0 secret_ptr=0x5debe7ce86e0 eq=1 str=SECRET-0123456789-ABCDEF
+colname1_untouched=2
+step_rc=100
+name_after_step_eq=1
+decltype0=DECLT

@@ -1,0 +1,33 @@
+/*
+ * ro_vac.c - pilote minimal « backupd » (nday-0112-prims) : ouvre la base en
+ * SQLITE_OPEN_READONLY puis execute `VACUUM main INTO <out>`, sans aucun
+ * PRAGMA (meme chemin que la compaction BackupAgent2).
+ *
+ * usage: ro_vac <in.db> <out.db>
+ */
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include "sqlite3.h"
+
+int main(int argc, char **argv) {
+  sqlite3 *db = 0;
+  char *err = 0;
+  char sql[1024];
+  int rc;
+  if (argc < 3) {
+    fprintf(stderr, "usage: %s <in.db> <out.db>\n", argv[0]);
+    return 1;
+  }
+  rc = sqlite3_open_v2(argv[1], &db, SQLITE_OPEN_READONLY, NULL);
+  printf("open rc=%d\n", rc);
+  if (rc != SQLITE_OK) return 2;
+  remove(argv[2]);
+  snprintf(sql, sizeof(sql), "VACUUM main INTO '%s'", argv[2]);
+  rc = sqlite3_exec(db, sql, 0, 0, &err);
+  printf("vacuum rc=%d ext=%d err=[%s]\n", rc, sqlite3_extended_errcode(db),
+         err ? err : "(none)");
+  sqlite3_free(err);
+  sqlite3_close(db);
+  return rc ? 3 : 0;
+}

@@ -1,0 +1,20 @@
+XZCHUNK id=170 binblk=64 kind=0 base=0x7dbdd631b000 size=16384 arena_off=4915200
+XZCHUNK id=171 binblk=1024 kind=0 base=0x7dbdd631f000 size=16384 arena_off=4931584
+XZCHUNK id=172 binblk=448 kind=0 base=0x7dbdd6323000 size=16384 arena_off=4947968
+XZCHUNK id=173 binblk=384 kind=0 base=0x7dbdd6327000 size=16384 arena_off=4964352
+XZCHUNK id=174 binblk=512 kind=0 base=0x7dbdd632b000 size=16384 arena_off=4980736
+XZCHUNK id=175 binblk=512 kind=0 base=0x7dbdd632f000 size=16384 arena_off=4997120
+XZCHUNK id=176 binblk=640 kind=0 base=0x7dbdd6333000 size=16384 arena_off=5013504
+XZCHUNK id=177 binblk=1024 kind=0 base=0x7dbdd6337000 size=16384 arena_off=5029888
+NBMERGE start nBuf=15 nOut=512 out=0x7dbdd6332e00 nSpace=512 p1=0x7dbdd6182700 p1n=81
+XZARENA tag=overflow end=0x7dbdd6333000 == chunk=176 binblk=640 size=16384 slot0_seq=119650 slot0_req=560 slot0_alive=1
+XZARENA tag=overflow end=0x7dbdd6333000 == chunk=176 binblk=640 size=16384 slot0_seq=119650 slot0_req=560 slot0_alive=1
+XZARENA tag=overflow end=0x7dbdd6333000 == chunk=176 binblk=640 size=16384 slot0_seq=119650 slot0_req=560 slot0_alive=1
+NBMERGE end out.n=569 nSpace=512 out.p=0x7dbdd6332e00
+XZAFTER merge=1 out.p=0x7dbdd6332e00 out.n=569 nSpace=512 block=512 over=57 zone=tiny chunk=175 bidx=31 overflow_bytes(57)=06808002013c000080fb4f00000000000000000000100000400353000000000000000000012600000000000000000000366740000000000000
+XZCHUNK id=178 binblk=512 kind=0 base=0x7dbdd633b000 size=16384 arena_off=5046272
+XZCHUNK id=179 binblk=512 kind=0 base=0x7dbdd633f000 size=16384 arena_off=5062656
+ACOL_XDEL_CALLED hit=1 x0=0x4ffb80
+ACOL_XDEL_BYTES 2f 74 6d 70 2f 61 63 6f
+ACOL_XDEL_MARKER_MATCH /tmp/acolname-lab/ACOL_XDEL_MARKER
+ACOL_END hit=1 arg=0x4ffb80
