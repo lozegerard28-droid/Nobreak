@@ -1,0 +1,18 @@
+dylib /tmp/nb/ios/libsqlite3.dylib
+sha256 9e269802171110a4d554559400ee7df90cd1ad849618186e6a157e88b2d4123e
+ok   module fts5 0x1e41548f8 : xBestIndex/xFilter/xUpdate | 0x19e8e2c40 0x19e8e366c 0x19e8e5318
+ok   module fts5vocab 0x1e4154b00 : xClose 0x19e9169c0 | 0x19e9169c0
+ok   Issue 6 chaine xClose -> fts5VocabResetCursor 0x19e917cac -> fts5StructureRelease 0x19e8ec59c | bl a 0x19e9169e0 et 0x19e917cec
+ok   Issue 6 fts5StructureRelease : nRef a +0, nLevel a +0x1c, aLevel a +0x20 (pas 16), free sqlite3_free | layout Fts5Structure 27.3 = 3.54.0
+ok   Issue 6 fts5StructureMakeWritable (inline dans 0x19e8ff410) : *pp, nRef>1, nByte=0x20+16*nLevel, alloc FTS5 | SZ_FTS5STRUCTURE(nLevel) identique a 3.54.0
+ok   Issue 6 boucle des niveaux : nByte = 56*nSeg (0x38*nSeg), alloc FTS5 inconditionnelle | 0x19e8ff53c..0x19e8ff55c : ldrsw nSeg puis lsl #6/sub lsl #3 puis bl
+ok   Issue 6 : AUCUN test nByte==0 / nSeg==0 avant l'alloc (le correctif 3.55 ajoute `if(nByte==0) continue`) -> fix ABSENT | 0x19e8ff54c..0x19e8ff55c = mov/movk/bl seulement
+ok   Issue 6 : echec alloc avec nSeg==0 laisse *pRc==0 puis realloc de *pp (structure partagee) -> bug 3.54 present | cmp w24,#1/b.lt ; retombe sur 0x19e8ff5bc (realloc64 0x19e807528)
+ok   Issue 6 : *pp = pNew hors du bloc if(pNew) (0x19e8ff5b0), comme 3.54 | le correctif 3.55 le deplace dans if(pNew)
+ok   Issue 2 : bLock = Fts5Config+0xb8 (xBestIndex 0x19e8e2c40, chaine 'recursively defined fts5 content table' 0x19e943846) | pConfig a [pVtab+0x18], bLock a +0xb8
+ok   Issue 2 : fts5StorageGetStmt 0x19e8ecaa8 verrouille bLock autour de sqlite3_prepare_v3 (0x19e8ecc94) | ldr/add #1/str bLock ; bl 0x19e79847c ; ldr/sub #1/str
+ok   Issue 2 temoin : pas de contenu de curseur 0x19e905f68 verrouille bLock autour de sqlite3_step 0x19e7be468 | meme forme compilee que fts5StorageStepContent
+ok   Issue 2 : sqlite3Fts5StorageFindDeleteRow 0x19e90a694 -> sqlite3_step 0x19e90a728 SANS bLock (0 acces 0xb8) -> fix ABSENT | getStmt(LOOKUP2=3), bind_int64, step direct
+ok   Issue 2 : fts5StorageDeleteFromIndex (inline dans sqlite3Fts5StorageDelete 0x19e9093a8) -> sqlite3_step 0x19e9099cc SANS bLock (0 acces 0xb8) -> fix ABSENT | getStmt(2+bSaveRow), bind_int64, step direct ; 4748 o sans 0xb8
+ok   Issue 2 : fts5UpdateMethod (xUpdate 0x19e8e5318) appelle FindDeleteRow et sqlite3Fts5StorageDelete | bl 0x19e90a694 x2, bl 0x19e9093a8 x5
+static: 15 ok, 0 FAIL

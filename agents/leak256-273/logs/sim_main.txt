@@ -1,0 +1,76 @@
+L256 db=0x600000004000 lookaside pStart=0x7b327a200000 pMiddle=0x7b327a208ca0 pEnd=0x7b327a20bb20 sz=1200 szTrue=1200 nSlot=123
+L256 sizeof: sqlite3=824 Vdbe=344 Op=40 Mem=56 Fts5Config=256
+L256 direct_malloc64_251      ptr=0x60000003c200 look=0 xz=1 req=251 block=256 alive=1
+L256 direct_malloc64_251 msize=251
+L256 concat250                nMem=4 nRes=1 pResultRow=0x7b327a207de8
+L256 concat250                reg[1] z=0x7b327a206bd0 n=250 flags=0x202 xDel=(nil) look=1 xz=0 req=0 block=0 alive=-1
+L256 concat250                reg[2] z=0x60000003c200 n=250 flags=0x1202 xDel=0x41fe5c look=0 xz=1 req=251 block=256 alive=1
+L256 concat250                reg[3] z=0x7b327a2087f0 n=250 flags=0x212 xDel=(nil) look=1 xz=0 req=0 block=0 alive=-1
+L256 concat250_func_reg rc=100 z=0x60000003c200 xz=1 req=251 block=256 alive=1 xDel=0x41fe5c match=1
+L256 concat255_func_reg rc=100 z=0x60000003c200 xz=1 req=256 block=256 alive=1 n=255 match=1 nul@255=1
+L256 concat_ws240_func_reg rc=100 z=0x60000003c200 xz=1 req=241 block=256 alive=1 n=240 match=1
+L256 printf_250               nMem=5 nRes=1 pResultRow=0x7b327a207450
+L256 printf_250               reg[1] z=0x7b327a2087f0 n=144 flags=0x202 xDel=(nil) look=1 xz=0 req=0 block=0 alive=-1
+L256 printf_250               reg[2] z=0x7b327a2079e0 n=144 flags=0x202 xDel=(nil) look=1 xz=0 req=0 block=0 alive=-1
+L256 printf_250               reg[3] z=0x7b327a20baa0 n=2 flags=0x2202 xDel=(nil) look=1 xz=0 req=0 block=0 alive=-1
+L256 printf_250               reg[4] z=0x7b327a206720 n=250 flags=0x202 xDel=(nil) look=1 xz=0 req=0 block=0 alive=-1
+L256 concat_op_250            nMem=4 nRes=1 pResultRow=0x7b327a2061c8
+L256 concat_op_250            reg[1] z=0x7b327a2079e0 n=250 flags=0x202 xDel=(nil) look=1 xz=0 req=0 block=0 alive=-1
+L256 concat_op_250            reg[2] z=0x7b327a206270 n=250 flags=0x2002 xDel=(nil) look=1 xz=0 req=0 block=0 alive=-1
+L256 concat_op_250            reg[3] z=0x7b327a20ba20 n=0 flags=0x2202 xDel=(nil) look=1 xz=0 req=0 block=0 alive=-1
+L256 hex_250                  nMem=5 nRes=1 pResultRow=0x7b327a207900
+L256 hex_250                  reg[1] z=0x7b327a206270 n=250 flags=0x202 xDel=0x41fe5c look=1 xz=0 req=0 block=0 alive=-1
+L256 hex_250                  reg[2] z=0x60000003c200 n=250 flags=0x1202 xDel=0x41fe5c look=0 xz=1 req=251 block=256 alive=1
+L256 hex_250                  reg[3] z=0x7b327a20a4a0 n=125 flags=0x10 xDel=(nil) look=1 xz=0 req=0 block=0 alive=-1
+L256 upper_250                nMem=4 nRes=1 pResultRow=0x7b327a206678
+L256 upper_250                reg[1] z=0x7b327a2079e0 n=250 flags=0x202 xDel=(nil) look=1 xz=0 req=0 block=0 alive=-1
+L256 upper_250                reg[2] z=0x60000003c200 n=250 flags=0x1002 xDel=0x41fe5c look=0 xz=1 req=251 block=256 alive=1
+L256 upper_250                reg[3] z=0x7b327a207080 n=250 flags=0x202 xDel=(nil) look=1 xz=0 req=0 block=0 alive=-1
+L256 replace_250              nMem=6 nRes=1 pResultRow=0x7b327a208b88
+L256 replace_250              reg[1] z=0x7b327a207080 n=250 flags=0x202 xDel=(nil) look=1 xz=0 req=0 block=0 alive=-1
+L256 replace_250              reg[2] z=0x60000003c200 n=250 flags=0x1002 xDel=0x41fe5c look=0 xz=1 req=251 block=256 alive=1
+L256 replace_250              reg[3] z=0x7b327a205dc0 n=250 flags=0x202 xDel=(nil) look=1 xz=0 req=0 block=0 alive=-1
+L256 replace_250              reg[4] z=0x7b327a20b9a0 n=1 flags=0x2202 xDel=(nil) look=1 xz=0 req=0 block=0 alive=-1
+L256 replace_250              reg[5] z=0x7b327a20b8a0 n=1 flags=0x2202 xDel=(nil) look=1 xz=0 req=0 block=0 alive=-1
+L256 concat_zeroblob250       nMem=5 nRes=1 pResultRow=0x7b327a207900
+L256 concat_zeroblob250       reg[1] z=0x7b327a207e90 n=250 flags=0x202 xDel=0x41fe5c look=1 xz=0 req=0 block=0 alive=-1
+L256 concat_zeroblob250       reg[2] z=0x60000003c200 n=250 flags=0x1202 xDel=0x41fe5c look=0 xz=1 req=251 block=256 alive=1
+L256 concat_zeroblob250       reg[3] z=0x7b327a206720 n=250 flags=0x212 xDel=(nil) look=1 xz=0 req=0 block=0 alive=-1
+L256 group_concat_250         nMem=6 nRes=1 pResultRow=0x7b327a206b98
+L256 group_concat_250         reg[3] z=0x60000003c200 n=250 flags=0x202 xDel=(nil) look=0 xz=1 req=251 block=256 alive=1
+L256 group_concat_250         reg[4] z=0x7b327a206270 n=250 flags=0x202 xDel=(nil) look=1 xz=0 req=0 block=0 alive=-1
+L256 group_concat_250         reg[5] z=0x7b327a205dc0 n=250 flags=0x202 xDel=(nil) look=1 xz=0 req=0 block=0 alive=-1
+L256 group_concat_var250      nMem=7 nRes=1 pResultRow=0x7b327a2079a8
+L256 group_concat_var250      reg[3] z=0x60000003c200 n=250 flags=0x202 xDel=(nil) look=0 xz=1 req=256 block=256 alive=1
+L256 group_concat_var250      reg[4] z=0x7b327a209e20 n=100 flags=0x202 xDel=0x41fe5c look=1 xz=0 req=0 block=0 alive=-1
+L256 group_concat_var250      reg[5] z=0x7b327a209da0 n=50 flags=0x202 xDel=(nil) look=1 xz=0 req=0 block=0 alive=-1
+L256 group_concat_var250      reg[6] z=0x7b327a207e90 n=250 flags=0x202 xDel=(nil) look=1 xz=0 req=0 block=0 alive=-1
+L256 group_concat_var250      reg[7] z=0x7b327a20b8a0 n=18 flags=0x202 xDel=(nil) look=1 xz=0 req=0 block=0 alive=-1
+L256 group_concat_var250_result reg[3] z=0x60000003c200 req=256 block=256 alive=1 match=1
+L256 reuse_concat victim_alloc ptr=0x60000003c200 req=256 block=256 alive=1
+L256 reuse_concat victim_free  ptr=0x60000003c200 req=256 block=256 alive=0
+L256 reuse_concat             nMem=4 nRes=1 pResultRow=0x7b327a208298
+L256 reuse_concat             reg[1] z=0x7b327a208340 n=250 flags=0x202 xDel=(nil) look=1 xz=0 req=0 block=0 alive=-1
+L256 reuse_concat             reg[2] z=0x60000003c200 n=250 flags=0x1202 xDel=0x41fe5c look=0 xz=1 req=251 block=256 alive=1 <== victim
+L256 reuse_concat             reg[3] z=0x7b327a206720 n=250 flags=0x212 xDel=(nil) look=1 xz=0 req=0 block=0 alive=-1
+L256 reuse_concat rc=100 reg=2 same_block=1 req=251 block=256 alive=1 content_match=1 nul=1
+L256 reuse_gc                 nMem=7 nRes=1 pResultRow=0x7b327a2079a8
+L256 reuse_gc                 reg[3] z=0x60000003c200 n=250 flags=0x202 xDel=(nil) look=0 xz=1 req=256 block=256 alive=1 <== victim
+L256 reuse_gc                 reg[4] z=0x7b327a20ae20 n=100 flags=0x202 xDel=0x41fe5c look=1 xz=0 req=0 block=0 alive=-1
+L256 reuse_gc                 reg[5] z=0x7b327a20b2a0 n=50 flags=0x202 xDel=(nil) look=1 xz=0 req=0 block=0 alive=-1
+L256 reuse_gc                 reg[6] z=0x7b327a207080 n=250 flags=0x202 xDel=(nil) look=1 xz=0 req=0 block=0 alive=-1
+L256 reuse_gc rc=100 reg=3 same_block=1 req=256 block=256 alive=1 content_match=1
+L256 lookaside_exhaust held=24 anStat0=599 anStat2=1
+L256 concatop_exhaust_result reg[1] rc=100 z=0x60000003c200 look=0 req=252 block=256 alive=1 n=250
+L256 fts5_vtab_obj ptr=0x600000010320 xz=1 req=72 block=80 alive=1
+L256 fts5_vtab=0x600000010320 pConfig=0x60000003c200 xz=1 req=256 block=256 alive=1 db_ok=1 nCol=1
+L256 fts5_cfg t.pTok=0x6000000280c0 pApi1=0x600000040088 pApi2=(nil) zDb=0x6000000001b0 zName=0x6000000001c0 azCol=0x60000000c7e0 zRank=(nil) pzErrmsg=(nil)
+L256 chain pConfig.db=0x600000004000 db.pVdbe=0x600000048000 db.pVdbe.aOp=0x60000004c000 nOp=7 nOpAlloc=25
+L256 fts5_pTab pIndex=0x600000028180 pStorage=0x6000000140a0 pGlobal=0x600000040000
+L256 fts5_overlap             nMem=4 nRes=1 pResultRow=0x7b327a200d68
+L256 fts5_overlap             reg[1] z=0x7b327a201c20 n=250 flags=0x202 xDel=(nil) look=1 xz=0 req=0 block=0 alive=-1
+L256 fts5_overlap             reg[2] z=0x60000003c200 n=250 flags=0x1202 xDel=0x41fe5c look=0 xz=1 req=251 block=256 alive=1 <== victim
+L256 fts5_overlap             reg[3] z=0x7b327a2004b0 n=250 flags=0x212 xDel=(nil) look=1 xz=0 req=0 block=0 alive=-1
+L256 fts5_overlap rc=100 reg=2 same_block=1 content_match=1
+L256 fts5_overlap Fts5Config.db_chosen=1 t.pTok_chosen=1 t.pApi1_chosen=1 zName_chosen=1
+L256 fts5_overlap before_t=c080020000600000 after_t=b1b8bfc6cdd4dbe2

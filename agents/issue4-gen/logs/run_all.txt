@@ -1,0 +1,86 @@
+ok   modele int2 : S=2024 o, 616 varints dont 176 de 9 o (ff*8 xx)
+ok   modele int2 : marche w 0..124 (fin 49), C=120 colonnes, 1 hors colset
+ok   modele int2 : colset de 120 colonnes (c0..c124, 1 absent), nCol=128 > 100
+ok   modele int2 : poslist d'entree 792 o <= 1016 ; callback simule == S
+ok   modele int2 : bloc feuille forge 807 o (szLeaf=806, nPos*2=1584)
+ok   cadre : aVar[0] = {u.i=1 (segid), flags=MEM_Int, szMalloc=0, db=0x600000000000}
+ok   cadre : aVar[1] flags=0, szMalloc=0, db=0x600000000000 (Mem sain)
+ok   cadre : apCsr[0..2] = 0 (24 o) -> closeAllCursors sans curseur
+ok   cadre : slots 0/1/2 = OP_Integer(72), OP_ResultRow(85), OP_Halt(71)
+ok   cadre : slots 3..17 = cycles [05 ff*9] -> opcode 5, p4type=0xFF (P4_STATIC=-1 > -7 : freeP4 non appele)
+ok   cadre : slots 0..2 p4type=0 (P4_NOTUSED) -> freeP4 non appele non plus
+ok   modele int4 : S=2024 o, poslist=792 o, simulation==S
+ok   modele int4 : p4type min des slots 0..17 = 0 (> -7 : freeP4 non appele)
+ok   modele halt : S=2024 o, poslist=736 o, simulation==S
+ok   modele halt : p4type min des slots 0..17 = -1 (> -7 : freeP4 non appele)
+ok   modele naive : S=2024 o, poslist=792 o, simulation==S
+ok   modele naive : p4type min des slots 0..17 = -1 (> -7 : freeP4 non appele)
+ok   modele halt : slot 0 = OP_Halt(71), slots 1..2 = 8 cycles [05 ff*9]
+ok   modele naive : aVar[0] = {u.i=0, flags=0} (controle : expired=1)
+ok   int2 : base + base piegee _vac.db construites
+ok   int2 : 1er XZOVERFLOW out.n=1024, 1000 o ecrits hors du bloc
+ok   int2 : src_head == S[1024:1056] (debut du cadre aOp forge)
+ok   int2 : voisin vivant req=1000 (bloc 1024) = aOp pIdxSelect
+ok   int2 : tete du voisin == S[1024:1056] apres debordement
+ok   int2 : NBEXP (reprepare sur expired) = 1 (attendu 1)
+ok   int2 : 1er seek (avant debordement) rc=100 val=2 iPg=1 (statement normal)
+ok   int2 : 2e seek (apres debordement) pointe sur le bloc ecrase aOp=0x702f0cee5c00
+ok   int2 : 2e seek expired=0 (aVar[0] forge = MEM_Int 1 == segid, bind_int(1,1) sans effet)
+ok   int2 : NBOP : opcodes executes depuis le bloc aOp ecrase
+ok   int2 : slot 0 = OP_Integer p1=2 p2=1
+ok   int2 : slot 1 = OP_ResultRow p1=1 p2=1
+ok   int2 : 2e sqlite3_step rc=100 val=2 iPg=1 (valeur choisie par le programme forge)
+ok   int2 : aucun SIGSEGV, sim_i4 rc=0
+ok   int2 : VACUUM main INTO rc=0
+ok   int2 : table pwn de la base compactee = 3 ligne(s) (attendu 3)
+ok   int4 : base + base piegee _vac.db construites
+ok   int4 : 1er XZOVERFLOW out.n=1024, 1000 o ecrits hors du bloc
+ok   int4 : src_head == S[1024:1056] (debut du cadre aOp forge)
+ok   int4 : voisin vivant req=1000 (bloc 1024) = aOp pIdxSelect
+ok   int4 : tete du voisin == S[1024:1056] apres debordement
+ok   int4 : NBEXP (reprepare sur expired) = 1 (attendu 1)
+ok   int4 : 1er seek (avant debordement) rc=100 val=2 iPg=1 (statement normal)
+ok   int4 : 2e seek (apres debordement) pointe sur le bloc ecrase aOp=0x7b34fc45dc00
+ok   int4 : 2e seek expired=0 (aVar[0] forge = MEM_Int 1 == segid, bind_int(1,1) sans effet)
+ok   int4 : NBOP : opcodes executes depuis le bloc aOp ecrase
+ok   int4 : slot 0 = OP_Integer p1=4 p2=1
+ok   int4 : slot 1 = OP_ResultRow p1=1 p2=1
+ok   int4 : 2e sqlite3_step rc=100 val=4 iPg=2 (valeur choisie par le programme forge)
+ok   int4 : aucun SIGSEGV, sim_i4 rc=0
+ok   int4 : VACUUM main INTO rc=0
+ok   int4 : table pwn de la base compactee = 2 ligne(s) (attendu 2)
+ok   halt : base + base piegee _vac.db construites
+ok   halt : 1er XZOVERFLOW out.n=1024, 1000 o ecrits hors du bloc
+ok   halt : src_head == S[1024:1056] (debut du cadre aOp forge)
+ok   halt : voisin vivant req=1000 (bloc 1024) = aOp pIdxSelect
+ok   halt : tete du voisin == S[1024:1056] apres debordement
+ok   halt : NBEXP (reprepare sur expired) = 1 (attendu 1)
+ok   halt : 1er seek (avant debordement) rc=100 val=2 iPg=1 (statement normal)
+ok   halt : 2e seek (apres debordement) pointe sur le bloc ecrase aOp=0x7c568ddb5c00
+ok   halt : 2e seek expired=0 (aVar[0] forge = MEM_Int 1 == segid, bind_int(1,1) sans effet)
+ok   halt : NBOP : slot 0 = OP_Halt p1=0 execute depuis le bloc ecrase
+ok   halt : 2e sqlite3_step rc=101 (SQLITE_DONE via OP_Halt)
+ok   halt : aucun SIGSEGV, sim_i4 rc=0
+ok   halt : VACUUM main INTO rc=0
+ok   halt : table pwn de la base compactee = 3 ligne(s) (attendu 3)
+ok   naive : base + base piegee _vac.db construites
+ok   naive : 1er XZOVERFLOW out.n=1024, 1000 o ecrits hors du bloc
+ok   naive : src_head == S[1024:1056] (debut du cadre aOp forge)
+ok   naive : voisin vivant req=1000 (bloc 1024) = aOp pIdxSelect
+ok   naive : tete du voisin == S[1024:1056] apres debordement
+ok   naive : NBEXP (reprepare sur expired) = 2 (attendu 2)
+ok   naive : 1er seek (avant debordement) rc=100 val=2 iPg=1 (statement normal)
+ok   naive : 2e seek (apres debordement) pointe sur le bloc ecrase aOp=0x7de613c55000
+ok   naive : 2e seek expired=1 (controle naif)
+ok   naive : NBOP = 0 (aucun opcode forge execute)
+ok   naive : 2e sqlite3_step rc=101 (reprepare -> statement propre, aucun opcode forge)
+ok   naive : aucun SIGSEGV, sim_i4 rc=0
+ok   naive : VACUUM main INTO rc=0
+ok   naive : table pwn de la base compactee = 3 ligne(s) (attendu 3)
+ok   assert : build sans -DNDEBUG -> aucune assertion, rc=0
+ok   assert : memes opcodes forges executes (Integer, ResultRow) et step rc=100 val=2
+ok   assert : VACUUM main INTO rc=0
+ok   controle 3.55.0 : VACUUM rejete -> Error in 2nd command line argument: fts5: corruption in table "ft"
+ok   controle 3.55.0 : rc=1 != 0
+
+== ALL OK

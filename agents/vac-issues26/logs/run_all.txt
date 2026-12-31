@@ -1,0 +1,15 @@
+ok   fabrication des 8 bases piegees (shell 3.54.0)
+ok   Issue 6 3.54.0 ASan : VACUUM READONLY -> heap-use-after-free (fts5StructureRelease <- fts5VocabResetCursor <- xClose <- execSql) | rc=-6
+ok   Issue 6 3.55.0 ASan (controle) : aucune erreur ASan, rc=1 main.td1_data (copie des tables d'ombre du vtab) | rc=3
+ok   Issue 6 hors ASan : 3.54.0 et 3.55.0 finissent pareil (rc=1 main.td1_data) -> corruption silencieuse, pas de crash | 354 rc=3, 355 rc=3
+ok   Issue 6 controle (sans trigger tr_sk sur sk) : 3.54.0 ASan propre | rc=3
+ok   Issue 2A 3.54.0 ASan : VACUUM READONLY -> heap-use-after-free (rtreecheck <- fts5StorageDeleteFromIndex <- fts5UpdateMethod ; bloc libere par sqlite3_finalize <- StmtRelease <- fts5CloseMethod) | rc=-6
+ok   Issue 2A 3.55.0 ASan (controle) : aucune erreur ASan, rc=1 SQL logic error (verrou bLock) | rc=3
+ok   Issue 2A hors ASan : 3.54.0 SIGSEGV (rc=-11) ; 3.55.0 rc=1 SQL logic error | 354 rc=-11, 355 rc=3
+ok   Issue 2A controle (sans trigger tr_t1 DELETE MATCH) : 3.54.0 ASan propre | rc=3
+ok   Issue 2A controle (vue t_src sans rtreecheck) : 3.54.0 ASan propre | rc=3
+ok   Issue 2B (sonde) : non atteinte en VACUUM -> rc=1 'recursively defined fts5 content table' (3.54.0 et 3.55.0) | le cache FTS5_STMT_LOOKUP est prepare sous bLock
+ok   Issue 3 (sonde DBSTAT) : vtab dbstat('main') dans vacuum_db interroge par CREATE TABLE AS SELECT -> VACUUM rc=0, aucune erreur ASan (3.54.0 et 3.55.0) | le DETACH necessaire au bug est impossible
+ok   Issue 3 : dbstat dans un trigger -> refuse (DIRECTONLY), pas d'UAF | rc=3
+labo: 13 ok, 0 FAIL
+ALL OK

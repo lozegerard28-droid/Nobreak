@@ -1,0 +1,10 @@
+L256 db=0x600000004000 lookaside pStart=0x7c75cac00000 pMiddle=0x7c75cac08ca0 pEnd=0x7c75cac0bb20 sz=1200 szTrue=1200 nSlot=123
+L256 sizeof: sqlite3=824 Vdbe=344 Op=40 Mem=56 Fts5Config=256
+L256 fts5_vtab_obj ptr=0x600000010410 xz=1 req=72 block=80 alive=1
+L256 vtab_overlap             nMem=4 nRes=1 pResultRow=0x7c75cac08298
+L256 vtab_overlap             reg[1] z=0x7c75cac0a0a0 n=79 flags=0x202 xDel=(nil) look=1 xz=0 req=0 block=0 alive=-1
+L256 vtab_overlap             reg[2] z=0x600000010410 n=79 flags=0x1202 xDel=0x41fe5c look=0 xz=1 req=80 block=80 alive=1 <== victim
+L256 vtab_overlap             reg[3] z=0x7c75cac0a1a0 n=79 flags=0x212 xDel=(nil) look=1 xz=0 req=0 block=0 alive=-1
+L256 vtab_overlap rc=100 reg=2 same_block=1 content_match=1
+L256 vtab_overlap pModule=61686f767d848b92 pConfig=0910171e252c333a pIndex=41484f565d646b72
+L256 vtab_overlap expect_pConfig=0910171e252c333a

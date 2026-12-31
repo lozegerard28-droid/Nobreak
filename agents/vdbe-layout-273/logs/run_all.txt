@@ -1,0 +1,325 @@
+libsqlite3: /tmp/nb/ios/libsqlite3.dylib
+sha256: 9e269802171110a4d554559400ee7df90cd1ad849618186e6a157e88b2d4123e
+ok   sha256 is the 27.3 (24C69) libsqlite3.dylib [9e269802171110a4]
+text: 0x19e790998 + 0x1a0010, 425988 insns, 2008 function starts (pacibsp)
+
+== A. VdbeOp (Op) layout in VdbeExec (0x19e7bf098) ==
+ok   insn 0x19e7bf0d4 = ldr x23, [x0, #0x88] [got 'ldr x23, [x0, #0x88]']
+ok   insn 0x19e7bf1b0 = ldrsw x8, [x28, #0x30] [got 'ldrsw x8, [x28, #0x30]']
+ok   insn 0x19e7bf1b8 = add x22, x23, x8, lsl #3 [got 'add x22, x23, x8, lsl #3']
+ok   insn 0x19e7bf268 = add x22, x22, #0x28 [got 'add x22, x22, #0x28']
+ok   insn 0x19e7bf274 = ldr x8, [x22, #0x18] [got 'ldr x8, [x22, #0x18]']
+ok   insn 0x19e7bf278 = add x8, x8, #1 [got 'add x8, x8, #1']
+ok   insn 0x19e7bf27c = str x8, [x22, #0x18] [got 'str x8, [x22, #0x18]']
+ok   insn 0x19e7bf284 = ldrb w23, [x22] [got 'ldrb w23, [x22]']
+ok   insn 0x19e7bf288 = cmp w23, #0xba [got 'cmp w23, #0xba']
+ok   insn 0x19e7bf2b0 = br x16 [got 'br x16']
+ok   insn 0x19e7c2204 = ldr w8, [x22, #4] [got 'ldr w8, [x22, #4]']
+ok   insn 0x19e7c937c = ldrh w8, [x22, #2] [got 'ldrh w8, [x22, #2]']
+ok   insn 0x19e7c9690 = ldr x8, [x22, #0x10] [got 'ldr x8, [x22, #0x10]']
+ok   insn 0x19e7c1cc0 = ldr x8, [x28, #0x68] [got 'ldr x8, [x28, #0x68]']
+ok   insn 0x19e7c1cc4 = ldrsw x9, [x22, #8] [got 'ldrsw x9, [x22, #8]']
+ok   insn 0x19e7c1cc8 = add x0, x8, x9, lsl #6 [got 'add x0, x8, x9, lsl #6']
+ok   insn 0x19e7c94a0 = ldrsw x8, [x22, #4] [got 'ldrsw x8, [x22, #4]']
+ok   insn 0x19e7c94a8 = add x9, x10, x8, lsl #6 [got 'add x9, x10, x8, lsl #6']
+ok   insn 0x19e7c94ac = str x9, [x28, #0xa0] [got 'str x9, [x28, #0xa0]']
+ok   insn 0x19e7c0a10 = ldp w9, w1, [x22, #4] [got 'ldp w9, w1, [x22, #4]']
+ok   insn 0x19e7c0a20 = ldr w2, [x22, #0xc] [got 'ldr w2, [x22, #0xc]']
+ok   insn 0x19e7c5adc = ldrsw x8, [x22, #8] [got 'ldrsw x8, [x22, #8]']
+ok   insn 0x19e7c5ae0 = mov w9, #0x28 [got 'mov w9, #0x28']
+ok   insn 0x19e7c046c = ldpsw x8, x25, [x22, #4] [got 'ldpsw x8, x25, [x22, #4]']
+ok   insn 0x19e7c0480 = ldrsw x26, [x22, #0xc] [got 'ldrsw x26, [x22, #0xc]']
+ok   insn 0x19e7bfa30 = ldr x23, [x22, #0x10] [got 'ldr x23, [x22, #0x10]']
+ok   insn 0x19e7bfa34 = ldrsw x8, [x22, #0xc] [got 'ldrsw x8, [x22, #0xc]']
+ok   insn 0x19e7bfa3c = add x21, x0, x8, lsl #6 [got 'add x21, x0, x8, lsl #6']
+ok   insn 0x19e806850 = smull x8, w8, w9 [got 'smull x8, w8, w9']
+ok   insn 0x19e80686c = ldrsb w1, [x22, #1] [got 'ldrsb w1, [x22, #1]']
+ok   insn 0x19e806870 = cmn w1, #7 [got 'cmn w1, #7']
+ok   insn 0x19e806878 = ldr x2, [x22, #0x10] [got 'ldr x2, [x22, #0x10]']
+ok   VdbeOp layout evidence (32 assertions)
+ok   dispatch entry 9 -> 0x19e7c5adc
+ok   dispatch entry 68 -> 0x19e7bfa30
+ok   dispatch entry 72 -> 0x19e7c2200
+ok   dispatch entry 73 -> 0x19e7c1cc0
+ok   dispatch entry 86 -> 0x19e7c9490
+ok   dispatch entry 102 -> 0x19e7c0a0c
+ok   dispatch entry 112 -> 0x19e7c0464
+ok   VdbeExec loop has no bound check against Vdbe.nOp (+0x90)
+
+Apple 27.3 opcode numbers (from agents/blueprint-root/out/apple_ops.tsv):
+  Goto       vanilla   9 -> Apple   9
+  Function   vanilla  67 -> Apple  68  (different)
+  Halt       vanilla  71 -> Apple  72  (different)
+  Integer    vanilla  72 -> Apple  73  (different)
+  ResultRow  vanilla  85 -> Apple  86  (different)
+  SetCookie  vanilla 101 -> Apple 102  (different)
+  Concat     vanilla 112 -> Apple 112
+  SqlExec    vanilla 149 -> Apple 150  (different)
+  Noop       vanilla 188 -> Apple 189  (different)
+
+== B. Vdbe field offsets (ClearObject 0x19e806648, MakeReady 0x19e7a6040, VdbeExec) ==
+ok   insn 0x19e7bf0dc = ldr x20, [x0] [got 'ldr x20, [x0]']
+ok   insn 0x19e7a6078 = ldr x20, [x0] [got 'ldr x20, [x0]']
+ok   insn 0x19e806668 = ldr x20, [x0] [got 'ldr x20, [x0]']
+ok   insn 0x19e7a607c = ldr w24, [x1, #0x130] [got 'ldr w24, [x1, #0x130]']
+ok   insn 0x19e7a6080 = ldp w25, w8, [x1, #0x38] [got 'ldp w25, w8, [x1, #0x38]']
+ok   insn 0x19e7a608c = ldr w9, [x1, #0x80] [got 'ldr w9, [x1, #0x80]']
+ok   insn 0x19e7a606c = ldr x8, [x1, #0x148] [got 'ldr x8, [x1, #0x148]']
+ok   insn 0x19e7a6268 = str w25, [x19, #0x28] [got 'str w25, [x19, #0x28]']
+ok   insn 0x19e7a626c = str w24, [x19, #0x20] [got 'str w24, [x19, #0x20]']
+ok   insn 0x19e7a62f8 = str w23, [x19, #0x24] [got 'str w23, [x19, #0x24]']
+ok   insn 0x19e7a6190 = stp x12, x15, [x19, #0x68] [got 'stp x12, x15, [x19, #0x68]']
+ok   insn 0x19e7a619c = stp x10, x13, [x19, #0x78] [got 'stp x10, x13, [x19, #0x78]']
+ok   insn 0x19e7a6198 = csel x10, xzr, x17, lt [got 'csel x10, xzr, x17, lt']
+ok   insn 0x19e7a6194 = csel x9, x21, xzr, lt [got 'csel x9, x21, xzr, lt']
+ok   insn 0x19e7a60a0 = ldr w8, [x0, #0x90] [got 'ldr w8, [x0, #0x90]']
+ok   insn 0x19e7a60ac = ldr x9, [x0, #0x88] [got 'ldr x9, [x0, #0x88]']
+ok   insn 0x19e7a60c0 = add x1, sp, #0xc [got 'add x1, sp, #0xc']
+ok   insn 0x19e7a60c4 = bl #0x19e856820 [got 'bl #0x19e856820']
+ok   insn 0x19e8563bc = ldr w9, [x0, #0x94] [got 'ldr w9, [x0, #0x94]']
+ok   insn 0x19e8563f0 = str w9, [x23, #0x94] [got 'str w9, [x23, #0x94]']
+ok   insn 0x19e8563f4 = str x25, [x23, #0x88] [got 'str x25, [x23, #0x88]']
+ok   insn 0x19e7a63b0 = stur d0, [x19, #0x2c] [got 'stur d0, [x19, #0x2c]']
+ok   insn 0x19e7a6398 = str wzr, [x19, #0x34] [got 'str wzr, [x19, #0x34]']
+ok   insn 0x19e7a63a4 = str xzr, [x19, #0x38] [got 'str xzr, [x19, #0x38]']
+ok   insn 0x19e7a63b4 = str wzr, [x19, #0x40] [got 'str wzr, [x19, #0x40]']
+ok   insn 0x19e7a63b8 = str xzr, [x19, #0x50] [got 'str xzr, [x19, #0x50]']
+ok   insn 0x19e7a6394 = strb w8, [x19, #0x10b] [got 'strb w8, [x19, #0x10b]']
+ok   insn 0x19e7a63a0 = strh w8, [x19, #0x108] [got 'strh w8, [x19, #0x108]']
+ok   insn 0x19e7a610c = bfi w8, w11, #2, #2 [got 'bfi w8, w11, #2, #2']
+ok   insn 0x19e7a6114 = strh w11, [x19, #0x104] [got 'strh w11, [x19, #0x104]']
+ok   insn 0x19e80666c = ldr x21, [x0, #0x98] [got 'ldr x21, [x0, #0x98]']
+ok   insn 0x19e806674 = ldrh w8, [x19, #0x106] [got 'ldrh w8, [x19, #0x106]']
+ok   insn 0x19e80667c = add x8, x8, x8, lsl #2 [got 'add x8, x8, x8, lsl #2']
+ok   insn 0x19e806680 = add x23, x21, x8, lsl #6 [got 'add x23, x21, x8, lsl #6']
+ok   insn 0x19e80670c = ldr x21, [x19, #0x178] [got 'ldr x21, [x19, #0x178]']
+ok   insn 0x19e806784 = ldrb w8, [x19, #0x10b] [got 'ldrb w8, [x19, #0x10b]']
+ok   insn 0x19e80678c = ldr x21, [x19, #0x80] [got 'ldr x21, [x19, #0x80]']
+ok   insn 0x19e806794 = ldr w8, [x19, #0x20] [got 'ldr w8, [x19, #0x20]']
+ok   insn 0x19e8067a0 = add x23, x21, x8, lsl #6 [got 'add x23, x21, x8, lsl #6']
+ok   insn 0x19e806820 = ldr x1, [x19, #0xb0] [got 'ldr x1, [x19, #0xb0]']
+ok   insn 0x19e806830 = ldr x1, [x19, #0x158] [got 'ldr x1, [x19, #0x158]']
+ok   insn 0x19e806840 = ldr x21, [x19, #0x88] [got 'ldr x21, [x19, #0x88]']
+ok   insn 0x19e806848 = ldrsw x8, [x19, #0x90] [got 'ldrsw x8, [x19, #0x90]']
+ok   insn 0x19e80684c = mov w9, #0x28 [got 'mov w9, #0x28']
+ok   insn 0x19e80687c = mov x0, x20 [got 'mov x0, x20']
+ok   insn 0x19e806884 = b #0x19e806860 [got 'b #0x19e806860']
+ok   insn 0x19e806894 = ldr x1, [x19, #0x140] [got 'ldr x1, [x19, #0x140]']
+ok   insn 0x19e8068a4 = ldr x1, [x19, #0x148] [got 'ldr x1, [x19, #0x148]']
+ok   insn 0x19e8068b4 = ldr x1, [x19, #0x150] [got 'ldr x1, [x19, #0x150]']
+ok   insn 0x19e8068d0 = ldr w8, [x19, #0x188] [got 'ldr w8, [x19, #0x188]']
+ok   insn 0x19e8068f0 = ldr x9, [x19, #0x190] [got 'ldr x9, [x19, #0x190]']
+ok   insn 0x19e806930 = ldp x9, x8, [x19, #8] [got 'ldp x9, x8, [x19, #8]']
+ok   insn 0x19e80696c = b #0x19e842d68 [got 'b #0x19e842d68']
+ok   insn 0x19e7bf0e4 = ldr x21, [x0, #0x68] [got 'ldr x21, [x0, #0x68]']
+ok   insn 0x19e7bf0f0 = ldr w8, [x0, #0x114] [got 'ldr w8, [x0, #0x114]']
+ok   insn 0x19e7bf0f8 = mov x0, x28 [got 'mov x0, x28']
+ok   insn 0x19e7bf0fc = bl #0x19e8432e8 [got 'bl #0x19e8432e8']
+ok   insn 0x19e7bf11c = add w19, w9, w8 [got 'add w19, w9, w8']
+ok   insn 0x19e7c2200 = ldr x0, [x28, #0x160] [got 'ldr x0, [x28, #0x160]']
+ok   insn 0x19e7c2218 = ldr w8, [x28, #0x170] [got 'ldr w8, [x28, #0x170]']
+ok   Vdbe/Parse offsets evidence (60 assertions)
+ok   sqlite3VdbeMakeReady callers [['0x19e7a5740', '0x19e814afc']]
+
+== C. Mem layout (Apple 64 bytes, vanilla 3.54.0 56 bytes) ==
+ok   insn 0x19e7a6118 = sbfiz x28, x23, #6, #0x20 [got 'sbfiz x28, x23, #6, #0x20']
+ok   insn 0x19e7a6134 = lsl x27, x9, #6 [got 'lsl x27, x9, #6']
+ok   insn 0x19e7a62a8 = strh w14, [x16, #0x14] [got 'strh w14, [x16, #0x14]']
+ok   insn 0x19e7a62ac = sturh w14, [x13, #-0xc] [got 'sturh w14, [x13, #-0xc]']
+ok   insn 0x19e7a62b0 = str x20, [x16, #0x18] [got 'str x20, [x16, #0x18]']
+ok   insn 0x19e7a62b8 = str wzr, [x16, #0x20] [got 'str wzr, [x16, #0x20]']
+ok   insn 0x19e7a62c0 = add x11, x11, #2 [got 'add x11, x11, #2']
+ok   insn 0x19e7a62c4 = subs x15, x15, #2 [got 'subs x15, x15, #2']
+ok   insn 0x19e7a62bc = str wzr, [x13], #0x80 [got 'str wzr, [x13], #0x80']
+ok   insn 0x19e8067a4 = ldr x22, [x21, #0x18] [got 'ldr x22, [x21, #0x18]']
+ok   insn 0x19e8067c4 = ldr w8, [x21, #0x20] [got 'ldr w8, [x21, #0x20]']
+ok   insn 0x19e8067cc = ldr x1, [x21, #0x28] [got 'ldr x1, [x21, #0x28]']
+ok   insn 0x19e8067f8 = ldrh w8, [x21, #0x14] [got 'ldrh w8, [x21, #0x14]']
+ok   insn 0x19e8067fc = tst w8, w24 [got 'tst w8, w24']
+ok   insn 0x19e8067b0 = mov w24, #0x9000 [got 'mov w24, #0x9000']
+ok   insn 0x19e8067bc = cmp x21, x23 [got 'cmp x21, x23']
+ok   insn 0x19e8067c0 = b.hs #0x19e806820 [got 'b.hs #0x19e806820']
+ok   insn 0x19e8067e8 = strh wzr, [x21, #0x14] [got 'strh wzr, [x21, #0x14]']
+ok   insn 0x19e8067ec = add x21, x21, #0x40 [got 'add x21, x21, #0x40']
+ok   insn 0x19e845a0c = ldrh w8, [x19, #0x14] [got 'ldrh w8, [x19, #0x14]']
+ok   insn 0x19e845a14 = ldrb w9, [x19, #0x38] [got 'ldrb w9, [x19, #0x38]']
+ok   insn 0x19e845a18 = ldr x8, [x19, #0x30] [got 'ldr x8, [x19, #0x30]']
+ok   insn 0x19e845a34 = ldr x0, [x19, #0x30] [got 'ldr x0, [x19, #0x30]']
+ok   insn 0x19e845a3c = str xzr, [x19, #0x30] [got 'str xzr, [x19, #0x30]']
+ok   insn 0x19e845a48 = blraaz x8 [got 'blraaz x8']
+ok   Mem 64-byte layout evidence (25 assertions)
+
+== D. sqlite3VdbeMakeReady (0x19e7a6040): tail from pParse+0x40 (byte size) ==
+ok   insn 0x19e7a6064 = mov x21, x1 [got 'mov x21, x1']
+ok   insn 0x19e7a6068 = mov x19, x0 [got 'mov x19, x0']
+ok   insn 0x19e7a60b8 = ldrsw x9, [x1, #0x40] [got 'ldrsw x9, [x1, #0x40]']
+ok   insn 0x19e7a60bc = sub x26, x9, x8 [got 'sub x26, x9, x8']
+ok   insn 0x19e7a60e0 = and x10, x26, #0xfffffffffffffff8 [got 'and x10, x26, #0xfffffffffffffff8']
+ok   insn 0x19e7a611c = subs x11, x10, x28 [got 'subs x11, x10, x28']
+ok   insn 0x19e7a6138 = subs x9, x10, x27 [got 'subs x9, x10, x27']
+ok   insn 0x19e7a6158 = subs x14, x9, x26 [got 'subs x14, x9, x26']
+ok   insn 0x19e7a6174 = subs x16, x9, x21 [got 'subs x16, x9, x21']
+ok   insn 0x19e7a61b0 = mov w2, #0x22a7 [got 'mov w2, #0x22a7']
+ok   insn 0x19e7a61b4 = movk w2, #0x5357, lsl #16 [got 'movk w2, #0x5357, lsl #16']
+ok   insn 0x19e7a61b8 = bl #0x19e83226c [got 'bl #0x19e83226c']
+ok   insn 0x19e7a61bc = str x0, [x19, #0x158] [got 'str x0, [x19, #0x158]']
+ok   insn 0x19e7a61c8 = ldr x8, [x19, #0x68] [got 'ldr x8, [x19, #0x68]']
+ok   insn 0x19e7a61fc = str x8, [x19, #0x68] [got 'str x8, [x19, #0x68]']
+ok   insn 0x19e7a6200 = ldr x8, [x19, #0x80] [got 'ldr x8, [x19, #0x80]']
+ok   insn 0x19e7a6220 = str x8, [x19, #0x80] [got 'str x8, [x19, #0x80]']
+ok   insn 0x19e7a6224 = ldr x8, [x19, #0x70] [got 'ldr x8, [x19, #0x70]']
+ok   insn 0x19e7a6244 = str x8, [x19, #0x70] [got 'str x8, [x19, #0x70]']
+ok   insn 0x19e7a6248 = ldr x8, [x19, #0x78] [got 'ldr x8, [x19, #0x78]']
+ok   insn 0x19e7a6264 = str x8, [x19, #0x78] [got 'str x8, [x19, #0x78]']
+ok   MakeReady tail-from-bytes evidence (21 assertions)
+
+== E. growOpArray in sqlite3VdbeAddOp3 (0x19e856374) ==
+ok   insn 0x19e8563bc = ldr w9, [x0, #0x94] [got 'ldr w9, [x0, #0x94]']
+ok   insn 0x19e8563c0 = mov w26, #0x19 [got 'mov w26, #0x19']
+ok   insn 0x19e856404 = ldr x19, [x23, #0x18] [got 'ldr x19, [x23, #0x18]']
+ok   insn 0x19e856408 = mov x8, x9 [got 'mov x8, x9']
+ok   insn 0x19e85640c = sbfiz x8, x8, #1, #0x20 [got 'sbfiz x8, x8, #1, #0x20']
+ok   insn 0x19e856410 = cmp w9, #0 [got 'cmp w9, #0']
+ok   insn 0x19e856414 = csel x8, x26, x8, eq [got 'csel x8, x26, x8, eq']
+ok   insn 0x19e856418 = ldr x0, [x19] [got 'ldr x0, [x19]']
+ok   insn 0x19e85641c = ldrsw x9, [x0, #0x9c] [got 'ldrsw x9, [x0, #0x9c]']
+ok   insn 0x19e85642c = add x8, x8, x8, lsl #2 [got 'add x8, x8, x8, lsl #2']
+ok   insn 0x19e856430 = lsl x2, x8, #3 [got 'lsl x2, x8, #3']
+ok   insn 0x19e856434 = cbz x25, #0x19e85646c [got 'cbz x25, #0x19e85646c']
+ok   insn 0x19e85646c = mov x1, x2 [got 'mov x1, x2']
+ok   insn 0x19e856474 = bl #0x19e83226c [got 'bl #0x19e83226c']
+ok   insn 0x19e8564a8 = ldr x8, [x0, #0x208] [got 'ldr x8, [x0, #0x208]']
+ok   insn 0x19e8564b4 = ldr x8, [x0, #0x1f0] [got 'ldr x8, [x0, #0x1f0]']
+ok   insn 0x19e8564cc = ldrh w0, [x0, #0x1b6] [got 'ldrh w0, [x0, #0x1b6]']
+ok   insn 0x19e8564d4 = mov w0, #0x80 [got 'mov w0, #0x80']
+ok   insn 0x19e8563d4 = ldr x8, [x27, #0x228] [got 'ldr x8, [x27, #0x228]']
+ok   insn 0x19e8563dc = blraaz x8 [got 'blraaz x8']
+ok   insn 0x19e8563e0 = str w0, [x19, #0x40] [got 'str w0, [x19, #0x40]']
+ok   insn 0x19e8563e8 = umulh x8, x8, x28 [got 'umulh x8, x8, x28']
+ok   insn 0x19e8563ec = lsr x9, x8, #5 [got 'lsr x9, x8, #5']
+ok   growOpArray evidence (23 assertions)
+ok   growOpArray magic multiplier x28 = 0xcccccccccccccccd (/40) [('mov', 'x28, #-0x3333333333333334')]
+
+== F. sqlite3Config default mem methods (xSize -> malloc_size/zone->size) ==
+  hdr       0x180000002
+  xMalloc   0x19e792350
+  xFree     0x19e7924f8
+  xRealloc  0x19e7cb1fc
+  xSize     0x19e7965c8
+  xRound    0x19e7cb1f0
+  xInit     0x19e792200
+  xShutdown 0x19e8babe8
+ok   default xMalloc = sqlite3MemMalloc 0x19e792350
+ok   default xFree = sqlite3MemFree 0x19e7924f8
+ok   default xSize = 0x19e7965c8
+ok   default xRound = 0x19e7cb1f0
+ok   default xInit = sqlite3MemInit 0x19e792200
+ok   sqlite3MemMalloc -> malloc_type_zone_malloc(zone, n, 0x1898841e)
+  xRound: 0x19e7cb1f0 add w8, w0, #7
+  xRound: 0x19e7cb1f4 and w0, w8, #0xfffffff8
+  xRound: 0x19e7cb1f8 ret 
+ok   xRound(n) = (n + 7) & ~7 (ROUND8P; same alignment as MakeReady ROUNDDOWN8)
+ok   sqlite3MemSize -> zone->size (+0x10) if SQLITE_MALLOC_ZONE else malloc_size stub
+ok   sqlite3Config defaults copy: table 0x1e4154490 -> config 0x1edec2208
+ok   pIdxSelect SQL text present in 27.3 at 0x19e943cb4 [['0x19e943cb4']]
+
+== G. releaseMemArray / DbFree: db->pnBytesFreed at +0x338 (Apple) ==
+ok   insn 0x19e8067a4 = ldr x22, [x21, #0x18] [got 'ldr x22, [x21, #0x18]']
+ok   insn 0x19e8067a8 = ldr x8, [x22, #0x338] [got 'ldr x8, [x22, #0x338]']
+ok   insn 0x19e8067ac = cbnz x8, #0x19e8067c4 [got 'cbnz x8, #0x19e8067c4']
+ok   insn 0x19e832070 = ldr x8, [x0, #0x200] [got 'ldr x8, [x0, #0x200]']
+ok   insn 0x19e832094 = ldr x8, [x0, #0x338] [got 'ldr x8, [x0, #0x338]']
+ok   insn 0x19e832098 = cbz x8, #0x19e8320ac [got 'cbz x8, #0x19e8320ac']
+ok   insn 0x19e8320a8 = b #0x19e8321a0 [got 'b #0x19e8321a0']
+ok   insn 0x19e842d8c = ldr x8, [x0, #0x338] [got 'ldr x8, [x0, #0x338]']
+ok   insn 0x19e842d90 = cbz x8, #0x19e842db4 [got 'cbz x8, #0x19e842db4']
+ok   insn 0x19e842da0 = b #0x19e8321a0 [got 'b #0x19e8321a0']
+ok   pnBytesFreed +0x338 evidence (10 assertions)
+
+== H. libsystem_malloc 27.3 (XZone size function, optional) ==
+ok   libsystem_malloc sha256 = 27.3 build [94db2418889c9f7f]
+ok   _xzm_malloc_zone_size at 0x18054c90c
+ok   __xzm_bin_sizes_step2 at 0x18058c0d0
+ok   XZone bin table: 16 .. 448@14 .. 1024@19 .. 2560@24 .. 32768 [bins[14]=448 bins[19]=1024 bins[24]=2560]
+ok   _xzm_malloc_zone_size reads class table (zone+0xd8 -> +0x30 block size)
+ok   _xzm_malloc_zone_size returns chunk/class sizes (multiples of 0x4000), not request size
+ok   _malloc_size calls zone->size at +0x10
+ok   XZone classes: 1000->1024, 2400->2560, 448->448
+
+== I. MakeReady tail allocations (model checked against lab logs) ==
+lab vanilla (Mem=56, nOp=18, nOpAlloc=25, nFree=280):
+  aMem=('pFree', 0) pFree=392 aVar=0x378 apCsr=0x360
+ok   lab geometry reproduced: aVar=+0x378, apCsr=+0x360, aMem in separate pFree 392 B
+Apple XZone class 1024 (Mem=64, nOp=18, S=1024, nFree=304):
+  aMem=('pFree', 0) pFree=448 aVar=0x380 apCsr=0x368
+ok   Apple XZone geometry: aVar=+0x380 (896), apCsr=+0x368 (872), aMem separate pFree 448 B
+ok   S=1024 -> nOpAlloc=25, nFree=304 (not 280 as vanilla (25-18)*40)
+Apple if malloc_size returned 1000 (nFree=280): aMem=('pFree', 0) pFree=448 aVar=0x368 apCsr=0x350
+ok   alternate S=1000 would give aVar=+0x368, apCsr=+0x350 (not the XZone case)
+Apple lookaside 1200 (nOpAlloc=30, nFree=480): aMem=752 pFree=128 aVar=('pFree', 0) apCsr=728
+ok   lookaside case: aMem=+752..1199, apCsr=+728..751, aVar separate pFree 128 B (outside aOp block)
+sensitivity (Apple XZone 1024, Mem=64, nVar=2, nCursor=3):
+  nOp=16 pSpace= 640 nFree=384 aVar=0x380 apCsr=0x368 aMem=('pFree', 0) pFree=448
+  nOp=17 pSpace= 680 nFree=344 aVar=0x380 apCsr=0x368 aMem=('pFree', 0) pFree=448
+  nOp=18 pSpace= 720 nFree=304 aVar=0x380 apCsr=0x368 aMem=('pFree', 0) pFree=448
+  nOp=19 pSpace= 760 nFree=264 aVar=0x380 apCsr=0x368 aMem=('pFree', 0) pFree=448
+  nOp=20 pSpace= 800 nFree=224 aVar=0x380 apCsr=0x368 aMem=('pFree', 0) pFree=448
+  nOp=21 pSpace= 840 nFree=184 aVar=0x380 apCsr=0x368 aMem=('pFree', 0) pFree=448
+  nOp=22 pSpace= 880 nFree=144 aVar=0x380 apCsr=('pFree', 0) aMem=('pFree', 24) pFree=472
+ok   note: aVar/apCsr are anchored at S - nVar*64 - nCursor*8 = 896/872 for any nOp <= 21 (nFree >= 152)
+
+== J. Impact on wave-30/31 framing ==
+Apple XZone 1024 block (25 slots = 1000 B, block 1024 B):
+  slot  0 [   0..  39] nExec [  24..  31] nCycle [  32..  39] 
+  slot  1 [  40..  79] nExec [  64..  71] nCycle [  72..  79] 
+  slot  2 [  80.. 119] nExec [ 104.. 111] nCycle [ 112.. 119] 
+  slot  3 [ 120.. 159] nExec [ 144.. 151] nCycle [ 152.. 159] 
+  slot  4 [ 160.. 199] nExec [ 184.. 191] nCycle [ 192.. 199] 
+  slot  5 [ 200.. 239] nExec [ 224.. 231] nCycle [ 232.. 239] 
+  slot  6 [ 240.. 279] nExec [ 264.. 271] nCycle [ 272.. 279] 
+  slot  7 [ 280.. 319] nExec [ 304.. 311] nCycle [ 312.. 319] 
+  slot  8 [ 320.. 359] nExec [ 344.. 351] nCycle [ 352.. 359] 
+  slot  9 [ 360.. 399] nExec [ 384.. 391] nCycle [ 392.. 399] 
+  slot 10 [ 400.. 439] nExec [ 424.. 431] nCycle [ 432.. 439] 
+  slot 11 [ 440.. 479] nExec [ 464.. 471] nCycle [ 472.. 479] 
+  slot 12 [ 480.. 519] nExec [ 504.. 511] nCycle [ 512.. 519] 
+  slot 13 [ 520.. 559] nExec [ 544.. 551] nCycle [ 552.. 559] 
+  slot 14 [ 560.. 599] nExec [ 584.. 591] nCycle [ 592.. 599] 
+  slot 15 [ 600.. 639] nExec [ 624.. 631] nCycle [ 632.. 639] 
+  slot 16 [ 640.. 679] nExec [ 664.. 671] nCycle [ 672.. 679] 
+  slot 17 [ 680.. 719] nExec [ 704.. 711] nCycle [ 712.. 719] 
+  slot 18 [ 720.. 759] nExec [ 744.. 751] nCycle [ 752.. 759] gap/free
+  slot 19 [ 760.. 799] nExec [ 784.. 791] nCycle [ 792.. 799] gap/free
+  slot 20 [ 800.. 839] nExec [ 824.. 831] nCycle [ 832.. 839] gap/free
+  slot 21 [ 840.. 879] nExec [ 864.. 871] nCycle [ 872.. 879] gap/free apCsr
+  slot 22 [ 880.. 919] nExec [ 904.. 911] nCycle [ 912.. 919] apCsr aVar
+  slot 23 [ 920.. 959] nExec [ 944.. 951] nCycle [ 952.. 959] aVar
+  slot 24 [ 960.. 999] nExec [ 984.. 991] nCycle [ 992.. 999] aVar
+  free gap 720..871 (152 B)
+  apCsr[0..2] 872..895 ; aVar[0] 896..959 (Mem 64) ; aVar[1] 960..1023 (Mem 64)
+ok   aVar[0..1] ends exactly at block end 1024 in Apple XZone case
+lab vanilla 1024 block (25 slots = 1000 B, block 1024 B):
+  free gap 720..863 ; apCsr[0..2] 864..887 ; aVar[0] 888..943 ; aVar[1] 944..999 ; 1000..1023 unused
+ok   lab aVar/apCsr built on nOpAlloc*40 = 1000 (not block end 1024)
+
+Corrected offsets (Apple 27.3, XZone class 1024, Mem=64, pIdxSelect):
+  aOp block          = 1024 B (request 1000 = 25*40; XZone bin 1024)
+  nOp=18 -> slots 0..17 at 0..719; usable extra slots 18..21 (720..879;
+             slot 21 nCycle 872..879 = apCsr[0] must stay 0; slot 22 overlaps apCsr[1] and aVar[0])
+  apCsr[0..2]        = aOp+0x368 (872..895)  [lab: +0x360]
+  aVar[0]            = aOp+0x380 (896..959)  [lab: +0x378, 56 B]
+  aVar[1]            = aOp+0x3c0 (960..1023) [lab: +0x3b0, 56 B]
+  aMem               = separate pFree 448 B  [lab: separate 392 B]
+  aVar[0].db         = aOp+0x398 (920..927)  [lab: +0x390 (912..919)]
+  db->pnBytesFreed   = +0x338 (Apple)       [lab 3.54.0: +0x320]
+  Mem fields         = u+0 z+8 n+0x10 flags+0x14 enc+0x16 eSubtype+0x17 db+0x18
+                       szMalloc+0x20 uTemp+0x24 zMalloc+0x28 xDel+0x30 ; +0x38 Apple byte ; size 64
+  Issue 3 (996 B)    : covers aVar[0] 896..959 full + aVar[1] 960..995
+  Issue 4 gen frame  : issue4-gen T at lab 1888..2023 must move to 1896..2047
+                       (S length 2024 writes only aVar[1] +0..+0x27 = u..szMalloc)
+  forged opcodes     : use Apple numbering (Integer 73, ResultRow 86, Halt 72,
+                       Function 68, SetCookie 102; Goto 9, Concat 112 unchanged)
+
+== Summary ==
+checks ok: 214, failed: 0
+RESULT: ALL OK
