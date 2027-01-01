@@ -1,0 +1,12 @@
+== libdispatch.dylib base=0x1af704000 zero_runs>=0x340=7 hits=0 (ncol=1993 slide=0x0)
+== libsystem_blocks.dylib base=0x2d138f000 zero_runs>=0x340=6 hits=0 (ncol=1993 slide=0x0)
+== libsystem_c.dylib base=0x189526000 zero_runs>=0x340=9 hits=0 (ncol=1993 slide=0x0)
+== libsystem_info.dylib base=0x19e766000 zero_runs>=0x340=7 hits=0 (ncol=1993 slide=0x0)
+== libsystem_kernel.dylib base=0x23fd83000 zero_runs>=0x340=7 hits=1 (ncol=1993 slide=0x0)
+   __DATA_DIRTY run 0x275268018..0x27526c000 cand 0x275268100 bytes=0081267502000000 min_ncol=439 dmax=166 v0=93
+== libsystem_malloc.dylib base=0x180548000 zero_runs>=0x340=8 hits=0 (ncol=1993 slide=0x0)
+== libsystem_platform.dylib base=0x18c56d000 zero_runs>=0x340=7 hits=0 (ncol=1993 slide=0x0)
+== libsystem_pthread.dylib base=0x18053b000 zero_runs>=0x340=7 hits=0 (ncol=1993 slide=0x0)
+== libsystem_trace.dylib base=0x18eb9e000 zero_runs>=0x340=6 hits=0 (ncol=1993 slide=0x0)
+== libxpc.dylib base=0x18059a000 zero_runs>=0x340=7 hits=0 (ncol=1993 slide=0x0)
+TOTAL hits=1

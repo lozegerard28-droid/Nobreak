@@ -1,0 +1,16 @@
+ok   xzone_malloc.h : zero-on-free <= 1024 octets
+ok   xzone_malloc.h : cache par thread seulement pour bloc <= 256 octets
+ok   xzone_malloc.h : sentinelle XZM_FREE_NULL = 0x400 (= XZM_FREE_LIMIT)
+ok   activation du cache thread : 16384 allocations par xzone/thread
+ok   activation du cache thread : 256 contentions
+ok   fenetre d'activation du cache thread : 1000 ms
+ok   thread_caching = nano_config (NANO_V2), surcharge MallocXzoneThreadCaching
+ok   free tiny : bzero(block, block_size) puis cookie + lien
+ok   free : hors cache thread si bloc > 256 ou cache desactive
+ok   chunk tiny neuf : tete vide, free_count = capacite - 1 (bloc 0 servi)
+ok   allocation d'un bloc frais : index croissant (capacity - free_count)
+ok   free chunk tiny : nouveau bloc en tete de liste (LIFO)
+ok   free cache thread : bloc en tete (LIFO)
+ok   chunk tiny : lien vers l'ancienne tete (pile)
+
+== ALL OK

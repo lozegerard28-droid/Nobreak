@@ -1,0 +1,132 @@
+== 1. build (build.sh)
+built in /tmp/xzone-geo/work: sim_xg
+== 2. extraits libmalloc (tools/check_sources.py)
+ok   xzone_malloc.h : zero-on-free <= 1024 octets
+ok   xzone_malloc.h : cache par thread seulement pour bloc <= 256 octets
+ok   xzone_malloc.h : sentinelle XZM_FREE_NULL = 0x400 (= XZM_FREE_LIMIT)
+ok   activation du cache thread : 16384 allocations par xzone/thread
+ok   activation du cache thread : 256 contentions
+ok   fenetre d'activation du cache thread : 1000 ms
+ok   thread_caching = nano_config (NANO_V2), surcharge MallocXzoneThreadCaching
+ok   free tiny : bzero(block, block_size) puis cookie + lien
+ok   free : hors cache thread si bloc > 256 ou cache desactive
+ok   chunk tiny neuf : tete vide, free_count = capacite - 1 (bloc 0 servi)
+ok   allocation d'un bloc frais : index croissant (capacity - free_count)
+ok   free chunk tiny : nouveau bloc en tete de liste (LIFO)
+ok   free cache thread : bloc en tete (LIFO)
+ok   chunk tiny : lien vers l'ancienne tete (pile)
+
+== ALL OK
+== 3. statique 27.3 (tools/check_apple.py)
+== A. libsqlite3.dylib 27.3
+ok   libsqlite3 27.3 : sha256 9e269802... (identique 27.3.1)
+ok   libsqlite3 27.3 : chaine 'VACUUM "%w" INTO \'%q\'' presente
+ok   libsqlite3 27.3 : chaine 'PRAGMA journal_mode=wal' presente
+ok   libsqlite3 27.3 : chaine 'PRAGMA user_version' presente
+ok   _sqlite3_db_copy_compact 0x19e820edc : 8 appels directs dans l'ordre [mprintf(VACUUM), exec, free/aux, aux, open_v2, exec(WAL), exec(user_version), close]
+ok   sqlite3_exec (0x19e797f74) appele 3 fois (VACUUM, WAL, user_version)
+ok   sqlite3_open_v2 (0x19e79099c) puis sqlite3_close (0x19e819e44) apres le VACUUM
+ok   1er exec : format VACUUM "%w" INTO '%q'
+ok   2e exec : PRAGMA journal_mode=wal
+ok   3e exec : PRAGMA user_version
+ok   _sqlite3_open_v2 exporte (0x19e790998) = thunk vers 0x19e79099c
+ok   _sqlite3_close exporte (0x19e7f28a8) = mov w1,#0 ; b 0x19e819e44
+== B. libsystem_malloc.dylib 27.3
+ok   libsystem_malloc 27.3 : sha256 94db2418... (libmalloc-886.60.6)
+ok   libsystem_malloc 27.3 : chaine 'MallocXzoneThreadCaching' presente
+ok   libsystem_malloc 27.3 : chaine 'MallocXzoneThreadCacheActivationPeriod' presente
+ok   libsystem_malloc 27.3 : chaine 'MallocXzoneThreadCacheActivationContentions' presente
+ok   libsystem_malloc 27.3 : chaine 'MallocXzoneThreadCacheActivationTime' presente
+ok   libsystem_malloc 27.3 : chaine 'corrupt tiny freelist' presente
+ok   symbole __xzm_malloc_pac = 0x1805626d0
+ok   symbole __xzm_free_pac = 0x18054c3a0
+ok   symbole __xzm_xzone_malloc_tiny = 0x180549094
+ok   symbole __xzm_xzone_free_freelist = 0x18056a354
+ok   __xzm_xzone_malloc_tiny 0x1805492dc : bloc <= 0x100 (256) avant le chemin cache thread (tpidrro_el0->0x390, drapeau +0x50)
+ok   __xzm_xzone_malloc_tiny : lecture du cache thread (tpidr #0x390) et du drapeau xzz_thread_cache_enabled (+0x50)
+ok   __xzm_xzone_free_freelist 0x18056a384 : bloc <= 0x400 (1024) puis bzero (0x180598ec8)
+
+== ALL OK
+== 4. labo : VACUUM INTO + variantes d'allocateur (sim_xg)
+== 5. labo : freevt (DROP TABLE ft -> concat X'79')
+== 6. labo : backtrace du 1er n=72 apres VACUUM (bt_base)
+== 7. verifications (tools/checks.py)
+ok   [base] FC FREEVTAB present
+ok   [base] un seul CONCAT80 (SQL attaquant)
+ok   [base] ordre CONCAT80 < RESETALL < XDISCONNECT < FREEVTAB < CONFIGFREE < VACUUM end rc=0
+ok   [base] aucune allocation SQL attaquant apres RESETALL/free(vtab)
+ok   [base] 2e connexion Apple (open_v2 + PRAGMA) rc=0
+ok   [base] 1re allocation classe 80 apres VACUUM : n=72 (Btree)
+ok   [base] bloc du vtab repris par n=72 (attendu repris)
+ok   [fifo] FC FREEVTAB present
+ok   [fifo] un seul CONCAT80 (SQL attaquant)
+ok   [fifo] ordre CONCAT80 < RESETALL < XDISCONNECT < FREEVTAB < CONFIGFREE < VACUUM end rc=0
+ok   [fifo] aucune allocation SQL attaquant apres RESETALL/free(vtab)
+ok   [fifo] 2e connexion Apple (open_v2 + PRAGMA) rc=0
+ok   [fifo] 1re allocation classe 80 apres VACUUM : n=72 (Btree)
+ok   [fifo] bloc du vtab NON repris par n=72 (attendu non repris)
+ok   [fifo] bloc du vtab recycle plus tard par une allocation interne (POSTMALLOC)
+ok   [zerooff] FC FREEVTAB present
+ok   [zerooff] un seul CONCAT80 (SQL attaquant)
+ok   [zerooff] ordre CONCAT80 < RESETALL < XDISCONNECT < FREEVTAB < CONFIGFREE < VACUUM end rc=0
+ok   [zerooff] aucune allocation SQL attaquant apres RESETALL/free(vtab)
+ok   [zerooff] 2e connexion Apple (open_v2 + PRAGMA) rc=0
+ok   [zerooff] 1re allocation classe 80 apres VACUUM : n=72 (Btree)
+ok   [zerooff] bloc du vtab repris par n=72 (attendu repris)
+ok   [mag1] FC FREEVTAB present
+ok   [mag1] un seul CONCAT80 (SQL attaquant)
+ok   [mag1] ordre CONCAT80 < RESETALL < XDISCONNECT < FREEVTAB < CONFIGFREE < VACUUM end rc=0
+ok   [mag1] aucune allocation SQL attaquant apres RESETALL/free(vtab)
+ok   [mag1] 2e connexion Apple (open_v2 + PRAGMA) rc=0
+ok   [mag1] 1re allocation classe 80 apres VACUUM : n=72 (Btree)
+ok   [mag1] bloc du vtab NON repris par n=72 (attendu non repris)
+ok   [mag1] bloc du vtab recycle plus tard par une allocation interne (POSTMALLOC)
+ok   [mag8] FC FREEVTAB present
+ok   [mag8] un seul CONCAT80 (SQL attaquant)
+ok   [mag8] ordre CONCAT80 < RESETALL < XDISCONNECT < FREEVTAB < CONFIGFREE < VACUUM end rc=0
+ok   [mag8] aucune allocation SQL attaquant apres RESETALL/free(vtab)
+ok   [mag8] 2e connexion Apple (open_v2 + PRAGMA) rc=0
+ok   [mag8] 1re allocation classe 80 apres VACUUM : n=72 (Btree)
+ok   [mag8] bloc du vtab NON repris par n=72 (attendu non repris)
+ok   [mag8] bloc du vtab recycle plus tard par une allocation interne (POSTMALLOC)
+ok   [mag32] FC FREEVTAB present
+ok   [mag32] un seul CONCAT80 (SQL attaquant)
+ok   [mag32] ordre CONCAT80 < RESETALL < XDISCONNECT < FREEVTAB < CONFIGFREE < VACUUM end rc=0
+ok   [mag32] aucune allocation SQL attaquant apres RESETALL/free(vtab)
+ok   [mag32] 2e connexion Apple (open_v2 + PRAGMA) rc=0
+ok   [mag32] 1re allocation classe 80 apres VACUUM : n=72 (Btree)
+ok   [mag32] bloc du vtab repris par n=72 (attendu repris)
+ok   [mag256] FC FREEVTAB present
+ok   [mag256] un seul CONCAT80 (SQL attaquant)
+ok   [mag256] ordre CONCAT80 < RESETALL < XDISCONNECT < FREEVTAB < CONFIGFREE < VACUUM end rc=0
+ok   [mag256] aucune allocation SQL attaquant apres RESETALL/free(vtab)
+ok   [mag256] 2e connexion Apple (open_v2 + PRAGMA) rc=0
+ok   [mag256] 1re allocation classe 80 apres VACUUM : n=72 (Btree)
+ok   [mag256] bloc du vtab repris par n=72 (attendu repris)
+ok   [mag512] FC FREEVTAB present
+ok   [mag512] un seul CONCAT80 (SQL attaquant)
+ok   [mag512] ordre CONCAT80 < RESETALL < XDISCONNECT < FREEVTAB < CONFIGFREE < VACUUM end rc=0
+ok   [mag512] aucune allocation SQL attaquant apres RESETALL/free(vtab)
+ok   [mag512] 2e connexion Apple (open_v2 + PRAGMA) rc=0
+ok   [mag512] 1re allocation classe 80 apres VACUUM : n=72 (Btree)
+ok   [mag512] bloc du vtab repris par n=72 (attendu repris)
+ok   [freevt base] fuite vtab (bytecode)
+ok   [freevt base] FREEVTAB = 0x600000010410
+ok   [freevt base] DROP TABLE ft libere le bloc classe 80 (72 o)
+ok   [freevt base] concat(X'79') reprend exactement le bloc
+ok   [freevt base] reuse=1, contenu choisi
+ok   [freevt mag8] fuite vtab (bytecode)
+ok   [freevt mag8] FREEVTAB = 0x600000010410
+ok   [freevt mag8] DROP TABLE ft libere le bloc classe 80 (72 o)
+ok   [freevt mag8] concat(X'79') reprend exactement le bloc
+ok   [freevt mag8] reuse=1, contenu choisi
+ok   [freevt zerooff] fuite vtab (bytecode)
+ok   [freevt zerooff] FREEVTAB = 0x600000010410
+ok   [freevt zerooff] DROP TABLE ft libere le bloc classe 80 (72 o)
+ok   [freevt zerooff] concat(X'79') reprend exactement le bloc
+ok   [freevt zerooff] reuse=1, contenu choisi
+ok   [bt] free(vtab) = dernier free avant VACUUM end (req=72, bloc 80)
+ok   [bt] 1re allocation req=72 apres VACUUM = bloc du vtab
+ok   [bt] pile du n=72 : sqlite3MallocZero <- sqlite3BtreeOpen <- openDatabase <- sqlite3_open_v2 (symboles: openDatabase,sqlite3BtreeOpen,sqlite3Malloc,sqlite3MallocZero,sqlite3MemMalloc,sqlite3_open_v2)
+
+== ALL OK

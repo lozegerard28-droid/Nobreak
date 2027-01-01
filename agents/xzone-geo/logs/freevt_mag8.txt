@@ -1,0 +1,9 @@
+FC INITVTAB pTab=0x600000010410 pConfig=0x60000003c200
+FC SIM freevt leak_vtab=0x600000010410
+FC FREEVTAB pTab=0x600000010410 pConfig=0x60000003c200
+FC CONFIGFREE pConfig=0x60000003c200
+FC SIM freevt drop rc=0
+FC SIM freevt after_drop known=1 req=72 block=80 alive=0
+FC CONCAT80 z=0x600000010410 n=79
+FC SIM freevt concat step rc=100
+FC SIM freevt after_concat known=1 req=80 block=80 alive=1 reuse=1

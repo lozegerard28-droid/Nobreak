@@ -1,0 +1,79 @@
+ok   [base] FC FREEVTAB present
+ok   [base] un seul CONCAT80 (SQL attaquant)
+ok   [base] ordre CONCAT80 < RESETALL < XDISCONNECT < FREEVTAB < CONFIGFREE < VACUUM end rc=0
+ok   [base] aucune allocation SQL attaquant apres RESETALL/free(vtab)
+ok   [base] 2e connexion Apple (open_v2 + PRAGMA) rc=0
+ok   [base] 1re allocation classe 80 apres VACUUM : n=72 (Btree)
+ok   [base] bloc du vtab repris par n=72 (attendu repris)
+ok   [fifo] FC FREEVTAB present
+ok   [fifo] un seul CONCAT80 (SQL attaquant)
+ok   [fifo] ordre CONCAT80 < RESETALL < XDISCONNECT < FREEVTAB < CONFIGFREE < VACUUM end rc=0
+ok   [fifo] aucune allocation SQL attaquant apres RESETALL/free(vtab)
+ok   [fifo] 2e connexion Apple (open_v2 + PRAGMA) rc=0
+ok   [fifo] 1re allocation classe 80 apres VACUUM : n=72 (Btree)
+ok   [fifo] bloc du vtab NON repris par n=72 (attendu non repris)
+ok   [fifo] bloc du vtab recycle plus tard par une allocation interne (POSTMALLOC)
+ok   [zerooff] FC FREEVTAB present
+ok   [zerooff] un seul CONCAT80 (SQL attaquant)
+ok   [zerooff] ordre CONCAT80 < RESETALL < XDISCONNECT < FREEVTAB < CONFIGFREE < VACUUM end rc=0
+ok   [zerooff] aucune allocation SQL attaquant apres RESETALL/free(vtab)
+ok   [zerooff] 2e connexion Apple (open_v2 + PRAGMA) rc=0
+ok   [zerooff] 1re allocation classe 80 apres VACUUM : n=72 (Btree)
+ok   [zerooff] bloc du vtab repris par n=72 (attendu repris)
+ok   [mag1] FC FREEVTAB present
+ok   [mag1] un seul CONCAT80 (SQL attaquant)
+ok   [mag1] ordre CONCAT80 < RESETALL < XDISCONNECT < FREEVTAB < CONFIGFREE < VACUUM end rc=0
+ok   [mag1] aucune allocation SQL attaquant apres RESETALL/free(vtab)
+ok   [mag1] 2e connexion Apple (open_v2 + PRAGMA) rc=0
+ok   [mag1] 1re allocation classe 80 apres VACUUM : n=72 (Btree)
+ok   [mag1] bloc du vtab NON repris par n=72 (attendu non repris)
+ok   [mag1] bloc du vtab recycle plus tard par une allocation interne (POSTMALLOC)
+ok   [mag8] FC FREEVTAB present
+ok   [mag8] un seul CONCAT80 (SQL attaquant)
+ok   [mag8] ordre CONCAT80 < RESETALL < XDISCONNECT < FREEVTAB < CONFIGFREE < VACUUM end rc=0
+ok   [mag8] aucune allocation SQL attaquant apres RESETALL/free(vtab)
+ok   [mag8] 2e connexion Apple (open_v2 + PRAGMA) rc=0
+ok   [mag8] 1re allocation classe 80 apres VACUUM : n=72 (Btree)
+ok   [mag8] bloc du vtab NON repris par n=72 (attendu non repris)
+ok   [mag8] bloc du vtab recycle plus tard par une allocation interne (POSTMALLOC)
+ok   [mag32] FC FREEVTAB present
+ok   [mag32] un seul CONCAT80 (SQL attaquant)
+ok   [mag32] ordre CONCAT80 < RESETALL < XDISCONNECT < FREEVTAB < CONFIGFREE < VACUUM end rc=0
+ok   [mag32] aucune allocation SQL attaquant apres RESETALL/free(vtab)
+ok   [mag32] 2e connexion Apple (open_v2 + PRAGMA) rc=0
+ok   [mag32] 1re allocation classe 80 apres VACUUM : n=72 (Btree)
+ok   [mag32] bloc du vtab repris par n=72 (attendu repris)
+ok   [mag256] FC FREEVTAB present
+ok   [mag256] un seul CONCAT80 (SQL attaquant)
+ok   [mag256] ordre CONCAT80 < RESETALL < XDISCONNECT < FREEVTAB < CONFIGFREE < VACUUM end rc=0
+ok   [mag256] aucune allocation SQL attaquant apres RESETALL/free(vtab)
+ok   [mag256] 2e connexion Apple (open_v2 + PRAGMA) rc=0
+ok   [mag256] 1re allocation classe 80 apres VACUUM : n=72 (Btree)
+ok   [mag256] bloc du vtab repris par n=72 (attendu repris)
+ok   [mag512] FC FREEVTAB present
+ok   [mag512] un seul CONCAT80 (SQL attaquant)
+ok   [mag512] ordre CONCAT80 < RESETALL < XDISCONNECT < FREEVTAB < CONFIGFREE < VACUUM end rc=0
+ok   [mag512] aucune allocation SQL attaquant apres RESETALL/free(vtab)
+ok   [mag512] 2e connexion Apple (open_v2 + PRAGMA) rc=0
+ok   [mag512] 1re allocation classe 80 apres VACUUM : n=72 (Btree)
+ok   [mag512] bloc du vtab repris par n=72 (attendu repris)
+ok   [freevt base] fuite vtab (bytecode)
+ok   [freevt base] FREEVTAB = 0x600000010410
+ok   [freevt base] DROP TABLE ft libere le bloc classe 80 (72 o)
+ok   [freevt base] concat(X'79') reprend exactement le bloc
+ok   [freevt base] reuse=1, contenu choisi
+ok   [freevt mag8] fuite vtab (bytecode)
+ok   [freevt mag8] FREEVTAB = 0x600000010410
+ok   [freevt mag8] DROP TABLE ft libere le bloc classe 80 (72 o)
+ok   [freevt mag8] concat(X'79') reprend exactement le bloc
+ok   [freevt mag8] reuse=1, contenu choisi
+ok   [freevt zerooff] fuite vtab (bytecode)
+ok   [freevt zerooff] FREEVTAB = 0x600000010410
+ok   [freevt zerooff] DROP TABLE ft libere le bloc classe 80 (72 o)
+ok   [freevt zerooff] concat(X'79') reprend exactement le bloc
+ok   [freevt zerooff] reuse=1, contenu choisi
+ok   [bt] free(vtab) = dernier free avant VACUUM end (req=72, bloc 80)
+ok   [bt] 1re allocation req=72 apres VACUUM = bloc du vtab
+ok   [bt] pile du n=72 : sqlite3MallocZero <- sqlite3BtreeOpen <- openDatabase <- sqlite3_open_v2 (symboles: openDatabase,sqlite3BtreeOpen,sqlite3Malloc,sqlite3MallocZero,sqlite3MemMalloc,sqlite3_open_v2)
+
+== ALL OK

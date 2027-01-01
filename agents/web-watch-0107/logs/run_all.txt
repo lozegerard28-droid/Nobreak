@@ -1,0 +1,80 @@
+ok   - RAPPORT.md present et non vide
+ok   - section: ## 0.
+ok   - section: ## 1.
+ok   - section: ## 2.
+ok   - section: ## 3.
+ok   - section: ## 4.
+ok   - section: ## 5.
+ok   - section: ## 6.
+ok   - section: ## 7.
+ok   - section: ## 8.
+ok   - section: ## 9.
+ok   - mot-cle: 27.3.1
+ok   - mot-cle: 24C101
+ok   - mot-cle: 27.3.2
+ok   - mot-cle: 27.4 bêta 2
+ok   - mot-cle: 24D5036l
+ok   - mot-cle: 27.2.1
+ok   - mot-cle: libsqlite3
+ok   - mot-cle: d0wnp0ur
+ok   - mot-cle: CVE-2026-132519
+ok   - mot-cle: CVE-2026-113897
+ok   - mot-cle: sl0pra1n
+ok   - mot-cle: CVE-2026-145459
+ok   - mot-cle: acheong08
+ok   - mot-cle: tc4dy
+ok   - mot-cle: MobileBackupFix
+ok   - mot-cle: BackupAgent2
+ok   - mot-cle: paci0
+ok   - mot-cle: Terminus
+ok   - mot-cle: SPTM
+ok   - mot-cle: TrollStore
+ok   - mot-cle: hotd0g
+ok   - mot-cle: GestaltX
+ok   - mot-cle: Cyanide
+ok   - mot-cle: Penumbra
+ok   - mot-cle: Liter8
+ok   - mot-cle: Facet
+ok   - mot-cle: 24C69
+ok   - mot-cle: 24B156
+ok   - mot-cle: CVE-2026-152923
+ok   - mot-cle: CVE-2026-161338
+ok   - mot-cle: CVE-2026-161339
+ok   - mot-cle: CVE-2026-162305
+ok   - mot-cle: CVE-2026-162306
+ok   - mot-cle: CVE-2026-162307
+ok   - mot-cle: CVE-2026-162312
+ok   - mot-cle: CVE-2026-162672
+ok   - mot-cle: CVE-2026-162442
+ok   - mot-cle: 3.55.0
+ok   - mot-cle: 3.55.1
+ok   - mot-cle: tabIsReadOnly
+ok   - mot-cle: DBCONFIG_DEFENSIVE
+ok   - mot-cle: d0wnp0ur.com
+ok   - mot-cle: BOD 26-04
+ok   - directive d367d03 citee
+ok   - mention aucun test telephone
+ok   - etat: aucun jailbreak public 27.3.1
+ok   - TrollStore: iOS 27.x non supporte
+ok   - revendication iCloud marquee non verifiee
+ok   - Liter8: profils 27.3.1 experimentaux
+ok   - au moins 35 URL uniques (58)
+ok   - source: developer.apple.com/news/releases
+ok   - source: support.apple.com/en-us/100100
+ok   - source: github.com/acheong08/CVE-2026-145459
+ok   - source: api.github.com/repos/acheong08/CVE-2026-145459/commits
+ok   - source: github.com/Revealer-team/Terminus/pull/68
+ok   - source: github.com/Revealer-team/Terminus/pull/69
+ok   - source: github.com/Xplo8E/Liter8/releases/tag/v0.4.2
+ok   - source: github.com/huami1314/Facet/blob/v0.4.12/CHANGELOG.md
+ok   - source: github.com/opa334/TrollStore
+ok   - source: www.cve.org/CVERecord?id=CVE-2026-162672
+ok   - source: github.com/sqlite/sqlite/commit/d2708a67f8a10270ad563b2f21933a4caf580bcb
+ok   - source: www.sqlite.org/releaselog/current.html
+ok   - source: iverify.com/blog/attackers-build-d0wnp0ur-ios-27-exploit-kit
+ok   - source: blog.report-uri.com/discovering-d0wnp0ur-a-new-ios-27-exploit-kit-in-the-wild
+ok   - source: github.com/Ping-2o/duper-cves/blob/main/27_3_1_24C101_mobilebackup_145459/91_mobilebackup_145459.md
+ok   - pas de marqueur de travail restant
+----
+URL uniques: 58
+ALL OK

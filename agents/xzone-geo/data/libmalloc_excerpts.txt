@@ -1,0 +1,412 @@
+libmalloc (apple-oss-distributions/libmalloc, branche main, telecharge le 2027-01-01)
+SHA256:
+8bb7920e82aee5396376fc070ee8a416b90e833e32336f476414a3af191a711c  xzone_malloc.c
+160a27e15d1f82fb188d2162813ef0e30a04d6cd9e57f6a51c42639cf0c8ffc9  xzone_malloc.h
+756266669e8251f475d8939a3770f4d430b644104b9f3cb65460c71edea94ec6  malloc.c
+b42bf1d9957b880e5e778e0bb995819e9e6a9fe25a993a88f786df514e7d86e7  xzone_inline_internal.h
+9d11e7bf5bc730f44457d72f5e35bcc04ba04fcb350c1a199f069e1a1c958495  xzone_segment.c
+2aa38e9eefe67da2b8e50ac36b2fd50b896874ce582aa15965e5dc0ae8edb89d  malloc_common.h
+
+=== xzone_malloc.h:79-81 ===
+#define XZM_ZERO_ON_FREE_THRESHOLD		1024
+#define XZM_THREAD_CACHE_THRESHOLD		256
+
+=== xzone_malloc.h:151 ===
+#define CONFIG_XZM_THREAD_CACHE 1
+=== xzone_malloc.h:261-266 ===
+// <= XZM_FREE_LIMIT -> valid freelist head
+#define XZM_FREE_LIMIT			0x400
+#define XZM_FREE_NULL			0x400
+
+#define XZM_FREE_MADVISING		0x7ff
+#define XZM_FREE_MADVISED		0x7fe
+=== xzone_malloc.c:2252-2268 (thread cache only if block<=256) ===
+#if CONFIG_XZM_THREAD_CACHE
+	// XXX Somewhat wasteful to re-check this condition here - consider plumbing
+	// thread cache loaded earlier through to here
+	if (is_xas &&
+			zone->xzz_thread_cache_enabled &&
+			xz->xz_block_size <= XZM_THREAD_CACHE_THRESHOLD) {
+		if (contended) {
+			xzm_thread_cache_t tc = _xzm_get_thread_cache();
+			if (os_likely(tc)) {
+				xzm_xzone_index_t xz_idx = xz->xz_idx;
+				xzm_xzone_thread_cache_t cache = &tc->xtc_xz_caches[xz_idx];
+				_xzm_xzone_thread_cache_record_contention(zone, xz, cache);
+			}
+		}
+		return;
+	}
+#endif // CONFIG_XZM_THREAD_CACHE
+=== xzone_malloc.c:4426-4437 ===
+#if CONFIG_XZM_THREAD_CACHE
+	// First, try thread cache
+	if (zone->xzz_thread_cache_enabled &&
+			size <= XZM_THREAD_CACHE_THRESHOLD
+#if CONFIG_MTE
+			&& !(opt & XZM_MALLOC_CANONICAL_TAG)
+#endif
+			) {
+		return _xzm_xzone_thread_cache_malloc(zone, xz_idx, xz, opt);
+	}
+#endif // CONFIG_XZM_THREAD_CACHE
+
+=== xzone_malloc.c:5603-5622 (free: thread cache if block<=256) ===
+#if CONFIG_XZM_THREAD_CACHE
+	if (block_size > XZM_THREAD_CACHE_THRESHOLD ||
+			!zone->xzz_thread_cache_enabled) {
+		goto not_cached;
+	}
+
+	xzm_thread_cache_t tc = _xzm_get_thread_cache();
+	if (!tc) {
+		goto not_cached;
+	}
+
+	xzm_xzone_thread_cache_t cache = &tc->xtc_xz_caches[xz_idx];
+	if (cache->xztc_head > XZM_FREE_LIMIT || cache->xztc_chunk != chunk) {
+		goto not_cached;
+	}
+
+	return _xzm_xzone_thread_cache_free_tiny(zone, cache, block, block_ref);
+
+not_cached:
+#endif // CONFIG_XZM_THREAD_CACHE
+=== xzone_malloc.c:3420-3462 (thread cache free tiny, LIFO head) ===
+_xzm_xzone_thread_cache_free_tiny(xzm_malloc_zone_t zone,
+		xzm_xzone_thread_cache_t cache, xzm_block_t block, uint16_t block_ref)
+{
+	uint16_t seqno = cache->xztc_seqno & XZM_SEQNO_COUNTER_MASK;
+	seqno |= XZM_SEQNO_THREAD_LOCAL;
+
+	union xzm_block_linkage_u linkage = {
+		.xzbl_next_offset = cache->xztc_head,
+		.xzbl_next_seqno = cache->xztc_head_seqno,
+		.xzbl_seqno = seqno,
+	};
+	linkage.xzbl_next_value = (uintptr_t)ptrauth_sign_unauthenticated(
+			linkage.xzbl_next, ptrauth_key_process_dependent_data,
+			ptrauth_blend_discriminator(block,
+					ptrauth_string_discriminator("xzb_linkage")));
+	linkage.xzbl_seqno = 0;
+
+	os_atomic_store(&block->xzb_linkage.xzbl_next_value,
+			linkage.xzbl_next_value, relaxed);
+
+#ifdef DEBUG
+	uint64_t orig_state = cache->xztc_freelist_state;
+#endif
+
+	xzm_xzone_thread_cache_atomic_meta_u tc_meta = {
+		.xztcam_head = block_ref,
+		.xztcam_free_count = cache->xztc_free_count + 1,
+	};
+	os_atomic_store(&cache->xztc_atomic_meta.xztcam_value,
+			tc_meta.xztcam_value, relaxed);
+	cache->xztc_head_seqno = seqno;
+	cache->xztc_seqno++;
+
+#ifdef DEBUG
+	uint64_t new_state = cache->xztc_freelist_state;
+#endif
+
+	xzm_trace(thread_cache_free, (uint64_t)cache->xztc_chunk, orig_state,
+			new_state, 0);
+}
+
+static void
+_xzm_xzone_thread_cache_detach_link_to_remote(xzm_malloc_zone_t zone,
+=== xzone_malloc.c:4302-4320 (thread cache malloc pop head, LIFO) ===
+_xzm_xzone_thread_cache_malloc(xzm_malloc_zone_t zone, xzm_xzone_index_t xz_idx,
+		xzm_xzone_t xz, xzm_malloc_options_t opt)
+{
+	xzm_thread_cache_t tc = _xzm_get_thread_cache();
+	if (os_unlikely(!tc)) {
+		return _xzm_thread_cache_create_and_malloc(zone, xz_idx, xz, opt);
+	}
+
+	xzm_debug_assert(xz_idx < zone->xzz_thread_cache_xzone_count);
+	xzm_xzone_thread_cache_t cache = &tc->xtc_xz_caches[xz_idx];
+	if (cache->xztc_head < XZM_FREE_LIMIT) {
+		uint8_t *start = cache->xztc_chunk_start;
+		void *ptr = start + (cache->xztc_head * XZM_GRANULE);
+
+#if CONFIG_MTE
+		if (_xzm_zone_memtag_enabled(zone)) {
+			ptr = memtag_fixup_ptr(ptr);
+		}
+#endif
+=== xzone_malloc.c:8395-8428 (activation defaults: 16384 allocs / 256 contentions / 1000 ms) ===
+
+	uint32_t thread_cache_activation_period = 16384;
+	uint32_t thread_cache_activation_contentions = 256;
+	uint64_t thread_cache_activation_time = 0;
+#if CONFIG_XZM_THREAD_CACHE
+	flag = _xzm_production_getenv(envp, "MallocXzoneThreadCacheActivationPeriod");
+	if (flag) {
+		long value = strtol(flag, NULL, 10);
+		if (value >= 0 && value < UINT32_MAX) {
+			thread_cache_activation_period = (uint32_t)value;
+		}
+	}
+
+	flag = _xzm_production_getenv(envp,
+			"MallocXzoneThreadCacheActivationContentions");
+	if (flag) {
+		long value = strtol(flag, NULL, 10);
+		if (value >= 0 && value < UINT32_MAX) {
+			thread_cache_activation_contentions = (uint32_t)value;
+		}
+	}
+
+	uint64_t thread_cache_activation_time_ns = 1000 * nsec_per_msec;
+	flag = _xzm_production_getenv(envp, "MallocXzoneThreadCacheActivationTime");
+	if (flag) {
+		long value = strtol(flag, NULL, 10);
+		if (value >= 0 && value < UINT64_MAX) {
+			thread_cache_activation_time_ns = (uint64_t)value * nsec_per_msec;
+		}
+	}
+
+	thread_cache_activation_time =
+			(thread_cache_activation_time_ns * tb_info.denom / tb_info.numer);
+#endif // CONFIG_XZM_THREAD_CACHE
+=== xzone_malloc.c:8108-8152 (thread_caching = nano_config, env override) ===
+	bool thread_caching = false;
+
+#if CONFIG_NANOZONE
+	bool nano_config = (_malloc_engaged_nano == NANO_V2);
+
+#if MALLOC_TARGET_DK_OSX
+	// TODO: clean up macOS DriverKit nano enablement config
+	nano_config = false;
+#endif
+
+	bool security_critical_allows_nano_config = false;
+#if CONFIG_MALLOC_PROCESS_IDENTITY
+	if (malloc_process_identity == MALLOC_PROCESS_HARDENED_HEAP_CONFIG) {
+		security_critical_allows_nano_config = true;
+	}
+#endif
+
+	if (security_critical && !security_critical_allows_nano_config) {
+		// Load-bearing for MTLCompilerService
+		nano_config = false;
+	}
+
+	if (nano_config) {
+		max_slot_config = XZM_SLOT_CPU;
+
+		// There isn't any known need for thread caching in DriverKit, so we
+		// don't enable it there even though macOS DriverKit historically had
+		// the nano allocator
+#if !TARGET_OS_DRIVERKIT
+		thread_caching = true;
+#endif
+	}
+
+	flag = _xzm_production_getenv(envp, "MallocXzoneThreadCaching");
+	if (flag) {
+		long value = strtol(flag, NULL, 10);
+		if (value == 0 || value == 1) {
+			thread_caching = (value == 1);
+		} else {
+			malloc_report(ASL_LEVEL_ERR,
+					"MallocXzoneThreadCaching must be one of 0,1 - got %ld\n",
+					value);
+		}
+	}
+#endif // CONFIG_NANOZONE
+=== xzone_malloc.c:2087-2148 (fresh chunk init: free_count=capacity-1, head=NULL) ===
+_xzm_xzone_fresh_chunk_init(xzm_xzone_t xz, xzm_chunk_t chunk,
+		xzm_slice_kind_t kind)
+{
+	xzm_debug_assert(chunk->xzc_xzone_idx == xz->xz_idx);
+
+	chunk->xzc_bits.xzcb_preallocated = false;
+
+	switch (kind) {
+	case XZM_SLICE_KIND_SMALL_CHUNK:
+		_xzm_chunk_reset_free(xz, chunk, true);
+		break;
+	case XZM_SLICE_KIND_TINY_CHUNK:
+	case XZM_SLICE_KIND_SMALL_FREELIST_CHUNK:
+		xzm_debug_assert(xz->xz_block_size <= UINT16_MAX);
+		chunk->xzc_freelist_block_size = (uint16_t)xz->xz_block_size;
+
+		xzm_debug_assert(xz->xz_chunk_capacity <= UINT16_MAX);
+		chunk->xzc_freelist_chunk_capacity = (uint16_t)xz->xz_chunk_capacity;
+#if CONFIG_MTE
+		chunk->xzc_tagged = xz->xz_tagged;
+#endif
+		break;
+	default:
+		xzm_abort("Unexpected chunk kind");
+		break;
+	}
+}
+
+static void *
+_xzm_xzone_malloc_from_fresh_freelist_chunk(xzm_malloc_zone_t zone,
+		xzm_xzone_t xz, xzm_allocation_index_t alloc_idx,
+		xzm_xzone_thread_cache_t cache, xzm_chunk_t chunk, bool small)
+{
+	xzm_debug_assert(chunk->xzc_bits.xzcb_kind == XZM_SLICE_KIND_TINY_CHUNK ||
+			chunk->xzc_bits.xzcb_kind == XZM_SLICE_KIND_SMALL_FREELIST_CHUNK);
+
+	_xzm_xzone_fresh_chunk_init(xz, chunk, chunk->xzc_bits.xzcb_kind);
+
+	xzm_chunk_atomic_meta_u new_meta;
+
+	uint8_t *start = (uint8_t *)_xzm_multi_chunk_start(zone, chunk, false, NULL);
+
+	if (cache) {
+		new_meta = (xzm_chunk_atomic_meta_u){
+			.xca_alloc_head = XZM_FREE_NULL,
+			.xca_free_count = 0,
+			.xca_alloc_idx = alloc_idx + 1,
+		};
+
+		cache->xztc_chunk = chunk;
+		cache->xztc_chunk_start = start;
+		cache->xztc_head = XZM_FREE_NULL;
+		cache->xztc_free_count = xz->xz_chunk_capacity - 1;
+		// preserve xztc_seqno
+	} else {
+		new_meta = (xzm_chunk_atomic_meta_u){
+			.xca_alloc_head = XZM_FREE_NULL,
+			.xca_free_count = xz->xz_chunk_capacity - 1,
+			.xca_alloc_idx = alloc_idx + 1,
+		};
+	}
+
+=== xzone_malloc.c:3370-3378 (zero on free <= 1024) ===
+_xzm_xzone_free_freelist(xzm_malloc_zone_t zone, xzm_xzone_t xz,
+		xzm_chunk_t chunk, xzm_block_t block)
+{
+	size_t block_size = xz->xz_block_size;
+	if (block_size <= XZM_ZERO_ON_FREE_THRESHOLD) {
+		bzero(block, block_size);
+	}
+
+	void *ptr = block;
+=== xzone_malloc.c:1843-1890 (pop LIFO head or fresh bump ascending) ===
+				cache->xztc_head = XZM_FREE_NULL;
+			}
+		} else {
+			// Allocating one block
+			new_meta.xca_free_count--;
+			if (old_meta.xca_alloc_head < XZM_FREE_LIMIT) {
+				// Pop from the alloc head
+				offset = (xzm_block_offset_t)(old_meta.xca_alloc_head * granule);
+				ptr = start + offset;
+
+#if CONFIG_MTE
+				if (memtag_enabled) {
+					memtag_disable_checking();
+					block_meta = *(struct xzm_block_inline_meta_s *)ptr;
+					memtag_enable_checking();
+				} else {
+#endif
+					block_meta = *(struct xzm_block_inline_meta_s *)ptr;
+#if CONFIG_MTE
+				}
+#endif
+
+				new_meta.xca_alloc_head = block_meta.xzb_linkage.xzbl_next_offset;
+				new_meta.xca_head_seqno = block_meta.xzb_linkage.xzbl_next_seqno;
+				from_free_list = true;
+			} else {
+				xzm_debug_assert(old_meta.xca_free_count);
+				xzm_debug_assert(old_meta.xca_alloc_head == XZM_FREE_NULL);
+
+				// Note: it's important that we compute ptr in the loop, before we
+				// pop, for the benefit of the memory tools: if we don't, then the
+				// block will appear allocated but the tools won't be able to find
+				// any references to it.  Getting it into a register first will
+				// ensure that there's always a reference.
+				size_t capacity = xz->xz_chunk_capacity;
+				offset = (xzm_block_offset_t)
+						((capacity - old_meta.xca_free_count) *
+						xz->xz_block_size);
+				ptr = start + offset;
+			}
+		}
+
+		bool success = os_atomic_cmpxchgv(&chunk->xzc_atomic_meta.xca_value,
+				old_meta.xca_value, new_meta.xca_value, &old_meta.xca_value,
+				dependency);
+		if (!success) {
+			// XXX: possible madvise race - record?  Retry?
+
+=== xzone_malloc.c:3288-3316 (chunk freelist insert: new block = head, LIFO) ===
+
+		uint32_t seqno = (uint32_t)old_meta.xca_seqno & XZM_SEQNO_COUNTER_MASK;
+
+		// Link the new block to the current head of the free list.
+		linkage = (union xzm_block_linkage_u){
+			.xzbl_next_offset = old_meta.xca_alloc_head,
+			.xzbl_next_seqno = old_meta.xca_head_seqno,
+			.xzbl_seqno = seqno,
+		};
+		linkage.xzbl_next_value = (uintptr_t)ptrauth_sign_unauthenticated(
+				linkage.xzbl_next, ptrauth_key_process_dependent_data,
+				ptrauth_blend_discriminator(block,
+						ptrauth_string_discriminator("xzb_linkage")));
+		linkage.xzbl_seqno = 0;
+
+		os_atomic_store(&block->xzb_linkage.xzbl_next_value,
+				linkage.xzbl_next_value, relaxed);
+
+		// Install the new block as the head.
+		new_meta.xca_alloc_head = block_ref;
+		new_meta.xca_free_count++;
+		new_meta.xca_head_seqno = seqno;
+
+do_cmpxchg:;
+		// Release ordering to publish our zeroing and initialization of the
+		// block - pairs with the dependency order loads/cmpxchgs on allocation
+		bool success = os_atomic_cmpxchgv(&chunk->xzc_atomic_meta.xca_value,
+				old_meta.xca_value, new_meta.xca_value, &old_meta.xca_value,
+				release);
+=== xzone_malloc.c:5578-5592 (zero on free in _xzm_free path) ===
+	uint64_t cookie_value = os_atomic_load(&block->xzb_cookie, relaxed);
+	uint64_t free_cookie = zone->xzz_freelist_cookie ^ (uint64_t)orig_ptr;
+	if (os_unlikely(cookie_value == free_cookie)) {
+		goto outlined;
+	}
+
+	if (block_size > sizeof(struct xzm_block_inline_meta_s) &&
+			block_size <= XZM_ZERO_ON_FREE_THRESHOLD) {
+		bzero(block, block_size);
+	}
+
+#if CONFIG_MTE
+	if (tagged) {
+		block = (xzm_block_t)memtag_retag((void *)block, block_size, block_idx);
+		uint8_t tag = memtag_extract_tag((uint8_t *)block);
+=== malloc.c:1337-1360 (nano zone only if nano_on_xzone / !xzone) ===
+			malloc_zone_register_while_locked(initial_scalable_zone, /*make_default=*/true);
+		}
+
+#if CONFIG_NANOZONE
+		nano_common_configure();
+
+		malloc_zone_t *helper_zone = initial_xzone_zone ?: initial_scalable_zone;
+
+		if (_malloc_engaged_nano == NANO_V2) {
+			if (malloc_report_config) {
+				bool nano_on_xzone_enabled = (helper_zone == initial_xzone_zone);
+				malloc_report(ASL_LEVEL_INFO, "NanoV2 Config:\n"
+						"\tNano On Xzone: %d\n",
+						nano_on_xzone_enabled);
+			}
+			initial_nano_zone = nanov2_create_zone(helper_zone, malloc_debug_flags);
+		}
+
+		if (initial_nano_zone) {
+			malloc_set_zone_name(initial_nano_zone, DEFAULT_MALLOC_ZONE_STRING);
+			malloc_set_zone_name(helper_zone, MALLOC_HELPER_ZONE_STRING);
+			malloc_zone_register_while_locked(initial_nano_zone, /*make_default=*/true);
+		}
+#endif

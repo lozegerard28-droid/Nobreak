@@ -1,0 +1,29 @@
+== A. libsqlite3.dylib 27.3
+ok   libsqlite3 27.3 : sha256 9e269802... (identique 27.3.1)
+ok   libsqlite3 27.3 : chaine 'VACUUM "%w" INTO \'%q\'' presente
+ok   libsqlite3 27.3 : chaine 'PRAGMA journal_mode=wal' presente
+ok   libsqlite3 27.3 : chaine 'PRAGMA user_version' presente
+ok   _sqlite3_db_copy_compact 0x19e820edc : 8 appels directs dans l'ordre [mprintf(VACUUM), exec, free/aux, aux, open_v2, exec(WAL), exec(user_version), close]
+ok   sqlite3_exec (0x19e797f74) appele 3 fois (VACUUM, WAL, user_version)
+ok   sqlite3_open_v2 (0x19e79099c) puis sqlite3_close (0x19e819e44) apres le VACUUM
+ok   1er exec : format VACUUM "%w" INTO '%q'
+ok   2e exec : PRAGMA journal_mode=wal
+ok   3e exec : PRAGMA user_version
+ok   _sqlite3_open_v2 exporte (0x19e790998) = thunk vers 0x19e79099c
+ok   _sqlite3_close exporte (0x19e7f28a8) = mov w1,#0 ; b 0x19e819e44
+== B. libsystem_malloc.dylib 27.3
+ok   libsystem_malloc 27.3 : sha256 94db2418... (libmalloc-886.60.6)
+ok   libsystem_malloc 27.3 : chaine 'MallocXzoneThreadCaching' presente
+ok   libsystem_malloc 27.3 : chaine 'MallocXzoneThreadCacheActivationPeriod' presente
+ok   libsystem_malloc 27.3 : chaine 'MallocXzoneThreadCacheActivationContentions' presente
+ok   libsystem_malloc 27.3 : chaine 'MallocXzoneThreadCacheActivationTime' presente
+ok   libsystem_malloc 27.3 : chaine 'corrupt tiny freelist' presente
+ok   symbole __xzm_malloc_pac = 0x1805626d0
+ok   symbole __xzm_free_pac = 0x18054c3a0
+ok   symbole __xzm_xzone_malloc_tiny = 0x180549094
+ok   symbole __xzm_xzone_free_freelist = 0x18056a354
+ok   __xzm_xzone_malloc_tiny 0x1805492dc : bloc <= 0x100 (256) avant le chemin cache thread (tpidrro_el0->0x390, drapeau +0x50)
+ok   __xzm_xzone_malloc_tiny : lecture du cache thread (tpidr #0x390) et du drapeau xzz_thread_cache_enabled (+0x50)
+ok   __xzm_xzone_free_freelist 0x18056a384 : bloc <= 0x400 (1024) puis bzero (0x180598ec8)
+
+== ALL OK

@@ -1,0 +1,1 @@
+db=0x275268100 ncol=439 S=2048 input=809 C=168 maxC=438 a=4 v0=93 select_len=590

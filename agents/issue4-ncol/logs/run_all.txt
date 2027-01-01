@@ -1,0 +1,57 @@
+ok   varint_probe 3.53.0 : getvarint32(E4 01) = 12801 (2 octets)
+ok   varint_probe 3.53.0 : getvarint64(E4 01) = 12801
+ok   varint_probe 3.53.0 : putvarint(228) = 81 64 (pas E4 01)
+ok   varint_probe 3.53.0 : putvarint(12801) = e4 01
+ok   varint_probe 3.53.0 : getvarint32(81 64) = 228
+ok   source 3.53.0 : branche 2 octets degetvarint32 = (a&0x7f)<<7 | b
+ok   source 3.53.0 : opcodes Apple 73/86/72 (Integer/ResultRow/Halt)
+ok   dylib 27.3 : sha256 9e269802... (identique 27.3.1)
+ok   dylib 27.3 : chaine compileoption 'MAX_COLUMN=2000'
+ok   dylib 27.3 : chaine 'too many columns on %s'
+ok   dylib 27.3 : chaine 'too many columns in %s'
+ok   labo 3.53.0 : CREATE VIRTUAL TABLE fts5 a 1993 colonnes -> OK
+ok   labo 3.53.0 : CREATE VIRTUAL TABLE fts5 a 1994 colonnes -> rejete (too many columns on ft)
+ok   modele A0 0x1e4154c08 : octets 084c15e401000000, delta max 12801, delta_need 12800, min_ncol 25679
+ok   modele : putvarint(228)=8164, putvarint(12801)=e401, 80 01 non canonique
+ok   modele : nCol=160/227/228/256/1993 -> trame S identique (a=4 v0=133, max C 133)
+ok   modele A0 nCol=160 -> impossible (delta 12801 > nCol+1=161)
+ok   modele A0 nCol=227 -> impossible (delta 12801 > nCol+1=228)
+ok   modele A0 nCol=1993 -> impossible (delta 12801 > nCol+1=1994)
+ok   modele A0 nCol=12800 -> impossible (tail walk needs nCol>=25679 (max offset 25587, min -91); range for v0 empty at nCol=12800)
+ok   modele A0 nCol=25678 -> impossible (tail walk needs nCol>=25679 (max offset 25587, min -91); range for v0 empty at nCol=25678)
+ok   modele A0 nCol=25679 -> trame construite (maxC=25678 C=167 input=809)
+ok   modele : 5 candidats zeros libsqlite3 (dbaddr-273) tous > nCol 1993 [0x1e4154c08:min_ncol=25679 delta=12801; 0x19e948750:min_ncol=30023205 delta=15011585; 0x1e0d45948:min_ncol=2777283 delta=1388545; 0x1eba97f98:min_ncol=1377155 delta=685441; 0x1ef3ab298:min_ncol=827641 delta=399674]
+ok   modele 0x275268100 : octets 0081267502000000, min_ncol 439, delta 166
+ok   modele 0x275268100 nCol=438 -> impossible
+ok   modele 0x275268100 nCol=439 -> trame construite (a=4 v0=93 maxC=438, C=168 colonnes, poslist 809 o)
+note : candidat 0x275268100 + slide (echantillon 12 slides 16K-alignes sur 0..0x30000000) : 5 encodable(s) -> a re-verifier par slide
+ok   labo pos : base + base piegee _vac.db (nCol=439, 168 colonnes, select 590 o)
+ok   labo pos : aVar[0].db = aVar[1].db = 0x275268100 dans la trame S
+ok   labo pos : page zero PROT_READ mappee a 0x275268100 (mmap-ro)
+ok   labo pos : pIdxSelect NBREADY : aVar=aOp+0x380, apCsr=aOp+0x368, nOp=18 nOpAlloc=25 nMem=7 nVar=2 nCursor=3, Mem=64, Op=40
+ok   labo pos : un seul XZOVERFLOW (2e MATCH sans colset ne deborde pas)
+ok   labo pos : XZOVERFLOW 1024 o et rapport voisin presents
+ok   labo pos : block_end == out.p+1024
+ok   labo pos : src_head == debut de S (S[1024:1056], slot 0 forge)
+ok   labo pos : nCol=439 -> voisin = bloc neuf (pas l'aOp vivant) : le debordement rate l'aOp
+ok   labo pos : aucun NBOP (aOp intact : programme forge non execute)
+ok   labo pos : NBEXP=0 (aucun reprepare : expmask=0 sur Apple/3.53)
+ok   labo pos : 2 NBSEEK pre avec expmask=0 expired=0
+ok   labo pos : 2 NBSEEK post rc=100 val=2 iPg=1 bDlidx=0
+ok   labo pos : sim_enc rc=0, aucun SIGSEGV, aucun NBSAVEPOINT
+ok   labo pos : VACUUM main INTO rc=0
+ok   labo pos : finalisation pIdxSelect avec aVar[0].db normal (pas 0x275268100), pas de crash
+ok   labo pos : table pwn de la base compactee = 3 ligne(s) (attendu 3)
+ok   controle nCol=168 : sim_enc rc=0, un XZOVERFLOW
+ok   controle nCol=168 : voisin vivant = out.p+1024 (aOp du pIdxSelect), tete = S[1024:1056]
+ok   controle nCol=168 : NBOP slot 0 = OP_Integer(73) p1=2 p2=1 p4type=0
+ok   controle nCol=168 : NBOP slot 1 = OP_ResultRow(86) p1=1 p2=1 p4type=0
+ok   controle nCol=168 : NBEXP=0, aucun SIGSEGV
+ok   controle nCol=168 : VACUUM main INTO rc=0
+ok   controle nCol=168 : finalisation pIdxSelect aVar[0].db=0x600000000000, pas de crash
+ok   controle nCol=168 : pwn = 3 ligne(s) (attendu 3)
+ok   controle 3.55.0 : VACUUM rejete (Error in 2nd command line argument: fts5: corruption in table "ft", rc=1)
+ok   scan libsqlite3.dylib (nCol<=1993) : aucune plage zero encodable
+ok   scan 10 dylibs dsc 27.3 (slide 0, nCol<=1993) : candidat 0x275268100 (libsystem_kernel __common zerofill)
+
+== ALL OK
