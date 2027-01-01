@@ -1,0 +1,29 @@
+ok   modele : S=2024 o, simulation du callback exacte (=S)
+ok   modele : poslist d'entree 792 o <= 1016 (nSpace 1024)
+ok   cadre : aVar[0] = {u.i=1, flags=MEM_Int(4), db=0x600000000000, szMalloc=0}
+ok   cadre : aVar[1] = {flags=0, db=0x600000000000, szMalloc=0}
+ok   cadre : apCsr[0..2]=0 (24 o)
+ok   base forgee + base piegee _vac.db construites
+ok   rw (PROT_READ|PROT_WRITE) : pas de SIGSEGV, sim_db rc=0
+ok   rw : VACUUM main INTO rc=0
+ok   rw : opcodes forges executes slot0=Integer(72,p1=2,p2=1) slot1=ResultRow(85)
+ok   rw : table pwn de sortie = 3 lignes (attendu)
+ok   robig (PROT_READ (aLimit=0x7fffffff)) : pas de SIGSEGV, sim_db rc=0
+ok   robig : VACUUM main INTO rc=0
+ok   robig : opcodes forges executes slot0=Integer(72,p1=2,p2=1) slot1=ResultRow(85)
+ok   robig : table pwn de sortie = 3 lignes (attendu)
+ok   robig : la page du faux db est bien en lecture seule (prot=1)
+ok   ro (PROT_READ (aLimit=0 -> TOOBIG)) : pas de SIGSEGV, sim_db rc=0
+ok   ro : VACUUM main INTO rc=0
+ok   ro : opcodes forges executes slot0=Integer(72,p1=2,p2=1) slot1=ResultRow(85)
+ok   ro : table pwn de sortie = 3 lignes (attendu)
+ok   ro : la page du faux db est bien en lecture seule (prot=1)
+ok   nz (RW + pnBytesFreed!=0 (vanilla +0x320)) : pas de SIGSEGV, sim_db rc=0
+ok   nz : VACUUM main INTO rc=0
+ok   nz : opcodes forges executes slot0=Integer(72,p1=2,p2=1) slot1=ResultRow(85)
+ok   nz : table pwn de sortie = 3 lignes (attendu)
+ok   nz : compteur intact (aucune ecriture dans le faux db)
+ok   none (PROT_NONE) : SIGSEGV attendu, rc=139
+ok   none : premier acces au faux db = [db+0x88] (aLimit[0], bind_blob) -> 0x600000000088
+
+all lab checks ok

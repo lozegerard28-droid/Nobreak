@@ -1,0 +1,7 @@
+EXPTEST ver=3.53.0
+EXPTEST prepare rc=0 flags=0x5 expmask=0 nOp=18 nVar=2 nMem=7 nCursor=3
+EXPTEST bind1 expired=0
+EXPTEST step1 rc=100 col=7
+EXPTEST reset expmask=0 expired=0
+EXPTEST bind2same expired=0
+EXPTEST step2 rc=100 col=7

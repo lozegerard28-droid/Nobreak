@@ -1,0 +1,13 @@
+FC SIM probe open rc=0
+FC SIM probe [SELECT * FROM pragma_writable_schema] prepare rc=0 
+FC SIM probe [SELECT * FROM pragma_writable_schema] step rc=100 col0=0
+FC SIM probe [SELECT * FROM pragma_writable_schema('RESET')] prepare rc=1 too many arguments on pragma_writable_schema() - max 0
+FC SIM probe [SELECT * FROM pragma_schema_version('123')] prepare rc=1 too many arguments on pragma_schema_version() - max 0
+FC SIM probe [SELECT * FROM pragma_journal_mode('wal')] prepare rc=0 
+FC SIM probe [SELECT * FROM pragma_journal_mode('wal')] step rc=1 col0=(none)
+FC SIM probe [SELECT * FROM pragma_temp_store('1')] prepare rc=1 too many arguments on pragma_temp_store() - max 0
+FC XDISCONNECT p=0x60000000c8d0
+FC XDISCONNECT p=0x60000000c840
+FC XDISCONNECT p=0x60000000c720
+FC XDISCONNECT p=0x60000000c7b0
+FC SIM probe close rc=0

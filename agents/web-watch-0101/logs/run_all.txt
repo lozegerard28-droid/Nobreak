@@ -1,0 +1,68 @@
+ok   - RAPPORT.md present et non vide
+ok   - section: ## 0.
+ok   - section: ## 1.
+ok   - section: ## 2.
+ok   - section: ## 3.
+ok   - section: ## 4.
+ok   - section: ## 5.
+ok   - section: ## 6.
+ok   - section: ## 7.
+ok   - section: ## 8.
+ok   - section: ## 9.
+ok   - mot-cle: d0wnp0ur
+ok   - mot-cle: CVE-2026-132519
+ok   - mot-cle: CVE-2026-113897
+ok   - mot-cle: sl0pra1n
+ok   - mot-cle: CVE-2026-145459
+ok   - mot-cle: acheong08
+ok   - mot-cle: WEAPONIZATION
+ok   - mot-cle: tc4dy
+ok   - mot-cle: joomo-enterprises
+ok   - mot-cle: iCrazeiOS
+ok   - mot-cle: 24C101
+ok   - mot-cle: 24D5036l
+ok   - mot-cle: 27.3.2
+ok   - mot-cle: 27.2.1
+ok   - mot-cle: libsqlite3
+ok   - mot-cle: xnu-13432.62.1
+ok   - mot-cle: Terminus
+ok   - mot-cle: SPTM
+ok   - mot-cle: Cyanide
+ok   - mot-cle: Penumbra
+ok   - mot-cle: TrollStore
+ok   - mot-cle: hotd0g
+ok   - mot-cle: GestaltX
+ok   - mot-cle: CVE-2026-152923
+ok   - mot-cle: CVE-2026-161338
+ok   - mot-cle: CVE-2026-161339
+ok   - mot-cle: CVE-2026-162305
+ok   - mot-cle: CVE-2026-162306
+ok   - mot-cle: CVE-2026-162307
+ok   - mot-cle: CVE-2026-162312
+ok   - mot-cle: 3.55.0
+ok   - mot-cle: 3.55.1
+ok   - mot-cle: BackupAgent2
+ok   - mot-cle: aColName
+ok   - mot-cle: paci0
+ok   - mot-cle: BOD 26-04
+ok   - mot-cle: d0wnp0ur.com
+ok   - directive d367d03 citee
+ok   - mention aucun test telephone
+ok   - etat: aucun jailbreak public 27.3.1
+ok   - TrollStore: iOS 27.x non supporte
+ok   - revendication iCloud marquee non verifiee
+ok   - au moins 40 URL uniques (75)
+ok   - source: support.apple.com/en-us/150281
+ok   - source: cisa.gov/known-exploited-vulnerabilities-catalog
+ok   - source: github.com/acheong08/CVE-2026-145459
+ok   - source: blog.report-uri.com/discovering-d0wnp0ur
+ok   - source: iverify.com/blog/attackers-build-d0wnp0ur-ios-27-exploit-kit
+ok   - source: github.com/Revealer-team/Terminus/pull/66
+ok   - source: sqlite.org/chronology.html
+ok   - source: onejailbreak.com/blog/ios-27-3-1-update
+ok   - source: github.com/3j27/sl0pra1n
+ok   - source: github.com/joomo-enterprises/ios-cve-2026-145459
+ok   - pas de marqueur de travail restant
+----
+URL uniques: 75
+ALL OK

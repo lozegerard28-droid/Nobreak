@@ -1,0 +1,17 @@
+ok   sha256 libsqlite3.dylib = 9e269802171110a4d554559400ee7df90cd1ad849618186e6a157e88b2d4123e
+ok   chaine version '3.54.0' presente
+ok   source id 2026-04-09 12:25:13 ...73aapl present (meme jour que 3.53.0, avant smimask)
+ok   sqlite3_bind_int64 exporte a 0x19e7e6448
+ok   bind_int64 appelle vdbeUnbind 0x19e7e3854 (bl unique)
+ok   aucune lecture de l'ancien Mem avant vdbeUnbind (pas de comparaison de valeur)
+ok   aVar = Vdbe+0x80 (ldr x8,[x19,#0x80])
+ok   acces Mem index<<6 = 64 octets (add x0,x8,x21,lsl #6)
+ok   Mem.flags a +0x14 (ldrh w8,[x0,#0x14])
+ok   ecriture u.i [x0] + flags MEM_Int=4 a [x0,#0x14]
+ok   vdbeUnbind lit expmask a Vdbe+0x174
+ok   expire (bit 0 de Vdbe+0x10c) mis a 1 quand le bit expmask est pose
+ok   aucune lecture de l'ancien Mem entre expmask et l'expiration (pas de smimask)
+ok   ClearObject lit pProgram a Vdbe+0x178 (donc pas de smimask entre +0x174 et +0x178)
+ok   releaseMemArray lit db+0x338 (pnBytesFreed) apres Mem.db +0x18
+
+== ALL OK

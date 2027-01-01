@@ -1,0 +1,343 @@
+== 1. build (build.sh)
+built in /tmp/fst5config-273/work: sim_fc vanilla_layout
+== 2. layout vanilla 3.54.0 (tools/vanilla_layout.c)
+VAN Fts5Config             sizeof=256 (0x100)
+VAN Fts5TokenizerConfig    sizeof=56 (0x38)
+VAN Fts5Table              sizeof=40 (0x28)
+VAN Fts5FullTable          sizeof=72 (0x48)
+VAN Fts5TokenizerModule    sizeof=96 (0x60)
+VAN fts5_tokenizer         sizeof=24 (0x18)
+VAN fts5_tokenizer_v2      sizeof=32 (0x20)
+VAN fts5_api               sizeof=48 (0x30)
+VAN sqlite3_vtab           sizeof=24 (0x18)
+VAN sqlite3_module         sizeof=200 (0xc8)
+VAN Fts5Config             db               +0x00
+VAN Fts5Config             pGlobal          +0x08
+VAN Fts5Config             zDb              +0x10
+VAN Fts5Config             zName            +0x18
+VAN Fts5Config             nCol             +0x20
+VAN Fts5Config             azCol            +0x28
+VAN Fts5Config             abUnindexed      +0x30
+VAN Fts5Config             nPrefix          +0x38
+VAN Fts5Config             aPrefix          +0x40
+VAN Fts5Config             eContent         +0x48
+VAN Fts5Config             bContentlessDelete +0x4c
+VAN Fts5Config             bContentlessUnindexed +0x50
+VAN Fts5Config             zContent         +0x58
+VAN Fts5Config             zContentRowid    +0x60
+VAN Fts5Config             bColumnsize      +0x68
+VAN Fts5Config             bTokendata       +0x6c
+VAN Fts5Config             bLocale          +0x70
+VAN Fts5Config             eDetail          +0x74
+VAN Fts5Config             zContentExprlist +0x78
+VAN Fts5Config             t                +0x80
+VAN Fts5Config             bLock            +0xb8
+VAN Fts5Config             iVersion         +0xbc
+VAN Fts5Config             iCookie          +0xc0
+VAN Fts5Config             pgsz             +0xc4
+VAN Fts5Config             nAutomerge       +0xc8
+VAN Fts5Config             nCrisisMerge     +0xcc
+VAN Fts5Config             nUsermerge       +0xd0
+VAN Fts5Config             nHashSize        +0xd4
+VAN Fts5Config             zRank            +0xd8
+VAN Fts5Config             zRankArgs        +0xe0
+VAN Fts5Config             bSecureDelete    +0xe8
+VAN Fts5Config             nDeleteMerge     +0xec
+VAN Fts5Config             bPrefixInsttoken +0xf0
+VAN Fts5Config             pzErrmsg         +0xf8
+VAN Fts5TokenizerConfig    pTok             +0x00
+VAN Fts5TokenizerConfig    pApi2            +0x08
+VAN Fts5TokenizerConfig    pApi1            +0x10
+VAN Fts5TokenizerConfig    azArg            +0x18
+VAN Fts5TokenizerConfig    nArg             +0x20
+VAN Fts5TokenizerConfig    ePattern         +0x24
+VAN Fts5TokenizerConfig    pLocale          +0x28
+VAN Fts5TokenizerConfig    nLocale          +0x30
+VAN Fts5Table              base             +0x00
+VAN Fts5Table              pConfig          +0x18
+VAN Fts5Table              pIndex           +0x20
+VAN Fts5FullTable          pStorage         +0x28
+VAN Fts5FullTable          pGlobal          +0x30
+VAN Fts5FullTable          pSortCsr         +0x38
+VAN Fts5FullTable          iSavepoint       +0x40
+VAN Fts5TokenizerModule    zName            +0x00
+VAN Fts5TokenizerModule    pUserData        +0x08
+VAN Fts5TokenizerModule    bV2Native        +0x10
+VAN Fts5TokenizerModule    x1               +0x18
+VAN Fts5TokenizerModule    x2               +0x30
+VAN Fts5TokenizerModule    xDestroy         +0x50
+VAN Fts5TokenizerModule    pNext            +0x58
+VAN fts5_tokenizer         xCreate          +0x00
+VAN fts5_tokenizer         xDelete          +0x08
+VAN fts5_tokenizer         xTokenize        +0x10
+VAN fts5_tokenizer_v2      iVersion         +0x00
+VAN fts5_tokenizer_v2      xCreate          +0x08
+VAN fts5_tokenizer_v2      xDelete          +0x10
+VAN fts5_tokenizer_v2      xTokenize        +0x18
+VAN fts5_api               iVersion         +0x00
+VAN fts5_api               xCreateTokenizer +0x08
+VAN fts5_api               xFindTokenizer   +0x10
+VAN fts5_api               xCreateFunction  +0x18
+VAN MEM_Dyn=0x1000 MEM_Agg=0x8000 FTS5_TOKENIZE_QUERY=0x1
+VAN lines: 78
+== 3. statique libsqlite3 27.3 (tools/check_apple.py)
+ok   module fts5 iVersion=4 (raw qword 0x4)
+ok   module entries decode (auth rebase 0x180000000+low32): all 23 methods
+ok   fts5InitVtab: mov w0,#0x48 ; bl sqlite3Malloc (Fts5FullTable)
+ok   fts5InitVtab: mov w0,#0x100 ; bl sqlite3Malloc (Fts5Config)
+ok   fts5InitVtab: Fts5Config zeroed over 0x00..0xff (8 stp q0,q0 [x0,#..])
+ok   fts5InitVtab: iCookie (+0xc0) = -1
+ok   fts5InitVtab: Fts5Config db +0x00 / pGlobal +0x08 (stp x27,x25,[x0])
+ok   Fts5Config.nCol +0x20 (0x19e8e8248: str w11, [x21, #0x20])
+ok   Fts5Config.azCol +0x28 / abUnindexed +0x30 (0x19e8e7ad4: stp x22, x8, [x21, #0x28])
+ok   Fts5Config.nPrefix +0x38 (0x19e8e81d4: str w8, [x21, #0x38])
+ok   Fts5Config.aPrefix +0x40 (0x19e8e835c: str x0, [x21, #0x40])
+ok   Fts5Config.eContent +0x48 (0x19e8e86b0: str w8, [x21, #0x48])
+ok   Fts5Config.bContentlessDelete +0x4c (0x19e8e87d4: str w9, [x21, #0x4c])
+ok   Fts5Config.bContentlessUnindexed +0x50 (0x19e8e8938: str w9, [x21, #0x50])
+ok   Fts5Config.zContent +0x58 (0x19e8e86cc: str x0, [x21, #0x58])
+ok   Fts5Config.zContentRowid +0x60 (0x19e8e8b60: str x0, [x21, #0x60])
+ok   Fts5Config.bColumnsize +0x68 (0x19e8e8c1c: str w9, [x21, #0x68])
+ok   Fts5Config.bTokendata +0x6c (0x19e8e8e00: str w9, [x21, #0x6c])
+ok   Fts5Config.bLocale +0x70 (0x19e8e8c78: str w9, [x21, #0x70])
+ok   Fts5Config.eDetail +0x74 (0x19e8e7b04: str wzr, [x21, #0x74])
+ok   Fts5Config.zContentExprlist +0x78 (0x19e8e90cc: str x8, [x21, #0x78])
+ok   Fts5Config.t.azArg +0x98 (0x19e8e8858: str x9, [x21, #0x98])
+ok   Fts5Config.t.nArg +0xa0 (0x19e8e885c: str w14, [x21, #0xa0])
+ok   Fts5Config.pzErrmsg +0xf8 (0x19e8e90dc: str x8, [x21, #0xf8])
+ok   Fts5FullTable.pConfig +0x18 (0x19e8e90e0: str x21, [x20, #0x18])
+ok   Fts5FullTable.pGlobal +0x30 (0x19e8e90e4: str x25, [x20, #0x30])
+ok   Fts5FullTable.pIndex +0x20 (0x19e8e9218: str x0, [x20, #0x20])
+ok   Fts5FullTable.pStorage +0x28 (0x19e8e9468: str x0, [x20, #0x28])
+ok   ConfigSetValue string 'pgsz'
+ok   ConfigSetValue string 'hashsize'
+ok   ConfigSetValue string 'automerge'
+ok   ConfigSetValue string 'usermerge'
+ok   ConfigSetValue string 'crisismerge'
+ok   ConfigSetValue string 'deletemerge'
+ok   ConfigSetValue string 'secure-delete'
+ok   ConfigSetValue string 'insttoken'
+ok   ConfigSetValue pgsz +0xc4 (0x19e8ed34c)
+ok   ConfigSetValue nHashSize +0xd4 (0x19e8ed474)
+ok   ConfigSetValue nUsermerge +0xd0 (0x19e8ed6e0)
+ok   ConfigSetValue nAutomerge +0xc8 (0x19e8ed7ec)
+ok   ConfigSetValue nCrisisMerge +0xcc (0x19e8ed938)
+ok   ConfigSetValue nDeleteMerge +0xec (0x19e8ed818)
+ok   ConfigSetValue bSecureDelete +0xe8 (0x19e8ed858)
+ok   ConfigSetValue bPrefixInsttoken +0xf0 (0x19e8ed444)
+ok   ConfigSetValue zRank +0xd8 load (0x19e8ed900)
+ok   ConfigSetValue zRankArgs +0xe0 load (0x19e8ed908)
+ok   ConfigSetValue zRank/zRankArgs pair at +0xd8/+0xe0 (0x19e8ed918)
+ok   LoadTokenizer: t.azArg +0x98 (ldr x8, [x0, #0x98])
+ok   LoadTokenizer: t.nArg +0xa0 (ldr w9, [x0, #0xa0])
+ok   LoadTokenizer: pGlobal +0x08 (ldr x11, [x0, #8])
+ok   LoadTokenizer: t.pApi2 +0x88 written (str x11, [x19, #0x88])
+ok   LoadTokenizer: t.pApi1 +0x90 written (str x11, [x19, #0x90])
+ok   LoadTokenizer: &t.pTok (+0x80) passed as 4th arg (add x3, x19, #0x80)
+ok   LoadTokenizer: xCreate called via blraaz (blraaz x10)
+ok   LoadTokenizer: t.ePattern +0xa4 (str w8, [x19, #0xa4])
+ok   LoadTokenizer: on error clears pTok/pApi2 (+0x80,+0x88) (stp xzr, xzr, [x19, #0x80])
+ok   LoadTokenizer: on error clears pApi1 (+0x90) (stur xzr, [x19, #0x90])
+ok   LoadTokenizer: Fts5TokenizerModule.bV2Native +0x10 (ldr w10, [x20, #0x10])
+ok   LoadTokenizer: &pMod->x2 (+0x30) (add x11, x20, #0x30)
+ok   LoadTokenizer: pMod->x2.xCreate (+0x38) (ldr x10, [x20, #0x38])
+ok   LoadTokenizer: pMod->x1.xCreate (+0x18) (ldr x10, [x11, #0x18]!)
+ok   LoadTokenizer: references 'no such tokenizer: %s'
+ok   ConfigFree: load t.pTok +0x80 (0x19e8ea33c: ldr x0, [x0, #0x80])
+ok   ConfigFree: load t.pApi1 +0x90 (0x19e8ea344: ldr x8, [x19, #0x90])
+ok   ConfigFree: pApi1->xDelete slot +8 (0x19e8ea34c: add x8, x8, #8)
+ok   ConfigFree: load t.pApi2 +0x88 (0x19e8ea354: ldr x8, [x19, #0x88])
+ok   ConfigFree: pApi2->xDelete slot +0x10 (v2 iVersion at +0) (0x19e8ea358: add x8, x8, #0x10)
+ok   ConfigFree: xDelete(pTok) via blraaz (0x19e8ea360: blraaz x8)
+ok   ConfigFree: freed field order azArg, zDb, zName, (nCol loop, azCol array, azCol base), aPrefix, zRank, zRankArgs, zContent, zContentRowid, zContentExprlist: ['#0x98]', '#0x10]', '#0x18]', '#0x20]', '#0x28]', '#0x28]', '#0x40]', '#0xd8]', '#0xe0]', '#0x58]', '#0x60]', '#0x78]']
+ok   ConfigFree: frees pConfig itself last
+ok   Fts5 tokenize (0x19e90658c): t.pTok +0x80 (ldr x8, [x22, #0x80])
+ok   Fts5 tokenize (0x19e90658c): t.pApi1 +0x90 (ldr x8, [x22, #0x90])
+ok   Fts5 tokenize (0x19e90658c): pApi1->xTokenize +0x10 (ldr x8, [x8, #0x10])
+ok   Fts5 tokenize (0x19e90658c): pTok/pApi2 pair (ldp x0, x8, [x22, #0x80])
+ok   Fts5 tokenize (0x19e90658c): pApi2->xTokenize +0x18 (ldr x8, [x8, #0x18])
+ok   Fts5 tokenize (0x19e90658c): t.pLocale +0xa8 (ldr x5, [x22, #0xa8])
+ok   Fts5 tokenize (0x19e90658c): t.nLocale +0xb0 (ldr w6, [x22, #0xb0])
+ok   Fts5 tokenize (0x19e90658c): xTokenize via blraaz (blraaz x8)
+ok   Fts5 tokenize (0x19e8f1b78): pTok +0x80 (0x19e8f1cf4)
+ok   Fts5 tokenize (0x19e8f1b78): pApi1 +0x90 (0x19e8f1cfc)
+ok   Fts5 tokenize (0x19e8f1b78): pApi1->xTokenize +0x10 (0x19e8f1d04)
+ok   Fts5 tokenize (0x19e8f1b78): blraaz xTokenize (0x19e8f1d2c)
+ok   Fts5 tokenize (0x19e8f1b78): pApi2->xTokenize +0x18 (0x19e8f1d4c)
+ok   Fts5 tokenize (0x19e8f1b78): pLocale +0xa8 (0x19e8f1d50)
+ok   Fts5 tokenize (0x19e8f1b78): nLocale +0xb0 (0x19e8f1d54)
+ok   fts5BestIndex: t.ePattern +0xa4 read twice
+ok   fts5BestIndex: Fts5Config.bLock +0xb8 read at entry
+ok   xSavepoint: Fts5FullTable.iSavepoint +0x40, pStorage +0x28, pGlobal +0x30
+ok   xRelease: Fts5FullTable.iSavepoint +0x40 read/write
+ok   xRollbackTo: iSavepoint +0x40, pConfig +0x18 -> pgsz +0xc4 = 0, pStorage +0x28
+ok   xDisconnect: pIndex+0x20 -> 0x19e8eb49c; pStorage+0x28 -> 0x19e8ec978; pConfig+0x18 -> ConfigFree 0x19e8ea314
+ok   xDisconnect: frees pTab (Fts5FullTable, 0x48 o, classe 80) after pConfig
+ok   db_copy_compact: VACUUM "%w" INTO '%%q' string at 0x19e820ff8
+ok   db_copy_compact: 'PRAGMA journal_mode=wal' at 0x19e8210d4
+ok   db_copy_compact: 'PRAGMA user_version' at 0x19e8210f4
+ok   db_copy_compact: sqlite3_exec(VACUUM) -> sqlite3_open_v2(out) -> exec(journal_mode=wal) -> exec(user_version) -> sqlite3_close
+ok   db_copy_compact: call order VACUUM < open(out) < PRAGMAs < close(out)
+ok   string 'writable_schema' alone at 0x19e93d14e
+ok   no 'PRAGMA writable_schema' / 'writable_schema=' string in the dylib
+ok   no standalone 'RESET' string (only inside OMIT_AUTORESET): PRAGMA writable_schema=RESET not available as a dsc SQL constant
+checks: 100 ok, 0 FAIL
+== 4. labo : VACUUM INTO OK, trigger concat, pragmas Apple sur la copie (sim_fc)
+FC SIM open rc=0
+FC SIM prepare vacuum rc=0 
+FC VACUUM begin db=0x600000004000 iDb=0
+FC INITVTAB pTab=0x600000010780 pConfig=0x600000040400
+FC CONCAT80 z=0x6000000105a0 n=79
+FC RESETALL db=0x600000004000
+FC XDISCONNECT p=0x600000010780
+FC FREEVTAB pTab=0x600000010780 pConfig=0x600000040400
+FC CONFIGFREE pConfig=0x600000040400
+FC VACUUM end rc=0
+FC SIM step vacuum rc=101 (DONE) errmsg=no more rows available
+FC SIM finalize vacuum rc=0
+FC POSTMALLOC n=72 p=0x600000010780
+FC POSTMALLOC n=80 p=0x600000010500
+FC POSTMALLOC n=78 p=0x600000010230
+FC POSTMALLOC n=87 p=0x60000003c5a0
+FC POSTMALLOC n=87 p=0x60000003c4e0
+FC POSTMALLOC n=80 p=0x6000000103c0
+FC POSTMALLOC n=80 p=0x600000010550
+FC POSTMALLOC n=82 p=0x60000003c540
+FC POSTMALLOC n=82 p=0x60000003c720
+FC POSTMALLOC n=81 p=0x60000003c6c0
+FC POSTMALLOC n=82 p=0x60000003c780
+FC POSTMALLOC n=77 p=0x600000010460
+FC POSTMALLOC n=88 p=0x60000003c660
+FC POSTMALLOC n=64 p=0x6000000385c0
+FC POSTMALLOC n=77 p=0x600000010320
+FC POSTMALLOC n=87 p=0x60000003c600
+FC POSTMALLOC n=84 p=0x60000003c7e0
+FC POSTMALLOC n=87 p=0x60000003c840
+FC POSTMALLOC n=82 p=0x60000003c8a0
+FC POSTMALLOC n=83 p=0x60000003c900
+FC POSTMALLOC n=83 p=0x60000003c960
+FC SIM outprag open rc=0
+FC POSTMALLOC n=78 p=0x600000010280
+FC POSTMALLOC n=77 p=0x6000000107d0
+FC POSTMALLOC n=74 p=0x6000000107d0
+FC POSTMALLOC n=80 p=0x6000000107d0
+FC POSTMALLOC n=72 p=0x600000010280
+FC POSTMALLOC n=80 p=0x6000000107d0
+FC POSTMALLOC n=80 p=0x600000010640
+FC POSTMALLOC n=74 p=0x600000010910
+FC POSTMALLOC n=72 p=0x6000000108c0
+FC POSTMALLOC n=80 p=0x6000000104b0
+FC POSTMALLOC n=88 p=0x60000003c9c0
+FC POSTMALLOC n=80 p=0x6000000105a0
+FC POSTMALLOC n=96 p=0x60000003ca20
+FC POSTMALLOC n=80 p=0x6000000107d0
+FC POSTMALLOC n=80 p=0x6000000104b0
+FC POSTMALLOC n=79 p=0x600000010640
+FC POSTMALLOC n=79 p=0x6000000108c0
+FC POSTMALLOC n=79 p=0x600000010910
+FC POSTMALLOC n=72 p=0x600000010690
+FC POSTMALLOC n=80 p=0x600000010820
+FC POSTMALLOC n=88 p=0x60000003ca80
+FC POSTMALLOC n=80 p=0x600000010870
+FC POSTMALLOC n=84 p=0x60000003cae0
+FC POSTMALLOC n=72 p=0x600000010820
+FC POSTMALLOC n=80 p=0x600000010640
+FC POSTMALLOC n=83 p=0x60000003cae0
+FC POSTMALLOC n=72 p=0x600000010820
+FC POSTMALLOC n=80 p=0x600000010640
+FC SIM outprag journal_mode rc=11 err=malformed database schema (pwn) - table pwn already exists
+FC SIM outprag user_version rc=0 err=not an error
+FC SIM outprag close rc=0
+FC XDISCONNECT p=0x60000000cc00
+FC SIM close rc=0
+== 5. labo : VACUUM INTO en erreur (RAISE ABORT) : meme ordre (sim_fc)
+FC SIM open rc=0
+FC SIM prepare vacuum rc=0 
+FC VACUUM begin db=0x600000004000 iDb=0
+FC INITVTAB pTab=0x600000010820 pConfig=0x600000040400
+FC CONCAT80 z=0x600000010870 n=79
+FC RESETALL db=0x600000004000
+FC XDISCONNECT p=0x600000010820
+FC FREEVTAB pTab=0x600000010820 pConfig=0x600000040400
+FC CONFIGFREE pConfig=0x600000040400
+FC VACUUM end rc=19
+FC SIM step vacuum rc=19 (ERR) errmsg=FCABORT
+FC SIM finalize vacuum rc=19
+FC POSTMALLOC n=72 p=0x600000010820
+FC POSTMALLOC n=80 p=0x6000000104b0
+FC POSTMALLOC n=78 p=0x600000010230
+FC POSTMALLOC n=87 p=0x60000003c660
+FC POSTMALLOC n=87 p=0x60000003c600
+FC POSTMALLOC n=80 p=0x6000000103c0
+FC POSTMALLOC n=80 p=0x600000010370
+FC POSTMALLOC n=82 p=0x60000003c5a0
+FC POSTMALLOC n=82 p=0x60000003c4e0
+FC POSTMALLOC n=81 p=0x60000003c540
+FC POSTMALLOC n=82 p=0x60000003c7e0
+FC POSTMALLOC n=77 p=0x600000010500
+FC POSTMALLOC n=88 p=0x60000003c840
+FC POSTMALLOC n=64 p=0x6000000385c0
+FC POSTMALLOC n=77 p=0x600000010550
+FC POSTMALLOC n=87 p=0x60000003c780
+FC POSTMALLOC n=84 p=0x60000003c6c0
+FC POSTMALLOC n=87 p=0x60000003c720
+FC POSTMALLOC n=82 p=0x60000003c8a0
+FC POSTMALLOC n=83 p=0x60000003c900
+FC POSTMALLOC n=83 p=0x60000003c960
+FC SIM outprag open rc=0
+FC SIM outprag journal_mode rc=0 err=not an error
+FC SIM outprag user_version rc=0 err=not an error
+FC SIM outprag close rc=0
+FC XDISCONNECT p=0x60000000cc00
+FC SIM close rc=0
+== 6. labo : DROP TABLE ft -> free(vtab) -> concat(X'79') sur la meme connexion (sim_fc freevt)
+FC INITVTAB pTab=0x600000010410 pConfig=0x60000003c200
+FC SIM freevt leak_vtab=0x600000010410
+FC FREEVTAB pTab=0x600000010410 pConfig=0x60000003c200
+FC CONFIGFREE pConfig=0x60000003c200
+FC SIM freevt drop rc=0
+FC SIM freevt after_drop known=1 req=72 block=80 alive=0
+FC CONCAT80 z=0x600000010410 n=79
+FC SIM freevt concat step rc=100
+FC SIM freevt after_concat known=1 req=80 block=80 alive=1 reuse=1
+== 7. labo : pragma_* TVF (writable_schema('RESET') refuse) (sim_fc probe)
+FC SIM probe open rc=0
+FC SIM probe [SELECT * FROM pragma_writable_schema] prepare rc=0 
+FC SIM probe [SELECT * FROM pragma_writable_schema] step rc=100 col0=0
+FC SIM probe [SELECT * FROM pragma_writable_schema('RESET')] prepare rc=1 too many arguments on pragma_writable_schema() - max 0
+FC SIM probe [SELECT * FROM pragma_schema_version('123')] prepare rc=1 too many arguments on pragma_schema_version() - max 0
+FC SIM probe [SELECT * FROM pragma_journal_mode('wal')] prepare rc=0 
+FC SIM probe [SELECT * FROM pragma_journal_mode('wal')] step rc=1 col0=(none)
+FC SIM probe [SELECT * FROM pragma_temp_store('1')] prepare rc=1 too many arguments on pragma_temp_store() - max 0
+FC XDISCONNECT p=0x60000000c8d0
+FC XDISCONNECT p=0x60000000c840
+FC XDISCONNECT p=0x60000000c720
+FC XDISCONNECT p=0x60000000c7b0
+FC SIM probe close rc=0
+== 8. verifications (tools/checks.py)
+ok   vanilla 3.54.0 layout: 31/31 expected offsets present
+ok   check_apple.py: 100 ok, 0 FAIL (100 static assertions expected)
+ok   Apple: t.azArg +0x98 / t.nArg +0xa0
+ok   Apple: ePattern +0xa4, pLocale +0xa8, nLocale +0xb0
+ok   Apple: bLock +0xb8
+ok   lab plain: traces CONCAT80, RESETALL, XDISCONNECT, FREEVTAB, CONFIGFREE, VACUUM end present
+ok   lab plain: order CONCAT80 < RESETALL < XDISCONNECT < FREEVTAB < CONFIGFREE < VACUUM end
+ok   lab plain: VACUUM end rc=0
+ok   lab plain: XDISCONNECT p == FREEVTAB pTab and FREEVTAB pConfig == CONFIGFREE pConfig
+ok   lab plain: POSTMALLOC n=72 after VACUUM end
+ok   lab plain: first post-free class-80 allocation (n=72, Btree from sqlite3_open_v2(out)) reuses the freed Fts5FullTable block 0x600000010780
+ok   lab plain: no attacker concat (CONCAT80) after VACUUM end
+ok   lab plain: Apple post-VACUUM pragmas on the output DB (journal_mode=wal rc=11 [11 = duplicate pwn in trap], user_version rc=0) run without attacker SQL
+ok   lab plain: no attacker SQL (concat) executes on the output connection (fixed PRAGMAs only)
+ok   lab raise: traces CONCAT80, RESETALL, FREEVTAB, VACUUM end present
+ok   lab raise: same order, free still after attacker SQL
+ok   lab raise: VACUUM rc=19 (RAISE ABORT), attacker SQL before the reset
+ok   lab raise: freed vtab block reused by the next n=72 internal allocation
+ok   freevt: leaked vtab address == Fts5FullTable freed by DROP TABLE (xDestroy)
+ok   freevt: block class 80 (req 72) freed
+ok   freevt: SQL concat(X'79') reuses the exact freed vtab block (z == vtab, content_match=1)
+ok   probe: pragma_writable_schema TVF exists, read-only (0), no argument
+ok   probe: pragma_writable_schema('RESET') refused (max 0 args) -> cannot run RESET via TVF
+ok   probe: pragma_temp_store / pragma_schema_version also refuse arguments
+ok   probe: no schema reset triggered by any pragma_* TVF
+checks: 25 ok, 0 FAIL

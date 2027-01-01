@@ -1,0 +1,169 @@
+VACUUM main INTO '/tmp/dbaddr-273/run/out_p0_robig.db': rc=0 extended=0 err=(none)
+NBD2 mode=robig fake_db=0x600000000000 prot=1 nz=0
+NBREADY p=0x7c4972c087f0 aOp=0x7c4972c08340 aVar=0x7c4972c08780 aMem=0x7c4972c08780 pFree=(nil) nOp=5 nOpAlloc=30 nMem=2 nVar=0 nCursor=0 zSql=(null)
+NBEXEC no=1 p=0x7c4972c087f0 aOp=0x7c4972c08340 nOp=5 nOpAlloc=30 pc=0 nMem=2 nVar=0 nCursor=0 zSql=VACUUM main INTO '/tmp/dbaddr-273/run/out_p0_robig.db'
+NBREADY p=0x7c4972c07e90 aOp=0x7c4972c079e0 aVar=0x7c4972c07d08 aMem=0x7c4972c07d08 pFree=(nil) nOp=15 nOpAlloc=30 nMem=7 nVar=0 nCursor=2 zSql=(null)
+NBEXEC no=2 p=0x7c4972c07e90 aOp=0x7c4972c079e0 nOp=15 nOpAlloc=30 pc=0 nMem=7 nVar=0 nCursor=2 zSql=(null)
+NBEXEC no=3 p=0x7c4972c07e90 aOp=0x7c4972c079e0 nOp=15 nOpAlloc=30 pc=11 nMem=7 nVar=0 nCursor=2 zSql=(null)
+NBEXEC no=4 p=0x7c4972c07e90 aOp=0x7c4972c079e0 nOp=15 nOpAlloc=30 pc=11 nMem=7 nVar=0 nCursor=2 zSql=(null)
+NBEXEC no=5 p=0x7c4972c07e90 aOp=0x7c4972c079e0 nOp=15 nOpAlloc=30 pc=11 nMem=7 nVar=0 nCursor=2 zSql=(null)
+NBEXEC no=6 p=0x7c4972c07e90 aOp=0x7c4972c079e0 nOp=15 nOpAlloc=30 pc=11 nMem=7 nVar=0 nCursor=2 zSql=(null)
+NBEXEC no=7 p=0x7c4972c07e90 aOp=0x7c4972c079e0 nOp=15 nOpAlloc=30 pc=11 nMem=7 nVar=0 nCursor=2 zSql=(null)
+NBEXEC no=8 p=0x7c4972c07e90 aOp=0x7c4972c079e0 nOp=15 nOpAlloc=30 pc=11 nMem=7 nVar=0 nCursor=2 zSql=(null)
+NBEXEC no=9 p=0x7c4972c07e90 aOp=0x7c4972c079e0 nOp=15 nOpAlloc=30 pc=11 nMem=7 nVar=0 nCursor=2 zSql=(null)
+NBREADY p=0x7c4973032000 aOp=0x7c497300a000 aVar=0x7c497300a378 aMem=0x7c497300a378 pFree=(nil) nOp=5 nOpAlloc=25 nMem=2 nVar=0 nCursor=0 zSql=(null)
+NBCLEAR p=0x7c4973032000 aOp=0x7c497300a000 aVar=0x7c497300a378 aVar0db=0x7c49730c6000 aMem=0x7c497300a378 aColName=(nil) nOp=5 nOpAlloc=25 nVar=0 nMem=2 nRes=0 eVdbeState=1 zSql=(null)
+NBEXEC no=10 p=0x7c4972c07e90 aOp=0x7c4972c079e0 nOp=15 nOpAlloc=30 pc=11 nMem=7 nVar=0 nCursor=2 zSql=(null)
+NBCLEAR p=0x7c4972c07e90 aOp=0x7c4972c079e0 aVar=0x7c4972c07d08 aVar0db=0x7c49730c6000 aMem=0x7c4972c07d08 aColName=0x7c497304a000 nOp=15 nOpAlloc=30 nVar=0 nMem=7 nRes=5 eVdbeState=3 zSql=(null)
+NBREADY p=0x7c4972c07e90 aOp=0x7c4972c079e0 aVar=0x7c4972c07d78 aMem=0x7c4972c07d78 pFree=(nil) nOp=8 nOpAlloc=30 nMem=5 nVar=0 nCursor=0 zSql=(null)
+NBEXEC no=11 p=0x7c4972c07e90 aOp=0x7c4972c079e0 nOp=8 nOpAlloc=30 pc=0 nMem=5 nVar=0 nCursor=0 zSql=ATTACH '/tmp/dbaddr-273/run/out_p0_robig.db' AS vacuum_7273635c19669052
+NBREADY p=0x7c4972c07080 aOp=0x7c4972c07530 aVar=0x7c4972c07858 aMem=0x7c4972c07858 pFree=(nil) nOp=15 nOpAlloc=30 nMem=7 nVar=0 nCursor=2 zSql=(null)
+NBEXEC no=12 p=0x7c4972c07080 aOp=0x7c4972c07530 nOp=15 nOpAlloc=30 pc=0 nMem=7 nVar=0 nCursor=2 zSql=(null)
+NBCLEAR p=0x7c4972c07080 aOp=0x7c4972c07530 aVar=0x7c4972c07858 aVar0db=0x7c49730c6000 aMem=0x7c4972c07858 aColName=0x7c497304a000 nOp=15 nOpAlloc=30 nVar=0 nMem=7 nRes=5 eVdbeState=3 zSql=(null)
+NBCLEAR p=0x7c4972c07e90 aOp=0x7c4972c079e0 aVar=0x7c4972c07d78 aVar0db=0x7c49730c6000 aMem=0x7c4972c07d78 aColName=(nil) nOp=8 nOpAlloc=30 nVar=0 nMem=5 nRes=0 eVdbeState=3 zSql=ATTACH '/tmp/dbaddr-273/run/out_p0_robig.db' AS vacuum_7273635c19669052
+NBREADY p=0x7c4972c07e90 aOp=0x7c4972c079e0 aVar=0x7c4972c07e90 aMem=0x7c4972c07e90 pFree=(nil) nOp=4 nOpAlloc=30 nMem=0 nVar=0 nCursor=0 zSql=(null)
+NBEXEC no=13 p=0x7c4972c07e90 aOp=0x7c4972c079e0 nOp=4 nOpAlloc=30 pc=0 nMem=0 nVar=0 nCursor=0 zSql=BEGIN
+NBCLEAR p=0x7c4972c07e90 aOp=0x7c4972c079e0 aVar=0x7c4972c07e90 aVar0db=0x7ffe1d96a330 aMem=0x7c4972c07e90 aColName=(nil) nOp=4 nOpAlloc=30 nVar=0 nMem=0 nRes=0 eVdbeState=3 zSql=BEGIN
+NBREADY p=0x7c4972c079e0 aOp=0x7c4972c07080 aVar=0x7c4972c073e0 aMem=0x7c4972c073e0 pFree=(nil) nOp=21 nOpAlloc=30 nMem=6 nVar=0 nCursor=1 zSql=(null)
+NBEXEC no=14 p=0x7c4972c079e0 aOp=0x7c4972c07080 nOp=21 nOpAlloc=30 pc=0 nMem=6 nVar=0 nCursor=1 zSql=SELECT sql FROM "main".sqlite_schema WHERE type='table'AND name<>'sqlite_sequence' AND coalesce(rootpage,1)>0
+NBREADY p=0x7c4973032000 aOp=0x7c497307b000 aVar=0x7c497307b7d0 aMem=0x7c49730c6a80 pFree=0x7c49730c6a80 nOp=32 nOpAlloc=50 nMem=14 nVar=0 nCursor=3 zSql=(null)
+NBEXEC no=15 p=0x7c4973032000 aOp=0x7c497307b000 nOp=32 nOpAlloc=50 pc=0 nMem=14 nVar=0 nCursor=3 zSql=CREATE TABLE 'ft_data'(id INTEGER PRIMARY KEY, block BLOB)
+NBREADY p=0x7c4972c05910 aOp=0x7c4972c05460 aVar=0x7c4972c05910 aMem=0x7c4972c04fb0 pFree=0x7c4972c04fb0 nOp=21 nOpAlloc=30 nMem=10 nVar=0 nCursor=2 zSql=(null)
+NBEXEC no=16 p=0x7c4972c05910 aOp=0x7c4972c05460 nOp=21 nOpAlloc=30 pc=0 nMem=10 nVar=0 nCursor=2 zSql=(null)
+NBEXEC no=17 p=0x7c4972c05910 aOp=0x7c4972c05460 nOp=21 nOpAlloc=30 pc=15 nMem=10 nVar=0 nCursor=2 zSql=(null)
+NBCLEAR p=0x7c4972c05910 aOp=0x7c4972c05460 aVar=0x7c4972c05910 aVar0db=0x7ffe1d969ef0 aMem=0x7c4972c04fb0 aColName=0x7c497304a000 nOp=21 nOpAlloc=30 nVar=0 nMem=10 nRes=5 eVdbeState=3 zSql=(null)
+NBCLEAR p=0x7c4973032000 aOp=0x7c497307b000 aVar=0x7c497307b7d0 aVar0db=(nil) aMem=0x7c49730c6a80 aColName=(nil) nOp=32 nOpAlloc=50 nVar=0 nMem=14 nRes=0 eVdbeState=3 zSql=CREATE TABLE 'ft_data'(id INTEGER PRIMARY KEY, block BLOB)
+NBEXEC no=18 p=0x7c4972c079e0 aOp=0x7c4972c07080 nOp=21 nOpAlloc=30 pc=14 nMem=6 nVar=0 nCursor=1 zSql=SELECT sql FROM "main".sqlite_schema WHERE type='table'AND name<>'sqlite_sequence' AND coalesce(rootpage,1)>0
+NBREADY p=0x7c4973032000 aOp=0x7c497307b000 aVar=0x7c497307b7d0 aMem=0x7c497304a000 pFree=0x7c497304a000 nOp=43 nOpAlloc=50 nMem=23 nVar=0 nCursor=4 zSql=(null)
+NBEXEC no=19 p=0x7c4973032000 aOp=0x7c497307b000 nOp=43 nOpAlloc=50 pc=0 nMem=23 nVar=0 nCursor=4 zSql=CREATE TABLE 'ft_idx'(segid, term, pgno, PRIMARY KEY(segid, term)) WITHOUT ROWID
+NBREADY p=0x7c4972c05910 aOp=0x7c4972c05460 aVar=0x7c4972c05910 aMem=0x7c4972c04fb0 pFree=0x7c4972c04fb0 nOp=21 nOpAlloc=30 nMem=10 nVar=0 nCursor=2 zSql=(null)
+NBEXEC no=20 p=0x7c4972c05910 aOp=0x7c4972c05460 nOp=21 nOpAlloc=30 pc=0 nMem=10 nVar=0 nCursor=2 zSql=(null)
+NBEXEC no=21 p=0x7c4972c05910 aOp=0x7c4972c05460 nOp=21 nOpAlloc=30 pc=15 nMem=10 nVar=0 nCursor=2 zSql=(null)
+NBCLEAR p=0x7c4972c05910 aOp=0x7c4972c05460 aVar=0x7c4972c05910 aVar0db=0x7ffe1d969ef0 aMem=0x7c4972c04fb0 aColName=0x7c497304a600 nOp=21 nOpAlloc=30 nVar=0 nMem=10 nRes=5 eVdbeState=3 zSql=(null)
+NBCLEAR p=0x7c4973032000 aOp=0x7c497307b000 aVar=0x7c497307b7d0 aVar0db=(nil) aMem=0x7c497304a000 aColName=(nil) nOp=43 nOpAlloc=50 nVar=0 nMem=23 nRes=0 eVdbeState=3 zSql=CREATE TABLE 'ft_idx'(segid, term, pgno, PRIMARY KEY(segid, term)) WITHOUT ROWID
+NBEXEC no=22 p=0x7c4972c079e0 aOp=0x7c4972c07080 nOp=21 nOpAlloc=30 pc=14 nMem=6 nVar=0 nCursor=1 zSql=SELECT sql FROM "main".sqlite_schema WHERE type='table'AND name<>'sqlite_sequence' AND coalesce(rootpage,1)>0
+NBREADY p=0x7c4973032000 aOp=0x7c497307b000 aVar=0x7c497307b7d0 aMem=0x7c49730c6a80 pFree=0x7c49730c6a80 nOp=32 nOpAlloc=50 nMem=14 nVar=0 nCursor=3 zSql=(null)
+NBEXEC no=23 p=0x7c4973032000 aOp=0x7c497307b000 nOp=32 nOpAlloc=50 pc=0 nMem=14 nVar=0 nCursor=3 zSql=CREATE TABLE 'ft_content'(id INTEGER PRIMARY KEY, c0, c1, c2, c3, c4, c5, c6, c7, c8, c9, c10, c11, c12, c13, c14, c15, c16, c17, c18, c19, c20, c21, c22, c23, c24, c25, c26, c27, c28, c29, c30, c31, c32, c33, c34, c35, c36, c37, c38, c39, c40, c41, c42, c43, c44, c45, c46, c47, c48, c49, c50, c51, c52, c53, c54, c55, c56, c57, c58, c59, c60, c61, c62, c63, c64, c65, c66, c67, c68, c69, c70, c71, c72, c73, c74, c75, c76, c77, c78, c79, c80, c81, c82, c83, c84, c85, c86, c87, c88, c89, c90, c91, c92, c93, c94, c95, c96, c97, c98, c99, c100, c101, c102, c103, c104, c105, c106, c107, c108, c109, c110, c111, c112, c113, c114, c115, c116, c117, c118, c119, c120, c121, c122, c123, c124, c125, c126, c127)
+NBREADY p=0x7c4972c04fb0 aOp=0x7c4972c04b00 aVar=0x7c4972c04fb0 aMem=0x7c4972c04650 pFree=0x7c4972c04650 nOp=21 nOpAlloc=30 nMem=10 nVar=0 nCursor=2 zSql=(null)
+NBEXEC no=24 p=0x7c4972c04fb0 aOp=0x7c4972c04b00 nOp=21 nOpAlloc=30 pc=0 nMem=10 nVar=0 nCursor=2 zSql=(null)
+NBEXEC no=25 p=0x7c4972c04fb0 aOp=0x7c4972c04b00 nOp=21 nOpAlloc=30 pc=15 nMem=10 nVar=0 nCursor=2 zSql=(null)
+NBCLEAR p=0x7c4972c04fb0 aOp=0x7c4972c04b00 aVar=0x7c4972c04fb0 aVar0db=0x7ffe1d969ef0 aMem=0x7c4972c04650 aColName=0x7c497304a000 nOp=21 nOpAlloc=30 nVar=0 nMem=10 nRes=5 eVdbeState=3 zSql=(null)
+NBCLEAR p=0x7c4973032000 aOp=0x7c497307b000 aVar=0x7c497307b7d0 aVar0db=0xfb014100 aMem=0x7c49730c6a80 aColName=(nil) nOp=32 nOpAlloc=50 nVar=0 nMem=14 nRes=0 eVdbeState=3 zSql=CREATE TABLE 'ft_content'(id INTEGER PRIMARY KEY, c0, c1, c2, c3, c4, c5, c6, c7, c8, c9, c10, c11, c12, c13, c14, c15, c16, c17, c18, c19, c20, c21, c22, c23, c24, c25, c26, c27, c28, c29, c30, c31, c32, c33, c34, c35, c36, c37, c38, c39, c40, c41, c42, c43, c44, c45, c46, c47, c48, c49, c50, c51, c52, c53, c54, c55, c56, c57, c58, c59, c60, c61, c62, c63, c64, c65, c66, c67, c68, c69, c70, c71, c72, c73, c74, c75, c76, c77, c78, c79, c80, c81, c82, c83, c84, c85, c86, c87, c88, c89, c90, c91, c92, c93, c94, c95, c96, c97, c98, c99, c100, c101, c102, c103, c104, c105, c106, c107, c108, c109, c110, c111, c112, c113, c114, c115, c116, c117, c118, c119, c120, c121, c122, c123, c124, c125, c126, c127)
+NBEXEC no=26 p=0x7c4972c079e0 aOp=0x7c4972c07080 nOp=21 nOpAlloc=30 pc=14 nMem=6 nVar=0 nCursor=1 zSql=SELECT sql FROM "main".sqlite_schema WHERE type='table'AND name<>'sqlite_sequence' AND coalesce(rootpage,1)>0
+NBREADY p=0x7c4973032000 aOp=0x7c497307b000 aVar=0x7c497307b7d0 aMem=0x7c49730c6a80 pFree=0x7c49730c6a80 nOp=32 nOpAlloc=50 nMem=14 nVar=0 nCursor=3 zSql=(null)
+NBEXEC no=27 p=0x7c4973032000 aOp=0x7c497307b000 nOp=32 nOpAlloc=50 pc=0 nMem=14 nVar=0 nCursor=3 zSql=CREATE TABLE 'ft_docsize'(id INTEGER PRIMARY KEY, sz BLOB)
+NBREADY p=0x7c4972c05460 aOp=0x7c4972c04fb0 aVar=0x7c4972c05460 aMem=0x7c4972c04b00 pFree=0x7c4972c04b00 nOp=21 nOpAlloc=30 nMem=10 nVar=0 nCursor=2 zSql=(null)
+NBEXEC no=28 p=0x7c4972c05460 aOp=0x7c4972c04fb0 nOp=21 nOpAlloc=30 pc=0 nMem=10 nVar=0 nCursor=2 zSql=(null)
+NBEXEC no=29 p=0x7c4972c05460 aOp=0x7c4972c04fb0 nOp=21 nOpAlloc=30 pc=15 nMem=10 nVar=0 nCursor=2 zSql=(null)
+NBCLEAR p=0x7c4972c05460 aOp=0x7c4972c04fb0 aVar=0x7c4972c05460 aVar0db=0x7ffe1d969ef0 aMem=0x7c4972c04b00 aColName=0x7c497304a000 nOp=21 nOpAlloc=30 nVar=0 nMem=10 nRes=5 eVdbeState=3 zSql=(null)
+NBCLEAR p=0x7c4973032000 aOp=0x7c497307b000 aVar=0x7c497307b7d0 aVar0db=0xfb014100 aMem=0x7c49730c6a80 aColName=(nil) nOp=32 nOpAlloc=50 nVar=0 nMem=14 nRes=0 eVdbeState=3 zSql=CREATE TABLE 'ft_docsize'(id INTEGER PRIMARY KEY, sz BLOB)
+NBEXEC no=30 p=0x7c4972c079e0 aOp=0x7c4972c07080 nOp=21 nOpAlloc=30 pc=14 nMem=6 nVar=0 nCursor=1 zSql=SELECT sql FROM "main".sqlite_schema WHERE type='table'AND name<>'sqlite_sequence' AND coalesce(rootpage,1)>0
+NBREADY p=0x7c4973032000 aOp=0x7c497307b000 aVar=0x7c497307b7d0 aMem=0x7c497304a000 pFree=0x7c497304a000 nOp=43 nOpAlloc=50 nMem=23 nVar=0 nCursor=4 zSql=(null)
+NBEXEC no=31 p=0x7c4973032000 aOp=0x7c497307b000 nOp=43 nOpAlloc=50 pc=0 nMem=23 nVar=0 nCursor=4 zSql=CREATE TABLE 'ft_config'(k PRIMARY KEY, v) WITHOUT ROWID
+NBREADY p=0x7c4972c05460 aOp=0x7c4972c04fb0 aVar=0x7c4972c05460 aMem=0x7c4972c04b00 pFree=0x7c4972c04b00 nOp=21 nOpAlloc=30 nMem=10 nVar=0 nCursor=2 zSql=(null)
+NBEXEC no=32 p=0x7c4972c05460 aOp=0x7c4972c04fb0 nOp=21 nOpAlloc=30 pc=0 nMem=10 nVar=0 nCursor=2 zSql=(null)
+NBEXEC no=33 p=0x7c4972c05460 aOp=0x7c4972c04fb0 nOp=21 nOpAlloc=30 pc=15 nMem=10 nVar=0 nCursor=2 zSql=(null)
+NBCLEAR p=0x7c4972c05460 aOp=0x7c4972c04fb0 aVar=0x7c4972c05460 aVar0db=0x7ffe1d969ef0 aMem=0x7c4972c04b00 aColName=0x7c497304a600 nOp=21 nOpAlloc=30 nVar=0 nMem=10 nRes=5 eVdbeState=3 zSql=(null)
+NBCLEAR p=0x7c4973032000 aOp=0x7c497307b000 aVar=0x7c497307b7d0 aVar0db=0xfb014100 aMem=0x7c497304a000 aColName=(nil) nOp=43 nOpAlloc=50 nVar=0 nMem=23 nRes=0 eVdbeState=3 zSql=CREATE TABLE 'ft_config'(k PRIMARY KEY, v) WITHOUT ROWID
+NBEXEC no=34 p=0x7c4972c079e0 aOp=0x7c4972c07080 nOp=21 nOpAlloc=30 pc=14 nMem=6 nVar=0 nCursor=1 zSql=SELECT sql FROM "main".sqlite_schema WHERE type='table'AND name<>'sqlite_sequence' AND coalesce(rootpage,1)>0
+NBREADY p=0x7c4973032180 aOp=0x7c497300a800 aVar=0x7c497300ab08 aMem=0x7c497300ab08 pFree=(nil) nOp=17 nOpAlloc=25 nMem=4 nVar=0 nCursor=1 zSql=(null)
+NBCLEAR p=0x7c4973032180 aOp=0x7c497300a800 aVar=0x7c497300ab08 aVar0db=0x7c49730c6000 aMem=0x7c497300ab08 aColName=(nil) nOp=17 nOpAlloc=25 nVar=0 nMem=4 nRes=0 eVdbeState=1 zSql=(null)
+NBREADY p=0x7c4973032180 aOp=0x7c497300a800 aVar=0x7c497300ab08 aMem=0x7c497300ab08 pFree=(nil) nOp=11 nOpAlloc=25 nMem=4 nVar=0 nCursor=2 zSql=(null)
+NBEXEC no=35 p=0x7c4973032180 aOp=0x7c497300a800 nOp=11 nOpAlloc=25 pc=0 nMem=4 nVar=0 nCursor=2 zSql=SELECT k, v FROM 'main'.'ft_config'
+NBEXEC no=36 p=0x7c4973032180 aOp=0x7c497300a800 nOp=11 nOpAlloc=25 pc=7 nMem=4 nVar=0 nCursor=2 zSql=SELECT k, v FROM 'main'.'ft_config'
+NBCLEAR p=0x7c4973032180 aOp=0x7c497300a800 aVar=0x7c497300ab08 aVar0db=0x7c49730c6000 aMem=0x7c497300ab08 aColName=0x7c497301a500 nOp=11 nOpAlloc=25 nVar=0 nMem=4 nRes=2 eVdbeState=3 zSql=SELECT k, v FROM 'main'.'ft_config'
+NBREADY p=0x7c4973032000 aOp=0x7c49727f1000 aVar=0x7c49727f1fa0 aMem=0x7c497304a000 pFree=0x7c497304a000 nOp=63 nOpAlloc=100 nMem=27 nVar=0 nCursor=6 zSql=(null)
+NBEXEC no=37 p=0x7c4973032000 aOp=0x7c49727f1000 nOp=63 nOpAlloc=100 pc=0 nMem=27 nVar=0 nCursor=6 zSql=CREATE TABLE IF NOT EXISTS pwn AS SELECT rowid FROM ft WHERE ft MATCH '{c0 c2 c3 c4 c6 c7 c8 c9 c10 c11 c12 c13 c14 c15 c16 c17 c18 c19 c20 c21 c22 c23 c24 c25 c26 c27 c28 c29 c30 c31 c32 c33 c34 c35 c36 c37 c38 c39 c40 c41 c42 c43 c44 c45 c46 c47 c48 c49 c50 c51 c52 c53 c54 c55 c56 c57 c58 c59 c60 c61 c62 c63 c64 c65 c66 c67 c68 c69 c70 c71 c72 c73 c74 c75 c76 c77 c78 c79 c80 c81 c82 c83 c84 c85 c86 c87 c88 c89 c90 c91 c92 c93 c94 c95 c96 c97 c98 c99 c100 c101 c102 c103 c104 c105 c106 c107 c108 c109 c110 c111 c112 c113 c114 c115 c116 c117 c118 c120 c122 c124} : apple' UNION ALL SELECT rowid FROM ft WHERE ft MATCH '{c0 c2 c3 c4 c6 c7 c8 c9 c10 c11 c12 c13 c14 c15 c16 c17 c18 c19 c20 c21 c22 c23 c24 c25 c26 c27 c28 c29 c30 c31 c32 c33 c34 c35 c36 c37 c38 c39 c40 c41 c42 c43 c44 c45 c46 c47 c48 c49 c50 c51 c52 c53 c54 c55 c56 c57 c58 c59 c60 c61 c62 c63 c64 c65 c66 c67 c68 c69 c70 c71 c72 c73 c74 c75 c76 c77 c78 c79 c80 c81 c82 c83 c84 c85 c86 c87 c88 c89 c90 c91 c92 c93 c94 c95 c96 c97 c98 c99 c100 c101 c102 c103 c104 c105 c106 c107 c108 c109 c110 c111 c112 c113 c114 c115 c116 c117 c118 c120 c122 c124} : apple'
+NBREADY p=0x7c4973032300 aOp=0x7c497300a400 aVar=0x7c497300a740 aMem=0x7c497300a740 pFree=(nil) nOp=7 nOpAlloc=25 nMem=3 nVar=0 nCursor=0 zSql=(null)
+NBEXEC no=38 p=0x7c4973032300 aOp=0x7c497300a400 nOp=7 nOpAlloc=25 pc=0 nMem=3 nVar=0 nCursor=0 zSql=PRAGMA 'main'.data_version
+NBEXEC no=39 p=0x7c4973032300 aOp=0x7c497300a400 nOp=7 nOpAlloc=25 pc=0 nMem=3 nVar=0 nCursor=0 zSql=PRAGMA 'main'.data_version
+NBREADY p=0x7c4972c06270 aOp=0x7c4972c05460 aVar=0x7c4972c058a0 aMem=0x7c4972c058a0 pFree=(nil) nOp=8 nOpAlloc=30 nMem=2 nVar=0 nCursor=1 zSql=(null)
+NBEXEC no=40 p=0x7c4972c06270 aOp=0x7c4972c05460 nOp=8 nOpAlloc=30 pc=0 nMem=2 nVar=0 nCursor=1 zSql=(null)
+NBREADY p=0x7c4972c04b00 aOp=0x7c4972c04650 aVar=0x7c4972c04a20 aMem=0x7c4972c04a20 pFree=(nil) nOp=11 nOpAlloc=30 nMem=4 nVar=0 nCursor=2 zSql=(null)
+NBEXEC no=41 p=0x7c4972c04b00 aOp=0x7c4972c04650 nOp=11 nOpAlloc=30 pc=0 nMem=4 nVar=0 nCursor=2 zSql=SELECT k, v FROM 'main'.'ft_config'
+NBEXEC no=42 p=0x7c4972c04b00 aOp=0x7c4972c04650 nOp=11 nOpAlloc=30 pc=7 nMem=4 nVar=0 nCursor=2 zSql=SELECT k, v FROM 'main'.'ft_config'
+NBCLEAR p=0x7c4972c04b00 aOp=0x7c4972c04650 aVar=0x7c4972c04a20 aVar0db=0x7c49730c6000 aMem=0x7c4972c04a20 aColName=0x7c4972c03cf0 nOp=11 nOpAlloc=30 nVar=0 nMem=4 nRes=2 eVdbeState=3 zSql=SELECT k, v FROM 'main'.'ft_config'
+NBVAR iVar=1 small=0 zSql=(null) bt=0x41c427,0x44f0e7,0x44f7a4,0x45475c,0x49e459,0x48b921,0x4b98be,0x4bd486,0x4bd83e,0x4bdfef,
+NBREADY p=0x7c4973032600 aOp=0x7c497300a800 aVar=0x7c497300ab78 aMem=0x7c497302a1c0 pFree=0x7c497302a1c0 nOp=18 nOpAlloc=25 nMem=7 nVar=2 nCursor=3 zSql=(null)
+NBBIND p=0x7c4973032600 i=1 expmask=1 smimask=0 expired_before=1 zSql=SELECT pgno FROM 'main'.'ft_idx' WHERE segid=? AND term<=? ORDER BY term DESC LIMIT 1
+NBSEEK pre p=0x7c4973082480 vdbe=0x7c4973032600 aOp=0x7c497300a800 aVar=0x7c497300ab78 nOp=18 nOpAlloc=25 nVar=2 nMem=7 eVdbeState=1 pc=-1 expmask=1 smimask=0 expired=1
+NBEXP p=0x7c4973032600 aOp=0x7c497300a800 zSql=SELECT pgno FROM 'main'.'ft_idx' WHERE segid=? AND term<=? ORDER BY term DESC LIMIT 1
+NBVAR iVar=1 small=1 zSql=(null) bt=0x41c427,0x44f0e7,0x44f7a4,0x45475c,0x49e459,0x48b921,0x4b98be,0x4bd486,0x4bd83e,0x4bd8de,
+NBREADY p=0x7c4973032780 aOp=0x7c497300ac00 aVar=0x7c497300af78 aMem=0x7c497302a380 pFree=0x7c497302a380 nOp=18 nOpAlloc=25 nMem=7 nVar=2 nCursor=3 zSql=(null)
+NBCLEAR p=0x7c4973032780 aOp=0x7c497300a800 aVar=0x7c497300ab78 aVar0db=0x7c49730c6000 aMem=0x7c497302a1c0 aColName=0x7c497303a140 nOp=18 nOpAlloc=25 nVar=2 nMem=7 nRes=1 eVdbeState=1 zSql=SELECT pgno FROM 'main'.'ft_idx' WHERE segid=? AND term<=? ORDER BY term DESC LIMIT 1
+NBEXEC no=43 p=0x7c4973032600 aOp=0x7c497300ac00 nOp=18 nOpAlloc=25 pc=0 nMem=7 nVar=2 nCursor=3 zSql=SELECT pgno FROM 'main'.'ft_idx' WHERE segid=? AND term<=? ORDER BY term DESC LIMIT 1
+NBSEEK post p=0x7c4973082480 vdbe=0x7c4973032600 rc=100 val=2 iPg=1 bDlidx=0
+NBBIND p=0x7c4973032600 i=1 expmask=1 smimask=1 expired_before=0 zSql=SELECT pgno FROM 'main'.'ft_idx' WHERE segid=? AND term<=? ORDER BY term DESC LIMIT 1
+NBEXEC no=44 p=0x7c4972c06270 aOp=0x7c4972c05460 nOp=8 nOpAlloc=30 pc=4 nMem=2 nVar=0 nCursor=1 zSql=(null)
+[T34] segiter detail=2 nPos=792 n=2024 cap=1024
+XZOVERFLOW rowid=1 out.p=0x7c497300a800 out.n=1024 nSpace=1024 block=1024 zone=tiny chunk=23 bidx=2 len=1000 write_end=2024 beyond_block=1000 src_head=4800000002000000010000000000000000000000000000000000000000000000
+XZREPORT tag=overflow ptr=0x7c497300a800 req=1024 block=1024 zone=tiny chunk=23 bidx=2 out_n=1024 nSpace=1024 block_end=0x7c497300ac00
+XZREPORT next seq=3627 alive=1 ptr=0x7c497300ac00 req=1000 block=1024 zone=tiny chunk=23 bidx=3 delta=1024 head=4800000002000000010000000000000000000000000000000000000000000000
+XZREPORT live_same_bin block=1024 count=4
+  live seq=2557 alive=1 ptr=0x7c497300a000 req=1024 block=1024 zone=tiny chunk=23 bidx=0 delta=-2048 head=542e27726f776964272c20542e63302c20542e63312c20542e63322c20542e63
+  live seq=3195 alive=1 ptr=0x7c497300a400 req=1000 block=1024 zone=tiny chunk=23 bidx=1 delta=-1024 head=0800000002000000060000000000000000000000000000000200000000000000
+  live seq=3627 alive=1 ptr=0x7c497300ac00 req=1000 block=1024 zone=tiny chunk=23 bidx=3 delta=1024 head=4800000002000000010000000000000000000000000000000000000000000000
+  live seq=3690 alive=1 ptr=0x7c497300a800 req=1024 block=1024 zone=tiny chunk=23 bidx=2 delta=0 head=05ffffffffffffffffff05ffffffffffffffffff05ffffffffffffffffff05ff
+NBBIND p=0x7c4973032600 i=1 expmask=1 smimask=1 expired_before=0 zSql=SELECT pgno FROM 'main'.'ft_idx' WHERE segid=? AND term<=? ORDER BY term DESC LIMIT 1
+NBSEEK pre p=0x7c4973082480 vdbe=0x7c4973032600 aOp=0x7c497300ac00 aVar=0x7c497300af78 nOp=18 nOpAlloc=25 nVar=2 nMem=7 eVdbeState=1 pc=-1 expmask=1 smimask=1 expired=0
+NBEXEC no=45 p=0x7c4973032600 aOp=0x7c497300ac00 nOp=18 nOpAlloc=25 pc=0 nMem=7 nVar=2 nCursor=3 zSql=SELECT pgno FROM 'main'.'ft_idx' WHERE segid=? AND term<=? ORDER BY term DESC LIMIT 1
+NBWATCH n=1 aOp=0x7c497300ac00 slot=0 op=72 p4t=0 p5=0 p1=2 p2=1 p3=0 p4=0
+NBOP n=1 aOp=0x7c497300ac00 slot=0 op=72 p4t=0 p5=0 p1=2 p2=1 p3=0
+NBOP n=2 aOp=0x7c497300ac00 slot=1 op=85 p4t=0 p5=0 p1=1 p2=1 p3=0
+NBSEEK post p=0x7c4973082480 vdbe=0x7c4973032600 rc=100 val=2 iPg=1 bDlidx=0
+NBBIND p=0x7c4973032600 i=1 expmask=1 smimask=1 expired_before=0 zSql=SELECT pgno FROM 'main'.'ft_idx' WHERE segid=? AND term<=? ORDER BY term DESC LIMIT 1
+NBEXEC no=46 p=0x7c4972c06270 aOp=0x7c4972c05460 nOp=8 nOpAlloc=30 pc=4 nMem=2 nVar=0 nCursor=1 zSql=(null)
+[T34] segiter detail=2 nPos=792 n=2024 cap=1024
+XZOVERFLOW rowid=1 out.p=0x7c497300b000 out.n=1024 nSpace=1024 block=1024 zone=tiny chunk=23 bidx=4 len=1000 write_end=2024 beyond_block=1000 src_head=4800000002000000010000000000000000000000000000000000000000000000
+XZREPORT tag=overflow ptr=0x7c497300b000 req=1024 block=1024 zone=tiny chunk=23 bidx=4 out_n=1024 nSpace=1024 block_end=0x7c497300b400
+XZREPORT next=0x7c497300b400 chunk=23 bidx=5 state=fresh (never used) (tiny, no allocation starts here)
+XZREPORT live_same_bin block=1024 count=5
+  live seq=2557 alive=1 ptr=0x7c497300a000 req=1024 block=1024 zone=tiny chunk=23 bidx=0 delta=-4096 head=542e27726f776964272c20542e63302c20542e63312c20542e63322c20542e63
+  live seq=3195 alive=1 ptr=0x7c497300a400 req=1000 block=1024 zone=tiny chunk=23 bidx=1 delta=-3072 head=0800000002000000060000000000000000000000000000000200000000000000
+  live seq=3627 alive=1 ptr=0x7c497300ac00 req=1000 block=1024 zone=tiny chunk=23 bidx=3 delta=-1024 head=4800000002000000010000000000000000000000000000000100000000000000
+  live seq=3690 alive=1 ptr=0x7c497300a800 req=1024 block=1024 zone=tiny chunk=23 bidx=2 delta=-2048 head=05ffffffffffffffffff05ffffffffffffffffff05ffffffffffffffffff05ff
+  live seq=4024 alive=1 ptr=0x7c497300b000 req=1024 block=1024 zone=tiny chunk=23 bidx=4 delta=0 head=05ffffffffffffffffff05ffffffffffffffffff05ffffffffffffffffff05ff
+NBREADY p=0x7c4972c03cf0 aOp=0x7c4972c041a0 aVar=0x7c4972c04650 aMem=0x7c4972c03840 pFree=0x7c4972c03840 nOp=21 nOpAlloc=30 nMem=10 nVar=0 nCursor=2 zSql=(null)
+NBEXEC no=47 p=0x7c4972c03cf0 aOp=0x7c4972c041a0 nOp=21 nOpAlloc=30 pc=0 nMem=10 nVar=0 nCursor=2 zSql=(null)
+NBEXEC no=48 p=0x7c4972c03cf0 aOp=0x7c4972c041a0 nOp=21 nOpAlloc=30 pc=15 nMem=10 nVar=0 nCursor=2 zSql=(null)
+NBCLEAR p=0x7c4972c03cf0 aOp=0x7c4972c041a0 aVar=0x7c4972c04650 aVar0db=0x3936363931633533 aMem=0x7c4972c03840 aColName=0x7c497304a600 nOp=21 nOpAlloc=30 nVar=0 nMem=10 nRes=5 eVdbeState=3 zSql=(null)
+NBCLEAR p=0x7c4972c06270 aOp=0x7c4972c05460 aVar=0x7c4972c058a0 aVar0db=0x7c49730c6000 aMem=0x7c4972c058a0 aColName=(nil) nOp=8 nOpAlloc=30 nVar=0 nMem=2 nRes=0 eVdbeState=3 zSql=(null)
+NBCLEAR p=0x7c4973032000 aOp=0x7c49727f1000 aVar=0x7c49727f1fa0 aVar0db=(nil) aMem=0x7c497304a000 aColName=(nil) nOp=63 nOpAlloc=100 nVar=0 nMem=27 nRes=0 eVdbeState=3 zSql=CREATE TABLE IF NOT EXISTS pwn AS SELECT rowid FROM ft WHERE ft MATCH '{c0 c2 c3 c4 c6 c7 c8 c9 c10 c11 c12 c13 c14 c15 c16 c17 c18 c19 c20 c21 c22 c23 c24 c25 c26 c27 c28 c29 c30 c31 c32 c33 c34 c35 c36 c37 c38 c39 c40 c41 c42 c43 c44 c45 c46 c47 c48 c49 c50 c51 c52 c53 c54 c55 c56 c57 c58 c59 c60 c61 c62 c63 c64 c65 c66 c67 c68 c69 c70 c71 c72 c73 c74 c75 c76 c77 c78 c79 c80 c81 c82 c83 c84 c85 c86 c87 c88 c89 c90 c91 c92 c93 c94 c95 c96 c97 c98 c99 c100 c101 c102 c103 c104 c105 c106 c107 c108 c109 c110 c111 c112 c113 c114 c115 c116 c117 c118 c120 c122 c124} : apple' UNION ALL SELECT rowid FROM ft WHERE ft MATCH '{c0 c2 c3 c4 c6 c7 c8 c9 c10 c11 c12 c13 c14 c15 c16 c17 c18 c19 c20 c21 c22 c23 c24 c25 c26 c27 c28 c29 c30 c31 c32 c33 c34 c35 c36 c37 c38 c39 c40 c41 c42 c43 c44 c45 c46 c47 c48 c49 c50 c51 c52 c53 c54 c55 c56 c57 c58 c59 c60 c61 c62 c63 c64 c65 c66 c67 c68 c69 c70 c71 c72 c73 c74 c75 c76 c77 c78 c79 c80 c81 c82 c83 c84 c85 c86 c87 c88 c89 c90 c91 c92 c93 c94 c95 c96 c97 c98 c99 c100 c101 c102 c103 c104 c105 c106 c107 c108 c109 c110 c111 c112 c113 c114 c115 c116 c117 c118 c120 c122 c124} : apple'
+NBEXEC no=49 p=0x7c4972c079e0 aOp=0x7c4972c07080 nOp=21 nOpAlloc=30 pc=14 nMem=6 nVar=0 nCursor=1 zSql=SELECT sql FROM "main".sqlite_schema WHERE type='table'AND name<>'sqlite_sequence' AND coalesce(rootpage,1)>0
+NBCLEAR p=0x7c4972c079e0 aOp=0x7c4972c07080 aVar=0x7c4972c073e0 aVar0db=0x7c49730c6000 aMem=0x7c4972c073e0 aColName=0x7c4972c07530 nOp=21 nOpAlloc=30 nVar=0 nMem=6 nRes=1 eVdbeState=3 zSql=SELECT sql FROM "main".sqlite_schema WHERE type='table'AND name<>'sqlite_sequence' AND coalesce(rootpage,1)>0
+NBREADY p=0x7c4972c07e90 aOp=0x7c4972c079e0 aVar=0x7c4972c07db0 aMem=0x7c4972c07db0 pFree=(nil) nOp=13 nOpAlloc=30 nMem=4 nVar=0 nCursor=1 zSql=(null)
+NBEXEC no=50 p=0x7c4972c07e90 aOp=0x7c4972c079e0 nOp=13 nOpAlloc=30 pc=0 nMem=4 nVar=0 nCursor=1 zSql=SELECT sql FROM "main".sqlite_schema WHERE type='index'
+NBCLEAR p=0x7c4972c07e90 aOp=0x7c4972c079e0 aVar=0x7c4972c07db0 aVar0db=0x7c49730c6000 aMem=0x7c4972c07db0 aColName=0x7c4972c07080 nOp=13 nOpAlloc=30 nVar=0 nMem=4 nRes=1 eVdbeState=3 zSql=SELECT sql FROM "main".sqlite_schema WHERE type='index'
+NBREADY p=0x7c4972c079e0 aOp=0x7c4972c07080 aVar=0x7c4972c07530 aMem=0x7c4972c06720 pFree=0x7c4972c06720 nOp=26 nOpAlloc=30 nMem=10 nVar=0 nCursor=1 zSql=(null)
+NBEXEC no=51 p=0x7c4972c079e0 aOp=0x7c4972c07080 nOp=26 nOpAlloc=30 pc=0 nMem=10 nVar=0 nCursor=1 zSql=SELECT'INSERT INTO vacuum_7273635c19669052.'||quote(name)||' SELECT*FROM"main".'||quote(name)FROM vacuum_7273635c19669052.sqlite_schema WHERE type='table'AND coalesce(rootpage,1)>0
+NBREADY p=0x7c4972c04b00 aOp=0x7c4972c05dc0 aVar=0x7c4972c06190 aMem=0x7c4972c06190 pFree=(nil) nOp=16 nOpAlloc=30 nMem=4 nVar=0 nCursor=2 zSql=(null)
+NBEXEC no=52 p=0x7c4972c04b00 aOp=0x7c4972c05dc0 nOp=16 nOpAlloc=30 pc=0 nMem=4 nVar=0 nCursor=2 zSql=INSERT INTO vacuum_7273635c19669052.'ft_data' SELECT*FROM"main".'ft_data'
+NBCLEAR p=0x7c4972c04b00 aOp=0x7c4972c05dc0 aVar=0x7c4972c06190 aVar0db=0x7c49730c6000 aMem=0x7c4972c06190 aColName=(nil) nOp=16 nOpAlloc=30 nVar=0 nMem=4 nRes=0 eVdbeState=3 zSql=INSERT INTO vacuum_7273635c19669052.'ft_data' SELECT*FROM"main".'ft_data'
+NBEXEC no=53 p=0x7c4972c079e0 aOp=0x7c4972c07080 nOp=26 nOpAlloc=30 pc=18 nMem=10 nVar=0 nCursor=1 zSql=SELECT'INSERT INTO vacuum_7273635c19669052.'||quote(name)||' SELECT*FROM"main".'||quote(name)FROM vacuum_7273635c19669052.sqlite_schema WHERE type='table'AND coalesce(rootpage,1)>0
+NBREADY p=0x7c4972c04b00 aOp=0x7c4972c05dc0 aVar=0x7c4972c06190 aMem=0x7c4972c06190 pFree=(nil) nOp=16 nOpAlloc=30 nMem=4 nVar=0 nCursor=2 zSql=(null)
+NBEXEC no=54 p=0x7c4972c04b00 aOp=0x7c4972c05dc0 nOp=16 nOpAlloc=30 pc=0 nMem=4 nVar=0 nCursor=2 zSql=INSERT INTO vacuum_7273635c19669052.'ft_idx' SELECT*FROM"main".'ft_idx'
+NBCLEAR p=0x7c4972c04b00 aOp=0x7c4972c05dc0 aVar=0x7c4972c06190 aVar0db=0x7c49730c6000 aMem=0x7c4972c06190 aColName=(nil) nOp=16 nOpAlloc=30 nVar=0 nMem=4 nRes=0 eVdbeState=3 zSql=INSERT INTO vacuum_7273635c19669052.'ft_idx' SELECT*FROM"main".'ft_idx'
+NBEXEC no=55 p=0x7c4972c079e0 aOp=0x7c4972c07080 nOp=26 nOpAlloc=30 pc=18 nMem=10 nVar=0 nCursor=1 zSql=SELECT'INSERT INTO vacuum_7273635c19669052.'||quote(name)||' SELECT*FROM"main".'||quote(name)FROM vacuum_7273635c19669052.sqlite_schema WHERE type='table'AND coalesce(rootpage,1)>0
+NBREADY p=0x7c4972c04b00 aOp=0x7c4972c05dc0 aVar=0x7c4972c06190 aMem=0x7c4972c06190 pFree=(nil) nOp=16 nOpAlloc=30 nMem=4 nVar=0 nCursor=2 zSql=(null)
+NBEXEC no=56 p=0x7c4972c04b00 aOp=0x7c4972c05dc0 nOp=16 nOpAlloc=30 pc=0 nMem=4 nVar=0 nCursor=2 zSql=INSERT INTO vacuum_7273635c19669052.'ft_content' SELECT*FROM"main".'ft_content'
+NBCLEAR p=0x7c4972c04b00 aOp=0x7c4972c05dc0 aVar=0x7c4972c06190 aVar0db=0x7c49730c6000 aMem=0x7c4972c06190 aColName=(nil) nOp=16 nOpAlloc=30 nVar=0 nMem=4 nRes=0 eVdbeState=3 zSql=INSERT INTO vacuum_7273635c19669052.'ft_content' SELECT*FROM"main".'ft_content'
+NBEXEC no=57 p=0x7c4972c079e0 aOp=0x7c4972c07080 nOp=26 nOpAlloc=30 pc=18 nMem=10 nVar=0 nCursor=1 zSql=SELECT'INSERT INTO vacuum_7273635c19669052.'||quote(name)||' SELECT*FROM"main".'||quote(name)FROM vacuum_7273635c19669052.sqlite_schema WHERE type='table'AND coalesce(rootpage,1)>0
+NBREADY p=0x7c4972c04b00 aOp=0x7c4972c05dc0 aVar=0x7c4972c06190 aMem=0x7c4972c06190 pFree=(nil) nOp=16 nOpAlloc=30 nMem=4 nVar=0 nCursor=2 zSql=(null)
+NBEXEC no=58 p=0x7c4972c04b00 aOp=0x7c4972c05dc0 nOp=16 nOpAlloc=30 pc=0 nMem=4 nVar=0 nCursor=2 zSql=INSERT INTO vacuum_7273635c19669052.'ft_docsize' SELECT*FROM"main".'ft_docsize'
+NBCLEAR p=0x7c4972c04b00 aOp=0x7c4972c05dc0 aVar=0x7c4972c06190 aVar0db=0x7c49730c6000 aMem=0x7c4972c06190 aColName=(nil) nOp=16 nOpAlloc=30 nVar=0 nMem=4 nRes=0 eVdbeState=3 zSql=INSERT INTO vacuum_7273635c19669052.'ft_docsize' SELECT*FROM"main".'ft_docsize'
+NBEXEC no=59 p=0x7c4972c079e0 aOp=0x7c4972c07080 nOp=26 nOpAlloc=30 pc=18 nMem=10 nVar=0 nCursor=1 zSql=SELECT'INSERT INTO vacuum_7273635c19669052.'||quote(name)||' SELECT*FROM"main".'||quote(name)FROM vacuum_7273635c19669052.sqlite_schema WHERE type='table'AND coalesce(rootpage,1)>0
+NBREADY p=0x7c4972c04b00 aOp=0x7c4972c05dc0 aVar=0x7c4972c06190 aMem=0x7c4972c06190 pFree=(nil) nOp=16 nOpAlloc=30 nMem=4 nVar=0 nCursor=2 zSql=(null)
+NBEXEC no=60 p=0x7c4972c04b00 aOp=0x7c4972c05dc0 nOp=16 nOpAlloc=30 pc=0 nMem=4 nVar=0 nCursor=2 zSql=INSERT INTO vacuum_7273635c19669052.'ft_config' SELECT*FROM"main".'ft_config'
+NBCLEAR p=0x7c4972c04b00 aOp=0x7c4972c05dc0 aVar=0x7c4972c06190 aVar0db=0x7c49730c6000 aMem=0x7c4972c06190 aColName=(nil) nOp=16 nOpAlloc=30 nVar=0 nMem=4 nRes=0 eVdbeState=3 zSql=INSERT INTO vacuum_7273635c19669052.'ft_config' SELECT*FROM"main".'ft_config'
+NBEXEC no=61 p=0x7c4972c079e0 aOp=0x7c4972c07080 nOp=26 nOpAlloc=30 pc=18 nMem=10 nVar=0 nCursor=1 zSql=SELECT'INSERT INTO vacuum_7273635c19669052.'||quote(name)||' SELECT*FROM"main".'||quote(name)FROM vacuum_7273635c19669052.sqlite_schema WHERE type='table'AND coalesce(rootpage,1)>0
+NBREADY p=0x7c4972c04b00 aOp=0x7c4972c05dc0 aVar=0x7c4972c06270 aMem=0x7c4972c06270 pFree=0x7c4972c06270 nOp=25 nOpAlloc=30 nMem=8 nVar=0 nCursor=2 zSql=(null)
+NBEXEC no=62 p=0x7c4972c04b00 aOp=0x7c4972c05dc0 nOp=25 nOpAlloc=30 pc=0 nMem=8 nVar=0 nCursor=2 zSql=INSERT INTO vacuum_7273635c19669052.'pwn' SELECT*FROM"main".'pwn'
+NBCLEAR p=0x7c4972c04b00 aOp=0x7c4972c05dc0 aVar=0x7c4972c06270 aVar0db=0x7c49730c6000 aMem=0x7c4972c06270 aColName=(nil) nOp=25 nOpAlloc=30 nVar=0 nMem=8 nRes=0 eVdbeState=3 zSql=INSERT INTO vacuum_7273635c19669052.'pwn' SELECT*FROM"main".'pwn'
+NBEXEC no=63 p=0x7c4972c079e0 aOp=0x7c4972c07080 nOp=26 nOpAlloc=30 pc=18 nMem=10 nVar=0 nCursor=1 zSql=SELECT'INSERT INTO vacuum_7273635c19669052.'||quote(name)||' SELECT*FROM"main".'||quote(name)FROM vacuum_7273635c19669052.sqlite_schema WHERE type='table'AND coalesce(rootpage,1)>0
+NBCLEAR p=0x7c4972c079e0 aOp=0x7c4972c07080 aVar=0x7c4972c07530 aVar0db=0x7c49730c6000 aMem=0x7c4972c06720 aColName=0x7c4972c07530 nOp=26 nOpAlloc=30 nVar=0 nMem=10 nRes=1 eVdbeState=3 zSql=SELECT'INSERT INTO vacuum_7273635c19669052.'||quote(name)||' SELECT*FROM"main".'||quote(name)FROM vacuum_7273635c19669052.sqlite_schema WHERE type='table'AND coalesce(rootpage,1)>0
+NBREADY p=0x7c4972c079e0 aOp=0x7c49727f9e00 aVar=0x7c49727fa3e0 aMem=0x7c49727fa3e0 pFree=(nil) nOp=35 nOpAlloc=60 nMem=16 nVar=0 nCursor=2 zSql=(null)
+NBEXEC no=64 p=0x7c4972c079e0 aOp=0x7c49727f9e00 nOp=35 nOpAlloc=60 pc=0 nMem=16 nVar=0 nCursor=2 zSql=INSERT INTO vacuum_7273635c19669052.sqlite_schema SELECT*FROM "main".sqlite_schema WHERE type IN('view','trigger') OR(type='table'AND rootpage=0)
+NBCLEAR p=0x7c4972c079e0 aOp=0x7c49727f9e00 aVar=0x7c49727fa3e0 aVar0db=0x7c49730c6000 aMem=0x7c49727fa3e0 aColName=(nil) nOp=35 nOpAlloc=60 nVar=0 nMem=16 nRes=0 eVdbeState=3 zSql=INSERT INTO vacuum_7273635c19669052.sqlite_schema SELECT*FROM "main".sqlite_schema WHERE type IN('view','trigger') OR(type='table'AND rootpage=0)
+NBCLEAR p=0x7c4973032600 aOp=0x7c497300ac00 aVar=0x7c497300af78 aVar0db=0x600000000000 aMem=0x7c497302a380 aColName=0x7c497303a280 nOp=18 nOpAlloc=25 nVar=2 nMem=7 nRes=1 eVdbeState=1 zSql=SELECT pgno FROM 'main'.'ft_idx' WHERE segid=? AND term<=? ORDER BY term DESC LIMIT 1
+NBCLEAR p=0x7c4973032300 aOp=0x7c497300a400 aVar=0x7c497300a740 aVar0db=0x7c49730c6000 aMem=0x7c497300a740 aColName=0x7c497303a000 nOp=7 nOpAlloc=25 nVar=0 nMem=3 nRes=1 eVdbeState=1 zSql=PRAGMA 'main'.data_version
+NBCLEAR p=0x7c4972c087f0 aOp=0x7c4972c08340 aVar=0x7c4972c08780 aVar0db=0x7c49730c6000 aMem=0x7c4972c08780 aColName=(nil) nOp=5 nOpAlloc=30 nVar=0 nMem=2 nRes=0 eVdbeState=3 zSql=VACUUM main INTO '/tmp/dbaddr-273/run/out_p0_robig.db'

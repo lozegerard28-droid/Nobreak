@@ -1,0 +1,119 @@
+ok   source 3.53.0 : OP_Integer=73, OP_ResultRow=86, OP_Halt=72
+ok   source 3.54.0 (oct.) : OP_Integer=72, OP_ResultRow=85, OP_Halt=71
+ok   source 3.53.0 : pas de champ smimask
+ok   source 3.54.0 (oct.) : champ smimask present (RSI)
+ok   source 3.55.0 telechargee (controle)
+ok   exptest353 : prepare PERSISTENT OK
+ok   exptest353 : expmask=0 nOp=18 nVar=2 nMem=7 nCursor=3
+ok   exptest353 : bind1 expired=0
+ok   exptest353 : step1 rc=100 col=7
+ok   exptest353 : apres reset expmask=0 expired=0
+ok   exptest353 : rebind meme valeur expired=0, step2 rc=100 col=7
+ok   exptest354 : prepare PERSISTENT OK
+ok   exptest354 : expmask=0x1 nOp=18 nVar=2 nMem=7 nCursor=3
+ok   exptest354 : bind1 expired=1
+ok   exptest354 : step1 rc=100 col=7
+ok   exptest354 : apres reset expmask=0x1 expired=0
+ok   exptest354 : rebind meme valeur expired=0, step2 rc=100 col=7
+ok   modele int2 : S=2048 (P 1024 + T 1024), A 120, B 752, C 152
+ok   modele int2 : poslist 809 o, C=98 (max 133), 1 hors C, simulation==S
+ok   modele int2 : slots 0/1/2 = Integer(73), ResultRow(86), Halt(72)
+ok   modele int2 : apCsr[0..2] a T[872..895] = 0
+ok   modele int2 : aVar[0] (Mem 64) db=0x600000000000 szMalloc=0 zMalloc=0 xDel=0 queue=0
+ok   modele int2 : aVar[0] = {u.i=1 (segid), flags=MEM_Int}
+ok   modele int2 : aVar[1] flags=0, db=0x600000000000
+ok   modele int2 : p4type slots 3..17 = -1 (P4_STATIC), min=-1 > -7 (freeP4 non appele)
+ok   modele int4 : S=2048 (P 1024 + T 1024), A 120, B 752, C 152
+ok   modele int4 : poslist 809 o, C=98 (max 133), 1 hors C, simulation==S
+ok   modele int4 : slots 0/1/2 = Integer(73), ResultRow(86), Halt(72)
+ok   modele int4 : apCsr[0..2] a T[872..895] = 0
+ok   modele int4 : aVar[0] (Mem 64) db=0x600000000000 szMalloc=0 zMalloc=0 xDel=0 queue=0
+ok   modele int4 : aVar[0] = {u.i=1 (segid), flags=MEM_Int}
+ok   modele int4 : aVar[1] flags=0, db=0x600000000000
+ok   modele int4 : p4type slots 3..17 = -1 (P4_STATIC), min=-1 > -7 (freeP4 non appele)
+ok   modele halt : S=2048 (P 1024 + T 1024), A 120, B 752, C 152
+ok   modele halt : poslist 809 o, C=90 (max 133), 1 hors C, simulation==S
+ok   modele halt : slot 0 = Halt(72), slots 1..2 = 0x02 (p4type=2)
+ok   modele halt : apCsr[0..2] a T[872..895] = 0
+ok   modele halt : aVar[0] (Mem 64) db=0x600000000000 szMalloc=0 zMalloc=0 xDel=0 queue=0
+ok   modele halt : aVar[0] = {u.i=1 (segid), flags=MEM_Int}
+ok   modele halt : aVar[1] flags=0, db=0x600000000000
+ok   modele halt : p4type slots 3..17 = -1 (P4_STATIC), min=-1 > -7 (freeP4 non appele)
+ok   modele naive : S=2048 (P 1024 + T 1024), A 120, B 752, C 152
+ok   modele naive : poslist 809 o, C=79 (max 138), 1 hors C, simulation==S
+ok   modele naive : slots 0/1/2 = Integer(73), ResultRow(86), Halt(72)
+ok   modele naive : apCsr[0..2] a T[872..895] = 0
+ok   modele naive : aVar[0] (Mem 64) db=0x600000000000 szMalloc=0 zMalloc=0 xDel=0 queue=0
+ok   modele naive : aVar[0] = {u.i=0, flags=0}
+ok   modele naive : aVar[1] flags=0, db=0x600000000000
+ok   modele naive : p4type slots 3..17 = -1 (P4_STATIC), min=-1 > -7 (freeP4 non appele)
+ok   int2 : base + base piegee _vac.db
+ok   int2 : pIdxSelect NBREADY : aVar=aOp+0x380, apCsr=aOp+0x368, nOp=18 nOpAlloc=25 nMem=7 nVar=2 nCursor=3, Mem=64, Op=40
+ok   int2 : un seul XZOVERFLOW (le 2e MATCH sans colset ne deborde pas)
+ok   int2 : XZOVERFLOW 1024 o, voisin vivant req=1000 block=1024
+ok   int2 : voisin = out.p+1024 (aOp du pIdxSelect)
+ok   int2 : tete du voisin == S[1024:1056] (slot 0 forge)
+ok   int2 : NBEXP=0 (aucun reprepare : expmask=0 sur Apple/3.53)
+ok   int2 : 2 NBSEEK pre avec expmask=0 expired=0
+ok   int2 : 1er seek normal rc=100 val=2 iPg=1
+ok   int2 : 2e seek rc=100 val=2 iPg=1 (valeur choisie par la trame)
+ok   int2 : NBOP : opcodes executes depuis le bloc aOp ecrase
+ok   int2 : slot 0 = OP_Integer(73) p1=2 p2=1 p4type=0
+ok   int2 : slot 1 = OP_ResultRow(86) p1=1 p2=1 p4type=0
+ok   int2 : sim_ap rc=0, aucun SIGSEGV, aucun NBSAVEPOINT
+ok   int2 : VACUUM main INTO rc=0
+ok   int2 : finalisation du pIdxSelect : aVar[0].db=0x600000000000, pas de crash
+ok   int2 : table pwn de la base compactee = 3 ligne(s) (attendu 3)
+ok   int4 : base + base piegee _vac.db
+ok   int4 : pIdxSelect NBREADY : aVar=aOp+0x380, apCsr=aOp+0x368, nOp=18 nOpAlloc=25 nMem=7 nVar=2 nCursor=3, Mem=64, Op=40
+ok   int4 : un seul XZOVERFLOW (le 2e MATCH sans colset ne deborde pas)
+ok   int4 : XZOVERFLOW 1024 o, voisin vivant req=1000 block=1024
+ok   int4 : voisin = out.p+1024 (aOp du pIdxSelect)
+ok   int4 : tete du voisin == S[1024:1056] (slot 0 forge)
+ok   int4 : NBEXP=0 (aucun reprepare : expmask=0 sur Apple/3.53)
+ok   int4 : 2 NBSEEK pre avec expmask=0 expired=0
+ok   int4 : 1er seek normal rc=100 val=2 iPg=1
+ok   int4 : 2e seek rc=100 val=4 iPg=2 (valeur choisie par la trame)
+ok   int4 : NBOP : opcodes executes depuis le bloc aOp ecrase
+ok   int4 : slot 0 = OP_Integer(73) p1=4 p2=1 p4type=0
+ok   int4 : slot 1 = OP_ResultRow(86) p1=1 p2=1 p4type=0
+ok   int4 : sim_ap rc=0, aucun SIGSEGV, aucun NBSAVEPOINT
+ok   int4 : VACUUM main INTO rc=0
+ok   int4 : finalisation du pIdxSelect : aVar[0].db=0x600000000000, pas de crash
+ok   int4 : table pwn de la base compactee = 2 ligne(s) (attendu 2)
+ok   halt : base + base piegee _vac.db
+ok   halt : pIdxSelect NBREADY : aVar=aOp+0x380, apCsr=aOp+0x368, nOp=18 nOpAlloc=25 nMem=7 nVar=2 nCursor=3, Mem=64, Op=40
+ok   halt : un seul XZOVERFLOW (le 2e MATCH sans colset ne deborde pas)
+ok   halt : XZOVERFLOW 1024 o, voisin vivant req=1000 block=1024
+ok   halt : voisin = out.p+1024 (aOp du pIdxSelect)
+ok   halt : tete du voisin == S[1024:1056] (slot 0 forge)
+ok   halt : NBEXP=0 (aucun reprepare : expmask=0 sur Apple/3.53)
+ok   halt : 2 NBSEEK pre avec expmask=0 expired=0
+ok   halt : 1er seek normal rc=100 val=2 iPg=1
+ok   halt : 2e seek rc=101 val=-1 iPg=1 (SQLITE_DONE via OP_Halt)
+ok   halt : NBOP : opcodes executes depuis le bloc aOp ecrase
+ok   halt : slot 0 = Halt(72) p1=0 p2=0
+ok   halt : sim_ap rc=0, aucun SIGSEGV, aucun NBSAVEPOINT
+ok   halt : VACUUM main INTO rc=0
+ok   halt : finalisation du pIdxSelect : aVar[0].db=0x600000000000, pas de crash
+ok   halt : table pwn de la base compactee = 3 ligne(s) (attendu 3)
+ok   naive : base + base piegee _vac.db
+ok   naive : pIdxSelect NBREADY : aVar=aOp+0x380, apCsr=aOp+0x368, nOp=18 nOpAlloc=25 nMem=7 nVar=2 nCursor=3, Mem=64, Op=40
+ok   naive : un seul XZOVERFLOW (le 2e MATCH sans colset ne deborde pas)
+ok   naive : XZOVERFLOW 1024 o, voisin vivant req=1000 block=1024
+ok   naive : voisin = out.p+1024 (aOp du pIdxSelect)
+ok   naive : tete du voisin == S[1024:1056] (slot 0 forge)
+ok   naive : NBEXP=0 (aucun reprepare : expmask=0 sur Apple/3.53)
+ok   naive : 2 NBSEEK pre avec expmask=0 expired=0
+ok   naive : 1er seek normal rc=100 val=2 iPg=1
+ok   naive : 2e seek rc=100 val=2 iPg=1 (valeur choisie par la trame)
+ok   naive : NBOP : opcodes executes depuis le bloc aOp ecrase
+ok   naive : slot 0 = OP_Integer(73) p1=2 p2=1 p4type=0
+ok   naive : slot 1 = OP_ResultRow(86) p1=1 p2=1 p4type=0
+ok   naive : sim_ap rc=0, aucun SIGSEGV, aucun NBSAVEPOINT
+ok   naive : VACUUM main INTO rc=0
+ok   naive : finalisation du pIdxSelect : aVar[0].db=0x600000000000, pas de crash
+ok   naive : table pwn de la base compactee = 3 ligne(s) (attendu 3)
+ok   controle 3.55.0 : VACUUM rejete (Error in 2nd command line argument: fts5: corruption in table "ft", rc=1)
+
+== ALL OK
