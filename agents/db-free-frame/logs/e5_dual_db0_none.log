@@ -1,0 +1,69 @@
+NBI4 prot=none fill=(zero)
+NBI4 addr1=0x600000000000 len=0x1000 prot1=ro fill1=(zero)
+NBEXEC no=1 p=0x77af4aa087f0 aOp=0x77af4aa08340 nOp=5 nOpAlloc=30 pc=0 nMem=2 nVar=0 nCursor=0 ro=0 reader=1 nAct=1 nWr=1 zSql=VACUUM main INTO '/tmp/db-free-frame/run/e5_out.db'
+NBSETSTR pMem=0x77af4af81b40 db=0x77af4af81000 n=6 enc=0 xDel=(nil) flags=4
+NBSETSTR_ILIMIT pMem=0x77af4af81b40 db=0x77af4af81000 iLimit=1000000000
+NBSETSTR pMem=0x77af4aebd6c0 db=0x77af4af81000 n=6 enc=0 xDel=(nil) flags=4
+NBSETSTR_ILIMIT pMem=0x77af4aebd6c0 db=0x77af4af81000 iLimit=1000000000
+NBSETSTR pMem=0x77af4af81b40 db=0x77af4af81000 n=6 enc=0 xDel=(nil) flags=4
+NBSETSTR_ILIMIT pMem=0x77af4af81b40 db=0x77af4af81000 iLimit=1000000000
+NBSETSTR pMem=0x77af4af81b40 db=0x77af4af81000 n=6 enc=0 xDel=(nil) flags=4
+NBSETSTR_ILIMIT pMem=0x77af4af81b40 db=0x77af4af81000 iLimit=1000000000
+NBSETSTR pMem=0x77af4aebd6c0 db=0x77af4af81000 n=6 enc=0 xDel=(nil) flags=4
+NBSETSTR_ILIMIT pMem=0x77af4aebd6c0 db=0x77af4af81000 iLimit=1000000000
+NBSETSTR pMem=0x77af4af057c0 db=0x77af4af81000 n=6 enc=0 xDel=(nil) flags=4
+NBSETSTR_ILIMIT pMem=0x77af4af057c0 db=0x77af4af81000 iLimit=1000000000
+NBSETSTR pMem=0x77af4aec5fc0 db=0x77af4af81000 n=6 enc=0 xDel=(nil) flags=1
+NBSETSTR_ILIMIT pMem=0x77af4aec5fc0 db=0x77af4af81000 iLimit=1000000000
+NBTOOBIG p=0x77af4aec5f80 db=0x77af4af81000 flags=4 n=0
+NBTOOBIG p=0x77af4aec5fc0 db=0x77af4af81000 flags=2010 n=6
+XZOVERFLOW rowid=1 out.p=0x77af4aec5800 out.n=1024 nSpace=1024 block=1024 zone=tiny chunk=23 bidx=2 len=1024 write_end=2048 beyond_block=1024 src_head=4900000002000000010000000000000000000000000000000000000000000000
+XZREPORT next seq=4057 alive=1 ptr=0x77af4aec5c00 req=1000 block=1024 zone=tiny chunk=23 bidx=3 delta=1024 head=4900000002000000010000000000000000000000000000000000000000000000
+NBVMREL p=0x77af4aec5f80 db=0x700000000000 flags=4 sz=0
+NBSETINT pMem=0x77af4aec5f80 db=0x700000000000 flags=1 sz=0 val=1
+NBVMREL p=0x77af4aec5fc0 db=0x600000000000 flags=0 sz=0
+NBSETSTR pMem=0x77af4aec5fc0 db=0x600000000000 n=6 enc=0 xDel=(nil) flags=1
+NBSETSTR_ILIMIT pMem=0x77af4aec5fc0 db=0x600000000000 iLimit=0
+NBERRTOPARSER db=0x600000000000 errCode=18
+NBOP n=1 aOp=0x77af4aec5c00 slot=0 op=73 p4t=0 p5=0 p1=2 p2=1 p3=0
+NBOP n=2 aOp=0x77af4aec5c00 slot=1 op=86 p4t=0 p5=0 p1=1 p2=1 p3=0
+NBVMREL p=0x77af4aec5fc0 db=0x600000000000 flags=1 sz=0
+NBTOOBIG p=0x77af4aa076f0 db=0x77af4af81000 flags=2 n=9
+NBVMCLEAR p=0x77af4aa07670 db=0x77af4af81000 flags=201 sz=128 zMalloc=0x77af4aa0ac20
+NBTOOBIG p=0x77af4aa07670 db=0x77af4af81000 flags=2 n=9
+NBVMCLEAR p=0x77af4aa076f0 db=0x77af4af81000 flags=201 sz=128 zMalloc=0x77af4aa0a4a0
+NBTOOBIG p=0x77af4aa076f0 db=0x77af4af81000 flags=2 n=8
+NBVMCLEAR p=0x77af4aa07670 db=0x77af4af81000 flags=201 sz=128 zMalloc=0x77af4aa0a320
+NBTOOBIG p=0x77af4aa07670 db=0x77af4af81000 flags=2 n=8
+NBVMCLEAR p=0x77af4aa076f0 db=0x77af4af81000 flags=201 sz=128 zMalloc=0x77af4aa0b020
+NBTOOBIG p=0x77af4aa076f0 db=0x77af4af81000 flags=2 n=12
+NBVMCLEAR p=0x77af4aa07670 db=0x77af4af81000 flags=201 sz=128 zMalloc=0x77af4aa0a4a0
+NBTOOBIG p=0x77af4aa07670 db=0x77af4af81000 flags=2 n=12
+NBVMCLEAR p=0x77af4aa076f0 db=0x77af4af81000 flags=201 sz=128 zMalloc=0x77af4aa0b3a0
+NBTOOBIG p=0x77af4aa076f0 db=0x77af4af81000 flags=2 n=12
+NBVMCLEAR p=0x77af4aa07670 db=0x77af4af81000 flags=201 sz=128 zMalloc=0x77af4aa0b020
+NBTOOBIG p=0x77af4aa07670 db=0x77af4af81000 flags=2 n=12
+NBVMCLEAR p=0x77af4aa076f0 db=0x77af4af81000 flags=201 sz=128 zMalloc=0x77af4aa0a420
+NBTOOBIG p=0x77af4aa076f0 db=0x77af4af81000 flags=2 n=11
+NBVMCLEAR p=0x77af4aa07670 db=0x77af4af81000 flags=201 sz=128 zMalloc=0x77af4aa0b3a0
+NBTOOBIG p=0x77af4aa07670 db=0x77af4af81000 flags=2 n=11
+NBVMCLEAR p=0x77af4aa076f0 db=0x77af4af81000 flags=201 sz=128 zMalloc=0x77af4aa0ae20
+NBTOOBIG p=0x77af4aa076f0 db=0x77af4af81000 flags=2 n=5
+NBVMCLEAR p=0x77af4aa07670 db=0x77af4af81000 flags=201 sz=128 zMalloc=0x77af4aa0a420
+NBTOOBIG p=0x77af4aa07670 db=0x77af4af81000 flags=2 n=5
+NBRELMEM p=0x77af4aec5f80 N=2 db=0x700000000000
+SIMSEGV sig=11 addr=0x700000000318 rip=0x421adf
+/tmp/db-free-frame/sim_dbg[0x4068d5]
+/lib/x86_64-linux-gnu/libc.so.6(+0x45330)[0x77af4b0ca330]
+/tmp/db-free-frame/sim_dbg[0x421adf]
+/tmp/db-free-frame/sim_dbg[0x425301]
+/tmp/db-free-frame/sim_dbg(sqlite3_finalize+0x44)[0x4826df]
+/tmp/db-free-frame/sim_dbg[0x485356]
+/tmp/db-free-frame/sim_dbg[0x485424]
+/tmp/db-free-frame/sim_dbg[0x485452]
+/tmp/db-free-frame/sim_dbg[0x420729]
+/tmp/db-free-frame/sim_dbg[0x4207a7]
+/tmp/db-free-frame/sim_dbg[0x424e61]
+/tmp/db-free-frame/sim_dbg[0x49f00c]
+/tmp/db-free-frame/sim_dbg[0x4a6182]
+/tmp/db-free-frame/sim_dbg(sqlite3_step+0x306)[0x4a8296]

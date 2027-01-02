@@ -1,0 +1,27 @@
+ok   27.3 libsqlite3 sha256 9e269802... (identique 27.3.1)
+ok   0x19e793134 : ldr x22, [x19, #0x18]
+ok   0x19e793138 : cbz x22, #0x19e7931b8
+ok   0x19e79313c : ldrsw x24, [x22, #0x88]
+ok   0x19e793164 : cmp x21, x24
+ok   0x19e793168 : b.le #0x19e7931f8
+ok   0x19e7931b8 : mov w24, #0xfffd
+ok   0x19e7931bc : movk w24, #0x7fff, lsl #16
+ok   0x19e793428 : ldr x8, [x19, #0x18]
+ok   0x19e79342c : cbz x8, #0x19e793460
+ok   0x19e793430 : ldr x8, [x8, #0x158]
+ok   0x19e793438 : cbz x8, #0x19e7934b4
+ok   0x19e79343c : str w0, [x8, #0x18]
+ok   0x19e793448 : str w9, [x8, #0x34]
+ok   0x19e80678c : ldr x21, [x19, #0x80]
+ok   0x19e806790 : cbz x21, #0x19e806820
+ok   0x19e806794 : ldr w8, [x19, #0x20]
+ok   0x19e806798 : cbz w8, #0x19e806820
+ok   0x19e8067a4 : ldr x22, [x21, #0x18]
+ok   0x19e8067a8 : ldr x8, [x22, #0x338]
+ok   0x19e8067ac : cbnz x8, #0x19e8067c4
+ok   0x19e8067b8 : add x21, x21, #0x40
+ok   0x19e8067c4 : ldr w8, [x21, #0x20]
+ok   0x19e8067c8 : cbz w8, #0x19e8067b8
+ok   0x19e8067cc : ldr x1, [x21, #0x28]
+
+== STATIC ALL OK

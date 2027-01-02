@@ -1,0 +1,35 @@
+== statique 27.3
+ok   statique 27.3 : 25 instructions verifiees (SetStr +0x88, TOOBIG pParse +0x158 ecrit +0x18/+0x34, releaseMemArray +0x338, nVar==0 saute, aVar stride 0x40)
+== modele
+ok   modele controle : aVar[0].db = aVar[1].db = 0x600000000000 (nCol=168)
+ok   modele controle : C=98 (max 133), poslist 809 o, a=4, v0=133
+ok   modele double db : aVar[0].db=0x700000000000, aVar[1].db=0x600000000000 (nCol=168, C=93 maxC=126 a=4 v0=117)
+ok   modele queue (controle) : mn=-133, min_ncol=134, dmax=96
+ok   modele queue (aVar[1].db=0) : mn=-203, min_ncol=204 (>168)
+ok   modele aVar[1].db=0 nCol=168 : rejete (nCol>=204 requis)
+ok   modele aVar[1].db=0 nCol=160 : rejete
+ok   modele aVar[1].db=0 nCol=204 : trame construite (a=4 v0=203 C=133)
+ok   modele aVar[0].db=0 nCol=168 : rejete (nCol>=230 requis)
+ok   modele aVar[0].db=0 nCol=204 : rejete (nCol>=230 requis)
+ok   modele pointeurs aleatoires (20000/famille) encodables nCol<=168 : heap 0x6000..=0, heap 0x10..=588 (2.94%), dsc=2 (0.01%)
+== labo (sim_dbg, NB_DBTRACE=1)
+ok   bases generees : ctrl (nCol=168, db0=db1=0x6000..), dual (db0=0x7000.., db1=0x6000..), db1zero (nCol=204) ; select ctrl=380 o, dual=365 o
+ok   e1 controle : NBSETSTR_ILIMIT aVar[1].db=0x600000000000 iLimit=0 (lecture db+0x88 = 0)
+ok   e1 controle : NBERRTOPARSER db=0x600000000000 errCode=18 (lecture db+0x158 = 0 -> rc 18, pas d'ecriture)
+ok   e1 controle : NBOP 73 p1=2 p2=1 puis 86 p1=1 p2=1 (programme forge)
+ok   e1 controle : releaseMemArray N=2, db=aVar[0].db, lecture db+0x338 = 0
+ok   e1 controle : bind_int (NBSETINT) sur aVar[0] : db non dereference
+ok   e1 controle : VACUUM rc=0, pwn 3 lignes
+ok   e2 PROT_NONE : SIGSEGV a 0x600000000088 depuis sqlite3_bind_blob, avant tout NBOP (1re lecture = aLimit, aVar[1].db)
+ok   e3 page 0xff : aLimit=-1 -> TOOBIG -> pParse=0xffff.. -> ECriture pParse->rc (+0x18) -> SIGSEGV a 0x17 (avant NBOP)
+ok   e4 page 0x01 : aLimit=16843009 >= nTerm, pas de lecture pParse, NBOP 73/86 executes
+ok   e4 page 0x01 : pnBytesFreed non nul -> branche SET (boucle szMalloc seul), VACUUM rc=0, pwn 3
+ok   e5 dual : NBOP 73/86 executes (aVar[1].db=0x6000.. lue, aVar[0].db non lue avant la finalisation)
+ok   e5 dual : releaseMemArray (sqlite3_finalize) db=aVar[0].db=0x700000000000 -> SIGSEGV a 0x700000000318 (offset 0x318 = pnBytesFreed du binaire labo) : aVar[0].db n'est lue qu'ici
+ok   e6 dual : aVar[1].db PROT_NONE -> SIGSEGV a 0x600000000088 (aLimit) ; aVar[0].db (0x7000.. lisible) n'est pas lue a +0x88
+ok   e7 dual fill 0x01 : pages non nulles -> NBOP 73/86, pnBytesFreed=0x0101.. (SET), VACUUM rc=0, pwn 3
+ok   e8 dual mix : db0 zero (pn=0 -> ZERO), db1 0x01 (aLimit grand, pas de pParse) -> NBOP 73/86, VACUUM rc=0, pwn 3
+ok   e9 dual : aLimit=-1 (db1 0xff) -> TOOBIG -> pParse=0xffff.. -> ecriture pParse->rc -> SIGSEGV a 0x17
+ok   e10 aVar[1].db=0 nCol=204 : XZREPORT next=fresh, aucun NBOP, VACUUM rc=0, pwn 3 (trame valide mais l'aOp n'est pas voisin)
+
+== ALL OK

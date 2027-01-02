@@ -1,0 +1,99 @@
+ok   - RAPPORT.md present et non vide
+ok   - section: ## 0.
+ok   - section: ## 1.
+ok   - section: ## 2.
+ok   - section: ## 3.
+ok   - section: ## 4.
+ok   - section: ## 5.
+ok   - section: ## 6.
+ok   - section: ## 7.
+ok   - section: ## 8.
+ok   - section: ## 9.
+ok   - mot-cle: 27.3.1
+ok   - mot-cle: 24C101
+ok   - mot-cle: 27.3.2
+ok   - mot-cle: 27.4 bêta 2
+ok   - mot-cle: 24D5036l
+ok   - mot-cle: 27.2.1
+ok   - mot-cle: libsqlite3
+ok   - mot-cle: d0wnp0ur
+ok   - mot-cle: CVE-2026-132519
+ok   - mot-cle: sl0pra1n
+ok   - mot-cle: CVE-2026-145459
+ok   - mot-cle: acheong08
+ok   - mot-cle: tc4dy
+ok   - mot-cle: BackupAgent2
+ok   - mot-cle: paci0
+ok   - mot-cle: Terminus
+ok   - mot-cle: SPTM
+ok   - mot-cle: TrollStore
+ok   - mot-cle: hotd0g
+ok   - mot-cle: GestaltX
+ok   - mot-cle: Cyanide
+ok   - mot-cle: Penumbra
+ok   - mot-cle: Liter8
+ok   - mot-cle: Facet
+ok   - mot-cle: 24C69
+ok   - mot-cle: 24B156
+ok   - mot-cle: CVE-2026-162672
+ok   - mot-cle: CVE-2026-162442
+ok   - mot-cle: CVE-2026-162312
+ok   - mot-cle: 3.55.0
+ok   - mot-cle: 3.55.1
+ok   - mot-cle: tabIsReadOnly
+ok   - mot-cle: DBCONFIG_DEFENSIVE
+ok   - mot-cle: sqlite3ReadOnlyShadowTables
+ok   - mot-cle: nVdbeExec
+ok   - mot-cle: delete.c
+ok   - mot-cle: d2708a67f8a1
+ok   - mot-cle: 072c06af7c7b17bb5
+ok   - mot-cle: shadowname.test
+ok   - mot-cle: KEV
+ok   - nouveaute: 2.0.14
+ok   - nouveaute: beta-12
+ok   - nouveaute: beta-12-dynamic-diag
+ok   - nouveaute: 6d55f501ce
+ok   - nouveaute: 244f8b4e29
+ok   - nouveaute: 3fa90598ae
+ok   - nouveaute: f9884ece39
+ok   - nouveaute: 78a6e01939
+ok   - nouveaute: 9e269802
+ok   - nouveaute: api.ipsw.me
+ok   - nouveaute: Ostorlab
+ok   - nouveaute: aucune PR #70 orientée 27.3
+ok   - nouveaute: merged: false
+ok   - directive d367d03 citee
+ok   - mention aucun test telephone
+ok   - etat: aucun jailbreak public 27.3.1
+ok   - TrollStore: iOS 27.x non supporte
+ok   - revendication iCloud marquee non verifiee
+ok   - Liter8: profils 27.3.1 experimentaux
+ok   - correctifs trunk seulement mentionnes
+ok   - au moins 45 URL uniques (77)
+ok   - source: developer.apple.com/news/releases
+ok   - source: support.apple.com/en-us/100100
+ok   - source: api.ipsw.me/v4/device/iPhone14,2?type=ipsw
+ok   - source: sqlite.org/bugs/forumpost/ef72949a5d
+ok   - source: github.com/sqlite/sqlite/commit/d2708a67f8a10270ad563b2f21933a4caf580bcb
+ok   - source: github.com/sqlite/sqlite/commit/d2708a67f8a10270ad563b2f21933a4caf580bcb.diff
+ok   - source: sqlite.org/src/info/072c06af7c7b17bb5
+ok   - source: sqlite.org/src/timeline?y=ci&n=25
+ok   - source: www.cve.org/CVERecord?id=CVE-2026-162672
+ok   - source: www.cve.org/CVERecord?id=CVE-2026-162442
+ok   - source: www.cve.org/CVERecord?id=CVE-2026-162312
+ok   - source: www.sqlite.org/changes.html
+ok   - source: github.com/acheong08/CVE-2026-145459
+ok   - source: api.github.com/repos/acheong08/CVE-2026-145459/commits
+ok   - source: github.com/Revealer-team/Terminus/pull/69
+ok   - source: api.github.com/repos/Revealer-team/Terminus/pulls/69
+ok   - source: github.com/kolbicz/Cyanide-terminus/releases/tag/beta-12
+ok   - source: github.com/kolbicz/Cyanide-terminus/releases/tag/beta-12-dynamic-diag
+ok   - source: github.com/Xplo8E/Liter8/releases/tag/v0.4.2
+ok   - source: github.com/huami1314/Facet/releases/tag/v0.4.12
+ok   - source: github.com/opa334/TrollStore
+ok   - source: blog.ostorlab.co/ios-27-safari-exploit-kit-d0wnp0ur-cve-2026-132519.html
+ok   - source: securityaffairs.com/207043
+ok   - source: iverify.com/blog/attackers-build-d0wnp0ur-ios-27-exploit-kit
+----
+URL uniques: 77
+ALL OK

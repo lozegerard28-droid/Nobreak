@@ -1,0 +1,1 @@
+echantillon 20000 par famille : 0x6000.. 16-al = 0 ; 0x0000010.. 256-al = 588 ; dsc 0x180000000.. = 2 encodable(s) a nCol<=168

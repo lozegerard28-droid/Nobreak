@@ -1,0 +1,38 @@
+ok   varint_probe 3.53.0 : getvarint32(E4 01) = 12801
+ok   good168.txt : 7480 adresses (par bloc B 1..5 : 1953/1703/1475/1268/1081)
+ok   les 7480 adresses : tail_stats ok, delta<=169, min_ncol<=168, v0 sans 1
+ok   recalcul goodset.analyse(168) == data/good168.txt (7480 adresses)
+ok   0x181000000 : min_ncol 131, dmax 129, dans le bon ensemble
+ok   0x181000015 (min_ncol 167, bon) / 0x181000016 (min_ncol 169, hors ensemble)
+ok   0x275268100 (candidat vague 33) : min_ncol 439, hors ensemble nCol<=168
+ok   0x281000000 : min_ncol 133, dans le bon ensemble
+ok   trame 0x181000000 identique a nCol=131 et 168 (a=4 v0=97 maxC=130, poslist 809 o)
+ok   trame 0x281000000 construite a nCol=160 (maxC=132, poslist 809 o)
+ok   trame 0x275268100 construite a nCol=439 (C=168, maxC=438)
+ok   trame 0x275268100 impossible a nCol=438
+ok   bandes statiques atteignables (slide <= 0x30000000) : [0x180000000,0x181130001] et [0x251000000,0x281120001] seulement
+ok   exemples : libobjc 0x180448000 et kernel 0x26cd04000 atteignables ; Foundation 0x181733d3e et A0 0x1e4154c08 non (hors bandes)
+ok   data/slide_candidates_168.txt : 2021 slides couverts (1 candidat/slide), arithmetique static+slide=runtime ok, runtime dans le bon ensemble
+ok   exemple slide 0xbb8000 : libobjc.A.dylib __TEXT static 0x180448000 -> 0x181000000 (min_ncol 131)
+ok   exemple slide 0x142fc000 : libsystem_darwin __AUTH_CONST static 0x26cd04000 -> 0x281000000 (min_ncol 133 ; meme plage zero dans libsystem_kernel)
+ok   libobjc.A.dylib : 0x180448000 dans une plage zero >= 0x340 (relu)
+ok   libsystem_kernel.dylib : 0x26cd04000 dans une plage zero >= 0x340 (relu)
+ok   rescan libobjc (40 slides) et libsystem_kernel (56 slides) : identique au gel
+ok   nCol=168 : page zero PROT_READ mappee a 0x181000000 (mmap-ro)
+ok   nCol=168 : un XZOVERFLOW 1024 o, src_head = S[1024:1056] (slot 0 forge)
+ok   nCol=168 : voisin vivant = out.p+1024 (aOp du pIdxSelect), tete = S[1024:1056]
+ok   nCol=168 : NBOP slot 0 = OP_Integer(73) p1=2 p2=1 p4type=0
+ok   nCol=168 : NBOP slot 1 = OP_ResultRow(86) p1=1 p2=1 p4type=0
+ok   nCol=168 : NBEXP=0 (aucun reprepare), aucun SIGSEGV
+ok   nCol=168 : VACUUM main INTO rc=0
+ok   nCol=168 : finalisation pIdxSelect avec aVar[0].db=0x181000000
+ok   nCol=168 : pwn = 3 lignes dans la base compactee
+ok   controle nCol=131 meme adresse : out = aOp+1024, voisin neuf, aucun NBOP, VACUUM rc=0, pwn=3
+ok   controle nCol=158 : voisin vivant mais aucun NBOP (autre aOp vivant)
+ok   candidat B=2 nCol=160 (0x281000000) : NBOP Integer(73) puis ResultRow(86)
+ok   nCol=160 0x281000000 : VACUUM rc=0, finalisation aVar[0].db=0x281000000
+ok   nCol=160 0x281000000 : pwn = 3 lignes
+ok   controle 3.55.0 : VACUUM rejete (corruption in table)
+ok   nCol=439 0x275268100 : un XZOVERFLOW, out = aOp+1024, voisin neuf, aucun NBOP, VACUUM rc=0, pwn=3
+
+== ALL OK

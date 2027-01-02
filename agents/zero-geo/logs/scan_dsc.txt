@@ -1,0 +1,167 @@
+good addresses=7480  libs=159  zero_runs=1949  (run,g,slide) pairs=281422
+sliderange 0..0x30000000 step 0x4000 -> 49153 slides; covered=2021 (4.1%)
+  ARKit                              runs=3    slides=38    best: min_ncol=133 __AUTH_CONST 0x13754000 static=0x26d8ac000 g=0x281000000
+  AVFAudio                           runs=7    slides=0
+  AVFoundation                       runs=3    slides=19    best: min_ncol=133 __DATA_CONST 0x17e58000 static=0x2691a8000 g=0x281000000
+  AVKit                              runs=12   slides=0
+  Accelerate                         runs=2    slides=0
+  Accessibility                      runs=6    slides=0
+  Accounts                           runs=7    slides=0
+  AppIntents                         runs=18   slides=0
+  AppSupport                         runs=7    slides=0
+  AppleAccount                       runs=14   slides=0
+  AssistantServices                  runs=8    slides=0
+  AudioToolbox                       runs=7    slides=0
+  AuthKit                            runs=7    slides=0
+  AuthenticationServices             runs=11   slides=0
+  BackgroundTasks                    runs=6    slides=0
+  BaseBoard                          runs=7    slides=0
+  BulletinBoard                      runs=6    slides=39    best: min_ncol=133 __AUTH_CONST 0x12864000 static=0x26e79c000 g=0x281000000
+  CFNetwork                          runs=7    slides=0
+  CallKit                            runs=7    slides=0
+  ClassKit                           runs=6    slides=51    best: min_ncol=133 __DATA 0xdd3c000 static=0x2732c4000 g=0x281000000
+  CloudKit                           runs=14   slides=0
+  Contacts                           runs=9    slides=0
+  ContactsUI                         runs=15   slides=0
+  CoreAudio                          runs=8    slides=86    best: min_ncol=133 __AUTH 0xa69c000 static=0x276964000 g=0x281000000
+  CoreBluetooth                      runs=7    slides=79    best: min_ncol=133 __AUTH 0xa9b0000 static=0x276650000 g=0x281000000
+  CoreData                           runs=9    slides=0
+  CoreDuet                           runs=6    slides=0
+  CoreFoundation                     runs=102  slides=118   best: min_ncol=131 __TEXT 0x6bc000 static=0x180944000 g=0x181000000
+  CoreGraphics                       runs=12   slides=0
+  CoreHaptics                        runs=6    slides=62    best: min_ncol=133 __AUTH_CONST 0x15068000 static=0x26bf98000 g=0x281000000
+  CoreImage                          runs=6    slides=0
+  CoreLocation                       runs=7    slides=0
+  CoreMIDI                           runs=6    slides=81    best: min_ncol=133 __AUTH_CONST 0x1363c000 static=0x26d9c4000 g=0x281000000
+  CoreML                             runs=9    slides=0
+  CoreMedia                          runs=12   slides=0
+  CoreMotion                         runs=7    slides=0
+  CoreNFC                            runs=8    slides=96    best: min_ncol=133 __AUTH 0xa4ac000 static=0x276b54000 g=0x281000000
+  CoreSpotlight                      runs=9    slides=0
+  CoreTelephony                      runs=6    slides=0
+  CoreText                           runs=35   slides=0
+  CoreUtils                          runs=7    slides=0
+  CoreVideo                          runs=9    slides=0
+  CryptoKit                          runs=10   slides=0
+  EventKit                           runs=11   slides=0
+  EventKitUI                         runs=9    slides=0
+  FileProvider                       runs=7    slides=0
+  Foundation                         runs=465  slides=0
+  FrontBoard                         runs=7    slides=0
+  GLKit                              runs=6    slides=46    best: min_ncol=133 __DATA_CONST 0x17df4000 static=0x26920c000 g=0x281000000
+  GameController                     runs=9    slides=0
+  GameKit                            runs=7    slides=107   best: min_ncol=133 __AUTH 0xa488000 static=0x276b78000 g=0x281000000
+  GameplayKit                        runs=7    slides=50    best: min_ncol=133 __DATA 0xdc78000 static=0x273388000 g=0x281000000
+  HealthKit                          runs=18   slides=0
+  HomeKit                            runs=14   slides=0
+  ImageIO                            runs=10   slides=0
+  InstallCoordination                runs=6    slides=0
+  Intents                            runs=7    slides=0
+  IntentsUI                          runs=7    slides=0
+  InternationalSupport               runs=7    slides=0
+  JavaScriptCore                     runs=44   slides=0
+  LocalAuthentication                runs=7    slides=0
+  MapKit                             runs=9    slides=0
+  MediaPlayer                        runs=7    slides=0
+  MediaToolbox                       runs=9    slides=0
+  MessageUI                          runs=10   slides=0
+  Metal                              runs=7    slides=0
+  MetalKit                           runs=7    slides=122   best: min_ncol=133 __AUTH 0xa458000 static=0x276ba8000 g=0x281000000
+  MetalPerformanceShaders            runs=4    slides=44    best: min_ncol=133 __AUTH_CONST 0x132dc000 static=0x26dd24000 g=0x281000000
+  MobileAsset                        runs=7    slides=0
+  MobileBackup                       runs=5    slides=51    best: min_ncol=133 __DATA 0xe900000 static=0x272700000 g=0x281000000
+  MobileDeviceLink                   runs=6    slides=0
+  MobileInstallation                 runs=6    slides=0
+  MobileKeyBag                       runs=7    slides=0
+  ModelIO                            runs=9    slides=35    best: min_ncol=133 __AUTH_CONST 0x132c0000 static=0x26dd40000 g=0x281000000
+  MultipeerConnectivity              runs=5    slides=85    best: min_ncol=133 __AUTH_CONST 0x132b8000 static=0x26dd48000 g=0x281000000
+  NaturalLanguage                    runs=6    slides=0
+  Network                            runs=19   slides=0
+  NetworkExtension                   runs=6    slides=0
+  OpenGLES                           runs=6    slides=87    best: min_ncol=133 __AUTH_CONST 0x13294000 static=0x26dd6c000 g=0x281000000
+  PDFKit                             runs=7    slides=0
+  PassKit                            runs=3    slides=50    best: min_ncol=133 __DATA_CONST 0x17c48000 static=0x2693b8000 g=0x281000000
+  PencilKit                          runs=12   slides=0
+  PersistentConnection               runs=5    slides=0
+  Photos                             runs=7    slides=0
+  PhotosUI                           runs=8    slides=0
+  Preferences                        runs=10   slides=0
+  ProtectedCloudStorage              runs=7    slides=0
+  PrototypeTools                     runs=6    slides=101   best: min_ncol=133 __AUTH 0xa714000 static=0x2768ec000 g=0x281000000
+  QuartzCore                         runs=10   slides=0
+  QuickLook                          runs=10   slides=95    best: min_ncol=133 __AUTH 0xa448000 static=0x276bb8000 g=0x281000000
+  QuickLookThumbnailing              runs=6    slides=60    best: min_ncol=133 __AUTH_CONST 0x161c4000 static=0x26ae3c000 g=0x281000000
+  RealityFoundation                  runs=16   slides=186   best: min_ncol=133 __AUTH_CONST 0x16bc4000 static=0x26a43c000 g=0x281000000
+  RealityKit                         runs=9    slides=99    best: min_ncol=133 __AUTH 0xa990000 static=0x276670000 g=0x281000000
+  ReplayKit                          runs=5    slides=46    best: min_ncol=133 __AUTH_CONST 0x1325c000 static=0x26dda4000 g=0x281000000
+  RunningBoardServices               runs=7    slides=0
+  SafariServices                     runs=7    slides=0
+  SceneKit                           runs=7    slides=74    best: min_ncol=133 __AUTH 0xa434000 static=0x276bcc000 g=0x281000000
+  ScreenTime                         runs=7    slides=114   best: min_ncol=133 __AUTH 0xa434000 static=0x276bcc000 g=0x281000000
+  Security                           runs=6    slides=0
+  Speech                             runs=13   slides=0
+  SpringBoardServices                runs=7    slides=0
+  SpriteKit                          runs=20   slides=119   best: min_ncol=133 __AUTH_CONST 0x1315c000 static=0x26dea4000 g=0x281000000
+  StoreKit                           runs=13   slides=0
+  StreamingZip                       runs=6    slides=41    best: min_ncol=133 __DATA 0xf7c8000 static=0x271838000 g=0x281000000
+  SwiftUI                            runs=94   slides=0
+  SystemConfiguration                runs=5    slides=0
+  TextInput                          runs=6    slides=0
+  TextToSpeech                       runs=16   slides=0
+  UIKit                              runs=2    slides=14    best: min_ncol=141 __TEXT 0x2bbd4000 static=0x25542c600 g=0x281000600
+  UIKitServices                      runs=5    slides=0
+  UniformTypeIdentifiers             runs=7    slides=0
+  UserManagement                     runs=7    slides=0
+  UserNotifications                  runs=7    slides=0
+  VideoToolbox                       runs=8    slides=0
+  Vision                             runs=16   slides=0
+  VisionKit                          runs=7    slides=83    best: min_ncol=133 __AUTH_CONST 0x130cc000 static=0x26df34000 g=0x281000000
+  WebKit                             runs=10   slides=0
+  WidgetKit                          runs=22   slides=0
+  libMobileGestalt.dylib             runs=23   slides=0
+  libSystem.B.dylib                  runs=5    slides=0
+  libarchive.2.dylib                 runs=5    slides=0
+  libc++.1.dylib                     runs=9    slides=0
+  libc++abi.dylib                    runs=8    slides=0
+  libcompression.dylib               runs=6    slides=0
+  libdispatch.dylib                  runs=7    slides=0
+  libenergytrace.dylib               runs=4    slides=0
+  libicucore.A.dylib                 runs=8    slides=0
+  liblockdown.dylib                  runs=6    slides=0
+  libmecab.dylib                     runs=6    slides=0
+  libmis.dylib                       runs=7    slides=72    best: min_ncol=133 __DATA 0xebec000 static=0x272414000 g=0x281000000
+  libobjc.A.dylib                    runs=17   slides=40    best: min_ncol=131 __TEXT 0xbb8000 static=0x180448000 g=0x181000000
+  libresolv.9.dylib                  runs=6    slides=0
+  libsqlite3.dylib                   runs=6    slides=0
+  libsqlite3.dylib                   runs=6    slides=0
+  libswiftCore.dylib                 runs=12   slides=0
+  libswiftFoundation.dylib           runs=2    slides=0
+  libswiftUIKit.dylib                runs=2    slides=0
+  libsystem_blocks.dylib             runs=6    slides=0
+  libsystem_collections.dylib        runs=3    slides=0
+  libsystem_coreservices.dylib       runs=5    slides=0
+  libsystem_darwin.dylib             runs=10   slides=56    best: min_ncol=133 __AUTH_CONST 0x142fc000 static=0x26cd04000 g=0x281000000
+  libsystem_dnssd.dylib              runs=4    slides=38    best: min_ncol=133 __AUTH_CONST 0x15344000 static=0x26bcbc000 g=0x281000000
+  libsystem_featureflags.dylib       runs=4    slides=38    best: min_ncol=133 __DATA 0xe1a4000 static=0x272e5c000 g=0x281000000
+  libsystem_info.dylib               runs=7    slides=0
+  libsystem_kernel.dylib             runs=7    slides=56    best: min_ncol=133 __AUTH_CONST 0x142fc000 static=0x26cd04000 g=0x281000000
+  libsystem_m.dylib                  runs=3    slides=0
+  libsystem_malloc.dylib             runs=8    slides=0
+  libsystem_networkextension.dylib   runs=6    slides=0
+  libsystem_notify.dylib             runs=5    slides=0
+  libsystem_platform.dylib           runs=7    slides=0
+  libsystem_pthread.dylib            runs=7    slides=20    best: min_ncol=131 __TEXT 0xab8000 static=0x180548000 g=0x181000000
+  libsystem_sandbox.dylib            runs=4    slides=0
+  libsystem_symptoms.dylib           runs=5    slides=76    best: min_ncol=133 __AUTH_CONST 0x13ff8000 static=0x26d008000 g=0x281000000
+  libsystem_trace.dylib              runs=6    slides=0
+  libtailspin.dylib                  runs=6    slides=0
+  libxml2.2.dylib                    runs=6    slides=0
+  libxpc.dylib                       runs=7    slides=20    best: min_ncol=131 __TEXT 0xa04000 static=0x1805fc000 g=0x181000000
+  libxslt.1.dylib                    runs=5    slides=0
+  libz.1.dylib                       runs=4    slides=0
+slide 0x00000000 -> NO candidate
+slide 0x00004000 -> NO candidate
+slide 0x10000000 -> NO candidate
+slide 0x20000000 -> NO candidate
+slide 0x30000000 -> NO candidate
+missing slides: 47132

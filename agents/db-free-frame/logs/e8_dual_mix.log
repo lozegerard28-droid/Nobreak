@@ -1,0 +1,59 @@
+VACUUM main INTO '/tmp/db-free-frame/run/e8_out.db': rc=0 extended=0 err=(none)
+NBI4 prot=ro fill=(zero)
+NBI4 addr1=0x600000000000 len=0x1000 prot1=ro fill1=0x01
+NBEXEC no=1 p=0x7e5fe9c087f0 aOp=0x7e5fe9c08340 nOp=5 nOpAlloc=30 pc=0 nMem=2 nVar=0 nCursor=0 ro=0 reader=1 nAct=1 nWr=1 zSql=VACUUM main INTO '/tmp/db-free-frame/run/e8_out.db'
+NBSETSTR pMem=0x7e5fea22cb40 db=0x7e5fea22c000 n=6 enc=0 xDel=(nil) flags=4
+NBSETSTR_ILIMIT pMem=0x7e5fea22cb40 db=0x7e5fea22c000 iLimit=1000000000
+NBSETSTR pMem=0x7e5fea1686c0 db=0x7e5fea22c000 n=6 enc=0 xDel=(nil) flags=4
+NBSETSTR_ILIMIT pMem=0x7e5fea1686c0 db=0x7e5fea22c000 iLimit=1000000000
+NBSETSTR pMem=0x7e5fea22cb40 db=0x7e5fea22c000 n=6 enc=0 xDel=(nil) flags=4
+NBSETSTR_ILIMIT pMem=0x7e5fea22cb40 db=0x7e5fea22c000 iLimit=1000000000
+NBSETSTR pMem=0x7e5fea22cb40 db=0x7e5fea22c000 n=6 enc=0 xDel=(nil) flags=4
+NBSETSTR_ILIMIT pMem=0x7e5fea22cb40 db=0x7e5fea22c000 iLimit=1000000000
+NBSETSTR pMem=0x7e5fea1686c0 db=0x7e5fea22c000 n=6 enc=0 xDel=(nil) flags=4
+NBSETSTR_ILIMIT pMem=0x7e5fea1686c0 db=0x7e5fea22c000 iLimit=1000000000
+NBSETSTR pMem=0x7e5fea1b07c0 db=0x7e5fea22c000 n=6 enc=0 xDel=(nil) flags=4
+NBSETSTR_ILIMIT pMem=0x7e5fea1b07c0 db=0x7e5fea22c000 iLimit=1000000000
+NBSETSTR pMem=0x7e5fea170fc0 db=0x7e5fea22c000 n=6 enc=0 xDel=(nil) flags=1
+NBSETSTR_ILIMIT pMem=0x7e5fea170fc0 db=0x7e5fea22c000 iLimit=1000000000
+NBTOOBIG p=0x7e5fea170f80 db=0x7e5fea22c000 flags=4 n=0
+NBTOOBIG p=0x7e5fea170fc0 db=0x7e5fea22c000 flags=2010 n=6
+XZOVERFLOW rowid=1 out.p=0x7e5fea170800 out.n=1024 nSpace=1024 block=1024 zone=tiny chunk=23 bidx=2 len=1024 write_end=2048 beyond_block=1024 src_head=4900000002000000010000000000000000000000000000000000000000000000
+XZREPORT next seq=4057 alive=1 ptr=0x7e5fea170c00 req=1000 block=1024 zone=tiny chunk=23 bidx=3 delta=1024 head=4900000002000000010000000000000000000000000000000000000000000000
+NBVMREL p=0x7e5fea170f80 db=0x700000000000 flags=4 sz=0
+NBSETINT pMem=0x7e5fea170f80 db=0x700000000000 flags=1 sz=0 val=1
+NBVMREL p=0x7e5fea170fc0 db=0x600000000000 flags=0 sz=0
+NBSETSTR pMem=0x7e5fea170fc0 db=0x600000000000 n=6 enc=0 xDel=(nil) flags=1
+NBSETSTR_ILIMIT pMem=0x7e5fea170fc0 db=0x600000000000 iLimit=16843009
+NBVMREL p=0x7e5fea170fc0 db=0x600000000000 flags=1 sz=0
+NBOP n=1 aOp=0x7e5fea170c00 slot=0 op=73 p4t=0 p5=0 p1=2 p2=1 p3=0
+NBOP n=2 aOp=0x7e5fea170c00 slot=1 op=86 p4t=0 p5=0 p1=1 p2=1 p3=0
+NBVMREL p=0x7e5fea170fc0 db=0x600000000000 flags=2010 sz=0
+NBTOOBIG p=0x7e5fe9c076f0 db=0x7e5fea22c000 flags=2 n=9
+NBVMCLEAR p=0x7e5fe9c07670 db=0x7e5fea22c000 flags=201 sz=128 zMalloc=0x7e5fe9c0ac20
+NBTOOBIG p=0x7e5fe9c07670 db=0x7e5fea22c000 flags=2 n=9
+NBVMCLEAR p=0x7e5fe9c076f0 db=0x7e5fea22c000 flags=201 sz=128 zMalloc=0x7e5fe9c0a4a0
+NBTOOBIG p=0x7e5fe9c076f0 db=0x7e5fea22c000 flags=2 n=8
+NBVMCLEAR p=0x7e5fe9c07670 db=0x7e5fea22c000 flags=201 sz=128 zMalloc=0x7e5fe9c0a320
+NBTOOBIG p=0x7e5fe9c07670 db=0x7e5fea22c000 flags=2 n=8
+NBVMCLEAR p=0x7e5fe9c076f0 db=0x7e5fea22c000 flags=201 sz=128 zMalloc=0x7e5fe9c0b020
+NBTOOBIG p=0x7e5fe9c076f0 db=0x7e5fea22c000 flags=2 n=12
+NBVMCLEAR p=0x7e5fe9c07670 db=0x7e5fea22c000 flags=201 sz=128 zMalloc=0x7e5fe9c0a4a0
+NBTOOBIG p=0x7e5fe9c07670 db=0x7e5fea22c000 flags=2 n=12
+NBVMCLEAR p=0x7e5fe9c076f0 db=0x7e5fea22c000 flags=201 sz=128 zMalloc=0x7e5fe9c0b3a0
+NBTOOBIG p=0x7e5fe9c076f0 db=0x7e5fea22c000 flags=2 n=12
+NBVMCLEAR p=0x7e5fe9c07670 db=0x7e5fea22c000 flags=201 sz=128 zMalloc=0x7e5fe9c0b020
+NBTOOBIG p=0x7e5fe9c07670 db=0x7e5fea22c000 flags=2 n=12
+NBVMCLEAR p=0x7e5fe9c076f0 db=0x7e5fea22c000 flags=201 sz=128 zMalloc=0x7e5fe9c0a420
+NBTOOBIG p=0x7e5fe9c076f0 db=0x7e5fea22c000 flags=2 n=11
+NBVMCLEAR p=0x7e5fe9c07670 db=0x7e5fea22c000 flags=201 sz=128 zMalloc=0x7e5fe9c0b3a0
+NBTOOBIG p=0x7e5fe9c07670 db=0x7e5fea22c000 flags=2 n=11
+NBVMCLEAR p=0x7e5fe9c076f0 db=0x7e5fea22c000 flags=201 sz=128 zMalloc=0x7e5fe9c0ae20
+NBTOOBIG p=0x7e5fe9c076f0 db=0x7e5fea22c000 flags=2 n=5
+NBVMCLEAR p=0x7e5fe9c07670 db=0x7e5fea22c000 flags=201 sz=128 zMalloc=0x7e5fe9c0a420
+NBTOOBIG p=0x7e5fe9c07670 db=0x7e5fea22c000 flags=2 n=5
+NBRELMEM p=0x7e5fea170f80 N=2 db=0x700000000000
+NBRELMEM_PN db=0x700000000000 pnBytesFreed=(nil)
+NBRELMEM_ZERO db=0x700000000000
+NBHALT p=0x7e5fe9c087f0 pc=0 state=2 ro=0 reader=1 nAct=1 nWr=1 rc=0 errAction=0 zSql=VACUUM main INTO '/tmp/db-free-frame/run/e8_out.db'
+NBCLEAR p=0x7e5fe9c087f0 aOp=0x7e5fe9c08340 aVar=0x7e5fe9c08770 aVar0db=0x7e5fea22c000 aMem=0x7e5fe9c08770 nOp=5 nOpAlloc=30 nVar=0 nMem=2 eVdbeState=3 zSql=VACUUM main INTO '/tmp/db-free-frame/run/e8_out.db'
